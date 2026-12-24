@@ -516,16 +516,13 @@ public class RewardManager {
 
     /** Inhibiteur détruit : 50 or au seul last-hit (LoL), pas d'or global ni d'XP. */
     public void onInhibitorDestroyed(Player lastHit, fr.lolmc.team.TeamManager.Team attackingTeam) {
-        String teamName = attackingTeam == fr.lolmc.team.TeamManager.Team.BLUE ? "Bleue" : "Rouge";
+        // (l'annonce est faite par GameManager.onInhibitorDestroyed)
         if (lastHit != null) {
             goldManager.addGold(lastHit.getUniqueId(), GOLD_INHIBITOR_KILLER);
             lastHit.sendActionBar(net.kyori.adventure.text.Component.text(
                 "💎 Inhibiteur! +" + GOLD_INHIBITOR_KILLER + " or",
                 net.kyori.adventure.text.format.NamedTextColor.AQUA));
         }
-        announce(net.kyori.adventure.text.Component.text(
-            "💎 Inhibiteur détruit — Équipe " + teamName,
-            net.kyori.adventure.text.format.NamedTextColor.AQUA));
     }
 
     public void onInhibitorDestroyed(fr.lolmc.team.TeamManager.Team attackingTeam) {

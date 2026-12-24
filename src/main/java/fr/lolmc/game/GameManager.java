@@ -564,12 +564,30 @@ public class GameManager {
         }
     }
 
-    /** Enregistre la destruction d'un inhibiteur (clé = team_lane). */
-    public void onInhibitorDestroyed(String key) {
+    /** « Inhibiteur rouge du milieu », d'après la clé « INHIBITOR_RED_mid ». */
+    public static String inhibitorName(String key) {
+        String[] parts = key.split("_", 3);
+        if (parts.length != 3) return "Inhibiteur";
+        return inhibitorName(parts[1], parts[2]);
+    }
+    public static String inhibitorName(String team, String lane) {
+        return "Inhibiteur " + ("BLUE".equalsIgnoreCase(team) ? "bleu" : "rouge") + switch (lane.toLowerCase()) {
+            case "top" -> " du haut";
+            case "mid" -> " du milieu";
+            case "bot" -> " du bas";
+            default -> " " + lane;
+        };
+    }
+
+    /**
+     * Enregistre la destruction d'un inhibiteur (clé « INHIBITOR_RED_mid ») et l'annonce une seule
+     * fois (avant : trois messages pour la même destruction). {@code by} : auteur (joueur, sbires).
+     */
+    public void onInhibitorDestroyed(String key, String by) {
         inhibitorRespawnAt.put(key, System.currentTimeMillis() + INHIBITOR_RESPAWN_MS);
         // Annonce
         announce(net.kyori.adventure.text.Component.text(
-            "🏛 Inhibiteur " + key + " détruit! Respawn dans 5 minutes.", net.kyori.adventure.text.format.NamedTextColor.RED));
+            "🏛 " + inhibitorName(key) + " détruit par " + by + " ! Il repousse dans 5 minutes.", net.kyori.adventure.text.format.NamedTextColor.RED));
         startInhibitorRespawnCheck(key);
     }
 
@@ -583,7 +601,7 @@ public class GameManager {
                 if (!warned && at - System.currentTimeMillis() <= 15_000L) {
                     warned = true;
                     announce(net.kyori.adventure.text.Component.text(
-                        "🏛 Inhibiteur " + key + " : repousse dans 15 secondes!", net.kyori.adventure.text.format.NamedTextColor.YELLOW));
+                        "🏛 " + inhibitorName(key) + " : il repousse dans 15 secondes !", net.kyori.adventure.text.format.NamedTextColor.YELLOW));
                 }
                 if (System.currentTimeMillis() >= at) {
                     inhibitorRespawnAt.remove(key);
@@ -592,7 +610,7 @@ public class GameManager {
                     // Arrêter les super-sbires sur cette lane
                     siblingMinionManager().onInhibitorRespawned(key);
                     announce(net.kyori.adventure.text.Component.text(
-                        "🏛 Inhibiteur " + key + " a repoussé!", net.kyori.adventure.text.format.NamedTextColor.GREEN));
+                        "🏛 " + inhibitorName(key) + " a repoussé !", net.kyori.adventure.text.format.NamedTextColor.GREEN));
                     cancel();
                 }
             }

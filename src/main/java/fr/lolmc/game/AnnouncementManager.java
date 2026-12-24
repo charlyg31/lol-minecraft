@@ -272,7 +272,7 @@ public class AnnouncementManager {
     }
 
     public void announceInhibitorDestroyed(String lane, String team) {
-        broadcastTitle("\uD83C\uDFDB Inhibiteur detruit!", lane + " (" + team + ") — respawn 5min",
+        broadcastTitle("\uD83C\uDFDB Inhibiteur détruit !", GameManager.inhibitorName(team, lane) + " — repousse dans 5 min",
             Sound.sound(net.kyori.adventure.key.Key.key("entity.wither.spawn"), Sound.Source.MASTER, 1f, 1f));
     }
 }

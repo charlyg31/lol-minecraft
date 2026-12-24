@@ -237,12 +237,13 @@ public class StructureDamageListener implements Listener {
         } else if (structure.getType() == Type.INHIBITOR) {
             fr.lolmc.instance.InstanceHelper.minionManager(ref).enableSuperMinions(enemyTeam, structure.getLane());
             String inhKey = structure.getType().name() + "_" + enemyTeam.name() + "_" + structure.getLane();
-            fr.lolmc.instance.InstanceHelper.gameManager(ref).onInhibitorDestroyed(inhKey);
+            fr.lolmc.instance.InstanceHelper.gameManager(ref).onInhibitorDestroyed(inhKey, "les sbires");
             fr.lolmc.instance.InstanceHelper.announcementManager(ref).announceInhibitorDestroyed(
                     structure.getLane(), enemyTeam.name());
             fr.lolmc.instance.InstanceHelper.rewardManager(ref).onInhibitorDestroyed(null, attacking);
         }
-        fr.lolmc.util.WorldContext.broadcast(world, Component.text(
+        if (structure.getType() != Type.INHIBITOR) // déjà annoncé
+            fr.lolmc.util.WorldContext.broadcast(world, Component.text(
                 "💥 " + structureName(structure) + " (" + enemyTeam.name() + ") détruit par les sbires !",
                 NamedTextColor.GOLD));
         if (structure.getType() == Type.NEXUS_BASE) endMatch(attacking, ref);
@@ -283,7 +284,7 @@ public class StructureDamageListener implements Listener {
             fr.lolmc.instance.InstanceHelper.minionManager(destroyer)
                     .enableSuperMinions(enemyTeam, structure.getLane());
             String inhKey = structure.getType().name() + "_" + enemyTeam.name() + "_" + structure.getLane();
-            fr.lolmc.instance.InstanceHelper.gameManager(destroyer).onInhibitorDestroyed(inhKey);
+            fr.lolmc.instance.InstanceHelper.gameManager(destroyer).onInhibitorDestroyed(inhKey, destroyer.getName());
             fr.lolmc.instance.InstanceHelper.announcementManager(destroyer).announceInhibitorDestroyed(
                     structure.getLane(), enemyTeam.name());
             fr.lolmc.instance.InstanceHelper.rewardManager(destroyer).onInhibitorDestroyed(destroyer, playerTeam);
@@ -294,8 +295,9 @@ public class StructureDamageListener implements Listener {
                 structure.getType() == Type.NEXUS_BASE ? "NEXUS" : structure.getType().name(),
                 playerTeam, destroyer.getName(), name + " (" + enemyTeam.name() + ")");
 
-        // Annonce
-        fr.lolmc.util.WorldContext.broadcast(destroyer.getWorld(), Component.text(
+        // Annonce (inhibiteur : déjà faite par GameManager)
+        if (structure.getType() != Type.INHIBITOR)
+            fr.lolmc.util.WorldContext.broadcast(destroyer.getWorld(), Component.text(
                 "💥 " + name + " (" + enemyTeam.name() + ") détruit par " + destroyer.getName() + "!",
                 NamedTextColor.GOLD));
 
