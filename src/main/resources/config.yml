@@ -94,9 +94,18 @@ bushes:
 # ═══════════════════════════════════════════════════════
 # Un joueur ne joue que les champions qu'il possède (permission lolmc.champion.<id>,
 # ou lolmc.champion.* pour tous ; les opérateurs les ont tous).
-# Rotation gratuite (comme dans LoL) : champions jouables par tout le monde, sans permission.
-# Exemple : free-rotation: [garen, annie, ashe, warwick, morgana]
 champions:
+  # Rotation gratuite de la semaine (comme dans LoL) : champions tirés au sort, jouables par tout
+  # le monde sans permission. Le tirage suit la date du serveur, un redémarrage ne le change pas.
+  auto-rotation:
+    enabled: true
+    # Champions gratuits par rôle (2 = 10 au total). Une équipe ne peut pas prendre deux fois le
+    # même champion : garder au moins 1 par rôle.
+    per-role: 2
+    # Jour du changement, à minuit : MONDAY, TUESDAY, WEDNESDAY...
+    day: TUESDAY
+  # Champions gratuits en permanence, en plus de la rotation.
+  # Exemple : free-rotation: [garen, annie, ashe]
   free-rotation: []
 
 # ═══════════════════════════════════════════════════════

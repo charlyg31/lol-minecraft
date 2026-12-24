@@ -204,7 +204,7 @@ permissions:
   lolmc.player.honor:    {description: "Récapitulatif et vote d'honneur de fin de partie (/l recap, /l honor)", default: true}
 
   # ── Champions : il faut POSSÉDER un champion pour le jouer : lolmc.champion.<id>, tous : lolmc.champion.* ──
-  # (les opérateurs les ont tous ; rotation gratuite pour tout le monde : champions.free-rotation dans config.yml)
+  # (les opérateurs les ont tous ; rotation gratuite pour tout le monde : champions.auto-rotation dans config.yml)
   lolmc.champion.*:
     description: Posséder tous les champions
     default: op

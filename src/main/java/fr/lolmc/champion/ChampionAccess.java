@@ -9,8 +9,9 @@ import java.util.Locale;
  * Accès aux champions : un joueur ne joue que les champions qu'il possède.
  *
  * Posséder un champion = avoir {@code lolmc.champion.<id>} (ou {@code lolmc.champion.*}, qui les
- * donne tous ; les opérateurs les ont par défaut). Comme dans LoL, les champions de la rotation
- * gratuite ({@code champions.free-rotation} dans config.yml) sont jouables par tout le monde.
+ * donne tous ; les opérateurs les ont par défaut). Comme dans LoL, les champions gratuits sont
+ * jouables par tout le monde : la rotation de la semaine ({@link FreeRotation}) et ceux de
+ * {@code champions.free-rotation} dans config.yml, gratuits en permanence.
  */
 public final class ChampionAccess {
 
@@ -34,7 +35,7 @@ public final class ChampionAccess {
     public static boolean isFreeRotation(String championId) {
         for (String id : LolPlugin.getInstance().getConfig().getStringList("champions.free-rotation"))
             if (id.equalsIgnoreCase(championId)) return true;
-        return false;
+        return FreeRotation.contains(championId);
     }
 
     /** Le joueur peut-il jouer au moins un champion ? (sinon il ne peut pas entrer en file) */

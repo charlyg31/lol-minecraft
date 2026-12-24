@@ -118,6 +118,10 @@ public class ChampionCommand implements CommandExecutor, TabCompleter {
                     .append(Component.text(names.toString(), NamedTextColor.WHITE)
                             .decoration(TextDecoration.BOLD, false)));
         }
+        var next = fr.lolmc.champion.FreeRotation.nextChange();
+        if (next != null) player.sendMessage(Component.text("Prochaine rotation gratuite : "
+                + next.format(java.time.format.DateTimeFormatter.ofPattern("EEEE d MMMM", java.util.Locale.FRENCH)),
+                NamedTextColor.GRAY));
     }
 
     private void sendChampionInfo(Player player) {
