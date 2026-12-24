@@ -539,8 +539,9 @@ public class AutoAttackManager {
      *  - Portée ≤ 3 → MELEE (quelle que soit le type de dégâts)
      */
     public static AAType getAAType(BaseChampion champ) {
-        double range = champ.getAutoAttackRange();
-        if (range <= 3.0) return AAType.MELEE;
+        // 175 unités + les rayons de collision = 3.05 blocs : avec l'ancienne limite de 3, ces champions
+        // de mêlée comptaient comme tireurs (runes, objets, tourelles). Le tireur le plus court dépasse 5.
+        if (champ.getAutoAttackRange() <= 4.0) return AAType.MELEE;
 
         BaseAbility aa = champ.getAbility(0);
         if (aa instanceof BasicAttackAbility baa) {

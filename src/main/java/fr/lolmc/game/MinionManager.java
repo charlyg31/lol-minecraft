@@ -526,7 +526,7 @@ public class MinionManager {
     private final Map<UUID, Long> nextShot = new HashMap<>();
     private final Map<UUID, UUID> aggroFoe = new HashMap<>();
 
-    private static boolean isRangedMinion(LivingEntity m) {
+    public static boolean isRangedMinion(LivingEntity m) {
         String t = getMinionTypeTag(m);
         return "caster".equals(t) || "cannon".equals(t);
     }
@@ -571,7 +571,9 @@ public class MinionManager {
         boolean emp = JungleBuffs.isEmpowered(z);
         // Main du Baron (wiki) : canon renforcé 50 % plus lent à attaquer
         double as = fr.lolmc.util.MobCombat.getAttackSpeed(z) * (emp && cannon ? 0.5 : 1.0);
-        nextShot.put(z.getUniqueId(), now + (long) (1000 / Math.max(0.1, as)));
+        // Compté depuis le tir prévu : la tâche ne passe que toutes les 0.5 s
+        long base = next != null && now - next < 600 ? next : now;
+        nextShot.put(z.getUniqueId(), base + (long) (1000 / Math.max(0.1, as)));
         MobAnimator.triggerAttack(z.getUniqueId());
         Material glass = team == Team.BLUE ? Material.LIGHT_BLUE_STAINED_GLASS : Material.ORANGE_STAINED_GLASS;
         double baseAD = fr.lolmc.util.MobCombat.getAD(z);
@@ -1032,15 +1034,8 @@ public class MinionManager {
             default       -> MinionType.MELEE;
         };
         if (type == MinionType.SUPER) { spawnSuperMinion(team, "mid", loc); return; }
-        var e = type == MinionType.CASTER
-            ? loc.getWorld().spawn(loc, org.bukkit.entity.WitherSkeleton.class)
-            : loc.getWorld().spawn(loc, org.bukkit.entity.Zombie.class);
-        var pdc = e.getPersistentDataContainer();
-        pdc.set(KEY_MINION, org.bukkit.persistence.PersistentDataType.BYTE, (byte)1);
-        pdc.set(KEY_TEAM,   org.bukkit.persistence.PersistentDataType.STRING, team.name());
-        pdc.set(KEY_LANE,   org.bukkit.persistence.PersistentDataType.STRING, "mid");
-        applyMinionModel(e, type, team, type == MinionType.CASTER ? 0.7f : 1.0f);
-        applyStats(e, type, team == Team.BLUE ? "🔵 Sbire" : "🔴 Sbire");
+        // Même sbire que dans une vague (avant : un autre mob, qui brûlait au soleil et ne tirait pas)
+        spawnMinion(team, "mid", loc, type);
     }
 
     /**

@@ -63,7 +63,7 @@ public class StructureDamageListener implements Listener {
         // Brise-coques : la 5e attaque inflige 300 % de l'AD de base + 10 % des PV max aux bâtiments
         damage += fr.lolmc.item.ItemEffects.hullbreakerStructureBonus(player);
 
-        voidgrubEffects(player, structure, playerTeam, champ.getAutoAttackRange() <= 3.0);
+        voidgrubEffects(player, structure, playerTeam, isMelee(champ));
 
         var tm = fr.lolmc.instance.InstanceHelper.turretManager(player);
         if (structure.getType() != Type.TURRET) {
@@ -77,7 +77,7 @@ public class StructureDamageListener implements Listener {
         }
         if (structure.getType() == Type.TURRET) {
             // Les tourelles prennent 20 % de dégâts en plus des champions de mêlée (LoL)
-            if (champ.getAutoAttackRange() <= 3.0) damage *= 1.20;
+            if (isMelee(champ)) damage *= 1.20;
             // Armure 60 (baisse 11:00-15:00 pour les extérieures, Rempart), pénétration comprise
             damage = champ.getStats().calcPhysicalDamageVs(damage, tm.getArmor(structure));
         }
@@ -141,7 +141,7 @@ public class StructureDamageListener implements Listener {
                     if (stacks >= 3) {
                         state.demolishStacks.remove(structId);
                         state.demolishCooldown.put(structId, System.currentTimeMillis() + 30000L);
-                        boolean melee = champ.getAutoAttackRange() <= 3.0;
+                        boolean melee = isMelee(champ);
                         double demolishDmg = melee ? 85.0 + champ.getStats().getFinalMaxHP() * 0.28
                                                    : 50.0 + champ.getStats().getFinalMaxHP() * 0.20;
                         if (reinforced) demolishDmg *= fr.lolmc.game.TurretManager.REINFORCED_ARMOR_MULT;
@@ -162,6 +162,11 @@ public class StructureDamageListener implements Listener {
                 structureName(structure), structure.getCurrentHP(),
                 structure.getMaxHP(), structure.getHealthPercent()), NamedTextColor.YELLOW));
         }
+    }
+
+    /** Champion de mêlée (même règle que les auto-attaques). */
+    private static boolean isMelee(fr.lolmc.champion.base.BaseChampion champ) {
+        return fr.lolmc.game.AutoAttackManager.getAAType(champ) == fr.lolmc.game.AutoAttackManager.AAType.MELEE;
     }
 
     /** Brûlures du Toucher du Néant en cours, par structure et par joueur. */

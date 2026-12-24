@@ -14,8 +14,8 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 public class MonsterPassiveListener implements Listener {
 
     /**
-     * Sbire contre sbire : AD × vitesse d'attaque (une frappe vanilla par seconde) + un % des PV
-     * actuels de la cible (mêlée 2 %, caster 3,5 %, canon 5 %, wiki), réduits par son armure. Avant, c'étaient
+     * Sbire contre sbire : (AD + un % des PV actuels de la cible : mêlée 2 %, caster 3,5 %, canon 5 %,
+     * wiki) × vitesse d'attaque (une frappe vanilla par seconde), réduits par son armure. Avant, c'étaient
      * les dégâts vanilla du Husk (3 PV) : une vague mettait plus de 2 minutes à en tuer une autre.
      */
     @EventHandler(priority = org.bukkit.event.EventPriority.NORMAL, ignoreCancelled = true)
@@ -25,8 +25,11 @@ public class MonsterPassiveListener implements Listener {
         if (fr.lolmc.util.VirtualHP.isDying(t)) return;
         e.setCancelled(true);
         if (fr.lolmc.game.MinionManager.getMinionTeam(d) == fr.lolmc.game.MinionManager.getMinionTeam(t)) return;
-        double dmg = fr.lolmc.util.MobCombat.getAD(d) * fr.lolmc.util.MobCombat.getAttackSpeed(d)
-                + fr.lolmc.game.MinionManager.getOnHitPct(d) * fr.lolmc.util.VirtualHP.getCurrent(t);
+        if (fr.lolmc.game.MinionManager.isRangedMinion(d)) return; // mage et canon : leurs tirs seulement
+        // Les deux parts sont par attaque : × vitesse d'attaque (avant, le % des PV actuels l'ignorait)
+        double dmg = (fr.lolmc.util.MobCombat.getAD(d)
+                + fr.lolmc.game.MinionManager.getOnHitPct(d) * fr.lolmc.util.VirtualHP.getCurrent(t))
+                * fr.lolmc.util.MobCombat.getAttackSpeed(d);
         fr.lolmc.util.MobCombat.damage(null, t, dmg, fr.lolmc.util.DamageUtil.Type.PHYSICAL);
     }
 

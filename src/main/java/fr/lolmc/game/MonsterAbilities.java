@@ -170,7 +170,10 @@ public class MonsterAbilities {
             if (ml.distanceSquared(tl) > range * range) continue;
             Long next = NEXT_ATTACK.get(id);
             if (next != null && now < next) continue;
-            NEXT_ATTACK.put(id, now + (long) (1000 / Math.max(0.1, fr.lolmc.util.MobCombat.getAttackSpeed(mob))));
+            // Compté depuis l'attaque prévue : la tâche passe toutes les 0.25 s, et repartir de l'heure
+            // réelle ralentissait chaque monstre (jusqu'à 12 % d'attaques en moins)
+            long from = next != null && now - next < 300 ? next : now;
+            NEXT_ATTACK.put(id, from + (long) (1000 / Math.max(0.1, fr.lolmc.util.MobCombat.getAttackSpeed(mob))));
             basicAttack(mob, type, t);
         }
         // Retour au camp : le monstre y marche puis récupère tous ses PV (LoL)

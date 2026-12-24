@@ -554,6 +554,8 @@ public class AbilityListener implements Listener {
             fr.lolmc.game.MinionManager.getMinionTeam(damagerLe);
         Team victimTeam = tm.getTeam(victim);
         if (minionTeam == null || minionTeam == victimTeam) return;
+        // Mage et canon : seuls leurs tirs blessent (au contact, ils frappaient en plus de tirer)
+        if (fr.lolmc.game.MinionManager.isRangedMinion(damagerLe)) return;
         // Dégâts LoL du sbire (AD figée à son apparition, wiki) : 60 % contre les champions, une
         // frappe vanilla par seconde → × vitesse d'attaque. Avant : 69 à 190 bruts, 6 à 10× trop.
         // DamageUtil : armure, boucliers, Zhonya, mort (avant : PV retirés directement).
