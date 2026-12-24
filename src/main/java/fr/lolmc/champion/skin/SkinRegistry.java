@@ -111,9 +111,10 @@ public class SkinRegistry {
     }
 
     static {
-        // Skin de base des champions sans variante
+        // Skin de base des autres champions, puis leurs variantes
         for (var c : fr.lolmc.champion.ChampionCatalog.all())
             if (!registry.containsKey(c.id())) base(c.id(), c.create().get().getDisplayName(), c.icon());
+        for (var s : SkinVariants.all()) registry.get(s.championId()).add(s);
     }
 
     // ── API ───────────────────────────────────────────────────────

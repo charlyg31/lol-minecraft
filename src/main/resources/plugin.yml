@@ -613,6 +613,312 @@ permissions:
       lolmc.skin.jinx.crime_city: true
       lolmc.skin.missfortune.pool_party: true
       lolmc.skin.missfortune.bullet_angel: true
+      lolmc.skin.aatrox.hiver: true
+      lolmc.skin.aatrox.printemps: true
+      lolmc.skin.ambessa.braise: true
+      lolmc.skin.ambessa.royal: true
+      lolmc.skin.camille.printemps: true
+      lolmc.skin.camille.automne: true
+      lolmc.skin.chogath.printemps: true
+      lolmc.skin.chogath.automne: true
+      lolmc.skin.drmundo.royal: true
+      lolmc.skin.drmundo.tempete: true
+      lolmc.skin.fiora.corail: true
+      lolmc.skin.fiora.cristal: true
+      lolmc.skin.gangplank.hiver: true
+      lolmc.skin.gangplank.automne: true
+      lolmc.skin.gnar.braise: true
+      lolmc.skin.gnar.tempete: true
+      lolmc.skin.gwen.nuit: true
+      lolmc.skin.gwen.cristal: true
+      lolmc.skin.illaoi.braise: true
+      lolmc.skin.illaoi.automne: true
+      lolmc.skin.irelia.braise: true
+      lolmc.skin.irelia.corail: true
+      lolmc.skin.jax.nuit: true
+      lolmc.skin.jax.automne: true
+      lolmc.skin.jayce.printemps: true
+      lolmc.skin.jayce.tempete: true
+      lolmc.skin.ksante.royal: true
+      lolmc.skin.ksante.cristal: true
+      lolmc.skin.kayle.hiver: true
+      lolmc.skin.kayle.corail: true
+      lolmc.skin.kennen.braise: true
+      lolmc.skin.kennen.automne: true
+      lolmc.skin.kled.nuit: true
+      lolmc.skin.kled.tempete: true
+      lolmc.skin.mordekaiser.printemps: true
+      lolmc.skin.mordekaiser.cristal: true
+      lolmc.skin.olaf.hiver: true
+      lolmc.skin.olaf.corail: true
+      lolmc.skin.ornn.braise: true
+      lolmc.skin.ornn.automne: true
+      lolmc.skin.poppy.nuit: true
+      lolmc.skin.poppy.tempete: true
+      lolmc.skin.quinn.printemps: true
+      lolmc.skin.quinn.cristal: true
+      lolmc.skin.renekton.hiver: true
+      lolmc.skin.renekton.royal: true
+      lolmc.skin.riven.braise: true
+      lolmc.skin.riven.corail: true
+      lolmc.skin.rumble.nuit: true
+      lolmc.skin.rumble.automne: true
+      lolmc.skin.sett.printemps: true
+      lolmc.skin.sett.tempete: true
+      lolmc.skin.shen.royal: true
+      lolmc.skin.shen.cristal: true
+      lolmc.skin.singed.hiver: true
+      lolmc.skin.singed.automne: true
+      lolmc.skin.sion.braise: true
+      lolmc.skin.sion.tempete: true
+      lolmc.skin.tahmkench.nuit: true
+      lolmc.skin.tahmkench.cristal: true
+      lolmc.skin.teemo.hiver: true
+      lolmc.skin.teemo.printemps: true
+      lolmc.skin.trundle.braise: true
+      lolmc.skin.trundle.royal: true
+      lolmc.skin.tryndamere.nuit: true
+      lolmc.skin.tryndamere.corail: true
+      lolmc.skin.urgot.printemps: true
+      lolmc.skin.urgot.automne: true
+      lolmc.skin.volibear.hiver: true
+      lolmc.skin.volibear.nuit: true
+      lolmc.skin.yorick.corail: true
+      lolmc.skin.yorick.cristal: true
+      lolmc.skin.zaahen.royal: true
+      lolmc.skin.zaahen.cristal: true
+      lolmc.skin.belveth.braise: true
+      lolmc.skin.belveth.royal: true
+      lolmc.skin.briar.nuit: true
+      lolmc.skin.briar.corail: true
+      lolmc.skin.diana.printemps: true
+      lolmc.skin.diana.cristal: true
+      lolmc.skin.ekko.royal: true
+      lolmc.skin.ekko.tempete: true
+      lolmc.skin.elise.corail: true
+      lolmc.skin.elise.cristal: true
+      lolmc.skin.evelynn.hiver: true
+      lolmc.skin.evelynn.automne: true
+      lolmc.skin.fiddlesticks.braise: true
+      lolmc.skin.fiddlesticks.tempete: true
+      lolmc.skin.gragas.nuit: true
+      lolmc.skin.gragas.cristal: true
+      lolmc.skin.graves.hiver: true
+      lolmc.skin.graves.royal: true
+      lolmc.skin.hecarim.braise: true
+      lolmc.skin.hecarim.corail: true
+      lolmc.skin.ivern.royal: true
+      lolmc.skin.ivern.cristal: true
+      lolmc.skin.jarvaniv.printemps: true
+      lolmc.skin.jarvaniv.tempete: true
+      lolmc.skin.kayn.royal: true
+      lolmc.skin.kayn.cristal: true
+      lolmc.skin.khazix.hiver: true
+      lolmc.skin.khazix.corail: true
+      lolmc.skin.kindred.braise: true
+      lolmc.skin.kindred.automne: true
+      lolmc.skin.lillia.nuit: true
+      lolmc.skin.lillia.tempete: true
+      lolmc.skin.naafiri.printemps: true
+      lolmc.skin.naafiri.cristal: true
+      lolmc.skin.nidalee.hiver: true
+      lolmc.skin.nidalee.corail: true
+      lolmc.skin.nocturne.braise: true
+      lolmc.skin.nocturne.automne: true
+      lolmc.skin.nunu.braise: true
+      lolmc.skin.nunu.automne: true
+      lolmc.skin.rammus.printemps: true
+      lolmc.skin.rammus.cristal: true
+      lolmc.skin.reksai.hiver: true
+      lolmc.skin.reksai.royal: true
+      lolmc.skin.rengar.braise: true
+      lolmc.skin.rengar.corail: true
+      lolmc.skin.sejuani.nuit: true
+      lolmc.skin.sejuani.corail: true
+      lolmc.skin.shaco.printemps: true
+      lolmc.skin.shaco.tempete: true
+      lolmc.skin.shyvana.royal: true
+      lolmc.skin.shyvana.tempete: true
+      lolmc.skin.skarner.corail: true
+      lolmc.skin.skarner.tempete: true
+      lolmc.skin.udyr.braise: true
+      lolmc.skin.udyr.tempete: true
+      lolmc.skin.vi.nuit: true
+      lolmc.skin.vi.cristal: true
+      lolmc.skin.viego.hiver: true
+      lolmc.skin.viego.printemps: true
+      lolmc.skin.wukong.braise: true
+      lolmc.skin.wukong.royal: true
+      lolmc.skin.xinzhao.nuit: true
+      lolmc.skin.xinzhao.corail: true
+      lolmc.skin.zac.printemps: true
+      lolmc.skin.zac.automne: true
+      lolmc.skin.ahri.royal: true
+      lolmc.skin.ahri.tempete: true
+      lolmc.skin.akali.corail: true
+      lolmc.skin.akali.cristal: true
+      lolmc.skin.akshan.hiver: true
+      lolmc.skin.akshan.printemps: true
+      lolmc.skin.anivia.braise: true
+      lolmc.skin.anivia.royal: true
+      lolmc.skin.aurelionsol.nuit: true
+      lolmc.skin.aurelionsol.corail: true
+      lolmc.skin.aurora.printemps: true
+      lolmc.skin.aurora.automne: true
+      lolmc.skin.azir.royal: true
+      lolmc.skin.azir.tempete: true
+      lolmc.skin.brand.hiver: true
+      lolmc.skin.brand.automne: true
+      lolmc.skin.cassiopeia.hiver: true
+      lolmc.skin.cassiopeia.automne: true
+      lolmc.skin.corki.braise: true
+      lolmc.skin.corki.tempete: true
+      lolmc.skin.fizz.nuit: true
+      lolmc.skin.fizz.cristal: true
+      lolmc.skin.galio.hiver: true
+      lolmc.skin.galio.royal: true
+      lolmc.skin.heimerdinger.braise: true
+      lolmc.skin.heimerdinger.corail: true
+      lolmc.skin.hwei.nuit: true
+      lolmc.skin.hwei.automne: true
+      lolmc.skin.karthus.printemps: true
+      lolmc.skin.karthus.tempete: true
+      lolmc.skin.kassadin.royal: true
+      lolmc.skin.kassadin.cristal: true
+      lolmc.skin.katarina.hiver: true
+      lolmc.skin.katarina.corail: true
+      lolmc.skin.leblanc.braise: true
+      lolmc.skin.leblanc.automne: true
+      lolmc.skin.lissandra.braise: true
+      lolmc.skin.lissandra.corail: true
+      lolmc.skin.locke.printemps: true
+      lolmc.skin.locke.cristal: true
+      lolmc.skin.lux.hiver: true
+      lolmc.skin.lux.corail: true
+      lolmc.skin.malzahar.braise: true
+      lolmc.skin.malzahar.automne: true
+      lolmc.skin.mel.braise: true
+      lolmc.skin.mel.corail: true
+      lolmc.skin.neeko.printemps: true
+      lolmc.skin.neeko.cristal: true
+      lolmc.skin.orianna.hiver: true
+      lolmc.skin.orianna.royal: true
+      lolmc.skin.qiyana.corail: true
+      lolmc.skin.qiyana.cristal: true
+      lolmc.skin.ryze.nuit: true
+      lolmc.skin.ryze.automne: true
+      lolmc.skin.swain.printemps: true
+      lolmc.skin.swain.tempete: true
+      lolmc.skin.sylas.royal: true
+      lolmc.skin.sylas.cristal: true
+      lolmc.skin.syndra.hiver: true
+      lolmc.skin.syndra.automne: true
+      lolmc.skin.taliyah.braise: true
+      lolmc.skin.taliyah.tempete: true
+      lolmc.skin.talon.nuit: true
+      lolmc.skin.talon.cristal: true
+      lolmc.skin.twistedfate.hiver: true
+      lolmc.skin.twistedfate.printemps: true
+      lolmc.skin.velkoz.braise: true
+      lolmc.skin.velkoz.royal: true
+      lolmc.skin.vex.nuit: true
+      lolmc.skin.vex.corail: true
+      lolmc.skin.viktor.printemps: true
+      lolmc.skin.viktor.automne: true
+      lolmc.skin.vladimir.royal: true
+      lolmc.skin.vladimir.tempete: true
+      lolmc.skin.xerath.corail: true
+      lolmc.skin.xerath.cristal: true
+      lolmc.skin.yone.hiver: true
+      lolmc.skin.yone.printemps: true
+      lolmc.skin.ziggs.braise: true
+      lolmc.skin.ziggs.royal: true
+      lolmc.skin.zoe.braise: true
+      lolmc.skin.zoe.tempete: true
+      lolmc.skin.alistar.printemps: true
+      lolmc.skin.alistar.automne: true
+      lolmc.skin.bard.royal: true
+      lolmc.skin.bard.tempete: true
+      lolmc.skin.braum.corail: true
+      lolmc.skin.braum.cristal: true
+      lolmc.skin.karma.hiver: true
+      lolmc.skin.karma.automne: true
+      lolmc.skin.lulu.braise: true
+      lolmc.skin.lulu.tempete: true
+      lolmc.skin.maokai.nuit: true
+      lolmc.skin.maokai.cristal: true
+      lolmc.skin.milio.hiver: true
+      lolmc.skin.milio.royal: true
+      lolmc.skin.nami.braise: true
+      lolmc.skin.nami.corail: true
+      lolmc.skin.nautilus.nuit: true
+      lolmc.skin.nautilus.automne: true
+      lolmc.skin.pantheon.printemps: true
+      lolmc.skin.pantheon.tempete: true
+      lolmc.skin.pyke.royal: true
+      lolmc.skin.pyke.cristal: true
+      lolmc.skin.rakan.hiver: true
+      lolmc.skin.rakan.corail: true
+      lolmc.skin.rell.braise: true
+      lolmc.skin.rell.automne: true
+      lolmc.skin.renata.nuit: true
+      lolmc.skin.renata.tempete: true
+      lolmc.skin.senna.printemps: true
+      lolmc.skin.senna.cristal: true
+      lolmc.skin.seraphine.hiver: true
+      lolmc.skin.seraphine.corail: true
+      lolmc.skin.sona.braise: true
+      lolmc.skin.sona.automne: true
+      lolmc.skin.soraka.hiver: true
+      lolmc.skin.soraka.automne: true
+      lolmc.skin.taric.braise: true
+      lolmc.skin.taric.automne: true
+      lolmc.skin.thresh.hiver: true
+      lolmc.skin.thresh.royal: true
+      lolmc.skin.yuumi.braise: true
+      lolmc.skin.yuumi.corail: true
+      lolmc.skin.zilean.nuit: true
+      lolmc.skin.zilean.automne: true
+      lolmc.skin.zyra.nuit: true
+      lolmc.skin.zyra.automne: true
+      lolmc.skin.aphelios.royal: true
+      lolmc.skin.aphelios.cristal: true
+      lolmc.skin.caitlyn.hiver: true
+      lolmc.skin.caitlyn.automne: true
+      lolmc.skin.draven.braise: true
+      lolmc.skin.draven.tempete: true
+      lolmc.skin.ezreal.nuit: true
+      lolmc.skin.ezreal.cristal: true
+      lolmc.skin.jhin.hiver: true
+      lolmc.skin.jhin.printemps: true
+      lolmc.skin.kaisa.braise: true
+      lolmc.skin.kaisa.royal: true
+      lolmc.skin.kalista.nuit: true
+      lolmc.skin.kalista.corail: true
+      lolmc.skin.kogmaw.printemps: true
+      lolmc.skin.kogmaw.automne: true
+      lolmc.skin.lucian.royal: true
+      lolmc.skin.lucian.tempete: true
+      lolmc.skin.nilah.corail: true
+      lolmc.skin.nilah.cristal: true
+      lolmc.skin.samira.hiver: true
+      lolmc.skin.samira.printemps: true
+      lolmc.skin.smolder.nuit: true
+      lolmc.skin.smolder.corail: true
+      lolmc.skin.tristana.nuit: true
+      lolmc.skin.tristana.corail: true
+      lolmc.skin.twitch.printemps: true
+      lolmc.skin.twitch.automne: true
+      lolmc.skin.varus.royal: true
+      lolmc.skin.varus.tempete: true
+      lolmc.skin.vayne.corail: true
+      lolmc.skin.vayne.cristal: true
+      lolmc.skin.xayah.hiver: true
+      lolmc.skin.xayah.automne: true
+      lolmc.skin.yunara.braise: true
+      lolmc.skin.yunara.tempete: true
+      lolmc.skin.zeri.nuit: true
+      lolmc.skin.zeri.cristal: true
   # Permissions individuelles (attribuables via LuckPerms etc.)
   lolmc.skin.garen.steel_legion:    {description: "Garen - Gardien d'hiver",          default: false}
   lolmc.skin.garen.demacia_vice:    {description: "Garen - Gardien des coraux",             default: false}
@@ -646,6 +952,312 @@ permissions:
   lolmc.skin.jinx.crime_city:       {description: "Jinx - Artificière royale",             default: false}
   lolmc.skin.missfortune.pool_party: {description: "Miss Fortune - Postière des coraux",        default: false}
   lolmc.skin.missfortune.bullet_angel: {description: "Miss Fortune - Postière d'hiver",     default: false}
+  lolmc.skin.aatrox.hiver: {description: "Aatrox - Souffleur d'hiver", default: false}
+  lolmc.skin.aatrox.printemps: {description: "Aatrox - Souffleur du printemps", default: false}
+  lolmc.skin.ambessa.braise: {description: "Ambessa - Fauconnière de braise", default: false}
+  lolmc.skin.ambessa.royal: {description: "Ambessa - Fauconnière royale", default: false}
+  lolmc.skin.camille.printemps: {description: "Camille - Patineuse du printemps", default: false}
+  lolmc.skin.camille.automne: {description: "Camille - Patineuse d'automne", default: false}
+  lolmc.skin.chogath.printemps: {description: "Cho'Gath - Boulanger du printemps", default: false}
+  lolmc.skin.chogath.automne: {description: "Cho'Gath - Boulanger d'automne", default: false}
+  lolmc.skin.drmundo.royal: {description: "Dr. Mundo - Apothicaire royal", default: false}
+  lolmc.skin.drmundo.tempete: {description: "Dr. Mundo - Apothicaire de la tempête", default: false}
+  lolmc.skin.fiora.corail: {description: "Fiora - Danseuse des coraux", default: false}
+  lolmc.skin.fiora.cristal: {description: "Fiora - Danseuse de cristal", default: false}
+  lolmc.skin.gangplank.hiver: {description: "Gangplank - Primeur d'hiver", default: false}
+  lolmc.skin.gangplank.automne: {description: "Gangplank - Primeur d'automne", default: false}
+  lolmc.skin.gnar.braise: {description: "Gnar - Petit campeur de braise", default: false}
+  lolmc.skin.gnar.tempete: {description: "Gnar - Petit campeur de la tempête", default: false}
+  lolmc.skin.gwen.nuit: {description: "Gwen - Modiste de la nuit étoilée", default: false}
+  lolmc.skin.gwen.cristal: {description: "Gwen - Modiste de cristal", default: false}
+  lolmc.skin.illaoi.braise: {description: "Illaoi - Plongeuse de braise", default: false}
+  lolmc.skin.illaoi.automne: {description: "Illaoi - Plongeuse d'automne", default: false}
+  lolmc.skin.irelia.braise: {description: "Irelia - Jongleuse de braise", default: false}
+  lolmc.skin.irelia.corail: {description: "Irelia - Jongleuse des coraux", default: false}
+  lolmc.skin.jax.nuit: {description: "Jax - Allumeur de la nuit étoilée", default: false}
+  lolmc.skin.jax.automne: {description: "Jax - Allumeur d'automne", default: false}
+  lolmc.skin.jayce.printemps: {description: "Jayce - Électricien du printemps", default: false}
+  lolmc.skin.jayce.tempete: {description: "Jayce - Électricien de la tempête", default: false}
+  lolmc.skin.ksante.royal: {description: "K'Sante - Tailleur royal", default: false}
+  lolmc.skin.ksante.cristal: {description: "K'Sante - Tailleur de cristal", default: false}
+  lolmc.skin.kayle.hiver: {description: "Kayle - Vitrailliste d'hiver", default: false}
+  lolmc.skin.kayle.corail: {description: "Kayle - Vitrailliste des coraux", default: false}
+  lolmc.skin.kennen.braise: {description: "Kennen - Coursier de braise", default: false}
+  lolmc.skin.kennen.automne: {description: "Kennen - Coursier d'automne", default: false}
+  lolmc.skin.kled.nuit: {description: "Kled - Garde-chasse de la nuit étoilée", default: false}
+  lolmc.skin.kled.tempete: {description: "Kled - Garde-chasse de la tempête", default: false}
+  lolmc.skin.mordekaiser.printemps: {description: "Mordekaiser - Sonneur du printemps", default: false}
+  lolmc.skin.mordekaiser.cristal: {description: "Mordekaiser - Sonneur de cristal", default: false}
+  lolmc.skin.olaf.hiver: {description: "Olaf - Bûcheron d'hiver", default: false}
+  lolmc.skin.olaf.corail: {description: "Olaf - Bûcheron des coraux", default: false}
+  lolmc.skin.ornn.braise: {description: "Ornn - Potier de braise", default: false}
+  lolmc.skin.ornn.automne: {description: "Ornn - Potier d'automne", default: false}
+  lolmc.skin.poppy.nuit: {description: "Poppy - Charpentière de la nuit étoilée", default: false}
+  lolmc.skin.poppy.tempete: {description: "Poppy - Charpentière de la tempête", default: false}
+  lolmc.skin.quinn.printemps: {description: "Quinn - Ornithologue du printemps", default: false}
+  lolmc.skin.quinn.cristal: {description: "Quinn - Ornithologue de cristal", default: false}
+  lolmc.skin.renekton.hiver: {description: "Renekton - Cuisinier d'hiver", default: false}
+  lolmc.skin.renekton.royal: {description: "Renekton - Cuisinier royal", default: false}
+  lolmc.skin.riven.braise: {description: "Riven - Archéologue de braise", default: false}
+  lolmc.skin.riven.corail: {description: "Riven - Archéologue des coraux", default: false}
+  lolmc.skin.rumble.nuit: {description: "Rumble - Mécanicien de la nuit étoilée", default: false}
+  lolmc.skin.rumble.automne: {description: "Rumble - Mécanicien d'automne", default: false}
+  lolmc.skin.sett.printemps: {description: "Sett - Haltérophile du printemps", default: false}
+  lolmc.skin.sett.tempete: {description: "Sett - Haltérophile de la tempête", default: false}
+  lolmc.skin.shen.royal: {description: "Shen - Maître de thé royal", default: false}
+  lolmc.skin.shen.cristal: {description: "Shen - Maître de thé de cristal", default: false}
+  lolmc.skin.singed.hiver: {description: "Singed - Ramoneur d'hiver", default: false}
+  lolmc.skin.singed.automne: {description: "Singed - Ramoneur d'automne", default: false}
+  lolmc.skin.sion.braise: {description: "Sion - Démolisseur de braise", default: false}
+  lolmc.skin.sion.tempete: {description: "Sion - Démolisseur de la tempête", default: false}
+  lolmc.skin.tahmkench.nuit: {description: "Tahm Kench - Maître d'hôtel de la nuit étoilée", default: false}
+  lolmc.skin.tahmkench.cristal: {description: "Tahm Kench - Maître d'hôtel de cristal", default: false}
+  lolmc.skin.teemo.hiver: {description: "Teemo - Cueilleur d'hiver", default: false}
+  lolmc.skin.teemo.printemps: {description: "Teemo - Cueilleur du printemps", default: false}
+  lolmc.skin.trundle.braise: {description: "Trundle - Glacier de braise", default: false}
+  lolmc.skin.trundle.royal: {description: "Trundle - Glacier royal", default: false}
+  lolmc.skin.tryndamere.nuit: {description: "Tryndamere - Rugbyman de la nuit étoilée", default: false}
+  lolmc.skin.tryndamere.corail: {description: "Tryndamere - Rugbyman des coraux", default: false}
+  lolmc.skin.urgot.printemps: {description: "Urgot - Foreur du printemps", default: false}
+  lolmc.skin.urgot.automne: {description: "Urgot - Foreur d'automne", default: false}
+  lolmc.skin.volibear.hiver: {description: "Volibear - Chasseur d'hiver", default: false}
+  lolmc.skin.volibear.nuit: {description: "Volibear - Chasseur de la nuit étoilée", default: false}
+  lolmc.skin.yorick.corail: {description: "Yorick - Spéléologue des coraux", default: false}
+  lolmc.skin.yorick.cristal: {description: "Yorick - Spéléologue de cristal", default: false}
+  lolmc.skin.zaahen.royal: {description: "Zaahen - Moissonneur royal", default: false}
+  lolmc.skin.zaahen.cristal: {description: "Zaahen - Moissonneur de cristal", default: false}
+  lolmc.skin.belveth.braise: {description: "Bel'Veth - Océanographe de braise", default: false}
+  lolmc.skin.belveth.royal: {description: "Bel'Veth - Océanographe royale", default: false}
+  lolmc.skin.briar.nuit: {description: "Briar - Confiseuse de la nuit étoilée", default: false}
+  lolmc.skin.briar.corail: {description: "Briar - Confiseuse des coraux", default: false}
+  lolmc.skin.diana.printemps: {description: "Diana - Astronome du printemps", default: false}
+  lolmc.skin.diana.cristal: {description: "Diana - Astronome de cristal", default: false}
+  lolmc.skin.ekko.royal: {description: "Ekko - Radioman royal", default: false}
+  lolmc.skin.ekko.tempete: {description: "Ekko - Radioman de la tempête", default: false}
+  lolmc.skin.elise.corail: {description: "Elise - Dentellière des coraux", default: false}
+  lolmc.skin.elise.cristal: {description: "Elise - Dentellière de cristal", default: false}
+  lolmc.skin.evelynn.hiver: {description: "Evelynn - Chanteuse d'hiver", default: false}
+  lolmc.skin.evelynn.automne: {description: "Evelynn - Chanteuse d'automne", default: false}
+  lolmc.skin.fiddlesticks.braise: {description: "Fiddlesticks - Fermier de braise", default: false}
+  lolmc.skin.fiddlesticks.tempete: {description: "Fiddlesticks - Fermier de la tempête", default: false}
+  lolmc.skin.gragas.nuit: {description: "Gragas - Sommelier de la nuit étoilée", default: false}
+  lolmc.skin.gragas.cristal: {description: "Gragas - Sommelier de cristal", default: false}
+  lolmc.skin.graves.hiver: {description: "Graves - Détective d'hiver", default: false}
+  lolmc.skin.graves.royal: {description: "Graves - Détective royal", default: false}
+  lolmc.skin.hecarim.braise: {description: "Hecarim - Jockey de braise", default: false}
+  lolmc.skin.hecarim.corail: {description: "Hecarim - Jockey des coraux", default: false}
+  lolmc.skin.ivern.royal: {description: "Ivern - Fleuriste royal", default: false}
+  lolmc.skin.ivern.cristal: {description: "Ivern - Fleuriste de cristal", default: false}
+  lolmc.skin.jarvaniv.printemps: {description: "Jarvan IV - Porte-étendard du printemps", default: false}
+  lolmc.skin.jarvaniv.tempete: {description: "Jarvan IV - Porte-étendard de la tempête", default: false}
+  lolmc.skin.kayn.royal: {description: "Kayn - Meunier royal", default: false}
+  lolmc.skin.kayn.cristal: {description: "Kayn - Meunier de cristal", default: false}
+  lolmc.skin.khazix.hiver: {description: "Kha'Zix - Entomologue d'hiver", default: false}
+  lolmc.skin.khazix.corail: {description: "Kha'Zix - Entomologue des coraux", default: false}
+  lolmc.skin.kindred.braise: {description: "Kindred - Conteuse de braise", default: false}
+  lolmc.skin.kindred.automne: {description: "Kindred - Conteuse d'automne", default: false}
+  lolmc.skin.lillia.nuit: {description: "Lillia - Rêveuse de la nuit étoilée", default: false}
+  lolmc.skin.lillia.tempete: {description: "Lillia - Rêveuse de la tempête", default: false}
+  lolmc.skin.naafiri.printemps: {description: "Naafiri - Bergère du printemps", default: false}
+  lolmc.skin.naafiri.cristal: {description: "Naafiri - Bergère de cristal", default: false}
+  lolmc.skin.nidalee.hiver: {description: "Nidalee - Guide d'hiver", default: false}
+  lolmc.skin.nidalee.corail: {description: "Nidalee - Guide des coraux", default: false}
+  lolmc.skin.nocturne.braise: {description: "Nocturne - Veilleur de braise", default: false}
+  lolmc.skin.nocturne.automne: {description: "Nocturne - Veilleur d'automne", default: false}
+  lolmc.skin.nunu.braise: {description: "Nunu & Willump - Sculpteur de braise", default: false}
+  lolmc.skin.nunu.automne: {description: "Nunu & Willump - Sculpteur d'automne", default: false}
+  lolmc.skin.rammus.printemps: {description: "Rammus - Pilote de bobsleigh du printemps", default: false}
+  lolmc.skin.rammus.cristal: {description: "Rammus - Pilote de bobsleigh de cristal", default: false}
+  lolmc.skin.reksai.hiver: {description: "Rek'Sai - Géologue d'hiver", default: false}
+  lolmc.skin.reksai.royal: {description: "Rek'Sai - Géologue royale", default: false}
+  lolmc.skin.rengar.braise: {description: "Rengar - Coiffeur de braise", default: false}
+  lolmc.skin.rengar.corail: {description: "Rengar - Coiffeur des coraux", default: false}
+  lolmc.skin.sejuani.nuit: {description: "Sejuani - Conductrice de la nuit étoilée", default: false}
+  lolmc.skin.sejuani.corail: {description: "Sejuani - Conductrice des coraux", default: false}
+  lolmc.skin.shaco.printemps: {description: "Shaco - Magicien du printemps", default: false}
+  lolmc.skin.shaco.tempete: {description: "Shaco - Magicien de la tempête", default: false}
+  lolmc.skin.shyvana.royal: {description: "Shyvana - Volcanologue royale", default: false}
+  lolmc.skin.shyvana.tempete: {description: "Shyvana - Volcanologue de la tempête", default: false}
+  lolmc.skin.skarner.corail: {description: "Skarner - Joaillier des coraux", default: false}
+  lolmc.skin.skarner.tempete: {description: "Skarner - Joaillier de la tempête", default: false}
+  lolmc.skin.udyr.braise: {description: "Udyr - Moine de braise", default: false}
+  lolmc.skin.udyr.tempete: {description: "Udyr - Moine de la tempête", default: false}
+  lolmc.skin.vi.nuit: {description: "Vi - Boxeuse de la nuit étoilée", default: false}
+  lolmc.skin.vi.cristal: {description: "Vi - Boxeuse de cristal", default: false}
+  lolmc.skin.viego.hiver: {description: "Viego - Pianiste d'hiver", default: false}
+  lolmc.skin.viego.printemps: {description: "Viego - Pianiste du printemps", default: false}
+  lolmc.skin.wukong.braise: {description: "Wukong - Acrobate de braise", default: false}
+  lolmc.skin.wukong.royal: {description: "Wukong - Acrobate royal", default: false}
+  lolmc.skin.xinzhao.nuit: {description: "Xin Zhao - Danseur de la nuit étoilée", default: false}
+  lolmc.skin.xinzhao.corail: {description: "Xin Zhao - Danseur des coraux", default: false}
+  lolmc.skin.zac.printemps: {description: "Zac - Peintre du printemps", default: false}
+  lolmc.skin.zac.automne: {description: "Zac - Peintre d'automne", default: false}
+  lolmc.skin.ahri.royal: {description: "Ahri - Actrice royale", default: false}
+  lolmc.skin.ahri.tempete: {description: "Ahri - Actrice de la tempête", default: false}
+  lolmc.skin.akali.corail: {description: "Akali - Tagueuse des coraux", default: false}
+  lolmc.skin.akali.cristal: {description: "Akali - Tagueuse de cristal", default: false}
+  lolmc.skin.akshan.hiver: {description: "Akshan - Grimpeur d'hiver", default: false}
+  lolmc.skin.akshan.printemps: {description: "Akshan - Grimpeur du printemps", default: false}
+  lolmc.skin.anivia.braise: {description: "Anivia - Danseuse de braise", default: false}
+  lolmc.skin.anivia.royal: {description: "Anivia - Danseuse royale", default: false}
+  lolmc.skin.aurelionsol.nuit: {description: "Aurelion Sol - Astronaute de la nuit étoilée", default: false}
+  lolmc.skin.aurelionsol.corail: {description: "Aurelion Sol - Astronaute des coraux", default: false}
+  lolmc.skin.aurora.printemps: {description: "Aurora - Libraire du printemps", default: false}
+  lolmc.skin.aurora.automne: {description: "Aurora - Libraire d'automne", default: false}
+  lolmc.skin.azir.royal: {description: "Azir - Sableur royal", default: false}
+  lolmc.skin.azir.tempete: {description: "Azir - Sableur de la tempête", default: false}
+  lolmc.skin.brand.hiver: {description: "Brand - Pompier d'hiver", default: false}
+  lolmc.skin.brand.automne: {description: "Brand - Pompier d'automne", default: false}
+  lolmc.skin.cassiopeia.hiver: {description: "Cassiopeia - Charmeuse d'hiver", default: false}
+  lolmc.skin.cassiopeia.automne: {description: "Cassiopeia - Charmeuse d'automne", default: false}
+  lolmc.skin.corki.braise: {description: "Corki - Pilote postal de braise", default: false}
+  lolmc.skin.corki.tempete: {description: "Corki - Pilote postal de la tempête", default: false}
+  lolmc.skin.fizz.nuit: {description: "Fizz - Maître-nageur de la nuit étoilée", default: false}
+  lolmc.skin.fizz.cristal: {description: "Fizz - Maître-nageur de cristal", default: false}
+  lolmc.skin.galio.hiver: {description: "Galio - Gardien d'hiver", default: false}
+  lolmc.skin.galio.royal: {description: "Galio - Gardien royal", default: false}
+  lolmc.skin.heimerdinger.braise: {description: "Heimerdinger - Inventeur de braise", default: false}
+  lolmc.skin.heimerdinger.corail: {description: "Heimerdinger - Inventeur des coraux", default: false}
+  lolmc.skin.hwei.nuit: {description: "Hwei - Calligraphe de la nuit étoilée", default: false}
+  lolmc.skin.hwei.automne: {description: "Hwei - Calligraphe d'automne", default: false}
+  lolmc.skin.karthus.printemps: {description: "Karthus - Chef du printemps", default: false}
+  lolmc.skin.karthus.tempete: {description: "Karthus - Chef de la tempête", default: false}
+  lolmc.skin.kassadin.royal: {description: "Kassadin - Plombier royal", default: false}
+  lolmc.skin.kassadin.cristal: {description: "Kassadin - Plombier de cristal", default: false}
+  lolmc.skin.katarina.hiver: {description: "Katarina - Lanceuse d'hiver", default: false}
+  lolmc.skin.katarina.corail: {description: "Katarina - Lanceuse des coraux", default: false}
+  lolmc.skin.leblanc.braise: {description: "LeBlanc - Fabricante de braise", default: false}
+  lolmc.skin.leblanc.automne: {description: "LeBlanc - Fabricante d'automne", default: false}
+  lolmc.skin.lissandra.braise: {description: "Lissandra - Marchande de braise", default: false}
+  lolmc.skin.lissandra.corail: {description: "Lissandra - Marchande des coraux", default: false}
+  lolmc.skin.locke.printemps: {description: "Locke - Serrurier du printemps", default: false}
+  lolmc.skin.locke.cristal: {description: "Locke - Serrurier de cristal", default: false}
+  lolmc.skin.lux.hiver: {description: "Lux - Photographe d'hiver", default: false}
+  lolmc.skin.lux.corail: {description: "Lux - Photographe des coraux", default: false}
+  lolmc.skin.malzahar.braise: {description: "Malzahar - Diseur de braise", default: false}
+  lolmc.skin.malzahar.automne: {description: "Malzahar - Diseur d'automne", default: false}
+  lolmc.skin.mel.braise: {description: "Mel - Orfèvre de braise", default: false}
+  lolmc.skin.mel.corail: {description: "Mel - Orfèvre des coraux", default: false}
+  lolmc.skin.neeko.printemps: {description: "Neeko - Coloriste du printemps", default: false}
+  lolmc.skin.neeko.cristal: {description: "Neeko - Coloriste de cristal", default: false}
+  lolmc.skin.orianna.hiver: {description: "Orianna - Danseuse d'hiver", default: false}
+  lolmc.skin.orianna.royal: {description: "Orianna - Danseuse royale", default: false}
+  lolmc.skin.qiyana.corail: {description: "Qiyana - Reine du carnaval des coraux", default: false}
+  lolmc.skin.qiyana.cristal: {description: "Qiyana - Reine du carnaval de cristal", default: false}
+  lolmc.skin.ryze.nuit: {description: "Ryze - Archiviste de la nuit étoilée", default: false}
+  lolmc.skin.ryze.automne: {description: "Ryze - Archiviste d'automne", default: false}
+  lolmc.skin.swain.printemps: {description: "Swain - Joueur d'échecs du printemps", default: false}
+  lolmc.skin.swain.tempete: {description: "Swain - Joueur d'échecs de la tempête", default: false}
+  lolmc.skin.sylas.royal: {description: "Sylas - Maillonneur royal", default: false}
+  lolmc.skin.sylas.cristal: {description: "Sylas - Maillonneur de cristal", default: false}
+  lolmc.skin.syndra.hiver: {description: "Syndra - Souffleuse d'hiver", default: false}
+  lolmc.skin.syndra.automne: {description: "Syndra - Souffleuse d'automne", default: false}
+  lolmc.skin.taliyah.braise: {description: "Taliyah - Tisserande de braise", default: false}
+  lolmc.skin.taliyah.tempete: {description: "Taliyah - Tisserande de la tempête", default: false}
+  lolmc.skin.talon.nuit: {description: "Talon - Funambule de la nuit étoilée", default: false}
+  lolmc.skin.talon.cristal: {description: "Talon - Funambule de cristal", default: false}
+  lolmc.skin.twistedfate.hiver: {description: "Twisted Fate - Croupier d'hiver", default: false}
+  lolmc.skin.twistedfate.printemps: {description: "Twisted Fate - Croupier du printemps", default: false}
+  lolmc.skin.velkoz.braise: {description: "Vel'Koz - Opticien de braise", default: false}
+  lolmc.skin.velkoz.royal: {description: "Vel'Koz - Opticien royal", default: false}
+  lolmc.skin.vex.nuit: {description: "Vex - Pluviologue de la nuit étoilée", default: false}
+  lolmc.skin.vex.corail: {description: "Vex - Pluviologue des coraux", default: false}
+  lolmc.skin.viktor.printemps: {description: "Viktor - Horticulteur du printemps", default: false}
+  lolmc.skin.viktor.automne: {description: "Viktor - Horticulteur d'automne", default: false}
+  lolmc.skin.vladimir.royal: {description: "Vladimir - Vigneron royal", default: false}
+  lolmc.skin.vladimir.tempete: {description: "Vladimir - Vigneron de la tempête", default: false}
+  lolmc.skin.xerath.corail: {description: "Xerath - Météorologue des coraux", default: false}
+  lolmc.skin.xerath.cristal: {description: "Xerath - Météorologue de cristal", default: false}
+  lolmc.skin.yone.hiver: {description: "Yone - Porteur d'hiver", default: false}
+  lolmc.skin.yone.printemps: {description: "Yone - Porteur du printemps", default: false}
+  lolmc.skin.ziggs.braise: {description: "Ziggs - Percussionniste de braise", default: false}
+  lolmc.skin.ziggs.royal: {description: "Ziggs - Percussionniste royal", default: false}
+  lolmc.skin.zoe.braise: {description: "Zoe - Astrologue de braise", default: false}
+  lolmc.skin.zoe.tempete: {description: "Zoe - Astrologue de la tempête", default: false}
+  lolmc.skin.alistar.printemps: {description: "Alistar - Laitier du printemps", default: false}
+  lolmc.skin.alistar.automne: {description: "Alistar - Laitier d'automne", default: false}
+  lolmc.skin.bard.royal: {description: "Bard - Accordeur royal", default: false}
+  lolmc.skin.bard.tempete: {description: "Bard - Accordeur de la tempête", default: false}
+  lolmc.skin.braum.corail: {description: "Braum - Sauveteur des coraux", default: false}
+  lolmc.skin.braum.cristal: {description: "Braum - Sauveteur de cristal", default: false}
+  lolmc.skin.karma.hiver: {description: "Karma - Professeure d'hiver", default: false}
+  lolmc.skin.karma.automne: {description: "Karma - Professeure d'automne", default: false}
+  lolmc.skin.lulu.braise: {description: "Lulu - Marionnettiste de braise", default: false}
+  lolmc.skin.lulu.tempete: {description: "Lulu - Marionnettiste de la tempête", default: false}
+  lolmc.skin.maokai.nuit: {description: "Maokai - Sabotier de la nuit étoilée", default: false}
+  lolmc.skin.maokai.cristal: {description: "Maokai - Sabotier de cristal", default: false}
+  lolmc.skin.milio.hiver: {description: "Milio - Crêpier d'hiver", default: false}
+  lolmc.skin.milio.royal: {description: "Milio - Crêpier royal", default: false}
+  lolmc.skin.nami.braise: {description: "Nami - Sauveteuse de braise", default: false}
+  lolmc.skin.nami.corail: {description: "Nami - Sauveteuse des coraux", default: false}
+  lolmc.skin.nautilus.nuit: {description: "Nautilus - Docker de la nuit étoilée", default: false}
+  lolmc.skin.nautilus.automne: {description: "Nautilus - Docker d'automne", default: false}
+  lolmc.skin.pantheon.printemps: {description: "Pantheon - Pâtissier du printemps", default: false}
+  lolmc.skin.pantheon.tempete: {description: "Pantheon - Pâtissier de la tempête", default: false}
+  lolmc.skin.pyke.royal: {description: "Pyke - Mareyeur royal", default: false}
+  lolmc.skin.pyke.cristal: {description: "Pyke - Mareyeur de cristal", default: false}
+  lolmc.skin.rakan.hiver: {description: "Rakan - Danseur d'hiver", default: false}
+  lolmc.skin.rakan.corail: {description: "Rakan - Danseur des coraux", default: false}
+  lolmc.skin.rell.braise: {description: "Rell - Maréchale-ferrante de braise", default: false}
+  lolmc.skin.rell.automne: {description: "Rell - Maréchale-ferrante d'automne", default: false}
+  lolmc.skin.renata.nuit: {description: "Renata Glasc - Banquière de la nuit étoilée", default: false}
+  lolmc.skin.renata.tempete: {description: "Renata Glasc - Banquière de la tempête", default: false}
+  lolmc.skin.senna.printemps: {description: "Senna - Conductrice du printemps", default: false}
+  lolmc.skin.senna.cristal: {description: "Senna - Conductrice de cristal", default: false}
+  lolmc.skin.seraphine.hiver: {description: "Seraphine - Fanfariste d'hiver", default: false}
+  lolmc.skin.seraphine.corail: {description: "Seraphine - Fanfariste des coraux", default: false}
+  lolmc.skin.sona.braise: {description: "Sona - Luthière de braise", default: false}
+  lolmc.skin.sona.automne: {description: "Sona - Luthière d'automne", default: false}
+  lolmc.skin.soraka.hiver: {description: "Soraka - Herboriste d'hiver", default: false}
+  lolmc.skin.soraka.automne: {description: "Soraka - Herboriste d'automne", default: false}
+  lolmc.skin.taric.braise: {description: "Taric - Minéralogiste de braise", default: false}
+  lolmc.skin.taric.automne: {description: "Taric - Minéralogiste d'automne", default: false}
+  lolmc.skin.thresh.hiver: {description: "Thresh - Lampiste d'hiver", default: false}
+  lolmc.skin.thresh.royal: {description: "Thresh - Lampiste royal", default: false}
+  lolmc.skin.yuumi.braise: {description: "Yuumi - Relieuse de braise", default: false}
+  lolmc.skin.yuumi.corail: {description: "Yuumi - Relieuse des coraux", default: false}
+  lolmc.skin.zilean.nuit: {description: "Zilean - Facteur de la nuit étoilée", default: false}
+  lolmc.skin.zilean.automne: {description: "Zilean - Facteur d'automne", default: false}
+  lolmc.skin.zyra.nuit: {description: "Zyra - Botaniste de la nuit étoilée", default: false}
+  lolmc.skin.zyra.automne: {description: "Zyra - Botaniste d'automne", default: false}
+  lolmc.skin.aphelios.royal: {description: "Aphelios - Imprimeur royal", default: false}
+  lolmc.skin.aphelios.cristal: {description: "Aphelios - Imprimeur de cristal", default: false}
+  lolmc.skin.caitlyn.hiver: {description: "Caitlyn - Géomètre d'hiver", default: false}
+  lolmc.skin.caitlyn.automne: {description: "Caitlyn - Géomètre d'automne", default: false}
+  lolmc.skin.draven.braise: {description: "Draven - Animateur télé de braise", default: false}
+  lolmc.skin.draven.tempete: {description: "Draven - Animateur télé de la tempête", default: false}
+  lolmc.skin.ezreal.nuit: {description: "Ezreal - Cartographe de la nuit étoilée", default: false}
+  lolmc.skin.ezreal.cristal: {description: "Ezreal - Cartographe de cristal", default: false}
+  lolmc.skin.jhin.hiver: {description: "Jhin - Décorateur d'hiver", default: false}
+  lolmc.skin.jhin.printemps: {description: "Jhin - Décorateur du printemps", default: false}
+  lolmc.skin.kaisa.braise: {description: "Kai'Sa - Apnéiste de braise", default: false}
+  lolmc.skin.kaisa.royal: {description: "Kai'Sa - Apnéiste royale", default: false}
+  lolmc.skin.kalista.nuit: {description: "Kalista - Lavandière de la nuit étoilée", default: false}
+  lolmc.skin.kalista.corail: {description: "Kalista - Lavandière des coraux", default: false}
+  lolmc.skin.kogmaw.printemps: {description: "Kog'Maw - Limonadier du printemps", default: false}
+  lolmc.skin.kogmaw.automne: {description: "Kog'Maw - Limonadier d'automne", default: false}
+  lolmc.skin.lucian.royal: {description: "Lucian - Trompettiste royal", default: false}
+  lolmc.skin.lucian.tempete: {description: "Lucian - Trompettiste de la tempête", default: false}
+  lolmc.skin.nilah.corail: {description: "Nilah - Fontainière des coraux", default: false}
+  lolmc.skin.nilah.cristal: {description: "Nilah - Fontainière de cristal", default: false}
+  lolmc.skin.samira.hiver: {description: "Samira - Cascadeuse d'hiver", default: false}
+  lolmc.skin.samira.printemps: {description: "Samira - Cascadeuse du printemps", default: false}
+  lolmc.skin.smolder.nuit: {description: "Smolder - Cracheur de la nuit étoilée", default: false}
+  lolmc.skin.smolder.corail: {description: "Smolder - Cracheur des coraux", default: false}
+  lolmc.skin.tristana.nuit: {description: "Tristana - Batteuse de la nuit étoilée", default: false}
+  lolmc.skin.tristana.corail: {description: "Tristana - Batteuse des coraux", default: false}
+  lolmc.skin.twitch.printemps: {description: "Twitch - Éboueur du printemps", default: false}
+  lolmc.skin.twitch.automne: {description: "Twitch - Éboueur d'automne", default: false}
+  lolmc.skin.varus.royal: {description: "Varus - Archetier royal", default: false}
+  lolmc.skin.varus.tempete: {description: "Varus - Archetier de la tempête", default: false}
+  lolmc.skin.vayne.corail: {description: "Vayne - Restauratrice des coraux", default: false}
+  lolmc.skin.vayne.cristal: {description: "Vayne - Restauratrice de cristal", default: false}
+  lolmc.skin.xayah.hiver: {description: "Xayah - Couturière d'hiver", default: false}
+  lolmc.skin.xayah.automne: {description: "Xayah - Couturière d'automne", default: false}
+  lolmc.skin.yunara.braise: {description: "Yunara - Jardinière zen de braise", default: false}
+  lolmc.skin.yunara.tempete: {description: "Yunara - Jardinière zen de la tempête", default: false}
+  lolmc.skin.zeri.nuit: {description: "Zeri - Livreuse de la nuit étoilée", default: false}
+  lolmc.skin.zeri.cristal: {description: "Zeri - Livreuse de cristal", default: false}
 
 bungeecord: true
 softdepend: [Multiverse-Core, BungeeTabListPlus, LuckPerms]
