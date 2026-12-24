@@ -85,10 +85,7 @@ public class LolRCommand extends Command implements TabExecutor {
                 if (!pm.inParty(player.getUniqueId())) {
                     player.sendMessage(new TextComponent("§7En solo, utilise §e/lolr <rôles>§7."));
                 } else if (pm.tryLaunch(player)) {
-                    for (UUID uid : pm.getPartyMembers(player.getUniqueId())) {
-                        ProxiedPlayer member = ProxyServer.getInstance().getPlayer(uid);
-                        if (member != null) plugin.getQueueManager().join(member, true);
-                    }
+                    plugin.getQueueManager().join(player, true); // tout le groupe, en une seule fois
                 }
             }
             case "all" -> handleQueue(player, List.of("TOP","JUNGLE","MID","ADC","SUPPORT"));
@@ -119,20 +116,20 @@ public class LolRCommand extends Command implements TabExecutor {
     }
 
     private void handleQueue(ProxiedPlayer player, List<String> roles) {
+        if (plugin.getQueueManager().isInGame(player.getUniqueId())) {
+            player.sendMessage(new TextComponent("§cTu es déjà en partie."));
+            return;
+        }
         BungeePartyManager pm = plugin.getPartyManager();
 
         if (pm.inParty(player.getUniqueId())) {
             boolean launchQueue = pm.setRolesAndCheckReady(player, roles);
             if (launchQueue) {
-                for (UUID uid : pm.getPartyMembers(player.getUniqueId())) {
-                    ProxiedPlayer member = ProxyServer.getInstance().getPlayer(uid);
-                    if (member != null) plugin.getQueueManager().join(member, true);
-                }
+                plugin.getQueueManager().join(player, true); // tout le groupe, en une seule fois
             }
         } else {
             plugin.getRoleManager().setRoles(player.getUniqueId(), roles);
             plugin.getQueueManager().join(player, true);
-            player.sendMessage(new TextComponent("§6⚔ Classé — en recherche de partie..."));
         }
     }
 

@@ -205,8 +205,10 @@ public final class BridgeManager implements PluginMessageListener {
                                 csm.unfreeze(connected);
                                 for (UUID id : connected) {
                                     Player pl = Bukkit.getPlayer(id);
-                                    if (pl != null) pl.sendMessage(net.kyori.adventure.text.Component.text(
+                                    if (pl == null) continue;
+                                    pl.sendMessage(net.kyori.adventure.text.Component.text(
                                             "❌ Impossible de créer la partie.", net.kyori.adventure.text.format.NamedTextColor.RED));
+                                    sendPlayerToLobby(pl); // avant : bloqué sur le serveur de jeu, sans partie
                                 }
                                 return;
                             }

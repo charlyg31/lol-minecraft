@@ -48,6 +48,9 @@ public class BungeeQueueManager {
     // Propositions en attente : solo UUID → proposition
     private final Map<UUID, FillProposal> pendingProposals = new ConcurrentHashMap<>();
 
+    // Joueurs envoyés en partie, jusqu'à leur départ du serveur de jeu : pas de nouvelle recherche
+    private final Set<UUID> inGame = ConcurrentHashMap.newKeySet();
+
     private final int    playersNeeded;
     private final String gameServer;
     /** Postes disponibles dans une partie (chaque rôle répété ceil(N/5) fois). */
@@ -77,8 +80,26 @@ public class BungeeQueueManager {
 
     /** Rejoint la file (avec tout son groupe) dans le mode demandé. */
     public synchronized void join(ProxiedPlayer player, boolean ranked) {
-        if (isInQueue(player.getUniqueId())) return;
+        if (isInQueue(player.getUniqueId())) {
+            // Avant : aucune réponse, et les nouveaux rôles n'étaient pas réessayés
+            boolean current = rankedOf.getOrDefault(player.getUniqueId(), false);
+            if (current != ranked) {
+                player.sendMessage(new TextComponent("§cTu es déjà dans la file "
+                        + (current ? "classée" : "normale") + " : quitte-la d'abord (§e/lol leave§c)."));
+                return;
+            }
+            player.sendMessage(new TextComponent("§7Tu es déjà en file."));
+            if (!reserved.contains(player.getUniqueId())) checkAndStartGame(ranked);
+            return;
+        }
         List<UUID> group = partyManager.getPartyMembers(player.getUniqueId());
+        for (UUID uid : group) {
+            if (!inGame.contains(uid)) continue;
+            player.sendMessage(new TextComponent(uid.equals(player.getUniqueId())
+                    ? "§cTu es déjà en partie."
+                    : "§cUn membre de ton groupe est encore en partie."));
+            return;
+        }
         for (UUID uid : group) {
             if (!queue.contains(uid)) queue.add(uid);
             rankedOf.put(uid, ranked);
@@ -113,6 +134,10 @@ public class BungeeQueueManager {
         plugin.getRoleManager().setRoles(player.getUniqueId(), List.of(role));
         launchGame(new ArrayList<>(List.of(player.getUniqueId())), null, null, false);
     }
+
+    /** Le joueur a quitté le serveur de jeu (retour, déconnexion) : il peut de nouveau chercher une partie. */
+    public void leftGame(UUID uid) { inGame.remove(uid); }
+    public boolean isInGame(UUID uid) { return inGame.contains(uid); }
 
     public boolean isInQueue(UUID uuid) { return queue.contains(uuid); }
     public int getQueueSize()           { return queue.size(); }
@@ -328,20 +353,37 @@ public class BungeeQueueManager {
             reserved.remove(uid);
         }
 
-        // Envoyer les données de chaque joueur
+        inGame.addAll(allPlayers);
+
+        // Données de chaque joueur, figées maintenant (rôles et groupe peuvent changer ensuite)
+        Map<UUID, String> playerData = new HashMap<>();
         for (UUID uid : allPlayers) {
             ProxiedPlayer p = ProxyServer.getInstance().getPlayer(uid);
-            if (p == null) continue;
             // Si c'est le fill, son rôle assigné est fillRole
-            String assignedRole = uid.equals(fillUUID) ? fillRole : null;
-            sendPlayerData(p, assignedRole);
+            if (p != null) playerData.put(uid, playerDataJson(p, uid.equals(fillUUID) ? fillRole : null));
         }
 
-        // Connecter après 2s puis envoyer GAME_READY après 6s (temps de connexion)
+        // Connecter après 2s ; les données partent une fois le joueur arrivé. Avant, elles étaient
+        // mises en attente sur le serveur : s'il était arrêté, elles arrivaient à la partie suivante.
         ProxyServer.getInstance().getScheduler().schedule(plugin, () -> {
             for (UUID uid : allPlayers) {
                 ProxiedPlayer p = ProxyServer.getInstance().getPlayer(uid);
-                if (p != null) p.connect(gameServerInfo);
+                if (p == null) { inGame.remove(uid); continue; }
+                if (p.getServer() != null && p.getServer().getInfo().equals(gameServerInfo)) {
+                    sendPluginMessage(gameServer, playerData.get(uid)); // déjà sur place
+                    continue;
+                }
+                p.connect(gameServerInfo, (ok, error) -> {
+                    if (Boolean.TRUE.equals(ok)) {
+                        if (playerData.get(uid) != null) sendPluginMessage(gameServer, playerData.get(uid));
+                        return;
+                    }
+                    inGame.remove(uid);
+                    plugin.getLogger().warning("[Queue] " + p.getName() + " n'a pas pu rejoindre " + gameServer
+                            + (error != null ? " : " + error.getMessage() : ""));
+                    p.sendMessage(new TextComponent(
+                            "§cLe serveur de jeu ne répond pas. Relance la recherche dans un instant."));
+                });
             }
         }, 2, TimeUnit.SECONDS);
 
@@ -372,6 +414,10 @@ public class BungeeQueueManager {
 
         // GAME_READY après 6s (2s connect + 4s chargement)
         ProxyServer.getInstance().getScheduler().schedule(plugin, () -> {
+            if (gameServerInfo.getPlayers().isEmpty()) { // personne n'a pu se connecter
+                plugin.getLogger().warning("[Queue] Partie annulée : aucun joueur sur " + gameServer);
+                return;
+            }
             String json = "{"
                     + "\"type\":\"GAME_READY\","
                     + "\"ranked\":" + isRanked + ","
@@ -620,7 +666,7 @@ public class BungeeQueueManager {
     // TRANSMISSION AU SERVEUR DE JEU
     // ══════════════════════════════════════════════════════════════════════
 
-    private void sendPlayerData(ProxiedPlayer player, String assignedRole) {
+    private String playerDataJson(ProxiedPlayer player, String assignedRole) {
         List<String> roles = getRolesFor(player.getUniqueId());
         String role = assignedRole != null ? assignedRole : String.join(",", roles);
         List<UUID> party = partyManager.getPartyMembers(player.getUniqueId());
@@ -636,7 +682,7 @@ public class BungeeQueueManager {
         sb.append(String.join(",", party.stream().map(UUID::toString).toList()));
         sb.append("\"}");
 
-        sendPluginMessage(gameServer, sb.toString());
+        return sb.toString();
     }
 
     /**
