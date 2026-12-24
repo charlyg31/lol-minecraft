@@ -70,7 +70,6 @@ public class MatchScoreboard {
     public void addDeath(Player p)  { get(p).deaths++; }
     public void addAssist(Player p) { get(p).assists++; }
     public void addCS(Player p)     { get(p).cs++; }
-    public void addGold(Player p, int amount) { get(p).gold += amount; }
     public void addDamageDealt(Player p, double dmg) { get(p).damageDealt += (long) dmg; }
     public void addDamageTaken(Player p, double dmg) { get(p).damageTaken += (long) dmg; }
     public void addHealing(Player p, double heal)    { get(p).healingDone += (long) heal; }
@@ -82,7 +81,8 @@ public class MatchScoreboard {
     // ══════════════════════════════════════════════════════════════
 
     /** Ajoute à {@code lines} l'entête et les statistiques de chaque joueur d'une équipe. */
-    private void appendTeamScores(List<Component> lines, Team team, fr.lolmc.team.TeamManager tm, Set<UUID> group) {
+    private void appendTeamScores(List<Component> lines, Team team, fr.lolmc.team.TeamManager tm, Set<UUID> group,
+                                  GameManager timeSrc) {
         // Entête équipe
         String teamName = team == Team.BLUE ? "§9═══ Équipe Bleue ═══" : "§c═══ Équipe Rouge ═══";
         lines.add(Component.text(teamName));
@@ -98,7 +98,7 @@ public class MatchScoreboard {
             var cm = LolPlugin.getInstance().getChampionManager();
             var scoreboardPlayer = Bukkit.getPlayer(id);
             String champName = (scoreboardPlayer != null && cm.hasChampion(scoreboardPlayer))
-                ? cm.getChampion(scoreboardPlayer).getDisplayName() : "?";
+                ? cm.getChampion(scoreboardPlayer).getDisplayName() : timeSrc.getSnapshotChampion(id); // déconnecté
             lines.add(Component.text(String.format(
                 "  %-8s %-8s %5d %5d %5d %5d %8d %8d",
                 ms.name.length() > 8 ? ms.name.substring(0,8) : ms.name,
@@ -120,6 +120,22 @@ public class MatchScoreboard {
         }
     }
 
+    /** Or gagné dans la partie (compté par GoldManager) : restait à 0 dans le récapitulatif et en base. */
+    private void syncGoldStats(Set<UUID> group) {
+        var goldManager = LolPlugin.getInstance().getGoldManager();
+        for (var entry : stats.entrySet()) {
+            if (group != null && !group.contains(entry.getKey())) continue;
+            entry.getValue().gold = goldManager.getEarned(entry.getKey());
+        }
+    }
+
+    /** Stats d'un joueur à l'instant présent (créées à zéro s'il n'a encore rien fait). */
+    public MatchStats getCurrent(Player p) {
+        MatchStats s = get(p);
+        s.gold = LolPlugin.getInstance().getGoldManager().getEarned(p.getUniqueId());
+        return s;
+    }
+
     /** Affiche le tableau de score à tous les joueurs et persiste en base. */
     public EndGameRecap.Summary showEndScreen(Team winner) {
         return showEndScreen(winner, null, null);
@@ -138,7 +154,15 @@ public class MatchScoreboard {
             group = new HashSet<>();
             for (Player gp : players) group.add(gp.getUniqueId());
         }
+        // Joueurs déconnectés à la fin : ils doivent aussi avoir leur défaite/victoire enregistrée
+        if (group != null && gm != null) group.addAll(gm.getParticipants());
+        // Un joueur qui n'a rien fait (absent, AFK) n'avait aucune fiche : sa partie n'était pas enregistrée
+        if (group != null) for (UUID id : group) stats.computeIfAbsent(id, u -> {
+            String name = Bukkit.getOfflinePlayer(u).getName();
+            return new MatchStats(u, name != null ? name : "?");
+        });
         syncHealingStats(group);
+        syncGoldStats(group);
         var feat = (gm != null && gm.getGameInstance() != null)
                 ? gm.getGameInstance().getFeatManager()
                 : LolPlugin.getInstance().getFeatManager();
@@ -157,9 +181,9 @@ public class MatchScoreboard {
             lines.add(Component.empty());
         }
 
-        appendTeamScores(lines, Team.BLUE, tm, group);
+        appendTeamScores(lines, Team.BLUE, tm, group, timeSrc);
         lines.add(Component.empty());
-        appendTeamScores(lines, Team.RED, tm, group);
+        appendTeamScores(lines, Team.RED, tm, group, timeSrc);
 
         Collection<? extends Player> audience = players != null ? players : Bukkit.getOnlinePlayers();
         for (Player p : audience) {
@@ -215,9 +239,10 @@ public class MatchScoreboard {
             mr.playedAt = now;
             mr.ranked  = isRanked(entry.getKey());
             mr.won     = winners.contains(entry.getKey());
-            var team   = mp != null ? tm.getTeam(mp) : null;
+            var team   = timeSrc.getParticipantTeam(entry.getKey());
+            if (team == null && mp != null) team = tm.getTeam(mp);
             mr.team    = team != null ? team.name() : "UNKNOWN";
-            mr.champion = (mp != null && cm.hasChampion(mp)) ? cm.getChampion(mp).getId() : "?";
+            mr.champion = (mp != null && cm.hasChampion(mp)) ? cm.getChampion(mp).getId() : timeSrc.getSnapshotChampion(entry.getKey());
             mr.kills   = s.kills;     mr.deaths       = s.deaths;
             mr.assists = s.assists;   mr.cs            = s.cs;
             mr.gold    = s.gold;      mr.damageDealt   = s.damageDealt;

@@ -41,21 +41,7 @@ public class ChatListener implements Listener {
         if (msg.startsWith("/a ") || msg.startsWith("/all ")) {
             e.setCancelled(true);
             String text = msg.startsWith("/a ") ? msg.substring(3) : msg.substring(5);
-            org.bukkit.Bukkit.getScheduler().runTask(LolPlugin.getInstance(), () -> {
-                String formatted = "§7[Tous] §f" + p.getName() + "§7: " + text;
-                // Uniquement les joueurs de la même partie (instance du joueur, sinon partie unique)
-                var inst = fr.lolmc.instance.InstanceHelper.instanceOf(p);
-                var im = LolPlugin.getInstance().getInstanceManager();
-                var component = net.kyori.adventure.text.Component.text(formatted);
-                if (inst != null) {
-                    for (Player online : inst.getOnlinePlayers()) online.sendMessage(component);
-                } else {
-                    for (Player online : fr.lolmc.util.WorldContext.getGamePlayers()) {
-                        if (im != null && im.getInstanceOf(online) != null) continue;
-                        online.sendMessage(component);
-                    }
-                }
-            });
+            org.bukkit.Bukkit.getScheduler().runTask(LolPlugin.getInstance(), () -> sendGlobalChat(p, text));
             return;
         }
 
@@ -71,6 +57,21 @@ public class ChatListener implements Listener {
                         tc.sendTeamChat(p, msg);
                 }
             });
+        }
+    }
+
+    /** Message à tous les joueurs de la même partie (instance du joueur, sinon partie unique). */
+    public static void sendGlobalChat(Player p, String text) {
+        var component = net.kyori.adventure.text.Component.text("§7[Tous] §f" + p.getName() + "§7: " + text);
+        var inst = fr.lolmc.instance.InstanceHelper.instanceOf(p);
+        if (inst != null) {
+            for (Player online : inst.getOnlinePlayers()) online.sendMessage(component);
+            return;
+        }
+        var im = LolPlugin.getInstance().getInstanceManager();
+        for (Player online : fr.lolmc.util.WorldContext.getGamePlayers()) {
+            if (im != null && im.getInstanceOf(online) != null) continue;
+            online.sendMessage(component);
         }
     }
 }

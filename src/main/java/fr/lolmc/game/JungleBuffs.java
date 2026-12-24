@@ -416,7 +416,7 @@ public final class JungleBuffs {
         var cm = LolPlugin.getInstance().getChampionManager();
         if (sh == null || !cm.hasChampion(p)) return;
         var s = cm.getChampion(p).getStats();
-        s.addShield(-Math.min(sh, s.getShield()));
+        s.addShield(-sh);
     }
 
     // ══════════════════════════════════════════════════════════════

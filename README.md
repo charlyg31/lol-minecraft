@@ -448,7 +448,7 @@ Avec `use-instances: true`, chaque match copie le monde template dans un monde i
 | `/spell <sort1> <sort2>` · `/lock` | Sorts d'invocateur, verrouiller la sélection |
 | `/runes` | Page de runes |
 | `/shop` | Boutique |
-| `/team <bleu\|rouge\|auto>` · `/t <message>` | Équipe, chat d'équipe |
+| `/team <bleu\|rouge\|auto>` · `/t <message>` · `/a <message>` | Équipe, chat d'équipe, chat de toute la partie |
 | `/recall` | Retour à la base |
 | `/ping <danger\|omw\|missing\|assist\|enemy>` | Ping d'équipe |
 | `/l <runes\|ping\|ff\|stats\|shop>` | Raccourcis en partie (`ff` = vote d'abandon) |

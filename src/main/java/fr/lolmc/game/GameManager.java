@@ -233,6 +233,8 @@ public class GameManager {
         // StructureDamageListener.endMatch, après l'écran de fin de partie)
         var matchmaking = LolPlugin.getInstance().getMatchmakingManager();
         if (matchmaking != null) matchmaking.retryQueue();
+        var roleQueue = LolPlugin.getInstance().getRoleQueueManager();
+        if (roleQueue != null) roleQueue.retryQueue();
     }
 
     /** Capture les joueurs présents (avec champion) comme participants de la partie. */
@@ -259,6 +261,22 @@ public class GameManager {
         if (timerBar != null) player.showBossBar(timerBar);
         var mm = LolPlugin.getInstance().getMinimapManager();
         if (mm != null) mm.giveMinimap(player);
+    }
+
+    /**
+     * Joueur déconnecté au moment du lancement : il reste participant et reçoit son champion en
+     * revenant (avant : exclu de la partie, son équipe jouait à 4 sans recours).
+     */
+    public void addOfflineParticipant(UUID id, fr.lolmc.team.TeamManager.Team team, fr.lolmc.game.PlayerSnapshot snapshot) {
+        participants.add(id);
+        if (team != null) participantTeam.put(id, team);
+        snapshots.put(id, snapshot);
+    }
+
+    /** Champion d'un participant déconnecté, « ? » s'il est inconnu. */
+    public String getSnapshotChampion(UUID id) {
+        var snap = snapshots.get(id);
+        return snap != null && snap.championId != null ? snap.championId : "?";
     }
 
     /** Ce joueur fait-il partie de la partie en cours ? (pour la reconnexion) */

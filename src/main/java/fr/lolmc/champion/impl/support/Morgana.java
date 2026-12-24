@@ -113,7 +113,8 @@ public final class Morgana extends BaseChampion {
             resourceCost = 80;}
         @Override public void cast(Player c,ChampionStats s,Player t){
             // Bouclier Noir : protège un allié (ou soi), absorbe les dégâts magiques + immunité CC tant qu'il tient
-            Player dest = (t!=null && LolPlugin.getInstance().getTeamManager().areAllies(c,t)) ? t : c; // allié visé, sinon soi
+            Player dest = (t!=null && LolPlugin.getInstance().getTeamManager().areAllies(c,t)
+                    && t.getLocation().distance(c.getLocation()) <= 8.65) ? t : c; // allié visé à 800 unités au plus (+ collision), sinon soi
             double[] shieldBase = {100,155,210,265,320}; // wiki
             double shield = shieldBase[getLevel()-1] + s.getFinalAP()*0.70;
             var cm = LolPlugin.getInstance().getChampionManager();

@@ -434,7 +434,9 @@ public final class InstanceManager {
      */
     public void snapshotTemplate(World world, java.util.function.Consumer<String> done) {
         if (world == null) { done.accept("❌ Monde template introuvable (non chargé)."); return; }
-        world.save();
+        // true : attend la fin de l'écriture sur disque. Sans ça, la copie démarrait pendant que Paper
+        // écrivait encore les régions : chunks mélangés dans le template (« Corrupt regionfile header »)
+        world.save(true);
         final Path src = world.getWorldFolder().toPath();
         final Path dst = pluginTemplateDir();
         Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
@@ -465,7 +467,12 @@ public final class InstanceManager {
                     + " ni le dossier « " + templateWorldName + " » à la racine du serveur"
                     + " (utilise /lola template save pour enregistrer le template)");
         }
-        copyTree(srcPath, new File(Bukkit.getWorldContainer(), dest).toPath());
+        // Paper 26+ ne migre un monde vers <monde principal>/dimensions/minecraft/<nom> que s'il contient
+        // level.dat. Un template enregistré par /lola template save n'en a pas (c'est un dossier de
+        // dimension) : copié à la racine, il était ignoré et Paper générait un monde neuf (joueurs dans
+        // le vide). On le copie donc directement à son emplacement définitif.
+        boolean legacy = Files.exists(srcPath.resolve("level.dat"));
+        copyTree(srcPath, legacy ? new File(Bukkit.getWorldContainer(), dest).toPath() : migratedDir(dest));
     }
 
     /** Copie récursive d'un monde (sans session.lock ni uid.dat). */
@@ -480,7 +487,9 @@ public final class InstanceManager {
             @Override
             public @NotNull FileVisitResult visitFile(@NotNull Path file, @NotNull BasicFileAttributes attrs) throws IOException {
                 String name = file.getFileName().toString();
-                if (name.equals("session.lock") || name.equals("uid.dat") || name.equals("uid.dat.old"))
+                if (name.equals("session.lock") || name.equals("uid.dat") || name.equals("uid.dat.old")
+                        // Paper 26+ : UUID du monde (remplace uid.dat). Copié, deux parties auraient le même.
+                        || (name.equals("metadata.dat") && file.getParent().endsWith(Path.of("data", "paper"))))
                     return FileVisitResult.CONTINUE;
                 Files.copy(file, destPath.resolve(srcPath.relativize(file)),
                         StandardCopyOption.REPLACE_EXISTING);

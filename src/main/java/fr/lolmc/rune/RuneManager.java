@@ -377,8 +377,18 @@ public class RuneManager {
         }
         double bonusAD = champ.getStats().getBonusAD() - runeAD;
         double bonusAP = champ.getStats().getBonusAP() - runeAP;
-        boolean useAP = bonusAP != bonusAD ? bonusAP > bonusAD : AP_DEFAULT.contains(champ.getId());
+        boolean useAP = prefersAP(champ, bonusAD, bonusAP);
         if (useAP) put(want, key, Stat.AP, ap); else put(want, key, Stat.AD, ad);
+    }
+
+    /**
+     * Plus d'AP bonus que d'AD bonus ? À égalité, type par défaut du champion. La marge absorbe les
+     * restes d'arrondi des bonus ajoutés puis retirés (avant : un reste de 0.000001 suffisait à
+     * donner de l'AP à Garen ou Yasuo).
+     */
+    private static boolean prefersAP(BaseChampion champ, double bonusAD, double bonusAP) {
+        if (Math.abs(bonusAP - bonusAD) < 0.01) return AP_DEFAULT.contains(champ.getId());
+        return bonusAP > bonusAD;
     }
 
     private double appliedValue(UUID id, String key, Stat stat) {
@@ -460,7 +470,7 @@ public class RuneManager {
     /** Type adaptatif des dégâts d'une rune (physique si plus d'AD bonus que d'AP). */
     private static DamageUtil.Type adaptiveType(BaseChampion champ) {
         var s = champ.getStats();
-        boolean ap = s.getBonusAP() != s.getBonusAD() ? s.getBonusAP() > s.getBonusAD() : AP_DEFAULT.contains(champ.getId());
+        boolean ap = prefersAP(champ, s.getBonusAD(), s.getBonusAP());
         return ap ? DamageUtil.Type.MAGICAL : DamageUtil.Type.PHYSICAL;
     }
 
@@ -473,7 +483,7 @@ public class RuneManager {
         ts.addShield(amt);
         org.bukkit.Bukkit.getScheduler().runTaskLater(LolPlugin.getInstance(), () -> {
             if (cm.getChampion(target) != null && cm.getChampion(target).getStats() == ts)
-                ts.addShield(-Math.min(amt, ts.getShield() - ts.getMagicShield()));
+                ts.addShield(-amt);
         }, ticks);
     }
 
@@ -1363,13 +1373,22 @@ public class RuneManager {
 
     /** Planifie l'expiration des charges de Conquérant / Tempo mortel après {@code ms} sans coup. */
     private void scheduleStackDecay(Player attacker, long ms) {
+        Long proc = keystoneLastProc.get(attacker.getUniqueId());
+        if (proc != null) scheduleStackDecay(attacker, proc, ms, ms);
+    }
+
+    private void scheduleStackDecay(Player attacker, long proc, long ms, long wait) {
         final UUID id = attacker.getUniqueId();
         org.bukkit.Bukkit.getScheduler().runTaskLater(LolPlugin.getInstance(), () -> {
             Long last = keystoneLastProc.get(id);
-            if (last == null || System.currentTimeMillis() - last < ms - 50) return; // rafraîchi entre-temps
+            if (last == null || last != proc) return; // rafraîchi entre-temps : l'autre tâche s'en charge
+            // Un serveur qui rattrape un retard enchaîne les ticks plus vite que 50 ms : la tâche arrive
+            // alors trop tôt. Avant, elle abandonnait et les charges restaient jusqu'au prochain combat.
+            long left = ms - (System.currentTimeMillis() - last);
+            if (left > 0) { scheduleStackDecay(attacker, proc, ms, left); return; }
             keystoneStacks.put(id, 0);
             refresh(attacker);
-        }, ms / 50L + 1L);
+        }, wait / 50L + 1L);
     }
 
     /**

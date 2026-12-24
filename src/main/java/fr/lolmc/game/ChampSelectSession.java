@@ -35,6 +35,9 @@ public class ChampSelectSession {
     private final Map<UUID, String[]> chosenSpells = new HashMap<>(); // [spell1, spell2]
     private final Set<UUID> locked = new HashSet<>(); // joueurs ayant verrouillé
 
+    // Équipes au début de la sélection (un joueur déconnecté est retiré du TeamManager)
+    private final Map<UUID, fr.lolmc.team.TeamManager.Team> startTeams = new HashMap<>();
+
     private int timeLeft = 0;
     private BossBar selectBar;
     private BukkitRunnable timerTask;
@@ -72,6 +75,12 @@ public class ChampSelectSession {
     public void startSelection(Collection<UUID> players, boolean ranked) {
         this.ranked = ranked;
         prepareTeamsAndPlace(players);
+        startTeams.clear();
+        for (UUID id : players) {
+            Player p = Bukkit.getPlayer(id);
+            var team = p != null ? LolPlugin.getInstance().getTeamManager().getTeam(p) : null;
+            if (team != null) startTeams.put(id, team);
+        }
         this.bannedChampions.clear();
         if (ranked) {
             startBanPhaseInternal(players);
@@ -463,7 +472,8 @@ public class ChampSelectSession {
 
     private fr.lolmc.team.TeamManager.Team teamOf(UUID id) {
         Player p = Bukkit.getPlayer(id);
-        return p != null ? LolPlugin.getInstance().getTeamManager().getTeam(p) : null;
+        var team = p != null ? LolPlugin.getInstance().getTeamManager().getTeam(p) : null;
+        return team != null ? team : startTeams.get(id); // déconnecté : équipe du début
     }
 
     private List<UUID> teamList(fr.lolmc.team.TeamManager.Team team) {
@@ -633,6 +643,10 @@ public class ChampSelectSession {
                     + " | Skin: " + skinId + " | Sorts: " + spells[0] + " + " + spells[1] + "!", NamedTextColor.GOLD));
         }
 
+        // Joueurs déconnectés au lancement : ils gardent leur place et leur champion
+        List<UUID> absent = new ArrayList<>();
+        for (UUID id : participants) if (Bukkit.getPlayer(id) == null) absent.add(id);
+
         // Lancer la partie physique : si les joueurs appartiennent à une GameInstance isolée
         // (mode multi-instances), démarrer CETTE instance plutôt que les managers globaux —
         // sinon (mode partie unique, le défaut) garder le chemin global existant.
@@ -652,6 +666,15 @@ public class ChampSelectSession {
             plugin.getMinionManager().startWaves();
             LolPlugin.getInstance().getJungleManager().startJungle();
         }
+        var startedGame = instance != null ? instance.getGameManager() : LolPlugin.getInstance().getGameManager();
+        for (UUID id : absent) {
+            var team = startTeams.get(id);
+            if (team != null) LolPlugin.getInstance().getTeamManager().setTeam(id, team);
+            String[] spells = getChosenSpells(id);
+            startedGame.addOfflineParticipant(id, team,
+                    new PlayerSnapshot(id, finalChamp.getOrDefault(id, "garen"), spells[0], spells[1]));
+            rm.setPage(id, chosenRunes.getOrDefault(id, RunePage.defaultPage()));
+        }
 
         phase = Phase.IDLE;
         LolPlugin.getInstance().getChampSelectManager().sessionEnded(this, participants);
@@ -669,6 +692,28 @@ public class ChampSelectSession {
             }
         }
         participants.clear();
+    }
+
+    /**
+     * Retour d'un joueur déconnecté pendant la sélection : il retrouve son équipe, sa base et le menu.
+     */
+    public void onRejoin(Player p) {
+        UUID id = p.getUniqueId();
+        var plugin = LolPlugin.getInstance();
+        var team = startTeams.get(id);
+        if (team != null) {
+            plugin.getTeamManager().setTeam(p, team);
+            var im = plugin.getInstanceManager();
+            var inst = im != null ? im.getInstanceOf(id) : null;
+            var spawn = (inst != null ? inst.getMapManager() : plugin.getMapManager()).getBaseSpawn(team);
+            if (spawn != null) p.teleport(spawn);
+        }
+        plugin.getMinimapManager().giveMinimap(p);
+        if (selectBar != null) p.showBossBar(selectBar);
+        p.sendMessage(Component.text("🔄 Reconnecté à la sélection des champions.", NamedTextColor.GREEN));
+        if (!locked.contains(id)) Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            if (p.isOnline() && phase == Phase.SELECTING) plugin.getChampSelectGUI().openChampionMenu(p);
+        }, 20L);
     }
 
     public Phase getPhase() { return phase; }

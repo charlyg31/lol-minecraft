@@ -117,6 +117,8 @@ public final class BaseManager {
 
                 var displays = recallDisplays.computeIfAbsent(player.getUniqueId(),
                         k -> initRecallDisplays(player));
+                // Rappel dans un buisson ou hors de vue : invisible et inaudible pour les ennemis (LoL)
+                fr.lolmc.util.VisualEffectUtil.followVisibility(player, displays);
 
                 // Cercle au sol qui tourne (2 anneaux inversés) : displays[0..23]
                 double radius = 1.6;
@@ -151,7 +153,7 @@ public final class BaseManager {
                         Math.cos(spiralAngle) * 0.8, spiralY, Math.sin(spiralAngle) * 0.8));
                 // Son de charge toutes les secondes
                 if (ticks % 20 == 0) {
-                    player.getWorld().playSound(center, Sound.BLOCK_BEACON_AMBIENT, 0.6f,
+                    fr.lolmc.util.VisualEffectUtil.soundOf(player, center, Sound.BLOCK_BEACON_AMBIENT, 0.6f,
                         1.0f + (float) progress * 0.5f);
                 }
 
@@ -185,9 +187,9 @@ public final class BaseManager {
         }
         // Explosion de départ au moment de la téléportation
         Location departLoc = player.getLocation();
-        fr.lolmc.util.VisualEffectUtil.impactBurst(departLoc.getWorld(),
-                departLoc.clone().add(0, 1, 0), Material.LIGHT_BLUE_STAINED_GLASS, 0.4f, 0.6, 10, 8L);
-        departLoc.getWorld().playSound(departLoc, Sound.BLOCK_BEACON_DEACTIVATE, 1f, 1.4f);
+        fr.lolmc.util.VisualEffectUtil.asEffectOf(player, () -> fr.lolmc.util.VisualEffectUtil.impactBurst(
+                departLoc.getWorld(), departLoc.clone().add(0, 1, 0), Material.LIGHT_BLUE_STAINED_GLASS, 0.4f, 0.6, 10, 8L));
+        fr.lolmc.util.VisualEffectUtil.soundOf(player, departLoc, Sound.BLOCK_BEACON_DEACTIVATE, 1f, 1.4f);
 
         player.teleport(spawn);
         // Effet d'arrivée
@@ -209,8 +211,8 @@ public final class BaseManager {
 
     /**
      * Crée les 32 BlockDisplay de l'animation de recall (12 anneau ext,
-     * 12 anneau int, 7 segments de pilier, 1 spirale). Visibles par tous
-     * les joueurs proches (recall = effet public en LoL).
+     * 12 anneau int, 7 segments de pilier, 1 spirale). Visibles par les
+     * joueurs qui voient le champion (cachés avec lui dans un buisson).
      */
     private java.util.List<org.bukkit.entity.BlockDisplay> initRecallDisplays(Player player) {
         var list = new java.util.ArrayList<org.bukkit.entity.BlockDisplay>(32);

@@ -237,6 +237,15 @@ public abstract class BaseAbility {
         startCooldown(player, getCurrentCooldown(null));
     }
 
+    /** Sort immédiatement disponible : recharge, charges et délai entre deux charges remis à zéro. */
+    public void resetCooldown(Player player) {
+        UUID id = player.getUniqueId();
+        cooldownEnds.remove(id);
+        charges.remove(id);
+        nextChargeAt.remove(id);
+        lockoutUntil.remove(id);
+    }
+
     /**
      * Réduit le cooldown actif de ce sort pour ce joueur d'un nombre de
      * secondes donné (jamais sous le temps présent). Sans effet si le sort
@@ -283,12 +292,7 @@ public abstract class BaseAbility {
     /** Centre de la zone d'effet visée par ce joueur (ou null si aoeRadius == 0). */
     public Location getAoeTargetFor(Player player) {
         if (aoeRadius <= 0) return null;
-        Location eye = player.getEyeLocation();
-        org.bukkit.block.Block tb = player.getTargetBlockExact((int) Math.min(range, 64));
-        Location target = tb != null ? tb.getLocation() : null;
-        if (target == null)
-            target = eye.clone().add(player.getLocation().getDirection().multiply(range));
-        return target;
+        return fr.lolmc.util.TargetingUtil.getAimedGroundLocation(player, Math.min(range, 64));
     }
 
     // ─── Téléportation sécurisée (s'arrête avant les murs) ───────

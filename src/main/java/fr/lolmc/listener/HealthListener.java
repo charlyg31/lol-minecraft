@@ -150,6 +150,8 @@ public class HealthListener implements Listener {
                 var tm = plugin.getTeamManager();
                 java.util.UUID id = p.getUniqueId();
 
+                if (plugin.getChampSelectManager().rejoinSelection(p)) return;
+
                 boolean canRejoin = gm.isRunning() && gm.isParticipant(id);
                 if (canRejoin) {
                     var team = gm.getParticipantTeam(id);
@@ -165,6 +167,11 @@ public class HealthListener implements Listener {
                     }, 2L);
                     if (snap != null) {
                         snap.restore(p);
+                        // Déconnecté avant le lancement (ou monde changé entre-temps) : retour dans la partie
+                        var base = team != null ? (rejoinInst != null ? rejoinInst.getMapManager()
+                                : plugin.getMapManager()).getBaseSpawn(team) : null;
+                        if (base != null && !base.getWorld().equals(p.getWorld())) p.teleport(base);
+                        plugin.getMinimapManager().giveMinimap(p);
                         p.sendMessage(net.kyori.adventure.text.Component.text(
                                 "✔ Reconnexion — Ton état de partie a été restauré !", net.kyori.adventure.text.format.NamedTextColor.GREEN));
                     } else if (cm.hasChampion(p)) {

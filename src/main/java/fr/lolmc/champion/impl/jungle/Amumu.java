@@ -130,8 +130,8 @@ public final class Amumu extends BaseChampion implements fr.lolmc.champion.base.
                         double dmg=5+TargetingUtil.getRealMaxHealth(__t)*pct;
                         TargetingUtil.dealDamage(c, __t, dmg, TargetingUtil.DmgType.MAGICAL);
                     }
-                    fr.lolmc.util.VisualEffectUtil.groundRing(c.getWorld(),
-                            c.getLocation().add(0,1,0), 2.0, Material.GRAY_STAINED_GLASS, 14, 0.3f, 0.1f, 6L);
+                    fr.lolmc.util.VisualEffectUtil.asEffectOf(c, () -> fr.lolmc.util.VisualEffectUtil.groundRing(c.getWorld(),
+                            c.getLocation().add(0,1,0), 2.0, Material.GRAY_STAINED_GLASS, 14, 0.3f, 0.1f, 6L));
                     ticks++;
                 }
             }.runTaskTimer(LolPlugin.getInstance(),0L,10L));

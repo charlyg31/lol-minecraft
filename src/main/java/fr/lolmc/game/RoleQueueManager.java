@@ -101,8 +101,14 @@ public class RoleQueueManager {
     // COMPOSITION DES ÉQUIPES PAR RÔLES
     // ══════════════════════════════════════════════════════════════
 
+    /** Relance la formation d'une partie (fin de partie ou de création d'instance). */
+    public void retryQueue() { tryFormGame(); }
+
     private void tryFormGame() {
         if (inQueue.size() < PLAYERS_PER_GAME) return;
+        // Partie unique déjà prise (ou instance en création) : on garde la file, relancée ensuite
+        var matchmaking = LolPlugin.getInstance().getMatchmakingManager();
+        if (matchmaking.isBusy()) return;
 
         // Prendre les 10 premiers en file
         List<UUID> pool = new ArrayList<>(inQueue);
@@ -141,7 +147,13 @@ public class RoleQueueManager {
         }
 
         // Démarrer la phase de sélection avec ces joueurs
-        LolPlugin.getInstance().getChampSelectManager().startSelection(pool);
+        // (par le matchmaking : crée une instance si world.use-instances, au lieu de jouer dans le template)
+        List<UUID> blue = new ArrayList<>(), red = new ArrayList<>();
+        for (UUID id : pool) {
+            Player p = Bukkit.getPlayer(id);
+            (p != null && tm.getTeam(p) == fr.lolmc.team.TeamManager.Team.RED ? red : blue).add(id);
+        }
+        matchmaking.launchMatch(blue, red);
     }
 
     /**

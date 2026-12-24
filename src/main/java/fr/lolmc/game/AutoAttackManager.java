@@ -246,7 +246,8 @@ public class AutoAttackManager {
                     UUID lockedId = lockedTargets.get(viewer.getUniqueId());
                     if (lockedId != null && Bukkit.getEntity(lockedId)
                             instanceof LivingEntity le && !le.isDead()
-                            && le.getWorld().equals(viewer.getWorld())) {
+                            && le.getWorld().equals(viewer.getWorld())
+                            && viewer.canSee(le)) { // caché : l'anneau trahissait sa position
                         locked = le;
                         drawTargetRing(viewer, le, Color.fromRGB(60, 220, 90), phase);
                         stillValid1 = le.getUniqueId();

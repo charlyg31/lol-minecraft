@@ -325,7 +325,7 @@ public class SummonerSpellManager {
         }
     }
 
-    /** Crée le BlockDisplay public (visible par tous) de canalisation de TP. */
+    /** Crée le BlockDisplay (visible par ceux qui voient le lanceur) de canalisation de TP. */
     private org.bukkit.entity.BlockDisplay spawnChannelBlock(Location loc) {
         return loc.getWorld().spawn(loc, org.bukkit.entity.BlockDisplay.class, disp -> {
             disp.setBlock(Material.PURPLE_STAINED_GLASS.createBlockData());
@@ -377,6 +377,8 @@ public class SummonerSpellManager {
                 var loc = caster.getLocation();
                 var display = channelDisplays.computeIfAbsent(caster.getUniqueId(),
                         k -> spawnChannelBlock(loc));
+                // Canalisation dans un buisson ou hors de vue : cachée aux ennemis
+                fr.lolmc.util.VisualEffectUtil.followVisibility(caster, java.util.List.of(display));
                 display.teleport(loc.clone().add(Math.cos(angle) * 1.2, 0.1 + progress * 2.0, Math.sin(angle) * 1.2));
                 ticks += 2;
             }

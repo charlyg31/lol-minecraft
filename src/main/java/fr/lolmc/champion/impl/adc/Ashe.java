@@ -161,7 +161,7 @@ public final class Ashe extends BaseChampion {
             // Wiki / données du jeu : le faucon vole jusqu'au point visé (portée globale) à 1400
             // unités/s, révèle son trajet, puis la zone d'arrivée (rayon 1000) pendant 5 s
             org.bukkit.Location start = c.getEyeLocation();
-            org.bukkit.Location goal = TargetingUtil.getAimedGroundLocation(c, 250.0);
+            org.bukkit.Location goal = TargetingUtil.getAimedGroundLocation(c, 250.0, false);
             org.bukkit.util.Vector dir0 = goal.toVector().subtract(start.toVector());
             if (dir0.lengthSquared() < 1e-6) dir0 = start.getDirection();
             int maxSteps = (int) Math.max(1, Math.ceil(dir0.length() / 0.7)); // 0.7 bloc/tick = 1400 unités/s

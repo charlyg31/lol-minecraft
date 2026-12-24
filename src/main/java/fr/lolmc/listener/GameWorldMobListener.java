@@ -51,6 +51,12 @@ public class GameWorldMobListener implements Listener {
             e.setCancelled(true);
     }
 
+    /** Les icônes de la hotbar débloquaient des progrès vanilla, annoncés à TOUT le serveur en pleine partie. */
+    @EventHandler
+    public void onAdvancement(org.bukkit.event.player.PlayerAdvancementDoneEvent e) {
+        if (WorldContext.isGameWorld(e.getPlayer().getWorld())) e.message(null);
+    }
+
     @EventHandler
     public void onEntitiesLoad(EntitiesLoadEvent e) {
         if (!WorldContext.isGameWorld(e.getWorld())) return;

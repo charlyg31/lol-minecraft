@@ -147,7 +147,7 @@ public final class Veigar extends BaseChampion implements fr.lolmc.champion.base
                 new double[]{20,18.5,17,15.5,14},0,4,DamageType.TRUE);
             resourceCost = 70; resourceCosts = new double[]{70,75,80,85,90};}
         @Override public void cast(Player c,ChampionStats s,Player t){
-            Location center=TargetingUtil.getAimedGroundLocation(c, 7.0);
+            Location center=TargetingUtil.getAimedGroundLocation(c, 7.0, false);
             final Location fcenter=center.clone();
             // Stun selon le rang : 1.5/1.75/2/2.25/2.5s
             double[] stunSec={1.5,1.75,2.0,2.25,2.5};

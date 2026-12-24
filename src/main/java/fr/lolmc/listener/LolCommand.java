@@ -82,7 +82,7 @@ public class LolCommand implements CommandExecutor, TabCompleter, Listener {
                 case "stats" -> {
                     if (!inGame) { player.sendMessage(Component.text("❌ Disponible uniquement en partie.", NamedTextColor.RED)); break; }
                     var msb = LolPlugin.getInstance().getMatchScoreboard();
-                    var st = msb != null ? msb.getStats().get(player.getUniqueId()) : null;
+                    var st = msb != null ? msb.getCurrent(player) : null;
                     if (st == null) {
                         player.sendMessage(Component.text("Aucune stat disponible.", NamedTextColor.GRAY));
                     } else {
@@ -1085,18 +1085,8 @@ private void handleSolo(Player player, String[] args) {
         var cm = LolPlugin.getInstance().getChampionManager();
         if (!cm.hasChampion(target)) { player.sendMessage(Component.text("§cPas de champion", NamedTextColor.RED)); return; }
         var champ = cm.getChampion(target);
-        // Réinitialiser tous les cooldowns en triggerant avec dynamicCooldown=0
-        for (var ab : champ.getAbilities()) {
-            if (ab != null) {
-                ab.setDynamicCooldown(0.001);
-                ab.triggerCooldown(target);
-                // Remettre à -1 (utilise baseCooldown) au tick suivant
-                final var finalAb = ab;
-                new org.bukkit.scheduler.BukkitRunnable() {
-                    @Override public void run() { finalAb.setDynamicCooldown(-1); }
-                }.runTaskLater(LolPlugin.getInstance(), 1L);
-            }
-        }
+        // (avant : les sorts à charges — Bandage d'Amumu, Faucon d'Ashe — perdaient une charge)
+        for (var ab : champ.getAbilities()) if (ab != null) ab.resetCooldown(target);
         // Reset Flash
         LolPlugin.getInstance().getFlashManager().resetCooldown(target);
         player.sendMessage(Component.text("✔ Cooldowns réinitialisés pour " + target.getName(), NamedTextColor.GREEN));

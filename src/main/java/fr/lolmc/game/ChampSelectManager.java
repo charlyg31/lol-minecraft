@@ -94,6 +94,14 @@ public class ChampSelectManager {
         return best;
     }
 
+    /** Joueur revenu pendant sa sélection : le replace dedans. Faux s'il n'est dans aucune sélection. */
+    public boolean rejoinSelection(Player player) {
+        ChampSelectSession s = sessions.get(player.getUniqueId());
+        if (s == null || !s.isSelecting() || !s.isParticipant(player.getUniqueId())) return false;
+        s.onRejoin(player);
+        return true;
+    }
+
     /** Annule toutes les sélections en cours. */
     public void cancel() {
         for (ChampSelectSession s : new HashSet<>(sessions.values())) s.cancel();

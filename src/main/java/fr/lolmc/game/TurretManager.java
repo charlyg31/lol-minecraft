@@ -64,8 +64,13 @@ public class TurretManager {
     /** PV restants (en part des PV max) sous lesquels chaque plaque tombe. */
     private static final double[] PLATE_THRESHOLDS = {0.90, 0.75, 0.55, 0.30, 0.0};
     private long gameStartMs = 0;
+    /** Partie finie : les tourelles ne tirent plus pendant les 30 s avant le retour au lobby. */
+    private boolean matchEnded = false;
+    public void setMatchEnded() { matchEnded = true; }
+
     /** Début de partie : remet toutes les plaques et les états des tourelles. */
     public void setGameStart() {
+        matchEnded = false;
         gameStartMs = System.currentTimeMillis();
         platingLeft.clear(); target.clear(); warmup.clear(); lastChampionHit.clear();
         bulwark.clear(); destroyedAt.clear(); overgrowthSince.clear(); overgrowthNext.clear();
@@ -542,6 +547,7 @@ public class TurretManager {
         if (turretTask != null) turretTask.cancel();
         turretTask = new BukkitRunnable() {
             @Override public void run() {
+                if (matchEnded) return;
                 for (GameStructure turret : mapManager.getStructures()) {
                     // Inhibiteurs (15 PV/s) et Nexus (20 PV/s) régénèrent jusqu'au maximum (wiki)
                     if ((turret.getType() == Type.INHIBITOR || turret.getType() == Type.NEXUS_BASE)

@@ -119,8 +119,10 @@ public class MatchmakingManager {
      * Vrai si un match est en cours de lancement, en sélection ou en jeu : on n'en lance pas un second
      * dans le même monde (les joueurs restent en file, relancés à la fin du match en cours).
      */
-    private boolean isBusy() {
+    public boolean isBusy() {
         var plugin = LolPlugin.getInstance();
+        // Mode instances : chaque match a son monde et sa sélection, seul un lancement en cours bloque
+        if (plugin.getConfig().getBoolean("world.use-instances", false)) return launching;
         var gm = plugin.getGameManager();
         var csm = plugin.getChampSelectManager();
         boolean running = gm != null && gm.isGameRunning();
@@ -175,6 +177,9 @@ public class MatchmakingManager {
         // Relancer au cas où il resterait assez de monde pour une 2e partie
         if (countInQueue() >= TOTAL_PLAYERS) tryStartMatch();
     }
+
+    /** Lance un match déjà composé (file par rôles). */
+    public void launchMatch(List<UUID> blue, List<UUID> red) { startMatch(blue, red); }
 
     /** Résultat du matchmaking : les groupes de chaque équipe. */
     private static class Result {
@@ -334,6 +339,8 @@ public class MatchmakingManager {
         everyone.addAll(red);
         launching = false; // la suite est pilotée par ChampSelectManager (phase != IDLE)
         LolPlugin.getInstance().getChampSelectManager().startSelection(everyone, false);
+        retryQueue(); // les joueurs restés en file peuvent former le match suivant (mode instances)
+        LolPlugin.getInstance().getRoleQueueManager().retryQueue();
     }
 
     /** Renvoie un joueur à sa position d'avant la partie (appelé à la fin). */

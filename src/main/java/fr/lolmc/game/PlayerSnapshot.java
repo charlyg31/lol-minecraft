@@ -24,6 +24,8 @@ public class PlayerSnapshot {
     public final List<String> itemIds;
     public final String spell1;
     public final String spell2;
+    /** Joueur qui n'a encore jamais joué cette partie (déconnecté au lancement). */
+    private final boolean fresh;
 
     public PlayerSnapshot(Player player) {
         this.uuid = player.getUniqueId();
@@ -52,6 +54,24 @@ public class PlayerSnapshot {
         var spells = ssm.getSpells(player);
         this.spell1 = spells != null && spells.length > 0 ? spells[0].name() : "FLASH";
         this.spell2 = spells != null && spells.length > 1 ? spells[1].name() : "FLASH"; // FLASH = aucun sort supplémentaire
+        this.fresh = false;
+    }
+
+    /** Départ de partie pour un joueur déconnecté au lancement : champion niveau 1, 500 PO, relique. */
+    public PlayerSnapshot(UUID uuid, String championId, String spell1, String spell2) {
+        this.uuid = uuid;
+        this.championId = championId;
+        this.currentHP = Double.MAX_VALUE;       // plafonné aux PV max
+        this.currentResource = Double.MAX_VALUE; // plafonné à la ressource max
+        this.level = 1;
+        this.abilityRanks = new int[5];
+        this.currentXP = 0;
+        this.skillPoints = 1;
+        this.gold = 500;
+        this.itemIds = new ArrayList<>();
+        this.spell1 = spell1;
+        this.spell2 = spell2;
+        this.fresh = true;
     }
 
     /** Restaure l'état du joueur après reconnexion. */
@@ -92,6 +112,16 @@ public class PlayerSnapshot {
 
         // Sorts
         LolPlugin.getInstance().getSummonerSpellManager().setSpells(player, spell1, spell2);
+
+        if (fresh) {
+            LolPlugin.getInstance().getGoldManager().initPlayer(uuid);
+            var hotbar = LolPlugin.getInstance().getHotbarManager();
+            hotbar.cleanup(uuid);
+            hotbar.addConsumable(player, "stealth_ward");
+            var consumables = LolPlugin.getInstance().getConsumableManager();
+            if (consumables != null) consumables.giveTrinket(player, "stealth_ward");
+            LolPlugin.getInstance().getRuneManager().applyRuneStats(player);
+        }
 
         // Hotbar
         LolPlugin.getInstance().getHotbarManager().initPlayer(player, champ);

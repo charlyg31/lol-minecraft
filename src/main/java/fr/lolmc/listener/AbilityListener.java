@@ -435,7 +435,9 @@ public class AbilityListener implements Listener {
         double closestDist = Double.MAX_VALUE;
         for (Player other : caster.getWorld().getPlayers()) {
             if (other.equals(caster)) continue;
-            var toTarget = other.getLocation().toVector().subtract(eye.toVector());
+            if (other.getGameMode() == org.bukkit.GameMode.SPECTATOR || !caster.canSee(other)) continue; // mort ou caché
+            // Angle vers le milieu du corps (avant : vers les pieds, donc jamais détecté de près)
+            var toTarget = other.getLocation().add(0, 1, 0).toVector().subtract(eye.toVector());
             double dist = toTarget.length();
             if (dist > 30) continue;
             // Angle entre le regard et la cible

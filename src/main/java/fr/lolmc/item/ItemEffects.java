@@ -135,8 +135,8 @@ public final class ItemEffects {
         later(ticks, () -> {
             BaseChampion c2 = champ(p);
             if (c2 == null) return;
-            if (magicOnly) c2.getStats().addMagicShield(-Math.min(amt, c2.getStats().getMagicShield()));
-            else c2.getStats().addShield(-Math.min(amt, c2.getStats().getShield() - c2.getStats().getMagicShield()));
+            if (magicOnly) c2.getStats().addMagicShield(-amt);
+            else c2.getStats().addShield(-amt);
         });
     }
 

@@ -104,7 +104,6 @@ public final class Annie extends BaseChampion implements fr.lolmc.champion.base.
 
     // ── État statique ─────────────────────────────────────────────
     private static final Map<UUID, org.bukkit.entity.PolarBear> activeTibbers  = new java.util.concurrent.ConcurrentHashMap<>();
-    private static final Map<UUID, Long>    rCooldowns  = new java.util.concurrent.ConcurrentHashMap<>();
     private static final Map<UUID, Integer> pyroStacks  = new java.util.concurrent.ConcurrentHashMap<>();
     // Enrage : UUID de Tibbers → timestamp fin enrage
     private static final Map<UUID, Long>    enrageUntil = new java.util.concurrent.ConcurrentHashMap<>();
@@ -153,12 +152,12 @@ public final class Annie extends BaseChampion implements fr.lolmc.champion.base.
         var t = activeTibbers.remove(id);
         if (t != null && t.isValid()) t.remove();
         pyroStacks.remove(id);
-        rCooldowns.remove(id);
+
     }
 
     public void resetAllState() {
         activeTibbers.values().forEach(t -> { if (t != null && t.isValid()) t.remove(); });
-        activeTibbers.clear(); pyroStacks.clear(); rCooldowns.clear(); enrageUntil.clear();
+        activeTibbers.clear(); pyroStacks.clear(); enrageUntil.clear();
     }
 
     // ── Bouclier en Fusion : renvoi de dégâts (wiki 25-65 +40 % AP) aux attaquants ──
@@ -320,7 +319,8 @@ public final class Annie extends BaseChampion implements fr.lolmc.champion.base.
                 new double[]{10,10,10,10,10},0,0,DamageType.MAGICAL);
             resourceCost = 60; resourceCosts = new double[]{60,65,70,75,80};}
         @Override public void cast(Player c,ChampionStats s,Player t){
-            Player dest = (t!=null && LolPlugin.getInstance().getTeamManager().areAllies(c,t)) ? t : c; // allié visé, sinon soi
+            Player dest = (t!=null && LolPlugin.getInstance().getTeamManager().areAllies(c,t)
+                    && t.getLocation().distance(c.getLocation()) <= 8.65) ? t : c; // allié visé à 800 unités au plus (+ collision), sinon soi
             double[] shieldBase={60,95,130,165,200};
             double shield=shieldBase[getLevel()-1]+s.getFinalAP()*0.40;
             var cm=LolPlugin.getInstance().getChampionManager();
@@ -347,13 +347,14 @@ public final class Annie extends BaseChampion implements fr.lolmc.champion.base.
     // ── R : Invocation de Tibbers ─────────────────────────────────
     static class R extends BaseAbility {
         R(){super("r_annie","Invocation de Tibbers",Material.NETHERITE_BLOCK,AbilitySlot.R,
-                new double[]{0,0,0},20,3,DamageType.MAGICAL);
+                new double[]{130,115,100},20,3,DamageType.MAGICAL); // wiki
             resourceCost = 100;}
 
         @Override public void cast(Player c, ChampionStats s, Player t){
             UUID uuid = c.getUniqueId();
-            long now = System.currentTimeMillis();
-            double[] realCDs = {130,115,100}; // wiki
+            // La recharge démarre quand Tibbers disparaît. Avant, elle était comptée à part : invisible
+            // dans la barre, sans hâte, et relancer pendant la recharge dépensait 100 de mana pour rien.
+            deferCooldown();
             int r = Math.min(getLevel()-1,2);
             R thisAbility = this;
 
@@ -362,13 +363,6 @@ public final class Annie extends BaseChampion implements fr.lolmc.champion.base.
                 org.bukkit.entity.PolarBear tib = activeTibbers.get(uuid);
                 if (tib != null && tib.isValid()) { tibbersControlCast.add(uuid); onTibbersControl(c, tib); return; }
                 activeTibbers.remove(uuid);
-            }
-
-            // ── Cooldown ──
-            if (rCooldowns.containsKey(uuid) && rCooldowns.get(uuid) > now) {
-                long rem = (rCooldowns.get(uuid)-now)/1000;
-                c.sendActionBar(Component.text("⏳ Ultime en récupération ("+rem+"s)",NamedTextColor.RED));
-                return;
             }
 
             // ── Explosion d'invocation ──
@@ -453,7 +447,7 @@ public final class Annie extends BaseChampion implements fr.lolmc.champion.base.
                         activeTibbers.remove(uuid);
                         tibbersSpeed.remove(tibbers.getUniqueId());
                         thisAbility.clearCostOverride();
-                        rCooldowns.put(uuid, System.currentTimeMillis()+(long)(realCDs[r]*1000));
+                        thisAbility.triggerCooldown(c, s);
                         if (c.isOnline()) c.sendActionBar(Component.text("🐻 Tibbers s'est dissipé.",NamedTextColor.GRAY));
                         enrageUntil.remove(tibbers.getUniqueId());
                         cancel();

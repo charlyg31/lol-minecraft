@@ -109,6 +109,7 @@ public class LolPlugin extends JavaPlugin {
     private fr.lolmc.ability.AbilityPreview abilityPreview;
     private fr.lolmc.instance.InstanceManager instanceManager;
     private ChampionGUI championGUI;
+    private fr.lolmc.listener.TeamCommand teamCommand;
     private fr.lolmc.game.PlantManager plantManager;
     private fr.lolmc.game.MinimapManager minimapManager;
     private fr.lolmc.manager.SkinManager skinManager;
@@ -266,13 +267,14 @@ public class LolPlugin extends JavaPlugin {
         // Commandes joueur autonomes (raccourcis de /l). /team est indispensable :
         // ChatListener s'en sert pour acheminer le chat d'équipe.
         var playerCmds = new fr.lolmc.listener.PlayerCommands();
-        for (String name : new String[]{"recall", "roles", "pick", "spell", "lock", "ping", "runes"}) { // "lobby" et "play" sont des alias de "roles"
+        for (String name : new String[]{"recall", "roles", "pick", "spell", "lock", "ping", "runes", "t", "a"}) { // "lobby" et "play" sont des alias de "roles"
             bindCommand(name, playerCmds);
         }
         var partyCmd = new fr.lolmc.listener.PartyCommand(partyManager, matchmakingManager);
         bindCommand("party", partyCmd);
         bindCommand("queue", partyCmd);
-        bindCommand("team", new fr.lolmc.listener.TeamCommand(teamManager));
+        teamCommand = new fr.lolmc.listener.TeamCommand(teamManager);
+        bindCommand("team", teamCommand);
         bindCommand("shop", new fr.lolmc.listener.ShopCommand(shopGUI, championManager, goldManager));
         bindCommand("champion", new fr.lolmc.listener.ChampionCommand(championManager, championGUI));
 
@@ -369,6 +371,7 @@ public class LolPlugin extends JavaPlugin {
     public HotbarManager getHotbarManager()     { return hotbarManager; }
     public FlashManager getFlashManager()       { return flashManager; }
     public TeamManager getTeamManager()         { return teamManager; }
+    public fr.lolmc.listener.TeamCommand getTeamCommand() { return teamCommand; }
     public WardManager getWardManager()         { return wardManager; }
     public PartyManager getPartyManager()       { return partyManager; }
     public MatchmakingManager getMatchmakingManager() { return matchmakingManager; }

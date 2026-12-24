@@ -73,7 +73,9 @@ public final class TargetingUtil {
         double closestDist = Double.MAX_VALUE;
 
         for (var entity : caster.getWorld().getNearbyLivingEntities(eye, maxRange)) {
-            if (!isEnemy(caster, entity)) continue;
+            // Un ennemi caché (buisson, brouillard) ne se vise pas : sinon l'anneau rouge apparaissait
+            // sous lui et les sorts ciblés l'atteignaient sans qu'on le voie
+            if (!isEnemy(caster, entity) || !caster.canSee(entity)) continue;
             Vector toTarget = entity.getLocation().add(0, 1, 0).toVector().subtract(eye.toVector());
             double dist = toTarget.length();
             if (dist > maxRange) continue;
@@ -93,7 +95,7 @@ public final class TargetingUtil {
         LivingEntity closest = null;
         double closestDist = Double.MAX_VALUE;
         for (var entity : caster.getWorld().getNearbyLivingEntities(loc, maxRange)) {
-            if (!isEnemy(caster, entity)) continue;
+            if (!isEnemy(caster, entity) || !caster.canSee(entity)) continue;
             double dist = entity.getLocation().distance(loc);
             if (dist < closestDist) { closest = entity; closestDist = dist; }
         }
@@ -320,19 +322,52 @@ public final class TargetingUtil {
     // MODE 3 : ZONE AU SOL (autour d'un point visé)
     // ══════════════════════════════════════════════════════════════
 
-    /** Point au sol visé par le lanceur (jusqu'à maxRange), pour les zones. */
+    /**
+     * Point au sol visé par le lanceur (jusqu'à maxRange), pour les zones. Si le viseur est posé sur
+     * un ennemi visible, la zone est centrée sur lui (avant : le rayon le traversait et la zone
+     * tombait plusieurs blocs derrière, sans le toucher).
+     */
     public static Location getAimedGroundLocation(Player caster, double maxRange) {
+        return getAimedGroundLocation(caster, maxRange, true);
+    }
+
+    /** @param snapToEnemy false : ne pas s'arrêter sur un ennemi (cage de Veigar, faucon d'Ashe). */
+    public static Location getAimedGroundLocation(Player caster, double maxRange, boolean snapToEnemy) {
         Location eye = caster.getEyeLocation();
         Vector dir = eye.getDirection().normalize();
-        double step = 0.5;
-        for (double d = 0; d <= maxRange; d += step) {
-            Location point = eye.clone().add(dir.clone().multiply(d));
-            if (point.getBlock().getType().isSolid()) {
-                return point;
+        List<LivingEntity> candidates = new ArrayList<>();
+        if (snapToEnemy) {
+            for (var e : caster.getWorld().getNearbyLivingEntities(eye, maxRange + 1)) {
+                if (isEnemy(caster, e) && caster.canSee(e)) candidates.add(e);
             }
         }
-        // Aucun bloc touché : point à maxRange devant
-        return eye.clone().add(dir.clone().multiply(maxRange));
+        Location prev = eye.clone();
+        for (double d = 0; d <= maxRange; d += 0.25) {
+            Location point = eye.clone().add(dir.clone().multiply(d));
+            if (point.getBlock().getType().isSolid()) {
+                // Dessus d'un bloc : le point touché ; face d'un mur : le sol au pied du mur
+                return dropToGround(prev);
+            }
+            for (var e : candidates) {
+                if (e.getBoundingBox().expand(0.25).contains(point.toVector())) return e.getLocation();
+            }
+            prev = point;
+        }
+        // Aucun bloc touché : sol sous le point à maxRange (avant : un point en l'air)
+        return dropToGround(eye.clone().add(dir.clone().multiply(maxRange)));
+    }
+
+    /** Descend un point jusqu'au sol (12 blocs au plus ; inchangé s'il n'y a pas de sol dessous). */
+    private static Location dropToGround(Location from) {
+        Location p = from.clone();
+        for (int i = 0; i < 12; i++) {
+            if (p.clone().subtract(0, 1, 0).getBlock().getType().isSolid()) {
+                p.setY(p.getBlockY());
+                return p;
+            }
+            p.subtract(0, 1, 0);
+        }
+        return from.clone();
     }
 
     /** Toutes les entités ennemies dans un rayon autour d'un point (dégâts de zone). */

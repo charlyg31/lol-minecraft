@@ -164,7 +164,8 @@ public final class Janna extends BaseChampion {
             resourceCost = 70; resourceCosts = new double[]{70,75,80,85,90};}
         @Override public void cast(Player c,ChampionStats s,Player t){
             // LoL : bouclier sur allié (ou soi) 75-175 + 50% AP + AD bonus 5s
-            Player dest = (t!=null && LolPlugin.getInstance().getTeamManager().areAllies(c,t)) ? t : c; // allié visé, sinon soi
+            Player dest = (t!=null && LolPlugin.getInstance().getTeamManager().areAllies(c,t)
+                    && t.getLocation().distance(c.getLocation()) <= 8.65) ? t : c; // allié visé à 800 unités au plus (+ collision), sinon soi
             double[] shieldBase={80,120,160,200,240};
             double shield=shieldBase[getLevel()-1]+s.getFinalAP()*0.55;
             var cm=LolPlugin.getInstance().getChampionManager();
@@ -196,7 +197,10 @@ public final class Janna extends BaseChampion {
         @Override public void cast(Player c,ChampionStats s,Player t){
             // LoL : repousse les ennemis autour, puis canalise 3s en soignant les alliés (100/150/200/0.5s)
             for(var __t : TargetingUtil.enemiesAround(c, 7.0)){ // rayon 700 (wiki)
-                Vector kb=__t.getLocation().toVector().subtract(c.getLocation().toVector()).normalize().multiply(3.0);
+                Vector kb=__t.getLocation().toVector().subtract(c.getLocation().toVector()).setY(0);
+                if(kb.lengthSquared()<1e-6) kb=c.getLocation().getDirection().setY(0); // même position : évite un vecteur invalide
+                if(kb.lengthSquared()<1e-6) kb=new Vector(1,0,0);
+                kb.normalize().multiply(3.0);
                 kb.setY(0.5); __t.setVelocity(kb);
                 if(__t instanceof Player __p)__p.sendActionBar(Component.text("🌪 MOUSSON! Repoussé",NamedTextColor.WHITE));
             }

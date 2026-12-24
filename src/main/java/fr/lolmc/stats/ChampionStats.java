@@ -56,8 +56,6 @@ public final class ChampionStats {
 
     // ── HP & bouclier ──
     private double currentHP;
-    private double shieldAmount = 0;        // bouclier général (absorbe tout)
-    private double magicShieldAmount = 0;   // bouclier anti-magie (Maw, Banshee's)
 
     public ChampionStats(double maxHP, double ad, double ap, double armor, double mr,
                          double attackSpeed, double crit, double moveSpeed, double range, double hpRegen) {
@@ -313,14 +311,56 @@ public final class ChampionStats {
     private java.util.function.DoubleConsumer shieldListener;
     public void setShieldListener(java.util.function.DoubleConsumer l) { shieldListener = l; }
 
-    public void addShield(double amount)       {
-        if (amount > 0 && hasSerpentVenom()) amount *= (1 - serpentVenomReduction);
-        if (amount > 0 && shieldListener != null) shieldListener.accept(amount);
-        // Un montant négatif retire un bouclier expiré : borné à 0, sinon un bouclier déjà
-        // consommé par des dégâts laisserait un solde négatif qui annulerait le suivant.
-        shieldAmount = Math.max(0, shieldAmount + amount);
+    /**
+     * Chaque bouclier garde son propre reste : quand il expire, seul ce qu'il en reste est retiré.
+     * Avant, tout était dans un seul total : un bouclier déjà brisé qui expirait effaçait
+     * d'autant le bouclier reçu entre-temps (Barrière, bouclier d'un allié…).
+     */
+    private static final class ShieldPart {
+        final double granted; double left;
+        ShieldPart(double granted, double left) { this.granted = granted; this.left = left; }
     }
-    public void addMagicShield(double amount)   { magicShieldAmount = Math.max(0, magicShieldAmount + amount); }
+    private final java.util.List<ShieldPart> shields = new java.util.ArrayList<>();
+    private final java.util.List<ShieldPart> magicShields = new java.util.ArrayList<>();
+
+    private static double total(java.util.List<ShieldPart> parts) {
+        double sum = 0;
+        for (var p : parts) sum += p.left;
+        return sum;
+    }
+
+    /** Consomme jusqu'à {@code amount}, le bouclier le plus ancien d'abord ; renvoie la part absorbée. */
+    private static double drain(java.util.List<ShieldPart> parts, double amount) {
+        double remaining = amount;
+        for (var p : parts) {
+            double used = Math.min(p.left, remaining);
+            p.left -= used; remaining -= used;
+            if (remaining <= 0) break;
+        }
+        return amount - remaining;
+    }
+
+    /** Retire un bouclier expiré : celui qui a été accordé avec ce montant, sinon ce montant du total. */
+    private static void expire(java.util.List<ShieldPart> parts, double amount) {
+        for (var it = parts.iterator(); it.hasNext(); ) {
+            if (Math.abs(it.next().granted - amount) < 1e-6) { it.remove(); return; }
+        }
+        drain(parts, amount);
+    }
+
+    /** Ajoute un bouclier (montant positif) ou retire un bouclier expiré (même montant, négatif). */
+    public void addShield(double amount)       {
+        if (amount < 0) { expire(shields, -amount); return; }
+        if (amount == 0) return;
+        double granted = amount;
+        if (hasSerpentVenom()) amount *= (1 - serpentVenomReduction);
+        if (shieldListener != null) shieldListener.accept(amount);
+        shields.add(new ShieldPart(granted, amount));
+    }
+    public void addMagicShield(double amount)   {
+        if (amount < 0) expire(magicShields, -amount);
+        else if (amount > 0) magicShields.add(new ShieldPart(amount, amount));
+    }
 
     // Bouclier anti-sort temporaire (Sivir E) : bloque le prochain sort subi
     private long spellShieldUntil = 0;
@@ -331,8 +371,8 @@ public final class ChampionStats {
         spellShieldUntil = 0;
         return true;
     }
-    public double getShield()                   { return shieldAmount + magicShieldAmount; }
-    public double getMagicShield()              { return magicShieldAmount; }
+    public double getShield()                   { return total(shields) + total(magicShields); }
+    public double getMagicShield()              { return total(magicShields); }
 
     /**
      * Absorbe des dégâts avec les boucliers. Retourne les dégâts restants à infliger aux HP.
@@ -340,23 +380,15 @@ public final class ChampionStats {
      */
     public double absorbWithShield(double damage, boolean isMagic) {
         double remaining = damage;
-        if (isMagic && magicShieldAmount > 0) {
-            double absorbed = Math.min(magicShieldAmount, remaining);
-            magicShieldAmount -= absorbed;
-            remaining -= absorbed;
-        }
-        if (remaining > 0 && shieldAmount > 0) {
-            double absorbed = Math.min(shieldAmount, remaining);
-            shieldAmount -= absorbed;
-            remaining -= absorbed;
-        }
+        if (isMagic) remaining -= drain(magicShields, remaining);
+        if (remaining > 0) remaining -= drain(shields, remaining);
         return remaining;
     }
 
-    public void clearShields() { shieldAmount = 0; magicShieldAmount = 0; }
+    public void clearShields() { shields.clear(); magicShields.clear(); }
 
     public void reduceShield(double percent) {
-        shieldAmount = Math.max(0, shieldAmount * (1 - percent));
+        for (var p : shields) p.left = Math.max(0, p.left * (1 - percent));
     }
 
     // ══════════════════════════════════════════════

@@ -18,6 +18,15 @@ commands:
     description: Choisir son équipe / chat d'équipe (/t <message>)
     usage: /team <bleu|rouge|auto>
     permission: lolmc.player.team
+  t:
+    description: Parler à son équipe
+    usage: /t <message>
+    permission: lolmc.player.team
+  a:
+    description: Parler à tous les joueurs de la partie
+    usage: /a <message>
+    aliases: [all]
+    permission: lolmc.player.team
   shop:
     description: Ouvrir la boutique
     usage: /shop [gold]

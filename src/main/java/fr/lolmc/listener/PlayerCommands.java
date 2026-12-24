@@ -31,6 +31,14 @@ public class PlayerCommands implements CommandExecutor, TabCompleter {
                 }
                 fr.lolmc.instance.InstanceHelper.baseManager(player).startRecall(player);
             }
+            // Le client envoie tout message commençant par « / » comme une commande : /t et /a doivent
+            // donc être de vraies commandes (ChatListener ne les recevait jamais)
+            case "t", "a" -> {
+                if (args.length == 0) { player.sendMessage("§cUsage: /" + cmd.getName() + " <message>"); return true; }
+                String text = String.join(" ", args);
+                if (cmd.getName().equalsIgnoreCase("t")) LolPlugin.getInstance().getTeamCommand().sendTeamChat(player, text);
+                else ChatListener.sendGlobalChat(player, text);
+            }
             case "roles", "lobby", "play" -> LolPlugin.getInstance().getPreGameGUI().open(player);
             case "queue" -> LolPlugin.getInstance().getRoleQueueManager().joinQueue(player);
             case "pick" -> {

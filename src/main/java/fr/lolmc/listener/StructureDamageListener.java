@@ -347,6 +347,7 @@ public class StructureDamageListener implements Listener {
         // Arrêter la partie
         fr.lolmc.instance.InstanceHelper.minionManager(ref).stopWaves();
         fr.lolmc.instance.InstanceHelper.jungleManager(ref).stopJungle();
+        fr.lolmc.instance.InstanceHelper.turretManager(ref).setMatchEnded();
         gm.stopGame();
         // Retour au lobby après 30s
         var mm  = LolPlugin.getInstance().getMatchmakingManager();

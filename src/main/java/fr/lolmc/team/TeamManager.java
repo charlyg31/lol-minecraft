@@ -45,6 +45,10 @@ public class TeamManager {
         playerTeams.put(player.getUniqueId(), team);
     }
 
+    public void setTeam(UUID uuid, Team team) {
+        playerTeams.put(uuid, team);
+    }
+
     public Team getTeam(Player player) {
         return playerTeams.get(player.getUniqueId());
     }

@@ -31,6 +31,41 @@ public final class VisualEffectUtil {
 
     private VisualEffectUtil() {}
 
+    // ── Effets d'un joueur caché (buisson, brouillard) ──
+    // Cacher un joueur ne cache pas les blocs affichés autour de lui : sans ceci, l'animation de
+    // rappel ou l'aura d'Amumu trahissait sa position aux ennemis qui ne le voient pas.
+    private static org.bukkit.entity.Player effectOwner;
+
+    /** Les effets créés par {@code effects} ne sont montrés qu'aux joueurs qui voient {@code owner}. */
+    public static void asEffectOf(org.bukkit.entity.Player owner, Runnable effects) {
+        var before = effectOwner;
+        effectOwner = owner;
+        try { effects.run(); } finally { effectOwner = before; }
+    }
+
+    private static void applyOwner(org.bukkit.entity.Entity d) {
+        if (effectOwner != null) followVisibility(effectOwner, java.util.List.of(d));
+    }
+
+    /** Montre ou cache ces entités à chaque joueur selon qu'il voit {@code owner} ou non. */
+    public static void followVisibility(org.bukkit.entity.Player owner,
+                                        java.util.Collection<? extends org.bukkit.entity.Entity> effects) {
+        var plugin = fr.lolmc.LolPlugin.getInstance();
+        for (var viewer : owner.getWorld().getPlayers()) {
+            boolean sees = viewer.equals(owner) || viewer.canSee(owner);
+            for (var e : effects) {
+                if (e == null || viewer.canSee(e) == sees) continue;
+                if (sees) viewer.showEntity(plugin, e); else viewer.hideEntity(plugin, e);
+            }
+        }
+    }
+
+    /** Son entendu seulement par ceux qui voient {@code owner} (et par lui-même). */
+    public static void soundOf(org.bukkit.entity.Player owner, Location at, org.bukkit.Sound sound, float volume, float pitch) {
+        for (var viewer : owner.getWorld().getPlayers())
+            if (viewer.equals(owner) || viewer.canSee(owner)) viewer.playSound(at, sound, volume, pitch);
+    }
+
     /**
      * Fait apparaître un effet d'impact bref (bloc qui grossit/disparaît),
      * visible par tous les joueurs proches. Remplace un spawnParticle()
@@ -52,6 +87,7 @@ public final class VisualEffectUtil {
             disp.setPersistent(false);
             disp.setTransformation(cube(size * 0.15f, new Vector3f(), new Quaternionf()));
         });
+        applyOwner(d);
         animateLife(d, lifetimeTicks,
                 cube(size, new Vector3f(), spin),
                 cube(0f, new Vector3f(), new Quaternionf(spin).rotateY((float) Math.PI / 2)));
@@ -76,6 +112,7 @@ public final class VisualEffectUtil {
                 disp.setPersistent(false);
                 disp.setTransformation(cube(size * 0.3f, new Vector3f(), new Quaternionf()));
             });
+            applyOwner(d);
             animateLife(d, lifetimeTicks,
                     cube(size, off, spin),
                     cube(0f, new Vector3f(off).mul(1.4f), new Quaternionf(spin).rotateX((float) Math.PI)));
@@ -104,6 +141,7 @@ public final class VisualEffectUtil {
                 disp.setPersistent(false);
                 disp.setTransformation(segment(startOff, rot, segLen * 0.3f, thickness));
             });
+            applyOwner(d);
             animateLife(d, lifetimeTicks, segment(endOff, rot, segLen, thickness),
                     segment(new Vector3f(endOff).mul(1.08f), rot, segLen, 0f));
         }
