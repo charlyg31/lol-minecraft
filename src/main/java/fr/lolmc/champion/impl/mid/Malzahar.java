@@ -4,7 +4,9 @@ import fr.lolmc.LolPlugin;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
+import fr.lolmc.champion.kit.Stealth;
 import fr.lolmc.champion.kit.Summon;
 import fr.lolmc.stats.ChampionStats;
 import fr.lolmc.stats.ResourceSystem;
@@ -14,13 +16,16 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
+import org.bukkit.entity.Display;
 import org.bukkit.entity.Endermite;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.util.Vector;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -35,6 +40,7 @@ public final class Malzahar extends BaseChampion {
     private int swarm = 0; // cumuls de Nuée du Néant (2 au plus)
     private final Map<UUID, Vision> visions = new HashMap<>();
     private BukkitTask grasp;
+    private Fx.Model claw; // griffes du Néant autour de la cible de l'ultime
 
     public Malzahar() {
         super("malzahar", "Malzahar", ChampionRole.MID,
@@ -62,7 +68,8 @@ public final class Malzahar extends BaseChampion {
         if (!shifted || lingerUntil > 0) return;
         lingerUntil = System.currentTimeMillis() + 250;
         Kit.later(5, () -> { lingerUntil = 0; setShift(c, false); });
-        Kit.impact(c, Material.PURPLE_STAINED_GLASS);
+        Fx.sphere(c.getLocation().add(0, 1, 0), 1.2, Material.PURPLE_STAINED_GLASS, 9);
+        Fx.scatter(c.getLocation(), 1.4, Material.MAGENTA_STAINED_GLASS, 8);
     }
     @Override public void onTick(Player self) {
         if (!shifted && Kit.impaired(self)) readyAt = Math.max(readyAt, System.currentTimeMillis() + shiftCooldown(self));
@@ -70,7 +77,8 @@ public final class Malzahar extends BaseChampion {
             setShift(self, true);
             Kit.msg(self, "🟣 Plan du Néant prêt", NamedTextColor.LIGHT_PURPLE);
         }
-        if (shifted && self.getTicksLived() % 20 < 5) Kit.ring(self.getLocation(), 0.8, Material.PURPLE_STAINED_GLASS, 20);
+        if (shifted && Kit.alive(self) && !Stealth.is(self) && self.getTicksLived() % 20 < 5)
+            Fx.orbit(self, Material.PURPLE_STAINED_GLASS, 4, 0.9, 20);
     }
     @Override public double incomingMultiplier(Player self, Player attacker, DamageUtil.Type type, boolean ability) {
         if (!shifted || attacker == null) return 1; // les sbires ne comptent pas
@@ -97,7 +105,17 @@ public final class Malzahar extends BaseChampion {
         if (slot != 2) swarm = Math.min(2, swarm + 1);
         if (slot != 4) stopGrasp(); // lancer un autre sort rompt l'ultime
     }
-    private void stopGrasp() { if (grasp != null) { grasp.cancel(); grasp = null; } }
+    private void stopGrasp() {
+        if (grasp != null) { grasp.cancel(); grasp = null; }
+        if (claw != null) { claw.remove(); claw = null; }
+    }
+    /** Portail dressé, tourné vers l'avant (z). */
+    private static List<Fx.Part> portal() {
+        Material o = Material.CRYING_OBSIDIAN;
+        return new ArrayList<>(List.of(new Fx.Part(o, 0.95, 1.1, 0, 0.25, 1.8, 0.25), new Fx.Part(o, -0.95, 1.1, 0, 0.25, 1.8, 0.25),
+                new Fx.Part(o, 0, 2.1, 0, 1.7, 0.25, 0.25), new Fx.Part(o, 0, 0.12, 0, 1.7, 0.25, 0.25),
+                new Fx.Part(Material.PURPLE_STAINED_GLASS, 0, 1.1, 0, 1.7, 1.8, 0.1), new Fx.Part(Material.MAGENTA_STAINED_GLASS, 0, 1.1, 0, 0.8, 1.0, 0.2)));
+    }
 
     class AA extends BasicAttackAbility {
         AA() { super("malzahar", Material.PURPLE_DYE, 6.3, DamageType.MAGICAL); }
@@ -118,8 +136,11 @@ public final class Malzahar extends BaseChampion {
             // Deux portails de part et d'autre du point visé, perpendiculaires au regard
             Vector side = Kit.toward(c.getLocation(), at).rotateAroundY(Math.PI / 2);
             Location a = at.clone().subtract(side.clone().multiply(4)), b = at.clone().add(side.clone().multiply(4));
-            Kit.ring(a, 0.8, Material.PURPLE_STAINED_GLASS, 14);
-            Kit.ring(b, 0.8, Material.PURPLE_STAINED_GLASS, 14);
+            float yaw = a.clone().setDirection(side).getYaw();
+            List<Fx.Part> first = portal(); // avec la bande au sol qui sera frappée
+            first.add(new Fx.Part(Material.PURPLE_STAINED_GLASS, 0, 0.04, 4, 1.7, 0.04, 8));
+            Fx.Model left = Fx.model(a, yaw, 0.1, 20, first), right = Fx.model(b, yaw + 180, 0.1, 20, portal());
+            Kit.later(1, () -> { left.pose(yaw, 0, 1, 6); right.pose(yaw + 180, 0, 1, 6); });
             Kit.later(13, () -> { // 0,25 s d'incantation puis 0,4 s
                 if (!c.isOnline() || !Kit.hasChampion(c)) return;
                 for (var e : Kit.inLine(c, a, side, 8, 0.85)) {
@@ -127,7 +148,7 @@ public final class Malzahar extends BaseChampion {
                     Kit.silence(e, silence);
                     refresh(e);
                 }
-                Kit.beam(a.clone().add(0, 1, 0), side, 8, Material.PURPLE_STAINED_GLASS, 6);
+                Fx.beam(a.clone().add(0, 1.1, 0), side, 8, 1.6, Material.MAGENTA_STAINED_GLASS, Material.PURPLE_STAINED_GLASS, 10);
                 at.getWorld().playSound(at, Sound.ENTITY_ENDERMAN_SCREAM, 0.8f, 0.8f);
             });
         }
@@ -152,8 +173,12 @@ public final class Malzahar extends BaseChampion {
             int life = (int) Kit.at(getLevel(), 160, 160, 180, 180, 200), n = 1 + swarm;
             swarm = 0;
             double dmg = dmg(s);
+            Kit.ring(at, 0.9, Material.PURPLE_STAINED_GLASS, 10 * n + 4); // faille d'où sortent les Voidlings
+            Fx.disc(at, 0.9, Material.BLACK_STAINED_GLASS, 10 * n + 4);
             Kit.repeat(10, 10, n, i -> {
                 if (!Kit.alive(c) || !Kit.hasChampion(c)) return;
+                Fx.spikes(at, 0.8, 5, Material.CRYING_OBSIDIAN, 3);
+                Fx.scatter(at, 1.2, Material.MAGENTA_STAINED_GLASS, 6);
                 Summon.of(c, at, Endermite.class, "Voidling").hp(Kit.byLevel(c, 65, 201))
                         .resist(Kit.byLevel(c, 16, 50), Kit.byLevel(c, 8, 25))
                         .attack(0, Kit.byLevel(c, 0.665, 0.891), 1.5, DmgType.MAGICAL)
@@ -165,6 +190,7 @@ public final class Malzahar extends BaseChampion {
             boolean infected = visions.containsKey(e.getUniqueId());
             if (Kit.isMinion(e)) dmg *= infected ? 9 : 3; // triple aux sbires, encore triplé si infectés
             else if (Kit.isEpic(e)) dmg *= 0.5;
+            Fx.cut(e, Material.PURPLE_STAINED_GLASS, 1);
             Kit.magic(c, e, dmg);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -176,9 +202,11 @@ public final class Malzahar extends BaseChampion {
     private final class Vision {
         private int left = 16; // coups restants, un tous les quarts de seconde
         private final BukkitTask task;
+        private final List<Display> eye;
         private Location last;
         Vision(Player c, LivingEntity e, double perTick) {
             last = e.getLocation();
+            eye = Fx.itemOn(e, Material.FERMENTED_SPIDER_EYE, 2.7, 0.7, 2400); // suit la cible jusqu'à la fin
             task = Kit.repeat(5, 5, 2400, i -> {
                 if (!c.isOnline() || !Kit.hasChampion(c) || i >= 2399) { stop(e); return; }
                 if (Kit.alive(e)) {
@@ -191,7 +219,7 @@ public final class Malzahar extends BaseChampion {
                 if (--left <= 0) stop(e);
             });
         }
-        void stop(LivingEntity e) { task.cancel(); visions.remove(e.getUniqueId(), this); }
+        void stop(LivingEntity e) { task.cancel(); Fx.clear(eye); visions.remove(e.getUniqueId(), this); }
     }
     private void infect(Player c, LivingEntity e, double perTick) {
         Vision old = visions.get(e.getUniqueId());
@@ -206,7 +234,10 @@ public final class Malzahar extends BaseChampion {
             double d = e.getLocation().distance(from);
             if (d < bestD && !visions.containsKey(e.getUniqueId())) { best = e; bestD = d; }
         }
-        if (best != null) infect(c, best, perTick);
+        if (best == null) return;
+        Vector jump = best.getLocation().toVector().subtract(from.toVector());
+        if (jump.length() > 0.5) Fx.beam(from.clone().add(0, 1, 0), jump, jump.length(), 0.4, Material.MAGENTA_STAINED_GLASS, null, 10);
+        infect(c, best, perTick);
     }
     private void refresh(LivingEntity e) { Vision v = visions.get(e.getUniqueId()); if (v != null) v.left = 16; }
 
@@ -220,6 +251,8 @@ public final class Malzahar extends BaseChampion {
         @Override public void cast(Player c, ChampionStats s, Player t) {
             LivingEntity e = Kit.aimed(c, 7.15);
             if (e == null) { cancelCast(); Kit.msg(c, "Aucune cible visée", NamedTextColor.GRAY); return; }
+            Fx.link(c, e, Material.MAGENTA_STAINED_GLASS, 0.2, 8);
+            Fx.cut(e, Material.PURPLE_STAINED_GLASS, 2);
             infect(c, e, total(s) / 16);
             Kit.sound(c, Sound.ENTITY_ILLUSIONER_CAST_SPELL, 1f, 0.7f);
         }
@@ -242,15 +275,25 @@ public final class Malzahar extends BaseChampion {
             stopGrasp();
             double dmg = total(s) / 10, pct = zonePct(s) / 10;
             Kit.reveal(c, e, 50);
+            // Cinq griffes sorties du sol, recourbées sur la cible
+            List<Fx.Part> parts = new ArrayList<>();
+            for (int k = 0; k < 5; k++) {
+                double a = k * Math.PI * 0.4, x = Math.cos(a), z = Math.sin(a);
+                parts.add(new Fx.Part(Material.CRYING_OBSIDIAN, x * 1.25, 0.5, z * 1.25, 0.3, 1.1, 0.3, -0.3 * z));
+                parts.add(new Fx.Part(Material.PURPLE_CONCRETE, x * 1.1, 1.35, z * 1.1, 0.24, 0.8, 0.24, 0.45 * -z));
+                parts.add(new Fx.Part(Material.MAGENTA_STAINED_GLASS, x * 0.8, 1.9, z * 0.8, 0.35, 0.18, 0.35));
+            }
+            claw = Fx.model(e.getLocation(), 0, 1, 52, parts);
+            claw.ride(e, 1, 50);
             grasp = Kit.channel(c, 50, 5, true, i -> {
                 if (!Kit.alive(e) || !c.getWorld().equals(e.getWorld()) || c.getLocation().distance(e.getLocation()) > 12.5) { stopGrasp(); return; }
-                Kit.stun(e, 8); // neutralisée tant que le rayon tient
+                Kit.stun(e, Math.min(8, 50 - 5 * i)); // finit avec le canal ; neutralisée tant que le rayon tient
                 Kit.disarm(c, 6);
                 Kit.magic(c, e, dmg);
                 refresh(e);
-                Vector v = e.getLocation().add(0, 1, 0).toVector().subtract(c.getEyeLocation().toVector());
-                if (v.lengthSquared() > 0.01) Kit.beam(c.getEyeLocation(), v, v.length(), Material.MAGENTA_STAINED_GLASS, 6);
-            }, done -> grasp = null);
+                Fx.link(c, e, Material.MAGENTA_STAINED_GLASS, 0.25, 6);
+                Fx.link(c, e, Material.PURPLE_STAINED_GLASS, 0.5, 6);
+            }, done -> stopGrasp());
             Kit.zone(c, e.getLocation(), 2.5, 100, 10, Material.PURPLE_STAINED_GLASS, in -> {
                 for (var x : in) Kit.magic(c, x, Kit.isChampion(x) ? Kit.maxHp(x) * pct : Math.min(120, Kit.maxHp(x) * pct));
             });

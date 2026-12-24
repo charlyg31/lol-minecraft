@@ -3,6 +3,7 @@ package fr.lolmc.champion.impl.mid;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
 import fr.lolmc.stats.ChampionStats;
 import fr.lolmc.stats.ResourceSystem;
@@ -10,13 +11,16 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
+import org.bukkit.entity.Display;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.util.Vector;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -31,7 +35,9 @@ public final class Vex extends BaseChampion {
     private long doomReadyAt = 0;
     private boolean announced = false;
     private final Map<UUID, Long> gloom = new HashMap<>();
+    private final Map<UUID, List<Display>> gloomFx = new HashMap<>(); // éclat d'ombre au-dessus des marqués
     private final Map<UUID, Location> lastPos = new HashMap<>();
+    private final Map<UUID, Long> dashedAt = new HashMap<>();          // dernière ruée repérée
 
     public Vex() {
         super("vex", "Vex", ChampionRole.MID,
@@ -44,6 +50,26 @@ public final class Vex extends BaseChampion {
         setAbility(0, new AA()); setAbility(1, new Q());
         setAbility(2, new W()); setAbility(3, new E()); setAbility(4, new R());
         initSystems(6.5, ResourceSystem.ResourceType.MANA, 490, 32, 6, 0.8);
+    }
+
+    /** Orientation Minecraft (degrés) d'une direction. */
+    private static double yaw(Vector d) { return Math.toDegrees(Math.atan2(-d.getX(), d.getZ())); }
+    /** Fait avancer un modèle comme un projectile droit ({@code speed} blocs/s) jusqu'à ce que {@code over[0]} soit vrai. */
+    private static void fly(Fx.Model m, Location from, Vector dir, double range, double speed, boolean[] over) {
+        Vector step = dir.clone().normalize().multiply(speed / 20);
+        int n = (int) Math.ceil(range / speed * 20) + 1;
+        Kit.repeat(0, 1, n, i -> {
+            if (over[0] || i == n - 1) { m.remove(); return; }
+            m.move(from.clone().add(step.clone().multiply(i + 1)));
+        });
+    }
+    /** Ombre de Vex : corps noir, ailes de brume, yeux violets. */
+    private static Fx.Model shade(Location at, double yaw, double scale, int ticks) {
+        Material k = Material.BLACK_CONCRETE, g = Material.BLACK_STAINED_GLASS, v = Material.MAGENTA_CONCRETE;
+        return Fx.model(at, yaw, scale, ticks, List.of(new Fx.Part(k, 0, 0, 0, 0.9, 0.9, 1.2), new Fx.Part(g, 0, 0, -1, 0.6, 0.6, 1.2),
+                new Fx.Part(g, 0.95, 0.2, -0.2, 1.1, 0.12, 1.0), new Fx.Part(g, -0.95, 0.2, -0.2, 1.1, 0.12, 1.0),
+                new Fx.Part(k, 0.32, 0.65, 0.1, 0.16, 0.6, 0.16), new Fx.Part(k, -0.32, 0.65, 0.1, 0.16, 0.6, 0.16),
+                new Fx.Part(v, 0.24, 0.12, 0.62, 0.2, 0.14, 0.05), new Fx.Part(v, -0.24, 0.12, 0.62, 0.2, 0.14, 0.05)));
     }
 
     // ── Passif ──
@@ -59,29 +85,37 @@ public final class Vex extends BaseChampion {
     }
     private void refundDoom(Player c, double pct) { doomReadyAt -= (long) (doomCooldown(c) * 1000 * pct); }
     private void fear(LivingEntity e, Location from, int ticks) {
-        if (ticks > 0 && Kit.alive(e)) Kit.fear(e, from, ticks);
+        if (ticks <= 0 || !Kit.alive(e)) return;
+        Kit.fear(e, from, ticks);
+        Fx.ringOn(e, 0.8, Material.PURPLE_STAINED_GLASS, ticks); // effrayé
     }
-    private void mark(LivingEntity e) { gloom.put(e.getUniqueId(), System.currentTimeMillis() + 6000); Kit.impact(e, Material.BLACK_STAINED_GLASS); }
+    private void mark(LivingEntity e) {
+        gloom.put(e.getUniqueId(), System.currentTimeMillis() + 6000);
+        unmark(e.getUniqueId());
+        gloomFx.put(e.getUniqueId(), Fx.itemOn(e, Material.ECHO_SHARD, 2.6, 0.7, 120));
+    }
+    private void unmark(UUID id) { var l = gloomFx.remove(id); if (l != null) Fx.clear(l); }
     /** Attaque ou sort de base : fait éclater la marque de Désespoir. */
     private void detonate(Player c, LivingEntity e) {
         Long until = gloom.remove(e.getUniqueId());
+        unmark(e.getUniqueId());
         if (until == null || until < System.currentTimeMillis() || !Kit.alive(e)) return;
         double dmg = Kit.byLevel(c, 40, 150) + 0.25 * getStats().getFinalAP();
         boolean champ = Kit.isChampion(e);
         Kit.magic(c, e, champ ? dmg : dmg * Kit.byLevel(c, 0.40, 0.60));
         refundDoom(c, champ ? 0.25 : 0.10);
-        Kit.burst(e.getLocation(), Material.BLACK_STAINED_GLASS, 0.8);
+        Fx.explode(e.getLocation(), 1.1, Material.PURPLE_STAINED_GLASS, Material.BLACK_CONCRETE);
     }
 
     @Override public void onTick(Player c) {
         long now = System.currentTimeMillis();
-        if (now >= doomReadyAt && !announced) { announced = true; Kit.msg(c, "🖤 Malheur est prêt : ton prochain sort effraie", NamedTextColor.DARK_PURPLE); }
+        if (now >= doomReadyAt && !announced) { announced = true; if (!fr.lolmc.champion.kit.Stealth.is(c)) Fx.rise(c, Material.BLACK_STAINED_GLASS, 8); Kit.msg(c, "🖤 Malheur est prêt : ton prochain sort effraie", NamedTextColor.DARK_PURPLE); }
         // Ruée ou téléportation courte : bien plus loin qu'une course en un quart de seconde
         for (Player p : Kit.allEnemies(c)) {
             Location at = p.getLocation(), old = lastPos.put(p.getUniqueId(), at.clone());
             if (old == null || !old.getWorld().equals(at.getWorld()) || !Kit.alive(p) || Kit.immobilized(p)) continue;
             double d = Kit.flatDistance(old, at);
-            if (d >= 2.6 && d <= 14 && Kit.flatDistance(c.getLocation(), at) <= 16) mark(p);
+            if (d >= 2.6 && d <= 14 && Kit.flatDistance(c.getLocation(), at) <= 16) { dashedAt.put(p.getUniqueId(), now); mark(p); }
         }
         gloom.values().removeIf(t -> t < now);
     }
@@ -106,24 +140,32 @@ public final class Vex extends BaseChampion {
         @Override public void cast(Player c, ChampionStats s, Player t) {
             double dmg = dmg(s);
             int doom = takeDoom(c);
-            Kit.later(3, () -> {
-                if (!Kit.alive(c)) return;
-                Location from = c.getEyeLocation(), src = c.getLocation().clone();
-                Vector dir = from.getDirection();
-                Set<UUID> hit = new HashSet<>();
-                Consumer<LivingEntity> onHit = e -> {
-                    if (!hit.add(e.getUniqueId())) return;
-                    Kit.magic(c, e, dmg);
-                    detonate(c, e);
-                    fear(e, src, doom);
-                };
-                Kit.sound(c, Sound.ENTITY_BREEZE_SHOOT, 1f, 0.7f);
-                // Large et lent sur 5 blocs, puis étroit et rapide
-                Kit.shotFrom(c, from, dir, 5, 1.8, 6, true, Material.BLACK_STAINED_GLASS, null, onHit, (h, end) -> {
-                    if (end.distance(from) > 4.9 && c.isOnline())
-                        Kit.shotFrom(c, end, dir, 7, 0.8, 32, true, Material.BLACK_STAINED_GLASS, null, onHit, null);
-                });
+            Location from = c.getEyeLocation(), src = c.getLocation().clone();
+            Vector dir = from.getDirection();
+            Set<UUID> hit = new HashSet<>();
+            Consumer<LivingEntity> onHit = e -> {
+                if (!hit.add(e.getUniqueId())) return;
+                Kit.magic(c, e, dmg);
+                detonate(c, e);
+                fear(e, src, doom);
+            };
+            Kit.sound(c, Sound.ENTITY_BREEZE_SHOOT, 1f, 0.7f);
+            // Large et lente sur 5 blocs, puis étroite et rapide
+            boolean[] slow = {false}, fast = {false};
+            fly(mist(from, dir, 1), from, dir, 5, 6, slow);
+            Kit.shotFrom(c, from, dir, 5, 1.8, 6, true, null, null, onHit, (h, end) -> {
+                slow[0] = true;
+                if (end.distance(from) <= 4.9 || !c.isOnline()) return;
+                fly(mist(end, dir, 0.45), end, dir, 7, 32, fast);
+                Kit.shotFrom(c, end, dir, 7, 0.8, 32, true, null, null, onHit, (h2, e2) -> fast[0] = true);
             });
+        }
+        /** Vague de brume : 3,6 blocs de large à l'échelle 1. */
+        private static Fx.Model mist(Location at, Vector dir, double scale) {
+            Material g = Material.BLACK_STAINED_GLASS, v = Material.PURPLE_STAINED_GLASS;
+            return Fx.model(at, yaw(Kit.flat(dir)), scale, 24, List.of(new Fx.Part(v, 0, 0, 0.2, 1.2, 1.0, 0.5), new Fx.Part(g, 0, 0, 0, 1.8, 1.6, 0.4),
+                    new Fx.Part(g, 1.3, 0, -0.35, 1.0, 1.2, 0.4), new Fx.Part(g, -1.3, 0, -0.35, 1.0, 1.2, 0.4),
+                    new Fx.Part(v, 0.9, 0.2, -0.9, 0.5, 0.5, 1.0), new Fx.Part(v, -0.9, -0.2, -0.9, 0.5, 0.5, 1.0), new Fx.Part(g, 0, 0, -1.1, 0.7, 0.7, 1.4)));
         }
         @Override public String getDynamicDescription(ChampionStats s) {
             return String.format("Vague de brume, large et lente puis fine et rapide : %.0f dégâts magiques. Fait éclater Désespoir.", dmg(s));
@@ -140,20 +182,22 @@ public final class Vex extends BaseChampion {
         private double dmg(ChampionStats s) { return Kit.at(getLevel(), 80, 120, 160, 200, 240) + 0.30 * s.getFinalAP(); }
         @Override public Location getAoeTargetFor(Player p) { return p.getLocation(); }
         @Override public void cast(Player c, ChampionStats s, Player t) {
-            double dmg = dmg(s), radius = Kit.at(getLevel(), 4.75, 4.75, 4.75, 4.75, 5.5);
+            double dmg = dmg(s);
             int doom = takeDoom(c);
             Kit.shield(c, c, shield(s), 50);
-            Kit.later(5, () -> {
-                if (!Kit.alive(c)) return;
-                Kit.ring(c.getLocation(), radius, Material.BLACK_STAINED_GLASS, 8);
-                Kit.burst(c.getLocation(), Material.BLACK_STAINED_GLASS, radius);
-                Kit.sound(c, Sound.ENTITY_WARDEN_SONIC_BOOM, 0.6f, 1.6f);
-                for (var e : Kit.enemies(c, c.getLocation(), radius)) {
-                    Kit.magic(c, e, dmg);
-                    detonate(c, e);
-                    fear(e, c.getLocation(), doom);
-                }
-            });
+            Fx.shield(c, Material.PURPLE_STAINED_GLASS, 50);
+            Fx.sphere(c.getLocation().add(0, 1, 0), 1.6, Material.BLACK_STAINED_GLASS, 9);
+            Fx.wave(c.getLocation(), 4.75, Material.BLACK_STAINED_GLASS, 9);
+            Fx.wave(c.getLocation(), 2.6, Material.PURPLE_STAINED_GLASS, 7);
+            Kit.sound(c, Sound.ENTITY_WARDEN_SONIC_BOOM, 0.6f, 1.6f);
+            long now = System.currentTimeMillis();
+            for (var e : Kit.enemies(c, c.getLocation(), 5.5)) {
+                // 4,75 blocs, ou 5,5 contre un ennemi en pleine ruée
+                if (now - dashedAt.getOrDefault(e.getUniqueId(), 0L) > 400 && !Kit.enemies(c, c.getLocation(), 4.75).contains(e)) continue;
+                Kit.magic(c, e, dmg);
+                detonate(c, e);
+                fear(e, c.getLocation(), doom);
+            }
         }
         @Override public String getDynamicDescription(ChampionStats s) {
             return String.format("Bouclier de %.0f PV (2,5 s) et onde de choc : %.0f dégâts magiques autour de Vex. Fait éclater Désespoir.", shield(s), dmg(s));
@@ -177,7 +221,18 @@ public final class Vex extends BaseChampion {
             double dist = Math.min(8, Kit.flatDistance(c.getLocation(), at));
             Kit.sound(c, Sound.ENTITY_PHANTOM_FLAP, 1f, 0.6f);
             // L'ombre grandit avec la distance parcourue : 2 à 3 blocs de rayon
-            Kit.blast(c, at, 2 + dist / 8, 5 + (int) Math.round(dist / 13 * 20), Material.BLACK_STAINED_GLASS, hits -> {
+            int flight = Math.max(1, (int) Math.round(dist / 13 * 20));
+            Location from = c.getEyeLocation();
+            Fx.Model bird = shade(from, yaw(Kit.toward(from, at)), 0.7, flight + 8);
+            Vector path = at.toVector().subtract(from.toVector());
+            Kit.repeat(1, 1, flight, i -> {
+                double k = (i + 1.0) / flight; // vol en cloche, puis piqué sur la zone
+                bird.move(from.clone().add(path.clone().multiply(k)).add(0, 1.6 * Math.sin(Math.PI * k), 0));
+                bird.pose(yaw(Kit.flat(path)), -30 + 90 * k, 0.7 + 0.5 * k, 2);
+            });
+            Kit.later(flight + 1, bird::remove);
+            Kit.blast(c, at, 2 + dist / 8, flight, Material.PURPLE_STAINED_GLASS, hits -> {
+                Fx.spikes(at, 1.6 + dist / 10, 9, Material.BLACK_CONCRETE, 6);
                 for (var e : hits) {
                     boolean champ = Kit.isChampion(e);
                     Kit.magic(c, e, dmg);
@@ -199,6 +254,8 @@ public final class Vex extends BaseChampion {
         private long readyAt = 0, takedownUntil = 0;
         private UUID prey;                     // cible dont l'élimination rend le sort
         private BukkitTask window;
+        private long freeAt = 0;               // relance gratuite 0,5 s après l'élimination
+        private final List<Display> aim = new ArrayList<>();
         R() {
             super("r_vex", "Déferlement d'Ombre", Material.ECHO_SHARD, AbilitySlot.R,
                     new double[]{140, 120, 100}, 30, 0, DamageType.MAGICAL);
@@ -211,6 +268,7 @@ public final class Vex extends BaseChampion {
         /** Fin du sort : la recharge compte depuis {@link #readyAt} (premier lancer). */
         private void finish(Player c, ChampionStats s) {
             marked = null; flying = false;
+            Fx.clear(aim);
             if (window != null) { window.cancel(); window = null; }
             clearCostOverride();
             triggerCooldown(c, s);
@@ -221,34 +279,41 @@ public final class Vex extends BaseChampion {
             if (!victim.getUniqueId().equals(prey) || now > takedownUntil) return;
             prey = null;
             if (marked != null) finish(c, getStats());
-            free = true;
+            free = true; freeAt = now + 500;
             resetCooldown(c); overrideCost(0);
             Kit.msg(c, "🌑 Déferlement d'Ombre à nouveau disponible !", NamedTextColor.GOLD);
             window = Kit.later(240, () -> { window = null; if (free) { free = false; finish(c, getStats()); } });
         }
         @Override public void cast(Player c, ChampionStats s, Player t) {
-            if (flying) { cancelCast(); return; }
+            if (flying || free && System.currentTimeMillis() < freeAt) { cancelCast(); return; }
             if (marked != null) { surge(c, s); return; }
             if (free) { free = false; if (window != null) { window.cancel(); window = null; } }
             else readyAt = System.currentTimeMillis() + (long) (getCurrentCooldown(s) * 1000);
             double dmg = first(s);
             flying = true;
             deferCooldown(); overrideCost(0);
-            Kit.later(5, () -> {
-                if (!Kit.alive(c)) { finish(c, s); return; }
-                Kit.sound(c, Sound.ENTITY_WARDEN_ROAR, 1f, 1.5f);
-                Kit.shotFrom(c, c.getEyeLocation(), c.getEyeLocation().getDirection(), Kit.at(getLevel(), 20, 25, 30), 1.3, 20, false,
-                        Material.ECHO_SHARD, Kit::isChampion, e -> {
-                    prey = e.getUniqueId(); takedownUntil = System.currentTimeMillis() + 8000;
-                    marked = (Player) e;
-                    Kit.magic(c, e, dmg);
-                    if (Kit.alive(e)) Kit.reveal(c, e, 80); else marked = null;
-                }, (hits, end) -> {
-                    if (!flying) return; // déjà terminé par une élimination
-                    flying = false;
-                    if (marked == null) { finish(c, s); return; }
-                    window = Kit.later(80, () -> { window = null; if (marked != null) finish(c, s); });
-                });
+            Location from = c.getEyeLocation();
+            Vector dir = from.getDirection();
+            double range = Kit.at(getLevel(), 20, 25, 30);
+            boolean[] over = {false};
+            Kit.sound(c, Sound.ENTITY_WARDEN_ROAR, 1f, 1.5f);
+            fly(shade(from, yaw(Kit.flat(dir)), 1.2, (int) (range / 16 * 20) + 6), from, dir, range, 16, over);
+            Kit.shotFrom(c, from, dir, range, 1.3, 16, false, null, Kit::isChampion, e -> {
+                prey = e.getUniqueId(); takedownUntil = System.currentTimeMillis() + 8000;
+                marked = (Player) e;
+                Kit.magic(c, e, dmg);
+                if (!Kit.alive(e)) { marked = null; return; }
+                Kit.reveal(c, e, 80);
+                Fx.clear(aim); // marque visible tant que Vex peut le rejoindre (4 s)
+                aim.addAll(Fx.ringOn(e, 1.3, Material.PURPLE_STAINED_GLASS, 80));
+                aim.addAll(Fx.itemOn(e, Material.ENDER_EYE, 3.2, 0.9, 80));
+            }, (hits, end) -> {
+                over[0] = true;
+                Fx.explode(end.clone().subtract(0, 1, 0), 1.5, Material.BLACK_STAINED_GLASS, Material.PURPLE_STAINED_GLASS);
+                if (!flying) return; // déjà terminé par une élimination
+                flying = false;
+                if (marked == null) { finish(c, s); return; }
+                window = Kit.later(80, () -> { window = null; if (marked != null) finish(c, s); });
             });
         }
         private void surge(Player c, ChampionStats s) {
@@ -261,14 +326,22 @@ public final class Vex extends BaseChampion {
             Runnable strike = () -> {
                 if (!Kit.alive(target)) return;
                 Kit.magic(c, target, dmg);
-                Kit.burst(target.getLocation(), Material.BLACK_STAINED_GLASS, 1.5);
+                Fx.explode(target.getLocation(), 1.8, Material.PURPLE_STAINED_GLASS, Material.BLACK_CONCRETE);
+                Fx.spikes(target.getLocation(), 1.4, 8, Material.BLACK_CONCRETE, 6);
                 Kit.sound(c, Sound.ENTITY_WITHER_BREAK_BLOCK, 0.8f, 1.2f);
             };
             Vector to = Kit.toward(c.getLocation(), target.getLocation());
             // L'ombre traverse les murs : téléportation si un mur barre la route
             if (Kit.wallAhead(c.getLocation(), to, Kit.flatDistance(c.getLocation(), target.getLocation()))) {
                 if (Kit.blinkTo(c, target.getLocation())) strike.run();
-            } else Kit.dashTo(c, target, 28, strike);
+            } else {
+                // Vex chevauche son ombre
+                int ticks = (int) Math.ceil(Kit.flatDistance(c.getLocation(), target.getLocation()) / 22 * 20);
+                Fx.Model mount = shade(c.getLocation(), yaw(to), 1.3, 45);
+                mount.ride(c, 1.3, ticks + 5);
+                Fx.trail(c, Material.BLACK_STAINED_GLASS, ticks);
+                Kit.dashTo(c, target, 22, () -> { mount.remove(); strike.run(); });
+            }
         }
         @Override public String getDynamicDescription(ChampionStats s) {
             return String.format("Ombre lancée très loin : %.0f dégâts magiques au premier champion, marqué 4 s. Relance : Vex le rejoint, %.0f dégâts. S'il meurt dans les 8 s, le sort peut être relancé gratuitement.", first(s), second(s));

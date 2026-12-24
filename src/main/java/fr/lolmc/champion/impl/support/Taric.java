@@ -3,15 +3,16 @@ package fr.lolmc.champion.impl.support;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
 import fr.lolmc.stats.ChampionStats;
 import fr.lolmc.stats.ResourceSystem;
 import net.kyori.adventure.text.format.NamedTextColor;
-import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
+import org.bukkit.util.Vector;
 
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
@@ -33,6 +34,20 @@ public final class Taric extends BaseChampion {
     private double ownArmor = 0;
     private int tick = 0;
 
+    private static final Material GEM = Material.PINK_STAINED_GLASS;
+    /** Étoile de gemmes qui descend du ciel. */
+    private static final List<Fx.Part> STAR = List.of(
+            new Fx.Part(Material.SEA_LANTERN, 0, 0, 0, 0.7, 0.7, 0.7), new Fx.Part(Material.PURPLE_STAINED_GLASS, 0, 0, 0, 1.1, 1.1, 1.1),
+            new Fx.Part(Material.AMETHYST_BLOCK, 0, 1.1, 0, 0.4, 1.3, 0.4), new Fx.Part(Material.AMETHYST_BLOCK, 0, -1.3, 0, 0.35, 1.7, 0.35),
+            new Fx.Part(Material.AMETHYST_BLOCK, 1.0, 0, 0, 1.1, 0.35, 0.35), new Fx.Part(Material.AMETHYST_BLOCK, -1.0, 0, 0, 1.1, 0.35, 0.35),
+            new Fx.Part(Material.AMETHYST_BLOCK, 0, 0, 1.0, 0.35, 0.35, 1.1), new Fx.Part(Material.AMETHYST_BLOCK, 0, 0, -1.0, 0.35, 0.35, 1.1),
+            new Fx.Part(GEM, 0, 1.9, 0, 0.2, 0.9, 0.2), new Fx.Part(GEM, 0, 2.8, 0, 0.12, 1.2, 0.12));
+    /** Bande au sol de la largeur exacte du rayon (1,4 bloc) sur sa longueur. */
+    private static final List<Fx.Part> LANE = List.of(
+            new Fx.Part(GEM, 0, 0.06, 2.88, 1.4, 0.05, 5.75), new Fx.Part(Material.PINK_CONCRETE, 0.7, 0.09, 2.88, 0.08, 0.1, 5.75),
+            new Fx.Part(Material.PINK_CONCRETE, -0.7, 0.09, 2.88, 0.08, 0.1, 5.75), new Fx.Part(Material.AMETHYST_BLOCK, 0, 0.1, 5.7, 1.4, 0.1, 0.1),
+            new Fx.Part(Material.SEA_LANTERN, 0, 1.5, 0.6, 0.35, 0.35, 0.35), new Fx.Part(GEM, 0, 1.5, 0.6, 0.6, 0.6, 0.6));
+
     public Taric() {
         super("taric", "Taric", ChampionRole.SUPPORT,
                 new ChampionStats(645, 55, 0, 40, 28, 0.625, 0, 340, 1.5, 6));
@@ -46,6 +61,7 @@ public final class Taric extends BaseChampion {
         initSystems(6, ResourceSystem.ResourceType.MANA, 300, 60, 8.5, 0.8);
     }
 
+    private static boolean hidden(Player p) { return fr.lolmc.champion.kit.Stealth.is(p); }
     private void syncBravado() {
         if (bravadoUntil < System.currentTimeMillis()) bravado = 0;
         boolean on = bravado > 0;
@@ -93,7 +109,7 @@ public final class Taric extends BaseChampion {
         Player p = partner(self);
         if (p == null) return;
         Kit.resist(p, armor, 0, 20);
-        Kit.ring(p.getLocation(), 0.7, Material.PINK_STAINED_GLASS, 20);
+        if (!hidden(self) && !hidden(p)) Fx.link(self, p, GEM, 0.08, 20); // lien visible tant qu'il tient
     }
 
     class AA extends BasicAttackAbility {
@@ -104,7 +120,7 @@ public final class Taric extends BaseChampion {
             bravado--;
             bravadoUntil = System.currentTimeMillis() + 5000;
             Kit.magic(c, t, Kit.byLevel(c, 25, 93) + 0.15 * s.getBonusArmor());
-            Kit.impact(t, Material.PINK_STAINED_GLASS);
+            Fx.cut(t, GEM, 2);
             double cut = 1 + Math.min(1, s.getFinalAbilityHaste() / 100); // 1 à 2 s selon la hâte
             for (int i = 1; i <= 3; i++) Taric.this.getAbility(i).reduceCooldown(c, cut);
             stars = Math.min(Math.max(1, Kit.rank(c, 1)), stars + 1);
@@ -127,9 +143,11 @@ public final class Taric extends BaseChampion {
             Set<Player> healed = new LinkedHashSet<>();
             for (Player p : sources(c)) {
                 healed.addAll(Kit.allies(c, p.getLocation(), 3.25, true));
-                Kit.ring(p.getLocation(), 3.25, Material.PINK_STAINED_GLASS, 10);
+                if (hidden(p)) continue;
+                Fx.wave(p.getLocation(), 3.25, GEM, 10);
+                Fx.disc(p.getLocation(), 3.25, GEM, 12);
             }
-            for (Player p : healed) { Kit.heal(c, p, heal); Kit.burst(p.getLocation(), Material.PINK_STAINED_GLASS, 0.7); }
+            for (Player p : healed) { Kit.heal(c, p, heal); if (!hidden(p)) Fx.rise(p, Material.AMETHYST_BLOCK, 9); }
             Kit.sound(c, Sound.BLOCK_AMETHYST_BLOCK_CHIME, 1f, 1.2f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -158,9 +176,10 @@ public final class Taric extends BaseChampion {
                 Kit.shield(c, p, pct() * Kit.maxHp(p), 50);
                 Kit.msg(p, "🛡 Lié à Taric", NamedTextColor.LIGHT_PURPLE);
                 Kit.msg(c, "🛡 Lié à " + p.getName(), NamedTextColor.LIGHT_PURPLE);
-                Kit.ring(p.getLocation(), 1, Material.PINK_STAINED_GLASS, 20);
+                Fx.shield(p, GEM, 50);
+                if (!hidden(p)) Fx.link(c, p, Material.AMETHYST_BLOCK, 0.16, 20);
             }
-            Kit.ring(c.getLocation(), 1, Material.PINK_STAINED_GLASS, 20);
+            Fx.shield(c, GEM, 50);
             Kit.sound(c, Sound.ITEM_SHIELD_BLOCK, 1f, 1.5f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -182,18 +201,25 @@ public final class Taric extends BaseChampion {
         @Override public void cast(Player c, ChampionStats s, Player t) {
             double dmg = dmg(s);
             var dir = Kit.facing(c); // la direction est fixée au lancer, le départ suit Taric et son allié
-            Kit.repeat(0, 5, 4, _ -> {
-                for (Player p : sources(c)) Kit.beam(p.getLocation().add(0, 0.3, 0), dir, 5.75, Material.PINK_STAINED_GLASS, 6);
-            });
+            double yaw = Math.toDegrees(Math.atan2(-dir.getX(), dir.getZ()));
+            for (Player p : sources(c)) { // l'annonce suit chaque source jusqu'au tir
+                if (hidden(p)) continue;
+                Fx.Model lane = Fx.model(p.getLocation(), yaw, 1, 20, LANE);
+                Kit.repeat(0, 1, 20, _ -> {
+                    if (!lane.alive()) return;
+                    if (hidden(p) || !sources(c).contains(p)) lane.remove(); else lane.move(p.getLocation());
+                });
+            }
             Kit.sound(c, Sound.BLOCK_BEACON_POWER_SELECT, 1f, 1.5f);
             Kit.later(20, () -> {
                 if (!c.isOnline() || !Kit.hasChampion(c)) return;
                 Set<LivingEntity> hits = new LinkedHashSet<>();
                 for (Player p : sources(c)) {
-                    Kit.beam(p.getLocation().add(0, 1, 0), dir, 5.75, Material.WHITE_STAINED_GLASS, 8);
+                    Fx.beam(p.getLocation().add(0, 1, 0), dir, 5.75, 1.3, Material.WHITE_STAINED_GLASS, GEM, 10);
+                    Fx.scatter(p.getLocation().add(dir.clone().multiply(5.2)), 1.2, Material.AMETHYST_BLOCK, 8);
                     hits.addAll(Kit.inLine(c, p.getLocation(), dir, 5.75, 0.7));
                 }
-                for (var e : hits) { Kit.magic(c, e, dmg); Kit.stun(e, 30); }
+                for (var e : hits) { Kit.magic(c, e, dmg); Kit.stun(e, 30); Fx.itemOn(e, Material.AMETHYST_SHARD, 2.7, 0.7, 30); }
                 Kit.sound(c, Sound.ENTITY_FIREWORK_ROCKET_TWINKLE, 1f, 1.2f);
             });
         }
@@ -209,20 +235,34 @@ public final class Taric extends BaseChampion {
             resourceCost = 100;
         }
         @Override public void cast(Player c, ChampionStats s, Player t) {
-            Kit.repeat(0, 10, 5, _ -> {
-                for (Player p : sources(c)) Kit.ring(p.getLocation(), 4, Material.PURPLE_STAINED_GLASS, 11);
-            });
+            for (Player p : sources(c)) { // cercle collé à chaque source, étoile qui touche le sol à 2,5 s
+                if (hidden(p)) continue;
+                Fx.ringOn(p, 4, Material.PURPLE_STAINED_GLASS, 50);
+                Fx.Model star = Fx.model(p.getLocation().add(0, 16, 0), 0, 0.6, 52, STAR);
+                Kit.repeat(0, 1, 50, i -> {
+                    if (!star.alive()) return;
+                    if (hidden(p) || !sources(c).contains(p)) { star.remove(); return; }
+                    double x = (i + 1) / 50.0;
+                    star.move(p.getLocation().add(0, 2.2 + 13.8 * (1 - x * x), 0));
+                    if (i % 5 == 0) star.pose(9 * i, 0, 0.6 + 0.6 * x, 5);
+                });
+            }
             Kit.sound(c, Sound.BLOCK_BEACON_ACTIVATE, 1.5f, 0.8f);
             Kit.later(50, () -> {
                 if (!c.isOnline() || !Kit.hasChampion(c)) return;
                 Set<Player> saved = new LinkedHashSet<>();
-                for (Player p : sources(c)) saved.addAll(Kit.allies(c, p.getLocation(), 4, true));
+                for (Player p : sources(c)) {
+                    saved.addAll(Kit.allies(c, p.getLocation(), 4, true));
+                    if (hidden(p)) continue;
+                    Fx.wave(p.getLocation(), 4, Material.PURPLE_STAINED_GLASS, 10);
+                    Fx.pillar(p.getLocation(), 1.6, 9, GEM, 14);
+                    Fx.scatter(p.getLocation(), 4, Material.AMETHYST_BLOCK, 14);
+                }
                 for (Player p : saved) {
                     Kit.untargetable(p, 50);
                     Kit.msg(p, "🌟 Invulnérable !", NamedTextColor.LIGHT_PURPLE);
-                    Location at = p.getLocation();
-                    Kit.burst(at, Material.PURPLE_STAINED_GLASS, 1.5);
-                    Kit.repeat(0, 5, 10, _ -> { if (Kit.alive(p)) Kit.ring(p.getLocation(), 0.8, Material.WHITE_STAINED_GLASS, 6); });
+                    Fx.shield(p, Material.MAGENTA_STAINED_GLASS, 50); // cristal pendant toute l'invulnérabilité
+                    Fx.ringOn(p, 0.8, Material.AMETHYST_BLOCK, 50);
                 }
                 Kit.sound(c, Sound.BLOCK_END_PORTAL_SPAWN, 0.4f, 1.6f);
             });

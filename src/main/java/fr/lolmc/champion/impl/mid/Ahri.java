@@ -3,19 +3,21 @@ package fr.lolmc.champion.impl.mid;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
 import fr.lolmc.champion.kit.Recast;
+import fr.lolmc.champion.kit.Stealth;
 import fr.lolmc.stats.ChampionStats;
 import fr.lolmc.stats.ResourceSystem;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
-import org.bukkit.entity.BlockDisplay;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.util.Vector;
 
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -46,18 +48,32 @@ public final class Ahri extends BaseChampion {
         initSystems(2.5, ResourceSystem.ResourceType.MANA, 418, 25, 8, 0.8);
     }
 
+    /** Orientation Minecraft (degrés) d'une direction. */
+    private static double yaw(Vector d) { return Math.toDegrees(Math.atan2(-d.getX(), d.getZ())); }
+    /** Fait avancer un modèle comme un projectile droit ({@code speed} blocs/s) jusqu'à ce que {@code over[0]} soit vrai. */
+    private static void fly(Fx.Model m, Location from, Vector dir, double range, double speed, boolean[] over) {
+        Vector step = dir.clone().normalize().multiply(speed / 20);
+        int n = (int) Math.ceil(range / speed * 20) + 1;
+        Kit.repeat(0, 1, n, i -> {
+            if (over[0] || i == n - 1) { m.remove(); return; }
+            m.move(from.clone().add(step.clone().multiply(i + 1)));
+        });
+    }
+
     @Override public void onDamageDealt(Player c, LivingEntity t, double dealt, boolean ability) {
         if (Kit.isChampion(t)) lastDamage.put(t.getUniqueId(), System.currentTimeMillis());
     }
     @Override public void onUnitKill(Player c, LivingEntity v) {
         if (++fragments < 9) return;
         fragments = 0;
+        Fx.rise(c, Material.LIGHT_BLUE_STAINED_GLASS, 8);
         Kit.heal(c, c, Kit.byLevel(c, 35, 95) + 0.20 * getStats().getFinalAP());
         Kit.sound(c, Sound.BLOCK_AMETHYST_BLOCK_CHIME, 1f, 1.2f);
     }
     @Override public void onTakedown(Player c, Player victim, boolean kill) {
         Long at = lastDamage.remove(victim.getUniqueId());
         if (!kill && (at == null || at + 3000 < System.currentTimeMillis())) return;
+        Fx.rise(c, Material.PINK_STAINED_GLASS, 12);
         Kit.heal(c, c, Kit.byLevel(c, 75, 165) + 0.30 * getStats().getFinalAP());
         if (getAbility(4) instanceof R r) r.essence(c);
     }
@@ -79,27 +95,36 @@ public final class Ahri extends BaseChampion {
         private double dmg(ChampionStats s) { return Kit.at(getLevel(), 35, 60, 85, 110, 135) + 0.50 * s.getFinalAP(); }
         @Override public void cast(Player c, ChampionStats s, Player t) {
             double dmg = dmg(s);
-            Kit.later(5, () -> {
-                if (!Kit.alive(c)) return;
-                Kit.sound(c, Sound.ENTITY_ILLUSIONER_CAST_SPELL, 1f, 1.4f);
-                Kit.shot(c, 9, 1, 15.5, true, Material.HEART_OF_THE_SEA, e -> Kit.magic(c, e, dmg), (hits, end) -> comeBack(c, end, dmg));
+            Location from = c.getEyeLocation();
+            boolean[] over = {false};
+            Kit.sound(c, Sound.ENTITY_ILLUSIONER_CAST_SPELL, 1f, 1.4f);
+            fly(orb(from, Material.LIGHT_BLUE_STAINED_GLASS), from, from.getDirection(), 9, 15.5, over);
+            Kit.shotFrom(c, from, from.getDirection(), 9, 1, 15.5, true, null, null, e -> Kit.magic(c, e, dmg), (hits, end) -> {
+                over[0] = true;
+                comeBack(c, end, dmg);
             });
+        }
+        /** Orbe lumineux dans ses coques de verre, large comme le sort (2 blocs). */
+        private static Fx.Model orb(Location at, Material shell) {
+            return Fx.model(at, 0, 1, 110, List.of(new Fx.Part(Material.SEA_LANTERN, 0, 0, 0, 0.75, 0.75, 0.75),
+                    new Fx.Part(shell, 0, 0, 0, 1.25, 1.25, 1.25, 0.78), new Fx.Part(shell, 0, 0, 0, 1.45, 0.9, 0.9, 0.3), new Fx.Part(shell, 0, 0, 0, 0.9, 1.45, 1.45)));
         }
         /** Retour vers Ahri, même si elle se déplace, de plus en plus vite : dégâts bruts. */
         private void comeBack(Player c, Location from, double dmg) {
-            BlockDisplay orb = Kit.display(from, Material.LIGHT_BLUE_STAINED_GLASS, 0.6f, 0.6f);
+            Fx.Model orb = orb(from, Material.WHITE_STAINED_GLASS); // blanc : dégâts bruts
             Set<UUID> hit = new HashSet<>();
             Location pos = from.clone();
-            double[] speed = {3};
+            double[] speed = {0.6}; // de 60 à 2600 unités/s
             Kit.repeat(1, 1, 100, i -> {
-                if (!orb.isValid()) return;
+                if (!orb.alive()) return;
                 if (i == 99 || !c.isOnline() || !Kit.hasChampion(c) || !c.getWorld().equals(pos.getWorld())) { orb.remove(); return; }
                 Vector to = c.getLocation().add(0, 1, 0).toVector().subtract(pos.toVector());
-                speed[0] = Math.min(26, speed[0] + 1.2);
+                speed[0] = Math.min(26, speed[0] + 0.95);
                 double st = speed[0] / 20;
                 boolean arrived = to.length() <= st + 0.5;
                 if (!arrived) pos.add(to.normalize().multiply(st));
-                orb.teleport(new Location(pos.getWorld(), pos.getX(), pos.getY(), pos.getZ()));
+                orb.move(pos);
+                if (i % 3 == 0) orb.pose(12 * i, 0, 1, 3);
                 for (var e : Kit.enemies(c, pos, 2.5))
                     if (e.getLocation().add(0, 1, 0).distance(pos) <= 1.5 && hit.add(e.getUniqueId())) Kit.pure(c, e, dmg);
                 if (arrived) orb.remove();
@@ -123,18 +148,32 @@ public final class Ahri extends BaseChampion {
             Map<UUID, Integer> hits = new HashMap<>();
             Kit.speedDecaying(c, 0.40, 40);
             Kit.sound(c, Sound.ITEM_FIRECHARGE_USE, 0.7f, 1.6f);
-            Kit.repeat(5, 3, 15, i -> {
+            // Trois flammes tournent autour d'Ahri (2,5 s) ; elles visent dès 0,25 s, puis toute cible dès 0,4 s
+            List<Fx.Model> lights = new ArrayList<>();
+            if (!Stealth.is(c)) for (int k = 0; k < 3; k++) lights.add(Fx.model(orbit(c, k, 0), 0, 1, 54, List.of(
+                    new Fx.Part(Material.SEA_LANTERN, 0, 0, 0, 0.28, 0.28, 0.28), new Fx.Part(Material.LIGHT_BLUE_STAINED_GLASS, 0, 0.15, 0, 0.42, 0.7, 0.42),
+                    new Fx.Part(Material.BLUE_STAINED_GLASS, 0, 0.5, 0, 0.2, 0.5, 0.2, 0.3))));
+            Kit.repeat(1, 1, 50, i -> {
+                if (i == 49 || !Kit.alive(c) || Stealth.is(c)) lights.forEach(Fx.Model::remove);
                 if (flames[0] <= 0 || !Kit.alive(c)) return;
-                Kit.ring(c.getLocation().add(0, 0.8, 0), 1, Material.LIGHT_BLUE_STAINED_GLASS, 4);
-                LivingEntity e = pick(c, dmg, i >= 1);
+                for (int k = 0; k < lights.size(); k++) lights.get(k).move(orbit(c, k, i));
+                if (i < 4 || (i - 4) % 3 != 0) return;
+                LivingEntity e = pick(c, dmg, i >= 7);
                 if (e == null) return;
-                flames[0]--;
+                int k = --flames[0];
+                if (k < lights.size()) lights.get(k).remove();
                 boolean first = hits.merge(e.getUniqueId(), 1, Integer::sum) == 1;
-                Kit.homing(c, e, 14, Material.SOUL_LANTERN, () -> {
+                Kit.homingFrom(c, orbit(c, k, i), e, 14, Material.SOUL_LANTERN, () -> {
                     if (!Kit.isEnemy(c, e)) return;
                     Kit.magic(c, e, (first ? dmg : dmg * 0.40) * (Kit.isMinion(e) && Kit.hpRatio(e) < 0.20 ? 2 : 1));
+                    Fx.scatter(e.getLocation().add(0, 0.8, 0), 0.8, Material.LIGHT_BLUE_STAINED_GLASS, 5);
                 });
             });
+        }
+        /** Place de la flamme {@code k} : 1 bloc autour d'Ahri, environ 76° par seconde. */
+        private static Location orbit(Player c, int k, int tick) {
+            double a = 2 * Math.PI * k / 3 + tick * 0.0663;
+            return c.getLocation().add(Math.cos(a), 0.9, Math.sin(a));
         }
         /** Priorité : champion charmé, champion, sbire achevable, dernière cible attaquée, puis le plus proche. */
         private LivingEntity pick(Player c, double dmg, boolean any) {
@@ -167,17 +206,27 @@ public final class Ahri extends BaseChampion {
         @Override public void cast(Player c, ChampionStats s, Player t) {
             double dmg = dmg(s);
             int ticks = (int) Kit.at(getLevel(), 24, 27, 30, 33, 36);
-            Kit.later(5, () -> {
-                if (!Kit.alive(c)) return;
-                Kit.sound(c, Sound.ENTITY_ALLAY_ITEM_THROWN, 1f, 1.3f);
-                Kit.shot(c, 10, 0.6, 15.5, false, Material.PINK_TULIP, e -> {
-                    Kit.magic(c, e, dmg);
-                    if (!Kit.alive(e)) return;
-                    charmed.put(e.getUniqueId(), System.currentTimeMillis() + ticks * 50L);
-                    Kit.charm(e, c, ticks);
-                    Kit.impact(e, Material.PINK_STAINED_GLASS);
-                }, null);
-            });
+            Location from = c.getEyeLocation();
+            boolean[] over = {false};
+            Kit.sound(c, Sound.ENTITY_ALLAY_ITEM_THROWN, 1f, 1.3f);
+            fly(heart(from, yaw(Kit.flat(from.getDirection()))), from, from.getDirection(), 10, 15.5, over);
+            Kit.shotFrom(c, from, from.getDirection(), 10, 0.6, 15.5, false, null, null, e -> {
+                Kit.magic(c, e, dmg);
+                if (!Kit.alive(e)) return;
+                charmed.put(e.getUniqueId(), System.currentTimeMillis() + ticks * 50L);
+                Kit.charm(e, c, ticks);
+                Fx.itemOn(e, Material.PINK_DYE, 2.6, 0.7, ticks);
+                Fx.rise(e, Material.PINK_STAINED_GLASS, 10);
+                Fx.explode(e.getLocation(), 1, Material.PINK_STAINED_GLASS, Material.PINK_CONCRETE);
+            }, (hits, end) -> over[0] = true);
+        }
+        /** Cœur rose de 1,2 bloc de large, face à la cible. */
+        private static Fx.Model heart(Location at, double yaw) {
+            Material p = Material.PINK_CONCRETE;
+            return Fx.model(at, yaw, 1, 18, List.of(new Fx.Part(p, 0.3, 0.32, 0, 0.45, 0.3, 0.3), new Fx.Part(p, -0.3, 0.32, 0, 0.45, 0.3, 0.3),
+                    new Fx.Part(p, 0, 0.08, 0, 1.2, 0.3, 0.3), new Fx.Part(p, 0, -0.16, 0, 0.85, 0.2, 0.3), new Fx.Part(p, 0, -0.35, 0, 0.5, 0.2, 0.3),
+                    new Fx.Part(p, 0, -0.52, 0, 0.2, 0.18, 0.3), new Fx.Part(Material.WHITE_CONCRETE, -0.32, 0.34, 0.16, 0.16, 0.12, 0.04),
+                    new Fx.Part(Material.PINK_STAINED_GLASS, 0, 0, -0.5, 0.7, 0.6, 0.6)));
         }
         @Override public String getDynamicDescription(ChampionStats s) {
             return String.format("Baiser : %.0f dégâts magiques au premier ennemi, qui marche vers Ahri pendant %.2f s.", dmg(s), Kit.at(getLevel(), 1.2, 1.35, 1.5, 1.65, 1.8));
@@ -225,15 +274,32 @@ public final class Ahri extends BaseChampion {
             nextAt = now + 1000;
             double dmg = dmg(s);
             Kit.sound(c, Sound.ENTITY_FOX_AGGRO, 1f, 1.3f);
-            Kit.dashForward(c, 5, 12 + s.getFinalMovementSpeed() / 100, () -> {
+            double speed = 12 + s.getFinalMovementSpeed() / 100;
+            Fx.trail(c, Material.LIGHT_BLUE_STAINED_GLASS, (int) Math.ceil(100 / speed));
+            if (!Stealth.is(c)) fox(c).ride(c, 1, (int) Math.ceil(100 / speed) + 3);
+            Kit.dashForward(c, 5, speed, () -> {
                 if (!Kit.alive(c)) return;
+                Fx.wave(c.getLocation(), 1.5, Material.LIGHT_BLUE_STAINED_GLASS, 8);
                 List<LivingEntity> l = Kit.enemies(c, c.getLocation(), 6);
                 l.removeIf(e -> e instanceof Player p && !c.canSee(p));
                 l.sort(Comparator.comparing((LivingEntity e) -> !Kit.isChampion(e))
                         .thenComparingDouble(e -> e.getLocation().distanceSquared(c.getLocation())));
                 for (var e : l.subList(0, Math.min(3, l.size())))
-                    Kit.homing(c, e, 14, Material.AMETHYST_SHARD, () -> { if (Kit.isEnemy(c, e)) Kit.magic(c, e, dmg); });
+                    Kit.homing(c, e, 14, Material.SOUL_LANTERN, () -> {
+                        if (!Kit.isEnemy(c, e)) return;
+                        Kit.magic(c, e, dmg);
+                        Fx.explode(e.getLocation(), 0.9, Material.LIGHT_BLUE_STAINED_GLASS, Material.SEA_LANTERN);
+                    });
             });
+        }
+        /** Esprit renard à neuf queues qui court avec Ahri. */
+        private static Fx.Model fox(Player c) {
+            Material g = Material.LIGHT_BLUE_STAINED_GLASS, w = Material.WHITE_STAINED_GLASS;
+            List<Fx.Part> l = new ArrayList<>(List.of(new Fx.Part(g, 0, 0.9, -0.2, 0.8, 0.8, 1.7), new Fx.Part(g, 0, 1.3, 1.0, 0.7, 0.6, 0.6),
+                    new Fx.Part(w, 0, 1.18, 1.5, 0.3, 0.25, 0.5), new Fx.Part(w, 0.24, 1.75, 0.95, 0.2, 0.4, 0.12), new Fx.Part(w, -0.24, 1.75, 0.95, 0.2, 0.4, 0.12)));
+            for (int k = -4; k <= 4; k++) // queues en éventail
+                l.add(new Fx.Part(k % 2 == 0 ? w : g, 0.28 * k, 1.75 - 0.09 * Math.abs(k), -1.7, 0.2, 0.22, 1.7, 0.6));
+            return Fx.model(c.getLocation(), c.getLocation().getYaw(), 1, 30, l);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
             return String.format("Ruée puis traits sur 3 ennemis proches : %.0f dégâts magiques chacun. Deux relances gratuites en 15 s, une de plus par élimination.", dmg(s));

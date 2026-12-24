@@ -4,6 +4,7 @@ import fr.lolmc.LolPlugin;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
 import fr.lolmc.champion.kit.Summon;
 import fr.lolmc.game.GameStructure;
@@ -16,7 +17,6 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.Blaze;
-import org.bukkit.entity.BlockDisplay;
 import org.bukkit.entity.Husk;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -54,6 +54,17 @@ public final class Azir extends BaseChampion {
         setAbility(0, new AA()); setAbility(1, new Q());
         setAbility(2, new W()); setAbility(3, new E()); setAbility(4, new R());
         initSystems(7, ResourceSystem.ResourceType.MANA, 320, 50, 8, 0.8);
+    }
+
+    /** Orientation Minecraft d'une direction. */
+    private static double yaw(Vector d) { return Math.toDegrees(Math.atan2(-d.getX(), d.getZ())); }
+    /** Disque solaire doré sur son socle. */
+    private static Fx.Model discModel(Location at, int life) {
+        Material gold = Material.GOLD_BLOCK, stone = Material.CHISELED_SANDSTONE;
+        return Fx.model(at, 0, 1.2, life, List.of(new Fx.Part(stone, 0, 0.3, 0, 2.2, 0.6, 2.2), new Fx.Part(stone, 0, 1.1, -0.6, 0.7, 1.2, 0.5),
+                new Fx.Part(gold, 0, 3, -0.6, 2.8, 1.5, 0.25), new Fx.Part(gold, 0, 3, -0.6, 1.5, 2.8, 0.25), new Fx.Part(gold, 0, 3, -0.6, 2.3, 2.3, 0.22),
+                new Fx.Part(Material.SHROOMLIGHT, 0, 3, -0.6, 1.1, 1.1, 0.4), new Fx.Part(Material.LAPIS_BLOCK, 0, 4.7, -0.6, 0.35, 0.7, 0.2),
+                new Fx.Part(gold, 1.8, 3, -0.6, 0.8, 0.3, 0.2), new Fx.Part(gold, -1.8, 3, -0.6, 0.8, 0.3, 0.2)));
     }
 
     private double byLvl(double a, double b) { return a + (b - a) * (getLevelSystem().getLevel() - 1) / 17.0; }
@@ -102,16 +113,18 @@ public final class Azir extends BaseChampion {
             Location spot = at.clone().add(0.5, 1, 0.5);
             Kit.ring(spot, 2, Material.GOLD_BLOCK, 100);
             Kit.msg(self, "☀ Le Disque solaire s'élève…", NamedTextColor.GOLD);
-            Kit.later(100, () -> { if (self.isOnline() && Kit.hasChampion(self)) raiseDisc(self, spot); });
+            Fx.Model disc = discModel(spot.clone().subtract(0, 6, 0), 1010); // il sort lentement des ruines
+            Kit.repeat(0, 1, 100, i -> disc.move(spot.clone().subtract(0, 6 - 0.06 * (i + 1), 0)));
+            Kit.later(101, () -> { if (self.isOnline() && Kit.hasChampion(self)) raiseDisc(self, spot, disc); else disc.remove(); });
             return;
         }
     }
-    private void raiseDisc(Player self, Location spot) {
+    private void raiseDisc(Player self, Location spot, Fx.Model disc) {
         double res = byLvl(30, 90);
         Summon.of(self, spot, Blaze.class, DISC).hp(1750).resist(res, res).fixed().scale(1.8).life(900)
                 .attack(byLvl(230, 410) + 0.40 * getStats().getFinalAP(), 0.833, 7.5, DmgType.MAGICAL)
-                .ranged(Material.SUNFLOWER).spawn();
-        Kit.burst(spot, Material.GOLD_BLOCK, 2);
+                .ranged(Material.SUNFLOWER).onEnd(x -> disc.remove()).spawn();
+        Fx.explode(spot, 2.5, Material.YELLOW_STAINED_GLASS, Material.GOLD_BLOCK);
         Kit.sound(self, Sound.BLOCK_BEACON_ACTIVATE, 1f, 0.7f);
     }
 
@@ -140,7 +153,8 @@ public final class Azir extends BaseChampion {
                     if (!e.equals(t) && hit.add(e.getUniqueId())) Kit.magic(c, e, full * splash);
                 g.mob().lookAt(t);
                 g.mob().swingMainHand();
-                Kit.beam(g.location().add(0, 1, 0), dir, STAB, Material.YELLOW_STAINED_GLASS, 4);
+                Fx.thrust(g.location().add(0, 1.1, 0), dir, STAB, 0.5, Material.GOLD_BLOCK); // coup de lance
+                Fx.cut(t, Material.YELLOW_STAINED_GLASS, 1);
             }
             if (!first) Kit.sound(c, Sound.ITEM_TRIDENT_HIT, 0.8f, 1.1f);
         }
@@ -164,6 +178,7 @@ public final class Azir extends BaseChampion {
             Vector dir = Kit.toward(c.getLocation(), dest), side = new Vector(-dir.getZ(), 0, dir.getX());
             Set<UUID> hit = new HashSet<>(); // un soldat de plus n'inflige rien de plus
             int n = soldiers.size();
+            Kit.ring(dest, 1.5, Material.YELLOW_STAINED_GLASS, 20);
             for (int i = 0; i < n; i++) {
                 Summon g = soldiers.get(i);
                 Location from = g.location(), to = dest.clone().add(side.clone().multiply((i - (n - 1) / 2.0) * 1.3));
@@ -171,6 +186,7 @@ public final class Azir extends BaseChampion {
                 Vector path = to.toVector().subtract(from.toVector());
                 int steps = (int) Math.max(1, Math.ceil(path.length() / 0.8)); // 16 blocs/s
                 Location start = from.clone();
+                Fx.trail(g.mob(), Material.SAND, 4 + Math.min(60, steps));
                 Kit.repeat(3, 1, Math.min(60, steps), k -> {
                     if (!g.alive() || !Kit.alive(c)) return;
                     Location at = start.clone().add(path.clone().multiply((k + 1) / (double) steps));
@@ -179,6 +195,7 @@ public final class Azir extends BaseChampion {
                     for (var e : Kit.enemies(c, at, 1.5)) if (hit.add(e.getUniqueId())) {
                         Kit.magic(c, e, dmg);
                         Kit.slow(e, 0.25, 20);
+                        Kit.impact(e, Material.SAND);
                     }
                 });
             }
@@ -203,10 +220,16 @@ public final class Azir extends BaseChampion {
             Kit.later(5, () -> {
                 if (!Kit.alive(c)) return;
                 Summon g = Summon.of(c, at, Husk.class, SOLDIER).hp(100).fixed().untargetable().life(200).spawn();
-                if (g.mob().getEquipment() != null) g.mob().getEquipment().setItemInMainHand(new ItemStack(Material.TRIDENT));
+                var gear = g.mob().getEquipment();
+                if (gear != null) { // garde dorée de Shurima
+                    gear.setItemInMainHand(new ItemStack(Material.TRIDENT));
+                    gear.setHelmet(new ItemStack(Material.GOLDEN_HELMET));
+                    gear.setChestplate(new ItemStack(Material.GOLDEN_CHESTPLATE));
+                }
                 g.mob().setInvulnerable(true);
                 g.mob().setCollidable(false);
-                Kit.burst(at, Material.SAND, 0.8);
+                Fx.spikes(at, 0.9, 7, Material.SANDSTONE, 6);
+                Fx.wave(at, 1.4, Material.SAND, 8);
             });
             Kit.sound(c, Sound.ENTITY_HUSK_AMBIENT, 0.8f, 0.7f);
         }
@@ -235,8 +258,11 @@ public final class Azir extends BaseChampion {
             if (best == null) { cancelCast(); Kit.msg(c, "Aucun soldat des sables à portée", NamedTextColor.GRAY); return; }
             double val = val(s);
             Kit.shield(c, c, val, 30);
+            Fx.shield(c, Material.YELLOW_STAINED_GLASS, 30);
+            Fx.trail(c, Material.SAND, 14);
             Kit.dashThrough(c, Kit.toward(c.getLocation(), best.location()), Kit.flatDistance(c.getLocation(), best.location()), 17, 0.8, e -> {
                 Kit.magic(c, e, val);
+                Kit.impact(e, Material.SANDSTONE);
                 if (!Kit.isChampion(e)) return false;
                 getAbility(2).reduceCooldown(c, 100); // un champion touché rend une charge de soldat
                 return true;
@@ -261,24 +287,49 @@ public final class Azir extends BaseChampion {
             Location from = c.getLocation().clone();
             Vector dir = Kit.facing(c);
             Kit.slow(c, 0.95, 10);
+            // Annonce : la bande balayée par la charge
+            Fx.model(from, yaw(dir), 1, 20, List.of(new Fx.Part(Material.YELLOW_STAINED_GLASS, 0, 0.06, 1.25, 2 * half, 0.04, 9),
+                    new Fx.Part(Material.GOLD_BLOCK, half, 0.1, 1.25, 0.14, 0.12, 9), new Fx.Part(Material.GOLD_BLOCK, -half, 0.1, 1.25, 0.14, 0.12, 9)));
             Kit.later(5, () -> { // la charge part même si Azir meurt
                 if (!c.isOnline() || !Kit.hasChampion(c)) return;
                 Location back = from.clone().subtract(dir.clone().multiply(3.25));
-                for (var e : Kit.inLine(c, back, dir, 9, half)) {
-                    Kit.magic(c, e, dmg);
-                    double along = e.getLocation().toVector().subtract(from.toVector()).setY(0).dot(dir);
-                    if (Kit.alive(e) && along < 6.5) Kit.push(e, dir, 6.8 - along, 12, null);
-                }
+                Fx.Model wallModel = phalanx(back, dir, wall);
+                Set<UUID> hit = new HashSet<>();
                 Kit.sound(c, Sound.ENTITY_IRON_GOLEM_ATTACK, 1f, 0.6f);
-                Kit.later(12, () -> barrier(c, from.clone().add(dir.clone().multiply(5.75)), dir, wall));
+                Kit.repeat(0, 1, 13, i -> { // 9 blocs à 14 blocs/s : chacun est touché quand la ligne l'atteint
+                    double front = Math.min(9, 0.7 * (i + 1));
+                    wallModel.move(back.clone().add(dir.clone().multiply(front)));
+                    if (!c.isOnline() || !Kit.hasChampion(c)) return;
+                    for (var e : Kit.inLine(c, back, dir, front, half)) {
+                        if (!hit.add(e.getUniqueId())) continue;
+                        Kit.magic(c, e, dmg);
+                        if (!Kit.alive(e)) continue;
+                        double along = e.getLocation().toVector().subtract(from.toVector()).setY(0).dot(dir);
+                        if (along < 6.5) Kit.push(e, dir, 6.8 - along, 14, null);
+                        if (!Kit.isEpic(e)) Kit.stun(e, 20); // projeté pendant 1 s
+                        Kit.impact(e, Material.GOLD_BLOCK);
+                    }
+                });
+                Kit.later(14, () -> barrier(c, from.clone().add(dir.clone().multiply(5.75)), dir, wall));
             });
+        }
+        /** Ligne de soldats géants, boucliers dorés levés et lances pointées : elle charge puis reste en mur. */
+        private Fx.Model phalanx(Location at, Vector dir, double half) {
+            int n = (int) Math.round(2 * half / 1.2);
+            List<Fx.Part> l = new ArrayList<>();
+            for (int i = 0; i < n; i++) {
+                double x = (i - (n - 1) / 2.0) * 1.2;
+                l.add(new Fx.Part(Material.CHISELED_SANDSTONE, x, 0.95, 0, 0.7, 1.9, 0.45));
+                l.add(new Fx.Part(Material.SMOOTH_SANDSTONE, x, 2.15, 0, 0.48, 0.5, 0.48));
+                l.add(new Fx.Part(Material.GOLD_BLOCK, x, 1.0, 0.38, 1.05, 1.5, 0.14));
+                l.add(new Fx.Part(Material.LAPIS_BLOCK, x, 1.1, 0.47, 0.35, 0.35, 0.08));
+                l.add(new Fx.Part(Material.GOLD_BLOCK, x + 0.45, 1.95, 0.7, 0.1, 0.1, 2.0, -0.25));
+            }
+            return Fx.model(at, yaw(dir), 1, 116, l);
         }
         /** Mur de boucliers de 5 s : repousse les ennemis, laisse passer les alliés. */
         private void barrier(Player c, Location mid, Vector dir, double half) {
             Vector side = new Vector(-dir.getZ(), 0, dir.getX());
-            List<BlockDisplay> blocks = new ArrayList<>();
-            for (double x = -half; x <= half; x += 1.2)
-                blocks.add(Kit.display(mid.clone().add(side.clone().multiply(x)), Material.CHISELED_SANDSTONE, 1f, 2.2f));
             Map<UUID, Double> sides = new HashMap<>();
             Kit.repeat(0, 2, 50, i -> {
                 if (c.isOnline() && Kit.hasChampion(c)) for (var e : Kit.enemies(c, mid, half + 2)) {
@@ -290,7 +341,6 @@ public final class Azir extends BaseChampion {
                     Location out = e.getLocation().add(dir.clone().multiply(sign * 0.9 - along));
                     if (Kit.free(out)) e.teleport(out);
                 }
-                if (i == 49) blocks.forEach(BlockDisplay::remove);
             });
         }
         @Override public String getDynamicDescription(ChampionStats s) {

@@ -1,5 +1,7 @@
 package fr.lolmc.champion.impl.support;
 
+import java.util.List;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
@@ -12,7 +14,6 @@ import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
-import org.bukkit.entity.BlockDisplay;
 import org.bukkit.util.Vector;
 
 import fr.lolmc.LolPlugin;
@@ -42,6 +43,16 @@ public final class Maokai extends BaseChampion {
         initSystems(5, ResourceSystem.ResourceType.MANA, 375, 43, 6, 0.6);
     }
 
+    private static final List<Fx.Part> SAPLING = List.of(
+            new Fx.Part(Material.OAK_LOG, 0, 0.35, 0, 0.36, 0.6, 0.36), new Fx.Part(Material.OAK_LEAVES, 0, 0.88, 0, 0.8, 0.5, 0.8),
+            new Fx.Part(Material.LIME_CONCRETE, 0.09, 0.45, 0.19, 0.08, 0.1, 0.04), new Fx.Part(Material.LIME_CONCRETE, -0.09, 0.45, 0.19, 0.08, 0.1, 0.04),
+            new Fx.Part(Material.STRIPPED_OAK_LOG, 0.28, 0.4, 0.12, 0.1, 0.1, 0.4), new Fx.Part(Material.STRIPPED_OAK_LOG, -0.28, 0.4, 0.12, 0.1, 0.1, 0.4));
+    /** Pan de ronces de 2,4 blocs de large ; cinq côte à côte forment le mur de l'ultime. */
+    private static final List<Fx.Part> BRAMBLE = List.of(
+            new Fx.Part(Material.MANGROVE_ROOTS, -0.55, 0.45, 0, 1.2, 0.9, 1.0, 0.3), new Fx.Part(Material.MANGROVE_ROOTS, 0.6, 0.6, 0.1, 1.2, 1.2, 0.9, 0.5),
+            new Fx.Part(Material.STRIPPED_PALE_OAK_WOOD, -0.7, 1.2, 0.2, 0.24, 1.6, 0.24, 0.5), new Fx.Part(Material.STRIPPED_PALE_OAK_WOOD, 0.15, 1.5, 0.3, 0.3, 2.0, 0.3, 0.6),
+            new Fx.Part(Material.STRIPPED_PALE_OAK_WOOD, 0.95, 1.2, 0.2, 0.24, 1.5, 0.24, 0.45), new Fx.Part(Material.LIME_STAINED_GLASS, 0, 0.3, 0.35, 2.3, 0.4, 0.5));
+
     @Override public void onAbilityCast(Player self, int slot) { sapReadyAt -= 4000; }
 
     @Override public void onDamageTaken(Player self, Player attacker, double taken, boolean ability) {
@@ -57,8 +68,9 @@ public final class Maokai extends BaseChampion {
             long now = System.currentTimeMillis();
             if (now < sapReadyAt || Kit.hpRatio(c) > 0.95) return;
             sapReadyAt = now + (long) (1000 * Kit.byLevel(c, 30, 20));
-            Kit.later(5, () -> Kit.heal(c, c, Kit.byLevel(c, 0.04, 0.128) * s.getFinalMaxHP()));
-            Kit.impact(t, Material.LIME_STAINED_GLASS);
+            Kit.later(5, () -> { Kit.heal(c, c, Kit.byLevel(c, 0.04, 0.128) * s.getFinalMaxHP()); Fx.rise(c, Material.LIME_STAINED_GLASS, 8); });
+            Fx.link(t, c, Material.LIME_STAINED_GLASS, 0.2, 6); // sève aspirée
+            Fx.cut(t, Material.LIME_STAINED_GLASS, 2);
             Kit.sound(c, Sound.ENTITY_GENERIC_DRINK, 0.8f, 0.7f);
         }
     }
@@ -84,14 +96,16 @@ public final class Maokai extends BaseChampion {
                     Kit.slow(e, 0.99, 5);
                 };
                 Location at = c.getLocation();
-                Kit.burst(at, Material.MANGROVE_ROOTS, 2);
+                Fx.slash(at.clone().add(0, 0.5, 0), dir, 3.25, 180, Material.OAK_LEAVES); // zone proche, qui repousse
+                Kit.repeat(0, 2, 4, i -> Fx.spikes(at.clone().add(dir.clone().multiply(0.8 + 1.6 * i)), 1.1, 5, Material.STRIPPED_PALE_OAK_WOOD, 9));
+                for (int k = -1; k <= 1; k++) Fx.crack(at.clone().add(new Vector(-dir.getZ(), 0, dir.getX()).multiply(0.8 * k)), dir, 6, Material.MANGROVE_ROOTS, 8);
                 for (var e : Kit.enemies(c, at, 3.25)) { // proches : repoussés et étourdis
                     if (Kit.toward(at, e.getLocation()).dot(dir) < 0 && Kit.flatDistance(at, e.getLocation()) > 1.5) continue;
                     strike.accept(e);
                     Kit.knockback(e, at, Math.max(0.5, 3.2 - Kit.flatDistance(at, e.getLocation())), 14);
                     Kit.stun(e, 10);
                 }
-                Kit.shotFrom(c, at.clone().add(0, 1, 0), dir, 6, 1.1, 16, true, Material.MANGROVE_ROOTS, null, strike, null);
+                Kit.shotFrom(c, at.clone().add(0, 1, 0), dir, 6, 1.1, 16, true, null, null, strike, null);
                 Kit.sound(c, Sound.BLOCK_ROOTS_BREAK, 1.2f, 0.6f);
             });
         }
@@ -113,11 +127,13 @@ public final class Maokai extends BaseChampion {
             double dmg = dmg(s);
             int root = (int) Math.round(20 * Kit.at(getLevel(), 1, 1.1, 1.2, 1.3, 1.4));
             Kit.untargetable(c, (int) Math.ceil(Kit.flatDistance(c.getLocation(), target.getLocation()) / 13 * 20) + 1);
+            Fx.trail(c, Material.MANGROVE_ROOTS, 12);
             Kit.dashTo(c, target, 13, () -> {
                 if (!Kit.isEnemy(c, target)) return; // devenue intouchable
                 Kit.magic(c, target, dmg);
                 Kit.root(target, root);
-                Kit.impact(target, Material.OAK_LEAVES);
+                Fx.spikes(target.getLocation(), 1.0, 9, Material.MANGROVE_ROOTS, root - 5); // racines pendant toute l'immobilisation
+                Fx.scatter(target.getLocation(), 1.4, Material.OAK_LEAVES, 6);
             });
             Kit.sound(c, Sound.BLOCK_VINE_PLACE, 1f, 0.7f);
         }
@@ -156,7 +172,7 @@ public final class Maokai extends BaseChampion {
         private final Player c;
         private final double dmg, slow, speed;
         private final boolean empowered;
-        private final BlockDisplay display;
+        private final Fx.Model model;
         private final org.bukkit.scheduler.BukkitTask task;
         private Location at;
         private LivingEntity prey;
@@ -166,12 +182,14 @@ public final class Maokai extends BaseChampion {
             this.c = c; this.at = at.clone(); this.dmg = dmg; this.empowered = empowered;
             slow = empowered ? Math.min(0.99, 0.45 + (bonusHP + ap) / 10000) : 0.45;
             speed = Kit.byLevel(c, 4, 4.6);
-            display = Kit.display(at, Material.OAK_SAPLING, 0.9f, 0.9f);
             int life = 600 + (empowered ? (int) (20 * 0.015 * bonusHP) : 0);
+            model = Fx.model(at, (float) (Math.random() * 360), 0.2, life + 60, SAPLING);
+            Kit.later(1, () -> model.pose(at.getYaw(), 0, size(), 5));
             task = Kit.repeat(0, 2, life / 2 + 1, i -> { if (i >= life / 2) end(); else tick(); });
         }
 
-        private void end() { task.cancel(); display.remove(); }
+        private double size() { return empowered ? 1.35 : 1; }
+        private void end() { task.cancel(); model.remove(); }
 
         private void tick() {
             if (!c.isOnline() || !Kit.hasChampion(c)) { end(); return; }
@@ -188,12 +206,13 @@ public final class Maokai extends BaseChampion {
             else if (Kit.free(next.clone().subtract(0, 1, 0)) && next.getY() > prey.getLocation().getY()) next.subtract(0, 1, 0);
             if (!Kit.free(next)) { explode(); return; }
             at = next;
-            display.teleport(next);
+            model.move(next); // il trottine vers sa proie
+            if (chase % 4 == 2) model.pose(next.clone().setDirection(Kit.toward(at, prey.getLocation())).getYaw(), chase % 8 == 2 ? 16 : -4, size(), 4);
         }
 
         private void explode() {
             end();
-            Kit.burst(at, Material.OAK_LEAVES, 1.75);
+            Fx.explode(at, 1.75, Material.LIME_STAINED_GLASS, Material.OAK_LEAVES);
             at.getWorld().playSound(at, Sound.ENTITY_GENERIC_EXPLODE, 0.7f, 1.4f);
             for (var e : Kit.enemies(c, at, 1.75)) {
                 if (empowered && !Kit.isMinion(e)) {
@@ -216,6 +235,10 @@ public final class Maokai extends BaseChampion {
         @Override public void cast(Player c, ChampionStats s, Player t) {
             double dmg = dmg(s), ms = Kit.at(getLevel(), 0.40, 0.50, 0.60);
             Vector dir = Kit.facing(c), side = new Vector(-dir.getZ(), 0, dir.getX());
+            Kit.slow(c, 0.95, 10); // immobile pendant l'incantation (0,5 s)
+            float yaw = c.getLocation().setDirection(dir).getYaw();
+            for (int k = -2; k <= 2; k++) // les ronces percent le sol sur toute la largeur du futur mur
+                Fx.spikes(c.getLocation().add(side.clone().multiply(2.4 * k)), 1.1, 4, Material.STRIPPED_PALE_OAK_WOOD, 5);
             Kit.later(10, () -> {
                 if (!Kit.alive(c)) return;
                 Location base = c.getLocation().add(0, 1, 0);
@@ -225,15 +248,22 @@ public final class Maokai extends BaseChampion {
                     Location from = base.clone().add(side.clone().multiply(2.4 * k));
                     if (from.getBlock().getType().isSolid()) continue;
                     // Les ronces accélèrent : 1, 4, 7 puis 7,5 blocs/s
-                    TargetingUtil.launchSkillshot(c, from, dir, 30, 1.2, false, d -> d < 0.5 ? 1 : d < 2.5 ? 4 : d < 9.5 ? 7 : 7.5,
-                            new org.bukkit.inventory.ItemStack(Material.MANGROVE_ROOTS), 1.6f, Material.OAK_LEAVES,
+                    Fx.Model wall = Fx.model(from.clone().subtract(0, 1, 0), yaw, 1, 140, BRAMBLE);
+                    int[] age = {3 * (k + 2)};
+                    TargetingUtil.launchSkillshot(c, from, dir, 30, 1.2, false, d -> {
+                                double v = d < 0.5 ? 1 : d < 2.5 ? 4 : d < 9.5 ? 7 : 7.5;
+                                wall.move(from.clone().subtract(0, 1, 0).add(dir.clone().multiply(d + v / 20)));
+                                if (age[0]++ % 8 == 0) wall.pose(yaw, age[0] % 16 < 8 ? 18 : -4, 1, 8); // il ondule en rampant
+                                return v;
+                            }, null, 1f, null,
                             e -> Kit.isChampion(e) && !caught.contains(e.getUniqueId()), e -> {
                                 caught.add(e.getUniqueId());
                                 double far = Math.min(1, Kit.flatDistance(from, e.getLocation()) / 10);
                                 Kit.magic(c, e, dmg);
                                 Kit.root(e, (int) (20 * (0.75 + 1.5 * far)));
-                                if (!hasted[0]) { hasted[0] = true; Kit.speedDecaying(c, ms, 40); }
-                            }, null);
+                                Fx.spikes(e.getLocation(), 1.1, 9, Material.MANGROVE_ROOTS, (int) (20 * (0.75 + 1.5 * far)) - 5);
+                                if (!hasted[0]) { hasted[0] = true; Kit.speedDecaying(c, ms, 40); Fx.rise(c, Material.LIME_STAINED_GLASS, 8); }
+                            }, (hits, end) -> { wall.remove(); Fx.scatter(end.clone().subtract(0, 1, 0), 1.6, Material.MANGROVE_ROOTS, 6); });
                 }
                 Kit.sound(c, Sound.ENTITY_WARDEN_EMERGE, 1f, 1.4f);
             });

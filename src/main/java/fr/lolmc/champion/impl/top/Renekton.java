@@ -3,17 +3,23 @@ package fr.lolmc.champion.impl.top;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
 import fr.lolmc.stats.ChampionStats;
 import fr.lolmc.stats.ResourceSystem;
 import net.kyori.adventure.text.format.NamedTextColor;
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import fr.lolmc.champion.base.EmpoweredAttack;
 import fr.lolmc.champion.kit.Recast;
+import org.bukkit.entity.Display;
 import org.bukkit.scheduler.BukkitTask;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /** Renekton, valeurs du wiki LoL. */
 public final class Renekton extends BaseChampion {
@@ -22,6 +28,9 @@ public final class Renekton extends BaseChampion {
     private long noFuryUntil = 0;      // un sort enragé ne rend pas de fureur
     private double domHp = 0;          // PV donnés par Dominus
     private BukkitTask domAura, domEnd;
+    private boolean predator = false;  // Prédateur armé : portée +0,5
+    private int predatorCast = 0;
+    private final List<Display> predatorMark = new ArrayList<>();
 
     public Renekton() {
         super("renekton", "Renekton", ChampionRole.TOP,
@@ -55,7 +64,35 @@ public final class Renekton extends BaseChampion {
     }
     @Override public void onDamageDealt(Player c, LivingEntity t, double dealt, boolean ability) { lastCombat = System.currentTimeMillis(); }
     @Override public void onDamageTaken(Player c, Player by, double taken, boolean ability) { lastCombat = System.currentTimeMillis(); }
-    @Override public void onDeath(Player c, Player killer) { endDominus(); }
+    @Override public void onDeath(Player c, Player killer) { endDominus(); endPredator(); }
+
+    private void endPredator() {
+        if (!predator) return;
+        predator = false;
+        setAutoAttackRange(getAutoAttackRange() - 0.5);
+        Fx.clear(predatorMark);
+    }
+
+    /** Gueule de crocodile qui s'ouvre puis claque ; suit {@code on} si elle est donnée. */
+    private static void jaws(Location at, LivingEntity on, double up, double yaw, double scale, int open, int ticks) {
+        Material g = Material.GREEN_TERRACOTTA, w = Material.WHITE_CONCRETE, y = Material.YELLOW_CONCRETE;
+        Fx.Model top = Fx.model(at.clone().add(0, up, 0), yaw, scale, ticks, List.of(
+                new Fx.Part(g, 0, 0.25, -0.2, 0.9, 0.5, 0.8), new Fx.Part(g, 0, 0.18, 0.75, 0.68, 0.26, 1.3),
+                new Fx.Part(y, 0.32, 0.55, 0, 0.18, 0.18, 0.2), new Fx.Part(y, -0.32, 0.55, 0, 0.18, 0.18, 0.2),
+                new Fx.Part(w, 0.28, -0.02, 0.6, 0.09, 0.2, 0.09), new Fx.Part(w, -0.28, -0.02, 0.6, 0.09, 0.2, 0.09),
+                new Fx.Part(w, 0.22, -0.02, 1.25, 0.09, 0.24, 0.09), new Fx.Part(w, -0.22, -0.02, 1.25, 0.09, 0.24, 0.09)));
+        Fx.Model low = Fx.model(at.clone().add(0, up, 0), yaw, scale, ticks, List.of(
+                new Fx.Part(g, 0, -0.18, 0.55, 0.62, 0.18, 1.5), new Fx.Part(w, 0.25, -0.03, 0.9, 0.09, 0.2, 0.09),
+                new Fx.Part(w, -0.25, -0.03, 0.9, 0.09, 0.2, 0.09), new Fx.Part(w, 0.18, -0.03, 1.2, 0.09, 0.2, 0.09), new Fx.Part(w, -0.18, -0.03, 1.2, 0.09, 0.2, 0.09)));
+        Kit.repeat(1, 1, ticks, i -> {
+            if (i == 0) { top.pose(yaw, -32, scale, 2); low.pose(yaw, 28, scale, 2); }
+            if (i == open) { top.pose(yaw, 0, scale, 2); low.pose(yaw, 0, scale, 2); }
+            if (on == null) return;
+            if (!Kit.alive(on)) { top.remove(); low.remove(); return; }
+            Location l = on.getLocation().add(0, up, 0);
+            top.move(l); low.move(l);
+        });
+    }
 
     private void endDominus() {
         if (domAura != null) domAura.cancel();
@@ -95,7 +132,8 @@ public final class Renekton extends BaseChampion {
             }
             Kit.heal(c, c, Math.min(heal, Kit.at(getLevel(), 50, 75, 100, 125, 150) * (rage ? 4 : 1)));
             if (!rage && gain > 0) fury(c, Math.min(30, gain));
-            Kit.ring(c.getLocation(), r, rage ? Material.RED_STAINED_GLASS : Material.ORANGE_STAINED_GLASS, 8);
+            Fx.slash(c, r, 360, rage ? Material.RED_CONCRETE : Material.ORANGE_STAINED_GLASS);
+            Fx.scatter(c.getLocation(), r, rage ? Material.REDSTONE_BLOCK : Material.SANDSTONE, 10);
             Kit.sound(c, Sound.ENTITY_PLAYER_ATTACK_SWEEP, 1f, 0.7f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -112,7 +150,15 @@ public final class Renekton extends BaseChampion {
         private double hit(ChampionStats s) { return Kit.at(getLevel(), 5, 20, 35, 50, 65) + 0.75 * s.getFinalAD(); }
         @Override public void cast(Player c, ChampionStats s, Player t) {
             Kit.sound(c, Sound.ENTITY_RAVAGER_ROAR, 0.6f, 1.4f);
+            endPredator();
+            predator = true;
+            setAutoAttackRange(getAutoAttackRange() + 0.5);
+            int cast = ++predatorCast;
+            Kit.later(140, () -> { if (cast == predatorCast) endPredator(); });
+            predatorMark.addAll(Fx.itemOn(c, Material.BONE, 2.6, 0.7, 140));
+            Fx.rise(c, Material.ORANGE_STAINED_GLASS, 6);
             EmpoweredAttack.arm(c, 7000, (a, e, n) -> {
+                if (cast == predatorCast) endPredator();
                 boolean rage = spendFury(c);
                 double dmg = hit(s);
                 if (rage) {
@@ -120,18 +166,20 @@ public final class Renekton extends BaseChampion {
                     if (e instanceof Player p && Kit.hasChampion(p)) Kit.stats(p).clearShields();
                 } else if (Kit.isChampion(e)) fury(c, 10);
                 Kit.stun(e, rage ? 30 : 15);
+                Fx.cut(e, rage ? Material.RED_CONCRETE : Material.ORANGE_STAINED_GLASS, 2);
+                if (rage) jaws(e.getLocation().subtract(Kit.toward(c.getLocation(), e.getLocation()).multiply(0.7)), null, 1.1, c.getLocation().getYaw(), 1, 4, 12);
                 Kit.phys(c, e, dmg); // les effets à l'impact du 1er coup suivent l'attaque
                 for (int i = 1; i < (rage ? 3 : 2); i++) Kit.later(i * 3, () -> {
                     if (!Kit.alive(c) || !Kit.alive(e)) return;
                     Kit.phys(c, e, dmg);
                     Kit.onHitEffects(c, e);
-                    Kit.impact(e, Material.RED_STAINED_GLASS);
+                    Fx.cut(e, rage ? Material.RED_CONCRETE : Material.ORANGE_STAINED_GLASS, 2);
                 });
                 return true;
             });
         }
         @Override public String getDynamicDescription(ChampionStats s) {
-            return String.format("Prochaine attaque : 2 coups de %.0f dégâts physiques et étourdissement de 0,75 s. 50 de fureur : 3 coups, 1,5 s et bouclier de la cible détruit.", hit(s));
+            return String.format("Prochaine attaque (7 s, portée accrue) : 2 coups de %.0f dégâts physiques et étourdissement de 0,75 s. 50 de fureur : 3 coups, 1,5 s et bouclier de la cible détruit.", hit(s));
         }
     }
 
@@ -151,12 +199,19 @@ public final class Renekton extends BaseChampion {
             double dmg = rage ? rageDmg(s) : dmg(s), shred = Kit.at(getLevel(), 0.25, 0.275, 0.30, 0.325, 0.35);
             double[] gain = {0};
             Kit.sound(c, Sound.ENTITY_PLAYER_ATTACK_SWEEP, 1f, dice ? 0.6f : 0.9f);
-            Kit.dashThrough(c, Kit.facing(c), 4.5, 7.6 + s.getFinalMovementSpeed() / 100, 0.8, e -> {
+            double speed = 7.6 + s.getFinalMovementSpeed() / 100;
+            Material blade = rage ? Material.RED_CONCRETE : dice ? Material.ORANGE_CONCRETE : Material.SANDSTONE;
+            Fx.trail(c, blade, (int) Math.ceil(90 / speed));
+            Fx.slash(c, 1.8, 140, blade);
+            Kit.dashThrough(c, Kit.facing(c), 4.5, speed, 0.8, e -> {
+                Fx.cut(e, blade, rage ? 2 : 1);
+                if (rage) Fx.icon(e, Material.IRON_CHESTPLATE, 80); // armure réduite
                 if (rage) Kit.shredArmor(e, shred, 80);
                 gain[0] += Kit.isChampion(e) ? 10 : 2;
                 Kit.phys(c, e, dmg);
                 return false;
             }, () -> {
+                Fx.slash(c, 1.8, 180, blade);
                 if (gain[0] <= 0) return;
                 if (!rage) fury(c, Math.min(30, gain[0]));
                 if (dice) return;
@@ -185,8 +240,13 @@ public final class Renekton extends BaseChampion {
             setAutoAttackRange(getAutoAttackRange() + 0.25);
             Kit.resource(c, 20);
             Kit.sound(c, Sound.ENTITY_ENDER_DRAGON_GROWL, 0.8f, 1.2f);
+            // Tête de crocodile géante qui rugit au-dessus de lui, puis tempête de sable
+            jaws(c.getLocation(), c, 3.6, c.getLocation().getYaw(), 1.7, 14, 24);
+            Fx.explode(c.getLocation(), 3.75, Material.YELLOW_STAINED_GLASS, Material.SANDSTONE);
+            int[] beat = {0};
             domAura = Kit.aura(c, 3.75, 300, 10, Material.YELLOW_STAINED_GLASS, l -> {
                 fury(c, 2.5);
+                if (beat[0]++ % 2 == 0) Fx.tornado(c.getLocation(), 3.5, 1.1, Material.SAND, 20);
                 double d = tick(s);
                 for (LivingEntity e : l) Kit.magic(c, e, d);
             });

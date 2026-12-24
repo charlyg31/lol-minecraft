@@ -1,5 +1,9 @@
 package fr.lolmc.champion.impl.adc;
 
+import java.util.List;
+import java.util.ArrayList;
+import org.bukkit.entity.Display;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
@@ -20,6 +24,37 @@ import java.util.UUID;
 /** Ezreal, valeurs du wiki LoL. */
 public final class Ezreal extends BaseChampion {
 
+    /** Trait d'énergie dorée. */
+    private static final List<Fx.Part> BOLT = List.of(
+            new Fx.Part(Material.GLOWSTONE, 0, 0, 0, 0.22, 0.22, 1.1), new Fx.Part(Material.YELLOW_STAINED_GLASS, 0, 0, -0.1, 0.45, 0.45, 1.4),
+            new Fx.Part(Material.LIGHT_BLUE_CONCRETE, 0, 0, 0.7, 0.14, 0.14, 0.4), new Fx.Part(Material.YELLOW_STAINED_GLASS, 0, 0, -0.9, 0.9, 0.08, 0.5));
+    /** Orbe de Flux essentiel : noyau clair et anneaux croisés. */
+    private static final List<Fx.Part> ORB = List.of(
+            new Fx.Part(Material.SEA_LANTERN, 0, 0, 0, 0.45, 0.45, 0.45), new Fx.Part(Material.YELLOW_STAINED_GLASS, 0, 0, 0, 0.9, 0.9, 0.9),
+            new Fx.Part(Material.GOLD_BLOCK, 0, 0, 0, 1.3, 0.08, 0.08), new Fx.Part(Material.GOLD_BLOCK, 0, 0, 0, 0.08, 1.3, 0.08),
+            new Fx.Part(Material.YELLOW_STAINED_GLASS, 0, 0, 0, 0.8, 0.8, 0.8, 0.78));
+    /** Croissant d'énergie large de 3,2 blocs, pointes vers l'arrière. */
+    private static final List<Fx.Part> ARC = arcParts();
+    private static List<Fx.Part> arcParts() {
+        List<Fx.Part> l = new ArrayList<>();
+        for (int k = -5; k <= 5; k++) {
+            double u = k / 5.0, x = u * 1.6, z = -1.4 * u * u, h = 1.7 - 1.1 * Math.abs(u);
+            l.add(new Fx.Part(Math.abs(k) % 2 == 0 ? Material.YELLOW_STAINED_GLASS : Material.ORANGE_STAINED_GLASS, x, 0, z, 0.34, h, 0.6));
+            if (Math.abs(k) < 5) l.add(new Fx.Part(Material.GLOWSTONE, x, 0, z + 0.3, 0.34, h * 0.45, 0.16));
+        }
+        return l;
+    }
+    /** Fait avancer un modèle à {@code perTick} blocs par tick ; à retirer à l'arrêt du projectile. */
+    private static Fx.Model fly(Location from, Vector dir, double perTick, double range, double scale, List<Fx.Part> parts) {
+        int ticks = (int) Math.ceil(range / perTick);
+        Location look = from.clone().setDirection(dir);
+        Vector step = dir.clone().normalize().multiply(perTick);
+        Fx.Model m = Fx.model(from, look.getYaw(), scale, ticks + 2, parts);
+        m.pose(look.getYaw(), look.getPitch(), scale, 1);
+        Kit.repeat(0, 1, ticks, i -> { if (m.alive()) m.move(from.clone().add(step.clone().multiply(i + 1))); });
+        return m;
+    }
+
     // Force grandissante
     private int force = 0;
     private long forceUntil = 0;
@@ -27,6 +62,7 @@ public final class Ezreal extends BaseChampion {
     // Flux essentiel
     private LivingEntity marked;
     private long markUntil = 0;
+    private List<Display> markFx = new ArrayList<>();
 
     public Ezreal() {
         super("ezreal", "Ezreal", ChampionRole.ADC,
@@ -54,16 +90,17 @@ public final class Ezreal extends BaseChampion {
         updateForce();
     }
     @Override public void onTick(Player self) { updateForce(); }
-    @Override public void onDeath(Player self, Player killer) { force = 0; updateForce(); marked = null; }
+    @Override public void onDeath(Player self, Player killer) { force = 0; updateForce(); marked = null; Fx.clear(markFx); }
 
     private boolean isMarked(LivingEntity e) { return e.equals(marked) && System.currentTimeMillis() < markUntil; }
     /** Fait exploser Flux essentiel. {@code spellCost} : coût du sort déclencheur, ou -1 pour une attaque. */
     private void detonate(Player c, LivingEntity e, double spellCost) {
         if (!isMarked(e)) return;
         marked = null;
+        Fx.clear(markFx);
         Kit.magic(c, e, ((W) getAbility(2)).dmg(getStats()));
         if (spellCost >= 0) Kit.resource(c, 60 + spellCost);
-        Kit.impact(e, Material.YELLOW_STAINED_GLASS);
+        Fx.explode(e.getLocation(), 1.6, Material.YELLOW_STAINED_GLASS, Material.GLOWSTONE);
         Kit.sound(c, Sound.BLOCK_AMETHYST_CLUSTER_BREAK, 1f, 1.4f);
     }
 
@@ -87,13 +124,16 @@ public final class Ezreal extends BaseChampion {
             Kit.later(5, () -> {
                 if (!Kit.alive(c)) return;
                 Kit.sound(c, Sound.ENTITY_ARROW_SHOOT, 1f, 1.6f);
-                Kit.shot(c, 12, 0.6, 20, false, Material.SPECTRAL_ARROW, e -> {
+                Location from = c.getEyeLocation();
+                Fx.Model bolt = fly(from, from.getDirection(), 1, 12, 1.1, BOLT);
+                Kit.shotFrom(c, from, from.getDirection(), 12, 0.6, 20, false, null, null, e -> {
                     addForce();
+                    Fx.scatter(e.getLocation().add(0, 0.8, 0), 0.9, Material.YELLOW_STAINED_GLASS, 8);
                     detonate(c, e, cost);
                     Kit.phys(c, e, dmg);
                     Kit.onHitEffects(c, e);
                     for (int i = 1; i <= 4; i++) Ezreal.this.getAbility(i).reduceCooldown(c, 1.5);
-                }, null);
+                }, (hits, end) -> bolt.remove());
             });
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -115,12 +155,16 @@ public final class Ezreal extends BaseChampion {
                 if (!Kit.alive(c)) return;
                 Kit.sound(c, Sound.BLOCK_AMETHYST_BLOCK_CHIME, 1f, 1.2f);
                 // Traverse les sbires : ne colle qu'à un champion ou à un monstre épique
-                Kit.shotFrom(c, c.getEyeLocation(), dir, 12, 0.8, 17, false, Material.GLOWSTONE_DUST,
+                Location from = c.getEyeLocation();
+                Fx.Model orb = fly(from, dir, 0.85, 12, 1, ORB);
+                Kit.shotFrom(c, from, dir, 12, 0.8, 17, false, null,
                         e -> Kit.isChampion(e) || Kit.isEpic(e), e -> {
                             addForce();
                             marked = e; markUntil = System.currentTimeMillis() + 4000;
-                            Kit.repeat(0, 10, 8, i -> { if (isMarked(e) && Kit.alive(e)) Kit.impact(e, Material.YELLOW_STAINED_GLASS); });
-                        }, null);
+                            Fx.clear(markFx); // une seule cible marquée à la fois
+                            markFx.addAll(Fx.ringOn(e, 0.9, Material.YELLOW_STAINED_GLASS, 80));
+                            markFx.addAll(Fx.itemOn(e, Material.GLOWSTONE, 2.8, 0.45, 80));
+                        }, (hits, end) -> orb.remove());
             });
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -141,7 +185,12 @@ public final class Ezreal extends BaseChampion {
             double dmg = dmg(s), cost = getResourceCost();
             Kit.later(5, () -> {
                 if (!Kit.alive(c)) return;
+                Location left = c.getLocation();
                 Kit.blink(c, 4.75);
+                Fx.pillar(left, 0.8, 2.4, Material.YELLOW_STAINED_GLASS, 10); // départ
+                Fx.scatter(left, 1, Material.GLOWSTONE, 6);
+                Fx.wave(c.getLocation(), 1.3, Material.LIGHT_BLUE_STAINED_GLASS, 8); // arrivée
+                Fx.rise(c, Material.YELLOW_STAINED_GLASS, 6);
                 Kit.sound(c, Sound.ENTITY_ENDERMAN_TELEPORT, 1f, 1.4f);
                 LivingEntity best = null;
                 double bestD = 1e9;
@@ -151,8 +200,9 @@ public final class Ezreal extends BaseChampion {
                 }
                 if (best == null) return;
                 LivingEntity e = best;
-                Kit.homing(c, e, 20, Material.GLOWSTONE_DUST, () -> {
+                Kit.homing(c, e, 20, Material.SPECTRAL_ARROW, () -> {
                     addForce();
+                    Fx.cut(e, Material.YELLOW_STAINED_GLASS, 2);
                     detonate(c, e, cost);
                     Kit.magic(c, e, dmg);
                     Kit.reveal(c, e, 20);
@@ -178,19 +228,29 @@ public final class Ezreal extends BaseChampion {
             Vector dir = Kit.facing(c);
             Kit.sound(c, Sound.BLOCK_BEACON_POWER_SELECT, 1f, 1.4f);
             // Lancer d'une seconde, puis un arc qui traverse les murs et toute la carte
-            Kit.channel(c, 20, 5, true, i -> Kit.beam(c.getEyeLocation(), dir, 2 + i, Material.YELLOW_STAINED_GLASS, 5), done -> {
+            float yaw = (float) Math.toDegrees(Math.atan2(-dir.getX(), dir.getZ()));
+            Fx.orbit(c, Material.GLOWSTONE_DUST, 4, 1.4, 20);
+            // L'arc se forme devant lui ; deux lignes au sol montrent la largeur du tir
+            Fx.Model bow = Fx.model(c.getLocation().add(0, 1.1, 0).add(dir.clone().multiply(1.6)), yaw, 0.1, 22, ARC);
+            Fx.Model lane = Fx.model(c.getLocation(), yaw, 1, 22, List.of(
+                    new Fx.Part(Material.YELLOW_STAINED_GLASS, 1.6, 0.06, 20, 0.1, 0.06, 40), new Fx.Part(Material.YELLOW_STAINED_GLASS, -1.6, 0.06, 20, 0.1, 0.06, 40)));
+            Kit.channel(c, 20, 1, true, i -> bow.pose(yaw, 0, 0.1 + 0.045 * i, 1), done -> {
+                bow.remove(); lane.remove();
                 if (!done) return;
                 Location pos = c.getLocation();
-                Vector side = new Vector(-dir.getZ(), 0, dir.getX());
+                Fx.Model arc = Fx.model(pos.clone().add(0, 1.1, 0), yaw, 1, 254, ARC);
+                Fx.wave(pos, 1.8, Material.YELLOW_STAINED_GLASS, 8);
                 Set<UUID> hit = new HashSet<>();
                 Kit.sound(c, Sound.ENTITY_FIREWORK_ROCKET_LARGE_BLAST, 1f, 0.7f);
                 Kit.repeat(0, 1, 250, i -> {
-                    if (!c.isOnline() || !Kit.hasChampion(c) || !c.getWorld().equals(pos.getWorld())) return;
+                    if (!c.isOnline() || !Kit.hasChampion(c) || !c.getWorld().equals(pos.getWorld())) { arc.remove(); return; }
                     pos.add(dir);
-                    if (i % 2 == 0) Kit.beam(pos.clone().add(side.clone().multiply(-1.9)).add(0, 1, 0), side, 3.4, Material.YELLOW_STAINED_GLASS, 3);
+                    if (!pos.isChunkLoaded() || i == 249) arc.remove(); // sorti de la carte
+                    else if (arc.alive()) arc.move(pos.clone().add(0, 1.1, 0));
                     for (LivingEntity e : Kit.enemies(c, pos, 4)) {
                         if (Kit.flatDistance(e.getLocation(), pos) > 2.1 || !hit.add(e.getUniqueId())) continue;
                         addForce();
+                        Fx.explode(e.getLocation(), 1.4, Material.ORANGE_STAINED_GLASS, Material.GLOWSTONE);
                         detonate(c, e, cost);
                         Kit.magic(c, e, Kit.isChampion(e) || Kit.isEpic(e) ? dmg : small);
                     }

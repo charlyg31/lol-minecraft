@@ -3,19 +3,20 @@ package fr.lolmc.champion.impl.mid;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
+import fr.lolmc.champion.kit.Stacks;
 import fr.lolmc.stats.ChampionStats;
 import fr.lolmc.stats.ResourceSystem;
 import net.kyori.adventure.text.format.NamedTextColor;
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
-import fr.lolmc.champion.kit.Stacks;
-import org.bukkit.Location;
 import org.bukkit.scheduler.BukkitTask;
+import org.bukkit.util.Vector;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -31,6 +32,44 @@ public final class Corki extends BaseChampion {
     private final Map<UUID, Shred> shreds = new HashMap<>();
     private final Stacks gatling = new Stacks(4, 2000);
     private int missiles = 0; // le troisième projectile est un gros
+
+    private static final List<Fx.Part> BOMB = List.of(
+            new Fx.Part(Material.GLOWSTONE, 0, 0, 0, 0.5, 0.5, 0.7), new Fx.Part(Material.IRON_BLOCK, 0, 0, 0.4, 0.35, 0.35, 0.25),
+            new Fx.Part(Material.GRAY_CONCRETE, 0, 0, -0.5, 0.7, 0.08, 0.3), new Fx.Part(Material.GRAY_CONCRETE, 0, 0, -0.5, 0.08, 0.7, 0.3));
+    /** Petit avion, sous ses pieds pendant la Valkyrie. */
+    private static final List<Fx.Part> PLANE = List.of(
+            new Fx.Part(Material.ORANGE_TERRACOTTA, 0, 0.35, 0, 0.8, 0.6, 2.4), new Fx.Part(Material.IRON_BLOCK, 0, 0.35, 1.35, 0.6, 0.45, 0.4),
+            new Fx.Part(Material.BLACK_CONCRETE, 0, 0.35, 1.62, 1.3, 0.1, 0.06), new Fx.Part(Material.ORANGE_TERRACOTTA, 0, 0.45, 0.3, 3.4, 0.1, 0.8),
+            new Fx.Part(Material.WHITE_CONCRETE, 1.45, 0.47, 0.3, 0.3, 0.12, 0.82), new Fx.Part(Material.WHITE_CONCRETE, -1.45, 0.47, 0.3, 0.3, 0.12, 0.82),
+            new Fx.Part(Material.ORANGE_TERRACOTTA, 0, 0.5, -1.2, 1.3, 0.08, 0.4), new Fx.Part(Material.WHITE_CONCRETE, 0, 0.8, -1.25, 0.08, 0.6, 0.4));
+    private static List<Fx.Part> missile(double k, Material head) {
+        return List.of(new Fx.Part(Material.WHITE_CONCRETE, 0, 0, 0, 0.3 * k, 0.3 * k, 0.9 * k), new Fx.Part(head, 0, 0, 0.55 * k, 0.24 * k, 0.24 * k, 0.3 * k),
+                new Fx.Part(head, 0, 0, -0.4 * k, 0.75 * k, 0.06 * k, 0.25 * k), new Fx.Part(head, 0, 0, -0.4 * k, 0.06 * k, 0.75 * k, 0.25 * k),
+                new Fx.Part(Material.ORANGE_STAINED_GLASS, 0, 0, -0.8 * k, 0.24 * k, 0.24 * k, 0.6 * k));
+    }
+
+    /** Modèle qui avance avec le projectile ; à retirer quand celui-ci s'arrête. */
+    private static Fx.Model fly(Location from, Vector dir, double speed, double range, List<Fx.Part> parts) {
+        Location l = from.clone().setDirection(dir);
+        int ticks = (int) Math.ceil(range / speed * 20) + 1;
+        Fx.Model m = Fx.model(from, l.getYaw(), 1, ticks + 3, parts);
+        m.pose(l.getYaw(), l.getPitch(), 1, 1);
+        Vector step = dir.clone().normalize().multiply(speed / 20);
+        Kit.repeat(0, 1, ticks, i -> m.move(from.clone().add(step.clone().multiply(i + 1))));
+        return m;
+    }
+
+    /** Fait voler un modèle en cloche jusqu'à {@code to}, où il arrive après {@code ticks}. */
+    private static void lob(Location from, Location to, int ticks, double height, List<Fx.Part> parts) {
+        Fx.Model m = Fx.model(from, 0, 1, ticks + 3, parts);
+        Vector v = to.toVector().subtract(from.toVector());
+        Kit.repeat(1, 1, ticks, i -> {
+            double k = (i + 1.0) / ticks;
+            m.move(from.clone().add(v.clone().multiply(k)).add(0, 4 * height * k * (1 - k), 0));
+            if (i % 2 == 0) m.pose(i * 25, i * 40, 1, 2);
+            if (i + 1 >= ticks) m.remove();
+        });
+    }
 
     public Corki() {
         super("corki", "Corki", ChampionRole.MID,
@@ -67,9 +106,13 @@ public final class Corki extends BaseChampion {
             Location at = Kit.ground(c, 8.25);
             double dmg = dmg(s);
             Kit.sound(c, Sound.ENTITY_FIREWORK_ROCKET_LAUNCH, 1f, 0.8f);
-            Kit.blast(c, at, 2.75, 5 + (int) Math.max(5, Kit.flatDistance(c.getLocation(), at) / 11 * 20), Material.YELLOW_STAINED_GLASS, l -> {
+            int delay = 5 + (int) Math.max(5, Kit.flatDistance(c.getLocation(), at) / 11 * 20);
+            lob(c.getEyeLocation(), at, delay, 2, BOMB);
+            Kit.blast(c, at, 2.75, delay, Material.YELLOW_STAINED_GLASS, l -> {
                 for (LivingEntity e : l) { Kit.magic(c, e, dmg); Kit.reveal(c, e, 120); }
                 Kit.reveal(c, at, 2.75, 120);
+                Fx.sphere(at.clone().add(0, 0.6, 0), 1.7, Material.YELLOW_STAINED_GLASS, 10);
+                Fx.scatter(at, 2.75, Material.GLOWSTONE, 10);
                 at.getWorld().playSound(at, Sound.ENTITY_GENERIC_EXPLODE, 0.8f, 1.4f);
             });
         }
@@ -93,25 +136,36 @@ public final class Corki extends BaseChampion {
             double dist = Math.max(3, Math.min(6, Kit.flatDistance(from, Kit.ground(c, 6))));
             double dmg = tick(s);
             Kit.sound(c, Sound.ITEM_ELYTRA_FLYING, 0.6f, 1.6f);
-            Kit.dashForward(c, dist, 6.5 + s.getFinalMovementSpeed() / 100, () -> {
-                double done = Kit.flatDistance(from, c.getLocation());
-                int n = (int) Math.max(1, Math.min(3, Math.ceil(done / 2)));
-                List<Location> fires = new ArrayList<>();
-                for (int i = 0; i < n; i++)
-                    fires.add(from.clone().add(c.getLocation().toVector().subtract(from.toVector()).multiply((i + 0.5) / n)));
-                Map<LivingEntity, Integer> burning = new HashMap<>(); // brûle encore 1 s après être sorti
-                Kit.repeat(0, 10, 7, i -> {
-                    if (!c.isOnline() || !Kit.hasChampion(c)) return;
-                    Set<LivingEntity> in = new HashSet<>();
-                    if (i < 5) for (Location l : fires) {
-                        Kit.ring(l, 2, Material.MAGMA_BLOCK, 11);
-                        in.addAll(Kit.enemies(c, l, 2));
+            Vector dir = Kit.facing(c);
+            double speed = 6.5 + s.getFinalMovementSpeed() / 100;
+            int flight = (int) Math.ceil(dist / speed * 20) + 1, n = (int) Math.ceil(dist / 2);
+            boolean[] flying = {true};
+            Fx.model(c.getLocation(), c.getLocation().getYaw(), 1, flight + 4, PLANE).ride(c, 1, flight);
+            Kit.dashForward(c, dist, speed, () -> flying[0] = false);
+            // Les flammes tombent au passage ; chacune brûle 2,5 s
+            Map<Location, Integer> fires = new HashMap<>(); // foyer → instant de sa chute
+            Map<LivingEntity, Integer> burning = new HashMap<>(); // brûle encore 1 s après être sorti
+            int[] first = {-1};
+            Kit.repeat(0, 1, flight + 75, i -> {
+                if (!c.isOnline() || !Kit.hasChampion(c)) return;
+                if (flying[0] && i <= flight && Kit.alive(c)) {
+                    double done = Kit.flatDistance(from, c.getLocation());
+                    while (fires.size() < n && done >= (fires.size() + 0.5) * dist / n) {
+                        Location l = from.clone().add(dir.clone().multiply((fires.size() + 0.5) * dist / n));
+                        fires.put(l, i);
+                        if (first[0] < 0) first[0] = i;
+                        Kit.ring(l, 2, Material.MAGMA_BLOCK, 50);
+                        Fx.disc(l, 2, Material.ORANGE_STAINED_GLASS, 50);
+                        Fx.spikes(l, 1.7, 5, Material.ORANGE_STAINED_GLASS, 40);
                     }
-                    burning.replaceAll((e, left) -> left - 1);
-                    for (LivingEntity e : in) burning.put(e, 2);
-                    burning.entrySet().removeIf(x -> x.getValue() < 0 || !Kit.isEnemy(c, x.getKey()));
-                    for (LivingEntity e : burning.keySet()) Kit.magic(c, e, dmg);
-                });
+                }
+                if (first[0] < 0 || (i - first[0]) % 10 != 0) return;
+                Set<LivingEntity> in = new HashSet<>();
+                fires.forEach((l, since) -> { if (i - since < 50) in.addAll(Kit.enemies(c, l, 2)); });
+                burning.replaceAll((e, left) -> left - 1);
+                for (LivingEntity e : in) burning.put(e, 2);
+                burning.entrySet().removeIf(x -> x.getValue() < 0 || !Kit.isEnemy(c, x.getKey()));
+                for (LivingEntity e : List.copyOf(burning.keySet())) Kit.magic(c, e, dmg);
             });
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -130,11 +184,18 @@ public final class Corki extends BaseChampion {
             double dmg = tick(s), per = Kit.at(getLevel(), 3, 3.5, 4, 4.5, 5);
             Kit.repeat(0, 5, 16, i -> {
                 if (!Kit.alive(c) || !Kit.hasChampion(c)) return;
-                Kit.beam(c.getEyeLocation().subtract(0, 0.4, 0), Kit.facing(c), 6.5, Material.YELLOW_STAINED_GLASS, 3);
+                // Rafale balayant le cône, dont les bords sont tracés au sol
+                Location gun = c.getEyeLocation().subtract(0, 0.5, 0);
+                Vector look = Kit.facing(c);
+                for (int k = -1; k <= 1; k++)
+                    Fx.thrust(gun, look.clone().rotateAroundY(Math.toRadians(11 * k + (i % 3 - 1) * 5)), 6.9, 0.12, k == 0 ? Material.YELLOW_CONCRETE : Material.YELLOW_STAINED_GLASS);
+                for (int k = -1; k <= 1; k += 2)
+                    Fx.beam(c.getLocation().add(0, 0.1, 0), look.clone().rotateAroundY(Math.toRadians(17.5 * k)), 6.9, 0.12, Material.ORANGE_STAINED_GLASS, null, 7);
                 Kit.sound(c, Sound.BLOCK_NOTE_BLOCK_SNARE, 0.5f, 1.6f);
                 for (LivingEntity e : Kit.cone(c, 6.9, 35)) {
                     Kit.phys(c, e, dmg);
                     shred(e, per * gatling.add(e));
+                    if (i % 4 == 3) Fx.scatter(e.getLocation().add(0, 0.8, 0), 0.9, Material.IRON_BLOCK, 4); // éclats d'armure
                 }
             });
         }
@@ -168,12 +229,16 @@ public final class Corki extends BaseChampion {
             if (big) missiles = 0;
             double dmg = dmg(s) * (big ? 2 : 1), radius = big ? 3 : 1.5;
             Kit.sound(c, Sound.ENTITY_FIREWORK_ROCKET_LAUNCH, 1f, big ? 0.6f : 1.1f);
-            Kit.shot(c, big ? 15 : 13, 0.4, 20, false, big ? Material.TNT : Material.FIREWORK_ROCKET, null, (hit, at) -> {
+            Fx.Model rocket = fly(c.getEyeLocation(), c.getEyeLocation().getDirection(), 20, big ? 15 : 13, missile(big ? 2.2 : 1.2, big ? Material.RED_CONCRETE : Material.ORANGE_CONCRETE));
+            Kit.shot(c, big ? 15 : 13, 0.4, 20, false, null, null, (hit, at) -> {
+                rocket.remove();
                 Set<LivingEntity> all = new HashSet<>(hit);
                 all.addAll(Kit.enemies(c, at, radius));
                 for (LivingEntity e : all) Kit.phys(c, e, dmg);
-                Kit.burst(at, Material.ORANGE_STAINED_GLASS, radius);
+                Fx.explode(at.clone().subtract(0, 0.8, 0), radius, Material.ORANGE_STAINED_GLASS, big ? Material.MAGMA_BLOCK : Material.GRAY_CONCRETE);
+                at.getWorld().playSound(at, Sound.ENTITY_GENERIC_EXPLODE, big ? 1.3f : 0.7f, big ? 0.8f : 1.4f);
             });
+            if (missiles == 2) Fx.itemOn(c, Material.TNT, 2.7, 0.7, 60);
             if (missiles == 2) Kit.msg(c, "🚀 Prochain projectile : le gros !", NamedTextColor.GOLD);
         }
         @Override public String getDynamicDescription(ChampionStats s) {

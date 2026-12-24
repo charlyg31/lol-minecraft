@@ -4,6 +4,7 @@ import fr.lolmc.LolPlugin;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
 import fr.lolmc.stats.ChampionStats;
 import fr.lolmc.stats.ResourceSystem;
@@ -17,10 +18,12 @@ import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.util.Vector;
 
 import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Deque;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -53,6 +56,9 @@ public final class Jhin extends BaseChampion {
         initSystems(3.75, ResourceSystem.ResourceType.MANA, 300, 50, 6, 0.8);
     }
 
+    /** Orientation Minecraft (degrés) d'une direction. */
+    private static double yaw(Vector d) { return Math.toDegrees(Math.atan2(-d.getX(), d.getZ())); }
+
     // ── Passif : cadence fixe, la vitesse d'attaque et les critiques deviennent de l'AD ──
 
     @Override public void onTick(Player c) {
@@ -77,9 +83,13 @@ public final class Jhin extends BaseChampion {
             double missing = Kit.byStep(c, new int[]{6, 11}, 0.15, 0.20, 0.25) * Kit.missingHp(t);
             dmg += Kit.isMonster(t) ? Math.min(800, missing) : missing;
             Kit.sound(c, Sound.ENTITY_FIREWORK_ROCKET_LARGE_BLAST, 1f, 0.7f);
+            Fx.explode(t.getLocation(), 1.2, Material.RED_STAINED_GLASS, Material.GOLD_BLOCK);
             Kit.disarm(c, 50);
             Kit.later(50, () -> { bullets = 4; if (Kit.alive(c)) Kit.msg(c, "🔫 Rechargé", NamedTextColor.GREEN); });
-        } else Kit.msg(c, "🔫 " + bullets + " balle(s)" + (bullets == 1 ? " : la prochaine est critique !" : ""), NamedTextColor.LIGHT_PURPLE);
+        } else {
+            if (bullets == 1 && !fr.lolmc.champion.kit.Stealth.is(c)) Fx.icon(c, Material.FIREWORK_ROCKET, 25); // quatrième balle chargée
+            Kit.msg(c, "🔫 " + bullets + " balle(s)" + (bullets == 1 ? " : la prochaine est critique !" : ""), NamedTextColor.LIGHT_PURPLE);
+        }
         return dmg;
     }
 
@@ -120,7 +130,7 @@ public final class Jhin extends BaseChampion {
             Kit.homingFrom(c, from, e, speed, Material.FIREWORK_STAR, () -> {
                 Location at = e.getLocation();
                 Kit.phys(c, e, dmg);
-                Kit.impact(e, Material.PINK_STAINED_GLASS);
+                Fx.explode(at, 1, hit.size() % 2 == 0 ? Material.YELLOW_STAINED_GLASS : Material.PINK_STAINED_GLASS, Material.MAGENTA_CONCRETE);
                 double next = Kit.alive(e) ? dmg : dmg * 1.35; // +35 % par ennemi tué
                 if (hit.size() >= 4) return;
                 Kit.enemies(c, at, 4.5).stream().filter(x -> !hit.contains(x.getUniqueId()) && c.canSee(x))
@@ -146,17 +156,28 @@ public final class Jhin extends BaseChampion {
             int root = (int) Kit.at(getLevel(), 25, 30, 35, 40, 45);
             Vector dir = c.getEyeLocation().getDirection();
             Kit.slow(c, 0.95, 15);
-            Kit.beam(c.getEyeLocation(), dir, 25, Material.PINK_STAINED_GLASS, 15);
+            Fx.beam(c.getEyeLocation().subtract(0, 0.25, 0), dir, 25.2, 0.25, Material.PINK_STAINED_GLASS, null, 15); // ligne de visée
+            Fx.rise(c, Material.PINK_STAINED_GLASS, 6);
             Kit.later(15, () -> {
                 if (!Kit.alive(c)) return;
                 Location from = c.getEyeLocation();
                 Kit.sound(c, Sound.ENTITY_FIREWORK_ROCKET_LARGE_BLAST, 1f, 1.4f);
                 // Traverse sbires et monstres (-25 %), s'arrête sur le premier champion
-                Kit.shotFrom(c, from, dir, 25.2, 0.4, 100, false, Material.BLAZE_ROD, Kit::isChampion, e -> {
+                // Balle instantanée : toute la ligne est parcourue dans le même tick
+                Kit.shotFrom(c, from, dir, 25.2, 0.4, 2000, false, null, Kit::isChampion, e -> {
                     boolean caught = marked.getOrDefault(e.getUniqueId(), 0L) > System.currentTimeMillis();
                     Kit.phys(c, e, dmg);
-                    if (caught) { Kit.root(e, root); haste(c); }
+                    Fx.cut(e, Material.PINK_CONCRETE, 2);
+                    if (!caught) return;
+                    haste(c);
+                    if (!Kit.alive(e)) return;
+                    Kit.root(e, root);
+                    Fx.ringOn(e, 0.9, Material.PINK_CONCRETE, root); // couronne de fleurs tant qu'il est enraciné
+                    Fx.itemOn(e, Material.PINK_TULIP, 2.6, 0.8, root);
                 }, (hits, end) -> {
+                    double len = Math.max(1, from.distance(end));
+                    Fx.beam(from.clone().subtract(0, 0.25, 0), dir, len, 0.8, Material.WHITE_CONCRETE, Material.PINK_STAINED_GLASS, 9);
+                    Fx.explode(end.clone().subtract(0, 1, 0), 1, Material.PINK_STAINED_GLASS, Material.PINK_CONCRETE);
                     for (var e : Kit.inLine(c, from, dir, Kit.flatDistance(from, end), 0.4))
                         if (!Kit.isChampion(e) && Math.abs(e.getLocation().getY() - c.getLocation().getY()) < 4) Kit.phys(c, e, dmg * 0.75);
                 });
@@ -180,7 +201,10 @@ public final class Jhin extends BaseChampion {
             Location at = Kit.ground(c, 7.5);
             traps.removeIf(x -> !x.active());
             while (traps.size() >= 12) traps.poll().remove();
-            traps.add(Kit.trap(c, at, 1.6, 20, 3600, Material.PINK_CONCRETE, true, e -> { mark(e); bloom(c, at); }));
+            Kit.Trap trap = Kit.trap(c, at, 1.6, 20, 3600, Material.PINK_CONCRETE, true, e -> { mark(e); bloom(c, at); });
+            traps.add(trap);
+            Kit.ring(at, 1.6, Material.PINK_STAINED_GLASS, 20); // s'arme en 1 s, puis devient invisible aux ennemis
+            Kit.later(20, () -> { if (trap.active() && c.isOnline()) trap.hidden(c); });
             Kit.sound(c, Sound.BLOCK_AZALEA_PLACE, 1f, 0.8f);
         }
         /** Le lotus s'ouvre : révèle, ralentit, puis explose après 2 s. */
@@ -188,6 +212,7 @@ public final class Jhin extends BaseChampion {
             setLevel(Math.max(1, getLevelSystem().getAbilityRank(3)));
             double dmg = dmg(getStats());
             Kit.reveal(c, at, 2.6, 80);
+            lotus(at);
             Kit.zone(c, at, 2.6, 40, 5, Material.PINK_STAINED_GLASS, l -> l.forEach(e -> Kit.slow(e, 0.35, 6)));
             Kit.later(40, () -> {
                 if (!c.isOnline() || Kit.champ(c) != Jhin.this) return;
@@ -198,9 +223,21 @@ public final class Jhin extends BaseChampion {
                     Kit.magic(c, e, less ? dmg * 0.65 : dmg);
                 }
                 bloomed.values().removeIf(x -> x < now);
-                Kit.burst(at, Material.PINK_CONCRETE, 2.6);
+                Fx.explode(at, 2.6, Material.PINK_STAINED_GLASS, Material.MAGENTA_CONCRETE);
                 Kit.sound(c, Sound.ENTITY_GENERIC_EXPLODE, 0.7f, 1.4f);
             });
+        }
+        /** Lotus géant dont les huit pétales s'ouvrent pendant les 2 s qui précèdent l'explosion. */
+        private static void lotus(Location at) {
+            for (int k = 0; k < 8; k++) {
+                double yaw = 45 * k, tall = k % 2 == 0 ? 1.9 : 1.4;
+                Fx.Model petal = Fx.model(at, yaw, 0.2, 41, List.of(
+                        new Fx.Part(k % 2 == 0 ? Material.PINK_CONCRETE : Material.MAGENTA_CONCRETE, 0, tall / 2, 0.15, 0.6, tall, 0.08),
+                        new Fx.Part(Material.WHITE_CONCRETE, 0, tall, 0.15, 0.3, 0.3, 0.09)));
+                Kit.later(1, () -> petal.pose(yaw, 5, 1, 8));
+                Kit.later(12, () -> petal.pose(yaw, 72, 1.1, 27));
+            }
+            Fx.model(at, 0, 1, 41, List.of(new Fx.Part(Material.SHROOMLIGHT, 0, 0.35, 0, 0.45, 0.6, 0.45)));
         }
         @Override public String getDynamicDescription(ChampionStats s) {
             return String.format("Piège lotus (3 min, 2 charges) : révèle, ralentit de 35%%, puis explose après 2 s : %.0f dégâts magiques. "
@@ -212,6 +249,7 @@ public final class Jhin extends BaseChampion {
         private BukkitTask channel;
         private Vector stage; // axe de la scène : cône de 60°
         private int shots;
+        private final List<Fx.Model> scene = new ArrayList<>(); // bords de la scène et canon
         private long lastAt;
         R() {
             super("r_jhin", "Rappel de rideau", Material.SPYGLASS, AbilitySlot.R,
@@ -229,11 +267,24 @@ public final class Jhin extends BaseChampion {
             LolPlugin.getInstance().getAutoAttackManager().clearLock(c);
             Kit.later(1, () -> { if (channel != null) overrideCost(0); });
             Kit.sound(c, Sound.BLOCK_NOTE_BLOCK_BELL, 1f, 0.6f);
+            for (int side = -1; side <= 1; side += 2) // rideaux rouges aux bords du cône de 60°
+                scene.add(Fx.model(c.getLocation(), yaw(stage) + 30 * side, 1, 222, List.of(
+                        new Fx.Part(Material.RED_STAINED_GLASS, 0, 0.3, 17.5, 0.12, 0.5, 35), new Fx.Part(Material.GOLD_BLOCK, 0, 0.6, 17.5, 0.08, 0.08, 35))));
+            for (int a = -24; a <= 24; a += 12)
+                scene.add(Fx.model(c.getLocation(), yaw(stage) + a, 1, 222, List.of(new Fx.Part(Material.RED_STAINED_GLASS, 0, 0.1, 35, 7.4, 0.1, 0.2))));
+            Fx.Model gun = cannon(c);
+            gun.ride(c, 1, 220);
+            scene.add(gun);
             channel = Kit.channel(c, 220, 10, true, i -> {
-                for (int side = -1; side <= 1; side += 2) // bords de la scène
-                    Kit.beam(c.getLocation().add(0, 0.3, 0), stage.clone().rotateAroundY(Math.toRadians(30 * side)), 12, Material.RED_STAINED_GLASS, 11);
                 Kit.msg(c, "🎭 Relance pour tirer : " + (4 - shots) + " balle(s)", NamedTextColor.LIGHT_PURPLE);
             }, done -> finish(c, s));
+        }
+        /** Long canon doré porté à l'épaule. */
+        private static Fx.Model cannon(Player c) {
+            return Fx.model(c.getLocation(), c.getLocation().getYaw(), 1, 222, List.of(
+                    new Fx.Part(Material.IRON_BLOCK, 0.5, 1.25, 1.2, 0.18, 0.18, 2.6), new Fx.Part(Material.GOLD_BLOCK, 0.5, 1.25, 2.5, 0.3, 0.3, 0.2),
+                    new Fx.Part(Material.GOLD_BLOCK, 0.5, 1.25, 0.6, 0.26, 0.3, 0.25), new Fx.Part(Material.DARK_OAK_WOOD, 0.5, 1.15, -0.2, 0.22, 0.35, 0.7),
+                    new Fx.Part(Material.RED_CONCRETE, 0.5, 1.5, 0.3, 0.12, 0.14, 0.5)));
         }
         private void fire(Player c, ChampionStats s) {
             if (System.currentTimeMillis() - lastAt < 1000) { cancelCast(); return; }
@@ -243,18 +294,28 @@ public final class Jhin extends BaseChampion {
             double dmg = dmg(s);
             boolean last = ++shots == 4;
             double crit = last ? 2 + 0.30 * s.getBonusCritDamage() : 1; // la 4e balle est toujours critique
-            Kit.shotFrom(c, c.getEyeLocation(), c.getEyeLocation().getDirection(), 35, 0.8, 50, false, Material.SPECTRAL_ARROW, Kit::isChampion, e -> {
+            Location from = c.getEyeLocation();
+            Vector dir = from.getDirection();
+            Material glow = last ? Material.YELLOW_STAINED_GLASS : Material.RED_STAINED_GLASS;
+            boolean[] over = {false};
+            Fx.Model shell = Fx.model(from, yaw(Kit.flat(dir)), 1, 18, List.of(new Fx.Part(Material.GOLD_BLOCK, 0, 0, 0.3, 0.35, 0.35, 0.9),
+                    new Fx.Part(last ? Material.SHROOMLIGHT : Material.REDSTONE_BLOCK, 0, 0, 0.9, 0.2, 0.2, 0.4), new Fx.Part(glow, 0, 0, -0.9, 1.2, 1.2, 1.8)));
+            Kit.repeat(0, 1, 16, i -> { if (over[0] || i == 15) shell.remove(); else shell.move(from.clone().add(dir.clone().multiply(2.5 * (i + 1)))); });
+            Kit.shotFrom(c, from, dir, 35, 0.8, 50, false, null, Kit::isChampion, e -> {
                 Kit.phys(c, e, dmg * (1 + 3 * (1 - Kit.hpRatio(e))) * crit); // jusqu'à x4 selon les PV manquants
                 Kit.slow(e, 0.80, 10);
                 Kit.reveal(c, e, 40);
-                Kit.impact(e, Material.RED_STAINED_GLASS);
                 if (last) haste(c);
-            }, null);
+            }, (hits, end) -> {
+                over[0] = true;
+                Fx.explode(end.clone().subtract(0, 1, 0), last ? 2.4 : 1.5, glow, last ? Material.GOLD_BLOCK : Material.RED_CONCRETE);
+            });
             Kit.sound(c, Sound.ENTITY_FIREWORK_ROCKET_LARGE_BLAST, 1.5f, last ? 0.5f : 0.9f);
             if (last) finish(c, s);
         }
         private void finish(Player c, ChampionStats s) {
             if (channel == null) return;
+            scene.forEach(Fx.Model::remove); scene.clear();
             channel.cancel(); channel = null;
             clearCostOverride();
             triggerCooldown(c, s);

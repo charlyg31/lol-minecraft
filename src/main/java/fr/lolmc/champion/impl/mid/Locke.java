@@ -1,5 +1,13 @@
 package fr.lolmc.champion.impl.mid;
 
+import fr.lolmc.util.TargetingUtil;
+import java.util.UUID;
+import java.util.Map;
+import java.util.HashMap;
+import org.bukkit.util.Vector;
+import org.bukkit.entity.Display;
+import java.util.List;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
@@ -13,7 +21,6 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
-import org.bukkit.entity.BlockDisplay;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitTask;
@@ -26,6 +33,23 @@ public final class Locke extends BaseChampion {
 
     private final Stacks nails = new Stacks(3, 4000); // Clous rituels plantés dans chaque cible
     private int sealed = 0;                           // champions scellés (permanent)
+    private final Map<UUID, List<Display>> planted = new HashMap<>(); // clous affichés au-dessus des cibles
+
+    private static final List<Fx.Part> NAIL = List.of( // clou rituel d'argent
+            new Fx.Part(Material.IRON_BLOCK, 0, 0, 0, 0.16, 0.16, 1.1), new Fx.Part(Material.LIGHT_GRAY_CONCRETE, 0, 0, -0.6, 0.42, 0.42, 0.12),
+            new Fx.Part(Material.IRON_BLOCK, 0, 0, 0.7, 0.08, 0.08, 0.35), new Fx.Part(Material.CYAN_STAINED_GLASS, 0, 0, 0.1, 0.26, 0.26, 0.5));
+    private static final List<Fx.Part> TOTEM = List.of( // cercueil-totem et sa lanterne d'âmes
+            new Fx.Part(Material.GRAY_CONCRETE, 0, 0.55, 0, 0.6, 0.9, 0.45), new Fx.Part(Material.GRAY_CONCRETE, 0, 1.35, 0, 1.0, 0.8, 0.5),
+            new Fx.Part(Material.GRAY_CONCRETE, 0, 1.95, 0, 0.7, 0.45, 0.45), new Fx.Part(Material.IRON_BLOCK, 0, 1.25, 0.27, 0.14, 1.3, 0.06),
+            new Fx.Part(Material.IRON_BLOCK, 0, 1.5, 0.27, 0.65, 0.14, 0.06), new Fx.Part(Material.CYAN_CONCRETE, 0, 1.5, 0.31, 0.18, 0.18, 0.06),
+            new Fx.Part(Material.SOUL_LANTERN, 0.25, 2.4, 0.25, 0.8, 0.8, 0.8), new Fx.Part(Material.IRON_BLOCK, 0, 0, 0, 0.12, 0.5, 0.12),
+            new Fx.Part(Material.IRON_BLOCK, 0.62, 1.4, 0, 0.3, 0.1, 0.1), new Fx.Part(Material.IRON_BLOCK, -0.62, 1.4, 0, 0.3, 0.1, 0.1));
+    private void showNails(LivingEntity t, int n) {
+        List<Display> old = planted.remove(t.getUniqueId());
+        if (old != null) Fx.clear(old);
+        planted.keySet().removeIf(id -> nails.get(id) == 0);
+        if (n > 0) planted.put(t.getUniqueId(), Fx.itemOn(t, Material.IRON_NUGGET, 2.7, 0.3 + 0.25 * n, 80));
+    }
 
     public Locke() {
         super("locke", "Locke", ChampionRole.MID,
@@ -52,7 +76,9 @@ public final class Locke extends BaseChampion {
             default -> Kit.at(q, 63, 92.4, 121.8, 151.2, 180.6) + 4.2 * ratio * ap;
         };
         Kit.magic(c, t, dmg);
-        Kit.impact(t, Material.LIGHT_GRAY_STAINED_GLASS);
+        showNails(t, 0);
+        Fx.cut(t, Material.LIGHT_GRAY_STAINED_GLASS, n);
+        Fx.scatter(t.getLocation().add(0, 0.9, 0), 1.3, Material.IRON_BLOCK, 3 * n); // les clous s'arrachent
         Kit.sound(c, Sound.BLOCK_ANVIL_HIT, 0.6f, 1.6f);
     }
 
@@ -86,10 +112,14 @@ public final class Locke extends BaseChampion {
         private void nail(Player c, ChampionStats s) {
             lastThrow = System.currentTimeMillis();
             double dmg = dmg(s);
-            Kit.shot(c, 9.5, 0.5, 16.5, false, Material.IRON_NUGGET, e -> {
+            Fx.Model nail = launch(NAIL, c.getEyeLocation(), c.getEyeLocation().getDirection(), 1, 16.5, 14);
+            Kit.shot(c, 9.5, 0.5, 16.5, false, null, e -> {
                 Kit.magic(c, e, dmg);
-                if (nails.add(e) >= 2) Kit.slow(e, 0.60, 40); else Kit.slow(e, 0.25, 20);
-            }, null);
+                int n = nails.add(e);
+                showNails(e, n);
+                Fx.scatter(e.getLocation().add(0, 0.9, 0), 0.8, Material.CYAN_STAINED_GLASS, 5);
+                if (n >= 2) Kit.slow(e, 0.60, 40); else Kit.slow(e, 0.25, 20);
+            }, (hit, end) -> nail.remove());
             Kit.sound(c, Sound.ITEM_TRIDENT_THROW, 0.8f, 1.6f);
         }
         /** Fenêtre fermée : une part de la recharge et du mana est rendue par clou non lancé. */
@@ -149,7 +179,10 @@ public final class Locke extends BaseChampion {
                 spent += burn;
                 // 40 % de vitesse pendant 1,5 s, qui retombe à 20 % en 1 s
                 Kit.speed(c, 0.20 + extra * Math.clamp((10 - i) / 4.0, 0, 1), 5);
-                if (i % 2 == 0) Kit.ring(c.getLocation(), 1, Material.CYAN_STAINED_GLASS, 11);
+                if (i % 2 == 0) { // flammes d'âme
+                    Fx.orbit(c, Material.SOUL_LANTERN, 4, 0.95, 10);
+                    Fx.rise(c, i % 4 == 0 ? Material.CYAN_STAINED_GLASS : Material.LIGHT_BLUE_STAINED_GLASS, 6);
+                }
             });
             Kit.sound(c, Sound.ITEM_FIRECHARGE_USE, 1f, 0.6f);
         }
@@ -164,7 +197,8 @@ public final class Locke extends BaseChampion {
             double missing = max <= low ? 0 : Math.clamp((max - getHPSystem().getCurrentHP()) / (max - low), 0, 1);
             double elapsed = Math.min(1, (System.currentTimeMillis() - startedAt) / 5000.0);
             Kit.heal(c, c, Math.min(cap(s), taken) + spent + (Kit.byLevel(c, 20, 200) + 0.20 * ap) * missing * elapsed);
-            Kit.burst(c.getLocation(), Material.CYAN_STAINED_GLASS, 1.2);
+            Fx.explode(c.getLocation(), 1.6, Material.CYAN_STAINED_GLASS, Material.GRAY_CONCRETE);
+            Fx.pillar(c.getLocation(), 0.9, 3.5, Material.CYAN_STAINED_GLASS, 12);
             Kit.sound(c, Sound.BLOCK_FIRE_EXTINGUISH, 1f, 0.8f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -174,6 +208,7 @@ public final class Locke extends BaseChampion {
 
     class E extends BaseAbility {
         private BukkitTask rangeTask;
+        private List<Display> ready = new java.util.ArrayList<>(); // lame prête à traverser
         E() {
             super("e_locke", "Traque cendrée", Material.GUNPOWDER, AbilitySlot.E,
                     new double[]{10, 10, 10, 10, 10}, 3.75, 2.5, DamageType.MAGICAL);
@@ -185,24 +220,35 @@ public final class Locke extends BaseChampion {
         void endRange() {
             if (rangeTask == null) return;
             rangeTask.cancel(); rangeTask = null;
+            Fx.clear(ready);
             setAutoAttackRange(getAutoAttackRange() - 2.75);
         }
         @Override public void cast(Player c, ChampionStats s, Player t) {
             double blink = blink(s), dash = dash(s);
-            Kit.ring(c.getLocation(), 1, Material.GRAY_STAINED_GLASS, 10);
+            // 0,5 s d'incantation : il se change en cendres, l'arrivée est annoncée au sol
+            Location dest = TargetingUtil.getAimedGroundLocation(c, 3.75, false);
+            Kit.slow(c, 0.95, 10);
+            Fx.rise(c, Material.GRAY_CONCRETE_POWDER, 10);
+            Kit.ring(dest, 2.5, Material.GRAY_STAINED_GLASS, 10);
+            Fx.disc(dest, 2.5, Material.GRAY_STAINED_GLASS, 10);
             Kit.later(10, () -> {
                 if (!Kit.alive(c) || !Kit.hasChampion(c)) return;
-                Location at = Kit.blink(c, 3.75);
-                Kit.burst(at, Material.GRAY_STAINED_GLASS, 2.5);
+                Fx.scatter(c.getLocation(), 1.4, Material.GRAY_CONCRETE_POWDER, 10); // cendres laissées au départ
+                Kit.blinkTo(c, dest);
+                Location at = c.getLocation();
+                Fx.explode(at, 2.5, Material.GRAY_STAINED_GLASS, Material.CYAN_CONCRETE);
                 Kit.sound(c, Sound.ENTITY_ENDERMAN_TELEPORT, 1f, 0.6f);
                 for (LivingEntity e : Kit.enemies(c, at, 2.5)) Kit.magic(c, e, blink);
                 endRange();
                 setAutoAttackRange(getAutoAttackRange() + 2.75);
                 rangeTask = Kit.later(80, this::endRange);
+                ready = Fx.itemOn(c, Material.IRON_SWORD, 2.65, 0.75, 80);
                 EmpoweredAttack.arm(c, 4000, (a, target, normal) -> {
                     endRange();
                     Kit.magic(a, target, dash); // remplace l'attaque ; Pieu argenté et clous s'appliquent ensuite
+                    Fx.cut(target, Material.CYAN_STAINED_GLASS, 2);
                     if (Kit.immobilized(a)) return true;
+                    Fx.trail(a, Material.GRAY_STAINED_GLASS, 8);
                     double dist = Kit.flatDistance(a.getLocation(), target.getLocation()) + 1.25;
                     Kit.dashThrough(a, Kit.toward(a.getLocation(), target.getLocation()), dist, 20, 1, e -> {
                         if (!e.equals(target)) Kit.magic(a, e, dash);
@@ -232,12 +278,33 @@ public final class Locke extends BaseChampion {
             Location at = Kit.ground(c, 9.5);
             double dmg = dmg(s), threshold = threshold();
             double total = getCurrentCooldown(s);
+            // Annonce jusqu'à la pose du totem
             Kit.ring(at, 4, Material.CYAN_STAINED_GLASS, 25);
+            Fx.disc(at, 4, Material.CYAN_STAINED_GLASS, 25);
+            Kit.slow(c, 0.95, 10);
+            Fx.rise(c, Material.CYAN_STAINED_GLASS, 8);
             Kit.sound(c, Sound.BLOCK_BELL_RESONATE, 1f, 0.6f);
             // 0,5 s de lancer, 0,5 s de trajet, 0,25 s de pose
+            Fx.Model[] thrown = {null};
+            Kit.later(10, () -> {
+                if (!Kit.alive(c) || !Kit.hasChampion(c)) return; // mort pendant l'incantation : annulé
+                Location from = c.getLocation().add(0, 1, 0);
+                Fx.Model m = thrown[0] = Fx.model(from, from.getYaw(), 1.1, 6000, TOTEM);
+                Vector way = at.toVector().subtract(from.toVector());
+                Kit.repeat(0, 1, 10, i -> {
+                    double k = (i + 1) / 10.0;
+                    m.move(from.clone().add(way.clone().multiply(k)).add(0, 3.5 * Math.sin(Math.PI * k), 0));
+                    if (i == 9) {
+                        Fx.wave(at, 4, Material.GRAY_STAINED_GLASS, 8);
+                        Fx.scatter(at, 2, Material.GRAY_CONCRETE, 10);
+                    }
+                });
+            });
             Kit.later(25, () -> {
-                if (!c.isOnline() || !Kit.hasChampion(c)) return;
-                BlockDisplay totem = Kit.display(at.clone().add(0, 1.5, 0), Material.SOUL_LANTERN, 1f, 1f);
+                Fx.Model totem = thrown[0];
+                if (totem == null) return;
+                if (!c.isOnline() || !Kit.hasChampion(c)) { totem.remove(); return; }
+                Fx.spikes(at, 3.8, 18, Material.LIGHT_GRAY_CONCRETE, 10); // les clous jaillissent
                 Set<Player> marked = new HashSet<>();
                 Kit.reveal(c, at, 4, 25);
                 for (LivingEntity e : Kit.enemies(c, at, 4)) {
@@ -252,7 +319,7 @@ public final class Locke extends BaseChampion {
             });
         }
         /** Marque de 5 s : exécute les champions sous le seuil ; chaque exécution relance les marques. */
-        private void judge(Player c, Location at, BlockDisplay totem, Set<Player> marked, double threshold, double total) {
+        private void judge(Player c, Location at, Fx.Model totem, Set<Player> marked, double threshold, double total) {
             long[] until = {System.currentTimeMillis() + 5500}; // trajet des clous compris
             int[] souls = {0};
             boolean[] over = {false};
@@ -261,13 +328,15 @@ public final class Locke extends BaseChampion {
                 if (!c.isOnline() || !Kit.hasChampion(c)) { over[0] = true; totem.remove(); return; }
                 for (Player p : new HashSet<>(marked)) {
                     if (!Kit.alive(p) || !Kit.hasChampion(p)) { marked.remove(p); continue; }
+                    if (i % 10 == 0) Fx.itemOn(p, Material.SOUL_LANTERN, 2.75, 0.7, 21); // marque du jugement
                     if (!Kit.isEnemy(c, p) || Kit.hpRatio(p) >= threshold) continue;
                     marked.remove(p);
                     Kit.pure(c, p, Kit.maxHp(p) * 2 + Kit.stats(p).getShield());
                     if (Kit.alive(p)) continue; // sauvé (résurrection, intouchable…)
                     souls[0]++;
                     until[0] = System.currentTimeMillis() + 5000;
-                    Kit.burst(p.getLocation(), Material.CYAN_STAINED_GLASS, 1.5);
+                    Fx.bolt(p.getLocation(), Material.CYAN_STAINED_GLASS);
+                    Fx.explode(p.getLocation(), 1.8, Material.CYAN_STAINED_GLASS, Material.GRAY_CONCRETE);
                     Kit.msg(c, "⚰ Âme jugée !", NamedTextColor.AQUA);
                 }
                 if (!marked.isEmpty() && System.currentTimeMillis() < until[0] && i < 599) return;
@@ -277,18 +346,19 @@ public final class Locke extends BaseChampion {
             });
         }
         /** Le totem tombe au sol : le ramasser scelle les âmes et réduit la recharge. */
-        private void seal(Player c, Location at, BlockDisplay totem, int souls, double total) {
+        private void seal(Player c, Location at, Fx.Model totem, int souls, double total) {
             boolean[] taken = {false};
             int checks = (int) Math.ceil(Math.max(10, getRemainingCooldown(c)) * 4);
             Kit.msg(c, "⚰ Récupère le totem pour sceller les âmes", NamedTextColor.AQUA);
             Kit.repeat(45, 5, checks, i -> {
                 if (taken[0]) return;
-                if (i == 0) totem.teleport(at);
+                if (i == 0) { totem.move(at); totem.pose(0, 0, 0.7, 5); }
                 if (i % 4 == 0) Kit.ring(at, 1.5, Material.CYAN_STAINED_GLASS, 21);
                 boolean near = Kit.alive(c) && Kit.hasChampion(c) && c.getWorld().equals(at.getWorld())
                         && c.getLocation().distance(at) < 2;
                 if (near) {
                     sealed += souls;
+                    Fx.rise(c, Material.CYAN_STAINED_GLASS, 12);
                     reduceCooldown(c, 0.20 * total * souls);
                     Kit.msg(c, "⚰ " + sealed + " champion(s) scellé(s)", NamedTextColor.AQUA);
                     Kit.sound(c, Sound.BLOCK_BELL_USE, 1f, 0.6f);
@@ -300,5 +370,15 @@ public final class Locke extends BaseChampion {
             return String.format("Un totem cloue les ennemis de la zone : %.0f dégâts magiques, ralentit de 99%% (dégressif, 2 s) et marque 5 s les champions, exécutés sous %.1f%% des PV max. Après une exécution, ramasser le totem rend 20%% de la recharge par âme et augmente le seuil pour toujours.",
                     dmg(s), threshold() * 100);
         }
+    }
+
+    /** Modèle qui avance avec son projectile (mêmes départ, direction et vitesse) ; à retirer à l'impact. */
+    private static Fx.Model launch(List<Fx.Part> parts, Location from, Vector dir, double scale, double speed, int ticks) {
+        Location aim = from.clone().setDirection(dir);
+        Fx.Model m = Fx.model(from, aim.getYaw(), scale, ticks, parts);
+        m.pose(aim.getYaw(), aim.getPitch(), scale, 1);
+        Vector v = dir.clone().normalize().multiply(speed / 20);
+        Kit.repeat(0, 1, ticks, i -> { if (m.alive()) m.move(from.clone().add(v.clone().multiply(i + 1))); });
+        return m;
     }
 }

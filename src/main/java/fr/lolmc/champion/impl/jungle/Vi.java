@@ -1,5 +1,9 @@
 package fr.lolmc.champion.impl.jungle;
 
+import org.bukkit.Location;
+import java.util.List;
+import org.bukkit.entity.Display;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
@@ -44,6 +48,15 @@ public final class Vi extends BaseChampion {
         }
     }
 
+    /** Gantelet Hextech, poing vers l'avant. */
+    private static final List<Fx.Part> FIST = List.of(
+            new Fx.Part(Material.POLISHED_DEEPSLATE, 0, 0, 0, 0.6, 0.5, 0.6), new Fx.Part(Material.CUT_COPPER, 0, 0.06, 0.38, 0.64, 0.36, 0.24),
+            new Fx.Part(Material.CUT_COPPER, 0, 0, -0.55, 0.72, 0.62, 0.5), new Fx.Part(Material.POLISHED_DEEPSLATE, -0.36, -0.1, 0.2, 0.16, 0.22, 0.42),
+            new Fx.Part(Material.PINK_STAINED_GLASS, 0, 0.27, -0.2, 0.24, 0.14, 0.7));
+
+    /** Place du gantelet : juste devant Vi. */
+    private static Location fistSpot(Player c, double ahead) { return c.getLocation().add(0, 0.9, 0).add(Kit.facing(c).multiply(ahead)); }
+
     private long shieldReadyAt = 0; // passif Bouclier antichoc
     private final Stacks dents = new Stacks(3, 4000);
     private final Timed dentAS = new Timed();
@@ -68,6 +81,7 @@ public final class Vi extends BaseChampion {
         if (now < shieldReadyAt) return;
         shieldReadyAt = now + (long) (1000 * Kit.byLevel(c, 16, 12));
         Kit.shield(c, c, 0.10 * getStats().getFinalMaxHP(), 60);
+        Fx.shield(c, Material.PINK_STAINED_GLASS, 60);
         Kit.sound(c, Sound.ITEM_SHIELD_BLOCK, 0.8f, 1.4f);
     }
 
@@ -89,7 +103,8 @@ public final class Vi extends BaseChampion {
         double as = Kit.at(rank, 0.30, 0.35, 0.40, 0.45, 0.50);
         dentAS.set(80, () -> s.addBonusAttackSpeed(as), () -> s.addBonusAttackSpeed(-as));
         shieldReadyAt -= 4000;
-        Kit.impact(t, Material.PINK_STAINED_GLASS);
+        Fx.cut(t, Material.PINK_STAINED_GLASS, 3); // armure brisée
+        Fx.scatter(t.getLocation().add(0, 0.6, 0), 1.3, Material.IRON_BLOCK, 7);
         Kit.sound(c, Sound.BLOCK_ANVIL_LAND, 0.6f, 1.4f);
     }
 
@@ -109,6 +124,7 @@ public final class Vi extends BaseChampion {
     class Q extends BaseAbility {
         private BukkitTask charging;
         private int charge; // ticks de charge
+        private Fx.Model fist;
         Q() {
             super("q_vi", "Brise-coffre", Material.IRON_BLOCK, AbilitySlot.Q,
                     new double[]{12, 10.5, 9, 7.5, 6}, 7.25, 0, DamageType.PHYSICAL);
@@ -123,13 +139,18 @@ public final class Vi extends BaseChampion {
             if (charging != null) { release(c, s); return; }
             charge = 0;
             overrideCost(0);
+            fist = Fx.model(fistSpot(c, 0.9), c.getLocation().getYaw(), 0.6, 100, FIST);
             charging = Kit.channel(c, 80, 1, false, i -> {
                 charge = i;
+                fist.move(fistSpot(c, 0.9)); // le gantelet grossit avec la charge
+                if (i % 2 == 0) fist.pose(c.getLocation().getYaw(), 0, 0.6 + 0.8 * Math.min(1, i / 25.0), 2);
+                if (i == 25) Fx.rise(c, Material.PINK_STAINED_GLASS, 8); // pleine puissance
                 if (i % 5 == 0) {
                     Kit.slow(c, 0.15, 7);
                     Kit.msg(c, String.format("👊 Charge : %.0f%% (relance pour frapper)", Math.min(1, i / 25.0) * 100), NamedTextColor.LIGHT_PURPLE);
                 }
             }, done -> { // relâché trop tard ou interrompu : moitié du mana rendue
+                fist.remove();
                 stop(c, s);
                 Kit.resource(c, getResourceCost() / 2);
                 if (!done) reduceCooldown(c, getRemainingCooldown(c) - 3);
@@ -147,11 +168,21 @@ public final class Vi extends BaseChampion {
             double f = Math.min(1, charge / 25.0), dmg = dmg(s, f);
             Vector dir = Kit.facing(c);
             Kit.sound(c, Sound.ENTITY_IRON_GOLEM_ATTACK, 1f, 0.8f);
-            Kit.dashThrough(c, dir, 2.5 + 4.75 * f, 14.5, 0.9, e -> {
+            double dist = 2.5 + 4.75 * f, speed = 14.5 + 0.9 * f;
+            Fx.Model punch = fist;
+            float yaw = c.getLocation().setDirection(dir).getYaw();
+            punch.pose(yaw, 0, 1.4, 1);
+            int last = (int) (dist / speed * 20) + 3;
+            Kit.repeat(0, 1, last + 1, i -> { // le poing mène la ruée
+                if (i == last || !Kit.alive(c)) punch.remove();
+                else punch.move(c.getLocation().add(0, 0.9, 0).add(dir.clone().multiply(1.1)));
+            });
+            Fx.trail(c, Material.PINK_STAINED_GLASS, last);
+            Kit.dashThrough(c, dir, dist, speed, 0.9, e -> {
                 Kit.phys(c, e, dmg);
                 dent(c, e);
                 blastShield(c);
-                Kit.impact(e, Material.PINK_STAINED_GLASS);
+                Fx.wave(e.getLocation().add(0, 0.6, 0), 1.6, Material.PINK_STAINED_GLASS, 7);
                 if (!Kit.isChampion(e)) { Kit.pull(e, c.getLocation().add(dir.clone().multiply(2)), 1.5, 8); return false; }
                 Kit.knockup(e, 15);
                 Kit.push(e, dir, 1.5, 6, null);
@@ -186,14 +217,21 @@ public final class Vi extends BaseChampion {
             resourceCosts = new double[]{26, 32, 38, 44, 50};
             maxCharges = 2; chargeLockout = 1;
         }
+        private List<Display> mark; // coup prêt, retiré à l'impact
         private double flat(ChampionStats s) { return Kit.at(getLevel(), 10, 35, 60, 85, 110) + s.getFinalAP(); }
         @Override public void cast(Player c, ChampionStats s, Player t) {
             double flat = flat(s);
+            if (mark != null) Fx.clear(mark);
+            mark = Fx.itemOn(c, Material.PISTON, 2.7, 0.7, 120);
             EmpoweredAttack.arm(c, 6000, (a, target, normal) -> {
+                Fx.clear(mark);
                 Vector dir = Kit.toward(a.getLocation(), target.getLocation());
                 Kit.phys(a, target, flat + 1.10 * normal);
                 blastShield(a);
-                Kit.beam(target.getLocation().add(0, 1, 0), dir, 4, Material.PINK_STAINED_GLASS, 5);
+                Location from = a.getLocation(); // onde en cône, de la portée exacte des dégâts
+                Fx.slash(from.clone().add(0, 1, 0), dir, 6.5, 64, Material.PINK_STAINED_GLASS);
+                Fx.slash(from.clone().add(0, 1, 0), dir, 3.8, 64, Material.PINK_STAINED_GLASS);
+                for (int k = -1; k <= 1; k++) Fx.crack(from.clone().add(dir), dir.clone().rotateAroundY(0.4 * k), 5.3, Material.COBBLED_DEEPSLATE, 6);
                 for (var e : Kit.enemies(a, target.getLocation(), 6)) { // cône derrière la cible
                     if (e.equals(target)) continue;
                     if (Kit.toward(a.getLocation(), e.getLocation()).dot(dir) > 0.85
@@ -223,11 +261,20 @@ public final class Vi extends BaseChampion {
             double dmg = dmg(s);
             Kit.reveal(c, target, 60);
             Kit.msg(target, "👊 Vi fonce sur toi !", NamedTextColor.RED);
+            List<Display> hunted = new java.util.ArrayList<>(Fx.itemOn(target, Material.TARGET, 2.7, 0.8, 60)); // proie désignée
+            hunted.addAll(Fx.ringOn(target, 1.2, Material.PINK_STAINED_GLASS, 60));
             Kit.later(5, () -> {
-                if (!Kit.alive(c) || !Kit.alive(target)) return;
+                if (!Kit.alive(c) || !Kit.alive(target)) { Fx.clear(hunted); return; }
+                Fx.Model fist = Fx.model(fistSpot(c, 1.1), c.getLocation().getYaw(), 1.4, 60, FIST);
                 Set<UUID> passed = new HashSet<>();
                 BukkitTask path = Kit.repeat(0, 1, 42, i -> { // ennemis traversés
-                    if (!Kit.alive(c)) return;
+                    if (i == 41 || !Kit.alive(c) || !Kit.alive(target)) { fist.remove(); Fx.clear(hunted); return; }
+                    Vector to = Kit.toward(c.getLocation(), target.getLocation());
+                    fist.move(c.getLocation().add(0, 0.9, 0).add(to.clone().multiply(1.1)));
+                    if (i % 2 == 0) {
+                        fist.pose(c.getLocation().setDirection(to).getYaw(), 0, 1.4, 2);
+                        Fx.trail(c, Material.PINK_STAINED_GLASS, 2);
+                    }
                     for (var e : Kit.enemies(c, c.getLocation(), 1.6)) {
                         if (e.equals(target) || !passed.add(e.getUniqueId())) continue;
                         Kit.phys(c, e, dmg);
@@ -237,12 +284,24 @@ public final class Vi extends BaseChampion {
                 });
                 Kit.dashTo(c, target, 11, () -> {
                     path.cancel();
+                    Fx.clear(hunted);
+                    Kit.slow(c, 0.95, 21); // Vi reste sur sa proie pendant la prise (1,05 s)
+                    Location spot = target.getLocation();
+                    Kit.ring(spot, 1.5, Material.PINK_STAINED_GLASS, 15);
+                    fist.move(spot.clone().add(0, 0.6, 0));
+                    fist.pose(0, -90, 1.6, 2); // uppercut, puis le poing retombe pile à l'instant des dégâts
+                    Kit.repeat(0, 1, 23, i -> {
+                        if (i == 11) fist.pose(0, 90, 2.4, 3);
+                        double h = i <= 5 ? 0.6 + 0.7 * i : i <= 11 ? 4.1 : Math.max(0.9, 4.1 - 1.1 * (i - 11));
+                        if (i == 22 || !Kit.alive(c)) fist.remove(); else fist.move(spot.clone().add(0, h, 0));
+                    });
                     Kit.knockup(target, 26);
                     blastShield(c);
                     Kit.later(15, () -> {
                         if (!Kit.alive(c) || !Kit.alive(target)) return;
                         Kit.phys(c, target, dmg);
-                        Kit.burst(target.getLocation(), Material.PINK_STAINED_GLASS, 1.5);
+                        Fx.explode(target.getLocation(), 2, Material.PINK_STAINED_GLASS, Material.COBBLED_DEEPSLATE);
+                        for (int k = 0; k < 4; k++) Fx.crack(target.getLocation(), new Vector(1, 0, 0).rotateAroundY(Math.PI / 2 * k + 0.5), 3, Material.COBBLED_DEEPSLATE, 12);
                         Kit.sound(c, Sound.ENTITY_GENERIC_EXPLODE, 1f, 0.8f);
                     });
                 });

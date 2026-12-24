@@ -1,5 +1,10 @@
 package fr.lolmc.champion.impl.mid;
 
+import org.bukkit.entity.Display;
+import java.util.ArrayList;
+import java.util.List;
+import fr.lolmc.champion.kit.Fx.Part;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
@@ -28,6 +33,17 @@ public final class Viktor extends BaseChampion {
     // Passif Glorieuse évolution : 100 fragments = 1 amélioration de sort (accroupi + sort)
     private int fragments = 0, spent = 0;
     private final boolean[] augmented = new boolean[5];
+
+    private static final List<Part> GENERATOR = List.of( // générateur de gravité posé au centre du champ
+            new Part(Material.LODESTONE, 0, 0.25, 0, 0.8, 0.5, 0.8), new Part(Material.IRON_BLOCK, 0.6, 0.5, 0, 0.15, 1.0, 0.3), new Part(Material.IRON_BLOCK, -0.6, 0.5, 0, 0.15, 1.0, 0.3),
+            new Part(Material.IRON_BLOCK, 0, 0.5, 0.6, 0.3, 1.0, 0.15), new Part(Material.IRON_BLOCK, 0, 0.5, -0.6, 0.3, 1.0, 0.15), new Part(Material.PURPLE_CONCRETE, 0, 1.2, 0, 0.5, 0.5, 0.5, 0.78));
+    private static final List<Part> LASER = List.of( // rayon tombant du ciel qui balaie la ligne
+            new Part(Material.WHITE_CONCRETE, 0, 4, 0, 0.16, 8, 0.16), new Part(Material.MAGENTA_STAINED_GLASS, 0, 4, 0, 0.42, 8, 0.42), new Part(Material.PINK_CONCRETE, 0, 0.1, 0, 0.9, 0.12, 0.9));
+    private static final List<Part> STORM = List.of( // singularité : noyau, anneau incliné, éclats
+            new Part(Material.PURPLE_CONCRETE, 0, 2.2, 0, 1.0, 1.0, 1.0, 0.78), new Part(Material.BLACK_CONCRETE, 0, 2.2, 0, 0.75, 0.75, 1.15), new Part(Material.PURPLE_STAINED_GLASS, 0, 2.2, 0, 1.6, 1.6, 1.6, 0.4),
+            new Part(Material.MAGENTA_CONCRETE, 1.7, 2.2, 0, 0.2, 0.2, 1.5), new Part(Material.MAGENTA_CONCRETE, -1.7, 2.2, 0, 0.2, 0.2, 1.5), new Part(Material.MAGENTA_CONCRETE, 0, 2.2, 1.7, 1.5, 0.2, 0.2), new Part(Material.MAGENTA_CONCRETE, 0, 2.2, -1.7, 1.5, 0.2, 0.2),
+            new Part(Material.AMETHYST_BLOCK, 1.5, 1.3, 1.5, 0.35, 0.6, 0.35, 0.5), new Part(Material.AMETHYST_BLOCK, -1.5, 3.0, 1.5, 0.35, 0.6, 0.35, -0.5), new Part(Material.AMETHYST_BLOCK, 1.5, 3.0, -1.5, 0.35, 0.6, 0.35, -0.5), new Part(Material.AMETHYST_BLOCK, -1.5, 1.3, -1.5, 0.35, 0.6, 0.35, 0.5));
+    private List<Display> discharge = new ArrayList<>(); // attaque chargée par le Siphonnage
 
     public Viktor() {
         super("viktor", "Viktor", ChampionRole.MID,
@@ -73,6 +89,7 @@ public final class Viktor extends BaseChampion {
         augmented[slot] = true;
         Kit.msg(c, "⚙ " + getAbility(slot).getName() + " amélioré !", NamedTextColor.LIGHT_PURPLE);
         Kit.sound(c, Sound.BLOCK_BEACON_ACTIVATE, 1f, 1.5f);
+        Fx.rise(c, Material.MAGENTA_STAINED_GLASS, 12);
         Kit.later(1, () -> refreshSlot(c, slot));
         return true;
     }
@@ -96,12 +113,22 @@ public final class Viktor extends BaseChampion {
             LivingEntity target = Kit.aimed(c, 6.65);
             if (target == null) { cancelCast(); Kit.msg(c, "Aucune cible visée", NamedTextColor.GRAY); return; }
             double dmg = dmg(s);
-            Kit.homing(c, target, 20, Material.AMETHYST_CLUSTER, () -> { Kit.magic(c, target, dmg); magnetize(target); });
+            Kit.homing(c, target, 20, Material.AMETHYST_CLUSTER, () -> {
+                Kit.magic(c, target, dmg);
+                magnetize(target);
+                Fx.link(c, target, Material.PURPLE_STAINED_GLASS, 0.14, 8); // l'énergie revient à Viktor
+            });
             Kit.shield(c, c, (Kit.byLevel(c, 30, 130) + 0.20 * s.getFinalAP()) * (augmented[1] ? 1.6 : 1), 40);
+            Fx.shield(c, Material.PURPLE_STAINED_GLASS, 40);
+            Fx.clear(discharge);
+            discharge = Fx.itemOn(c, Material.AMETHYST_CLUSTER, 2.7, 0.8, 80);
             if (augmented[1]) Kit.speed(c, 0.30, 50);
             EmpoweredAttack.arm(c, 4000, (a, e, normal) -> {
                 Kit.magic(a, e, shock(s));
                 magnetize(e);
+                Fx.clear(discharge);
+                Vector to = e.getLocation().toVector().subtract(a.getLocation().toVector());
+                Fx.beam(a.getLocation().add(0, 1.2, 0), to, Math.max(0.5, to.length()), 0.4, Material.WHITE_CONCRETE, Material.MAGENTA_STAINED_GLASS, 8);
                 Kit.impact(e, Material.PURPLE_STAINED_GLASS);
                 return true;
             });
@@ -126,13 +153,18 @@ public final class Viktor extends BaseChampion {
             Location at = Kit.ground(c, 8);
             Stacks gravity = new Stacks(5, 1000);
             Set<UUID> stunned = new HashSet<>();
-            Kit.ring(at, 3.4, Material.PURPLE_STAINED_GLASS, 15);
-            Kit.later(15, () -> Kit.zone(c, at, 3.4, 90, 5, Material.PURPLE_CONCRETE, in -> {
+            Kit.ring(at, 3.4, Material.PURPLE_STAINED_GLASS, 15); // activation en 0,75 s
+            Fx.disc(at, 3.4, Material.MAGENTA_STAINED_GLASS, 15);
+            Fx.Model core = Fx.model(at.clone().add(0, 5, 0), 0, 1, 105, GENERATOR);
+            Kit.repeat(1, 1, 8, i -> core.move(at.clone().add(0, 5 * (1 - (i + 1) / 8.0), 0)));
+            Kit.repeat(15, 10, 9, i -> core.pose(60 * (i + 1), 0, 1, 10));
+            Kit.later(15, () -> Kit.zone(c, at, 3.4, 90, 5, Material.PURPLE_STAINED_GLASS, in -> {
                 for (var e : in) {
                     Kit.slow(e, slow, 20);
                     if (gravity.add(e) < 5 || !stunned.add(e.getUniqueId())) continue;
                     Kit.stun(e, 30);
                     Kit.impact(e, Material.PURPLE_CONCRETE);
+                    Fx.pillar(e.getLocation(), 0.9, 2.6, Material.PURPLE_STAINED_GLASS, 20);
                 }
             }));
             Kit.sound(c, Sound.BLOCK_BEACON_AMBIENT, 1f, 0.6f);
@@ -158,18 +190,28 @@ public final class Viktor extends BaseChampion {
             Vector dir = Kit.facing(c);
             // Le rayon part juste devant le point visé (5,5 blocs au plus) et continue sur 5 blocs
             Location start = Kit.ground(c, 5.5).subtract(dir.clone().multiply(1));
-            Kit.shotFrom(c, start.clone().add(0, 1, 0), dir, 5, 0.45, 10.5, true, Material.END_ROD, null, e -> {
+            Fx.Model laser = Fx.model(start, 0, 1, 14, LASER);
+            Kit.repeat(0, 1, 10, i -> { // la brûlure suit le rayon
+                if (!laser.alive()) return;
+                laser.move(start.clone().add(dir.clone().multiply(0.525 * (i + 1))));
+                if (i % 2 == 0) Fx.beam(start.clone().add(dir.clone().multiply(0.525 * i)).add(0, 0.12, 0), dir, 1.0, 0.7,
+                        Material.PINK_CONCRETE, Material.MAGENTA_STAINED_GLASS, augmented[3] ? 20 : 12);
+            });
+            Kit.shotFrom(c, start.clone().add(0, 1, 0), dir, 5, 0.45, 10.5, true, null, null, e -> {
                 Kit.magic(c, e, dmg);
                 magnetize(e);
                 Kit.impact(e, Material.PINK_STAINED_GLASS);
-            }, null);
-            Kit.beam(start.clone().add(0, 0.2, 0), dir, 5, Material.MAGENTA_STAINED_GLASS, 14);
+            }, (hits, end) -> laser.remove());
             Kit.sound(c, Sound.BLOCK_BEACON_DEACTIVATE, 1f, 1.8f);
             if (!augmented[3]) return;
             Kit.later(20, () -> {
                 if (!c.isOnline() || !Kit.hasChampion(c)) return;
                 for (var e : Kit.inLine(c, start, dir, 5, 0.9)) { Kit.magic(c, e, boom); magnetize(e); }
-                Kit.beam(start.clone().add(0, 0.4, 0), dir, 5, Material.ORANGE_STAINED_GLASS, 8);
+                for (int i = 0; i < 5; i++) {
+                    Location p = start.clone().add(dir.clone().multiply(0.5 + i));
+                    Fx.pillar(p, 0.9, 2.2, Material.ORANGE_STAINED_GLASS, 11);
+                    Fx.scatter(p, 1, Material.MAGENTA_CONCRETE, 4);
+                }
                 start.getWorld().playSound(start, Sound.ENTITY_GENERIC_EXPLODE, 0.8f, 1.5f);
             });
         }
@@ -187,6 +229,7 @@ public final class Viktor extends BaseChampion {
         private long start;
         private BukkitTask task;
         private Set<UUID> touched;
+        private Fx.Model cloud;
         R() {
             super("r_viktor", "Tempête arcanique", Material.CONDUIT, AbilitySlot.R,
                     new double[]{120, 100, 80}, 7, 3.25, DamageType.MAGICAL);
@@ -205,6 +248,8 @@ public final class Viktor extends BaseChampion {
         }
         private void finish(Player c, ChampionStats s) {
             task.cancel();
+            Fx.scatter(storm.clone().add(0, 1.5, 0), 2, Material.PURPLE_CONCRETE, 10);
+            cloud.remove();
             storm = null; chased = null; goal = null;
             clearCostOverride();
             triggerCooldown(c, s);
@@ -233,18 +278,23 @@ public final class Viktor extends BaseChampion {
                     if (chased == null) chased = p;
                 }
             }
-            Kit.burst(storm, Material.PURPLE_CONCRETE, 3);
+            Fx.explode(storm, 3.25, Material.PURPLE_STAINED_GLASS, Material.PURPLE_CONCRETE);
+            cloud = Fx.model(storm, 0, 0.3, 1210, STORM); // retirée par finish(), au plus tard ici
+            Kit.later(1, () -> cloud.pose(40, 0, 1, 6));
             Kit.sound(c, Sound.ENTITY_LIGHTNING_BOLT_THUNDER, 0.8f, 1.4f);
             task = Kit.repeat(2, 2, 600, i -> {
                 left -= 2; age += 2;
                 if (left <= 0 || !c.isOnline() || !Kit.hasChampion(c) || !c.getWorld().equals(storm.getWorld())) { finish(c, s); return; }
                 move(c);
+                cloud.move(storm);
+                if (age % 8 == 0) cloud.pose(40 + age * 7, 0, 1 + 0.25 * growth, 8);
                 if (age % 10 == 0) Kit.ring(storm, radius(), Material.PURPLE_STAINED_GLASS, 11);
                 if (age % 20 != 0) return;
+                int struck = 0;
                 for (var e : Kit.enemies(c, storm, radius())) {
                     touched.add(e.getUniqueId());
                     Kit.magic(c, e, bolt);
-                    Kit.impact(e, Material.PURPLE_STAINED_GLASS);
+                    if (struck++ < 3) Fx.bolt(e.getLocation(), Material.MAGENTA_STAINED_GLASS); else Kit.impact(e, Material.PURPLE_STAINED_GLASS);
                 }
             });
         }

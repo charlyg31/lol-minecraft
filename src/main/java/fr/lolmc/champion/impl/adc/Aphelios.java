@@ -4,8 +4,11 @@ import fr.lolmc.LolPlugin;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
+import fr.lolmc.champion.kit.Fx.Part;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
 import fr.lolmc.champion.kit.Stacks;
+import fr.lolmc.champion.kit.Stealth;
 import fr.lolmc.champion.kit.Summon;
 import fr.lolmc.item.ItemEffects;
 import fr.lolmc.stats.ChampionStats;
@@ -15,11 +18,14 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
+import org.bukkit.entity.Display;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Shulker;
+import org.bukkit.util.Vector;
 
 import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.Deque;
 import java.util.EnumMap;
 import java.util.HashMap;
@@ -31,9 +37,12 @@ import java.util.UUID;
 public final class Aphelios extends BaseChampion {
 
     private enum Weapon {
-        CALIBRUM("Calibrum"), SEVERUM("Severum"), GRAVITUM("Gravitum"), INFERNUM("Infernum"), CRESCENDUM("Crescendum");
+        CALIBRUM("Calibrum", Material.LIME_STAINED_GLASS, Material.SPYGLASS), SEVERUM("Severum", Material.RED_STAINED_GLASS, Material.REDSTONE_TORCH),
+        GRAVITUM("Gravitum", Material.PURPLE_STAINED_GLASS, Material.CRYING_OBSIDIAN), INFERNUM("Infernum", Material.BLUE_STAINED_GLASS, Material.SOUL_CAMPFIRE),
+        CRESCENDUM("Crescendum", Material.WHITE_STAINED_GLASS, Material.END_ROD);
         final String label;
-        Weapon(String label) { this.label = label; }
+        final Material color, item; // couleur de ses effets, objet montré au changement d'arme
+        Weapon(String label, Material color, Material item) { this.label = label; this.color = color; this.item = item; }
     }
     private static final int AMMO = 50;
 
@@ -51,6 +60,22 @@ public final class Aphelios extends BaseChampion {
     private int chakrams = 0;
     private long chakramsUntil = 0;
     private double overShield = 0;
+    // Effets : marques de Calibrum affichées, chakrams en orbite, dernier affichage de la file
+    private final Map<UUID, List<Display>> markIcons = new HashMap<>();
+    private Fx.Model ring;
+    private long shownAt = 0;
+
+    private static final List<Part> BOLT = List.of(
+            new Part(Material.SEA_LANTERN, 0, 0, 0, 0.22, 0.22, 2.4), new Part(Material.LIME_STAINED_GLASS, 0, 0, -0.2, 0.5, 0.5, 2.6, 0),
+            new Part(Material.SEA_LANTERN, 0, 0, 1.3, 0.45, 0.12, 0.5), new Part(Material.LIME_STAINED_GLASS, 0, 0, -1.9, 0.25, 0.25, 1.2));
+    /** Pleine lune faite de couches, avec son halo. */
+    private static final List<Part> MOON = List.of(
+            new Part(Material.SEA_LANTERN, 0, 0, 0, 0.8, 0.8, 0.8), new Part(Material.WHITE_CONCRETE, 0, 0, 0, 1.0, 0.6, 0.6), new Part(Material.WHITE_CONCRETE, 0, 0, 0, 0.6, 1.0, 0.6),
+            new Part(Material.WHITE_CONCRETE, 0, 0, 0, 0.6, 0.6, 1.0), new Part(Material.LIGHT_GRAY_CONCRETE, 0.2, 0.25, 0, 0.35, 0.35, 0.85), new Part(Material.LIGHT_BLUE_STAINED_GLASS, 0, 0, 0, 1.35, 1.35, 1.35, 0.78));
+    private static final List<Part> TURRET = List.of(
+            new Part(Material.QUARTZ_BLOCK, 0, -0.75, 0, 0.7, 0.2, 0.7), new Part(Material.QUARTZ_BLOCK, 0, -0.1, 0, 0.18, 1.2, 0.18), new Part(Material.SEA_LANTERN, 0, 0.75, 0, 0.36, 0.36, 0.36, 0.78),
+            new Part(Material.WHITE_STAINED_GLASS, 0.6, 0.75, 0, 0.45, 0.1, 0.25), new Part(Material.WHITE_STAINED_GLASS, -0.6, 0.75, 0, 0.45, 0.1, 0.25),
+            new Part(Material.WHITE_STAINED_GLASS, 0, 0.75, 0.6, 0.25, 0.1, 0.45), new Part(Material.WHITE_STAINED_GLASS, 0, 0.75, -0.6, 0.25, 0.1, 0.45));
     // Bonus achetés avec les points de compétence
     private int adRank = 0, asRank = 0, lethalityRank = 0;
 
@@ -67,6 +92,44 @@ public final class Aphelios extends BaseChampion {
         initSystems(3.25, ResourceSystem.ResourceType.MANA, 348, 42, 6.5, 0.4);
     }
 
+    /** Modèle accroché à une unité ({@code spin} : degrés par tick, 0 = tourné comme elle) ; disparaît si elle meurt ou devient invisible. */
+    private static Fx.Model attach(LivingEntity e, double height, double scale, double spin, int ticks, List<Part> parts) {
+        Fx.Model m = Fx.model(e.getLocation().add(0, height, 0), e.getLocation().getYaw(), scale, ticks + 1, parts);
+        Kit.repeat(0, 1, ticks, i -> {
+            if (!m.alive()) return;
+            if (!Kit.alive(e) || e instanceof Player p && Stealth.is(p)) { m.remove(); return; }
+            Location at = e.getLocation().add(0, height, 0);
+            m.move(at);
+            if (spin != 0) m.pose(spin * (i + 1), 0, scale, 1);
+            else if (i % 2 == 0) m.pose(at.getYaw(), 0, scale, 2);
+        });
+        return m;
+    }
+    /** Modèle qui vole comme un projectile, à la même vitesse ; à retirer quand le projectile s'arrête. */
+    private static Fx.Model fly(Location from, Vector dir, double range, double speed, double scale, double spin, List<Part> parts) {
+        Vector d = dir.clone().normalize();
+        Location start = from.clone().setDirection(d);
+        int ticks = (int) Math.ceil(range / speed * 20) + 1;
+        Fx.Model m = Fx.model(start, start.getYaw(), scale, ticks + 2, parts);
+        m.pose(start.getYaw(), start.getPitch(), scale, 1);
+        Kit.repeat(0, 1, ticks, i -> {
+            if (!m.alive()) return;
+            m.move(start.clone().add(d.clone().multiply(Math.min(range, speed / 20 * (i + 1)))));
+            if (spin != 0) m.pose(start.getYaw() + spin * (i + 1), start.getPitch(), scale, 1);
+        });
+        return m;
+    }
+    /** Cercle de {@code n} cubes, rayon {@code r} (pièces d'un modèle). */
+    private static List<Part> circle(Material m, int n, double r, double y, double size) {
+        List<Part> l = new ArrayList<>();
+        for (int i = 0; i < n; i++) l.add(new Part(m, r * Math.cos(2 * Math.PI * i / n), y, r * Math.sin(2 * Math.PI * i / n), size, size, size));
+        return l;
+    }
+    /** Chakrams accumulés, en orbite pendant leurs 5 s. */
+    private void showChakrams(Player c) {
+        if (ring != null) ring.remove();
+        ring = chakrams == 0 ? null : attach(c, 0.9, 1, 14, 100, circle(Material.WHITE_STAINED_GLASS, Math.min(10, chakrams), 1.1, 0, 0.26));
+    }
     /** Valeur selon le niveau du champion, maximale au niveau 13. */
     private double lv(double first, double last) {
         return first + (last - first) * (Math.min(13, getLevelSystem().getLevel()) - 1) / 12.0;
@@ -95,7 +158,11 @@ public final class Aphelios extends BaseChampion {
         q.setLevel(getLevelSystem().getAbilityRank(1));
         setAbility(1, q);
         setLolAttackRange(main == Weapon.CALIBRUM ? 650 : 550);
-        if (c.isOnline()) { refreshSlot(c, 1); showWeapons(c); }
+        if (c.isOnline()) {
+            refreshSlot(c, 1); showWeapons(c);
+            Fx.rise(c, main.color, 6);
+            Fx.itemOn(c, main.item, 2.7, 0.8, 16);
+        }
     }
     private void showWeapons(Player c) {
         StringBuilder next = new StringBuilder();
@@ -110,16 +177,17 @@ public final class Aphelios extends BaseChampion {
         // Arme vide : Alune en assemble une autre en 1 s
         assembling = true;
         Kit.disarm(c, 20);
+        attach(c, 1.2, 0.5, 18, 20, MOON); // Alune à l'ouvrage
         Kit.later(20, () -> {
             ammo.put(main, AMMO);
             queue.addLast(main);
             main = queue.pollFirst();
             assembling = false;
             equip(c);
-            BaseAbility q = getAbility(1);
-            if (q.getRemainingCooldown(c) < 1.5) {
+            BaseAbility q = getAbility(1); // recharge de 1,5 s comptée depuis le début de l'assemblage
+            if (q.getRemainingCooldown(c) < 0.5) {
                 q.triggerCooldown(c, getStats());
-                q.reduceCooldown(c, Math.max(0, q.getRemainingCooldown(c) - 1.5));
+                q.reduceCooldown(c, Math.max(0, q.getRemainingCooldown(c) - 0.5));
             }
         });
     }
@@ -128,30 +196,38 @@ public final class Aphelios extends BaseChampion {
         if (System.currentTimeMillis() > chakramsUntil) chakrams = 0;
         return 1.46 * chakrams / 20.0;
     }
-    private void addChakrams(int n) {
+    private void addChakrams(Player c, int n) {
         chakramBonus(); // oublie les chakrams expirés
         chakrams = Math.min(20, chakrams + n);
         chakramsUntil = System.currentTimeMillis() + 5000;
+        showChakrams(c);
     }
 
     /** Effet propre à l'arme après un coup ; {@code ability} : coup porté par une compétence. */
     private void weaponEffect(Player c, LivingEntity t, Weapon w, double dmg, boolean ability) {
         switch (w) {
-            case CALIBRUM -> { if (ability) { calibrum.add(t); Kit.reveal(c, t, 90); } }
+            case CALIBRUM -> { if (ability) {
+                calibrum.add(t); Kit.reveal(c, t, 90);
+                var old = markIcons.put(t.getUniqueId(), Fx.itemOn(t, Material.SPYGLASS, 2.7, 0.9, 90));
+                if (old != null) Fx.clear(old);
+            } }
             case SEVERUM -> { } // soin : voir onDamageDealt et strike
             case GRAVITUM -> {
                 Kit.slow(t, 0.30, 14);
                 Kit.slow(t, 0.15, 50);
+                Fx.wave(t.getLocation(), 0.9, w.color, 8);
                 gravity(t, false);
             }
             case INFERNUM -> {
                 for (var e : Kit.inLine(c, t.getLocation(), Kit.toward(c.getLocation(), t.getLocation()), 4.5, 1.5))
                     if (!e.equals(t)) Kit.phys(c, e, dmg * (Kit.isMinion(e) ? lv(0.23, 0.30) : lv(0.75, 1.0)));
-                Kit.impact(t, Material.BLUE_STAINED_GLASS);
+                Vector back = Kit.toward(c.getLocation(), t.getLocation()); // gerbe de flammes derrière la cible
+                Fx.thrust(t.getLocation().add(0, 0.9, 0), back, 4.5, 1.5, w.color);
+                Fx.thrust(t.getLocation().add(0, 1, 0), back, 4, 0.5, Material.LIGHT_BLUE_STAINED_GLASS);
             }
             case CRESCENDUM -> {
-                if (ability) addChakrams(1);
-                else if (Kit.isChampion(t) && chakrams > 0) chakramsUntil = System.currentTimeMillis() + 5000;
+                if (ability) addChakrams(c, 1);
+                else if (Kit.isChampion(t) && chakramBonus() > 0) { chakramsUntil = System.currentTimeMillis() + 5000; showChakrams(c); }
             }
         }
     }
@@ -199,17 +275,20 @@ public final class Aphelios extends BaseChampion {
         if (!aam.canAutoAttack(self)) return;
         aam.triggerCooldown(self);
         int n = calibrum.consume(t);
+        var icon = markIcons.remove(t.getUniqueId());
+        if (icon != null) Fx.clear(icon);
         Double extra = calibrumBonus.remove(t.getUniqueId());
         double bonus = n * (15 + 0.15 * getStats().getBonusAD()) + (extra == null ? 0 : extra);
         Weapon with = off == Weapon.CALIBRUM ? main : off; // jamais Calibrum : elle reposerait une marque
         Kit.homing(self, t, 30, Material.SPECTRAL_ARROW, () -> {
             strike(self, t, with, getStats().getFinalAD());
+            Fx.cut(t, with.color, 2);
             if (Kit.alive(t)) Kit.phys(self, t, bonus);
         });
         Kit.sound(self, Sound.ENTITY_FIREWORK_ROCKET_BLAST, 1f, 1.5f);
     }
 
-    @Override public void onDeath(Player self, Player killer) { chakrams = 0; onslaughtUntil = 0; }
+    @Override public void onDeath(Player self, Player killer) { chakrams = 0; onslaughtUntil = 0; markIcons.values().forEach(Fx::clear); markIcons.clear(); }
 
     class AA extends BasicAttackAbility {
         AA() { super("aphelios", Material.BOW, 6.8, DamageType.PHYSICAL); }
@@ -248,9 +327,12 @@ public final class Aphelios extends BaseChampion {
         private double dmg(ChampionStats s) { return lv(80, 170) + lv(0.42, 0.60) * s.getBonusAD() + s.getFinalAP(); }
         @Override boolean fire(Player c, ChampionStats s) {
             double dmg = dmg(s);
+            Kit.slow(c, 0.99, 8); // 0,4 s de lancement
+            attach(c, 1.5, 0.9, 40, 8, circle(Material.LIME_STAINED_GLASS, 6, 0.7, 0, 0.2));
             Kit.later(8, () -> {
                 if (!Kit.alive(c)) return;
-                Kit.shot(c, 14.5, 0.6, 18.5, false, Material.SPECTRAL_ARROW, e -> strike(c, e, Weapon.CALIBRUM, dmg), null);
+                Fx.Model bolt = fly(c.getEyeLocation(), c.getEyeLocation().getDirection(), 14.5, 18.5, 1, 0, BOLT);
+                Kit.shot(c, 14.5, 0.6, 18.5, false, null, e -> { strike(c, e, Weapon.CALIBRUM, dmg); Fx.explode(e.getLocation(), 1, Material.LIME_STAINED_GLASS, Material.SEA_LANTERN); }, (hits, at) -> bolt.remove());
                 Kit.sound(c, Sound.ENTITY_FIREWORK_ROCKET_LAUNCH, 1f, 1.4f);
             });
             return true;
@@ -264,12 +346,16 @@ public final class Aphelios extends BaseChampion {
         Onslaught() { super("q2_aphelios", "Severum : Carnage", Material.REDSTONE_TORCH, 10, 8, 5.5, DamageType.PHYSICAL); }
         private int hits(ChampionStats s) { return Math.min(35, 6 + (int) (2 * s.getBonusAttackSpeedRatio())); }
         @Override boolean fire(Player c, ChampionStats s) {
-            int n = hits(s), period = Math.max(1, 35 / n);
+            int n = hits(s);
             Weapon second = off;
             onslaughtUntil = System.currentTimeMillis() + 1750;
             Kit.disarm(c, 35);
             Kit.speed(c, 0.25 + 0.10 * s.getFinalAP() / 100, 35);
-            Kit.repeat(1, period, n, i -> {
+            attach(c, 0.9, 1, 38, 35, List.of( // les deux lames tournent autour de lui
+                    new Part(Material.RED_STAINED_GLASS, 1.2, 0, 0.1, 0.14, 0.1, 1.1), new Part(Material.REDSTONE_BLOCK, 1.05, 0, -0.5, 0.14, 0.12, 0.5),
+                    new Part(second.color, -1.2, 0.2, -0.1, 0.14, 0.1, 1.1), new Part(Material.IRON_BLOCK, -1.05, 0.2, 0.5, 0.14, 0.12, 0.5)));
+            // Coups répartis régulièrement sur toute la durée
+            for (int k = 0; k < n; k++) { int i = k; Kit.later(1 + 35 * k / n, () -> {
                 if (!Kit.alive(c) || !LolPlugin.getInstance().getCCManager().canAutoAttack(c.getUniqueId())) return;
                 LivingEntity best = null;
                 for (var e : Kit.enemies(c, c.getLocation(), 6.15)) {
@@ -281,9 +367,11 @@ public final class Aphelios extends BaseChampion {
                 double dmg = lv(0.20, 0.41) * s.getFinalAD();
                 strike(c, best, i % 2 == 0 ? Weapon.SEVERUM : second, dmg);
                 if (Kit.alive(best)) ItemEffects.applyOnHit(c, best, dmg, 0.25);
-                Kit.impact(best, Material.RED_STAINED_GLASS);
+                Material tint = i % 2 == 0 ? Weapon.SEVERUM.color : second.color;
+                Fx.link(c, best, tint, 0.12, 3);
+                Fx.cut(best, tint, 1);
                 Kit.sound(c, Sound.ENTITY_PLAYER_ATTACK_SWEEP, 0.5f, 1.7f);
-            });
+            }); }
             return true;
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -304,13 +392,17 @@ public final class Aphelios extends BaseChampion {
             if (targets.isEmpty()) { Kit.msg(c, "Aucun ennemi ralenti par Gravitum", NamedTextColor.GRAY); return false; }
             gravity.clear();
             double dmg = dmg(s);
+            for (var e : targets.keySet()) Fx.ringOn(e, 1.2, Material.PURPLE_STAINED_GLASS, 6);
             Kit.later(6, () -> {
                 if (!Kit.alive(c)) return;
                 targets.forEach((e, strong) -> {
                     if (!Kit.alive(e)) return;
                     Kit.magic(c, e, dmg);
                     Kit.root(e, strong ? 27 : 20);
-                    Kit.burst(e.getLocation(), Material.PURPLE_STAINED_GLASS, 1);
+                    if (!Kit.alive(e)) return;
+                    // Sphère d'ombre qui l'enferme aussi longtemps que l'immobilisation
+                    Fx.sphere(e.getLocation().add(0, 1, 0), 1.2, Material.PURPLE_STAINED_GLASS, strong ? 27 : 20);
+                    Fx.spikes(e.getLocation(), 1, 5, Material.CRYING_OBSIDIAN, strong ? 21 : 14);
                 });
                 Kit.sound(c, Sound.BLOCK_RESPAWN_ANCHOR_DEPLETE, 1f, 0.7f);
             });
@@ -327,15 +419,20 @@ public final class Aphelios extends BaseChampion {
         @Override boolean fire(Player c, ChampionStats s) {
             double dmg = dmg(s);
             Weapon second = off;
+            Kit.slow(c, 0.99, 8); // 0,4 s de lancement
+            Fx.orbit(c, Material.SOUL_LANTERN, 3, 0.9, 8);
             Kit.later(8, () -> {
                 if (!Kit.alive(c)) return;
                 List<LivingEntity> hit = Kit.cone(c, 7.15, 40);
                 for (var e : hit) { Kit.phys(c, e, dmg); Kit.impact(e, Material.BLUE_STAINED_GLASS); }
-                Kit.beam(c.getLocation().add(0, 1, 0), Kit.facing(c), 6.5, Material.BLUE_STAINED_GLASS, 6);
+                // Vague de flammes en éventail, au même angle que les dégâts
+                for (int k = 0; k < 3; k++) Fx.slash(c.getLocation().add(0, 0.4 + 0.4 * k, 0), Kit.facing(c), 3 + 1.9 * k, 40, k == 1 ? Material.LIGHT_BLUE_STAINED_GLASS : Material.BLUE_STAINED_GLASS);
+                Location flame = c.getLocation();
+                for (int k = 1; k <= 3; k++) Fx.scatter(flame.clone().add(Kit.facing(c).multiply(1.9 * k)), 0.4 + 0.45 * k, Material.SOUL_SAND, 4);
                 Kit.sound(c, Sound.ITEM_FIRECHARGE_USE, 1f, 0.7f);
                 Kit.later(5, () -> {
                     if (!Kit.alive(c)) return;
-                    for (var e : hit) if (Kit.alive(e)) Kit.homing(c, e, 22, Material.SPECTRAL_ARROW, () -> strike(c, e, second, s.getFinalAD()));
+                    for (var e : hit) if (Kit.alive(e)) Kit.homing(c, e, 22, Material.SPECTRAL_ARROW, () -> { strike(c, e, second, s.getFinalAD()); Fx.cut(e, second.color, 1); });
                 });
             });
             return true;
@@ -353,15 +450,18 @@ public final class Aphelios extends BaseChampion {
             double dmg = dmg(s);
             Location at = Kit.ground(c, 4.75);
             boolean[] awake = {false};
-            Summon.of(c, at, Shulker.class, "Sentinelle").hp(400).scale(0.6).fixed().life(400)
-                    .attack(dmg, 1 + s.getBonusAttackSpeedRatio(), 5, DmgType.PHYSICAL).ranged(Material.SPECTRAL_ARROW)
+            Fx.wave(at, 1.5, Material.WHITE_STAINED_GLASS, 8);
+            Kit.ring(at, 5, second.color, 30); // portée de la sentinelle
+            Summon pod = Summon.of(c, at, Shulker.class, "Sentinelle").hp(400).scale(0.6).fixed().life(400)
+                    .attack(dmg, 0.64 * (1 + s.getBonusAttackSpeedRatio()), 5, DmgType.PHYSICAL).ranged(Material.SPECTRAL_ARROW)
                     .onHit((pet, t) -> {
                         weaponEffect(c, t, second, dmg, true);
-                        addChakrams(1);
+                        addChakrams(c, 1);
                         if (awake[0]) return;
                         awake[0] = true;
                         Kit.later(80, pet::end); // 4 s à partir du premier ennemi
                     }).spawn();
+            attach(pod.mob(), 1.4, 1, 6, 400, TURRET);
             Kit.sound(c, Sound.BLOCK_BEACON_ACTIVATE, 0.7f, 1.5f);
             return true;
         }
@@ -392,7 +492,19 @@ public final class Aphelios extends BaseChampion {
         E() {
             super("e_aphelios", "Système de file d'armes", Material.BUNDLE, AbilitySlot.E, new double[]{0}, 0, 0, DamageType.PHYSICAL);
         }
-        @Override public void cast(Player c, ChampionStats s, Player t) { cancelCast(); showWeapons(c); }
+        @Override public void cast(Player c, ChampionStats s, Player t) {
+            cancelCast(); showWeapons(c);
+            if (System.currentTimeMillis() - shownAt < 2000) return;
+            shownAt = System.currentTimeMillis();
+            List<Part> next = new ArrayList<>(); // les prochaines armes tournent autour de lui, à leurs couleurs
+            int k = 0;
+            for (Weapon w : queue) {
+                double a = 2 * Math.PI * k++ / queue.size();
+                next.add(new Part(w.color, 1.1 * Math.cos(a), 0, 1.1 * Math.sin(a), 0.4, 0.4, 0.4, 0.78));
+                next.add(new Part(Material.SEA_LANTERN, 1.1 * Math.cos(a), 0, 1.1 * Math.sin(a), 0.16, 0.16, 0.16));
+            }
+            attach(c, 1.3, 1, 5, 40, next);
+        }
         @Override public String getDynamicDescription(ChampionStats s) {
             return String.format("Affiche les munitions et les prochaines armes. Chaque point donne 4,5 de létalité (%.1f au rang %d).", 4.5 * getLevel(), getLevel());
         }
@@ -410,32 +522,44 @@ public final class Aphelios extends BaseChampion {
             if (System.currentTimeMillis() < onslaughtUntil) { cancelCast(); return; }
             Weapon w = main;
             double dmg = dmg(s) + (w == Weapon.INFERNUM ? Kit.at(getLevel(), 50, 100, 150) + 0.25 * s.getBonusAD() : 0);
+            Kit.slow(c, 0.99, 12); // 0,6 s de lancement
+            Fx.Model rising = attach(c, 3.2, 0.7, 10, 12, MOON); // la lune se lève au-dessus de lui
             Kit.later(12, () -> {
+                rising.remove();
                 if (!Kit.alive(c)) return;
-                Kit.shotFrom(c, c.getEyeLocation(), c.getEyeLocation().getDirection(), 13, 0.6, 10, false, Material.SEA_LANTERN, Kit::isChampion, null,
-                        (hits, at) -> { if (!hits.isEmpty()) smite(c, s, w, hits.get(0).getLocation(), dmg); });
+                Fx.Model moon = fly(c.getEyeLocation(), c.getEyeLocation().getDirection(), 13, 10, 1.1, 12, MOON);
+                Kit.shotFrom(c, c.getEyeLocation(), c.getEyeLocation().getDirection(), 13, 0.6, 10, false, null, Kit::isChampion, null,
+                        (hits, at) -> { moon.remove(); if (!hits.isEmpty()) smite(c, s, w, hits.get(0).getLocation(), dmg); });
                 Kit.sound(c, Sound.ENTITY_ILLUSIONER_CAST_SPELL, 1f, 0.8f);
             });
         }
         private void smite(Player c, ChampionStats s, Weapon w, Location at, double dmg) {
             List<Player> targets = Kit.enemyChampions(c, at, 3);
             targets.removeIf(p -> !Kit.alive(p));
-            Kit.burst(at, Material.WHITE_STAINED_GLASS, 3);
+            // Pleine lune au-dessus de la zone : elle éclaire 0,3 s, puis tire sur chaque champion
+            Fx.explode(at, 3, Material.WHITE_STAINED_GLASS, Material.SEA_LANTERN);
+            Fx.disc(at, 3, w.color, 22);
+            Fx.Model full = Fx.model(at.clone().add(0, 6, 0), at.getYaw(), 0.4, 36, MOON);
+            Kit.later(1, () -> full.pose(at.getYaw(), 0, 2.4, 5));
+            Kit.later(26, () -> full.pose(at.getYaw() + 60, 0, 0.05, 8));
             Kit.reveal(c, at, 3, 40);
             for (Player p : targets) Kit.phys(c, p, dmg);
             if (w == Weapon.SEVERUM && !targets.isEmpty()) drain(c, Kit.at(getLevel(), 250, 350, 450));
             Kit.later(6, () -> {
                 if (!Kit.hasChampion(c)) return;
-                if (w == Weapon.CRESCENDUM && !targets.isEmpty()) addChakrams(5);
+                if (w == Weapon.CRESCENDUM && !targets.isEmpty()) addChakrams(c, 5);
                 for (Player p : targets) {
                     if (!Kit.alive(p)) continue;
                     double hit = s.getFinalAD() * (Math.random() < s.getFinalCritChance() ? s.getFinalCritDamage() : 1);
                     strike(c, p, w, hit);
+                    Vector ray = p.getLocation().toVector().subtract(at.clone().add(0, 6, 0).toVector());
+                    Fx.beam(at.clone().add(0, 6, 0), ray, ray.length(), 0.6, Material.SEA_LANTERN, w.color, 12);
                     if (Kit.alive(p)) ItemEffects.applyOnHit(c, p, hit, 1);
                     switch (w) {
                         case CALIBRUM -> calibrumBonus.put(p.getUniqueId(), Kit.at(getLevel(), 50, 80, 110));
-                        case GRAVITUM -> { Kit.slow(p, 0.99, 14); gravity(p, true); }
+                        case GRAVITUM -> { Kit.slow(p, 0.99, 14); Fx.sphere(p.getLocation().add(0, 1, 0), 1, w.color, 14); gravity(p, true); }
                         case INFERNUM -> { // explosion en cercle autour de chaque champion
+                            Fx.wave(p.getLocation(), 4, w.color, 10);
                             for (var e : Kit.enemies(c, p.getLocation(), 4)) if (!e.equals(p)) Kit.phys(c, e, 0.90 * hit);
                         }
                         default -> { }

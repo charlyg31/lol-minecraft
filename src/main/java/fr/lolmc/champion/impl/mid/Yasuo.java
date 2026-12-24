@@ -5,6 +5,8 @@ import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.stats.ResourceSystem;
 import fr.lolmc.champion.base.BaseChampion;
+import fr.lolmc.champion.kit.Fx;
+import fr.lolmc.champion.kit.Kit;
 import fr.lolmc.stats.ChampionStats;
 import fr.lolmc.util.TargetingUtil;
 import net.kyori.adventure.text.Component;
@@ -98,7 +100,6 @@ public final class Yasuo extends BaseChampion implements fr.lolmc.champion.base.
     @Override public void resetAllState(){ qCasts.clear(); eStacks.clear(); eLastCast.clear(); walls.clear(); eLockout.clear(); lastBreathUntil.clear(); eDashUntil.clear(); }
 
     // Passif Voie du Vagabond : au double crit chance passif (déjà configuré via ChampionStats)
-    // Passif Esprit du Vent : bouclier égal 100+50%AP quand Flow est plein
     // Voie du vagabond (données du jeu) : chaque 1 % de chances de critique au-delà de 100 % donne 0.5 AD
     private double critToAD = 0;
     public static void tickWindShield(org.bukkit.entity.Player p, fr.lolmc.champion.base.BaseChampion champ) {
@@ -106,16 +107,29 @@ public final class Yasuo extends BaseChampion implements fr.lolmc.champion.base.
             double want = Math.max(0, y.getStats().getUncappedCritChance() - 1.0) * 100 * 0.5;
             if (Math.abs(want - y.critToAD) > 1e-6) { y.getStats().addBonusAD(want - y.critToAD); y.critToAD = want; }
         }
+    }
+    /** Flux plein : le bouclier se lève au premier coup d'un champion ou d'un monstre, et tient 1 s (wiki). */
+    @Override public double incomingMultiplier(Player self, Player attacker, fr.lolmc.util.DamageUtil.Type type, boolean ability) {
+        if (getResourceSystem().getCurrent() >= getResourceSystem().getMax()
+                && (attacker != null || monsterNear(self))) windShield(self, this);
+        return 1;
+    }
+    /** Un coup sans joueur vient d'un sbire, d'une tourelle ou d'un monstre : seuls les monstres comptent. */
+    private static boolean monsterNear(Player p) {
+        for (var e : p.getWorld().getNearbyLivingEntities(p.getLocation(), 8)) if (Kit.isMonster(e)) return true;
+        return false;
+    }
+    private static void windShield(Player p, BaseChampion champ) {
         var res = champ.getResourceSystem();
         if (res.getType() == fr.lolmc.stats.ResourceSystem.ResourceType.FLOW
-                && res.getCurrent() >= res.getMax()
-                && champ.getStats().getShield() <= 0) {
+                && res.getCurrent() >= res.getMax()) {
             int lvl = champ.getLevelSystem().getLevel();
             // 125 → 600 du niveau 1 au 18 (données du jeu ; 674 est la valeur du niveau 20)
             int n = Math.max(0, Math.min(17, lvl - 1)); // courbe de croissance des stats (données du jeu)
             double shield = 125 + (600 - 125) * n * (0.7025 + 0.0175 * n) / 17.0;
-            champ.getStats().addShield(shield);
             res.setCurrent(0);
+            Kit.shield(p, p, shield, 20);
+            Fx.shield(p, Material.WHITE_STAINED_GLASS, 20);
             p.sendActionBar(net.kyori.adventure.text.Component.text(
                 "💨 Bouclier de Vent! +" + (int)shield, net.kyori.adventure.text.format.NamedTextColor.WHITE));
         }
@@ -125,7 +139,27 @@ public final class Yasuo extends BaseChampion implements fr.lolmc.champion.base.
         AA(){super("yasuo",Material.IRON_SWORD,2.5f,DamageType.PHYSICAL);}
     }
 
+    /** Tornade : anneaux de vent de plus en plus larges vers le haut. */
+    private static List<Fx.Part> whirlwind() {
+        List<Fx.Part> l=new ArrayList<>();
+        for(int i=0;i<16;i++){
+            double k=i/16.0, a=i*1.9, r=0.25+1.1*k;
+            l.add(new Fx.Part(i%3==0?Material.LIGHT_GRAY_STAINED_GLASS:Material.WHITE_STAINED_GLASS,
+                    Math.cos(a)*r, 0.15+3.4*k, Math.sin(a)*r, 0.5+0.9*k, 0.2, 0.5+0.9*k));
+        }
+        l.add(new Fx.Part(Material.WHITE_STAINED_GLASS, 0, 1.2, 0, 0.5, 2.4, 0.5));
+        return l;
+    }
+
     static class Q extends BaseAbility {
+        // Lame prête : objet affiché tant que les 2 charges tiennent
+        private final List<org.bukkit.entity.Display> ready=new ArrayList<>();
+        private void stacked(Player c, int n){
+            qCasts.put(c.getUniqueId(), n);
+            qStackUntil.put(c.getUniqueId(), System.currentTimeMillis()+6000L);
+            Fx.clear(ready);
+            if(n>=2) ready.addAll(Fx.itemOn(c, Material.WIND_CHARGE, 2.7, 0.7, 120));
+        }
         Q(){super("q_yasuo","Tempête d'Acier",Material.BLAZE_POWDER,AbilitySlot.Q,
             new double[]{4,4,4,4,4},20,6,DamageType.PHYSICAL);
             resourceCost = 0;}
@@ -143,49 +177,66 @@ public final class Yasuo extends BaseChampion implements fr.lolmc.champion.base.
             if(Math.random()<s.getFinalCritChance()) adPart*=s.getFinalCritDamage();
             double dmg=base[getLevel()-1]+adPart;
             boolean tornado = qStacks>=2;
+            if(tornado) Fx.clear(ready);
             // E-Q (wiki) : un Q lancé pendant le bond de Lame Déferlante frappe en cercle autour de
             // Yasuo à l'arrivée ; avec 2 charges, il projette les ennemis touchés en l'air. Manquait.
             if(eDashUntil.getOrDefault(c.getUniqueId(),0L)>System.currentTimeMillis()){
-                eDashUntil.remove(c.getUniqueId());
+                // Le coup part à la fin du bond, là où Yasuo s'arrête
+                int left=(int)Math.ceil((eDashUntil.remove(c.getUniqueId())-System.currentTimeMillis())/50.0);
+                if(tornado) qCasts.put(c.getUniqueId(),0);
+                Kit.later(left, () -> {
+                if(!Kit.alive(c)||!Kit.hasChampion(c)) return;
                 var ccQ = LolPlugin.getInstance().getCCManager();
                 var around = TargetingUtil.enemiesAround(c, 2.6); // rayon 215 + rayons des unités
                 for(var __t : around){
                     TargetingUtil.dealDamage(c, __t, dmg, TargetingUtil.DmgType.PHYSICAL);
                     if(tornado && ccQ!=null) ccQ.setAirborne(__t, 18); // projeté 0.9 s
                 }
-                if(tornado) qCasts.put(c.getUniqueId(),0);
-                else if(!around.isEmpty()){
-                    qCasts.put(c.getUniqueId(), Math.min(2, qStacks+1));
-                    qStackUntil.put(c.getUniqueId(), System.currentTimeMillis()+6000L);
-                }
-                fr.lolmc.util.VisualEffectUtil.groundRing(c.getWorld(), c.getLocation().add(0,0.5,0), 2.2,
-                        Material.WHITE_STAINED_GLASS, 16, 0.3f, 0.1f, 6L);
+                if(!tornado&&!around.isEmpty()) stacked(c, Math.min(2, qStacks+1));
+                Fx.slash(c, 2.6, 360, Material.WHITE_STAINED_GLASS);
+                if(tornado) Fx.tornado(c.getLocation(), 2.2, 3, Material.WHITE_STAINED_GLASS, 14);
                 c.getWorld().playSound(c.getLocation(), Sound.ENTITY_PLAYER_ATTACK_SWEEP, 1f, 0.9f);
+                });
                 return;
             }
+            // Incantation : 0,35 s, réduite par la vitesse d'attaque jusqu'à 0,175 s (0,28 s pour la
+            // tornade) ; Yasuo est cloué sur place et la direction est fixée au lancer
+            double haste=Math.max(0, s.getBonusAttackSpeedRatio())/1.67;
+            int wait=(int)Math.round(7*(1-Math.min(tornado?0.2:0.5, haste)));
+            final Vector dir=Kit.facing(c);
+            Kit.slow(c, 0.95, wait);
+            if(tornado) qCasts.put(c.getUniqueId(),0);
+            Kit.later(wait, () -> {
+            if(!Kit.alive(c)||!Kit.hasChampion(c)) return;
             if(tornado){
                 // Tornade : skillshot plus long qui projette en l'air
                 // Projectile réel : tornade de 1150 unités à 1200/s qui traverse
                 var ccQ = LolPlugin.getInstance().getCCManager();
-                TargetingUtil.launchSkillshot(c, c.getLocation().add(0,0.6,0), c.getEyeLocation().getDirection().setY(0), 11.0, 1.5, true, 12.0, // 1100 unités
-                        new org.bukkit.inventory.ItemStack(Material.WHITE_STAINED_GLASS), 1.6f, Material.WHITE_STAINED_GLASS,
+                final Location from=c.getLocation();
+                final Fx.Model wind=Fx.model(from, 0, 0.4, 22, whirlwind());
+                Kit.repeat(0,1,20,i->{ // 0,6 bloc par tick, comme le projectile
+                    if(!wind.alive()) return;
+                    wind.move(from.clone().add(dir.clone().multiply(Math.min(11, 0.6*(i+1)))));
+                    if(i%2==0) wind.pose(75*(i/2+1), 0, Math.min(1, 0.6+0.1*i), 2);
+                });
+                Kit.shotFrom(c, from.clone().add(0,0.6,0), dir, 11.0, 1.5, 12.0, true, null, null, // 1100 unités
                         __t -> {
                             TargetingUtil.dealDamage(c, __t, dmg, TargetingUtil.DmgType.PHYSICAL);
                             if(ccQ!=null) ccQ.setAirborne(__t, 18); // projeté 0.9 s (wiki)
                             if(__t instanceof Player __p)__p.sendActionBar(Component.text("🌪 TORNADE Yasuo!",NamedTextColor.YELLOW));
-                        }, null);
-                qCasts.put(c.getUniqueId(),0);
+                        }, (hits, at) -> wind.remove());
                 c.getWorld().playSound(c.getLocation(), Sound.ENTITY_ENDER_DRAGON_FLAP, 1f, 1.2f);
             } else {
                 // Estoc en ligne droite
-                var hits=TargetingUtil.skillshot(c, 4.5, 1.0, true); // 450 unités
+                var hits=Kit.inLine(c, c.getLocation(), dir, 4.5, 0.5); // 450 unités
+                Location hand=c.getLocation().add(0,1.1,0);
+                Fx.thrust(hand, dir, 4.5, 1.0, Material.WHITE_STAINED_GLASS);
+                Fx.thrust(hand, dir, 4.5, 0.25, Material.IRON_BLOCK);
                 for(var __t : hits) TargetingUtil.dealDamage(c, __t, dmg, TargetingUtil.DmgType.PHYSICAL);
-                if(!hits.isEmpty()){
-                    qCasts.put(c.getUniqueId(), Math.min(2, qStacks+1));
-                    qStackUntil.put(c.getUniqueId(), System.currentTimeMillis()+6000L);
-                }
+                if(!hits.isEmpty()) stacked(c, Math.min(2, qStacks+1));
                 c.getWorld().playSound(c.getLocation(), Sound.ENTITY_PLAYER_ATTACK_SWEEP, 1f, 1.1f);
             }
+            });
         }
         @Override public String getDynamicDescription(ChampionStats s){
             double[] base=fr.lolmc.util.Balance.base("q_yasuo",new double[]{20,45,70,95,120});
@@ -213,6 +264,17 @@ public final class Yasuo extends BaseChampion implements fr.lolmc.champion.base.
             final double ax=-fwd.getZ(), az=fwd.getX();
             final var team=LolPlugin.getInstance().getTeamManager().getTeam(c);
             final long until=System.currentTimeMillis()+4000L;
+            // Rideau de vent de la largeur exacte du mur, haut de 4 blocs, déplacé avec lui
+            List<Fx.Part> veil=new ArrayList<>();
+            int cols=(int)Math.ceil(2*half/0.62);
+            for(int i=0;i<cols;i++){
+                double x=-half+(i+0.5)*2*half/cols, z=i%2==0?0.12:-0.12, up=0.15*(i%3);
+                veil.add(new Fx.Part(Material.WHITE_STAINED_GLASS, x, 1.0+up, z, 2*half/cols+0.06, 1.9, 0.14));
+                veil.add(new Fx.Part(i%2==0?Material.LIGHT_GRAY_STAINED_GLASS:Material.WHITE_STAINED_GLASS, x, 2.9+up, -z, 2*half/cols+0.06, 1.8, 0.1));
+            }
+            veil.add(new Fx.Part(Material.QUARTZ_BLOCK, 0, 0.06, 0, 2*half, 0.1, 0.22));
+            final double yaw=base.getYaw();
+            final Fx.Model curtain=Fx.model(origin, yaw, 0.15, 80, veil);
             new BukkitRunnable(){ int n=0; double dist=0; WindWall cur=null;
                 @Override public void run(){
                     if(cur!=null) walls.remove(cur);
@@ -220,11 +282,11 @@ public final class Yasuo extends BaseChampion implements fr.lolmc.champion.base.
                     double v=Math.max(10, 850-1200*(n/20.0)); // unités/s
                     dist=Math.min(450, dist+v/20.0);
                     Location center=origin.clone().add(ffwd.clone().multiply(dist/100.0));
-                    cur=new WindWall(team, c.getWorld(), center.getX(), center.getY(), center.getZ(), ax, az, half, until);
+                    cur=new WindWall(team, origin.getWorld(), center.getX(), center.getY(), center.getZ(), ax, az, half, until);
                     walls.add(cur);
-                    if(n%5==0) for(double d=-half; d<=half; d+=0.8)
-                        fr.lolmc.util.VisualEffectUtil.impact(center.getWorld(),
-                                center.clone().add(ax*d, 1.2, az*d), Material.WHITE_STAINED_GLASS, 0.25f, 5L);
+                    curtain.move(center);
+                    if(n==2) curtain.pose(yaw, 0, 1, 3);
+                    else if(n>=6&&n%6==0) curtain.pose(yaw, n%12==0?5:-5, 1, 6); // il ondule
                 }}.runTaskTimer(LolPlugin.getInstance(),0L,1L);
             c.sendActionBar(Component.text("💨 Mur du Vent 4s!",NamedTextColor.WHITE));
             c.getWorld().playSound(c.getLocation(), Sound.ENTITY_PHANTOM_FLAP, 1f, 0.6f);
@@ -262,15 +324,18 @@ public final class Yasuo extends BaseChampion implements fr.lolmc.champion.base.
             dashToward(c, c.getLocation().add(dirE.multiply(4.75)), dashSpeed, null);
             TargetingUtil.dealDamage(c, tgt, dmg, TargetingUtil.DmgType.MAGICAL);
             eStacks.merge(c.getUniqueId(),1,Integer::sum);
-            // Reset des stacks 6s après le DERNIER E (avant : le reset du 1er E effaçait les suivants)
+            // Reset des stacks 5 s après le DERNIER E (avant : le reset du 1er E effaçait les suivants)
             final long castAt=System.currentTimeMillis();
             eLastCast.put(c.getUniqueId(), castAt);
             new BukkitRunnable(){@Override public void run(){
                 if(eLastCast.getOrDefault(c.getUniqueId(),0L)==castAt) eStacks.put(c.getUniqueId(),0);
             }}.runTaskLater(LolPlugin.getInstance(),100L); // 5 s (wiki)
+            int dashTicks=(int)Math.ceil(475/dashSpeed*20);
+            Fx.trail(c, Material.WHITE_STAINED_GLASS, dashTicks+1);
+            Fx.cut(tgt, Material.WHITE_STAINED_GLASS, 2);
+            // Plume au-dessus de la cible : elle ne peut pas être retraversée tant qu'elle est là
+            if(Kit.alive(tgt)) Fx.itemOn(tgt, Material.FEATHER, 2.6, 0.45, (int)(lockSec[getLevel()-1]*20));
             eDashUntil.put(c.getUniqueId(), System.currentTimeMillis()+(long)(475/dashSpeed*1000)+50L); // Q pendant la ruée : E-Q
-            fr.lolmc.util.VisualEffectUtil.impact(c.getWorld(),
-                    c.getLocation().add(0,1,0), Material.WHITE_STAINED_GLASS, 0.3f, 4L);
             c.getWorld().playSound(c.getLocation(), Sound.ENTITY_PLAYER_ATTACK_SWEEP, 1f, 1.4f);
         }
         @Override public String getDynamicDescription(ChampionStats s){
@@ -324,8 +389,29 @@ public final class Yasuo extends BaseChampion implements fr.lolmc.champion.base.
                 if(champ.getResourceSystem()!=null) champ.getResourceSystem().setCurrent(champ.getResourceSystem().getMax());
                 lastBreathUntil.put(c.getUniqueId(), System.currentTimeMillis()+15_000L);
             }
-            fr.lolmc.util.VisualEffectUtil.groundRing(c.getWorld(),
-                    c.getLocation().add(0,1,0), 3.0, Material.WHITE_STAINED_GLASS, 20, 0.4f, 0.12f, 8L);
+            // 1 s de coups dans les airs, puis une lame de vent géante cloue tout le monde au sol
+            final Location spot=tgt.getLocation();
+            final Vector side=Kit.facing(c);
+            Kit.ring(spot, 4, Material.WHITE_STAINED_GLASS, 20);
+            Kit.repeat(1,4,4,i->{
+                if(!Kit.alive(c)) return;
+                Fx.slash(spot.clone().add(0,1.0+0.5*(i%3),0), side.clone().rotateAroundY(i*2.1), 2.8, 170,
+                        i%2==0?Material.WHITE_STAINED_GLASS:Material.LIGHT_GRAY_STAINED_GLASS);
+                spot.getWorld().playSound(spot, Sound.ENTITY_PLAYER_ATTACK_SWEEP, 1f, 1.2f+0.15f*i);
+            });
+            final Fx.Model blade=Fx.model(spot.clone().add(0,7,0), c.getLocation().getYaw(), 0.2, 30, List.of(
+                    new Fx.Part(Material.IRON_BLOCK,0,1.9,0,0.45,3.2,0.1), new Fx.Part(Material.WHITE_STAINED_GLASS,0,1.8,0,0.8,3.5,0.25),
+                    new Fx.Part(Material.IRON_BLOCK,0.06,0.2,0,0.25,0.5,0.08), new Fx.Part(Material.GOLD_BLOCK,0,3.6,0,0.75,0.12,0.4),
+                    new Fx.Part(Material.BLUE_CONCRETE,0,4.2,0,0.2,1.1,0.2), new Fx.Part(Material.WHITE_CONCRETE,0,4.2,0,0.23,0.2,0.23)));
+            final double by=c.getLocation().getYaw();
+            Kit.later(3, () -> blade.pose(by,0,1.2,6));
+            Kit.repeat(15,1,5,i -> blade.move(spot.clone().add(0,7*(1-(i+1)/5.0)-0.3,0)));
+            Kit.later(20, () -> {
+                Fx.wave(spot, 4, Material.WHITE_STAINED_GLASS, 9);
+                Fx.scatter(spot, 3.5, Material.LIGHT_GRAY_CONCRETE, 12);
+                for(int i=0;i<3;i++) Fx.crack(spot, side.clone().rotateAroundY(i*2.09), 3, Material.STONE, 8);
+                spot.getWorld().playSound(spot, Sound.ENTITY_GENERIC_EXPLODE, 0.9f, 1.4f);
+            });
             c.getWorld().playSound(c.getLocation(), Sound.ENTITY_PLAYER_ATTACK_CRIT, 1.5f, 0.7f);
         }
         @Override public String getDynamicDescription(ChampionStats s){

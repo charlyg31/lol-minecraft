@@ -3,10 +3,14 @@ package fr.lolmc.champion.impl.top;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
+import fr.lolmc.champion.kit.Fx.Part;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
 import fr.lolmc.champion.kit.Stacks;
 import fr.lolmc.stats.ChampionStats;
 import fr.lolmc.stats.ResourceSystem;
+import java.util.ArrayList;
+import java.util.List;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -50,6 +54,8 @@ public final class Rumble extends BaseChampion {
         Kit.attackSpeed(c, Kit.byLevel(c, 0.30, 1.00), 80);
         Kit.msg(c, "🔥 Surchauffe ! Sorts bloqués 4 s", NamedTextColor.RED);
         Kit.sound(c, Sound.BLOCK_LAVA_EXTINGUISH, 1f, 0.7f);
+        Fx.explode(c.getLocation(), 1.5, Material.RED_STAINED_GLASS, Material.MAGMA_BLOCK);
+        Fx.itemOn(c, Material.MAGMA_CREAM, 2.8, 0.8, 80); // visible de tous tant qu'il ne peut plus lancer de sort
     }
     @Override public void onTick(Player c) {
         long now = System.currentTimeMillis();
@@ -97,10 +103,11 @@ public final class Rumble extends BaseChampion {
             Kit.repeat(0, 5, 15, i -> {
                 if (!hasBody(c)) return;
                 if (i < 12 && Kit.alive(c)) { // 3 s de flammes, puis la brûlure s'éteint
-                    Vector d = Kit.facing(c);
-                    for (int a = -1; a <= 1; a++)
-                        Kit.beam(c.getEyeLocation().subtract(0, 0.5, 0), d.clone().rotateAroundY(Math.toRadians(24 * a)), 5.5,
-                                boost > 1 ? Material.SHROOMLIGHT : Material.ORANGE_STAINED_GLASS, 4);
+                    // Une gerbe de feu par impulsion, qui s'étend jusqu'au bout du cône
+                    Location nozzle = c.getLocation().add(0, 1, 0);
+                    double yaw = nozzle.clone().setDirection(Kit.facing(c)).getYaw() + (i % 2 == 0 ? 3 : -3);
+                    Fx.Model puff = Fx.model(nozzle, yaw, 0.1, 8, flames(boost > 1));
+                    Kit.later(1, () -> puff.pose(yaw, 0, 1, 6));
                     for (var e : Kit.cone(c, 6, 64)) burning.put(e, i + 3);
                     if (i % 2 == 0) Kit.sound(c, Sound.ITEM_FIRECHARGE_USE, 0.5f, 1.4f);
                 }
@@ -118,6 +125,17 @@ public final class Rumble extends BaseChampion {
                     tick(s) * 15, Kit.at(getLevel(), 7.5, 8.1, 8.75, 9.4, 10));
         }
     }
+    /** Cône de flammes de 64° et 6 blocs ; plus vif en zone de danger. */
+    private static List<Part> flames(boolean danger) {
+        Material[] m = danger ? new Material[]{Material.SHROOMLIGHT, Material.YELLOW_STAINED_GLASS, Material.RED_STAINED_GLASS}
+                : new Material[]{Material.YELLOW_STAINED_GLASS, Material.ORANGE_STAINED_GLASS, Material.RED_STAINED_GLASS};
+        List<Part> l = new ArrayList<>();
+        for (int row = 1; row <= 4; row++) for (int k = 0; k < row; k++) {
+            double r = 1.4 * row - 0.1, a = Math.toRadians(row == 1 ? 0 : -26 + 52.0 * k / (row - 1)), size = 0.35 + 0.2 * row;
+            l.add(new Part(m[(row + k) % 3], Math.sin(a) * r, (k % 2) * 0.2, Math.cos(a) * r, size, size, size, 0.5 + k));
+        }
+        return l;
+    }
     private boolean hasBody(Player c) { return c.isOnline() && Kit.champ(c) == this; }
 
     class W extends HeatAbility {
@@ -129,7 +147,8 @@ public final class Rumble extends BaseChampion {
             double boost = danger();
             Kit.shield(c, c, amount(s) * boost, 30);
             Kit.speed(c, Kit.at(getLevel(), 0.10, 0.15, 0.20, 0.25, 0.30) * boost, 20);
-            Kit.ring(c.getLocation(), 1.2, Material.IRON_BLOCK, 20);
+            Fx.shield(c, boost > 1 ? Material.ORANGE_STAINED_GLASS : Material.LIGHT_GRAY_STAINED_GLASS, 30);
+            Fx.orbit(c, Material.IRON_TRAPDOOR, 4, 1.15, 30); // plaques de ferraille
             Kit.sound(c, Sound.ITEM_ARMOR_EQUIP_IRON, 1f, 0.8f);
             heat(c);
         }
@@ -138,6 +157,12 @@ public final class Rumble extends BaseChampion {
                     amount(s), Kit.at(getLevel(), 10, 15, 20, 25, 30));
         }
     }
+
+    /** Harpon électrifié. */
+    private static final List<Part> HARPOON = List.of(
+            new Part(Material.GRAY_CONCRETE, 0, 0, -0.2, 0.14, 0.14, 1.5), new Part(Material.IRON_BLOCK, 0, 0, 0.65, 0.3, 0.12, 0.35),
+            new Part(Material.IRON_BLOCK, 0, 0, 0.9, 0.14, 0.12, 0.3), new Part(Material.LIGHT_BLUE_STAINED_GLASS, 0, 0, 0.45, 0.45, 0.45, 0.45, 0.78),
+            new Part(Material.SEA_LANTERN, 0, 0, -0.9, 0.24, 0.24, 0.24));
 
     class E extends HeatAbility {
         E() {
@@ -154,11 +179,15 @@ public final class Rumble extends BaseChampion {
             Kit.later(5, () -> {
                 if (!Kit.alive(c)) return;
                 Kit.sound(c, Sound.ITEM_TRIDENT_THROW, 1f, 1.3f);
-                Kit.shot(c, 9.5, 0.6, 20, false, Material.TRIDENT, e -> {
+                Location eye = c.getEyeLocation();
+                Fx.Model harpoon = fly(eye, eye.getDirection(), 20, 9.5, 1, HARPOON);
+                Kit.shotFrom(c, eye, eye.getDirection(), 9.5, 0.6, 20, false, null, null, e -> {
+                    Fx.cut(e, Material.LIGHT_BLUE_STAINED_GLASS, 2);
+                    Fx.itemOn(e, Material.LIGHTNING_ROD, 2.7, 0.8, 40); // harpon planté : ralenti
                     Kit.magic(c, e, dmg);
                     Kit.shredMR(e, shred, 80);
                     Kit.slow(e, Math.min(0.99, slow * harpoons.add(e)), 40); // le 2e harpon double le ralentissement
-                }, null);
+                }, (l, at) -> harpoon.remove());
             });
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -166,6 +195,12 @@ public final class Rumble extends BaseChampion {
                     dmg(s), Kit.at(getLevel(), 15, 20, 25, 30, 35));
         }
     }
+
+    /** Roquette, nez vers l'avant. */
+    private static final List<Part> ROCKET = List.of(
+            new Part(Material.RED_CONCRETE, 0, 0, -0.9, 0.42, 0.42, 1.2), new Part(Material.IRON_BLOCK, 0, 0, -0.15, 0.28, 0.28, 0.4),
+            new Part(Material.GRAY_CONCRETE, 0, 0, -1.4, 1, 0.08, 0.4), new Part(Material.GRAY_CONCRETE, 0, 0, -1.4, 0.08, 1, 0.4),
+            new Part(Material.ORANGE_STAINED_GLASS, 0, 0, -1.9, 0.36, 0.36, 0.7));
 
     class R extends HeatAbility {
         private static final double LENGTH = 13.1, HALF = 2;
@@ -180,17 +215,28 @@ public final class Rumble extends BaseChampion {
             Location from = Kit.ground(c, 17).subtract(dir.clone().multiply(1.75));
             coolAfter = Math.max(coolAfter, System.currentTimeMillis() + 2000);
             Kit.sound(c, Sound.ENTITY_FIREWORK_ROCKET_LAUNCH, 1.5f, 0.6f);
+            Kit.slow(c, 0.95, 12);
+            lane(from, dir, LENGTH, 2 * HALF, Material.RED_STAINED_GLASS, 14);
+            Kit.later(12, () -> { if (Kit.alive(c) && hasBody(c)) barrage(c, from, dir, dmg); });
+        }
+        /** La première roquette touche 0,13 s après l'incantation, la dernière 0,75 s plus tard ; chaque portion brûle 4,5 s. */
+        private void barrage(Player c, Location from, Vector dir, double dmg) {
+            double part = LENGTH / 5;
+            for (int k = 0; k < 5; k++) {
+                Location at = from.clone().add(dir.clone().multiply((k + 0.5) * part));
+                int impact = 2 + (int) Math.round(3.75 * k);
+                rocket(at, dir, impact);
+                Kit.later(impact, () -> {
+                    Fx.explode(at, 1.9, Material.ORANGE_STAINED_GLASS, Material.MAGMA_BLOCK);
+                    at.getWorld().playSound(at, Sound.ENTITY_GENERIC_EXPLODE, 1f, 1.2f);
+                    burnGround(at, dir, part);
+                });
+            }
             Map<LivingEntity, Integer> burning = new HashMap<>();
-            // Les roquettes tombent le long de la ligne en 0,75 s, puis le sol brûle 4,5 s
-            Kit.repeat(12, 5, 20, i -> {
+            Kit.repeat(2, 5, 23, i -> {
                 if (!hasBody(c)) return;
-                double len = LENGTH * Math.min(1, (i + 1) / 3.0);
-                if (i < 17) {
-                    if (i < 3) from.getWorld().playSound(from.clone().add(dir.clone().multiply(len)), Sound.ENTITY_GENERIC_EXPLODE, 1f, 1.2f);
-                    if (i < 3 || i % 2 == 0) for (double x = 1.3; x <= len; x += 2.6)
-                        Kit.ring(from.clone().add(dir.clone().multiply(x)), 1.6, Material.MAGMA_BLOCK, 12);
-                    for (var e : Kit.inLine(c, from, dir, len, HALF)) burning.put(e, i + 3);
-                }
+                double lo = LENGTH * Math.max(0, i - 16) / 4, hi = LENGTH * Math.min(4, i + 1) / 4; // portion de sol en feu
+                if (hi > lo) for (var e : Kit.inLine(c, from.clone().add(dir.clone().multiply(lo)), dir, hi - lo, HALF)) burning.put(e, i + 3);
                 burning.forEach((e, until) -> {
                     if (until < i || !Kit.alive(e)) return;
                     Kit.magic(c, e, dmg);
@@ -198,8 +244,45 @@ public final class Rumble extends BaseChampion {
                 });
             });
         }
+        /** Roquette qui plonge du ciel et touche dans {@code impact} ticks. */
+        private void rocket(Location at, Vector dir, int impact) {
+            int fall = Math.min(8, impact);
+            Vector way = new Vector(0, -1.5, 0).add(dir.clone().multiply(0.35));
+            Kit.later(Math.max(1, impact - fall), () -> {
+                Location p = at.clone().subtract(way.clone().multiply(fall)).setDirection(way);
+                Fx.Model m = Fx.model(p, p.getYaw(), 1.3, fall + 1, ROCKET);
+                m.pose(p.getYaw(), p.getPitch(), 1.3, 0);
+                Kit.repeat(0, 1, fall, i -> m.move(p.add(way)));
+            });
+        }
+        /** Sol en feu : flammes qui vacillent pendant 4,5 s. */
+        private void burnGround(Location at, Vector dir, double length) {
+            float yaw = at.clone().setDirection(dir).getYaw();
+            Fx.Model m = Fx.model(at, yaw, 0.2, 90, List.of(
+                    new Part(Material.ORANGE_STAINED_GLASS, 0, 0.05, 0, 2 * HALF, 0.05, length),
+                    new Part(Material.MAGMA_BLOCK, -0.9, 0.05, 0.4, 1.1, 0.1, 0.9), new Part(Material.MAGMA_BLOCK, 0.8, 0.05, -0.5, 1, 0.1, 1.1),
+                    new Part(Material.ORANGE_STAINED_GLASS, -1.3, 0.5, -0.6, 0.35, 1, 0.35), new Part(Material.YELLOW_STAINED_GLASS, -0.3, 0.35, 0.5, 0.3, 0.7, 0.3),
+                    new Part(Material.RED_STAINED_GLASS, 0.6, 0.6, -0.1, 0.35, 1.2, 0.35), new Part(Material.ORANGE_STAINED_GLASS, 1.4, 0.4, 0.7, 0.3, 0.8, 0.3)));
+            Kit.repeat(1, 7, 13, i -> m.pose(yaw, 0, i % 2 == 0 ? 1 : 0.92, i == 0 ? 3 : 7));
+        }
         @Override public String getDynamicDescription(ChampionStats s) {
             return String.format("Barrage de roquettes en ligne : le sol brûle 4,5 s, %.0f dégâts magiques par seconde et ralentissement de 35%%.", tick(s) * 4);
         }
+    }
+
+    /** Modèle qui file droit avec un projectile ; à retirer quand le projectile s'arrête. */
+    private static Fx.Model fly(Location from, Vector dir, double speed, double range, double scale, List<Part> parts) {
+        Location p = from.clone().setDirection(dir);
+        Vector step = dir.clone().normalize().multiply(speed / 20);
+        int n = (int) Math.ceil(range / speed * 20) + 1;
+        Fx.Model m = Fx.model(p, p.getYaw(), scale, n + 2, parts);
+        m.pose(p.getYaw(), p.getPitch(), scale, 0);
+        Kit.repeat(0, 1, n, i -> m.move(p.add(step)));
+        return m;
+    }
+
+    /** Bande au sol : montre la ligne touchée jusqu'à l'impact. */
+    private static void lane(Location from, Vector dir, double length, double width, Material m, int ticks) {
+        Fx.model(from, from.clone().setDirection(dir).getYaw(), 1, ticks, List.of(new Part(m, 0, 0.06, length / 2, width, 0.04, length)));
     }
 }

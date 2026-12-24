@@ -1,5 +1,13 @@
 package fr.lolmc.champion.impl.adc;
 
+import org.bukkit.util.Vector;
+import org.bukkit.entity.Display;
+import org.bukkit.Location;
+import java.util.ArrayList;
+import java.util.List;
+import fr.lolmc.champion.impl.mid.Yasuo;
+import fr.lolmc.champion.kit.Stealth;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
@@ -25,7 +33,76 @@ public final class Caitlyn extends BaseChampion {
     // dans le filet donne un tir en pleine tête immédiat
     private int count = 0;
     private final Map<UUID, Double> exposed = new HashMap<>(); // cible → dégâts bonus du piège
-    private final Deque<Kit.Trap> traps = new ArrayDeque<>();
+    private final Deque<Snare> traps = new ArrayDeque<>();
+    private final Map<UUID, Long> trapImmune = new HashMap<>(); // cible piégée → fin de l'immunité aux autres pièges
+    private final List<Display> loaded = new ArrayList<>();     // balle au-dessus de la tête : tir en pleine tête prêt
+
+    /** Balle : douille cuivrée et pointe. */
+    private static final List<Fx.Part> BULLET = List.of(new Fx.Part(Material.WAXED_COPPER_BLOCK, 0, 0, 0, 0.35, 0.35, 0.9), new Fx.Part(Material.GOLD_BLOCK, 0, 0, 0.6, 0.2, 0.2, 0.35),
+            new Fx.Part(Material.ORANGE_STAINED_GLASS, 0, 0, -1, 0.5, 0.5, 1.4));
+    /** Grosse balle du Tir chirurgical, avec ailettes et traînée rouge. */
+    private static final List<Fx.Part> ACE = List.of(new Fx.Part(Material.IRON_BLOCK, 0, 0, 0, 0.4, 0.4, 1.2), new Fx.Part(Material.GOLD_BLOCK, 0, 0, 0.75, 0.25, 0.25, 0.4), new Fx.Part(Material.WAXED_COPPER_BLOCK, 0, 0, -0.5, 0.52, 0.52, 0.25),
+            new Fx.Part(Material.RED_CONCRETE, 0, 0, -0.75, 0.8, 0.08, 0.4), new Fx.Part(Material.RED_CONCRETE, 0, 0, -0.75, 0.08, 0.8, 0.4), new Fx.Part(Material.RED_STAINED_GLASS, 0, 0, -1.9, 0.35, 0.35, 2.2));
+    /** Filet déployé, face à sa course. */
+    private static final List<Fx.Part> NET = List.of(new Fx.Part(Material.WHITE_WOOL, 0, 0, 0, 1.4, 0.07, 0.07), new Fx.Part(Material.WHITE_WOOL, 0, 0.45, 0, 1.4, 0.07, 0.07), new Fx.Part(Material.WHITE_WOOL, 0, -0.45, 0, 1.4, 0.07, 0.07),
+            new Fx.Part(Material.WHITE_WOOL, 0, 0, 0, 0.07, 1.4, 0.07), new Fx.Part(Material.WHITE_WOOL, 0.45, 0, 0, 0.07, 1.4, 0.07), new Fx.Part(Material.WHITE_WOOL, -0.45, 0, 0, 0.07, 1.4, 0.07),
+            new Fx.Part(Material.IRON_BLOCK, 0.7, 0.7, 0, 0.18, 0.18, 0.18), new Fx.Part(Material.IRON_BLOCK, -0.7, 0.7, 0, 0.18, 0.18, 0.18), new Fx.Part(Material.IRON_BLOCK, 0.7, -0.7, 0, 0.18, 0.18, 0.18), new Fx.Part(Material.IRON_BLOCK, -0.7, -0.7, 0, 0.18, 0.18, 0.18));
+    /** Mâchoires du piège, ouvertes autour du plateau. */
+    private static final List<Fx.Part> JAWS = List.of(new Fx.Part(Material.WAXED_COPPER_BLOCK, 0, 0.2, 0.55, 1.1, 0.1, 0.3, -0.7), new Fx.Part(Material.WAXED_COPPER_BLOCK, 0, 0.2, -0.55, 1.1, 0.1, 0.3, 0.7),
+            new Fx.Part(Material.IRON_BLOCK, 0.35, 0.38, 0.65, 0.1, 0.25, 0.1), new Fx.Part(Material.IRON_BLOCK, -0.35, 0.38, 0.65, 0.1, 0.25, 0.1),
+            new Fx.Part(Material.IRON_BLOCK, 0.35, 0.38, -0.65, 0.1, 0.25, 0.1), new Fx.Part(Material.IRON_BLOCK, -0.35, 0.38, -0.65, 0.1, 0.25, 0.1));
+
+    /** Piège posé et son modèle ; reste en place si celui qui marche dessus est encore immunisé. */
+    private final class Snare {
+        private final Fx.Model model;
+        private final Location at;
+        private final long end;
+        private Kit.Trap trap;
+        Snare(Player c, Location at, int life, double bonus) {
+            this.at = at;
+            end = System.currentTimeMillis() + life * 50L;
+            model = Fx.model(at, c.getLocation().getYaw(), 0.9, life, JAWS);
+            set(c, 20, life, bonus);
+            Kit.repeat(20, 20, life / 20, i -> { if (!active()) model.remove(); });
+        }
+        private void set(Player c, int arm, int life, double bonus) {
+            trap = Kit.trap(c, at, 0.8, arm, life, Material.IRON_TRAPDOOR, true, e -> {
+                long now = System.currentTimeMillis();
+                if (trapImmune.getOrDefault(e.getUniqueId(), 0L) > now) { // déjà piégé il y a moins de 3 s
+                    int left = (int) ((end - now) / 50);
+                    if (left > 10) set(c, 10, left, bonus); else model.remove();
+                    return;
+                }
+                model.remove();
+                trapImmune.put(e.getUniqueId(), now + 3000);
+                Kit.root(e, 30);
+                Kit.reveal(c, e, 60);
+                Fx.spikes(e.getLocation(), 0.8, 8, Material.IRON_BLOCK, 24); // les mâchoires se referment
+                Fx.itemOn(e, Material.TARGET, 2.7, 0.6, 60);
+                e.getWorld().playSound(e.getLocation(), Sound.BLOCK_IRON_TRAPDOOR_CLOSE, 1.2f, 0.7f);
+                exposed.put(e.getUniqueId(), bonus);
+                Kit.later(60, () -> exposed.remove(e.getUniqueId(), bonus));
+            });
+        }
+        boolean active() { return trap.active(); }
+        void remove() { trap.remove(); model.remove(); }
+    }
+
+    /** Modèle qui vole en ligne droite avec son projectile, jusqu'à la portée ou jusqu'à {@code done[0]}. */
+    private static void fly(Location from, Vector dir, double speed, double range, boolean[] done, List<Fx.Part> parts) {
+        if (dir.lengthSquared() < 1e-9) return;
+        Vector d = dir.clone().normalize();
+        Location at = from.clone().setDirection(d);
+        double step = speed / 20;
+        int n = (int) Math.ceil(range / step);
+        Fx.Model m = Fx.model(from, at.getYaw(), 1, n + 5, parts);
+        m.pose(at.getYaw(), at.getPitch(), 1, 1);
+        Kit.repeat(0, 1, n + 1, i -> {
+            if (done[0] || i >= n) { m.remove(); return; }
+            m.move(from.clone().add(d.clone().multiply(Math.min(range, (i + 1) * step))));
+        });
+    }
+
 
     public Caitlyn() {
         super("caitlyn", "Caitlyn", ChampionRole.ADC,
@@ -45,14 +122,22 @@ public final class Caitlyn extends BaseChampion {
         return (pct + 0.80 * Math.min(1, getStats().getFinalCritChance())) * getStats().getFinalAD();
     }
 
+    @Override public void onDeath(Player self, Player killer) { Fx.clear(loaded); }
+
     class AA extends BasicAttackAbility {
         AA() { super("caitlyn", Material.CROSSBOW, 7.8, DamageType.PHYSICAL); }
         @Override protected void onHit(Player c, ChampionStats s, LivingEntity t, double dmg) {
             Double bonus = exposed.remove(t.getUniqueId());
-            if (bonus == null && ++count < 6) return;
-            if (bonus == null) { count = 0; bonus = 0.0; }
+            if (bonus == null && ++count < 6) {
+                if (count == 5) { Fx.clear(loaded); loaded.addAll(Fx.itemOn(c, Material.SPECTRAL_ARROW, 2.7, 0.6, 200)); }
+                return;
+            }
+            if (bonus == null) { count = 0; bonus = 0.0; Fx.clear(loaded); }
             Kit.phys(c, t, headshot(c, t) + bonus);
-            Kit.impact(t, Material.ORANGE_STAINED_GLASS);
+            Vector v = t.getLocation().add(0, 1.6, 0).toVector().subtract(c.getEyeLocation().toVector());
+            if (v.lengthSquared() > 1) Fx.beam(c.getEyeLocation().subtract(0, 0.3, 0), v, v.length(), 0.25, Material.GOLD_BLOCK, Material.ORANGE_STAINED_GLASS, 7);
+            Fx.scatter(t.getLocation().add(0, 1, 0), 1, Material.ORANGE_CONCRETE, 8);
+            Kit.sound(c, Sound.ENTITY_FIREWORK_ROCKET_BLAST, 1f, 1.4f);
             Kit.msg(c, "🎯 Tir en pleine tête !", NamedTextColor.GOLD);
         }
     }
@@ -69,13 +154,20 @@ public final class Caitlyn extends BaseChampion {
         @Override public void cast(Player c, ChampionStats s, Player t) {
             double dmg = dmg(s);
             Kit.slow(c, 0.95, 12); // immobile pendant le tir
+            Vector dir = c.getEyeLocation().getDirection(); // direction fixée au lancer, montrée par le viseur
+            Fx.beam(c.getEyeLocation().subtract(0, 0.4, 0), dir, 13, 0.12, Material.ORANGE_STAINED_GLASS, null, 12);
+            Kit.sound(c, Sound.ITEM_CROSSBOW_LOADING_START, 1f, 0.7f);
             Kit.later(12, () -> {
                 if (!Kit.alive(c)) return;
-                boolean[] first = {true};
-                Kit.shot(c, 13, 0.6, 22, true, Material.SPECTRAL_ARROW, e -> {
+                boolean[] first = {true}, done = {false};
+                Location eye = c.getEyeLocation();
+                fly(eye, dir, 22, 13, done, BULLET);
+                Fx.scatter(c.getLocation().add(Kit.flat(dir)).add(0, 1, 0), 0.9, Material.ORANGE_CONCRETE, 7);
+                Kit.shotFrom(c, eye, dir, 13, 0.6, 22, true, null, null, e -> {
+                    Fx.cut(e, Material.ORANGE_STAINED_GLASS, 2);
                     Kit.phys(c, e, first[0] || exposed.containsKey(e.getUniqueId()) ? dmg : dmg * 0.6);
                     first[0] = false;
-                }, null);
+                }, (l, at) -> done[0] = true);
                 Kit.sound(c, Sound.ENTITY_FIREWORK_ROCKET_BLAST, 1f, 0.7f);
             });
         }
@@ -96,16 +188,11 @@ public final class Caitlyn extends BaseChampion {
             double bonus = Kit.at(getLevel(), 35, 80, 125, 170, 215) + 0.30 * s.getBonusAD();
             traps.removeIf(x -> !x.active());
             while (traps.size() >= max) traps.poll().remove();
-            traps.add(Kit.trap(c, Kit.ground(c, 8), 0.8, 20, (int) Kit.at(getLevel(), 600, 700, 800, 900, 1000),
-                    Material.IRON_TRAPDOOR, true, e -> {
-                Kit.root(e, 30);
-                Kit.reveal(c, e, 60);
-                exposed.put(e.getUniqueId(), bonus);
-                Kit.later(60, () -> exposed.remove(e.getUniqueId(), bonus));
-            }));
+            traps.add(new Snare(c, Kit.ground(c, 8), (int) Kit.at(getLevel(), 600, 700, 800, 900, 1000), bonus));
+            Kit.sound(c, Sound.BLOCK_IRON_TRAPDOOR_OPEN, 1f, 0.8f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
-            return "Piège : le premier champion ennemi est immobilisé 1,5 s et révélé ; la prochaine attaque contre lui est un tir en pleine tête renforcé.";
+            return "Piège, armé après 1 s : le premier champion ennemi est immobilisé 1,5 s et révélé ; la prochaine attaque contre lui est un tir en pleine tête renforcé.";
         }
     }
 
@@ -119,12 +206,16 @@ public final class Caitlyn extends BaseChampion {
         private double dmg(ChampionStats s) { return Kit.at(getLevel(), 80, 130, 180, 230, 280) + 0.80 * s.getFinalAP(); }
         @Override public void cast(Player c, ChampionStats s, Player t) {
             double dmg = dmg(s);
-            Kit.shot(c, 8, 0.7, 16, false, Material.COBWEB, e -> {
+            boolean[] done = {false};
+            fly(c.getEyeLocation(), c.getEyeLocation().getDirection(), 16, 8, done, NET);
+            Kit.shot(c, 8, 0.7, 16, false, null, e -> {
+                Fx.itemOn(e, Material.COBWEB, 1, 1.6, 20); // pris dans le filet
                 Kit.magic(c, e, dmg);
                 Kit.slow(e, 0.50, 20);
                 exposed.putIfAbsent(e.getUniqueId(), 0.0);
                 Kit.later(36, () -> exposed.remove(e.getUniqueId(), 0.0));
-            }, null);
+            }, (l, at) -> done[0] = true);
+            Fx.trail(c, Material.WHITE_STAINED_GLASS, 8);
             Kit.dash(c, c.getLocation().subtract(Kit.facing(c).multiply(3.9)), 10, null);
             Kit.sound(c, Sound.ITEM_CROSSBOW_SHOOT, 1f, 0.8f);
         }
@@ -149,21 +240,58 @@ public final class Caitlyn extends BaseChampion {
             if (target == null) { cancelCast(); Kit.msg(c, "Aucun champion visé", NamedTextColor.GRAY); return; }
             deferCooldown();
             aiming = true;
-            Kit.reveal(c, target, 40);
+            Kit.reveal(c, target, 50);
+            List<Display> aim = new ArrayList<>(Fx.ringOn(target, 0.9, Material.RED_STAINED_GLASS, 60)); // viseur sur la cible
+            aim.addAll(Fx.itemOn(target, Material.TARGET, 2.8, 0.9, 60));
+            Kit.sound(c, Sound.ITEM_SPYGLASS_USE, 1f, 0.6f);
             Kit.msg(target, "🎯 Caitlyn te vise !", NamedTextColor.RED);
-            Kit.channel(c, 27, 5, true, i -> Kit.beam(c.getEyeLocation(), target.getLocation().add(0, 1, 0).toVector()
-                    .subtract(c.getEyeLocation().toVector()), 3, Material.RED_STAINED_GLASS, 5), done -> {
+            Kit.channel(c, 27, 5, true, i -> { // laser de visée
+                if (!Stealth.is(target)) Fx.link(c, target, Material.RED_STAINED_GLASS, 0.07, 6);
+            }, done -> {
                 aiming = false;
                 triggerCooldown(c, s);
-                if (!done || !Kit.alive(target)) { reduceCooldown(c, getRemainingCooldown(c) - 5); return; } // annulé : 5 s
+                if (!done || !Kit.alive(target)) { Fx.clear(aim); reduceCooldown(c, getRemainingCooldown(c) - 5); return; } // annulé : 5 s
                 // Un autre champion ennemi sur la trajectoire intercepte la balle
-                Kit.shotFrom(c, c.getEyeLocation(), target.getLocation().add(0, 1, 0).toVector().subtract(c.getEyeLocation().toVector()),
-                        36, 0.5, 32, false, Material.SPECTRAL_ARROW, Kit::isChampion, e -> Kit.phys(c, e, dmg(s)), null);
+                chase(c, target, dmg(s), aim);
+                Fx.scatter(c.getLocation().add(Kit.facing(c)).add(0, 1, 0), 1.2, Material.RED_CONCRETE, 10);
                 Kit.sound(c, Sound.ENTITY_GENERIC_EXPLODE, 1f, 1.6f);
             });
         }
+        /** La balle suit sa cible (32 blocs/s) et frappe le premier champion ennemi qu'elle rencontre. */
+        private void chase(Player c, Player target, double dmg, List<Display> aim) {
+            Location pos = c.getEyeLocation();
+            Fx.Model ball = Fx.model(pos, pos.getYaw(), 1, 82, ACE);
+            boolean[] over = {false};
+            Kit.repeat(0, 1, 80, i -> {
+                if (over[0]) return;
+                if (i >= 79 || !c.isOnline() || !Kit.hasChampion(c) || !Kit.alive(target) || !target.getWorld().equals(pos.getWorld())) {
+                    over[0] = true; ball.remove(); Fx.clear(aim); return;
+                }
+                Vector to = target.getLocation().add(0, 1, 0).toVector().subtract(pos.toVector());
+                double left = Math.min(1.6, to.length());
+                Vector dir = to.lengthSquared() < 1e-6 ? Kit.facing(c) : to.normalize();
+                for (; left > 1e-6 && !over[0]; left -= 0.4) {
+                    Location next = pos.clone().add(dir.clone().multiply(Math.min(0.4, left)));
+                    if (Yasuo.blocksProjectile(c, pos, next)) { over[0] = true; break; }
+                    pos.add(dir.clone().multiply(Math.min(0.4, left)));
+                    for (Player p : Kit.enemyChampions(c, pos, 2.5)) {
+                        if (!Kit.alive(p) || p.getLocation().add(0, 1, 0).distance(pos) > 0.9) continue;
+                        over[0] = true;
+                        Kit.phys(c, p, dmg);
+                        Fx.explode(p.getLocation(), 1.8, Material.RED_STAINED_GLASS, Material.WAXED_COPPER_BLOCK);
+                        Fx.cut(p, Material.RED_CONCRETE, 3);
+                        p.getWorld().playSound(p.getLocation(), Sound.ENTITY_GENERIC_EXPLODE, 1f, 1.4f);
+                        break;
+                    }
+                }
+                if (over[0] || pos.distance(target.getLocation().add(0, 1, 0)) < 0.2) { over[0] = true; ball.remove(); Fx.clear(aim); return; }
+                Location face = pos.clone().setDirection(dir);
+                ball.move(pos);
+                ball.pose(face.getYaw(), face.getPitch(), 1, 1);
+            });
+        }
         @Override public String getDynamicDescription(ChampionStats s) {
-            return String.format("Vise un champion pendant 1 s puis tire : %.0f dégâts physiques. Un autre champion peut intercepter la balle.", dmg(s));
+            return String.format("Vise un champion pendant 1,4 s puis tire une balle qui le suit : %.0f dégâts physiques. Un autre champion peut intercepter la balle.", dmg(s));
         }
     }
 }

@@ -3,17 +3,25 @@ package fr.lolmc.champion.impl.mid;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
+import fr.lolmc.champion.kit.Stacks;
 import fr.lolmc.stats.ChampionStats;
 import fr.lolmc.stats.ResourceSystem;
 import net.kyori.adventure.text.format.NamedTextColor;
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
+import org.bukkit.entity.Display;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
-import fr.lolmc.champion.kit.Stacks;
-import org.bukkit.Location;
 import org.bukkit.util.Vector;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 
 /** Ryze, valeurs du wiki LoL. */
 public final class Ryze extends BaseChampion {
@@ -22,6 +30,47 @@ public final class Ryze extends BaseChampion {
     private final Stacks flux = new Stacks(1, 4000);
     private int runes = 0;
     private long runesUntil = 0;
+
+    private final Map<UUID, List<Display>> fluxMarks = new HashMap<>(); // œil au-dessus des cibles marquées
+    private final List<Display> runeMarks = new ArrayList<>();
+
+    /** Sphère runique : cœur lumineux dans deux cubes de verre croisés. */
+    private static final List<Fx.Part> ORB = List.of(
+            new Fx.Part(Material.SEA_LANTERN, 0, 0, 0, 0.4, 0.4, 0.4), new Fx.Part(Material.BLUE_STAINED_GLASS, 0, 0, 0, 0.75, 0.75, 0.75, 0.78),
+            new Fx.Part(Material.LIGHT_BLUE_STAINED_GLASS, 0, 0, -0.7, 0.45, 0.45, 0.8), new Fx.Part(Material.BLUE_STAINED_GLASS, 0, 0, -1.4, 0.25, 0.25, 0.8));
+    /** Prison : quatre barreaux runiques et deux cercles. */
+    private static final List<Fx.Part> CAGE = List.of(
+            new Fx.Part(Material.LAPIS_BLOCK, 0.7, 1.1, 0.7, 0.14, 2.2, 0.14), new Fx.Part(Material.LAPIS_BLOCK, -0.7, 1.1, 0.7, 0.14, 2.2, 0.14),
+            new Fx.Part(Material.LAPIS_BLOCK, 0.7, 1.1, -0.7, 0.14, 2.2, 0.14), new Fx.Part(Material.LAPIS_BLOCK, -0.7, 1.1, -0.7, 0.14, 2.2, 0.14),
+            new Fx.Part(Material.BLUE_STAINED_GLASS, 0, 1.1, 0, 1.5, 0.12, 1.5), new Fx.Part(Material.SEA_LANTERN, 0, 2.3, 0, 0.35, 0.35, 0.35, 0.78),
+            new Fx.Part(Material.BLUE_STAINED_GLASS, 0, 0.1, 0, 1.7, 0.12, 1.7), new Fx.Part(Material.BLUE_STAINED_GLASS, 0, 2.2, 0, 1.7, 0.12, 1.7));
+    /** Portail : quatre stèles et un disque flottant. */
+    private static List<Fx.Part> gate(Material glass) {
+        return List.of(new Fx.Part(Material.LAPIS_BLOCK, 0, 1.1, 4.4, 0.6, 2.2, 0.3), new Fx.Part(Material.LAPIS_BLOCK, 0, 1.1, -4.4, 0.6, 2.2, 0.3),
+                new Fx.Part(Material.LAPIS_BLOCK, 4.4, 1.1, 0, 0.3, 2.2, 0.6), new Fx.Part(Material.LAPIS_BLOCK, -4.4, 1.1, 0, 0.3, 2.2, 0.6),
+                new Fx.Part(Material.SEA_LANTERN, 0, 2.5, 4.4, 0.35, 0.35, 0.35, 0.78), new Fx.Part(Material.SEA_LANTERN, 0, 2.5, -4.4, 0.35, 0.35, 0.35, 0.78),
+                new Fx.Part(Material.SEA_LANTERN, 4.4, 2.5, 0, 0.35, 0.35, 0.35, 0.78), new Fx.Part(Material.SEA_LANTERN, -4.4, 2.5, 0, 0.35, 0.35, 0.35, 0.78),
+                new Fx.Part(glass, 0, 0.05, 0, 6.4, 0.03, 6.4), new Fx.Part(glass, 0, 0.09, 0, 3.2, 0.03, 3.2));
+    }
+
+    /** Modèle qui avance avec le projectile ; à retirer quand celui-ci s'arrête. */
+    private static Fx.Model fly(Location from, Vector dir, double speed, double range, List<Fx.Part> parts) {
+        Location l = from.clone().setDirection(dir);
+        int ticks = (int) Math.ceil(range / speed * 20) + 1;
+        Fx.Model m = Fx.model(from, l.getYaw(), 1, ticks + 3, parts);
+        m.pose(l.getYaw(), l.getPitch(), 1, 1);
+        Vector step = dir.clone().normalize().multiply(speed / 20);
+        Kit.repeat(0, 1, ticks, i -> m.move(from.clone().add(step.clone().multiply(i + 1))));
+        return m;
+    }
+
+    private void mark(LivingEntity e) {
+        flux.add(e);
+        unmark(e);
+        fluxMarks.put(e.getUniqueId(), Fx.itemOn(e, Material.ENDER_EYE, 2.6, 0.7, 80));
+    }
+    private boolean consume(LivingEntity e) { unmark(e); return flux.consume(e) > 0; }
+    private void unmark(LivingEntity e) { var l = fluxMarks.remove(e.getUniqueId()); if (l != null) Fx.clear(l); }
 
     public Ryze() {
         super("ryze", "Ryze", ChampionRole.MID,
@@ -51,7 +100,7 @@ public final class Ryze extends BaseChampion {
         if (runes > 0 && System.currentTimeMillis() > runesUntil) runes = 0;
     }
 
-    @Override public void onDeath(Player c, Player killer) { runes = 0; }
+    @Override public void onDeath(Player c, Player killer) { runes = 0; Fx.clear(runeMarks); }
 
     @Override public void onAbilityCast(Player c, int slot) {
         if (slot != 2 && slot != 3) return;
@@ -60,6 +109,8 @@ public final class Ryze extends BaseChampion {
         runes = Math.min(2, runes + 1);
         runesUntil = System.currentTimeMillis() + 4000;
         Kit.msg(c, "🔷 Runes : " + runes + "/2", NamedTextColor.AQUA);
+        Fx.clear(runeMarks);
+        for (int i = 0; i < runes; i++) runeMarks.addAll(Fx.itemOn(c, Material.LAPIS_LAZULI, 2.5 + 0.55 * i, 0.55, 80));
         refreshSlot(c, 1);
     }
 
@@ -80,22 +131,27 @@ public final class Ryze extends BaseChampion {
         @Override public void cast(Player c, ChampionStats s, Player t) {
             double dmg = dmg(s), bonus = 1 + fluxBonus();
             if (runes >= 2) {
-                runes = 0;
                 Kit.speed(c, Kit.at(getLevel(), 0.30, 0.35, 0.40, 0.45, 0.50), 40);
+                Fx.trail(c, Material.LIGHT_BLUE_STAINED_GLASS, 40);
             }
+            runes = 0; // toutes les runes sont déchargées
+            Fx.clear(runeMarks);
             Kit.sound(c, Sound.ENTITY_ILLUSIONER_CAST_SPELL, 1f, 1.4f);
-            Kit.shot(c, 10, 0.55, 17, false, Material.LAPIS_BLOCK, e -> {
-                boolean marked = flux.consume(e) > 0;
+            Fx.Model orb = fly(c.getEyeLocation(), c.getEyeLocation().getDirection(), 17, 10, ORB);
+            Kit.shot(c, 10, 0.55, 17, false, null, e -> {
+                boolean marked = consume(e);
                 Location at = e.getLocation().clone();
                 Kit.magic(c, e, marked ? dmg * bonus : dmg);
+                Fx.scatter(at.clone().add(0, 0.8, 0), 1.2, Material.LAPIS_BLOCK, 8);
                 if (!marked) return;
+                Fx.sphere(at.clone().add(0, 1, 0), 0.9, Material.PURPLE_STAINED_GLASS, 9);
                 for (LivingEntity o : Kit.enemies(c, at, 4)) { // rebondit sur les ennemis marqués proches
-                    if (o.equals(e) || flux.consume(o) == 0) continue;
+                    if (o.equals(e) || !consume(o)) continue;
                     Vector v = o.getLocation().toVector().subtract(at.toVector());
-                    if (v.lengthSquared() > 0.5) Kit.beam(at.clone().add(0, 1, 0), v, v.length(), Material.BLUE_STAINED_GLASS, 6);
+                    if (v.lengthSquared() > 0.5) Fx.beam(at.clone().add(0, 1, 0), v, v.length(), 0.35, Material.SEA_LANTERN, Material.BLUE_STAINED_GLASS, 8);
                     Kit.magic(c, o, dmg * bonus);
                 }
-            }, null);
+            }, (hit, end) -> orb.remove());
         }
         @Override public String getDynamicDescription(ChampionStats s) {
             return String.format("Décharge : %.0f dégâts magiques, %.0f sur une cible marquée par le Flux (et rebond sur les marquées proches). "
@@ -116,9 +172,22 @@ public final class Ryze extends BaseChampion {
             LivingEntity e = Kit.aimed(c, 6.15);
             if (e == null) { cancelCast(); Kit.msg(c, "Aucune cible visée", NamedTextColor.GRAY); return; }
             Kit.magic(c, e, dmg(s));
-            if (flux.consume(e) > 0) Kit.root(e, 30); else Kit.slow(e, 0.50, 30);
-            Kit.ring(e.getLocation(), 1, Material.BLUE_STAINED_GLASS, 30);
+            boolean marked = consume(e);
+            Fx.beam(c.getEyeLocation().subtract(0, 0.4, 0), e.getLocation().add(0, 1, 0).toVector().subtract(c.getEyeLocation().subtract(0, 0.4, 0).toVector()),
+                    c.getLocation().distance(e.getLocation()), 0.2, Material.BLUE_STAINED_GLASS, null, 6);
+            if (marked) Kit.root(e, 30); else Kit.slow(e, 0.50, 30);
+            if (!Kit.alive(e)) return;
+            if (marked) cage(e); // immobilisée : prison fermée ; ralentie : simple cercle de runes
+            else Fx.ringOn(e, 0.9, Material.BLUE_STAINED_GLASS, 30);
             Kit.sound(c, Sound.BLOCK_CHAIN_PLACE, 1f, 0.8f);
+        }
+        private void cage(LivingEntity e) {
+            Fx.Model m = Fx.model(e.getLocation(), 0, 0.2, 31, CAGE);
+            Kit.repeat(0, 2, 15, i -> {
+                if (!Kit.alive(e)) { m.remove(); return; }
+                m.move(e.getLocation());
+                m.pose(i * 8, 0, 1, 2);
+            });
         }
         @Override public String getDynamicDescription(ChampionStats s) {
             return String.format("%.0f dégâts magiques et ralentit de 50%% pendant 1,5 s ; immobilise une cible marquée par le Flux.", dmg(s));
@@ -143,12 +212,11 @@ public final class Ryze extends BaseChampion {
                 double radius = flux.get(e) > 0 ? 5 : 3.5; // se propage plus loin depuis une cible déjà marquée
                 Location at = e.getLocation().clone();
                 Kit.magic(c, e, dmg);
-                flux.add(e);
-                Kit.impact(e, Material.PURPLE_STAINED_GLASS);
-                for (LivingEntity o : Kit.enemies(c, at, radius)) {
-                    flux.add(o);
-                    if (!o.equals(e)) Kit.impact(o, Material.PURPLE_STAINED_GLASS);
-                }
+                mark(e);
+                Fx.wave(at, radius, Material.PURPLE_STAINED_GLASS, 9);
+                Fx.scatter(at.clone().add(0, 0.8, 0), 1, Material.PURPUR_BLOCK, 6);
+                for (LivingEntity o : Kit.enemies(c, at, radius)) // le Flux se propage à 15 blocs/s
+                    if (!o.equals(e)) Kit.homingFrom(c, at.clone().add(0, 1, 0), o, 15, Material.ENDER_PEARL, () -> mark(o));
             });
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -169,11 +237,18 @@ public final class Ryze extends BaseChampion {
                 cancelCast(); Kit.msg(c, "Vise un point à 10 blocs au moins", NamedTextColor.GRAY); return;
             }
             Kit.sound(c, Sound.BLOCK_PORTAL_TRIGGER, 0.6f, 1.5f);
+            Fx.Model in = Fx.model(from, 0, 0.1, 42, gate(Material.BLUE_STAINED_GLASS)), out = Fx.model(to, 0, 0.1, 42, gate(Material.PURPLE_STAINED_GLASS));
+            Kit.later(1, () -> { in.pose(20, 0, 1, 9); out.pose(-20, 0, 1, 9); });
             Kit.channel(c, 40, 10, false, i -> {
+                if (i > 0) { in.pose(20 + 40 * i, 0, 1, 10); out.pose(-20 - 40 * i, 0, 1, 10); }
                 Kit.ring(from, 4.65, Material.BLUE_STAINED_GLASS, 11);
                 Kit.ring(to, 4.65, Material.PURPLE_STAINED_GLASS, 11);
             }, done -> {
+                in.remove(); out.remove();
                 if (!done) return;
+                Fx.wave(from, 4.65, Material.BLUE_STAINED_GLASS, 10);
+                Fx.wave(to, 4.65, Material.PURPLE_STAINED_GLASS, 10);
+                Fx.pillar(to, 2.5, 10, Material.PURPLE_STAINED_GLASS, 15);
                 for (Player a : Kit.allies(c, from, 4.65, true)) {
                     Location dest = to.clone().add(a.getLocation().toVector().subtract(from.toVector()).setY(0)); // positions relatives gardées
                     if (!Kit.blinkTo(a, dest) && !Kit.blinkTo(a, to)) continue;

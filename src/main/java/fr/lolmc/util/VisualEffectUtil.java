@@ -78,6 +78,7 @@ public final class VisualEffectUtil {
      * @param lifetimeTicks durée avant disparition automatique
      */
     public static void impact(World world, Location loc, Material block, float size, long lifetimeTicks) {
+        fr.lolmc.champion.kit.Fx.counted();
         // Animé (interpolation des Display, sans particules) : naît à 15 % de sa taille, grossit en
         // tournant, puis se rétracte avant de disparaître
         Quaternionf spin = randomRotation();
@@ -100,6 +101,7 @@ public final class VisualEffectUtil {
      */
     public static void impactBurst(World world, Location center, Material block,
                                     float size, double spread, int count, long lifetimeTicks) {
+        fr.lolmc.champion.kit.Fx.counted();
         // Les éclats partent du centre et s'envolent vers l'extérieur (avant : cubes figés)
         for (int i = 0; i < count; i++) {
             Vector3f off = new Vector3f((float) ((Math.random() - 0.5) * 2 * spread),
@@ -126,6 +128,7 @@ public final class VisualEffectUtil {
      */
     public static void groundRing(World world, Location center, double radius, Material block,
                                    int segments, float segLen, float thickness, long lifetimeTicks) {
+        fr.lolmc.champion.kit.Fx.counted();
         for (int i = 0; i < segments; i++) {
             double angle = (2 * Math.PI * i) / segments;
             double x = center.getX() + radius * Math.cos(angle);
@@ -215,6 +218,7 @@ public final class VisualEffectUtil {
      */
     public static void skillshotLine(Location origin, Vector dir, double length,
                                       Material block, float thickness, long lifetimeTicks) {
+        fr.lolmc.champion.kit.Fx.counted();
         float yaw = (float) Math.toRadians(-Math.toDegrees(Math.atan2(dir.getX(), dir.getZ())));
         Quaternionf rot = new Quaternionf().rotateY(yaw);
         Vector3f translation = new Vector3f(-thickness / 2f, -thickness / 2f, 0f);
@@ -269,6 +273,7 @@ public final class VisualEffectUtil {
      * les déplacements sont lissés par le client (teleportDuration) et qui tourne sur lui-même.
      */
     public static ItemDisplay spawnProjectile(Location start, Vector dir, ItemStack item, float size) {
+        fr.lolmc.champion.kit.Fx.counted();
         Location at = start.clone().setDirection(dir);
         return start.getWorld().spawn(at, ItemDisplay.class, disp -> {
             disp.setItemStack(item);
@@ -282,6 +287,22 @@ public final class VisualEffectUtil {
     /** Avance le projectile (déplacement lissé) et le fait tourner autour de son axe. */
     public static void moveProjectile(ItemDisplay proj, Location pos, Vector dir, float size, int age) {
         if (proj.isDead()) return;
+        // Sillage : copies qui rétrécissent derrière les projectiles de sort (pas les attaques de base)
+        if (size >= 0.84f && age > 0 && age % 2 == 0) {
+            float s = size * 0.7f;
+            ItemDisplay ghost = proj.getWorld().spawn(proj.getLocation(), ItemDisplay.class, disp -> {
+                disp.setItemStack(proj.getItemStack());
+                disp.setBrightness(new Display.Brightness(15, 15));
+                disp.setPersistent(false);
+                disp.setTransformation(itemTf(s, new Quaternionf().rotateZ(age * 0.6f)));
+            });
+            new BukkitRunnable() { int n = 0; @Override public void run() {
+                if (n++ > 0 || !ghost.isValid()) { ghost.remove(); cancel(); return; }
+                ghost.setInterpolationDelay(0);
+                ghost.setInterpolationDuration(6);
+                ghost.setTransformation(itemTf(0f, new Quaternionf()));
+            }}.runTaskTimer(LolPlugin.getInstance(), 1L, 7L);
+        }
         proj.teleport(pos.clone().setDirection(dir));
         proj.setInterpolationDelay(0);
         proj.setInterpolationDuration(1);

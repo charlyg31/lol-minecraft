@@ -1,5 +1,8 @@
 package fr.lolmc.champion.impl.mid;
 
+import java.util.List;
+import fr.lolmc.champion.kit.Fx.Part;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
@@ -14,7 +17,6 @@ import org.bukkit.entity.Player;
 import fr.lolmc.champion.kit.Recast;
 import fr.lolmc.champion.kit.Summon;
 import org.bukkit.Location;
-import org.bukkit.entity.BlockDisplay;
 import org.bukkit.entity.Husk;
 import org.bukkit.util.Vector;
 
@@ -24,6 +26,36 @@ import java.util.UUID;
 
 /** Lissandra, valeurs du wiki LoL. */
 public final class Lissandra extends BaseChampion {
+
+    private static final List<Part> SHARD = List.of(
+            new Part(Material.BLUE_ICE, 0, 0, 0, 0.4, 0.4, 1.4), new Part(Material.PACKED_ICE, 0, 0, 0.95, 0.22, 0.22, 0.6),
+            new Part(Material.ICE, 0.35, 0, -0.3, 0.22, 0.22, 0.9), new Part(Material.ICE, -0.35, 0, -0.3, 0.22, 0.22, 0.9));
+    private static final List<Part> SPLINTERS = List.of( // l'éclat brisé, étalé sur 1,8 bloc
+            new Part(Material.PACKED_ICE, 0, 0, 0.3, 0.25, 0.25, 0.9), new Part(Material.ICE, 0.5, 0.1, 0, 0.2, 0.2, 0.8), new Part(Material.ICE, -0.5, 0.1, 0, 0.2, 0.2, 0.8),
+            new Part(Material.BLUE_ICE, 0.85, -0.1, -0.3, 0.16, 0.16, 0.6), new Part(Material.BLUE_ICE, -0.85, -0.1, -0.3, 0.16, 0.16, 0.6));
+    private static final List<Part> CLAW = List.of( // main de glace qui rampe, doigts recourbés
+            new Part(Material.BLUE_ICE, 0, 0.45, -0.3, 1.5, 0.6, 1.2), new Part(Material.PACKED_ICE, 0, 0.3, -1.2, 0.8, 0.5, 0.9),
+            new Part(Material.PACKED_ICE, 0.6, 0.75, 0.6, 0.28, 0.28, 1.0, -0.3), new Part(Material.PACKED_ICE, 0, 0.85, 0.7, 0.28, 0.28, 1.1, -0.3), new Part(Material.PACKED_ICE, -0.6, 0.75, 0.6, 0.28, 0.28, 1.0, -0.3),
+            new Part(Material.ICE, 0.6, 0.55, 1.25, 0.2, 0.2, 0.9, 0.9), new Part(Material.ICE, 0, 0.6, 1.4, 0.2, 0.2, 1.0, 0.9), new Part(Material.ICE, -0.6, 0.55, 1.25, 0.2, 0.2, 0.9, 0.9),
+            new Part(Material.PACKED_ICE, 1.1, 0.4, 0.1, 0.8, 0.26, 0.3), new Part(Material.ICE, 1.45, 0.3, 0.5, 0.2, 0.2, 0.8, 0.4));
+    private static final List<Part> TOMB = List.of( // cristal qui enferme la cible
+            new Part(Material.ICE, 0, 1.2, 0, 1.5, 2.5, 1.5), new Part(Material.BLUE_ICE, 0, 0.12, 0, 2.1, 0.25, 2.1),
+            new Part(Material.PACKED_ICE, 0, 0.9, 1.0, 0.4, 2.2, 0.4, 0.3), new Part(Material.PACKED_ICE, 0, 0.8, -1.0, 0.4, 2.0, 0.4, -0.3),
+            new Part(Material.BLUE_ICE, 1.0, 1.0, 0.2, 0.35, 2.4, 0.4, 0.15), new Part(Material.BLUE_ICE, -1.0, 0.9, -0.2, 0.35, 2.1, 0.4, -0.15),
+            new Part(Material.PACKED_ICE, 0.7, 0.6, 0.8, 0.3, 1.5, 0.3, 0.35), new Part(Material.PACKED_ICE, -0.7, 0.6, -0.8, 0.3, 1.5, 0.3, -0.35));
+
+    private static double yaw(Vector d) { return Math.toDegrees(Math.atan2(-d.getX(), d.getZ())); }
+    /** Modèle qui avance avec un projectile ; celui-ci le retire en s'arrêtant. */
+    private static Fx.Model fly(Location start, Vector dir, double speed, double range, List<Part> parts) {
+        Location from = start.clone();
+        Vector d = dir.clone().normalize();
+        double yaw = yaw(d), pitch = -Math.toDegrees(Math.asin(Math.clamp(d.getY(), -1, 1)));
+        int life = (int) (range / speed * 20) + 3;
+        Fx.Model m = Fx.model(from, yaw, 1, life, parts);
+        m.pose(yaw, pitch, 1, 1);
+        Kit.repeat(0, 1, life, i -> { if (m.alive()) m.move(from.clone().add(d.clone().multiply(speed / 20 * (i + 1)))); });
+        return m;
+    }
 
     public Lissandra() {
         super("lissandra", "Lissandra", ChampionRole.MID,
@@ -58,7 +90,8 @@ public final class Lissandra extends BaseChampion {
                 })
                 .onEnd(pet -> {
                     Location boom = pet.location();
-                    Kit.burst(boom, Material.PACKED_ICE, 4);
+                    Kit.burst(boom, Material.PACKED_ICE, 4.5);
+                    Fx.spikes(boom, 4, 14, Material.BLUE_ICE, 10);
                     for (var e : Kit.enemies(self, boom, 4.5)) Kit.magic(self, e, dmg);
                 }).spawn();
     }
@@ -80,10 +113,15 @@ public final class Lissandra extends BaseChampion {
                 Kit.slow(e, slow, 30);
                 Kit.impact(e, Material.ICE);
             };
-            Kit.shotFrom(c, from, dir, 8.25, 0.75, 22, false, Material.PRISMARINE_SHARD, null, hit, (list, at) -> {
+            Fx.Model shard = fly(from, dir, 22, 8.25, SHARD);
+            Kit.shotFrom(c, from, dir, 8.25, 0.75, 22, false, null, null, hit, (list, at) -> {
+                shard.remove();
                 if (list.isEmpty()) return;
                 LivingEntity first = list.get(0); // l'éclat se brise et continue, plus large
-                Kit.shotFrom(c, at, dir, Math.max(0.5, 9.5 - from.distance(at)), 0.9, 22, true, Material.ICE, e -> !e.equals(first), hit, null);
+                double left = Math.max(0.5, 9.5 - from.distance(at));
+                Fx.scatter(at.clone().subtract(0, 0.8, 0), 0.9, Material.ICE, 8);
+                Fx.Model splinters = fly(at, dir, 22, left, SPLINTERS);
+                Kit.shotFrom(c, at, dir, left, 0.9, 22, true, null, e -> !e.equals(first), hit, (more, end) -> splinters.remove());
             });
             Kit.sound(c, Sound.BLOCK_GLASS_BREAK, 1f, 1.4f);
         }
@@ -103,9 +141,13 @@ public final class Lissandra extends BaseChampion {
         @Override public void cast(Player c, ChampionStats s, Player t) {
             for (var e : Kit.enemies(c, c.getLocation(), 2.75)) {
                 Kit.magic(c, e, dmg(s));
-                if (Kit.alive(e)) Kit.root(e, (int) Kit.at(getLevel(), 25, 27, 29, 31, 33));
+                if (!Kit.alive(e)) continue;
+                int root = (int) Kit.at(getLevel(), 25, 27, 29, 31, 33);
+                Kit.root(e, root);
+                Fx.spikes(e.getLocation(), 0.7, 4, Material.PACKED_ICE, root - 4); // pieds pris dans la glace
             }
-            Kit.ring(c.getLocation(), 2.75, Material.BLUE_ICE, 12);
+            Fx.wave(c.getLocation(), 2.75, Material.LIGHT_BLUE_STAINED_GLASS, 10);
+            Fx.spikes(c.getLocation(), 2.6, 18, Material.BLUE_ICE, 12);
             Kit.sound(c, Sound.BLOCK_POWDER_SNOW_BREAK, 1f, 0.6f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -116,7 +158,7 @@ public final class Lissandra extends BaseChampion {
     class E extends BaseAbility {
         private final Recast path = new Recast();
         private Location claw;
-        private BlockDisplay display;
+        private Fx.Model display;
         private long start;
         E() {
             super("e_lissandra", "Chemin glacial", Material.BLUE_ICE, AbilitySlot.E,
@@ -138,6 +180,7 @@ public final class Lissandra extends BaseChampion {
                 }
                 deferCooldown();
                 finish(c, s);
+                Kit.burst(c.getLocation(), Material.PACKED_ICE, 1.5);
                 Kit.sound(c, Sound.ENTITY_PLAYER_TELEPORT, 1f, 1.3f);
                 return;
             }
@@ -148,15 +191,19 @@ public final class Lissandra extends BaseChampion {
             Vector dir = Kit.facing(c);
             double dmg = dmg(s);
             claw = from.clone();
-            BlockDisplay d = display = Kit.display(from, Material.BLUE_ICE, 1.2f, 0.8f);
-            Kit.later(40, d::remove);
+            double yaw = yaw(dir);
+            Fx.Model d = display = Fx.model(from, yaw, 1.1, 40, CLAW);
             path.open(31, () -> finish(c, s));
             Set<UUID> hit = new HashSet<>();
             Kit.repeat(1, 1, 25, i -> {
                 double u = (i + 1) / 25.0; // 12 blocs/s qui tombent à 6,4 ; traverse les murs
                 Location now = from.clone().add(dir.clone().multiply(10.25 * (1.3046 * u - 0.3046 * u * u)));
                 if (path.active() && start == id) claw = now;
-                if (d.isValid()) d.teleport(now);
+                d.move(now);
+                if (i % 5 == 0) { // les doigts griffent le sol
+                    d.pose(yaw, i % 10 == 0 ? 12 : -8, 1.1, 5);
+                    Fx.spikes(now, 1.4, 4, Material.PACKED_ICE, 5);
+                }
                 if (!c.isOnline() || !Kit.hasChampion(c)) return;
                 for (var e : Kit.enemies(c, now, 1.75)) if (hit.add(e.getUniqueId())) Kit.magic(c, e, dmg);
                 if (i == 24) Kit.reveal(c, now, 6, 30);
@@ -179,7 +226,8 @@ public final class Lissandra extends BaseChampion {
         @Override public void cast(Player c, ChampionStats s, Player t) {
             Player target = Kit.aimedChampion(c, 6.15); // personne de visé : sur elle-même
             double dmg = dmg(s), heal = heal(s);
-            Kit.later(7, () -> {
+            if (target != null) Kit.slow(c, 0.95, 8); // lancer de 0,375 s ; instantané sur elle-même
+            Kit.later(target == null ? 1 : 8, () -> {
                 if (!Kit.alive(c)) return;
                 Player at = target == null ? c : target;
                 if (target != null && (!Kit.alive(target) || fr.lolmc.util.Untargetable.is(target)
@@ -192,8 +240,19 @@ public final class Lissandra extends BaseChampion {
                     Kit.stun(c, 50);
                     Kit.repeat(5, 5, 10, i -> Kit.heal(c, c, heal / 10 * (2 - Kit.hpRatio(c))));
                 }
+                entomb(at.getLocation(), target == null ? 50 : 30);
                 spread(c, at.getLocation(), dmg);
                 Kit.sound(c, Sound.BLOCK_GLASS_BREAK, 1f, 0.5f);
+            });
+        }
+        /** Le tombeau se dresse, tient aussi longtemps que le contrôle, puis vole en éclats. */
+        private void entomb(Location at, int ticks) {
+            Fx.Model tomb = Fx.model(at, at.getYaw(), 0.2, ticks + 2, TOMB);
+            Kit.later(1, () -> tomb.pose(at.getYaw(), 0, 1, 4));
+            Kit.later(ticks, () -> {
+                tomb.remove();
+                Fx.scatter(at, 2, Material.PACKED_ICE, 14);
+                at.getWorld().playSound(at, Sound.BLOCK_GLASS_BREAK, 1f, 0.8f);
             });
         }
         /** La glace gagne tout le rayon en 1,5 s puis reste 3 s ; chaque ennemi n'est blessé qu'une fois. */
@@ -203,7 +262,15 @@ public final class Lissandra extends BaseChampion {
             Kit.repeat(0, 5, 18, i -> {
                 if (!c.isOnline() || !Kit.hasChampion(c)) return;
                 double radius = Math.min(5.5, 1.5 + 4 * i / 6.0);
-                if (i % 2 == 0) Kit.ring(at, radius, Material.BLUE_ICE, 12);
+                if (i < 6 && i % 2 == 0) {
+                    Kit.ring(at, radius, Material.BLUE_ICE, 12);
+                    Fx.spikes(at, radius, 8, Material.PACKED_ICE, 8);
+                }
+                if (i == 6) { // rayon complet : la glace reste 3 s
+                    Kit.ring(at, 5.5, Material.BLUE_ICE, 60);
+                    Fx.disc(at, 5.5, Material.LIGHT_BLUE_STAINED_GLASS, 60);
+                    Fx.spikes(at, 5.3, 20, Material.BLUE_ICE, 50);
+                }
                 for (var e : Kit.enemies(c, at, radius)) {
                     if (hit.add(e.getUniqueId())) Kit.magic(c, e, dmg);
                     Kit.slow(e, slow, 10);

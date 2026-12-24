@@ -4,6 +4,7 @@ import fr.lolmc.LolPlugin;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
 import fr.lolmc.stats.ChampionStats;
 import fr.lolmc.stats.ResourceSystem;
@@ -11,6 +12,7 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
+import org.bukkit.entity.Display;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.util.Vector;
@@ -32,6 +34,7 @@ public final class Sett extends BaseChampion {
     // Rogne : attaques renforcées restantes
     private int qHits = 0;
     private long qUntil = 0;
+    private List<Display> fists; // poings prêts, visibles au-dessus de lui
 
     public Sett() {
         super("sett", "Sett", ChampionRole.TOP,
@@ -63,8 +66,24 @@ public final class Sett extends BaseChampion {
         int tiers = (int) (20 * (1 - Kit.hpRatio(self)));
         if (tiers > 0) getHPSystem().heal(tiers * Kit.byStep(self, new int[]{6, 11, 16}, 0.075, 0.25, 0.5, 1) / 2);
         if (right && now > rightUntil) right = false;
+        if (!qActive()) clearFists();
         updateRange();
     }
+
+    /** Orientation Minecraft d'une direction. */
+    private static double yaw(Vector d) { return Math.toDegrees(Math.atan2(-d.getX(), d.getZ())); }
+    /** Poing géant lancé de {@code from} vers {@code dir} sur {@code dist} blocs en {@code ticks}. */
+    private static void fist(Location from, Vector dir, double dist, int ticks, double scale, Material skin) {
+        List<Fx.Part> l = new ArrayList<>(List.of(new Fx.Part(skin, 0, 0, 0, 1.7, 1.4, 1.3), new Fx.Part(skin, 0.95, -0.25, 0.3, 0.35, 0.5, 1.0),
+                new Fx.Part(Material.RED_CONCRETE, 0, 0, -0.95, 1.25, 1.1, 0.6), new Fx.Part(Material.YELLOW_STAINED_GLASS, 0, 0, -2.1, 0.9, 0.8, 1.7)));
+        for (int i = 0; i < 4; i++) l.add(new Fx.Part(skin, -0.63 + 0.42 * i, 0.2, 0.8, 0.36, 0.75, 0.45));
+        double yaw = yaw(dir);
+        Fx.Model m = Fx.model(from, yaw, scale * 0.4, ticks + 8, l);
+        Kit.later(1, () -> m.pose(yaw, 0, scale, Math.max(1, ticks - 1)));
+        Kit.repeat(0, 1, ticks, i -> m.move(from.clone().add(dir.clone().multiply(dist * (i + 1) / ticks))));
+        Kit.later(ticks + 3, () -> m.pose(yaw, 0, 0.01, 4));
+    }
+    private void clearFists() { if (fists != null) { Fx.clear(fists); fists = null; } }
 
     private void updateRange() { setAutoAttackRange(2.55 + (qActive() || right ? 0.5 : 0)); }
 
@@ -73,7 +92,7 @@ public final class Sett extends BaseChampion {
         if (room > 0) grit.add(new Grit(Math.min(room, taken), System.currentTimeMillis()));
     }
 
-    @Override public void onDeath(Player self, Player killer) { grit.clear(); getResourceSystem().setCurrent(0); right = false; qHits = 0; updateRange(); }
+    @Override public void onDeath(Player self, Player killer) { grit.clear(); getResourceSystem().setCurrent(0); right = false; qHits = 0; clearFists(); updateRange(); }
 
     class AA extends BasicAttackAbility {
         AA() { super("sett", Material.IRON_NUGGET, 2.55, DamageType.PHYSICAL); }
@@ -83,10 +102,12 @@ public final class Sett extends BaseChampion {
                 double pct = 0.01 + Kit.at(Kit.rank(c, 1), 0.01, 0.015, 0.02, 0.025, 0.03) * s.getFinalAD() / 100;
                 double bonus = Kit.at(Kit.rank(c, 1), 10, 20, 30, 40, 50) + pct * Kit.maxHp(t);
                 Kit.phys(c, t, Kit.isMonster(t) ? Math.min(400, bonus) : bonus);
+                fist(c.getLocation().add(0, 1.1, 0), Kit.toward(c.getLocation(), t.getLocation()), Math.max(0.8, Kit.flatDistance(c.getLocation(), t.getLocation()) - 0.6), 3, 0.5, Material.ORANGE_TERRACOTTA);
                 Kit.impact(t, Material.ORANGE_STAINED_GLASS);
             }
             if (right) {
                 right = false;
+                Fx.cut(t, Material.YELLOW_STAINED_GLASS, 2);
                 Kit.phys(c, t, byLvl(5, 90) + 0.55 * s.getBonusAD());
                 Kit.sound(c, Sound.ENTITY_PLAYER_ATTACK_KNOCKBACK, 0.8f, 0.8f);
             } else {
@@ -111,6 +132,9 @@ public final class Sett extends BaseChampion {
             qUntil = System.currentTimeMillis() + 5000;
             right = false;
             updateRange();
+            Fx.rise(c, Material.ORANGE_STAINED_GLASS, 10);
+            clearFists();
+            fists = Fx.itemOn(c, Material.BLAZE_POWDER, 2.7, 0.7, 100);
             LolPlugin.getInstance().getAutoAttackManager().resetAttackTimer(c);
             Vector look = Kit.facing(c);
             for (Player e : Kit.enemyChampions(c, c.getLocation(), 20))
@@ -134,6 +158,7 @@ public final class Sett extends BaseChampion {
         }
         @Override public void cast(Player c, ChampionStats s, Player t) {
             double spent = gritTotal();
+            boolean golden = spent >= 0.45 * s.getFinalMaxHP(); // 90 % de la jauge
             grit.clear();
             getResourceSystem().setCurrent(0);
             double dmg = dmg(s, spent);
@@ -145,6 +170,14 @@ public final class Sett extends BaseChampion {
             }
             Vector dir = Kit.facing(c);
             Kit.slow(c, 0.95, 15);
+            // Annonce : le cône qui s'élargit, avec la bande centrale des dégâts bruts, jusqu'au coup
+            List<Fx.Part> floor = new ArrayList<>();
+            for (int i = 0; i < 10; i++) floor.add(new Fx.Part(Material.ORANGE_STAINED_GLASS, 0, 0.06, 0.79 * (i + 0.5), 2 * (1.5 + 0.16 * (i + 0.5)), 0.04, 0.79));
+            floor.add(new Fx.Part(Material.YELLOW_CONCRETE, 0, 0.09, 3.95, 0.8, 0.04, 7.9));
+            Fx.Model sign = Fx.model(c.getLocation(), yaw(dir), 1, 16, floor);
+            Kit.repeat(0, 1, 15, i -> { if (Kit.alive(c)) sign.move(c.getLocation()); else sign.remove(); });
+            Fx.orbit(c, golden ? Material.GOLD_BLOCK : Material.ORANGE_STAINED_GLASS, 4, 0.9, 15);
+            if (spent > 0) Fx.shield(c, golden ? Material.YELLOW_STAINED_GLASS : Material.ORANGE_STAINED_GLASS, 60);
             Kit.later(15, () -> {
                 if (!Kit.alive(c)) return;
                 Location from = c.getLocation();
@@ -156,8 +189,9 @@ public final class Sett extends BaseChampion {
                     double along = to.dot(dir), side = to.subtract(dir.clone().multiply(along)).length();
                     if (side <= 2.0 + 1.6 * Math.max(0, along) / 7.9) Kit.phys(c, e, dmg);
                 }
-                Kit.beam(from.clone().add(0, 1, 0), dir, 7.9, Material.YELLOW_STAINED_GLASS, 8);
-                Kit.burst(from.clone().add(dir.clone().multiply(5)), Material.ORANGE_STAINED_GLASS, 3);
+                fist(from.clone().add(0, 1.3, 0), dir, 6.8, 4, golden ? 1.9 : 1.5, golden ? Material.GOLD_BLOCK : Material.ORANGE_TERRACOTTA);
+                Fx.crack(from, dir, 7.9, Material.YELLOW_CONCRETE, 10);
+                Fx.slash(from.clone().add(0, 0.6, 0), dir, 7.9, 46, Material.ORANGE_STAINED_GLASS);
                 Kit.sound(c, Sound.ENTITY_GENERIC_EXPLODE, 1f, 0.8f);
             });
         }
@@ -178,9 +212,16 @@ public final class Sett extends BaseChampion {
             double dmg = dmg(s);
             Vector dir = Kit.facing(c);
             Kit.slow(c, 0.95, 10);
+            Fx.model(c.getLocation(), yaw(dir), 1, 9, List.of(new Fx.Part(Material.RED_STAINED_GLASS, 0, 0.06, 0, 2.8, 0.04, 9),
+                    new Fx.Part(Material.RED_CONCRETE, 1.4, 0.1, 0, 0.12, 0.12, 9), new Fx.Part(Material.RED_CONCRETE, -1.4, 0.1, 0, 0.12, 0.12, 9)));
             Kit.later(5, () -> {
                 if (!Kit.alive(c)) return;
                 Location at = c.getLocation();
+                // Deux mains se referment sur lui, une de chaque côté
+                for (int side = -1; side <= 1; side += 2) {
+                    Vector out = dir.clone().multiply(side);
+                    fist(at.clone().add(out.clone().multiply(4.5)).add(0, 1, 0), out.clone().multiply(-1), 3.3, 5, 0.9, Material.ORANGE_TERRACOTTA);
+                }
                 List<LivingEntity> front = new ArrayList<>(), back = new ArrayList<>();
                 for (var e : Kit.inLine(c, at.clone().subtract(dir.clone().multiply(4.5)), dir, 9, 1.4))
                     (e.getLocation().toVector().subtract(at.toVector()).dot(dir) >= 0 ? front : back).add(e);
@@ -189,9 +230,10 @@ public final class Sett extends BaseChampion {
                 all.addAll(back);
                 for (var e : all) {
                     Kit.phys(c, e, dmg + (Kit.isMonster(e) ? byLvl(125, 250) : 0));
+                    int flight = (int) Math.ceil(Math.min(4.5, Math.max(0, Kit.flatDistance(e.getLocation(), at) - 1.2)) / 18 * 20);
                     Kit.pull(e, at, 4.5, 18);
                     Kit.slow(e, 0.70, 10);
-                    if (both) Kit.stun(e, 20);
+                    if (both) Kit.stun(e, flight + 20); // 1 s à partir de l'arrivée
                     Kit.impact(e, Material.RED_STAINED_GLASS);
                 }
                 Kit.sound(c, both ? Sound.BLOCK_ANVIL_LAND : Sound.ENTITY_PLAYER_ATTACK_SWEEP, 0.8f, 0.9f);
@@ -226,7 +268,17 @@ public final class Sett extends BaseChampion {
                     at.setYaw(target.getLocation().getYaw()); at.setPitch(target.getLocation().getPitch());
                     target.teleport(at);
                 });
-                Kit.dash(c, c.getLocation().add(dir.clone().multiply(6)), 7, () -> {
+                // Annonce de l'écrasement : même point et même rayon que l'onde de choc
+                Location crash = c.getLocation();
+                for (int i = 0; i < 12; i++) {
+                    Location next = crash.clone().add(dir.clone().multiply(0.5));
+                    if (!Kit.free(next) && !Kit.free(next.add(0, 1, 0))) break;
+                    crash = next;
+                }
+                Kit.ring(crash, 6, Material.RED_STAINED_GLASS, 19);
+                Fx.disc(crash, 6, Material.ORANGE_STAINED_GLASS, 19);
+                Fx.trail(c, Material.YELLOW_STAINED_GLASS, 19);
+                Kit.dash(c, c.getLocation().add(dir.clone().multiply(6)), 6.3, () -> { // choc 1,2 s après le lancer à portée maximale
                     flying[0] = false;
                     if (!Kit.alive(c)) return;
                     Location at = c.getLocation();
@@ -235,9 +287,15 @@ public final class Sett extends BaseChampion {
                         Kit.phys(c, e, e.equals(target) && held ? dmg : dmg * (1 - 0.75 * far));
                         Kit.slow(e, 0.99, 20);
                     }
-                    Kit.burst(at, Material.ORANGE_STAINED_GLASS, 5);
-                    Kit.ring(at, 6, Material.RED_STAINED_GLASS, 12);
+                    // Cratère : fissures en étoile, dalles soulevées et onde de choc
+                    for (int i = 0; i < 6; i++) {
+                        double a = Math.PI / 3 * i;
+                        Fx.crack(at, new Vector(Math.cos(a), 0, Math.sin(a)), 5.8, Material.ORANGE_CONCRETE, 20);
+                    }
+                    Fx.spikes(at, 3, 12, Material.COARSE_DIRT, 18);
+                    Fx.wave(at, 6, Material.YELLOW_STAINED_GLASS, 10);
                     Kit.sound(c, Sound.ITEM_MACE_SMASH_GROUND_HEAVY, 1f, 0.8f);
+                    Kit.dash(c, at.clone().add(dir.clone().multiply(2.5)), 9.3, null); // glissade finale
                 });
             });
         }

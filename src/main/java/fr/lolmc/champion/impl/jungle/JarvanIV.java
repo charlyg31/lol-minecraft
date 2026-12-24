@@ -1,5 +1,9 @@
 package fr.lolmc.champion.impl.jungle;
 
+import java.util.ArrayList;
+import java.util.List;
+import org.bukkit.scheduler.BukkitTask;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
@@ -12,7 +16,6 @@ import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
-import org.bukkit.entity.BlockDisplay;
 import org.bukkit.util.Vector;
 
 import fr.lolmc.champion.kit.Recast;
@@ -31,9 +34,20 @@ public final class JarvanIV extends BaseChampion {
     private double standardAS = 0; // bonus passif de l'étendard déjà appliqué
     private Flag flag;
 
-    private record Flag(Location at, long until, BlockDisplay pole, BlockDisplay cloth) {
+    private static final List<Fx.Part> STANDARD = List.of(
+            new Fx.Part(Material.GOLD_BLOCK, 0, 1.5, 0, 0.12, 3.0, 0.12), new Fx.Part(Material.QUARTZ_BLOCK, 0, 3.2, 0, 0.2, 0.55, 0.2),
+            new Fx.Part(Material.GOLD_BLOCK, 0.4, 2.85, 0, 0.95, 0.1, 0.1), new Fx.Part(Material.BLUE_WOOL, 0.48, 2.2, 0, 0.8, 1.2, 0.06),
+            new Fx.Part(Material.YELLOW_WOOL, 0.48, 2.3, 0, 0.34, 0.34, 0.1));
+    /** Lance dorée, pointe vers l'avant. */
+    private static final List<Fx.Part> LANCE = List.of(
+            new Fx.Part(Material.GOLD_BLOCK, 0, 0, -0.4, 0.14, 0.14, 2.6), new Fx.Part(Material.QUARTZ_BLOCK, 0, 0, 1.3, 0.3, 0.14, 0.9),
+            new Fx.Part(Material.GOLD_BLOCK, 0, 0, 0.85, 0.7, 0.16, 0.16));
+
+    private static float yaw(Vector dir) { return new Location(null, 0, 0, 0).setDirection(dir).getYaw(); }
+
+    private record Flag(Location at, long until, Fx.Model model, BukkitTask aura) {
         boolean active() { return System.currentTimeMillis() < until; }
-        void remove() { pole.remove(); cloth.remove(); }
+        void remove() { model.remove(); aura.cancel(); }
     }
 
     public JarvanIV() {
@@ -65,7 +79,7 @@ public final class JarvanIV extends BaseChampion {
             cadence.put(t.getUniqueId(), now + (long) (1000 * Kit.byStep(c, new int[]{6, 11, 16}, 6, 5, 4, 3)));
             double bonus = Math.max(20, 0.08 * Kit.hp(t));
             Kit.phys(c, t, Kit.isChampion(t) ? bonus : Math.min(400, bonus));
-            Kit.impact(t, Material.YELLOW_STAINED_GLASS);
+            Fx.cut(t, Material.YELLOW_STAINED_GLASS, 2);
         }
     }
 
@@ -80,10 +94,15 @@ public final class JarvanIV extends BaseChampion {
         @Override public void cast(Player c, ChampionStats s, Player t) {
             double dmg = dmg(s), shred = Kit.at(getLevel(), 0.10, 0.14, 0.18, 0.22, 0.26);
             Vector dir = Kit.facing(c);
+            Kit.slow(c, 0.95, 8); // immobile pendant l'incantation (0,4 s)
+            Fx.model(c.getLocation(), yaw(dir), 1, 8, // bande au sol : largeur et longueur exactes du coup
+                    List.of(new Fx.Part(Material.YELLOW_STAINED_GLASS, 0, 0.06, 3.92, 1.6, 0.03, 7.85)));
             Kit.later(8, () -> {
                 if (!Kit.alive(c)) return;
                 Location from = c.getLocation();
-                Kit.beam(from.clone().add(0, 1, 0), dir, 7.85, Material.YELLOW_STAINED_GLASS, 6);
+                Fx.thrust(from.clone().add(0, 1, 0), dir, 7.85, 1.6, Material.YELLOW_STAINED_GLASS);
+                Fx.Model lance = Fx.model(from.clone().add(0, 1, 0).add(dir.clone().multiply(1.5)), yaw(dir), 2, 9, LANCE);
+                Kit.later(1, () -> lance.move(from.clone().add(0, 1, 0).add(dir.clone().multiply(4.4))));
                 Kit.sound(c, Sound.ITEM_TRIDENT_THROW, 1f, 0.8f);
                 for (var e : Kit.inLine(c, from, dir, 7.85, 0.8)) {
                     Kit.phys(c, e, dmg);
@@ -100,6 +119,7 @@ public final class JarvanIV extends BaseChampion {
         }
         private void dashToFlag(Player c, Location at) {
             double dist = Kit.flatDistance(c.getLocation(), at);
+            Fx.trail(c, Material.YELLOW_STAINED_GLASS, (int) (dist / 20 * 20) + 2);
             Kit.dashThrough(c, Kit.toward(c.getLocation(), at), dist, 20, 1.3, e -> { Kit.knockup(e, 15); return false; }, null);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -122,7 +142,8 @@ public final class JarvanIV extends BaseChampion {
                 if (Kit.isChampion(e)) amount += 0.013 * s.getFinalMaxHP();
             }
             Kit.shield(c, c, amount, 80);
-            Kit.ring(c.getLocation(), 6, Material.GOLD_BLOCK, 10);
+            Fx.shield(c, Material.YELLOW_STAINED_GLASS, 80);
+            Fx.wave(c.getLocation(), 6, Material.YELLOW_STAINED_GLASS, 10);
             Kit.sound(c, Sound.ITEM_SHIELD_BLOCK, 1f, 0.8f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -143,16 +164,16 @@ public final class JarvanIV extends BaseChampion {
             double dmg = dmg(s), as = standardBonus(getLevel());
             Location at = Kit.ground(c, 8.6);
             if (flag != null) flag.remove();
-            Flag f = flag = new Flag(at, System.currentTimeMillis() + 8000, Kit.display(at, Material.OAK_FENCE, 0.6f, 3f),
-                    Kit.display(at.clone().add(0, 1.8, 0), Material.BLUE_WOOL, 0.8f, 1.1f));
+            Fx.Model pole = Fx.model(at.clone().add(0, 5, 0), yaw(Kit.facing(c)), 1, 166, STANDARD);
+            Kit.repeat(0, 1, 6, i -> pole.move(at.clone().add(0, 5 - i, 0))); // tombe du ciel jusqu'à l'impact
+            // Aura : un seul étendard actif à la fois, donc jamais cumulée
+            BukkitTask aura = Kit.zone(c, at, 10, 160, 10, Material.BLUE_STAINED_GLASS, l -> {
+                for (Player a : Kit.allies(c, at, 10, true)) Kit.attackSpeed(a, as, 10);
+            });
+            Flag f = flag = new Flag(at, System.currentTimeMillis() + 8000, pole, aura);
             Kit.later(160, f::remove);
             Kit.blast(c, at, 2, 5, Material.BLUE_STAINED_GLASS, l -> { for (var e : l) Kit.magic(c, e, dmg); });
             Kit.reveal(c, at, 7, 20);
-            Kit.repeat(0, 10, 16, i -> { // aura : un seul étendard actif à la fois, donc jamais cumulée
-                if (flag != f || !c.isOnline() || !Kit.hasChampion(c)) return;
-                if (i % 2 == 0) Kit.ring(at, 7, Material.BLUE_STAINED_GLASS, 22);
-                for (Player a : Kit.allies(c, at, 7, true)) Kit.attackSpeed(a, as, 10);
-            });
             Kit.sound(c, Sound.ITEM_TRIDENT_HIT_GROUND, 1f, 0.8f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -164,7 +185,8 @@ public final class JarvanIV extends BaseChampion {
     class R extends BaseAbility {
         private final Recast recast = new Recast();
         private Location arena;
-        private long landedAt;
+        private long landedAt, castAt;
+        private final List<Fx.Model> lances = new ArrayList<>(); // plantées sur l'arène
         R() {
             super("r_jarvaniv", "Cataclysme", Material.GRINDSTONE, AbilitySlot.R,
                     new double[]{120, 105, 90}, 6.5, 0, DamageType.PHYSICAL);
@@ -177,7 +199,7 @@ public final class JarvanIV extends BaseChampion {
                 if (arena == null || System.currentTimeMillis() - landedAt < 750) { cancelCast(); return; }
                 recast.close();
                 collapse();
-                end(c, s, (System.currentTimeMillis() - landedAt) / 1000.0);
+                end(c, s, (System.currentTimeMillis() - castAt) / 1000.0);
                 return;
             }
             Player target = Kit.aimedChampion(c, 7.15);
@@ -186,12 +208,16 @@ public final class JarvanIV extends BaseChampion {
             deferCooldown();
             overrideCost(0);
             arena = null;
-            recast.open(77, () -> { arena = null; end(c, s, 3.85); });
+            castAt = System.currentTimeMillis();
+            recast.open(80, () -> { arena = null; end(c, s, 4.0); }); // bond, mur et 3,5 s d'arène
+            Fx.trail(c, Material.YELLOW_STAINED_GLASS, 9);
+            Fx.itemOn(target, Material.GOLDEN_SPEAR, 2.7, 0.9, 8);
             double speed = Math.max(8, Kit.flatDistance(c.getLocation(), target.getLocation()) / 0.35);
             Kit.dashTo(c, target, speed, () -> {
                 Location at = target.getLocation();
                 at.setY(c.getLocation().getY());
-                Kit.burst(at, Material.STONE, 3.5);
+                Fx.explode(at, 3.5, Material.YELLOW_STAINED_GLASS, Material.STONE);
+                for (int k = 0; k < 4; k++) Fx.crack(at, new Vector(1, 0, 0).rotateAroundY(Math.PI / 4 + Math.PI / 2 * k), 3.3, Material.COBBLED_DEEPSLATE, 14);
                 Set<UUID> hit = new HashSet<>();
                 for (var e : Kit.enemies(c, at, 3.5)) if (hit.add(e.getUniqueId())) Kit.phys(c, e, dmg);
                 // Écarte ceux qui sont sur le futur mur avant de le dresser
@@ -204,6 +230,13 @@ public final class JarvanIV extends BaseChampion {
                     arena = at;
                     landedAt = System.currentTimeMillis();
                     Kit.circleWall(at, 3.5, 3, Material.COBBLED_DEEPSLATE, 70);
+                    lances.clear();
+                    for (int k = 0; k < 6; k++) {
+                        double a = Math.PI / 3 * k;
+                        Fx.Model m = Fx.model(at.clone().add(Math.cos(a) * 3.5, 4.4, Math.sin(a) * 3.5), 0, 1.4, 70, LANCE);
+                        m.pose(0, 90, 1.4, 1); // pointe fichée dans le mur
+                        lances.add(m);
+                    }
                 });
                 at.getWorld().playSound(at, Sound.ENTITY_GENERIC_EXPLODE, 1f, 0.6f);
             });
@@ -215,6 +248,8 @@ public final class JarvanIV extends BaseChampion {
                 var b = arena.clone().add(Math.cos(a) * 3.5, y, Math.sin(a) * 3.5).getBlock();
                 if (Kit.isSpellWall(b) && b.getType() == Material.COBBLED_DEEPSLATE) b.setType(Material.AIR, false);
             }
+            Kit.burst(arena, Material.COBBLED_DEEPSLATE, 3.5);
+            lances.forEach(Fx.Model::remove);
             arena = null;
         }
         /** La recharge court depuis le lancer : on retire le temps déjà écoulé. */

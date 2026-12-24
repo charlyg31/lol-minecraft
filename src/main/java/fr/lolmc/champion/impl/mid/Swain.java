@@ -4,10 +4,12 @@ import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
 import fr.lolmc.champion.kit.Kit;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.stats.ChampionStats;
 import fr.lolmc.stats.ResourceSystem;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Location;
+import org.bukkit.entity.Display;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.LivingEntity;
@@ -23,7 +25,7 @@ import java.util.Map;
 public final class Swain extends BaseChampion {
 
     /** Fragment d'âme laissé au sol par un champion mort. */
-    private record Fragment(Location at, long ready, long until) {}
+    private record Fragment(Location at, long ready, long until, Fx.Model gem) {}
 
     private final List<Fragment> fragments = new ArrayList<>();
     private int souls = 0;
@@ -41,6 +43,24 @@ public final class Swain extends BaseChampion {
         initSystems(3, ResourceSystem.ResourceType.MANA, 400, 29, 10, 0.8);
     }
 
+    /** Fait avancer un modèle au même pas que le projectile (à retirer à l'impact). */
+    private static void fly(Fx.Model m, Location from, Vector dir, double scale, double range, double speed) {
+        Vector d = dir.clone().normalize();
+        Location look = from.clone().setDirection(d);
+        m.pose(look.getYaw(), look.getPitch(), scale, 1);
+        Kit.repeat(0, 1, (int) Math.ceil(range / speed * 20) + 1, i -> {
+            if (m.alive()) m.move(from.clone().add(d.clone().multiply(Math.min(range, (i + 1) * speed / 20))));
+        });
+    }
+
+    /** Serre démoniaque : paume et quatre griffes. */
+    private static Fx.Model claw(Location at, double scale) {
+        Material dark = Material.BLACK_CONCRETE, red = Material.RED_CONCRETE;
+        return Fx.model(at, 0, scale, 26, List.of(new Fx.Part(dark, 0, 0, 0, 1, 0.3, 0.8), new Fx.Part(Material.RED_STAINED_GLASS, 0, 0, 0, 1.3, 0.5, 1.1),
+                new Fx.Part(red, 0.45, 0.05, 0.7, 0.16, 0.2, 0.9, 0.2), new Fx.Part(red, 0.15, 0.1, 0.85, 0.16, 0.2, 1.1, 0.2),
+                new Fx.Part(red, -0.15, 0.1, 0.85, 0.16, 0.2, 1.1, 0.2), new Fx.Part(red, -0.45, 0.05, 0.7, 0.16, 0.2, 0.9, 0.2)));
+    }
+
     /** PV bonus, objets et fragments compris. */
     private double bonusHp() { return Math.max(0, getHPSystem().getMaxHP() - 595 - getStats().growthAt(99)); }
 
@@ -50,6 +70,7 @@ public final class Swain extends BaseChampion {
         souls += n;
         getStats().addBonusHP(15 * n);
         Kit.heal(c, c, 0.06 * n * Kit.maxHp(c));
+        Fx.rise(c, Material.RED_STAINED_GLASS, 6);
         Kit.msg(c, "Fragments d'âme : " + souls, NamedTextColor.RED);
         Kit.sound(c, Sound.ENTITY_PARROT_IMITATE_PHANTOM, 0.8f, 0.7f);
     }
@@ -60,8 +81,9 @@ public final class Swain extends BaseChampion {
         int n = 0;
         for (var it = fragments.iterator(); it.hasNext(); ) {
             Fragment f = it.next();
-            if (now >= f.until()) { it.remove(); continue; }
+            if (now >= f.until()) { f.gem().remove(); it.remove(); continue; }
             if (now < f.ready() || !f.at().getWorld().equals(center.getWorld()) || Kit.flatDistance(f.at(), center) > radius) continue;
+            f.gem().remove();
             it.remove();
             n++;
         }
@@ -70,7 +92,10 @@ public final class Swain extends BaseChampion {
 
     @Override public void onTakedown(Player self, Player victim, boolean kill) {
         long now = System.currentTimeMillis();
-        fragments.add(new Fragment(victim.getLocation(), now + 1000, now + 16000));
+        Location at = victim.getLocation();
+        Fx.Model gem = Fx.model(at.clone().add(0, 0.7, 0), 0, 1, 320, List.of(new Fx.Part(Material.REDSTONE_BLOCK, 0, 0, 0, 0.25, 0.5, 0.25, 0.4),
+                new Fx.Part(Material.RED_STAINED_GLASS, 0, 0, 0, 0.5, 0.75, 0.5, 0.4)));
+        fragments.add(new Fragment(at, now + 1000, now + 16000, gem));
         if (getAbility(4) instanceof R r) r.refill();
     }
 
@@ -98,10 +123,10 @@ public final class Swain extends BaseChampion {
                 Map<LivingEntity, Integer> bolts = new HashMap<>();
                 for (int i = -2; i <= 2; i++) { // cinq éclairs sur un cône de 32°
                     Vector dir = Kit.facing(c).rotateAroundY(Math.toRadians(8 * i));
-                    Kit.beam(c.getLocation().add(0, 1.1, 0), dir, 7.25, Material.RED_STAINED_GLASS, 6);
+                    Fx.beam(c.getLocation().add(0, 1.1, 0), dir, 7.25, 0.3, Material.RED_CONCRETE, Material.RED_STAINED_GLASS, 8);
                     for (var e : Kit.inLine(c, c.getLocation(), dir, 7.25, 0.1)) bolts.merge(e, 1, Integer::sum);
                 }
-                bolts.forEach((e, n) -> Kit.magic(c, e, first * (1 + 0.25 * (n - 1))));
+                bolts.forEach((e, n) -> { Fx.cut(e, Material.RED_CONCRETE, Math.min(3, n)); Kit.magic(c, e, first * (1 + 0.25 * (n - 1))); });
                 Kit.sound(c, Sound.ENTITY_LIGHTNING_BOLT_IMPACT, 0.6f, 1.5f);
             });
         }
@@ -123,7 +148,10 @@ public final class Swain extends BaseChampion {
             double dmg = dmg(s);
             Kit.reveal(c, at, 3.25, 40);
             at.getWorld().playSound(at, Sound.ENTITY_PHANTOM_SWOOP, 1.2f, 0.6f);
+            eye(at);
             Kit.blast(c, at, 3.25, 35, Material.RED_STAINED_GLASS, hits -> {
+                Fx.pillar(at, 2, 7, Material.RED_STAINED_GLASS, 14);
+                at.getWorld().playSound(at, Sound.ENTITY_GENERIC_EXPLODE, 1f, 0.7f);
                 int champions = 0;
                 for (var e : hits) {
                     if (Kit.isChampion(e)) { champions++; Kit.reveal(c, e, 120); }
@@ -133,6 +161,15 @@ public final class Swain extends BaseChampion {
                 collect(c, champions);
                 if (champions > 0 && Kit.alive(c)) gather(c, at, 3.25);
             });
+        }
+        /** Œil démoniaque au-dessus de la zone : il s'ouvre, puis plonge au moment de l'explosion. */
+        private void eye(Location at) {
+            Material red = Material.RED_CONCRETE, dark = Material.BLACK_CONCRETE;
+            Fx.Model m = Fx.model(at.clone().add(0, 4, 0), 0, 0.1, 36, List.of(new Fx.Part(red, 0, 0, 0, 1.6, 0.35, 1.6), new Fx.Part(red, 0, 0, 0, 2.6, 0.3, 0.9),
+                    new Fx.Part(Material.ORANGE_CONCRETE, 0, 0, 0, 0.95, 0.5, 0.95), new Fx.Part(dark, 0, 0, 0, 0.3, 0.6, 1.1),
+                    new Fx.Part(dark, 0, 0.05, 0.95, 3, 0.3, 0.2), new Fx.Part(dark, 0, 0.05, -0.95, 3, 0.3, 0.2)));
+            m.pose(0, 0, 1, 8);
+            Kit.repeat(29, 1, 6, i -> m.move(at.clone().add(0, 4 - 0.65 * (i + 1), 0)));
         }
         @Override public String getDynamicDescription(ChampionStats s) {
             return String.format("Œil à très longue portée qui explose après 1,5 s : %.0f dégâts magiques (moitié aux sbires), ralentissement de 50%%. Les champions touchés sont révélés 6 s et perdent un fragment d'âme.", dmg(s));
@@ -164,10 +201,17 @@ public final class Swain extends BaseChampion {
             deferCooldown(); overrideCost(0);
             flying = true; castAt = System.currentTimeMillis();
             double dmg = dmg(s);
-            Kit.shotFrom(c, c.getEyeLocation(), c.getEyeLocation().getDirection(), 8.5, 0.9, 14, true, Material.RED_DYE, e -> false, null, (none, far) -> {
+            Fx.Model out = claw(c.getEyeLocation(), 0.8);
+            fly(out, c.getEyeLocation(), c.getEyeLocation().getDirection(), 0.8, 8.5, 14.5);
+            Kit.shotFrom(c, c.getEyeLocation(), c.getEyeLocation().getDirection(), 8.5, 0.9, 14.5, true, null, e -> false, null, (none, far) -> {
+                out.remove();
                 if (!Kit.alive(c) || !far.getWorld().equals(c.getWorld())) { finish(c); return; }
                 Vector back = c.getEyeLocation().toVector().subtract(far.toVector());
-                Kit.shotFrom(c, far, back, Math.max(0.5, back.length()), 0.9, 24, false, Material.REDSTONE, null, null, (hits, at) -> {
+                if (back.lengthSquared() < 0.01) { finish(c); return; }
+                Fx.Model in = claw(far, 1.2);
+                fly(in, far, back, 1.2, Math.max(0.5, back.length()), 21.5);
+                Kit.shotFrom(c, far, back, Math.max(0.5, back.length()), 0.9, 21.5, false, null, null, null, (hits, at) -> {
+                    in.remove();
                     if (hits.isEmpty()) { finish(c); return; }
                     detonate(c, hits.get(0), dmg);
                 });
@@ -176,11 +220,12 @@ public final class Swain extends BaseChampion {
         }
         private void detonate(Player c, LivingEntity first, double dmg) {
             var in = Kit.enemies(c, first.getLocation(), 1.5);
-            Kit.burst(first.getLocation(), Material.RED_STAINED_GLASS, 1.5);
+            Fx.explode(first.getLocation(), 1.5, Material.RED_STAINED_GLASS, Material.BLACK_CONCRETE);
             for (var e : in) {
                 Kit.magic(c, e, dmg);
                 if (!Kit.alive(e)) continue;
                 Kit.root(e, 30);
+                Fx.spikes(e.getLocation(), 0.8, 5, Material.RED_CONCRETE, 24);
                 Kit.reveal(c, e, 30);
                 if (e instanceof Player p && Kit.isChampion(p)) caught.add(p);
             }
@@ -188,6 +233,9 @@ public final class Swain extends BaseChampion {
             if (caught.isEmpty()) { finish(c); return; }
             long mark = rootedUntil = System.currentTimeMillis() + 1500;
             Kit.msg(c, "Relance pour attirer !", NamedTextColor.RED);
+            Kit.repeat(0, 5, 6, i -> { // le lien reste tant que la relance est possible
+                if (rootedUntil == mark) for (Player p : caught) if (Kit.alive(p)) Fx.link(c, p, Material.RED_STAINED_GLASS, 0.12, 6);
+            });
             Kit.later(30, () -> { if (!caught.isEmpty() && rootedUntil == mark) finish(c); });
         }
         private void pull(Player c) {
@@ -195,6 +243,7 @@ public final class Swain extends BaseChampion {
             for (Player p : new ArrayList<>(caught)) {
                 if (!Kit.alive(p) || !Kit.isEnemy(c, p) || !Kit.immobilized(p)) continue;
                 Kit.push(p, Kit.toward(p.getLocation(), c.getLocation()), 2.9, 15, null);
+                Fx.trail(p, Material.RED_STAINED_GLASS, 5);
                 n++;
             }
             finish(c);
@@ -211,6 +260,9 @@ public final class Swain extends BaseChampion {
         private double energy;
         private long since, flareAt;
         private int ticks;
+        private boolean ready = false;              // l'incantation de 0,5 s est finie
+        private List<Display> ring = new ArrayList<>();
+        private Fx.Model wings;
         R() {
             super("r_swain", "Incarnation démoniaque", Material.WITHER_ROSE, AbilitySlot.R,
                     new double[]{120, 120, 120}, 0, 6.5, DamageType.MAGICAL);
@@ -223,51 +275,76 @@ public final class Swain extends BaseChampion {
         @Override public void cast(Player c, ChampionStats s, Player t) {
             long now = System.currentTimeMillis();
             if (active) {
-                if (now < flareAt) { cancelCast(); Kit.msg(c, String.format("Embrasement dans %.1f s", (flareAt - now) / 1000.0), NamedTextColor.GRAY); return; }
+                if (!ready || now < flareAt) { cancelCast(); Kit.msg(c, String.format("Embrasement dans %.1f s", (flareAt - now) / 1000.0), NamedTextColor.GRAY); return; }
                 deferCooldown();
                 nova(c);
                 return;
             }
             deferCooldown(); overrideCost(0);
-            active = true; energy = 50; ticks = 0; since = now; flareAt = now + 2000;
-            Kit.burst(c.getLocation(), Material.RED_STAINED_GLASS, 2.5);
+            active = true; energy = 50; ticks = 0; since = now; flareAt = now + 2500; ready = false;
+            Fx.tornado(c.getLocation(), 1.8, 2.6, Material.BLACK_CONCRETE, 12); // les corbeaux l'enveloppent
+            Kit.later(10, () -> {
+                if (!active || since != now) return;
+                if (!Kit.alive(c)) { end(c, false); return; }
+                ready = true;
+                Fx.explode(c.getLocation(), 2.5, Material.RED_STAINED_GLASS, Material.BLACK_CONCRETE);
+                dress(c);
+            });
             Kit.sound(c, Sound.ENTITY_ENDER_DRAGON_GROWL, 0.7f, 1.2f);
+        }
+        /** Ailes de démon et cercle de drain, tant que dure la transformation. */
+        private void dress(Player c) {
+            undress();
+            ring = Fx.ringOn(c, 6.5, Material.RED_STAINED_GLASS, 1200);
+            Material dark = Material.BLACK_CONCRETE, red = Material.RED_CONCRETE;
+            wings = Fx.model(c.getLocation(), c.getLocation().getYaw(), 1, 1200, List.of(
+                    new Fx.Part(dark, 0.7, 1.7, -0.4, 1, 0.2, 0.15), new Fx.Part(dark, -0.7, 1.7, -0.4, 1, 0.2, 0.15),
+                    new Fx.Part(dark, 1.5, 2.1, -0.5, 0.9, 0.2, 0.15), new Fx.Part(dark, -1.5, 2.1, -0.5, 0.9, 0.2, 0.15),
+                    new Fx.Part(red, 0.8, 1.3, -0.45, 0.6, 0.8, 0.08), new Fx.Part(red, -0.8, 1.3, -0.45, 0.6, 0.8, 0.08),
+                    new Fx.Part(red, 1.5, 1.5, -0.55, 0.6, 1.2, 0.08), new Fx.Part(red, -1.5, 1.5, -0.55, 0.6, 1.2, 0.08)));
+            wings.ride(c, 1, 1200);
+        }
+        private void undress() {
+            Fx.clear(ring);
+            if (wings != null) { wings.remove(); wings = null; }
         }
         void refill() { if (active) energy = 50; }
         /** Toutes les 5 ticks ; l'effet agit toutes les 0,5 s et s'arrête quand l'énergie est vide. */
         void tick(Player c) {
-            if (!active || ++ticks % 2 != 0) return;
+            if (!active || !ready || ++ticks % 2 != 0) return;
+            if (wings == null || !wings.alive()) dress(c); // très longue transformation
             boolean champion = false;
             double drain = drain(getStats()), heal = heal(getStats()), healed = 0;
             for (var e : Kit.enemies(c, c.getLocation(), 6.5)) {
                 boolean ch = Kit.isChampion(e);
                 champion |= ch;
                 healed += ch ? heal : 0.10 * heal;
+                Fx.link(e, c, Material.RED_STAINED_GLASS, 0.1, 9);
                 Kit.magic(c, e, drain);
             }
             if (healed > 0) Kit.heal(c, c, healed);
-            energy = Math.min(50, energy + (champion ? 10 : 0) - (System.currentTimeMillis() - since < 5000 ? 5 : 7.5));
-            Kit.ring(c.getLocation(), 6.5, Material.RED_STAINED_GLASS, 11);
+            energy = Math.min(50, energy + (champion ? 10 : 0) - (System.currentTimeMillis() - since < 5500 ? 5 : 7.5));
             if (active && energy <= 0) end(c, true);
         }
         private void nova(Player c) {
             flareAt = System.currentTimeMillis() + 8000;
             double dmg = flare(getStats());
-            Kit.burst(c.getLocation(), Material.ORANGE_STAINED_GLASS, 6.75);
+            Fx.explode(c.getLocation(), 6.75, Material.RED_STAINED_GLASS, Material.MAGMA_BLOCK);
             Kit.sound(c, Sound.ENTITY_GENERIC_EXPLODE, 1f, 0.8f);
             for (var e : Kit.enemies(c, c.getLocation(), 6.75)) { Kit.magic(c, e, dmg); Kit.slowDecaying(e, 0.50, 30); }
         }
         /** Fin de la transformation, une seule fois ; la recharge compte depuis le lancer. */
         void end(Player c, boolean flare) {
             if (!active) return;
-            active = false;
+            active = ready = false;
+            undress();
             clearCostOverride();
             triggerCooldown(c, getStats());
             reduceCooldown(c, (System.currentTimeMillis() - since) / 1000.0);
             if (flare && System.currentTimeMillis() >= flareAt) nova(c);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
-            return String.format("Se transforme : chaque demi-seconde, draine %.0f PV aux ennemis proches et se soigne de %.0f par champion. Dure tant qu'il draine un champion. Après 2 s, relancer libère une nova de %.0f dégâts magiques (toutes les 8 s).", drain(s), heal(s), flare(s));
+            return String.format("Se transforme en 0,5 s : chaque demi-seconde, draine %.0f PV aux ennemis proches et se soigne de %.0f par champion. Dure tant qu'il draine un champion. Après 2 s, relancer libère une nova de %.0f dégâts magiques (toutes les 8 s).", drain(s), heal(s), flare(s));
         }
     }
 }

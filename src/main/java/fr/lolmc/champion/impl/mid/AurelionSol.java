@@ -4,6 +4,7 @@ import fr.lolmc.LolPlugin;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
 import fr.lolmc.game.MinionManager;
 import fr.lolmc.stats.ChampionStats;
@@ -19,8 +20,10 @@ import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.util.Vector;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -76,7 +79,7 @@ public final class AurelionSol extends BaseChampion {
     class Q extends BaseAbility {
         private BukkitTask breath;
         private UUID lastTarget;
-        private int focus;       // ticks passés sur la même cible
+        private int focus;       // huitièmes de seconde passés sur la même cible
         private int grounded;    // ticks de souffle hors vol
         private Location anchor;
         Q() {
@@ -109,9 +112,9 @@ public final class AurelionSol extends BaseChampion {
                     if (++grounded > limit) { end(c); return; }
                     hold(c);
                 }
-                if (i % 5 != 4) return;
-                if (getResourceSystem().getCurrent() < mana) { end(c); return; }
-                Kit.resource(c, -mana);
+                if ((i + 1) * 2 / 5 == i * 2 / 5) return; // brûle tous les 0,125 s
+                if (getResourceSystem().getCurrent() < mana / 2) { end(c); return; }
+                Kit.resource(c, -mana / 2);
                 burn(c, s);
             });
         }
@@ -123,7 +126,7 @@ public final class AurelionSol extends BaseChampion {
             back.setYaw(c.getLocation().getYaw()); back.setPitch(c.getLocation().getPitch());
             c.teleport(back);
         }
-        /** Un quart de seconde de souffle : premier ennemi touché, puis moitié des dégâts autour de lui. */
+        /** Un huitième de seconde de souffle : premier ennemi touché, puis moitié des dégâts autour de lui. */
         private void burn(Player c, ChampionStats s) {
             Vector eye = c.getEyeLocation().toVector(), dir = c.getEyeLocation().getDirection();
             double range = reach(c), best = range + 0.65;
@@ -134,19 +137,23 @@ public final class AurelionSol extends BaseChampion {
                 if (along < 0 || along > best || to.subtract(dir.clone().multiply(along)).length() > 1.1 || !c.hasLineOfSight(e)) continue;
                 best = along; first = e;
             }
-            Kit.beam(c.getEyeLocation(), dir, Math.max(1, first == null ? range : best), Material.LIGHT_BLUE_STAINED_GLASS, 6);
+            // Feu stellaire : cœur blanc dans une gaine bleue, arrêté par la première cible
+            Fx.beam(c.getEyeLocation().subtract(0, 0.45, 0).add(dir.clone().multiply(0.5)), dir, Math.max(1, (first == null ? range : best) - 0.5),
+                    0.8, Material.SEA_LANTERN, Material.LIGHT_BLUE_STAINED_GLASS, 8);
+            if (first != null) Fx.scatter(first.getLocation().add(0, 0.8, 0), 1.5, Material.LIGHT_BLUE_STAINED_GLASS, 3);
             if (first == null) { lastTarget = null; focus = 0; return; }
             double flat = flat() * (w().flying() ? Kit.at(w().getLevel(), 1.08, 1.09, 1.10, 1.11, 1.12) : 1);
-            double dmg = (flat + 0.55 * s.getFinalAP()) / 4;
-            if (first.getUniqueId().equals(lastTarget)) focus += 5; else { lastTarget = first.getUniqueId(); focus = 5; }
-            boolean champion = Kit.isChampion(first), full = focus >= 20;
+            double dmg = (flat + 0.55 * s.getFinalAP()) / 8;
+            if (first.getUniqueId().equals(lastTarget)) focus++; else { lastTarget = first.getUniqueId(); focus = 1; }
+            boolean champion = Kit.isChampion(first), full = focus >= 8;
             double pct = Kit.maxHp(first) * 0.00031 * stardust;
             for (var e : Kit.enemies(c, first.getLocation(), 1.5)) if (!e.equals(first)) Kit.magic(c, e, dmg / 2);
             Kit.magic(c, first, dmg);
             if (!full) return;
             focus = 0;
             if (Kit.alive(first)) Kit.magic(c, first, burst(s) + (champion ? pct : Math.min(300, pct)));
-            Kit.burst(first.getLocation(), Material.PURPLE_STAINED_GLASS, 1);
+            Fx.sphere(first.getLocation().add(0, 1, 0), 1.1, Material.PURPLE_STAINED_GLASS, 9);
+            Fx.scatter(first.getLocation(), 1.6, Material.AMETHYST_BLOCK, 8);
             Kit.sound(c, Sound.BLOCK_AMETHYST_BLOCK_CHIME, 1f, 1f);
             if (champion) gain(c, 2);
         }
@@ -158,6 +165,7 @@ public final class AurelionSol extends BaseChampion {
 
     class W extends BaseAbility {
         private BukkitTask flight;
+        private Fx.Model wings;
         private long startedAt = 0;
         W() {
             super("w_aurelionsol", "Vol astral", Material.ELYTRA, AbilitySlot.W,
@@ -168,6 +176,7 @@ public final class AurelionSol extends BaseChampion {
         private void land(Player c) {
             if (flight == null) return;
             flight.cancel(); flight = null;
+            if (wings != null) { wings.remove(); wings = null; }
             c.removePotionEffect(PotionEffectType.LEVITATION);
             clearCostOverride();
             triggerCooldown(c, getStats());
@@ -195,9 +204,21 @@ public final class AurelionSol extends BaseChampion {
             double ceiling = c.getLocation().getY() + 3;
             var cc = LolPlugin.getInstance().getCCManager();
             Kit.sound(c, Sound.ENTITY_ENDER_DRAGON_FLAP, 1f, 1.2f);
+            Fx.rise(c, Material.LIGHT_BLUE_STAINED_GLASS, 10);
+            Fx.wave(c.getLocation(), 1.8, Material.PURPLE_STAINED_GLASS, 8);
+            // Dragon d'étoiles : ailes, queue et joyaux derrière lui
+            Material b = Material.BLUE_CONCRETE, v = Material.PURPLE_STAINED_GLASS, l = Material.SEA_LANTERN;
+            wings = Fx.model(c.getLocation(), c.getLocation().getYaw(), 1, 612, List.of(
+                    new Fx.Part(b, 0.8, 1.45, -0.4, 1.1, 0.12, 0.2), new Fx.Part(b, -0.8, 1.45, -0.4, 1.1, 0.12, 0.2),
+                    new Fx.Part(v, 0.9, 1.4, -0.8, 1.1, 0.06, 0.7, 0.2), new Fx.Part(v, -0.9, 1.4, -0.8, 1.1, 0.06, 0.7, 0.2),
+                    new Fx.Part(v, 1.75, 1.6, -0.6, 0.7, 0.06, 0.5), new Fx.Part(v, -1.75, 1.6, -0.6, 0.7, 0.06, 0.5),
+                    new Fx.Part(b, 0, 0.8, -0.8, 0.35, 0.35, 0.9, 0.3), new Fx.Part(b, 0, 0.6, -1.6, 0.25, 0.25, 0.9, 0.1),
+                    new Fx.Part(v, 0, 0.55, -2.2, 0.5, 0.1, 0.5), new Fx.Part(l, 0, 1.1, -0.45, 0.2, 0.2, 0.15)));
+            wings.ride(c, 1, 610);
             flight = Kit.repeat(8, 1, 600, i -> {
                 // Un contrôle immobilisant le fait tomber
                 if (i >= 599 || !Kit.alive(c) || !Kit.hasChampion(c) || cc.isStunned(c.getUniqueId()) || cc.isRooted(c.getUniqueId())) { land(c); return; }
+                if (i % 10 == 0) Fx.trail(c, Material.LIGHT_BLUE_STAINED_GLASS, 10);
                 if (i % 5 == 0) c.addPotionEffect(new PotionEffect(PotionEffectType.LEVITATION, 8, 0, false, false));
                 double ms = s.getFinalMovementSpeed() / 100, speed = q().active() ? 1.7 + 0.5 * ms : 3.4 + ms;
                 double step = Math.min(speed / 20, total - done[0]);
@@ -242,9 +263,21 @@ public final class AurelionSol extends BaseChampion {
             double r = radius(275, 16.93), core = radius(137.5, 8.46), dmg = total(s) / 20, limit = 0.05 + 0.00026 * stardust;
             Map<LivingEntity, Integer> inside = new HashMap<>();
             int[] n = {0};
-            Kit.ring(at, r, Material.BLACK_STAINED_GLASS, 14);
+            Kit.ring(at, r, Material.PURPLE_STAINED_GLASS, 14);
+            Fx.disc(at, r, Material.PURPLE_STAINED_GLASS, 14);
+            // Trou noir : cœur opaque et deux bras d'étoiles qui s'enroulent vers lui
+            List<Fx.Part> hole = new ArrayList<>(List.of(new Fx.Part(Material.BLACK_CONCRETE, 0, 1, 0, 0.9, 0.9, 0.9),
+                    new Fx.Part(Material.BLACK_CONCRETE, 0, 1, 0, 0.9, 0.9, 0.9, 0.785), new Fx.Part(Material.PURPLE_STAINED_GLASS, 0, 1, 0, 1.5, 0.1, 1.5, 0.25)));
+            for (int i = 0; i < 12; i++) {
+                double a = i * 0.45 + (i % 2) * Math.PI, d = r * (0.25 + 0.72 * i / 11);
+                hole.add(new Fx.Part(i % 3 == 0 ? Material.SEA_LANTERN : Material.MAGENTA_STAINED_GLASS, Math.cos(a) * d, 0.3, Math.sin(a) * d, 0.35, 0.2, 0.35));
+            }
+            Fx.Model[] spiral = new Fx.Model[1];
+            Kit.later(14, () -> spiral[0] = Fx.model(at, 0, 1, 101, hole));
+            Kit.later(14, () -> Kit.ring(at, core, Material.MAGENTA_STAINED_GLASS, 100)); // centre qui exécute
             Kit.later(14, () -> Kit.zone(c, at, r, 100, 5, Material.BLACK_STAINED_GLASS, in -> {
-                if (n[0]++ % 4 == 0) Kit.burst(at, Material.PURPLE_STAINED_GLASS, core);
+                n[0]++;
+                spiral[0].pose(50 * n[0] % 360, 0, 1, 5);
                 boolean champion = false;
                 for (var e : in) {
                     inside.put(e, worth(e));
@@ -289,6 +322,7 @@ public final class AurelionSol extends BaseChampion {
             gathered = 0;
             double dmg = dmg(s) * (big ? 1.25 : 1), wave = wave(s), r = big ? radius(388.91, 21.85) : radius(275, 16.93);
             Kit.sound(c, Sound.ENTITY_ENDER_DRAGON_GROWL, 0.8f, big ? 0.6f : 1.2f);
+            fall(at, big ? 2.4 : 1.2, big ? 40 : 25);
             Kit.blast(c, at, r, big ? 40 : 25, Material.ORANGE_STAINED_GLASS, hit -> {
                 Set<UUID> done = new HashSet<>();
                 int dust = 0;
@@ -299,16 +333,38 @@ public final class AurelionSol extends BaseChampion {
                     if (big) Kit.knockup(e, 20); else Kit.stun(e, 20);
                 }
                 if (dust > 0) gain(c, dust);
+                Fx.sphere(at, r * 0.7, Material.YELLOW_STAINED_GLASS, 10);
+                Fx.scatter(at, r, Material.MAGMA_BLOCK, 14);
+                Fx.pillar(at, 1.5, 12, Material.LIGHT_BLUE_STAINED_GLASS, 14);
                 at.getWorld().playSound(at, Sound.ENTITY_GENERIC_EXPLODE, 2f, 0.6f);
                 if (big) shockwave(c, at, r, wave, done);
             });
         }
+        /** Étoile qui tombe du ciel et touche le sol exactement à l'impact. */
+        private void fall(Location at, double size, int ticks) {
+            Material y = Material.SHROOMLIGHT, o = Material.ORANGE_STAINED_GLASS, b = Material.LIGHT_BLUE_STAINED_GLASS;
+            Fx.Model star = Fx.model(at.clone().add(0, 26, 0), 0, size, ticks + 1, List.of(
+                    new Fx.Part(y, 0, 0.6, 0, 1.2, 1.2, 1.2), new Fx.Part(y, 0, 0.6, 0, 1.2, 1.2, 1.2, 0.785),
+                    new Fx.Part(o, 0, 0.6, 0, 1.7, 1.7, 1.7, 0.4), new Fx.Part(y, 1, 0.6, 0, 0.8, 0.25, 0.25), new Fx.Part(y, -1, 0.6, 0, 0.8, 0.25, 0.25),
+                    new Fx.Part(y, 0, 0.6, 1, 0.25, 0.25, 0.8), new Fx.Part(y, 0, 0.6, -1, 0.25, 0.25, 0.8),
+                    new Fx.Part(o, 0, 2.0, 0, 0.9, 1.6, 0.9), new Fx.Part(b, 0, 3.3, 0, 0.5, 1.8, 0.5), new Fx.Part(b, 0, 4.6, 0, 0.25, 1.6, 0.25)));
+            Kit.repeat(0, 1, ticks, i -> {
+                star.move(at.clone().add(0, 26 * (1 - (i + 1) / (double) ticks), 0));
+                if (i % 5 == 0) star.pose((i + 5) * 14 % 360, 0, size, 5);
+            });
+        }
         /** Onde de choc : 50 blocs en 3 s ; dégâts aux champions et monstres épiques seulement. */
         private void shockwave(Player c, Location at, double from, double dmg, Set<UUID> done) {
+            List<Fx.Part> ring = new ArrayList<>(); // rayon 1, agrandi au rayon réel de l'onde
+            for (int k = 0; k < 32; k++)
+                ring.add(new Fx.Part(k % 2 == 0 ? Material.PURPLE_STAINED_GLASS : Material.LIGHT_BLUE_STAINED_GLASS,
+                        Math.cos(k * Math.PI / 16), 0.02, Math.sin(k * Math.PI / 16), 0.12, 0.04, 0.12));
+            Fx.Model front = Fx.model(at, 0, from, 64, ring);
+            Kit.later(1, () -> front.pose(0, 0, from + (50 - from) / 20, 2));
             Kit.repeat(3, 3, 20, i -> {
                 if (!Kit.hasChampion(c)) return;
                 double r = from + (50 - from) * (i + 1) / 20.0;
-                Kit.ring(at, r, Material.PURPLE_STAINED_GLASS, 4);
+                if (i < 19) front.pose(0, 0, from + (50 - from) * (i + 2) / 20.0, 3);
                 for (var e : Kit.enemies(c, at, r)) {
                     if (!done.add(e.getUniqueId())) continue;
                     if (Kit.isChampion(e) || Kit.isEpic(e)) Kit.magic(c, e, dmg);

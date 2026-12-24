@@ -1,5 +1,9 @@
 package fr.lolmc.champion.impl.support;
 
+import java.util.List;
+import java.util.ArrayList;
+import org.bukkit.entity.Display;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
@@ -27,6 +31,22 @@ public final class Nami extends BaseChampion {
     private int blessed = 0;
     private long blessedUntil;
     private double blessDmg, blessSlow;
+    private final List<Display> blessMark = new ArrayList<>(); // trident au-dessus de Nami tant qu'il reste des coups
+
+    /** Vague de 5 blocs de large : pied bleu, crête qui s'enroule vers l'avant, écume. */
+    private static final List<Fx.Part> WAVE = wave();
+    private static List<Fx.Part> wave() {
+        List<Fx.Part> l = new ArrayList<>();
+        for (int k = -2; k <= 2; k++) {
+            double h = 2.6 - 0.35 * Math.abs(k);
+            l.add(new Fx.Part(Material.BLUE_STAINED_GLASS, k, h / 2, -0.3, 1, h, 0.9, 0.12));
+            l.add(new Fx.Part(Material.LIGHT_BLUE_STAINED_GLASS, k, h * 0.45, -0.9, 1, h * 0.85, 0.7, 0.35));
+            l.add(new Fx.Part(Material.LIGHT_BLUE_STAINED_GLASS, k, h + 0.1, 0.2, 1, 0.5, 1.1, 0.5));
+            l.add(new Fx.Part(Material.WHITE_WOOL, k, h - 0.05, 0.75, 0.95, 0.3, 0.35, 0.6));
+        }
+        return l;
+    }
+    private static final List<Fx.Part> BUBBLE = List.of(new Fx.Part(Material.LIGHT_BLUE_STAINED_GLASS, 0, 0, 0, 1, 1, 1), new Fx.Part(Material.WHITE_STAINED_GLASS, 0, 0, 0, 0.8, 0.8, 0.8, 0.78));
 
     public Nami() {
         super("nami", "Nami", ChampionRole.SUPPORT,
@@ -50,15 +70,16 @@ public final class Nami extends BaseChampion {
 
     @Override public void onDamageDealt(Player self, LivingEntity target, double dealt, boolean ability) {
         if (blessed <= 0 || System.currentTimeMillis() > blessedUntil || !Kit.alive(target)) return;
-        blessed--;
+        if (--blessed <= 0) Fx.clear(blessMark);
         bless(self, target, blessDmg, blessSlow);
     }
-    @Override public void onDeath(Player self, Player killer) { blessed = 0; }
+    @Override public void onDeath(Player self, Player killer) { blessed = 0; Fx.clear(blessMark); }
 
     private void bless(Player source, LivingEntity t, double dmg, double slow) {
         Kit.magic(source, t, dmg);
         Kit.slow(t, slow, 20);
-        Kit.impact(t, Material.BLUE_STAINED_GLASS);
+        Fx.cut(t, Material.LIGHT_BLUE_STAINED_GLASS, 1);
+        Fx.scatter(t.getLocation(), 1, Material.BLUE_STAINED_GLASS, 6);
     }
 
     class AA extends BasicAttackAbility {
@@ -77,15 +98,28 @@ public final class Nami extends BaseChampion {
             double dmg = dmg(s);
             Location at = Kit.ground(c, 8.5);
             Kit.blast(c, at, 2, 20, Material.LIGHT_BLUE_STAINED_GLASS, l -> {
+                Fx.explode(at, 2, Material.LIGHT_BLUE_STAINED_GLASS, Material.BLUE_STAINED_GLASS);
                 l.forEach(e -> {
                     Kit.magic(c, e, dmg);
                     if (!Kit.alive(e)) return;
                     Kit.knockup(e, 30);
+                    Fx.shield(e, Material.LIGHT_BLUE_STAINED_GLASS, 30); // enfermé dans la bulle
                     Kit.reveal(c, e, 30);
                 });
                 Kit.allies(c, at, 2.25, true).forEach(a -> surge(a, 1));
                 at.getWorld().playSound(at, Sound.ENTITY_GENERIC_SPLASH, 1f, 0.7f);
             });
+            // La bulle vole en cloche et touche le sol au moment de l'impact
+            Location from = c.getEyeLocation();
+            Vector path = at.toVector().subtract(from.toVector());
+            Fx.Model bubble = Fx.model(from, 0, 0.5, 22, BUBBLE);
+            Kit.later(1, () -> bubble.pose(60, 30, 1.6, 18));
+            Kit.repeat(0, 1, 20, i -> {
+                double p = (i + 1) / 20.0;
+                if (i >= 19) bubble.remove();
+                else bubble.move(from.clone().add(path.clone().multiply(p)).add(0, Math.sin(Math.PI * p) * 3, 0));
+            });
+            Kit.sound(c, Sound.ENTITY_FISHING_BOBBER_THROW, 1f, 0.6f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
             return String.format("Bulle : %.0f dégâts magiques et ennemis suspendus en l'air 1,5 s. Accélère les alliés touchés.", dmg(s));
@@ -109,12 +143,13 @@ public final class Nami extends BaseChampion {
         /** Trois touches au plus, en alternant alliés et ennemis ; chaque rebond change l'efficacité. */
         private void bounce(Player c, Location from, Player to, int n, double dmg, double heal, double step, Set<UUID> hit) {
             hit.add(to.getUniqueId());
-            Kit.homingFrom(c, from, to, n == 0 ? 25 : 15, Material.PRISMARINE_CRYSTALS, () -> {
+            Kit.homingFrom(c, from, to, n == 0 ? 25 : 15, Material.LIGHT_BLUE_STAINED_GLASS, () -> {
                 if (!Kit.hasChampion(c) || !Kit.hasChampion(to)) return;
                 boolean enemy = !to.equals(c) && Kit.isEnemy(c, to);
                 double mult = Math.max(0, 1 + n * step);
-                if (enemy) Kit.magic(c, to, dmg * mult);
-                else { Kit.heal(c, to, heal * mult); surge(to, 1); Kit.impact(to, Material.LIME_STAINED_GLASS); }
+                if (enemy) { Kit.magic(c, to, dmg * mult); Fx.cut(to, Material.BLUE_STAINED_GLASS, 2); Fx.scatter(to.getLocation(), 1.3, Material.LIGHT_BLUE_STAINED_GLASS, 8); }
+                else { Kit.heal(c, to, heal * mult); surge(to, 1); Fx.rise(to, Material.LIGHT_BLUE_STAINED_GLASS, 6); Fx.rise(to, Material.LIME_STAINED_GLASS, 6); }
+                to.getWorld().playSound(to.getLocation(), Sound.ENTITY_GENERIC_SPLASH, 0.6f, 1.5f);
                 if (n >= 2) return;
                 Player next = null; double best = 8;
                 for (Player p : enemy ? Kit.allies(c, to.getLocation(), 8, true) : Kit.enemyChampions(c, to.getLocation(), 8)) {
@@ -142,7 +177,11 @@ public final class Nami extends BaseChampion {
             Player ally = Kit.aimedAllyOrSelf(c, 8.65);
             double dmg = dmg(s), slow = slow(s);
             surge(ally, 1);
-            Kit.ring(ally.getLocation(), 1, Material.BLUE_STAINED_GLASS, 12);
+            Kit.ring(ally.getLocation(), 1.2, Material.BLUE_STAINED_GLASS, 12);
+            Fx.rise(ally, Material.LIGHT_BLUE_STAINED_GLASS, 10);
+            List<Display> mark = ally.equals(c) ? blessMark : new ArrayList<>();
+            Fx.clear(mark);
+            mark.addAll(Fx.itemOn(ally, Material.TRIDENT, 2.8, 0.7, 120));
             Kit.sound(ally, Sound.ITEM_TRIDENT_RIPTIDE_1, 0.7f, 1.4f);
             if (ally.equals(c)) {
                 blessed = 3; blessDmg = dmg; blessSlow = slow;
@@ -161,6 +200,7 @@ public final class Nami extends BaseChampion {
                 next[0] = now + 200;
                 EmpoweredAttack.arm(ally, Math.max(1, until - now), (a, e, normal) -> {
                     if (left[0]-- <= 0) return false;
+                    if (left[0] == 0) Fx.clear(mark);
                     // Réarmer remet à zéro le délai d'attaque : attendre que l'allié puisse frapper de nouveau
                     next[0] = System.currentTimeMillis() + (long) (1000 / Math.max(0.1, Kit.stats(a).getFinalAttackSpeed()));
                     bless(Kit.hasChampion(c) ? c : a, e, dmg, slow);
@@ -186,20 +226,28 @@ public final class Nami extends BaseChampion {
             double dmg = dmg(s);
             Vector dir = Kit.facing(c), side = dir.clone().rotateAroundY(Math.PI / 2);
             Kit.slow(c, 0.95, 10);
+            Fx.wave(c.getLocation(), 2.5, Material.BLUE_STAINED_GLASS, 10); // l'eau se rassemble
+            Fx.rise(c, Material.LIGHT_BLUE_STAINED_GLASS, 10);
             Kit.later(10, () -> {
                 if (!Kit.alive(c)) return;
                 Location pos = c.getLocation();
                 Set<UUID> hit = new HashSet<>();
                 boolean[] stopped = {false};
                 Kit.sound(c, Sound.ITEM_TRIDENT_RIPTIDE_3, 1.5f, 0.6f);
-                Kit.repeat(0, 2, 33, i -> { // 8,5 blocs/s ; la vague passe à travers les murs
-                    if (stopped[0] || !c.isOnline() || !Kit.hasChampion(c)) return;
+                float yaw = pos.clone().setDirection(dir).getYaw();
+                Fx.Model water = Fx.model(pos, yaw, 0.3, 72, WAVE);
+                Kit.later(1, () -> water.pose(yaw, 0, 1, 6));
+                Kit.repeat(0, 1, 66, i -> { // 8,5 blocs/s ; la vague passe à travers les murs
+                    if (stopped[0] || i >= 65 || !c.isOnline() || !Kit.hasChampion(c)) { water.remove(); return; }
                     Location from = pos.clone().add(0, 1, 0);
-                    pos.add(dir.clone().multiply(0.85));
+                    pos.add(dir.clone().multiply(0.425));
                     if (Yasuo.blocksProjectile(c, from, pos.clone().add(0, 1, 0))) { stopped[0] = true; return; }
-                    if (i % 2 == 0) for (double y = 0.2; y < 2.5; y += 1)
-                        Kit.beam(pos.clone().subtract(side.clone().multiply(2.8)).add(0, y, 0), side, 5.4, Material.BLUE_STAINED_GLASS, 5);
-                    double travelled = (i + 1) * 0.85;
+                    water.move(pos);
+                    if (i % 12 == 0) {
+                        Fx.scatter(pos, 2.4, Material.WHITE_STAINED_GLASS, 6);
+                        pos.getWorld().playSound(pos, Sound.ENTITY_GENERIC_SPLASH, 1f, 0.5f);
+                    }
+                    double travelled = (i + 1) * 0.425;
                     Location edge = pos.clone().subtract(side.clone().multiply(2.5));
                     for (var e : Kit.inLine(c, edge, side, 5, 0.6)) {
                         if (!hit.add(e.getUniqueId())) continue;

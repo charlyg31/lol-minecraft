@@ -1,5 +1,10 @@
 package fr.lolmc.champion.impl.support;
 
+import org.bukkit.util.Vector;
+import java.util.List;
+import fr.lolmc.champion.kit.Stealth;
+import fr.lolmc.champion.kit.Fx.Part;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.LolPlugin;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
@@ -31,7 +36,7 @@ public final class Lulu extends BaseChampion {
     // Passif Pix : il suit Lulu, ou la cible de « Pix à la rescousse ! »
     private LivingEntity pixHost;
     private long pixUntil = 0, nextAssist = 0;
-    private int ticks = 0;
+    private Fx.Model pixModel;
     private final Map<UUID, Double> lastHp = new HashMap<>(); // PV des ennemis, pour assister l'allié
 
     public Lulu() {
@@ -63,6 +68,19 @@ public final class Lulu extends BaseChampion {
         pixUntil = System.currentTimeMillis() + duration * 50L;
         lastHp.clear();
     }
+    /** Pix, petite fée aux ailes roses : elle flotte près de son porteur, cachée si celui-ci est invisible. */
+    private void drawPix(Player c) {
+        if (pixModel != null && pixModel.alive() || !Kit.alive(c) || Stealth.is(c)) return;
+        var m = pixModel = Fx.model(pix(c), 0, 0.8, 202, List.of(new Part(Material.PINK_CONCRETE, 0, 0, 0, 0.18, 0.28, 0.16), new Part(Material.PURPLE_CONCRETE, 0, 0.23, 0, 0.24, 0.2, 0.22),
+                new Part(Material.LIME_CONCRETE, 0, 0.38, -0.04, 0.12, 0.16, 0.12), new Part(Material.PINK_STAINED_GLASS, 0.28, 0.12, -0.1, 0.4, 0.45, 0.04), new Part(Material.PINK_STAINED_GLASS, -0.28, 0.12, -0.1, 0.4, 0.45, 0.04)));
+        Kit.repeat(0, 1, 200, i -> {
+            if (!m.alive()) return;
+            LivingEntity h = Kit.alive(c) && Kit.hasChampion(c) && Kit.champ(c) == this ? host(c) : null;
+            if (h == null || h instanceof Player p && Stealth.is(p)) { m.remove(); return; }
+            m.move(pix(c).add(0, 0.12 * Math.sin(i * 0.25), 0));
+            if (i % 3 == 0) m.pose(c.getLocation().getYaw(), 0, i % 6 == 0 ? 0.8 : 0.72, 3); // battement d'ailes
+        });
+    }
     /** Trois éclairs de Pix, l'un après l'autre. */
     private void pixBolts(Player c, LivingEntity t) {
         double dmg = Kit.byLevel(c, 5, 39) + 0.05 * getStats().getFinalAP();
@@ -74,8 +92,8 @@ public final class Lulu extends BaseChampion {
 
     @Override public void onTick(Player self) {
         LivingEntity h = host(self);
+        drawPix(self);
         if (h.equals(self)) return;
-        if (++ticks % 4 == 0) Kit.ring(h.getLocation().add(0, 2, 0), 0.6, Material.PINK_STAINED_GLASS, 20);
         if (!(h instanceof Player ally) || Kit.isEnemy(self, ally)) return;
         // Pix accompagne les coups de l'allié : l'ennemi qu'il vient de blesser reçoit les éclairs
         long now = System.currentTimeMillis();
@@ -87,6 +105,14 @@ public final class Lulu extends BaseChampion {
             nextAssist = now + (long) (1000 / Math.max(0.3, Kit.stats(ally).getFinalAttackSpeed()));
             pixBolts(self, e);
         }
+    }
+
+    /** Change la taille d'un joueur ({@code amount} : 0.4 = +40 %, 0 = taille normale). */
+    private static void scale(Player p, NamespacedKey key, double amount) {
+        var attr = p.getAttribute(Attribute.SCALE);
+        if (attr == null) return;
+        attr.removeModifier(key);
+        if (amount != 0) attr.addTransientModifier(new AttributeModifier(key, amount, AttributeModifier.Operation.ADD_SCALAR));
     }
 
     class AA extends BasicAttackAbility {
@@ -116,11 +142,21 @@ public final class Lulu extends BaseChampion {
             };
             Kit.later(5, () -> {
                 if (!Kit.alive(c)) return;
-                Kit.shot(c, 9.5, 0.6, 14.5, true, Material.AMETHYST_SHARD, onHit, null);
                 Location p = pix(c);
-                Kit.shotFrom(c, p, aim.toVector().subtract(p.toVector()), 9.5, 0.6, 14.5, true, Material.PINK_PETALS, null, onHit, null);
+                lance(c, c.getEyeLocation(), c.getEyeLocation().getDirection(), Material.PURPLE_STAINED_GLASS, onHit);
+                lance(c, p, aim.toVector().subtract(p.toVector()), Material.PINK_STAINED_GLASS, onHit);
                 Kit.sound(c, Sound.BLOCK_AMETHYST_BLOCK_CHIME, 1f, 1.4f);
             });
+        }
+        /** Éclair pailleté : cristal effilé et étincelles, qui avance avec le projectile. */
+        private void lance(Player c, Location from, Vector aim, Material glass, Consumer<LivingEntity> onHit) {
+            Vector dir = aim.lengthSquared() < 1e-6 ? Kit.facing(c) : aim.clone().normalize();
+            double yaw = Math.toDegrees(Math.atan2(-dir.getX(), dir.getZ())), pitch = -Math.toDegrees(Math.asin(dir.getY()));
+            var m = Fx.model(from, yaw, 1, 16, List.of(new Part(Material.AMETHYST_BLOCK, 0, 0, 0, 0.22, 0.22, 1.3), new Part(glass, 0, 0, -0.2, 0.6, 0.6, 1.4),
+                    new Part(Material.WHITE_CONCRETE, 0, 0, 0.75, 0.12, 0.12, 0.35), new Part(glass, 0.35, 0.2, -1.1, 0.2, 0.2, 0.2), new Part(glass, -0.3, -0.2, -1.5, 0.16, 0.16, 0.16)));
+            m.pose(yaw, pitch, 1, 1);
+            Kit.repeat(0, 1, 14, i -> m.move(from.clone().add(dir.clone().multiply(0.725 * (i + 1)))));
+            Kit.shotFrom(c, from, dir, 9.5, 0.6, 14.5, true, null, null, e -> { Kit.impact(e, glass); onHit.accept(e); }, (hits, at) -> m.remove());
         }
         @Override public String getDynamicDescription(ChampionStats s) {
             return String.format("Lulu et Pix tirent chacun un éclair : %.0f dégâts magiques (+50%% si les deux touchent) et ralentissement de 80%% décroissant sur 2 s.", dmg(s));
@@ -128,6 +164,7 @@ public final class Lulu extends BaseChampion {
     }
 
     class W extends BaseAbility {
+        private long critters = 0; // numéro de la dernière métamorphose
         W() {
             super("w_lulu", "Fantaisie", Material.CAKE, AbilitySlot.W, new double[]{18}, 7.15, 0, DamageType.MAGICAL);
             resourceCost = 65;
@@ -146,7 +183,13 @@ public final class Lulu extends BaseChampion {
                     Kit.disarm(enemy, ticks);
                     Kit.slow(enemy, 0.18, ticks); // -60 de vitesse
                     Kit.msg(enemy, "🐿 Métamorphosé !", NamedTextColor.LIGHT_PURPLE);
-                    Kit.burst(enemy.getLocation(), Material.PINK_STAINED_GLASS, 1);
+                    Fx.explode(enemy.getLocation(), 1.2, Material.MAGENTA_STAINED_GLASS, Material.PINK_WOOL);
+                    Fx.ringOn(enemy, 0.7, Material.MAGENTA_STAINED_GLASS, ticks);
+                    // Toute petite créature le temps de la métamorphose
+                    NamespacedKey key = new NamespacedKey(LolPlugin.getInstance(), "lulu_critter");
+                    long id = ++critters;
+                    scale(enemy, key, -0.5);
+                    Kit.later(ticks, () -> { if (id == critters) scale(enemy, key, 0); });
                 });
                 return;
             }
@@ -154,7 +197,8 @@ public final class Lulu extends BaseChampion {
             int ticks = (int) (20 * Kit.at(getLevel(), 3, 3.25, 3.5, 3.75, 4));
             Kit.attackSpeed(a, haste(), ticks);
             Kit.speed(a, boost(s), ticks);
-            Kit.burst(a.getLocation(), Material.LIME_STAINED_GLASS, 1);
+            Fx.rise(a, Material.LIME_STAINED_GLASS, 10);
+            Fx.ringOn(a, 0.8, Material.LIME_STAINED_GLASS, ticks);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
             return String.format("Champion ennemi : métamorphosé %.1f s, sans attaque ni sort. Allié ou soi : +%.1f%% de vitesse d'attaque et +%.0f%% de vitesse de déplacement.",
@@ -177,13 +221,16 @@ public final class Lulu extends BaseChampion {
                 attachPix(e, 80);
                 Kit.magic(c, e, power(s));
                 Kit.reveal(c, e, 80);
+                Fx.cut(e, Material.PINK_CONCRETE, 2);
                 Kit.impact(e, Material.PINK_STAINED_GLASS);
+                Fx.ringOn(e, 0.8, Material.PINK_STAINED_GLASS, 80); // Pix la surveille
                 return;
             }
             Player a = ally != null ? ally : c;
             attachPix(a, 125);
             Kit.shield(c, a, power(s), 50);
-            Kit.ring(a.getLocation(), 1, Material.PINK_STAINED_GLASS, 15);
+            Fx.shield(a, Material.PINK_STAINED_GLASS, 50);
+            Fx.rise(a, Material.PINK_CONCRETE, 8);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
             return String.format("Allié ou soi : bouclier de %.0f (2,5 s) et Pix l'accompagne 6,25 s. Ennemi : %.0f dégâts magiques, révélé 4 s.", power(s), power(s));
@@ -203,26 +250,34 @@ public final class Lulu extends BaseChampion {
             Player a = Kit.aimedAllyOrSelf(c, 9.65);
             double hp = hp(s), slow = slow();
             for (var e : Kit.enemies(c, a.getLocation(), 4)) {
-                Kit.knockback(e, a.getLocation(), 2.75, 6);
+                Kit.knockback(e, a.getLocation(), 2.75, 2.75); // repoussés pendant la seconde en l'air
                 Kit.knockup(e, 20);
             }
-            Kit.burst(a.getLocation(), Material.PINK_STAINED_GLASS, 4);
+            Fx.explode(a.getLocation(), 4, Material.MAGENTA_STAINED_GLASS, Material.LIME_CONCRETE);
+            Fx.ringOn(a, 4, Material.MAGENTA_STAINED_GLASS, 140); // zone de ralentissement, collée à la cible
+            mushrooms(a.getLocation());
             Kit.sound(a, Sound.ENTITY_PUFFER_FISH_BLOW_UP, 1f, 0.5f);
             var system = Kit.champ(a).getHPSystem();
             NamespacedKey key = new NamespacedKey(LolPlugin.getInstance(), "lulu_growth");
-            Kit.buff(140, () -> { system.addBonusHP(hp); scale(a, key, true); }, () -> { system.addBonusHP(-hp); scale(a, key, false); });
-            Kit.repeat(0, 5, 28, i -> {
+            Kit.buff(140, () -> { system.addBonusHP(hp); scale(a, key, 0.40); }, () -> { system.addBonusHP(-hp); scale(a, key, 0); });
+            Kit.repeat(0, 5, 28, i -> { // le ralentissement persiste 0,25 s après la fin
                 if (!Kit.alive(a) || !Kit.hasChampion(c)) return;
-                if (i % 2 == 0) Kit.ring(a.getLocation(), 4, Material.PINK_STAINED_GLASS, 12);
                 for (var e : Kit.enemies(c, a.getLocation(), 4)) Kit.slow(e, slow, 10);
             });
         }
-        /** Taille +40 % pendant l'effet. */
-        private void scale(Player p, NamespacedKey key, boolean on) {
-            var attr = p.getAttribute(Attribute.SCALE);
-            if (attr == null) return;
-            attr.removeModifier(key);
-            if (on) attr.addTransientModifier(new AttributeModifier(key, 0.40, AttributeModifier.Operation.ADD_SCALAR));
+        /** Couronne de champignons géants qui poussent d'un coup puis se rétractent. */
+        private void mushrooms(Location at) {
+            List<Part> l = new java.util.ArrayList<>();
+            for (int k = 0; k < 6; k++) {
+                double x = 2.6 * Math.cos(k * Math.PI / 3), z = 2.6 * Math.sin(k * Math.PI / 3), h = k % 2 == 0 ? 1.6 : 1.1;
+                l.add(new Part(Material.MUSHROOM_STEM, x, h / 2, z, 0.3, h, 0.3));
+                l.add(new Part(k % 2 == 0 ? Material.MAGENTA_WOOL : Material.LIME_WOOL, x, h, z, 1.1, 0.3, 1.1));
+                l.add(new Part(k % 2 == 0 ? Material.PINK_WOOL : Material.YELLOW_WOOL, x, h + 0.25, z, 0.6, 0.22, 0.6));
+            }
+            var m = Fx.model(at, 0, 0.05, 36, l);
+            Kit.later(1, () -> m.pose(40, 0, 1.15, 5));
+            Kit.later(6, () -> m.pose(40, 0, 1, 3));
+            Kit.later(28, () -> m.pose(40, 0, 0.02, 7));
         }
         @Override public String getDynamicDescription(ChampionStats s) {
             return String.format("Agrandit un allié (ou soi) 7 s : +%.0f PV, projette les ennemis proches 1 s et les ralentit de %.0f%% autour de lui.", hp(s), slow() * 100);

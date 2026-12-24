@@ -5,8 +5,11 @@ import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
 import fr.lolmc.champion.base.EmpoweredAttack;
+import fr.lolmc.champion.kit.Fx.Part;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
 import fr.lolmc.champion.kit.Stacks;
+import fr.lolmc.champion.kit.Stealth;
 import fr.lolmc.game.GameStructure;
 import fr.lolmc.game.StructureTargeting;
 import fr.lolmc.game.TurretManager;
@@ -20,11 +23,16 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.Sound;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeModifier;
+import org.bukkit.entity.Display;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
+import org.bukkit.util.Vector;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
@@ -39,6 +47,34 @@ public final class Volibear extends BaseChampion {
     private final Stacks wounds = new Stacks(1, 8000); // Folie mutilatrice
     private double rHP = 0;                        // Tempête incarnée : PV bonus en cours
     private int rSerial = 0;
+    private List<Display> pounce = new ArrayList<>();                   // Coup fulgurant prêt
+    private final Map<UUID, List<Display>> woundMarks = new HashMap<>();
+    private Fx.Model storm;                                             // cristaux de foudre dans le dos (R)
+    private long clawsShownAt = 0;
+
+    private static final List<Part> UPPER_JAW = List.of(
+            new Part(Material.WHITE_CONCRETE, 0, 0.4, 0.8, 1.5, 0.45, 1.8), new Part(Material.BLACK_CONCRETE, 0, 0.5, 1.75, 0.4, 0.25, 0.15),
+            new Part(Material.LIGHT_BLUE_CONCRETE, 0.45, 0.7, 0.9, 0.22, 0.14, 0.3), new Part(Material.LIGHT_BLUE_CONCRETE, -0.45, 0.7, 0.9, 0.22, 0.14, 0.3),
+            new Part(Material.BONE_BLOCK, 0.55, 0.05, 1.5, 0.2, 0.4, 0.2), new Part(Material.BONE_BLOCK, 0.2, 0.08, 1.6, 0.16, 0.3, 0.16),
+            new Part(Material.BONE_BLOCK, -0.2, 0.08, 1.6, 0.16, 0.3, 0.16), new Part(Material.BONE_BLOCK, -0.55, 0.05, 1.5, 0.2, 0.4, 0.2));
+    private static final List<Part> LOWER_JAW = List.of(
+            new Part(Material.WHITE_CONCRETE, 0, -0.45, 0.8, 1.3, 0.3, 1.6), new Part(Material.RED_CONCRETE, 0, -0.28, 0.8, 0.9, 0.08, 1.4),
+            new Part(Material.BONE_BLOCK, 0.4, -0.15, 1.4, 0.18, 0.35, 0.18), new Part(Material.BONE_BLOCK, -0.4, -0.15, 1.4, 0.18, 0.35, 0.18));
+    private static final List<Part> SPIKES = List.of(
+            new Part(Material.BLUE_ICE, 0, 2.2, -0.35, 0.2, 0.9, 0.2, -0.5), new Part(Material.BLUE_ICE, 0.4, 1.9, -0.4, 0.2, 0.9, 0.2, -0.7),
+            new Part(Material.BLUE_ICE, -0.4, 1.9, -0.4, 0.2, 0.9, 0.2, -0.7), new Part(Material.BLUE_ICE, 0, 1.4, -0.55, 0.2, 0.9, 0.2, -1),
+            new Part(Material.SEA_LANTERN, 0.6, 1.5, -0.2, 0.25, 0.25, 0.25), new Part(Material.SEA_LANTERN, -0.6, 1.5, -0.2, 0.25, 0.25, 0.25),
+            new Part(Material.LIGHT_BLUE_STAINED_GLASS, 0.75, 0.8, 0.3, 0.3, 0.3, 0.7), new Part(Material.LIGHT_BLUE_STAINED_GLASS, -0.75, 0.8, 0.3, 0.3, 0.3, 0.7));
+    /** Orientation Minecraft (degrés) d'une direction. */
+    private static double yaw(Vector d) { return Math.toDegrees(Math.atan2(-d.getX(), d.getZ())); }
+    /** Mâchoires d'ours qui claquent sur la cible. */
+    private static void bite(LivingEntity t, Vector dir) {
+        Location at = t.getLocation().add(0, 1.1, 0).subtract(dir.clone().multiply(1));
+        double yaw = yaw(dir);
+        Fx.Model up = Fx.model(at, yaw, 0.9, 13, UPPER_JAW), down = Fx.model(at, yaw, 0.9, 13, LOWER_JAW);
+        up.pose(yaw, -45, 0.9, 1); down.pose(yaw, 45, 0.9, 1);
+        Kit.later(3, () -> { up.pose(yaw, 5, 0.9, 2); down.pose(yaw, -5, 0.9, 2); });
+    }
 
     public Volibear() {
         super("volibear", "Volibear", ChampionRole.TOP,
@@ -67,11 +103,17 @@ public final class Volibear extends BaseChampion {
 
     @Override public void onTick(Player self) {
         updateSpeed();
+        if (stacks == 5 && System.currentTimeMillis() - clawsShownAt >= 950 && Kit.alive(self) && !Stealth.is(self)) { // griffes chargées
+            clawsShownAt = System.currentTimeMillis();
+            Fx.orbit(self, Material.LIGHT_BLUE_STAINED_GLASS, 2, 0.9, 20);
+        }
+        if (storm != null && Stealth.is(self)) { storm.remove(); storm = null; }
         boolean q = System.currentTimeMillis() < qUntil;
         setAutoAttackRange(2.8 + (q ? 0.25 : 0) + (rHP > 0 ? 0.5 : 0));
-        if (!q) return;
+        if (!q) { Fx.clear(pounce); return; }
         if (Kit.immobilized(self)) { // immobilisé : effet perdu, sort de nouveau prêt
             qUntil = 0;
+            Fx.clear(pounce);
             EmpoweredAttack.clear(self.getUniqueId());
             getAbility(1).resetCooldown(self);
             return;
@@ -85,13 +127,14 @@ public final class Volibear extends BaseChampion {
     private static NamespacedKey sizeKey() { return new NamespacedKey(LolPlugin.getInstance(), "volibear_r"); }
     private void endR(Player c) {
         rSerial++;
+        if (storm != null) { storm.remove(); storm = null; }
         if (rHP <= 0) return;
         getStats().addBonusHP(-rHP);
         rHP = 0;
         var size = c.getAttribute(Attribute.SCALE);
         if (size != null) size.removeModifier(sizeKey());
     }
-    @Override public void onDeath(Player self, Player killer) { endR(self); qUntil = 0; stacks = 0; updateSpeed(); }
+    @Override public void onDeath(Player self, Player killer) { endR(self); Fx.clear(pounce); qUntil = 0; stacks = 0; updateSpeed(); }
 
     class AA extends BasicAttackAbility {
         AA() { super("volibear", Material.LIGHTNING_ROD, 2.8, DamageType.PHYSICAL); }
@@ -114,10 +157,12 @@ public final class Volibear extends BaseChampion {
                 if (next == null) break;
                 hit.add(next.getUniqueId());
                 at = next.getLocation();
-                Kit.impact(next, Material.LIGHT_BLUE_STAINED_GLASS);
+                Fx.link(from, next, Material.LIGHT_BLUE_STAINED_GLASS, 0.18, 7);
+                Fx.cut(next, Material.SEA_LANTERN, 1);
+                from = next;
                 Kit.magic(c, next, claw);
             }
-            Kit.impact(from, Material.LIGHT_BLUE_STAINED_GLASS);
+            Fx.cut(t, Material.SEA_LANTERN, 3);
         }
     }
 
@@ -130,11 +175,16 @@ public final class Volibear extends BaseChampion {
         private double dmg(ChampionStats s) { return Kit.at(getLevel(), 10, 20, 30, 40, 50) + 1.60 * s.getBonusAD(); }
         @Override public void cast(Player c, ChampionStats s, Player t) {
             qUntil = System.currentTimeMillis() + 4000;
+            Fx.clear(pounce);
+            pounce = Fx.itemOn(c, Material.LIGHTNING_ROD, 2.7, 0.8, 80);
+            Fx.trail(c, Material.LIGHT_BLUE_STAINED_GLASS, 20);
             EmpoweredAttack.arm(c, 4000, (a, e, normal) -> {
                 qUntil = 0;
+                Fx.clear(pounce);
                 Kit.phys(a, e, dmg(s));
                 Kit.stun(e, 20);
-                Kit.impact(e, Material.YELLOW_STAINED_GLASS);
+                Fx.bolt(e.getLocation(), Material.LIGHT_BLUE_STAINED_GLASS);
+                Fx.cut(e, Material.WHITE_CONCRETE, 2);
                 Kit.sound(a, Sound.ENTITY_LIGHTNING_BOLT_IMPACT, 0.7f, 1.2f);
                 return false;
             });
@@ -162,8 +212,12 @@ public final class Volibear extends BaseChampion {
             if (wounded) {
                 double heal = Kit.at(getLevel(), 20, 35, 50, 65, 80) + Kit.at(getLevel(), 0.08, 0.11, 0.14, 0.17, 0.20) * Kit.missingHp(c);
                 Kit.heal(c, c, Kit.isMinion(e) ? heal / 2 : heal);
-                Kit.impact(e, Material.REDSTONE_BLOCK);
-            }
+                bite(e, Kit.toward(c.getLocation(), e.getLocation()));
+                Fx.rise(c, Material.RED_STAINED_GLASS, 8);
+            } else Fx.cut(e, Material.WHITE_CONCRETE, 4);
+            List<Display> old = woundMarks.remove(e.getUniqueId());
+            if (old != null) Fx.clear(old);
+            if (Kit.alive(e)) woundMarks.put(e.getUniqueId(), Fx.itemOn(e, Material.REDSTONE, 2.6, 0.6, 160)); // blessure
             wounds.add(e);
             if (Kit.alive(e)) Kit.onHitEffects(c, e); else addStack();
             Kit.sound(c, Sound.ENTITY_POLAR_BEAR_WARNING, 1f, 0.8f);
@@ -188,14 +242,18 @@ public final class Volibear extends BaseChampion {
             Location at = Kit.ground(c, 12);
             Kit.blast(c, at, 3.25, 40, Material.LIGHT_BLUE_STAINED_GLASS, hit -> {
                 at.getWorld().strikeLightningEffect(at);
+                Fx.pillar(at, 1.2, 11, Material.LIGHT_BLUE_STAINED_GLASS, 14);
+                Fx.bolt(at, Material.SEA_LANTERN);
                 for (LivingEntity e : hit) {
                     double v = dmg + pct * Kit.maxHp(e);
                     Kit.magic(c, e, Kit.isChampion(e) ? v : Math.min(v, cap));
                     Kit.slow(e, 0.40, 40);
                     addStack();
                 }
-                if (Kit.alive(c) && c.getWorld().equals(at.getWorld()) && Kit.flatDistance(c.getLocation(), at) <= 3.55)
+                if (Kit.alive(c) && c.getWorld().equals(at.getWorld()) && Kit.flatDistance(c.getLocation(), at) <= 3.55) {
+                    Fx.shield(c, Material.LIGHT_BLUE_STAINED_GLASS, 60);
                     Kit.shield(c, c, 0.14 * s.getFinalMaxHP() + 0.75 * s.getFinalAP(), 60);
+                }
             });
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -228,6 +286,8 @@ public final class Volibear extends BaseChampion {
             }
             Kit.later(240, () -> { if (rSerial == id) endR(c); });
             Kit.ring(at, 3, Material.LIGHT_BLUE_STAINED_GLASS, 20);
+            Fx.disc(at, 3, Material.LIGHT_BLUE_STAINED_GLASS, 20);
+            Fx.trail(c, Material.BLUE_STAINED_GLASS, 20);
             Kit.ring(at, 5, Material.BLUE_STAINED_GLASS, 20);
             Kit.dash(c, at, Math.max(1, Kit.flatDistance(c.getLocation(), at)), null); // toujours 1 s
             Kit.ccImmune(c, 20); // inarrêtable en l'air
@@ -239,7 +299,17 @@ public final class Volibear extends BaseChampion {
                     Kit.slowDecaying(e, 0.50, 20);
                     if (Kit.flatDistance(e.getLocation(), at) <= 3.5) { Kit.phys(c, e, dmg); addStack(); }
                 }
-                Kit.burst(at, Material.LIGHT_BLUE_STAINED_GLASS, 3);
+                Fx.wave(at, 5, Material.LIGHT_BLUE_STAINED_GLASS, 10);
+                Fx.scatter(at, 3, Material.BLUE_ICE, 12);
+                for (int i = 0; i < 4; i++) {
+                    Vector v = new Vector(1, 0, 0).rotateAroundY(Math.PI * (0.25 + 0.5 * i));
+                    Fx.crack(at, v, 4, Material.SEA_LANTERN, 12);
+                    if (i % 2 == 0) Fx.bolt(at.clone().add(v.multiply(2.5)), Material.LIGHT_BLUE_STAINED_GLASS);
+                }
+                if (rSerial == id) {
+                    storm = Fx.model(c.getLocation(), c.getLocation().getYaw(), 1.35, 221, SPIKES);
+                    storm.ride(c, 1.35, 220);
+                }
                 at.getWorld().strikeLightningEffect(at);
                 hitTurrets(c, s, at, dmg);
             });

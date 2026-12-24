@@ -1,5 +1,7 @@
 package fr.lolmc.champion.impl.adc;
 
+import java.util.ArrayList;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
@@ -31,6 +33,33 @@ public final class Zeri extends BaseChampion {
     private long overUntil = 0, hyperUntil = 0, lightningUntil = 0;
     private int hyper = 0;
     private double overAS = 0, overMS = 1;
+    private int beat = 0; // rythme des étincelles de surcharge
+
+    /** Salve : plusieurs balles électriques à la file, légèrement décalées. */
+    private static List<Fx.Part> volley(int rounds, Material a, Material b) {
+        List<Fx.Part> l = new ArrayList<>();
+        for (int i = 0; i < rounds; i++) l.add(new Fx.Part(i % 2 == 0 ? a : b, 0.14 * Math.sin(i * 2.4), 0.14 * Math.cos(i * 2.4), 0.5 - i * 0.42, 0.13, 0.13, 0.36));
+        return l;
+    }
+    private static final List<Fx.Part> VOLLEY = volley(7, Material.LIGHT_BLUE_CONCRETE, Material.WHITE_CONCRETE), OVER = volley(3, Material.YELLOW_CONCRETE, Material.WHITE_CONCRETE),
+            LIGHTNING = volley(7, Material.YELLOW_CONCRETE, Material.LIGHT_BLUE_CONCRETE);
+    private static final List<Fx.Part> PULSE = List.of(new Fx.Part(Material.WHITE_CONCRETE, 0, 0, 0, 0.3, 0.3, 1.4), new Fx.Part(Material.LIGHT_BLUE_STAINED_GLASS, 0, 0, 0, 0.6, 0.6, 1.1, 0.4),
+            new Fx.Part(Material.LIGHT_BLUE_STAINED_GLASS, 0, 0, -0.9, 0.35, 0.35, 1.2), new Fx.Part(Material.YELLOW_CONCRETE, 0, 0, 0.8, 0.16, 0.16, 0.5));
+
+    /** Modèle qui vole en ligne droite avec son projectile, jusqu'à la portée ou jusqu'à {@code done[0]}. */
+    private static void fly(Location from, Vector dir, double speed, double range, boolean[] done, List<Fx.Part> parts) {
+        if (dir.lengthSquared() < 1e-9) return;
+        Vector d = dir.clone().normalize();
+        Location at = from.clone().setDirection(d);
+        double step = speed / 20;
+        int n = (int) Math.ceil(range / step);
+        Fx.Model m = Fx.model(from, at.getYaw(), 1, n + 5, parts);
+        m.pose(at.getYaw(), at.getPitch(), 1, 1);
+        Kit.repeat(0, 1, n + 1, i -> {
+            if (done[0] || i >= n) { m.remove(); return; }
+            m.move(from.clone().add(d.clone().multiply(Math.min(range, (i + 1) * step))));
+        });
+    }
 
     public Zeri() {
         super("zeri", "Zeri", ChampionRole.ADC,
@@ -51,6 +80,7 @@ public final class Zeri extends BaseChampion {
     private void addCharge(Player self, double v) {
         boolean was = charge >= 100;
         charge = Math.min(100, charge + v);
+        if (!was && charge >= 100) Fx.rise(self, Material.YELLOW_STAINED_GLASS, 6);
         if (!was && charge >= 100) Kit.msg(self, "⚡ Attaque chargée prête !", NamedTextColor.YELLOW);
     }
 
@@ -73,6 +103,7 @@ public final class Zeri extends BaseChampion {
             if (d < 12 && d > 0.01) addCharge(self, d / 0.4); // 1 charge toutes les 40 unités
         }
         lastAt = at;
+        if (overcharged() && beat++ % 4 == 0) Fx.rise(self, Material.YELLOW_STAINED_GLASS, 5); // surcharge en cours
         sync();
     }
     @Override public void onDeath(Player self, Player killer) {
@@ -100,14 +131,16 @@ public final class Zeri extends BaseChampion {
                 charge = 0;
                 double hp = Kit.byLevel(c, 0.01, 0.11) * Kit.maxHp(t);
                 Kit.magic(c, t, Kit.byLevel(c, 75, 160) + 1.10 * ap + (Kit.isMonster(t) ? Math.min(300, hp) : hp));
-                Kit.burst(t.getLocation(), Material.YELLOW_STAINED_GLASS, 1);
+                Fx.link(c, t, Material.YELLOW_CONCRETE, 0.18, 6);
+                Fx.bolt(t.getLocation(), Material.YELLOW_STAINED_GLASS);
                 Kit.sound(c, Sound.ENTITY_LIGHTNING_BOLT_IMPACT, 0.7f, 1.7f);
                 Zeri.this.getAbility(3).reduceCooldown(c, 0.5);
                 overHit(t);
                 return;
             }
+            Fx.link(c, t, Material.LIGHT_BLUE_STAINED_GLASS, 0.08, 4);
             Kit.magic(c, t, Kit.byLevel(c, 10, 25) + 0.03 * ap);
-            if (Kit.alive(t) && !Kit.isEpic(t) && Kit.hp(t) < Kit.byLevel(c, 70, 160) + 0.20 * ap) Kit.pure(c, t, Kit.hp(t) + 1);
+            if (Kit.alive(t) && !Kit.isEpic(t) && Kit.hp(t) < Kit.byLevel(c, 70, 160) + 0.20 * ap) { Fx.cut(t, Material.WHITE_CONCRETE, 2); Kit.pure(c, t, Kit.hp(t) + 1); }
         }
         @Override public String getDynamicDescription(ChampionStats s) {
             return "Décharge magique qui achève les cibles très affaiblies. Batterie pleine (se déplacer, Rafale) : gros dégâts magiques selon les PV max.";
@@ -135,8 +168,11 @@ public final class Zeri extends BaseChampion {
             double bolt = Kit.at(er, 22, 24, 26, 28, 30) + 0.20 * s.getFinalAP();
             double next = Kit.at(er, 0.80, 0.85, 0.90, 0.95, 1.0);
             int[] n = {0};
-            Kit.shot(c, 7.5, 0.4, over ? 34 : 26, lightning, lightning ? Material.YELLOW_STAINED_GLASS : Material.LIGHT_BLUE_STAINED_GLASS, e -> {
+            boolean[] done = {false};
+            fly(c.getEyeLocation(), c.getEyeLocation().getDirection(), over ? 34 : 26, 7.5, done, lightning ? LIGHTNING : over ? OVER : VOLLEY);
+            Kit.shot(c, 7.5, 0.4, over ? 34 : 26, lightning, null, e -> {
                 boolean first = n[0]++ == 0;
+                Fx.scatter(e.getLocation().add(0, 0.9, 0), 0.8, lightning || crit ? Material.YELLOW_CONCRETE : Material.LIGHT_BLUE_CONCRETE, 4);
                 Kit.phys(c, e, dmg);
                 if (lightning && Kit.alive(e)) Kit.magic(c, e, first ? bolt : bolt * next);
                 overHit(e);
@@ -145,7 +181,7 @@ public final class Zeri extends BaseChampion {
                 BaseAbility dash = Zeri.this.getAbility(3);
                 dash.reduceCooldown(c, crit ? 1.5 : 0.5);
                 if (over) chain(c, e, 0.40 * s.getFinalAD() * (crit ? 1.40 : 1));
-            }, null);
+            }, (l, at) -> done[0] = true);
             addCharge(c, 10);
             Kit.sound(c, Sound.ENTITY_FIREWORK_ROCKET_BLAST_FAR, 0.8f, crit ? 1.3f : 1.8f);
         }
@@ -155,7 +191,7 @@ public final class Zeri extends BaseChampion {
             near.sort(java.util.Comparator.comparingDouble(e -> e.getLocation().distance(from.getLocation())));
             for (int i = 0; i < Math.min(4, near.size()); i++) {
                 Kit.phys(c, near.get(i), dmg);
-                Kit.impact(near.get(i), Material.YELLOW_STAINED_GLASS);
+                Fx.link(from, near.get(i), Material.YELLOW_CONCRETE, 0.12, 6); // arc électrique
             }
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -174,14 +210,21 @@ public final class Zeri extends BaseChampion {
         @Override public void cast(Player c, ChampionStats s, Player t) {
             double dmg = dmg(s), slow = Kit.at(getLevel(), 0.30, 0.35, 0.40, 0.45, 0.50);
             int cast = (int) Math.round(Math.max(6, 11 - 5 * s.getBonusAttackSpeedRatio()));
+            Vector dir = Kit.facing(c); // fixée au lancer, à l'horizontale : le sol ne compte pas comme un mur
+            Kit.slow(c, 0.95, cast);
+            Fx.beam(c.getEyeLocation().subtract(0, 0.4, 0), dir, 12, 0.14, Material.LIGHT_BLUE_STAINED_GLASS, null, cast + 1);
+            Kit.sound(c, Sound.BLOCK_BEACON_POWER_SELECT, 0.8f, 2f);
             Kit.later(cast, () -> {
                 if (!Kit.alive(c)) return;
-                Vector dir = Kit.facing(c); // à l'horizontale : le sol ne compte pas comme un mur
-                Kit.shotFrom(c, c.getEyeLocation().subtract(0, 0.4, 0), dir, 12, 0.4, 25, false, Material.LIGHT_BLUE_STAINED_GLASS, null,
+                boolean[] done = {false};
+                fly(c.getEyeLocation().subtract(0, 0.4, 0), dir, 25, 12, done, PULSE);
+                Kit.shotFrom(c, c.getEyeLocation().subtract(0, 0.4, 0), dir, 12, 0.4, 25, false, null, null,
                         e -> { zap(c, e, dmg, slow); overHit(e); }, (hits, at) -> {
+                    done[0] = true;
                     if (!hits.isEmpty() || !at.clone().add(dir.clone().multiply(0.6)).getBlock().getType().isSolid()) return;
                     // Mur touché : laser de zone qui le traverse après 0,85 s
-                    Kit.beam(at, dir, 15.5, Material.WHITE_STAINED_GLASS, 17);
+                    Fx.beam(at, dir, 15.5, 0.35, Material.WHITE_STAINED_GLASS, null, 17); // annonce
+                    Fx.sphere(at, 0.8, Material.LIGHT_BLUE_STAINED_GLASS, 17);
                     Kit.reveal(c, at.clone().add(dir.clone().multiply(7)), 8, 35);
                     Kit.later(17, () -> {
                         if (!c.isOnline() || !Kit.hasChampion(c)) return;
@@ -189,14 +232,14 @@ public final class Zeri extends BaseChampion {
                             zap(c, e, Kit.isChampion(e) || Kit.isMonster(e) ? dmg * 1.5 : dmg, slow);
                             overHit(e);
                         }
-                        Kit.beam(at, dir, 15.5, Material.YELLOW_STAINED_GLASS, 8);
+                        Fx.beam(at, dir, 15.5, 2, Material.WHITE_CONCRETE, Material.LIGHT_BLUE_STAINED_GLASS, 12);
                         c.getWorld().playSound(at, Sound.ENTITY_LIGHTNING_BOLT_IMPACT, 1f, 1.2f);
                     });
                 });
                 Kit.sound(c, Sound.ENTITY_GUARDIAN_ATTACK, 1f, 1.8f);
             });
         }
-        private void zap(Player c, LivingEntity e, double dmg, double slow) { Kit.phys(c, e, dmg); Kit.slow(e, slow, 40); }
+        private void zap(Player c, LivingEntity e, double dmg, double slow) { Fx.cut(e, Material.LIGHT_BLUE_CONCRETE, 2); Kit.phys(c, e, dmg); Kit.slow(e, slow, 40); }
         @Override public String getDynamicDescription(ChampionStats s) {
             return String.format("Impulsion : %.0f dégâts physiques et ralentissement de %.0f%% (2 s). Contre un mur, devient un long laser de zone (%.0f aux champions et monstres).",
                     dmg(s), 100 * Kit.at(getLevel(), 0.30, 0.35, 0.40, 0.45, 0.50), 1.5 * dmg(s));
@@ -211,9 +254,12 @@ public final class Zeri extends BaseChampion {
         }
         @Override public void cast(Player c, ChampionStats s, Player t) {
             lightningUntil = System.currentTimeMillis() + 5000;
+            Fx.scatter(c.getLocation(), 1.4, Material.YELLOW_STAINED_GLASS, 8);
+            Fx.trail(c, Material.YELLOW_STAINED_GLASS, 7);
+            Fx.orbit(c, Material.YELLOW_STAINED_GLASS, 3, 0.95, 100); // balles de foudre prêtes pendant 5 s
             Location over = overWall(c);
             if (over != null) {
-                Kit.beam(c.getLocation().add(0, 1, 0), Kit.facing(c), Kit.flatDistance(c.getLocation(), over), Material.YELLOW_STAINED_GLASS, 8);
+                Fx.beam(c.getLocation().add(0, 1, 0), Kit.facing(c), Kit.flatDistance(c.getLocation(), over), 0.5, Material.YELLOW_CONCRETE, Material.LIGHT_BLUE_STAINED_GLASS, 9);
                 Kit.blinkTo(c, over);
             } else Kit.dashForward(c, 3, 6 + s.getFinalMovementSpeed() / 100, null);
             Kit.sound(c, Sound.ENTITY_LIGHTNING_BOLT_IMPACT, 0.7f, 2f);
@@ -247,21 +293,40 @@ public final class Zeri extends BaseChampion {
         private double dmg(ChampionStats s) { return Kit.at(getLevel(), 150, 250, 350) + 0.60 * s.getBonusAD() + 1.10 * s.getFinalAP(); }
         @Override public void cast(Player c, ChampionStats s, Player t) {
             double dmg = dmg(s);
+            Fx.sphere(c.getLocation().add(0, 1, 0), 1.3, Material.YELLOW_STAINED_GLASS, 9);
             Kit.later(5, () -> {
                 if (!Kit.alive(c)) return;
                 boolean champ = false;
                 for (var e : Kit.enemies(c, c.getLocation(), 8.25)) {
                     champ |= Kit.isChampion(e);
                     Kit.magic(c, e, dmg);
-                    Kit.impact(e, Material.YELLOW_STAINED_GLASS);
+                    if (Kit.isChampion(e)) Fx.link(c, e, Material.WHITE_CONCRETE, 0.16, 9);
+                    else Kit.impact(e, Material.YELLOW_STAINED_GLASS);
                 }
-                Kit.ring(c.getLocation(), 8.25, Material.YELLOW_STAINED_GLASS, 12);
+                nova(c.getLocation());
                 Kit.sound(c, Sound.ENTITY_LIGHTNING_BOLT_THUNDER, 0.8f, 1.6f);
                 if (!champ) return;
                 overUntil = System.currentTimeMillis() + 5000;
                 sync();
                 Kit.msg(c, "⚡ Surcharge !", NamedTextColor.YELLOW);
             });
+        }
+        /** Onde jusqu'au bord de la zone et huit éclairs brisés qui rampent du centre vers l'extérieur. */
+        private void nova(Location at) {
+            Fx.wave(at, 8.25, Material.YELLOW_STAINED_GLASS, 12);
+            for (int i = 0; i < 8; i++) {
+                double a = Math.PI * i / 4;
+                Location p = at.clone().add(0, 0.5, 0);
+                for (int k = 0; k < 3; k++) { // trois tronçons en zigzag
+                    double b = a + (k == 1 ? -0.5 : 0.35);
+                    Vector v = new Vector(Math.cos(b), 0, Math.sin(b));
+                    Location from = p.clone();
+                    Material m = i % 2 == 0 ? Material.WHITE_CONCRETE : Material.LIGHT_BLUE_CONCRETE;
+                    Kit.later(1 + k * 2, () -> Fx.beam(from, v, 2.9, 0.4, m, null, 9));
+                    p.add(v.clone().multiply(2.9));
+                }
+            }
+            Fx.bolt(at, Material.YELLOW_CONCRETE);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
             return String.format("Décharge autour de Zeri : %.0f dégâts magiques. Si un champion est touché, surcharge de 5 s (prolongée par les coups) : vitesse, vitesse d'attaque et Rafale qui rebondit sur 4 ennemis.", dmg(s));

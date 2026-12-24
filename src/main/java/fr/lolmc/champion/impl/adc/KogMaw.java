@@ -4,6 +4,7 @@ import fr.lolmc.LolPlugin;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
 import fr.lolmc.stats.ChampionStats;
 import fr.lolmc.stats.ResourceSystem;
@@ -14,7 +15,11 @@ import org.bukkit.Sound;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitTask;
+import org.bukkit.entity.Display;
 import org.bukkit.util.Vector;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /** Kog'Maw, valeurs du wiki LoL. */
 public final class KogMaw extends BaseChampion {
@@ -22,6 +27,7 @@ public final class KogMaw extends BaseChampion {
     private boolean dying = false;      // Surprise d'Icathia en cours
     private double passiveAS = 0;       // vitesse d'attaque du passif de Bave caustique
     private BukkitTask barrage;         // Barrage bio-arcanique actif
+    private final List<Display> barrageMark = new ArrayList<>();
     private double barrageRange = 0, barragePct = 0;
 
     public KogMaw() {
@@ -57,14 +63,18 @@ public final class KogMaw extends BaseChampion {
         Kit.msg(c, "💥 Surprise d'Icathia : explosion dans 4 s !", NamedTextColor.RED);
         Kit.sound(c, Sound.ENTITY_CREEPER_PRIMED, 1f, 0.6f);
         double dmg = Kit.byLevel(c, 140, 650);
+        List<Display> area = Fx.ringOn(c, 4, Material.LIME_CONCRETE, 82); // zone de l'explosion, collée à lui
+        area.addAll(Fx.itemOn(c, Material.TNT, 2.6, 0.7, 82));
         Kit.repeat(0, 5, 17, i -> {
             if (!dying || !Kit.alive(c) || !Kit.hasChampion(c)) return;
             if (i < 16) {
                 Kit.speed(c, 0.10 + 0.40 * i / 15, 6);
-                if (i % 2 == 0) Kit.ring(c.getLocation(), 4, Material.LIME_STAINED_GLASS, 12);
+                if (i % 2 == 0 || i > 11) Fx.rise(c, i > 11 ? Material.PURPLE_STAINED_GLASS : Material.LIME_STAINED_GLASS, 5); // il enfle, de plus en plus vite
                 return;
             }
-            Kit.burst(c.getLocation(), Material.LIME_STAINED_GLASS, 4);
+            Fx.clear(area);
+            Fx.explode(c.getLocation(), 4, Material.LIME_STAINED_GLASS, Material.SLIME_BLOCK);
+            Fx.spikes(c.getLocation(), 3.6, 12, Material.PURPLE_CONCRETE, 8);
             Kit.sound(c, Sound.ENTITY_GENERIC_EXPLODE, 1f, 0.8f);
             for (LivingEntity e : Kit.enemies(c, c.getLocation(), 4)) Kit.pure(c, e, dmg);
             getHPSystem().setCurrentHP(0);
@@ -84,7 +94,28 @@ public final class KogMaw extends BaseChampion {
     private void endBarrage() {
         if (barrage == null) return;
         barrage.cancel(); barrage = null;
+        Fx.clear(barrageMark);
         setAutoAttackRange(getAutoAttackRange() - barrageRange);
+    }
+
+    /** Fait avancer un modèle en ligne droite, au même rythme que le projectile. */
+    private static void fly(Fx.Model m, Location from, Vector dir, double speed, int ticks) {
+        Vector d = dir.clone().normalize().multiply(speed / 20);
+        Kit.repeat(0, 1, ticks, i -> m.move(from.clone().add(d.clone().multiply(i + 1))));
+    }
+    /** Fait tomber un modèle de {@code height} blocs jusqu'à l'impact, puis le retire. */
+    private static void fall(Fx.Model m, Location at, double height, int ticks) {
+        Kit.repeat(0, 1, ticks, i -> {
+            m.move(at.clone().add(0, height * (1 - (i + 1.0) / ticks), 0));
+            if (i == ticks - 1) m.remove();
+        });
+    }
+    /** Crachat acide : masse gluante et traînée. */
+    private static Fx.Model spit(Location at, double yaw, double scale, int ticks) {
+        Material s = Material.SLIME_BLOCK, l = Material.LIME_CONCRETE, p = Material.PURPLE_CONCRETE;
+        return Fx.model(at, yaw, scale, ticks, List.of(
+                new Fx.Part(s, 0, 0, 0, 1, 1, 1), new Fx.Part(l, 0, 0, 0, 0.6, 0.6, 0.6), new Fx.Part(p, 0.35, 0.3, 0.2, 0.3, 0.3, 0.3), new Fx.Part(p, -0.35, -0.2, 0.1, 0.25, 0.25, 0.25),
+                new Fx.Part(s, 0.1, 0.05, -0.8, 0.6, 0.6, 0.7), new Fx.Part(s, -0.1, 0, -1.35, 0.35, 0.35, 0.5), new Fx.Part(l, 0, 0.1, -1.8, 0.2, 0.2, 0.35)));
     }
 
     class AA extends BasicAttackAbility {
@@ -107,11 +138,17 @@ public final class KogMaw extends BaseChampion {
         private double dmg(ChampionStats s) { return Kit.at(getLevel(), 80, 125, 170, 215, 260) + 0.90 * s.getFinalAP(); }
         @Override public void cast(Player c, ChampionStats s, Player t) {
             double dmg = dmg(s), shred = Kit.at(getLevel(), 0.16, 0.20, 0.24, 0.28, 0.32);
-            Kit.shot(c, 12, 0.7, 16.5, false, Material.SLIME_BALL, e -> {
+            Location eye = c.getEyeLocation();
+            Fx.Model gob = spit(eye, eye.getYaw(), 0.9, 17);
+            gob.pose(eye.getYaw(), eye.getPitch(), 0.9, 1);
+            fly(gob, eye, eye.getDirection(), 16.5, 16);
+            Kit.shotFrom(c, eye, eye.getDirection(), 12, 0.7, 16.5, false, null, null, e -> {
+                Fx.scatter(e.getLocation().add(0, 0.8, 0), 1.3, Material.SLIME_BLOCK, 9);
+                Fx.icon(e, Material.SLIME_BALL, 80); // rongé par l'acide : résistances réduites
                 Kit.magic(c, e, dmg);
                 Kit.shredArmor(e, shred, 80);
                 Kit.shredMR(e, shred, 80);
-            }, null);
+            }, (hits, at) -> gob.remove());
             Kit.sound(c, Sound.ENTITY_LLAMA_SPIT, 1f, 0.7f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -133,6 +170,9 @@ public final class KogMaw extends BaseChampion {
             barragePct = pct();
             setAutoAttackRange(getAutoAttackRange() + barrageRange);
             barrage = Kit.later(160, KogMaw.this::endBarrage);
+            barrageMark.addAll(Fx.itemOn(c, Material.FERMENTED_SPIDER_EYE, 2.6, 0.7, 160));
+            Fx.rise(c, Material.LIME_STAINED_GLASS, 8);
+            Fx.wave(c.getLocation(), 1.6, Material.PURPLE_STAINED_GLASS, 8);
             Kit.msg(c, "🧪 Barrage bio-arcanique (8 s)", NamedTextColor.GREEN);
             Kit.sound(c, Sound.ENTITY_SLIME_SQUISH, 1f, 0.6f);
         }
@@ -155,14 +195,19 @@ public final class KogMaw extends BaseChampion {
             Location from = c.getLocation();
             Vector dir = Kit.facing(c);
             double[] length = {13.6}; // raccourcie si un mur arrête la bave
-            Kit.shot(c, 13.6, 1.2, 14, true, Material.SLIME_BLOCK, e -> Kit.magic(c, e, dmg),
-                    (hit, end) -> length[0] = Math.min(13.6, Kit.flatDistance(from, end)));
-            // La flaque suit la bave puis reste 3 s
+            Location eye = c.getEyeLocation();
+            Fx.Model gob = spit(eye, eye.getYaw(), 1.7, 22);
+            gob.pose(eye.getYaw(), eye.getPitch(), 1.7, 1);
+            fly(gob, eye, eye.getDirection(), 14, 21);
+            Kit.shotFrom(c, eye, eye.getDirection(), 13.6, 1.2, 14, true, null, null, e -> Kit.magic(c, e, dmg),
+                    (hit, end) -> { length[0] = Math.min(13.6, Kit.flatDistance(from, end)); gob.remove(); });
+            // La flaque suit la bave ; chaque portion reste 3 s
             Kit.repeat(5, 5, 16, i -> {
-                double len = Math.min(length[0], 3.5 * (i + 1));
-                if (len < 0.5 || !Kit.hasChampion(c)) return;
-                if (i % 4 == 0 || i < 4) Kit.beam(from.clone().add(0, 0.1, 0), dir, len, Material.LIME_STAINED_GLASS, i < 4 ? 6 : 21);
-                for (LivingEntity e : Kit.inLine(c, from, dir, len, 1.2)) Kit.slow(e, slow, 7);
+                double head = Math.min(length[0], 3.5 * (i + 1)), tail = Math.max(0, 3.5 * (i - 11));
+                if (head - tail < 0.5 || !Kit.hasChampion(c)) return;
+                if (i < 4) for (double x = 3.5 * i + 0.9; x < head; x += 1.75)
+                    Fx.disc(from.clone().add(dir.clone().multiply(x)), 1.2, ((int) (x * 2)) % 3 == 0 ? Material.GREEN_STAINED_GLASS : Material.LIME_STAINED_GLASS, 60);
+                for (LivingEntity e : Kit.inLine(c, from.clone().add(dir.clone().multiply(tail)), dir, head - tail, 1.2)) Kit.slow(e, slow, 7);
             });
             Kit.sound(c, Sound.ENTITY_SLIME_JUMP, 1f, 0.5f);
         }
@@ -192,7 +237,14 @@ public final class KogMaw extends BaseChampion {
         @Override public void cast(Player c, ChampionStats s, Player t) {
             double dmg = dmg(s);
             Location at = Kit.ground(c, reach());
-            Kit.blast(c, at, 2.4, 17, Material.LIME_STAINED_GLASS, hit -> {
+            Fx.pillar(c.getLocation().add(0, 1.6, 0), 0.5, 8, Material.LIME_STAINED_GLASS, 9); // il crache vers le ciel
+            Fx.Model gob = spit(at.clone().add(0, 14, 0), 0, 1.4, 14);
+            gob.pose(0, 90, 1.4, 1); // tête vers le sol
+            fall(gob, at, 14, 12);
+            Kit.blast(c, at, 2.4, 12, Material.LIME_STAINED_GLASS, hit -> {
+                Fx.sphere(at.clone().add(0, 0.5, 0), 1.4, Material.LIME_STAINED_GLASS, 9);
+                Fx.scatter(at, 2.4, Material.SLIME_BLOCK, 8);
+                Fx.disc(at, 1.6, Material.GREEN_STAINED_GLASS, 25); // acide au sol
                 Kit.reveal(c, at, 2.4, 40);
                 for (LivingEntity e : hit) {
                     double ratio = Kit.hpRatio(e);

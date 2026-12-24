@@ -4,6 +4,7 @@ import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
 import fr.lolmc.LolPlugin;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
 import fr.lolmc.champion.kit.Stealth;
 import fr.lolmc.stats.ChampionStats;
@@ -13,12 +14,15 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
+import org.bukkit.entity.Display;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.util.Vector;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -27,11 +31,13 @@ import java.util.UUID;
 public final class Qiyana extends BaseChampion {
 
     private enum Element {
-        RIVER("Rivière", Material.LIGHT_BLUE_STAINED_GLASS, NamedTextColor.AQUA),
-        BRUSH("Herbe", Material.GREEN_STAINED_GLASS, NamedTextColor.GREEN),
-        TERRAIN("Roche", Material.BROWN_STAINED_GLASS, NamedTextColor.GOLD);
-        final String label; final Material block; final NamedTextColor color;
-        Element(String label, Material block, NamedTextColor color) { this.label = label; this.block = block; this.color = color; }
+        RIVER("Rivière", Material.LIGHT_BLUE_STAINED_GLASS, Material.PACKED_ICE, Material.PRISMARINE_CRYSTALS, NamedTextColor.AQUA),
+        BRUSH("Herbe", Material.GREEN_STAINED_GLASS, Material.MOSS_BLOCK, Material.FERN, NamedTextColor.GREEN),
+        TERRAIN("Roche", Material.BROWN_STAINED_GLASS, Material.TERRACOTTA, Material.COBBLESTONE, NamedTextColor.GOLD);
+        final String label; final Material block, solid, item; final NamedTextColor color; // verre, bloc plein, objet affiché
+        Element(String label, Material block, Material solid, Material item, NamedTextColor color) {
+            this.label = label; this.block = block; this.solid = solid; this.item = item; this.color = color;
+        }
     }
     private record Mark(long until, Element element) {}
 
@@ -39,6 +45,8 @@ public final class Qiyana extends BaseChampion {
     private double appliedAs = 0, appliedMs = 1;
     private boolean longArm = false;
     private final Map<UUID, Mark> privilege = new HashMap<>(); // passif : une fois toutes les 25 s par cible
+    private final List<Display> held = new ArrayList<>(); // élément affiché au-dessus d'elle
+    private int pulse = 0;
     private int grassId = 0; // change dès que le champ d'herbe ne la cache plus
 
     public Qiyana() {
@@ -58,6 +66,7 @@ public final class Qiyana extends BaseChampion {
     private void syncElement(Player c) {
         int rank = Kit.rank(c, 2);
         boolean on = element != null && rank > 0;
+        if (!on) Fx.clear(held);
         double as = on ? Kit.at(rank, 0.15, 0.20, 0.25, 0.30, 0.35) : 0;
         if (as != appliedAs) { getStats().addBonusAttackSpeed(as - appliedAs); appliedAs = as; }
         double ms = on && !getHPSystem().isInCombat() ? 1 + Kit.at(rank, 0.03, 0.05, 0.07, 0.09, 0.11) : 1;
@@ -68,7 +77,18 @@ public final class Qiyana extends BaseChampion {
         element = e;
         privilege.values().removeIf(m -> m.element() != e); // le passif revient sur les cibles d'un autre élément
         syncElement(c);
+        pulse = 3; // affiché dès le prochain passage
     }
+    /** Montre l'élément porté, sauf si cela trahissait sa position (invisible ou dans un buisson). */
+    private void showElement(Player c) {
+        if (element == null || Kit.rank(c, 2) == 0 || ++pulse % 4 != 0) return;
+        var bush = LolPlugin.getInstance().getBushManager();
+        Fx.clear(held);
+        if (Stealth.is(c) || bush != null && bush.bushIdAt(c.getLocation()) != null) return;
+        held.addAll(Fx.itemOn(c, element.item, 2.7, 0.6, 24));
+    }
+    /** Orientation Minecraft (degrés) d'une direction. */
+    private static double yaw(Vector d) { return Math.toDegrees(Math.atan2(-d.getX(), d.getZ())); }
     private double enchant(Player c) {
         return Kit.at(Kit.rank(c, 2), 8, 16, 24, 32, 40) + 0.20 * getStats().getBonusAD() + 0.45 * getStats().getFinalAP();
     }
@@ -79,11 +99,12 @@ public final class Qiyana extends BaseChampion {
         if (m != null && m.until() > System.currentTimeMillis()) return;
         privilege.put(t.getUniqueId(), new Mark(System.currentTimeMillis() + 25000, held));
         Kit.phys(c, t, Kit.byLevel(c, 15, 83) + 0.25 * getStats().getBonusAD() + 0.30 * getStats().getFinalAP());
-        Kit.impact(t, Material.YELLOW_STAINED_GLASS);
+        Fx.cut(t, held == null ? Material.YELLOW_STAINED_GLASS : held.block, 2);
     }
 
     @Override public void onTick(Player self) {
         syncElement(self);
+        showElement(self);
         privilege.values().removeIf(m -> m.until() < System.currentTimeMillis());
     }
     @Override public void onAbilityCast(Player self, int slot) { if (slot != 2) grassId++; }
@@ -137,7 +158,10 @@ public final class Qiyana extends BaseChampion {
             syncElement(c);
             Kit.sound(c, Sound.ENTITY_PLAYER_ATTACK_SWEEP, 1f, used == null ? 1.2f : 0.7f);
             if (used == null) {
-                Kit.beam(c.getLocation().add(0, 1, 0), Kit.facing(c), 5.25, Material.YELLOW_STAINED_GLASS, 5);
+                Location hand = c.getLocation().add(0, 1, 0);
+                Fx.thrust(hand, Kit.facing(c), 5.25, 1.4, Material.YELLOW_STAINED_GLASS);
+                Fx.thrust(hand, Kit.facing(c), 5.25, 0.35, Material.GOLD_BLOCK);
+                Fx.slash(c, 2, 120, Material.YELLOW_STAINED_GLASS);
                 var l = Kit.inLine(c, c.getLocation(), Kit.facing(c), 5.25, 0.7);
                 l.sort(java.util.Comparator.comparingDouble(e -> e.getLocation().distanceSquared(c.getLocation())));
                 for (int i = 0; i < l.size(); i++) hit(c, l.get(i), dmg, i == 0, null);
@@ -146,10 +170,17 @@ public final class Qiyana extends BaseChampion {
             // Courroux élémentaire : traverse les ennemis et laisse l'effet de l'élément
             Location from = c.getLocation();
             boolean[] first = {true};
-            Kit.shot(c, 8.65, 1.0, 16, true, used.block, e -> {
+            Fx.slash(c, 2.2, 150, used.block);
+            Kit.shot(c, 8.65, 1.0, 16, true, used.solid, e -> {
                 hit(c, e, dmg, first[0], used);
                 first[0] = false;
-            }, (_, at) -> { if (used == Element.BRUSH && Kit.alive(c)) grass(c, from, at); });
+            }, (_, at) -> {
+                Vector dir = Kit.toward(from, at);
+                double len = Kit.flatDistance(from, at);
+                if (used != Element.BRUSH) Fx.crack(from, dir, Math.max(1, len), used.solid, 8);
+                if (used == Element.TERRAIN) Fx.spikes(from.clone().add(dir.multiply(len)), 1.2, 7, Material.TERRACOTTA, 6);
+                if (used == Element.BRUSH && Kit.alive(c)) grass(c, from, at);
+            });
         }
         private void hit(Player c, LivingEntity e, double dmg, boolean first, Element used) {
             boolean crushed = used == Element.TERRAIN && Kit.hpRatio(e) < 0.50;
@@ -158,6 +189,7 @@ public final class Qiyana extends BaseChampion {
             strike(c, e, used);
             if (used == Element.RIVER) {
                 Kit.root(e, 10);
+                Fx.spikes(e.getLocation(), 0.8, 6, Material.PACKED_ICE, 6);
                 Kit.later(10, () -> { if (Kit.alive(e)) Kit.slow(e, 0.20, 20); });
             }
         }
@@ -166,9 +198,13 @@ public final class Qiyana extends BaseChampion {
             int id = grassId;
             Vector dir = Kit.toward(from, end);
             double len = Kit.flatDistance(from, end);
+            // Bande d'herbe sur toute la zone : elle ne suit pas Qiyana, donc ne la trahit pas
+            List<Fx.Part> field = new ArrayList<>();
+            field.add(new Fx.Part(Material.GREEN_STAINED_GLASS, 0, 0.04, len / 2, 3, 0.05, len + 3));
+            for (int k = 0; k < 24; k++)
+                field.add(new Fx.Part(k % 3 == 0 ? Material.FERN : Material.SHORT_GRASS, (k % 4 - 1.5) * 0.75 + (k % 3 - 1) * 0.15, 0.55, -1 + (len + 2) * k / 23.0, 1, 1.1, 1));
+            Fx.model(from, yaw(dir), 1, 60, field);
             Kit.repeat(0, 4, 15, i -> {
-                if (i % 5 == 0) for (double x = 0; x <= len; x += 1.5)
-                    Kit.ring(from.clone().add(dir.clone().multiply(x)), 1.2, Material.GREEN_STAINED_GLASS, 21);
                 if (id != grassId || !Kit.alive(c) || !c.getWorld().equals(from.getWorld())) return;
                 Vector to = c.getLocation().toVector().subtract(from.toVector()).setY(0);
                 double along = to.dot(dir);
@@ -202,7 +238,16 @@ public final class Qiyana extends BaseChampion {
             double dist = Math.min(3, Kit.flatDistance(c.getLocation(), aim));
             Kit.dash(c, c.getLocation().add(Kit.toward(c.getLocation(), aim).multiply(dist)),
                     4.4 + s.getFinalMovementSpeed() / 100, null);
-            Kit.burst(aim, e.block, 1.2);
+            Fx.spikes(aim, 1.2, 6, e.solid, 5);
+            // L'élément arraché rejoint sa lame
+            Fx.Model orb = Fx.model(aim, 0, 1, 12, List.of(new Fx.Part(e.solid, 0, 0, 0, 0.45, 0.45, 0.45), new Fx.Part(e.block, 0, 0, 0, 0.75, 0.75, 0.75)));
+            Kit.repeat(0, 1, 11, i -> {
+                if (!orb.alive()) return;
+                if (i >= 10 || !Kit.alive(c) || !c.getWorld().equals(aim.getWorld())) { orb.remove(); if (Kit.alive(c)) Fx.rise(c, e.block, 7); return; }
+                double x = (i + 1) / 10.0;
+                orb.move(aim.clone().add(c.getLocation().add(0, 1, 0).toVector().subtract(aim.toVector()).multiply(x)).add(0, 4 * x * (1 - x), 0));
+                if (i % 2 == 0) orb.pose(40 * i, 20 * i, 1, 2);
+            });
             Kit.msg(c, "✦ Élément : " + e.label, e.color);
             Kit.sound(c, Sound.BLOCK_AMETHYST_BLOCK_CHIME, 1f, 1f);
         }
@@ -224,7 +269,10 @@ public final class Qiyana extends BaseChampion {
             if (e == null) { cancelCast(); Kit.msg(c, "Aucune cible", NamedTextColor.GRAY); return; }
             double dmg = dmg(s);
             Kit.sound(c, Sound.ENTITY_PLAYER_ATTACK_SWEEP, 0.8f, 1.6f);
-            Kit.dashTo(c, e, 6 + s.getFinalMovementSpeed() / 100, () -> {
+            double speed = 6 + s.getFinalMovementSpeed() / 100;
+            Fx.trail(c, Material.YELLOW_STAINED_GLASS, (int) Math.ceil(Kit.flatDistance(c.getLocation(), e.getLocation()) / speed * 20));
+            Kit.dashTo(c, e, speed, () -> {
+                Fx.cut(e, Material.GOLD_BLOCK, 2);
                 Kit.phys(c, e, dmg);
                 strike(c, e, element);
             });
@@ -246,24 +294,44 @@ public final class Qiyana extends BaseChampion {
             double dmg = dmg(s), cap = Kit.at(getLevel(), 500, 750, 1000);
             Vector dir = Kit.facing(c);
             Location from = c.getLocation();
+            Fx.slash(c, 2.6, 200, Material.YELLOW_STAINED_GLASS); // grand moulinet de l'anneau
             Kit.later(5, () -> {
                 if (!Kit.alive(c)) return;
+                // Mur de vent large de 2,8 blocs, à la vitesse exacte du souffle
+                Location eye = c.getEyeLocation();
+                Vector step = dir.clone();
+                Fx.Model gust = Fx.model(eye, yaw(dir), 1, 12, gust());
+                Kit.repeat(0, 1, 9, i -> { if (gust.alive()) gust.move(eye.clone().add(step.clone().multiply(Math.min(8.75, i + 1)))); });
                 Kit.sound(c, Sound.ENTITY_WARDEN_SONIC_BOOM, 0.8f, 1.4f);
-                Kit.shotFrom(c, c.getEyeLocation(), dir, 8.75, 1.4, 20, true, Material.YELLOW_STAINED_GLASS, null,
+                Kit.shotFrom(c, c.getEyeLocation(), dir, 8.75, 1.4, 20, true, null, null,
                         e -> Kit.push(e, dir, 3.75, 20, null),
-                        (_, at) -> Kit.later(4, () -> shockwave(c, from, dir, at, dmg, cap)));
+                        (_, at) -> { gust.remove(); Kit.later(4, () -> shockwave(c, from, dir, at, dmg, cap)); });
             });
+        }
+        /** Croissants de vent emboîtés autour de l'anneau d'or. */
+        private static List<Fx.Part> gust() {
+            List<Fx.Part> l = new ArrayList<>();
+            for (int i = -3; i <= 3; i++) {
+                double x = 0.4 * i, z = -0.16 * i * i, h = 2.2 - 0.18 * i * i;
+                l.add(new Fx.Part(Material.YELLOW_STAINED_GLASS, x, -0.4, z, 0.42, h, 0.3));
+                l.add(new Fx.Part(Material.WHITE_STAINED_GLASS, x, -0.4, z - 0.6, 0.3, h * 0.7, 0.5));
+            }
+            l.add(new Fx.Part(Material.GOLD_BLOCK, 0, 0.35, 0.25, 1.1, 0.14, 0.14)); l.add(new Fx.Part(Material.GOLD_BLOCK, 0, -1.05, 0.25, 1.1, 0.14, 0.14));
+            l.add(new Fx.Part(Material.GOLD_BLOCK, 0.6, -0.35, 0.25, 0.14, 1.3, 0.14)); l.add(new Fx.Part(Material.GOLD_BLOCK, -0.6, -0.35, 0.25, 0.14, 1.3, 0.14));
+            return l;
         }
         /** Onde de choc : autour de chaque rivière, herbe ou mur traversé ou longé par le souffle. */
         private void shockwave(Player c, Location from, Vector dir, Location end, double dmg, double cap) {
             if (!c.isOnline() || !Kit.hasChampion(c)) return;
             double len = Kit.flatDistance(from, end) + 1; // +1 : le mur qui a arrêté le souffle
             Set<LivingEntity> hits = new LinkedHashSet<>();
+            int blasts = 0;
             for (double x = 1; x <= len + 0.5; x += 1) {
                 Location p = from.clone().add(dir.clone().multiply(x));
                 Element e = nearestElement(p, 1.8);
                 if (e == null) continue;
-                Kit.burst(p, e.block, 2);
+                Fx.spikes(p, 1.8, 5, e.solid, 6);
+                if (blasts++ % 3 == 0) Fx.wave(p, 3, e.block, 9);
                 hits.addAll(Kit.enemies(c, p, 3));
             }
             if (hits.isEmpty()) return;

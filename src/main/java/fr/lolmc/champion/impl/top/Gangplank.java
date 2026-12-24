@@ -4,6 +4,7 @@ import fr.lolmc.LolPlugin;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
 import fr.lolmc.stats.ChampionStats;
 import fr.lolmc.stats.ResourceSystem;
@@ -67,6 +68,18 @@ public final class Gangplank extends BaseChampion {
         return base + s.getFinalAD() * (crit ? s.getFinalCritDamage() : 1);
     }
 
+    // ── Boulets et mèches ──
+    /** Boulet (ou étincelle) qui va d'un point à l'autre en {@code ticks}. */
+    private static void fly(Location from, Location to, double size, int ticks, Material m) {
+        Fx.Model ball = Fx.model(from, 0, size, ticks + 1, List.of(new Fx.Part(m, 0, 0, 0, 0.7, 0.7, 0.7),
+                new Fx.Part(m, 0, 0, 0, 0.7, 0.7, 0.7, 0.785)));
+        Vector path = to.toVector().subtract(from.toVector());
+        Kit.repeat(0, 1, ticks, i -> ball.move(from.clone().add(path.clone().multiply((i + 1) / (double) ticks))));
+    }
+    private static void cannonball(Location at, double size, int ticks) {
+        fly(at.clone().add(2, 15, 0), at.clone().add(0, 0.3, 0), size, ticks, Material.BLACK_CONCRETE);
+    }
+
     // ── Butin ──
     @Override public void onUnitKill(Player self, LivingEntity victim) { if (plundering) plunder(self); }
     @Override public void onTakedown(Player self, Player victim, boolean kill) { if (kill && plundering) plunder(self); }
@@ -90,7 +103,8 @@ public final class Gangplank extends BaseChampion {
             fireReady = System.currentTimeMillis() + 15_000;
             Kit.dot(c, t, Kit.byLevel(c, 50, 250) + s.getBonusAD(), 10, 5, DmgType.TRUE);
             Kit.speed(c, Kit.byLevel(c, 0.15, 0.30), 40);
-            Kit.impact(t, Material.ORANGE_STAINED_GLASS);
+            Fx.cut(t, Material.ORANGE_STAINED_GLASS, 2);
+            Fx.icon(t, Material.BLAZE_POWDER, 50); // brûle 2,5 s
             Kit.sound(c, Sound.ITEM_FIRECHARGE_USE, 0.8f, 1f);
         }
     }
@@ -104,19 +118,37 @@ public final class Gangplank extends BaseChampion {
         private final Map<UUID, Float> swing = new HashMap<>();
         private final Map<UUID, Integer> held = new HashMap<>();
         private final Map<UUID, Long> nextHit = new HashMap<>();
+        private final Fx.Model outline;                            // mèche et cercle de poudre
+        private final List<Fx.Model> powder = new ArrayList<>();   // traînées vers les barils reliés
         private int hp = 3, sinceDecay = 0;
         private boolean gone = false;
 
         Keg(Player c, Location where) {
             owner = c; at = where.clone();
             display = Kit.display(at, Material.BARREL, 0.9f, 1.0f);
+            List<Fx.Part> parts = new ArrayList<>(List.of(
+                    new Fx.Part(Material.WHITE_WOOL, 0, 1.12, 0, 0.08, 0.25, 0.08, 0.3), new Fx.Part(Material.SHROOMLIGHT, 0, 1.28, 0.04, 0.14, 0.14, 0.14)));
+            for (int i = 0; i < 18; i++) // rayon exact de l'explosion
+                parts.add(new Fx.Part(Material.ORANGE_STAINED_GLASS, Math.cos(i * Math.PI / 9) * 3.45, 0.06, Math.sin(i * Math.PI / 9) * 3.45, 0.55, 0.1, 0.55));
+            outline = Fx.model(at, 0, 1, 502, parts);
+            for (Keg o : kegs) {
+                if (!o.at.getWorld().equals(at.getWorld()) || o.at.distance(at) > LINK) continue;
+                Vector v = o.at.toVector().subtract(at.toVector());
+                int n = (int) Math.max(2, v.length() * 1.6);
+                List<Fx.Part> dots = new ArrayList<>();
+                for (int i = 1; i < n; i++) {
+                    Vector p = v.clone().multiply(i / (double) n); // x du modèle vers la droite : signe inversé
+                    dots.add(new Fx.Part(Material.BLACK_CONCRETE_POWDER, -p.getX(), p.getY() + 0.05, p.getZ(), 0.3, 0.08, 0.3));
+                }
+                Fx.Model line = Fx.model(at, 0, 1, 502, dots);
+                powder.add(line); o.powder.add(line);
+            }
             task = Kit.repeat(0, 1, 500, this::tick);
         }
         private void tick(int i) {
             if (gone) return;
             if (i >= 499 || !owner.isOnline() || Kit.champ(owner) != Gangplank.this) { remove(); return; }
             if (hp > 1 && ++sinceDecay >= Kit.byStep(owner, new int[]{7, 13}, 40, 20, 10)) hurt();
-            if (i % 20 == 0) Kit.ring(at, 3.45, Material.ORANGE_STAINED_GLASS, 22);
             if (swung(owner)) { strike(this, attackDamage(0), false); return; }
             // Un ennemi qui porte le dernier coup désamorce le baril
             for (Player p : Kit.enemyChampions(owner, at, 8)) {
@@ -152,6 +184,8 @@ public final class Gangplank extends BaseChampion {
         void remove() {
             if (gone) return;
             gone = true; task.cancel(); display.remove(); kegs.remove(this);
+            outline.remove();
+            powder.forEach(Fx.Model::remove);
         }
     }
 
@@ -166,7 +200,10 @@ public final class Gangplank extends BaseChampion {
         k.remove();
         Player c = k.owner;
         fireReady = 0;
-        Kit.burst(k.at, Material.ORANGE_STAINED_GLASS, 3.45);
+        Fx.explode(k.at, 3.45, Material.ORANGE_STAINED_GLASS, Material.OAK_PLANKS);
+        for (Keg o : kegs) // l'étincelle court le long de la poudre
+            if (o.at.getWorld().equals(k.at.getWorld()) && o.at.distance(k.at) <= LINK)
+                fly(k.at.clone().add(0, 0.2, 0), o.at.clone().add(0, 0.2, 0), 0.5, 7, Material.SHROOMLIGHT);
         k.at.getWorld().playSound(k.at, Sound.ENTITY_GENERIC_EXPLODE, 1f, 1f);
         int rank = Kit.rank(c, 3);
         for (var e : Kit.enemies(c, k.at, 3.45)) {
@@ -204,15 +241,19 @@ public final class Gangplank extends BaseChampion {
             if (keg == null && target == null) { cancelCast(); Kit.msg(c, "Aucune cible visée", NamedTextColor.GRAY); return; }
             double dmg = attackDamage(base());
             Kit.sound(c, Sound.ENTITY_FIREWORK_ROCKET_BLAST, 1f, 0.8f);
+            Location muzzle = c.getEyeLocation().subtract(0, 0.3, 0);
+            Fx.thrust(muzzle.clone().add(Kit.facing(c).multiply(0.6)), c.getEyeLocation().getDirection(), 1.3, 0.45, Material.ORANGE_STAINED_GLASS);
             if (keg != null) {
                 Keg k = keg;
                 Vector v = k.at.clone().add(0, 0.5, 0).toVector().subtract(c.getEyeLocation().toVector());
-                Kit.beam(c.getEyeLocation(), v, v.length(), Material.WHITE_STAINED_GLASS, 4);
-                Kit.later((int) Math.ceil(v.length() / 26 * 20), () -> { if (Kit.hasChampion(c)) strike(k, dmg, true); });
+                int travel = Math.max(1, (int) Math.ceil(v.length() / 26 * 20));
+                fly(muzzle, k.at.clone().add(0, 0.5, 0), 0.4, travel, Material.IRON_BLOCK);
+                Kit.later(travel, () -> { if (Kit.hasChampion(c)) strike(k, dmg, true); });
                 return;
             }
             Kit.homing(c, target, 26, Material.IRON_NUGGET, () -> {
                 if (!Kit.hasChampion(c)) return;
+                Fx.cut(target, Material.ORANGE_STAINED_GLASS, 1);
                 plundering = true;
                 try { Kit.phys(c, target, dmg); } finally { plundering = false; }
                 parrley = true;
@@ -235,6 +276,9 @@ public final class Gangplank extends BaseChampion {
         @Override public void cast(Player c, ChampionStats s, Player t) {
             Kit.cleanse(c);
             Kit.heal(c, c, base(s) + 0.13 * Kit.missingHp(c));
+            Fx.rise(c, Material.ORANGE_STAINED_GLASS, 10);
+            Fx.rise(c, Material.LIME_STAINED_GLASS, 6);
+            Fx.orbit(c, Material.GOLDEN_CARROT, 3, 0.8, 16);
             Kit.sound(c, Sound.ENTITY_GENERIC_EAT, 1f, 1f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -272,20 +316,37 @@ public final class Gangplank extends BaseChampion {
             Location at = Kit.ground(c, 100);
             double dmg = wave(s);
             boolean fireAtWill = upgrades >= 1, daughter = upgrades >= 2, morale = upgrades >= 3;
-            int clusters = fireAtWill ? 6 : 4, period = fireAtWill ? 27 : 40;
-            Kit.ring(at, 5.8, Material.RED_STAINED_GLASS, clusters * period);
-            if (daughter) Kit.blast(c, at, 1.7, 10, Material.BLACK_STAINED_GLASS, hit -> {
-                for (var e : hit) { Kit.pure(c, e, dmg * 3); Kit.slow(e, 0.75, 20); }
-            });
-            for (int k = 0; k < clusters; k++) Kit.repeat(10 + k * period, 7, 3, i -> {
+            int clusters = fireAtWill ? 6 : 4;
+            double period = fireAtWill ? 80 / 3.0 : 40; // une salve de 3 vagues toutes les 2 s (1,33 s)
+            int total = (int) Math.round(20 + (clusters - 1) * period);
+            Kit.ring(at, 5.8, Material.RED_STAINED_GLASS, total + 4);
+            Fx.disc(at, 5.8, Material.RED_STAINED_GLASS, total + 4);
+            Fx.pillar(c.getLocation(), 0.4, 12, Material.RED_STAINED_GLASS, 16); // fusée de signal
+            if (daughter) { // énorme boulet au centre, juste après la première salve
+                Kit.blast(c, at, 1.7, 25, Material.BLACK_STAINED_GLASS, hit -> {
+                    for (var e : hit) { Kit.pure(c, e, dmg * 3); Kit.slow(e, 0.75, 20); }
+                });
+                Kit.later(13, () -> cannonball(at, 3, 12));
+            }
+            for (int k = 0; k < 3 * clusters; k++) {
+                int hitAt = (int) Math.round(10 + (k / 3) * period) + 5 * (k % 3); // vagues espacées de 0,25 s
+                Location[] balls = new Location[2];
+                for (int b = 0; b < balls.length; b++) {
+                    double a = Math.random() * 2 * Math.PI, r = Math.sqrt(Math.random()) * 5;
+                    balls[b] = at.clone().add(Math.cos(a) * r, 0, Math.sin(a) * r);
+                }
+                Kit.later(hitAt - 8, () -> { for (Location b : balls) cannonball(b, 1.1, 8); });
+                Kit.later(hitAt, () -> {
                 if (!c.isOnline() || !Kit.hasChampion(c)) return;
                 for (var e : Kit.enemies(c, at, 5.8)) { Kit.magic(c, e, dmg); Kit.slow(e, 0.30, 10); }
-                double a = Math.random() * 2 * Math.PI, r = Math.random() * 4.5;
-                Location ball = at.clone().add(Math.cos(a) * r, 0, Math.sin(a) * r);
-                Kit.burst(ball, Material.ORANGE_STAINED_GLASS, 1.5);
-                at.getWorld().playSound(ball, Sound.ENTITY_GENERIC_EXPLODE, 0.7f, 1.2f);
-            });
-            if (morale) Kit.repeat(0, 40, clusters * period / 40, i -> {
+                for (Location b : balls) {
+                    Fx.wave(b, 1.5, Material.ORANGE_STAINED_GLASS, 8);
+                    Fx.scatter(b, 1.6, Material.BLACK_CONCRETE, 4);
+                }
+                at.getWorld().playSound(balls[0], Sound.ENTITY_GENERIC_EXPLODE, 0.7f, 1.2f);
+                });
+            }
+            if (morale) Kit.repeat(0, 40, (total + 39) / 40, i -> {
                 if (!Kit.hasChampion(c)) return;
                 for (Player p : Kit.allies(c, at, 5.8, true)) Kit.speed(p, 0.40, 40);
             });

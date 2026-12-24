@@ -1,5 +1,7 @@
 package fr.lolmc.champion.impl.jungle;
 
+import java.util.List;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
@@ -30,6 +32,29 @@ public final class KhaZix extends BaseChampion {
     // Évolutions choisies (1=Q … 4=R) : une par rang d'ultime
     private final boolean[] evolved = new boolean[5];
     private int holding = 0, hint = 0;
+
+    /** Grappe de piques du Néant. */
+    private static final List<Fx.Part> SPIKES = List.of(new Fx.Part(Material.PURPLE_CONCRETE, 0, 0, 0.3, 0.2, 0.2, 1.5),
+            new Fx.Part(Material.AMETHYST_BLOCK, 0.32, 0.1, 0, 0.16, 0.16, 1.1), new Fx.Part(Material.AMETHYST_BLOCK, -0.32, 0.1, 0, 0.16, 0.16, 1.1),
+            new Fx.Part(Material.MAGENTA_STAINED_GLASS, 0, 0.32, 0, 0.14, 0.14, 0.9), new Fx.Part(Material.MAGENTA_STAINED_GLASS, 0, -0.3, 0, 0.14, 0.14, 0.9));
+    /** Ailes d'insecte déployées pendant le bond. */
+    private static final List<Fx.Part> WINGS = List.of(new Fx.Part(Material.PURPLE_STAINED_GLASS, 0.9, 1.5, -0.4, 1.4, 0.06, 0.7, 0.3), new Fx.Part(Material.PURPLE_STAINED_GLASS, -0.9, 1.5, -0.4, 1.4, 0.06, 0.7, 0.3),
+            new Fx.Part(Material.MAGENTA_STAINED_GLASS, 0.7, 1.1, -0.6, 1, 0.06, 0.5, -0.3), new Fx.Part(Material.MAGENTA_STAINED_GLASS, -0.7, 1.1, -0.6, 1, 0.06, 0.5, -0.3));
+
+    /** Modèle qui vole en ligne droite avec son projectile, jusqu'à la portée ou jusqu'à {@code done[0]}. */
+    private static void fly(Location from, Vector dir, double speed, double range, boolean[] done, List<Fx.Part> parts) {
+        if (dir.lengthSquared() < 1e-9) return;
+        Vector d = dir.clone().normalize();
+        Location at = from.clone().setDirection(d);
+        double step = speed / 20;
+        int n = (int) Math.ceil(range / step);
+        Fx.Model m = Fx.model(from, at.getYaw(), 1, n + 5, parts);
+        m.pose(at.getYaw(), at.getPitch(), 1, 1);
+        Kit.repeat(0, 1, n + 1, i -> {
+            if (done[0] || i >= n) { m.remove(); return; }
+            m.move(from.clone().add(d.clone().multiply(Math.min(range, (i + 1) * step))));
+        });
+    }
 
     public KhaZix() {
         super("khazix", "Kha'Zix", ChampionRole.JUNGLE,
@@ -72,7 +97,8 @@ public final class KhaZix extends BaseChampion {
         evolved[slot] = true;
         if (slot == 1) setAutoAttackRange(getAutoAttackRange() + 0.5);
         refreshSlot(c, slot);
-        Kit.burst(c.getLocation(), Material.PURPLE_STAINED_GLASS, 1.5);
+        Fx.explode(c.getLocation(), 1.6, Material.PURPLE_STAINED_GLASS, Material.AMETHYST_BLOCK);
+        Fx.rise(c, Material.MAGENTA_STAINED_GLASS, 10);
         Kit.sound(c, Sound.ENTITY_WARDEN_EMERGE, 1f, 1.6f);
         Kit.msg(c, "🧬 " + EVOLUTIONS[slot] + " !", NamedTextColor.LIGHT_PURPLE);
     }
@@ -88,7 +114,7 @@ public final class KhaZix extends BaseChampion {
             threat = false;
             Kit.magic(c, t, Kit.byLevel(c, 22, 141) + 0.50 * s.getBonusAD());
             Kit.slow(t, 0.25, 40);
-            Kit.impact(t, Material.PURPLE_STAINED_GLASS);
+            Fx.cut(t, Material.PURPLE_STAINED_GLASS, 3);
         }
     }
 
@@ -104,7 +130,9 @@ public final class KhaZix extends BaseChampion {
             if (target == null) { cancelCast(); Kit.msg(c, "Aucune cible à portée", NamedTextColor.GRAY); return; }
             boolean alone = isolated(c, target);
             Kit.phys(c, target, alone ? dmg(s) * 2.1 : dmg(s));
-            Kit.impact(target, alone ? Material.MAGENTA_CONCRETE : Material.PURPLE_STAINED_GLASS);
+            Fx.slash(c, evolved[1] ? 3.75 : 3.25, 70, Material.PURPLE_STAINED_GLASS);
+            Fx.cut(target, alone ? Material.MAGENTA_CONCRETE : Material.PURPLE_CONCRETE, alone ? 4 : 2);
+            if (alone) Fx.scatter(target.getLocation(), 1.2, Material.MAGENTA_CONCRETE, 8); // proie isolée
             Kit.sound(c, Sound.ENTITY_PLAYER_ATTACK_SWEEP, 1f, alone ? 0.6f : 1f);
             if (alone && evolved[1]) Kit.later(1, () -> reduceCooldown(c, getRemainingCooldown(c) * 0.45));
         }
@@ -128,11 +156,18 @@ public final class KhaZix extends BaseChampion {
             boolean evo = evolved[2];
             Set<UUID> hit = new HashSet<>();
             boolean[] healed = {false};
-            for (int a : evo ? new int[]{-22, 0, 22} : new int[]{0})
-                Kit.shotFrom(c, c.getEyeLocation(), c.getEyeLocation().getDirection().rotateAroundY(Math.toRadians(a)), 10.25, 0.7, 17, false,
-                        Material.PRISMARINE_SHARD, null, null, (l, at) -> {
+            for (int a : evo ? new int[]{-22, 0, 22} : new int[]{0}) {
+                Vector dir = c.getEyeLocation().getDirection().rotateAroundY(Math.toRadians(a));
+                boolean[] done = {false};
+                fly(c.getEyeLocation(), dir, 17, 10.25, done, SPIKES);
+                Kit.shotFrom(c, c.getEyeLocation(), dir, 10.25, 0.7, 17, false, null, null, null, (l, at) -> {
+                    done[0] = true;
                     if (!Kit.hasChampion(c)) return;
-                    Kit.burst(at, Material.PURPLE_STAINED_GLASS, 2);
+                    Location ground = at.clone().subtract(0, 1.3, 0);
+                    Fx.spikes(ground, 2.5, evo ? 7 : 12, Material.PURPLE_CONCRETE, 5);
+                    if (evo) Fx.scatter(ground, 2.75, Material.AMETHYST_BLOCK, 5);
+                    else Fx.wave(ground, 2.75, Material.PURPLE_STAINED_GLASS, 8);
+                    at.getWorld().playSound(at, Sound.BLOCK_AMETHYST_BLOCK_BREAK, 1f, 0.6f);
                     for (var e : Kit.enemies(c, at, 2.75)) {
                         if (!hit.add(e.getUniqueId())) continue;
                         double slow = isolated(c, e) ? 0.60 : 0.40;
@@ -142,8 +177,10 @@ public final class KhaZix extends BaseChampion {
                     if (!healed[0] && c.getWorld().equals(at.getWorld()) && c.getLocation().add(0, 1, 0).distance(at) <= 2.75) {
                         healed[0] = true;
                         Kit.heal(c, c, heal);
+                        Fx.rise(c, Material.LIME_STAINED_GLASS, 6);
                     }
                 });
+            }
             Kit.sound(c, Sound.ENTITY_SHULKER_SHOOT, 1f, 0.7f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -173,12 +210,19 @@ public final class KhaZix extends BaseChampion {
             Vector path = end.toVector().subtract(from.toVector());
             int n = Math.max(6, (int) (path.length() * 1.2));
             Kit.sound(c, Sound.ENTITY_ENDER_DRAGON_FLAP, 1f, 1.4f);
+            Kit.ring(end, 3, Material.PURPLE_STAINED_GLASS, n); // point de chute visible dès le départ
+            if (n >= 6) Fx.disc(end, 3, Material.PURPLE_STAINED_GLASS, n);
+            Fx.Model wings = Fx.model(from, from.getYaw(), 1, n + 2, WINGS);
+            wings.ride(c, 1, n);
             Kit.repeat(0, 1, n, i -> {
                 if (!Kit.alive(c)) return;
+                if (Stealth.is(c)) wings.remove(); // devenu invisible en vol : rien ne le trahit
+                else Fx.trail(c, Material.PURPLE_STAINED_GLASS, 1);
                 if (i == n - 1) {
                     Kit.blinkTo(c, end);
                     c.setFallDistance(0);
-                    Kit.burst(end, Material.PURPLE_CONCRETE, 3);
+                    Fx.explode(end, 3, Material.PURPLE_STAINED_GLASS, Material.PURPLE_CONCRETE);
+                    Kit.sound(c, Sound.ENTITY_RAVAGER_STEP, 1f, 0.6f);
                     Kit.enemies(c, end, 3).forEach(e -> Kit.phys(c, e, dmg));
                     return;
                 }
@@ -214,8 +258,15 @@ public final class KhaZix extends BaseChampion {
         @Override public void cast(Player c, ChampionStats s, Player t) {
             long left = (hiddenUntil - System.currentTimeMillis()) / 50;
             if (recast.active() && left > 0) { cancelCast(); Stealth.invisible(c, (int) left); return; } // déjà invisible
+            if (recast.active() && left > -40) { // relance possible 2 s après la fin de l'invisibilité
+                cancelCast(); Kit.msg(c, "Assaut du Néant pas encore prêt", NamedTextColor.GRAY); return;
+            }
             int ticks = evolved[4] ? 40 : 25, max = evolved[4] ? 3 : 2;
             hiddenUntil = System.currentTimeMillis() + ticks * 50L;
+            Location spot = c.getLocation(); // il se dissout ici ; rien ne le suit ensuite
+            Fx.sphere(spot.clone().add(0, 1, 0), 1.3, Material.PURPLE_STAINED_GLASS, 14);
+            Fx.scatter(spot, 2, Material.BLACK_CONCRETE, 12);
+            Fx.wave(spot, 2.2, Material.MAGENTA_STAINED_GLASS, 10);
             Stealth.invisible(c, ticks);
             Kit.speed(c, 0.40, ticks);
             threat = true;
@@ -225,7 +276,7 @@ public final class KhaZix extends BaseChampion {
             recast.open(ticks + 240, () -> { clearCostOverride(); triggerCooldown(c, s); });
         }
         @Override public String getDynamicDescription(ChampionStats s) {
-            return String.format("Invisible %s s avec +40%% de vitesse ; relançable %d fois dans les 12 s. Chaque rang fait évoluer un sort : "
+            return String.format("Invisible %s s avec +40%% de vitesse ; relançable %d fois, de 2 à 12 s après la fin de l'invisibilité. Chaque rang fait évoluer un sort : "
                     + "tiens-le et reste accroupi 1 s.", evolved[4] ? "2" : "1,25", evolved[4] ? 2 : 1);
         }
     }

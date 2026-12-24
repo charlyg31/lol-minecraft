@@ -4,7 +4,10 @@ import fr.lolmc.LolPlugin;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
+import fr.lolmc.champion.kit.Fx.Part;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
+import fr.lolmc.champion.kit.Stealth;
 import fr.lolmc.stats.ChampionStats;
 import fr.lolmc.stats.ResourceSystem;
 import fr.lolmc.util.DamageUtil;
@@ -12,6 +15,8 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
+import org.bukkit.entity.BlockDisplay;
+import org.bukkit.entity.Display;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.util.Vector;
@@ -25,13 +30,40 @@ public final class Mordekaiser extends BaseChampion {
     // Vortex de ténèbres
     private int stacks = 0;
     private long stacksUntil = 0;
-    private int tick = 0;
+    private List<Display> aura = new ArrayList<>(); // cercle collé à Mordekaiser
     // Indestructible
     private double potential = 0;
     private long lastCombat = 0;
     private final List<Double> shieldParts = new ArrayList<>();
     private double penApplied = 0; // passif d'Emprise funeste
+    private Fx.Model bubble; // armure spectrale du bouclier
     private Duel duel;
+
+    /** Masse Crépuscule, tête à 5,4 blocs de la main. */
+    private static final List<Part> MACE = List.of(
+            new Part(Material.POLISHED_DEEPSLATE, 0, 0, 2.4, 0.22, 0.22, 4.8), new Part(Material.NETHERITE_BLOCK, 0, 0, 5.4, 1.1, 1.1, 1.3),
+            new Part(Material.EMERALD_BLOCK, 0, 0, 5.4, 1.2, 0.35, 1.4), new Part(Material.EMERALD_BLOCK, 0, 0, 5.4, 0.35, 1.2, 1.4),
+            new Part(Material.IRON_BLOCK, 0.75, 0, 5.4, 0.5, 0.25, 0.25), new Part(Material.IRON_BLOCK, -0.75, 0, 5.4, 0.5, 0.25, 0.25),
+            new Part(Material.IRON_BLOCK, 0, 0.75, 5.4, 0.25, 0.5, 0.25), new Part(Material.IRON_BLOCK, 0, 0, 6.2, 0.25, 0.25, 0.5));
+    /** Main spectrale, doigts vers l'avant. */
+    private static final List<Part> CLAW = List.of(
+            new Part(Material.EMERALD_BLOCK, 0, 1, -0.4, 1.6, 0.5, 1), new Part(Material.GREEN_STAINED_GLASS, 0, 1, -1.4, 0.8, 0.6, 1.2),
+            new Part(Material.BONE_BLOCK, 0.65, 1, 0.5, 0.22, 0.25, 1.1, 0.4), new Part(Material.BONE_BLOCK, 0.22, 1, 0.6, 0.22, 0.25, 1.2, 0.4),
+            new Part(Material.BONE_BLOCK, -0.22, 1, 0.6, 0.22, 0.25, 1.2, 0.4), new Part(Material.BONE_BLOCK, -0.65, 1, 0.5, 0.22, 0.25, 1.1, 0.4),
+            new Part(Material.EMERALD_BLOCK, 0.65, 0.5, 1.1, 0.18, 0.18, 0.8, 1.1), new Part(Material.EMERALD_BLOCK, 0.22, 0.5, 1.25, 0.18, 0.18, 0.8, 1.1),
+            new Part(Material.EMERALD_BLOCK, -0.22, 0.5, 1.25, 0.18, 0.18, 0.8, 1.1), new Part(Material.EMERALD_BLOCK, -0.65, 0.5, 1.1, 0.18, 0.18, 0.8, 1.1));
+    private static final List<Part> PLATES = List.of(
+            new Part(Material.GREEN_STAINED_GLASS, 0, 1.05, 0.8, 1.4, 1.9, 0.08), new Part(Material.GREEN_STAINED_GLASS, 0, 1.05, -0.8, 1.4, 1.9, 0.08),
+            new Part(Material.GREEN_STAINED_GLASS, 0.8, 1.05, 0, 0.08, 1.9, 1.4), new Part(Material.GREEN_STAINED_GLASS, -0.8, 1.05, 0, 0.08, 1.9, 1.4),
+            new Part(Material.EMERALD_BLOCK, 0.8, 1.05, 0.8, 0.12, 2.1, 0.12), new Part(Material.EMERALD_BLOCK, -0.8, 1.05, 0.8, 0.12, 2.1, 0.12),
+            new Part(Material.EMERALD_BLOCK, 0.8, 1.05, -0.8, 0.12, 2.1, 0.12), new Part(Material.EMERALD_BLOCK, -0.8, 1.05, -0.8, 0.12, 2.1, 0.12));
+    /** Bande au sol de la zone d'un sort en ligne. */
+    private static List<Part> lane(double length, double width) {
+        return List.of(new Part(Material.GREEN_STAINED_GLASS, 0, 0.05, length / 2, width, 0.03, length));
+    }
+    /** Orientation Minecraft (degrés) d'une direction. */
+    private static double yaw(Vector d) { return Math.toDegrees(Math.atan2(-d.getX(), d.getZ())); }
+    private void clearBubble() { if (bubble != null) { bubble.remove(); bubble = null; } }
 
     public Mordekaiser() {
         super("mordekaiser", "Mordekaiser", ChampionRole.TOP,
@@ -54,18 +86,17 @@ public final class Mordekaiser extends BaseChampion {
     }
 
     @Override public void onTick(Player self) {
-        tick++;
-        if (stacks >= 3 && System.currentTimeMillis() < stacksUntil) {
+        boolean rising = stacks >= 3 && System.currentTimeMillis() < stacksUntil && Kit.alive(self);
+        if (rising) {
             Kit.speed(self, Kit.byStep(self, new int[]{6, 11}, 0.03, 0.06, 0.09), 5);
-            if (tick % 2 == 0) { // toutes les 0,5 s : la moitié des dégâts par seconde
-                Kit.ring(self.getLocation(), 3.75, Material.GREEN_STAINED_GLASS, 11);
-                for (LivingEntity e : Kit.enemies(self, self.getLocation(), 3.75)) {
-                    double perSec = 5 + 0.30 * getStats().getFinalAP() + Kit.maxHp(e) * Kit.byLevel(self, 0.01, 0.05);
-                    if (Kit.isMonster(e)) perSec = Math.min(perSec, Kit.byLevel(self, 40, 200));
-                    Kit.magic(self, e, perSec / 2);
-                }
+            for (LivingEntity e : Kit.enemies(self, self.getLocation(), 3.75)) { // toutes les 0,25 s
+                double perSec = 5 + 0.30 * getStats().getFinalAP() + Kit.maxHp(e) * Kit.byLevel(self, 0.01, 0.05);
+                if (Kit.isMonster(e)) perSec = Math.min(perSec, Kit.byLevel(self, 40, 200));
+                Kit.magic(self, e, perSec / 4);
             }
         }
+        if (!rising) Fx.clear(aura);
+        else if ((aura.isEmpty() || !aura.getFirst().isValid()) && !Stealth.is(self)) aura = Fx.ringOn(self, 3.75, Material.GREEN_STAINED_GLASS, 600);
         double max = getStats().getFinalMaxHP(), cap = 0.30 * max;
         if (System.currentTimeMillis() - lastCombat > 1000) potential -= Kit.byLevel(self, 8, 25) / 4;
         boolean ready = getLevelSystem().getAbilityRank(2) > 0 && !getAbility(2).isOnCooldown(self) && shieldParts.isEmpty();
@@ -98,6 +129,7 @@ public final class Mordekaiser extends BaseChampion {
     }
     @Override public void onDeath(Player self, Player killer) {
         stacks = 0; potential = 0;
+        Fx.clear(aura); clearBubble();
         if (!shieldParts.isEmpty()) { // bouclier en cours perdu, sort en recharge
             for (double v : shieldParts) getStats().addShield(-v);
             shieldParts.clear();
@@ -127,10 +159,20 @@ public final class Mordekaiser extends BaseChampion {
         @Override public void cast(Player c, ChampionStats s, Player t) {
             double dmg = dmg(s), iso = 1 + Kit.at(getLevel(), ISO);
             Vector dir = Kit.facing(c);
-            Kit.beam(c.getLocation().add(0, 0.3, 0), dir, 6.25, Material.GREEN_STAINED_GLASS, 10);
+            Kit.slow(c, 0.95, 10); // immobile pendant le lancer
+            double yaw = yaw(dir);
+            Fx.Model zone = Fx.model(c.getLocation(), yaw, 1, 11, lane(6.25, 1.6));
+            Fx.Model mace = Fx.model(c.getLocation().add(0, 1.2, 0), yaw, 1, 17, MACE);
+            mace.pose(yaw, -115, 1, 3);
+            Kit.repeat(1, 1, 10, i -> {
+                if (!Kit.alive(c)) { zone.remove(); mace.remove(); return; }
+                zone.move(c.getLocation()); mace.move(c.getLocation().add(0, 1.2, 0));
+                if (i == 6) mace.pose(yaw, 8, 1, 3);
+            });
             Kit.later(10, () -> {
                 if (!Kit.alive(c)) return;
-                Kit.beam(c.getLocation().add(0, 0.6, 0), dir, 6.25, Material.EMERALD_BLOCK, 6);
+                Fx.crack(c.getLocation(), dir, 6.25, Material.EMERALD_BLOCK, 8);
+                Fx.scatter(c.getLocation().add(dir.clone().multiply(5.4)), 1.4, Material.GREEN_STAINED_GLASS, 10);
                 Kit.sound(c, Sound.ITEM_MACE_SMASH_GROUND_HEAVY, 1f, 0.7f);
                 List<LivingEntity> hit = Kit.inLine(c, c.getLocation(), dir, 6.25, 0.8);
                 for (LivingEntity e : hit) { Kit.magic(c, e, hit.size() == 1 ? dmg * iso : dmg); addStack(c); }
@@ -158,6 +200,7 @@ public final class Mordekaiser extends BaseChampion {
         private void drop(ChampionStats s) {
             for (double v : shieldParts) s.addShield(-v);
             shieldParts.clear();
+            clearBubble();
         }
         @Override public void cast(Player c, ChampionStats s, Player t) {
             if (!shieldParts.isEmpty()) { // relance : le reste devient un soin
@@ -166,6 +209,7 @@ public final class Mordekaiser extends BaseChampion {
                 serial++;
                 drop(s);
                 Kit.heal(c, c, heal);
+                Fx.rise(c, Material.EMERALD_BLOCK, 12);
                 Kit.sound(c, Sound.BLOCK_BEACON_DEACTIVATE, 0.8f, 0.7f);
                 return;
             }
@@ -182,11 +226,13 @@ public final class Mordekaiser extends BaseChampion {
             }
             potential = 0;
             Kit.sound(c, Sound.ITEM_ARMOR_EQUIP_NETHERITE, 1f, 0.6f);
-            Kit.ring(c.getLocation(), 1.2, Material.EMERALD_BLOCK, 20);
+            clearBubble();
+            bubble = Fx.model(c.getLocation(), c.getLocation().getYaw(), 1, 82, PLATES);
+            bubble.ride(c, 1, 80);
             Kit.repeat(10, 10, 8, i -> {
                 if (serial != id || shieldParts.isEmpty()) return;
                 s.addShield(-shieldParts.removeFirst());
-                if (shieldParts.isEmpty()) triggerCooldown(c, s);
+                if (shieldParts.isEmpty()) { clearBubble(); triggerCooldown(c, s); }
             });
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -206,7 +252,14 @@ public final class Mordekaiser extends BaseChampion {
             double dmg = dmg(s);
             Location from = c.getLocation();
             Vector dir = Kit.facing(c);
-            Kit.beam(from.clone().add(0, 0.3, 0), dir, 9, Material.GREEN_STAINED_GLASS, 15);
+            // La griffe sort du sol au bout de la ligne, puis revient vers le lanceur en raflant tout
+            Fx.model(from, yaw(dir), 1, 15, lane(9, 2));
+            Fx.Model claw = Fx.model(from.clone().add(dir.clone().multiply(9)).subtract(0, 1.8, 0), yaw(dir) + 180, 1.1, 24, CLAW);
+            Kit.repeat(1, 1, 21, i -> {
+                double z = i < 15 ? 9 : 9 - 1.5 * (i - 14), y = i < 15 ? -1.8 + 1.8 * Math.min(1, i / 10.0) : 0;
+                claw.move(from.clone().add(dir.clone().multiply(z)).add(0, y, 0));
+                if (i == 20) claw.remove();
+            });
             Kit.sound(c, Sound.ENTITY_WITHER_SHOOT, 0.7f, 0.5f);
             Kit.later(15, () -> {
                 if (!c.isOnline() || !Kit.hasChampion(c) || !c.getWorld().equals(from.getWorld())) return;
@@ -215,7 +268,7 @@ public final class Mordekaiser extends BaseChampion {
                     Kit.pull(e, from, 2.5, 12);
                     addStack(c);
                 }
-                Kit.beam(from.clone().add(0, 0.8, 0), dir, 9, Material.EMERALD_BLOCK, 6);
+                Fx.crack(from, dir, 9, Material.EMERALD_BLOCK, 6);
             });
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -225,19 +278,28 @@ public final class Mordekaiser extends BaseChampion {
     }
 
     class R extends BaseAbility {
+        private boolean casting = false;
         R() {
             super("r_mordekaiser", "Royaume des morts", Material.SOUL_LANTERN, AbilitySlot.R,
                     new double[]{120, 110, 100}, 7.15, 0, DamageType.MAGICAL);
         }
         @Override public void cast(Player c, ChampionStats s, Player t) {
-            Player target = Kit.aimedChampion(c, 7.15);
-            if (target == null) { cancelCast(); Kit.msg(c, "Aucun champion visé", NamedTextColor.GRAY); return; }
+            Player target = casting ? null : Kit.aimedChampion(c, 7.15);
+            if (target == null) { cancelCast(); if (!casting) Kit.msg(c, "Aucun champion visé", NamedTextColor.GRAY); return; }
+            deferCooldown(); // pas de recharge si la cible disparaît pendant le lancer
+            casting = true;
+            Kit.slow(c, 0.95, 10);
             Kit.slow(target, 0.75, 10);
             Kit.reveal(c, target, 10);
+            Fx.link(c, target, Material.GREEN_STAINED_GLASS, 0.3, 10);
+            Fx.link(c, target, Material.EMERALD_BLOCK, 0.12, 10);
+            Fx.itemOn(target, Material.SOUL_LANTERN, 2.7, 0.9, 10);
             Kit.sound(c, Sound.BLOCK_END_PORTAL_SPAWN, 0.6f, 0.7f);
             Kit.later(10, () -> {
-                if (!Kit.alive(c) || !Kit.alive(target) || !Kit.hasChampion(target) || !c.getWorld().equals(target.getWorld())
-                        || LolPlugin.getInstance().getCCManager().isCcImmune(target)) return;
+                casting = false;
+                if (!Kit.alive(c) || !Kit.alive(target) || !Kit.hasChampion(target) || !c.getWorld().equals(target.getWorld())) return;
+                triggerCooldown(c, s);
+                if (LolPlugin.getInstance().getCCManager().isCcImmune(target)) return;
                 if (duel != null) { duel.finish(false); duel.returnStats(); }
                 duel = new Duel(c, target);
                 duel.start();
@@ -256,6 +318,10 @@ public final class Mordekaiser extends BaseChampion {
         final double ad, ap, hp, armor, mr, as;
         Location mineAt, theirsAt;
         boolean running, stolen;
+        // Bord du royaume : cercle d'émeraude et stèles funéraires
+        BlockDisplay altar;
+        List<Display> edge = new ArrayList<>();
+        Fx.Model tombs;
 
         Duel(Player c, Player target) {
             this.c = c; this.target = target;
@@ -275,11 +341,21 @@ public final class Mordekaiser extends BaseChampion {
             give(mine, 1); give(theirs, -1);
             mineAt = c.getLocation(); theirsAt = target.getLocation();
             Kit.msg(target, "💀 Royaume des morts !", NamedTextColor.DARK_GREEN);
+            altar = Kit.display(center, Material.SCULK, 1.6f, 0.08f);
+            edge = Fx.ringOn(altar, 12, Material.EMERALD_BLOCK, 141);
+            List<Part> stones = new ArrayList<>();
+            for (int i = 0; i < 10; i++) {
+                double a = Math.PI * i / 5, x = Math.cos(a) * 12.3, z = Math.sin(a) * 12.3;
+                stones.add(new Part(Material.POLISHED_DEEPSLATE, x, 1.6, z, 0.9, 3.2, 0.9));
+                stones.add(new Part(Material.EMERALD_BLOCK, x, 3.4, z, 0.5, 0.5, 0.5));
+            }
+            tombs = Fx.model(center, 0, 1, 142, stones);
+            Fx.wave(center, 12, Material.GREEN_STAINED_GLASS, 16);
             Kit.repeat(1, 1, 140, i -> {
                 if (!running) return;
                 if (!Kit.alive(target) || !target.getWorld().equals(center.getWorld())) { finish(!Kit.alive(target)); return; }
                 if (!Kit.alive(c) || !c.getWorld().equals(center.getWorld())) { finish(false); return; }
-                if (i % 20 == 0) Kit.ring(center, 12, Material.EMERALD_BLOCK, 22);
+                if (i % 20 == 0) Fx.link(target, c, Material.GREEN_STAINED_GLASS, 0.08, 20); // âme drainée
                 mineAt = hold(c, mineAt); theirsAt = hold(target, theirsAt);
                 if (i == 139) finish(false);
             });
@@ -296,6 +372,7 @@ public final class Mordekaiser extends BaseChampion {
         void finish(boolean keep) {
             if (!running) return;
             running = false;
+            Fx.clear(edge); tombs.remove(); altar.remove();
             give(theirs, 1);
             if (!keep) { returnStats(); return; }
             Kit.repeat(20, 20, 100, i -> { if (i == 99 || Kit.alive(target) || !target.isOnline()) returnStats(); });

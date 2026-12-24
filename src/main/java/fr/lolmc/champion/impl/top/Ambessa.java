@@ -1,5 +1,8 @@
 package fr.lolmc.champion.impl.top;
 
+import java.util.ArrayList;
+import org.bukkit.entity.Display;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
@@ -20,6 +23,14 @@ import java.util.List;
 
 /** Ambessa, valeurs du wiki LoL. */
 public final class Ambessa extends BaseChampion {
+
+    /** Grande lame d'exécution, tenue par le bout du manche (tranchant vers le bas). */
+    private static final List<Fx.Part> BLADE = List.of(
+            new Fx.Part(Material.DARK_OAK_PLANKS, 0, 0, 0.9, 0.16, 0.16, 2.2), new Fx.Part(Material.GOLD_BLOCK, 0, 0, 1.2, 0.26, 0.26, 0.2),
+            new Fx.Part(Material.IRON_BLOCK, 0, -0.55, 1.7, 0.12, 1.0, 0.9), new Fx.Part(Material.RED_CONCRETE, 0, -1.1, 1.7, 0.07, 0.16, 1.15),
+            new Fx.Part(Material.IRON_BLOCK, 0, 0.4, 1.7, 0.12, 0.5, 0.6), new Fx.Part(Material.GOLD_BLOCK, 0, 0, -0.25, 0.24, 0.24, 0.2));
+
+    private static float yaw(Vector dir) { return (float) Math.toDegrees(Math.atan2(-dir.getX(), dir.getZ())); }
 
     // Passif Ruée des chiens-dragons : chaque sort donne une charge (3 max, 4 s) qui renforce une attaque
     private int charges = 0;
@@ -78,6 +89,7 @@ public final class Ambessa extends BaseChampion {
         if (!Kit.alive(c) || !Kit.hasChampion(c) || Kit.immobilized(c)) return false;
         Vector dir = moveKeys(c);
         if (dir == null) return false;
+        Fx.trail(c, Material.RED_STAINED_GLASS, 6);
         double speed = Kit.byStep(c, new int[]{6, 11, 16}, 7.7, 8.3, 8.9, 9.5) + getStats().getFinalMovementSpeed() / 100;
         Kit.dash(c, c.getLocation().add(Kit.flat(dir).multiply(c.isSneaking() ? 1.75 : 3.5)), speed, onArrive);
         return true;
@@ -118,13 +130,14 @@ public final class Ambessa extends BaseChampion {
             if (--charges == 0) setBoost(false);
             Kit.phys(c, t, Kit.byLevel(c, 5, 25) + 0.20 * s.getBonusAD());
             Kit.resource(c, Kit.byStep(c, new int[]{7, 13}, 40, 55, 70));
-            Kit.impact(t, Material.RED_STAINED_GLASS);
+            Fx.cut(t, Material.RED_STAINED_GLASS, 2);
         }
     }
 
     class Q extends BaseAbility {
         private final Recast slam = new Recast();
         private long firstAt;
+        private List<Display> ready = new ArrayList<>(); // hache au-dessus de la tête tant que la relance est ouverte
         Q() {
             super("q_ambessa", "Frappe fourbe / Frappe fracassante", Material.NETHERITE_AXE, AbilitySlot.Q,
                     new double[]{14, 13, 12, 11, 10}, 6.5, 0, DamageType.PHYSICAL);
@@ -134,7 +147,7 @@ public final class Ambessa extends BaseChampion {
         private double flat(ChampionStats s) { return Kit.at(getLevel(), 40, 60, 80, 100, 120) + 0.60 * s.getBonusAD(); }
         private double pct(ChampionStats s, double per100) { return Kit.at(getLevel(), 0.04, 0.045, 0.05, 0.055, 0.06) + per100 * s.getBonusAD() / 100; }
         @Override public void cast(Player c, ChampionStats s, Player t) {
-            if (slam.active()) { slam.close(); second(c, s); return; }
+            if (slam.active()) { slam.close(); Fx.clear(ready); second(c, s); return; }
             // 1er temps : demi-cercle, dégâts doublés au bord
             double flat = flat(s), pct = pct(s, 0.03);
             List<LivingEntity> hits = Kit.cone(c, 4, 180);
@@ -142,13 +155,14 @@ public final class Ambessa extends BaseChampion {
                 double k = Kit.flatDistance(c.getLocation(), e.getLocation()) >= 1.9 ? 1 : 0.5;
                 hit(c, e, withHealth(c, e, flat * k, pct * k));
             }
-            for (int a = -80; a <= 80; a += 20)
-                Kit.burst(c.getLocation().add(Kit.facing(c).rotateAroundY(Math.toRadians(a)).multiply(3)), Material.RED_STAINED_GLASS, 0.5);
+            Fx.slash(c, 4, 180, Material.RED_STAINED_GLASS);
+            Fx.slash(c.getLocation().add(0, 1.3, 0), Kit.facing(c), 1.9, 180, Material.LIGHT_GRAY_STAINED_GLASS);
             Kit.sound(c, Sound.ENTITY_PLAYER_ATTACK_SWEEP, 1f, 0.7f);
             if (!hits.isEmpty()) {
                 deferCooldown();
                 firstAt = System.currentTimeMillis();
                 slam.open(80, () -> startCooldown(c, s));
+                ready = Fx.itemOn(c, Material.NETHERITE_AXE, 2.75, 0.8, 80);
                 Kit.msg(c, "🪓 Frappe fracassante prête !", NamedTextColor.GOLD);
             }
             Kit.later(5, () -> houndDash(c, null));
@@ -163,7 +177,8 @@ public final class Ambessa extends BaseChampion {
                 double k = i == 0 ? 1 : 0.5;
                 hit(c, hits.get(i), withHealth(c, hits.get(i), flat * k, pct * k));
             }
-            Kit.beam(from.clone().add(0, 0.4, 0), dir, 6.5, Material.RED_STAINED_GLASS, 8);
+            Fx.thrust(from.clone().add(0, 0.7, 0), dir, 6.5, 0.8, Material.IRON_BLOCK);
+            Fx.crack(from, dir, 6.5, Material.RED_CONCRETE, 8);
             Kit.sound(c, Sound.ENTITY_IRON_GOLEM_ATTACK, 1f, 0.7f);
             deferCooldown();
             startCooldown(c, s);
@@ -191,13 +206,17 @@ public final class Ambessa extends BaseChampion {
             double dmg = dmg(s);
             Kit.shield(c, c, Kit.byLevel(c, 50, 320) + 1.50 * s.getBonusAD(), 30);
             double before = s.getShield();
+            Fx.shield(c, Material.ORANGE_STAINED_GLASS, 30);
+            List<Display> zone = Fx.ringOn(c, 3.25, Material.RED_STAINED_GLASS, 30); // zone de la frappe, jusqu'à l'impact
             Kit.sound(c, Sound.ITEM_ARMOR_EQUIP_NETHERITE, 1f, 0.8f);
             Runnable slam = () -> {
+                Fx.clear(zone);
                 if (!Kit.alive(c)) return;
                 boolean absorbed = s.getShield() < before - 0.5; // le bouclier a encaissé : +50 %
                 for (var e : Kit.enemies(c, c.getLocation(), 3.25)) hit(c, e, dmg * (absorbed ? 1.5 : 1));
-                Kit.ring(c.getLocation(), 3.25, Material.RED_STAINED_GLASS, 10);
-                Kit.burst(c.getLocation(), absorbed ? Material.GOLD_BLOCK : Material.STONE, 3);
+                Fx.wave(c.getLocation(), 3.25, absorbed ? Material.YELLOW_STAINED_GLASS : Material.RED_STAINED_GLASS, 9);
+                Fx.spikes(c.getLocation(), 3, 12, absorbed ? Material.GOLD_BLOCK : Material.POLISHED_BLACKSTONE, 6);
+                Fx.scatter(c.getLocation(), 3, Material.STONE, 8);
                 Kit.sound(c, Sound.ENTITY_GENERIC_EXPLODE, 0.7f, 1.2f);
             };
             Kit.later(5, () -> { // une ruée pendant la garde : la frappe tombe à l'arrivée
@@ -220,7 +239,9 @@ public final class Ambessa extends BaseChampion {
         private void spin(Player c, double dmg) {
             if (!Kit.alive(c)) return;
             for (var e : Kit.enemies(c, c.getLocation(), 3.25)) { hit(c, e, dmg); Kit.slowDecaying(e, 0.99, 20); }
-            Kit.ring(c.getLocation(), 3.25, Material.IRON_BLOCK, 8);
+            Location at = c.getLocation().add(0, 1, 0); // deux lames opposées : un tour complet
+            Fx.slash(at, Kit.facing(c), 3.25, 180, Material.LIGHT_GRAY_STAINED_GLASS);
+            Fx.slash(at, Kit.facing(c).multiply(-1), 3.25, 180, Material.RED_STAINED_GLASS);
             Kit.sound(c, Sound.ENTITY_PLAYER_ATTACK_SWEEP, 1f, 0.9f);
         }
         @Override public void cast(Player c, ChampionStats s, Player t) {
@@ -245,7 +266,10 @@ public final class Ambessa extends BaseChampion {
             double dmg = dmg(s);
             Vector dir = Kit.facing(c);
             Kit.slow(c, 0.95, 14);
-            Kit.beam(c.getLocation().add(0, 0.3, 0), dir, 12.5, Material.RED_STAINED_GLASS, 14);
+            float yaw = yaw(dir);
+            Fx.model(c.getLocation(), yaw, 1, 14, List.of( // couloir annoncé jusqu'à l'impact
+                    new Fx.Part(Material.RED_STAINED_GLASS, 0, 0.05, 6.25, 1.3, 0.03, 12.5),
+                    new Fx.Part(Material.GOLD_BLOCK, 0.65, 0.08, 6.25, 0.08, 0.08, 12.5), new Fx.Part(Material.GOLD_BLOCK, -0.65, 0.08, 6.25, 0.08, 0.08, 12.5)));
             Kit.sound(c, Sound.ENTITY_WARDEN_SONIC_CHARGE, 1f, 1.2f);
             Kit.later(14, () -> {
                 if (!Kit.alive(c) || !Kit.hasChampion(c)) return;
@@ -253,16 +277,23 @@ public final class Ambessa extends BaseChampion {
                 LivingEntity target = Kit.inLine(c, from, dir, 12.5, 0.65).stream().filter(Kit::isChampion)
                         .max(Comparator.comparingDouble(e -> Kit.flatDistance(from, e.getLocation()))).orElse(null);
                 if (target == null) { Kit.msg(c, "Aucun champion touché", NamedTextColor.GRAY); return; }
+                Fx.thrust(from.clone().add(0, 1, 0), dir, Kit.flatDistance(from, target.getLocation()), 0.6, Material.RED_STAINED_GLASS);
                 Kit.blinkTo(c, target.getLocation().subtract(dir.clone().multiply(1.2)));
                 Kit.stun(target, 15);
+                if (!Kit.immobilized(target)) return; // insensible aux contrôles : elle arrive, mais ne le saisit pas
+                Fx.link(c, target, Material.NETHERITE_BLOCK, 0.12, 15);
+                Fx.Model blade = Fx.model(c.getLocation().add(0, 1.2, 0), yaw, 0.2, 24, BLADE);
+                Kit.later(1, () -> blade.pose(yaw, -100, 1.25, 7)); // la lame se lève…
+                Kit.later(12, () -> blade.pose(yaw, 40, 1.25, 3));  // … et tombe à l'impact
                 Kit.reveal(c, target, 23);
                 Kit.slow(c, 0.95, 15);
                 Kit.sound(c, Sound.ENTITY_PLAYER_ATTACK_CRIT, 1f, 0.6f);
                 Kit.later(15, () -> {
-                    if (!Kit.alive(c) || !Kit.alive(target)) return;
+                    if (!Kit.alive(c) || !Kit.alive(target)) { blade.remove(); return; }
                     hit(c, target, dmg);
                     Kit.stun(target, 8);
-                    Kit.burst(target.getLocation(), Material.REDSTONE_BLOCK, 2);
+                    Fx.explode(target.getLocation(), 2, Material.RED_STAINED_GLASS, Material.REDSTONE_BLOCK);
+                    Fx.crack(target.getLocation(), dir, 3, Material.BLACKSTONE, 12);
                     Kit.sound(c, Sound.ENTITY_GENERIC_EXPLODE, 1f, 0.8f);
                     houndDash(c, null);
                 });

@@ -60,7 +60,7 @@ Deux `pom.xml` indépendants (pas de module Maven parent), à compiler séparém
 | Support | Alistar, Bard, Blitzcrank, Braum, Janna, Karma, Leona, Lulu, Maokai, Milio, Morgana, Nami, Nautilus, Pantheon, Pyke, Rakan, Rell, Renata Glasc, Senna, Seraphine, Sona, Soraka, Taric, Thresh, Yuumi, Zilean, Zyra |
 | ADC | Aphelios, Ashe, Caitlyn, Draven, Ezreal, Jhin, Jinx, Kai'Sa, Kalista, Kog'Maw, Lucian, Miss Fortune, Nilah, Samira, Sivir, Smolder, Tristana, Twitch, Varus, Vayne, Xayah, Yunara, Zeri |
 
-Chaque champion a son passif et ses 4 sorts (Q/W/E/R) avec scaling AD/AP, une prévisualisation des sorts visible du seul lanceur et des recharges affichées dans la hotbar.
+Chaque champion a son passif et ses 4 sorts (Q/W/E/R) avec scaling AD/AP, une prévisualisation des sorts visible du seul lanceur et des recharges affichées dans la hotbar. Les sorts utilisent des modèles animés (jamais de particules) et suivent les délais de LoL.
 
 ### Sbires
 

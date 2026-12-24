@@ -3,14 +3,15 @@ package fr.lolmc.champion.impl.support;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
 import fr.lolmc.champion.kit.Recast;
+import fr.lolmc.champion.kit.Stealth;
 import fr.lolmc.instance.InstanceHelper;
 import fr.lolmc.stats.ChampionStats;
 import fr.lolmc.stats.ResourceSystem;
 import fr.lolmc.util.DamageUtil;
 import fr.lolmc.util.MobCombat;
-import fr.lolmc.util.VisualEffectUtil;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -18,9 +19,12 @@ import org.bukkit.Sound;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitTask;
+import org.bukkit.entity.Display;
 import org.bukkit.util.Vector;
 
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
@@ -31,6 +35,7 @@ public final class Renata extends BaseChampion {
     private LivingEntity marked;
     private long markUntil = 0;
     private double markHp = 0;
+    private final List<Display> markIcon = new ArrayList<>();
 
     private Bailout self; // Patronage actif sur Renata elle-même
 
@@ -52,13 +57,14 @@ public final class Renata extends BaseChampion {
     private void leverage(Player c, LivingEntity t) {
         double d = (Kit.byLevel(c, 0.01, 0.02) + 0.02 * getStats().getFinalAP() / 100) * Kit.maxHp(t);
         Kit.magic(c, t, Kit.isEpic(t) ? Math.min(150, d) : d);
-        Kit.impact(t, Material.MAGENTA_STAINED_GLASS);
+        Fx.scatter(t.getLocation().add(0, 0.8, 0), 1.1, Material.MAGENTA_STAINED_GLASS, 6);
+        Fx.scatter(t.getLocation().add(0, 0.8, 0), 0.8, Material.GOLD_BLOCK, 3);
     }
     private boolean isMarked(LivingEntity t) { return t.equals(marked) && System.currentTimeMillis() < markUntil; }
 
     @Override public void onTick(Player c) {
         if (marked == null) return;
-        if (!isMarked(marked) || !Kit.alive(marked)) { marked = null; return; }
+        if (!isMarked(marked) || !Kit.alive(marked)) { marked = null; Fx.clear(markIcon); return; }
         double hp = Kit.hp(marked);
         // La cible vient d'être blessée : si le dernier attaquant est un allié, il consomme la marque
         if (hp < markHp - 0.5 && marked instanceof Player v) {
@@ -66,6 +72,7 @@ public final class Renata extends BaseChampion {
             Player by = last == null || last.equals(c.getUniqueId()) ? null : c.getServer().getPlayer(last);
             if (by != null && Kit.allies(c, c.getLocation(), 1e6, false).contains(by)) {
                 marked = null;
+                Fx.clear(markIcon);
                 leverage(c, v);
                 return;
             }
@@ -80,6 +87,8 @@ public final class Renata extends BaseChampion {
             marked = t;
             markUntil = System.currentTimeMillis() + 6000;
             if (fresh) leverage(c, t);
+            Fx.clear(markIcon);
+            markIcon.addAll(Fx.itemOn(t, Material.AMETHYST_SHARD, 2.6, 0.6, 120));
             markHp = Kit.hp(t);
         }
     }
@@ -103,12 +112,24 @@ public final class Renata extends BaseChampion {
             }
             double dmg = dmg(s);
             Kit.sound(c, Sound.ENTITY_FISHING_BOBBER_THROW, 1f, 0.7f);
-            Kit.shot(c, 9, 0.7, 14.5, false, Material.LEAD, e -> {
+            // Main mécanique ouverte, au bout de son câble
+            Location eye = c.getEyeLocation();
+            Material g = Material.GOLD_BLOCK, k = Material.PURPLE_CONCRETE;
+            Fx.Model hand = Fx.model(eye, eye.getYaw(), 1, 16, List.of(
+                    new Fx.Part(k, 0, 0, 0, 0.75, 0.3, 0.6), new Fx.Part(g, 0.3, 0, 0.55, 0.14, 0.18, 0.6), new Fx.Part(g, 0.1, 0, 0.62, 0.14, 0.18, 0.7),
+                    new Fx.Part(g, -0.1, 0, 0.62, 0.14, 0.18, 0.7), new Fx.Part(g, -0.3, 0, 0.55, 0.14, 0.18, 0.6), new Fx.Part(g, 0.52, 0, 0.1, 0.35, 0.18, 0.18),
+                    new Fx.Part(Material.MAGENTA_STAINED_GLASS, 0, 0, 0, 0.9, 0.45, 0.4), new Fx.Part(Material.IRON_BLOCK, 0, 0, -1.1, 0.12, 0.12, 1.6)));
+            hand.pose(eye.getYaw(), eye.getPitch(), 1, 1);
+            Vector way = eye.getDirection().multiply(14.5 / 20);
+            Kit.repeat(0, 1, 15, i -> hand.move(eye.clone().add(way.clone().multiply(i + 1))));
+            Kit.shotFrom(c, eye, eye.getDirection(), 9, 0.7, 14.5, false, null, null, e -> {
                 Kit.magic(c, e, dmg);
                 Kit.root(e, 20);
+                Fx.ringOn(e, 0.8, Material.PURPLE_CONCRETE, 20);
                 Kit.reveal(c, e, 20);
                 if (!Kit.alive(c) || !Kit.alive(e) || Kit.isEpic(e)) return;
                 held = e;
+                Fx.link(c, e, Material.MAGENTA_CONCRETE, 0.16, 20);
                 Kit.slow(c, 0.30, 20);
                 Kit.disarm(c, 20);
                 double left = getRemainingCooldown(c);
@@ -119,19 +140,22 @@ public final class Renata extends BaseChampion {
                     reduceCooldown(c, getRemainingCooldown(c) - Math.max(0, left - 1));
                 });
                 Kit.msg(c, "Relance : projeter la cible où tu regardes", NamedTextColor.LIGHT_PURPLE);
-            }, null);
+            }, (hits, at) -> hand.remove());
         }
         private void fling(Player c, LivingEntity e, double dmg) {
             boolean champ = Kit.isChampion(e);
             Set<UUID> hit = new HashSet<>();
             hit.add(e.getUniqueId());
             Kit.push(e, Kit.facing(c), 2.75, 11, null);
+            Fx.trail(e, Material.MAGENTA_STAINED_GLASS, 6);
+            Fx.slash(c, 1.6, 140, Material.PURPLE_STAINED_GLASS);
             Kit.sound(c, Sound.ENTITY_PLAYER_ATTACK_KNOCKBACK, 1f, 0.8f);
             Kit.repeat(1, 1, 7, i -> {
                 if (!Kit.alive(e) || !Kit.hasChampion(c)) return;
                 for (LivingEntity o : Kit.enemies(c, e.getLocation(), 1.3)) {
                     if (!hit.add(o.getUniqueId())) continue;
                     Kit.magic(c, o, dmg);
+                    Fx.explode(o.getLocation(), 1.1, Material.MAGENTA_STAINED_GLASS, Material.GOLD_BLOCK);
                     if (champ) Kit.stun(o, 10);
                 }
             });
@@ -149,11 +173,13 @@ public final class Renata extends BaseChampion {
         int left = 100, age = 0, burns = 0;
         boolean burning = false, over = false;
         BukkitTask task;
+        List<Display> icon = new ArrayList<>(); // contrat au-dessus de l'allié, tant que le Patronage dure
 
         Bailout(Player c, Player ally, double attack, double speed) {
             this.c = c; this.ally = ally; this.attack = attack; this.speed = speed;
         }
         void start() {
+            if (!Stealth.is(ally)) icon = Fx.itemOn(ally, Material.TOTEM_OF_UNDYING, 2.7, 0.55, 2400);
             task = Kit.repeat(0, 1, 2400, i -> tick());
             if (!ally.equals(c)) guard();
         }
@@ -176,9 +202,10 @@ public final class Renata extends BaseChampion {
                     hp.setCurrentHP(hp.getMaxHP() * 0.20);
                     Kit.msg(ally, "💼 Sauvé !", NamedTextColor.GREEN);
                     Kit.sound(ally, Sound.ITEM_TOTEM_USE, 0.8f, 1.3f);
+                    Fx.pillar(ally.getLocation(), 1.4, 5, Material.YELLOW_STAINED_GLASS, 14);
                     end();
                 } else if (++age % 5 == 0) {
-                    Kit.impact(ally, Material.MAGENTA_STAINED_GLASS);
+                    if (!Stealth.is(ally)) Fx.rise(ally, burns % 2 == 0 ? Material.MAGENTA_STAINED_GLASS : Material.PURPLE_CONCRETE, 5);
                     // Le dernier palier est toujours mortel, même avec un bouclier ou des soins
                     double burn = hp.getMaxHP() * 0.10;
                     if (++burns >= 40) { hp.setCurrentHP(1); Kit.stats(ally).clearShields(); }
@@ -191,10 +218,14 @@ public final class Renata extends BaseChampion {
                 double f = 1 + Math.min(1, age / 100.0);
                 Kit.attackSpeed(ally, attack * f, 5);
                 Kit.speed(ally, speed * f, 5);
+                if (age % 20 == 1 && !Stealth.is(ally)) Fx.rise(ally, Material.MAGENTA_STAINED_GLASS, 4);
             }
         }
         void burn() {
             burning = true; age = 0;
+            Fx.explode(ally.getLocation(), 1.8, Material.MAGENTA_STAINED_GLASS, Material.PURPLE_CONCRETE);
+            Fx.clear(icon);
+            if (!Stealth.is(ally)) icon = Fx.itemOn(ally, Material.WITHER_ROSE, 2.7, 0.8, 220);
             var hp = Kit.champ(ally).getHPSystem();
             hp.setCurrentHP(hp.getMaxHP());
             Kit.msg(ally, "💼 Sursis : élimine un champion pour survivre !", NamedTextColor.LIGHT_PURPLE);
@@ -202,6 +233,7 @@ public final class Renata extends BaseChampion {
         }
         void end() {
             over = true;
+            Fx.clear(icon);
             if (task != null) task.cancel();
             if (self == this) self = null;
         }
@@ -233,7 +265,10 @@ public final class Renata extends BaseChampion {
                 self = b;
             }
             b.start();
-            Kit.impact(ally, Material.MAGENTA_STAINED_GLASS);
+            if (!Stealth.is(ally)) {
+                if (!ally.equals(c)) Fx.link(c, ally, Material.MAGENTA_STAINED_GLASS, 0.14, 10);
+                Fx.rise(ally, Material.MAGENTA_STAINED_GLASS, 9);
+            }
             Kit.sound(c, Sound.ITEM_BOTTLE_FILL, 1f, 1.2f);
             if (!ally.equals(c)) Kit.msg(ally, "💼 Patronage de Renata", NamedTextColor.LIGHT_PURPLE);
         }
@@ -259,23 +294,42 @@ public final class Renata extends BaseChampion {
             Set<UUID> hit = new HashSet<>();
             hit.add(c.getUniqueId());
             Kit.shield(c, c, shield, 60);
+            Fx.shield(c, Material.MAGENTA_STAINED_GLASS, 60);
+            Fx.wave(c.getLocation(), 2.25, Material.MAGENTA_STAINED_GLASS, 8);
+            // Deux roquettes partent de ses flancs et se rejoignent devant elle, puis n'en font qu'une
+            double yaw = c.getLocation().getYaw();
+            Fx.Model[] twins = {rocket(pos, yaw, 0.7, 11), rocket(pos, yaw, 0.7, 11)};
+            Kit.repeat(0, 1, 9, i -> {
+                double u = (i + 1) / 9.0;
+                for (int k = 0; k < 2; k++) twins[k].move(pos.clone().add(side.clone().multiply((k == 0 ? 1.6 : -1.6) * Math.sin(Math.PI * (0.35 + 0.65 * u)))));
+                if (i == 8) for (var m : twins) m.remove();
+            });
+            Fx.Model[] big = {null};
             touch(c, pos, 2.25, hit, dmg, shield); // départ : autour de Renata
             Kit.sound(c, Sound.ENTITY_FIREWORK_ROCKET_LAUNCH, 1f, 0.8f);
             BukkitTask[] task = new BukkitTask[1];
-            task[0] = Kit.repeat(5, 1, 11, i -> {
+            task[0] = Kit.repeat(9, 1, 11, i -> {
+                if (big[0] == null) big[0] = rocket(pos, yaw, 1.3, 13);
                 Location next = pos.clone().add(step);
                 if (!c.isOnline() || !Kit.hasChampion(c)
-                        || fr.lolmc.champion.impl.mid.Yasuo.blocksProjectile(c, pos, next)) { task[0].cancel(); return; }
+                        || fr.lolmc.champion.impl.mid.Yasuo.blocksProjectile(c, pos, next)) { task[0].cancel(); big[0].remove(); return; }
                 boolean end = i == 10 || next.getBlock().getType().isSolid();
                 if (!next.getBlock().getType().isSolid()) pos.add(step);
-                for (int k = -1; k <= 1; k += 2) // deux roquettes côte à côte
-                    VisualEffectUtil.impact(pos.getWorld(), pos.clone().add(side.clone().multiply(0.6 * k)), Material.MAGENTA_STAINED_GLASS, 0.45f, 5L);
+                big[0].move(pos);
+                if (i % 2 == 0) Fx.sphere(pos.clone().subtract(dir.clone().multiply(1.2)), 0.35, Material.PURPLE_STAINED_GLASS, 9); // fumée
                 touch(c, pos, end ? 3.25 : 1.4, hit, dmg, shield);
                 if (!end) return;
-                Kit.burst(pos.clone().subtract(0, 1, 0), Material.MAGENTA_STAINED_GLASS, 2.6);
+                big[0].remove();
+                Fx.explode(pos.clone().subtract(0, 1, 0), 3.25, Material.MAGENTA_STAINED_GLASS, Material.GOLD_BLOCK);
                 pos.getWorld().playSound(pos, Sound.ENTITY_GENERIC_EXPLODE, 0.8f, 1.5f);
                 task[0].cancel();
             });
+        }
+        private static Fx.Model rocket(Location at, double yaw, double scale, int ticks) {
+            Material p = Material.PURPLE_CONCRETE, g = Material.GOLD_BLOCK;
+            return Fx.model(at, yaw, scale, ticks, List.of(
+                    new Fx.Part(p, 0, 0, 0, 0.36, 0.36, 1.1), new Fx.Part(g, 0, 0, 0.65, 0.24, 0.24, 0.3), new Fx.Part(g, 0, 0, -0.4, 0.8, 0.06, 0.3),
+                    new Fx.Part(g, 0, 0, -0.4, 0.06, 0.8, 0.3), new Fx.Part(Material.MAGENTA_STAINED_GLASS, 0, 0, -0.95, 0.3, 0.3, 0.7)));
         }
         /** Ennemis blessés et ralentis, alliés protégés, une seule fois par lancer. */
         private void touch(Player c, Location at, double r, Set<UUID> hit, double dmg, double shield) {
@@ -284,7 +338,10 @@ public final class Renata extends BaseChampion {
                 Kit.magic(c, e, dmg);
                 Kit.slow(e, 0.30, 40);
             }
-            for (Player a : Kit.allies(c, at, r + 0.5, false)) if (hit.add(a.getUniqueId())) Kit.shield(c, a, shield, 60);
+            for (Player a : Kit.allies(c, at, r + 0.5, false)) if (hit.add(a.getUniqueId())) {
+                Kit.shield(c, a, shield, 60);
+                Fx.shield(a, Material.MAGENTA_STAINED_GLASS, 60);
+            }
         }
         @Override public String getDynamicDescription(ChampionStats s) {
             return String.format("Roquettes : %.0f dégâts magiques et ralentissement de 30%% (2 s) aux ennemis ; bouclier de %.0f (3 s) à Renata et aux alliés touchés.", dmg(s), shield(s));
@@ -307,17 +364,36 @@ public final class Renata extends BaseChampion {
             Kit.sound(c, Sound.ENTITY_EVOKER_PREPARE_ATTACK, 1f, 0.8f);
             BukkitTask[] task = new BukkitTask[1];
             double[] done = {0};
-            task[0] = Kit.repeat(15, 2, 32, i -> {
-                if (!c.isOnline() || !Kit.hasChampion(c) || i == 0 && !Kit.alive(c) || done[0] >= 20) { task[0].cancel(); return; }
-                double st = 0.65 + 0.35 * Math.min(1, done[0] / 20); // le nuage accélère de 6,5 à 10 blocs/s
+            // Annonce : couloir du nuage au sol pendant l'incantation
+            Location foot = c.getLocation().add(0, 0.1, 0);
+            for (int k = -1; k <= 1; k += 2) Fx.beam(foot.clone().add(side.clone().multiply(2.5 * k)), dir, 20, 0.25, Material.MAGENTA_STAINED_GLASS, null, 18);
+            Fx.orbit(c, Material.DRAGON_BREATH, 4, 1.1, 15);
+            Fx.Model[] cloud = {null};
+            task[0] = Kit.repeat(15, 1, 64, i -> {
+                if (!c.isOnline() || !Kit.hasChampion(c) || i == 0 && !Kit.alive(c) || done[0] >= 20) {
+                    task[0].cancel();
+                    if (cloud[0] != null) { cloud[0].remove(); Fx.wave(pos.clone().subtract(0, 1, 0), 2.5, Material.PURPLE_STAINED_GLASS, 10); }
+                    return;
+                }
+                if (i == 0) cloud[0] = cloud(pos, dir);
+                double st = 0.325 + 0.175 * Math.min(1, done[0] / 20); // le nuage accélère de 6,5 à 10 blocs/s
                 done[0] += st;
                 pos.add(dir.clone().multiply(st));
-                for (double o = -2; o <= 2; o += 1)
-                    VisualEffectUtil.impact(pos.getWorld(), pos.clone().add(side.clone().multiply(o)).add(0, Math.random() - 0.3, 0),
-                            i % 2 == 0 ? Material.MAGENTA_STAINED_GLASS : Material.PURPLE_STAINED_GLASS, 0.8f, 8L);
+                cloud[0].move(pos.clone().add(0, 0.15 * Math.sin(i * 0.5), 0));
+                if (i % 4 == 0) Fx.sphere(pos.clone().add(side.clone().multiply((i / 4 % 3 - 1) * 1.6)).subtract(dir.clone().multiply(1.2)), 0.9,
+                        i % 8 == 0 ? Material.MAGENTA_STAINED_GLASS : Material.PURPLE_STAINED_GLASS, 14); // volutes laissées derrière
                 for (LivingEntity e : Kit.enemies(c, pos, 2.5))
                     if ((Kit.isChampion(e) || Kit.isMinion(e)) && hit.add(e.getUniqueId())) berserk(c, e, ticks);
             });
+        }
+        /** Vague de gaz large de 5 blocs, crête plus haute au milieu. */
+        private Fx.Model cloud(Location at, Vector dir) {
+            Material a = Material.MAGENTA_STAINED_GLASS, b = Material.PURPLE_STAINED_GLASS, k = Material.PINK_STAINED_GLASS;
+            return Fx.model(at, Math.toDegrees(Math.atan2(-dir.getX(), dir.getZ())), 1, 68, List.of(
+                    new Fx.Part(a, 0, 0.3, 0.3, 1.5, 2.2, 1.5, 0.3), new Fx.Part(b, 1.1, 0.1, 0.1, 1.3, 1.8, 1.4, 0.5), new Fx.Part(b, -1.1, 0.1, 0.1, 1.3, 1.8, 1.4, -0.4),
+                    new Fx.Part(a, 2, -0.2, -0.3, 1, 1.3, 1.2, 0.2), new Fx.Part(a, -2, -0.2, -0.3, 1, 1.3, 1.2, 0.6), new Fx.Part(k, 0.5, 1.2, 0, 0.8, 0.8, 0.8, 0.7),
+                    new Fx.Part(k, -0.6, 1.1, 0.2, 0.7, 0.7, 0.7, 0.3), new Fx.Part(b, 0, -0.4, -0.9, 2.6, 0.9, 1, 0.2), new Fx.Part(k, 1.6, 0.8, -0.2, 0.6, 0.6, 0.6, 0.5),
+                    new Fx.Part(k, -1.7, 0.7, 0, 0.55, 0.55, 0.55, 0.9), new Fx.Part(Material.GOLD_BLOCK, 0.4, 0.4, 0.4, 0.14, 0.14, 0.14), new Fx.Part(Material.GOLD_BLOCK, -0.9, 0, 0.3, 0.14, 0.14, 0.14)));
         }
 
         /** Cible la plus proche à frapper : d'abord ses propres alliés (champions, puis sbires), sinon ses ennemis. */
@@ -341,6 +417,7 @@ public final class Renata extends BaseChampion {
             Kit.charm(t, v, ticks); // marche vers sa victime sans pouvoir agir autrement
             if (!Kit.immobilized(t)) return; // insensible aux contrôles
             Player p = t instanceof Player x ? x : null;
+            if (p == null || !Stealth.is(p)) Fx.icon(t, Material.REDSTONE, ticks); // rage
             if (p != null) Kit.msg(p, "😵 Fou furieux !", NamedTextColor.LIGHT_PURPLE);
             double ad = p != null ? Kit.stats(p).getFinalAD() : MobCombat.getAD(t);
             double speed = p != null ? Kit.stats(p).getFinalAttackSpeed() : MobCombat.getAttackSpeed(t);
@@ -349,7 +426,7 @@ public final class Renata extends BaseChampion {
             Kit.repeat(4, period, Math.max(1, (ticks - 4) / period + 1), i -> {
                 if (!Kit.alive(t) || !Kit.alive(v) || !Kit.immobilized(t) || !v.getWorld().equals(t.getWorld())
                         || v.getLocation().distance(t.getLocation()) > reach) return;
-                Kit.impact(v, Material.MAGENTA_STAINED_GLASS);
+                Fx.cut(v, Material.MAGENTA_STAINED_GLASS, 1);
                 // Un coup porté à un allié est crédité à Renata
                 if (Kit.isEnemy(c, v)) DamageUtil.damageEntity(c, v, ad, false, DamageUtil.Type.PHYSICAL);
                 else if (v instanceof Player a) DamageUtil.damage(p, a, ad, false, DamageUtil.Type.PHYSICAL);

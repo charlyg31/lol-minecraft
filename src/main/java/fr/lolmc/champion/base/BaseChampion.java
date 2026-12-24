@@ -160,6 +160,7 @@ public abstract class BaseChampion {
         if (slot >= 1) fr.lolmc.champion.kit.Stealth.onAction(caster); // avant le sort : il peut rendre invisible
         ability.setLevel(levelSystem.getAbilityRank(slot));
         ability.consumeCancelled(); ability.consumeDeferred(); // état d'un cast précédent
+        int effects = fr.lolmc.champion.kit.Fx.count();
         ability.cast(caster, stats, target);
         // Sort sans cible : ressource rendue, pas de recharge, pas d'interruption du recall
         if (ability.consumeCancelled()) {
@@ -169,6 +170,9 @@ public abstract class BaseChampion {
             return;
         }
         fr.lolmc.instance.InstanceHelper.baseManager(caster).onAction(caster); // un sort interrompt le recall
+        // Aucun effet visible dès le lancer (bonus, charge, sort différé) : l'icône du sort s'affiche au-dessus du lanceur
+        if (slot >= 1 && fr.lolmc.champion.kit.Fx.count() == effects && !fr.lolmc.champion.kit.Stealth.is(caster))
+            fr.lolmc.champion.kit.Fx.icon(caster, ability.getIcon(), 14);
         // Lancer un sort révèle le lanceur, même depuis un bush, si un ennemi est proche
         var bush = fr.lolmc.LolPlugin.getInstance().getBushManager();
         if (bush != null) bush.revealOnAttack(caster);

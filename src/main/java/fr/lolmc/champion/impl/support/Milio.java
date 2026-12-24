@@ -4,8 +4,11 @@ import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
 import fr.lolmc.champion.base.EmpoweredAttack;
+import fr.lolmc.champion.kit.Fx.Part;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
 import fr.lolmc.champion.kit.Recast;
+import fr.lolmc.champion.kit.Stealth;
 import fr.lolmc.stats.ChampionStats;
 import fr.lolmc.stats.ResourceSystem;
 import fr.lolmc.util.TargetingUtil.DmgType;
@@ -13,20 +16,35 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
-import org.bukkit.entity.BlockDisplay;
+import org.bukkit.entity.Display;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
+import org.bukkit.util.Vector;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 /** Milio, valeurs du wiki LoL. */
 public final class Milio extends BaseChampion {
 
     private long firedUpUntil = 0; // passif sur Milio lui-même
     private long busyUntil = 0;    // aucun autre sort juste après Q ou R
+    private final Map<UUID, List<Display>> embers = new HashMap<>(); // flammèche au-dessus des alliés enflammés
+
+    private static final Material FIRE = Material.ORANGE_STAINED_GLASS, GLOW = Material.YELLOW_STAINED_GLASS;
+    private static final List<Part> BALL = List.of(
+            new Part(Material.SHROOMLIGHT, 0, 0, 0, 0.7, 0.7, 0.7), new Part(Material.MAGMA_BLOCK, 0, 0, 0, 0.78, 0.5, 0.5, 0.78), new Part(FIRE, 0, 0, 0, 1.05, 1.05, 1.05, 0.78),
+            new Part(GLOW, 0, 0.1, -0.8, 0.5, 0.5, 0.8), new Part(FIRE, 0, 0.15, -1.4, 0.25, 0.25, 0.7));
+    /** Petite flamme aux grands yeux. */
+    private static final List<Part> FUEMIGO = List.of(
+            new Part(FIRE, 0, 0.75, 0, 0.9, 0.9, 0.9), new Part(Material.SHROOMLIGHT, 0, 0.6, 0, 0.6, 0.6, 0.6), new Part(GLOW, 0, 1.3, 0, 0.6, 0.5, 0.6, 0.4), new Part(FIRE, 0.05, 1.7, 0, 0.3, 0.6, 0.3, 0.3),
+            new Part(Material.BLACK_CONCRETE, 0.2, 0.75, 0.44, 0.13, 0.2, 0.06), new Part(Material.BLACK_CONCRETE, -0.2, 0.75, 0.44, 0.13, 0.2, 0.06),
+            new Part(FIRE, 0.55, 0.65, 0.1, 0.3, 0.2, 0.2), new Part(FIRE, -0.55, 0.65, 0.1, 0.3, 0.2, 0.2));
+    private static final List<Part> CAMP = List.of(
+            new Part(Material.OAK_LOG, 0, 0.12, 0, 1.3, 0.24, 0.24), new Part(Material.OAK_LOG, 0, 0.14, 0, 0.24, 0.24, 1.3), new Part(Material.COBBLESTONE, 0, 0.05, 0, 1.0, 0.1, 1.0));
 
     public Milio() {
         super("milio", "Milio", ChampionRole.SUPPORT,
@@ -46,26 +64,64 @@ public final class Milio extends BaseChampion {
         super.tryUseAbility(c, slot, target);
     }
 
+    /** Modèle accroché à une unité ({@code spin} : degrés par tick, 0 = tourné comme elle) ; disparaît si elle meurt ou devient invisible. */
+    private static Fx.Model attach(LivingEntity e, double height, double scale, double spin, int ticks, List<Part> parts) {
+        Fx.Model m = Fx.model(e.getLocation().add(0, height, 0), e.getLocation().getYaw(), scale, ticks + 1, parts);
+        Kit.repeat(0, 1, ticks, i -> {
+            if (!m.alive()) return;
+            if (!Kit.alive(e) || e instanceof Player p && Stealth.is(p)) { m.remove(); return; }
+            Location at = e.getLocation().add(0, height, 0);
+            m.move(at);
+            if (spin != 0) m.pose(spin * (i + 1), 0, scale, 1);
+            else if (i % 2 == 0) m.pose(at.getYaw(), 0, scale, 2);
+        });
+        return m;
+    }
+    /** Modèle qui vole comme un projectile, à la même vitesse ; à retirer quand le projectile s'arrête. */
+    private static Fx.Model fly(Location from, Vector dir, double range, double speed, double scale, double spin, List<Part> parts) {
+        Vector d = dir.clone().normalize();
+        Location start = from.clone().setDirection(d);
+        int ticks = (int) Math.ceil(range / speed * 20) + 1;
+        Fx.Model m = Fx.model(start, start.getYaw(), scale, ticks + 2, parts);
+        m.pose(start.getYaw(), start.getPitch(), scale, 1);
+        Kit.repeat(0, 1, ticks, i -> {
+            if (!m.alive()) return;
+            m.move(start.clone().add(d.clone().multiply(Math.min(range, speed / 20 * (i + 1)))));
+            if (spin != 0) m.pose(start.getYaw() + spin * (i + 1), start.getPitch(), scale, 1);
+        });
+        return m;
+    }
+    /** Cercle de {@code n} cubes, rayon {@code r} (pièces d'un modèle). */
+    private static List<Part> circle(Material m, int n, double r, double y, double size) {
+        List<Part> l = new ArrayList<>();
+        for (int i = 0; i < n; i++) l.add(new Part(m, r * Math.cos(2 * Math.PI * i / n), y, r * Math.sin(2 * Math.PI * i / n), size, size, size));
+        return l;
+    }
+
     // ── Passif Tout feu tout flamme : la prochaine attaque de l'allié touché brûle sa cible ──
 
     private void fireUp(Player c, Player ally) {
         if (ally.equals(c)) firedUpUntil = System.currentTimeMillis() + 4000;
         else if (!EmpoweredAttack.isArmed(ally.getUniqueId())) // ne remplace pas une attaque renforcée de l'allié
             EmpoweredAttack.arm(ally, 4000, (a, t, normal) -> { burn(c, a, t); return false; });
-        Kit.ring(ally.getLocation(), 0.8, Material.ORANGE_STAINED_GLASS, 12);
+        douse(ally);
+        embers.put(ally.getUniqueId(), Fx.itemOn(ally, Material.BLAZE_POWDER, 2.7, 0.6, 80));
     }
+    private void douse(Player ally) { var l = embers.remove(ally.getUniqueId()); if (l != null) Fx.clear(l); }
     private void burn(Player c, Player ally, LivingEntity t) {
         if (!Kit.hasChampion(c) || !Kit.hasChampion(ally)) return;
         Kit.magic(c, t, Kit.byStep(c, new int[]{7, 13}, 0.07, 0.11, 0.15) * Kit.stats(ally).getFinalAD());
         Kit.dot(c, t, Kit.byLevel(c, 10, 50) + 0.20 * getStats().getFinalAP(), 6, 5, DmgType.MAGICAL);
-        Kit.impact(t, Material.ORANGE_STAINED_GLASS);
+        douse(ally);
+        Fx.sphere(t.getLocation().add(0, 1, 0), 0.8, FIRE, 9);
+        Kit.repeat(5, 5, 6, i -> { if (Kit.alive(t) && i % 2 == 0) Fx.rise(t, FIRE, 3); });
     }
     @Override public void onDamageDealt(Player self, LivingEntity t, double dealt, boolean ability) {
         if (System.currentTimeMillis() >= firedUpUntil) return;
         firedUpUntil = 0;
         burn(self, self, t);
     }
-    @Override public void onDeath(Player self, Player killer) { firedUpUntil = 0; }
+    @Override public void onDeath(Player self, Player killer) { firedUpUntil = 0; douse(self); }
 
     class Q extends BaseAbility {
         Q() {
@@ -83,7 +139,9 @@ public final class Milio extends BaseChampion {
                 if (!Kit.alive(c)) return;
                 Location from = c.getLocation();
                 Kit.sound(c, Sound.ENTITY_BLAZE_SHOOT, 1f, 1.2f);
-                Kit.shot(c, 12, 0.6, 12, false, Material.FIRE_CHARGE, null, (hits, at) -> {
+                Fx.Model ball = fly(c.getEyeLocation(), c.getEyeLocation().getDirection(), 12, 12, 1.1, 0, BALL);
+                Kit.shot(c, 12, 0.6, 12, false, null, null, (hits, at) -> {
+                    ball.remove();
                     LivingEntity first = hits.isEmpty() ? null : hits.get(0);
                     boolean small = first == null || Kit.isChampion(first);
                     if (first != null) {
@@ -91,10 +149,22 @@ public final class Milio extends BaseChampion {
                         Kit.stun(first, 20);
                     }
                     // Le ballon rebondit puis explose là où la cible a été repoussée
+                    double reach = small ? 2.5 : 2.75;
+                    Location ground = at.clone().subtract(0, 1, 0);
+                    if (first != null) { Fx.wave(first.getLocation(), 1.2, GLOW, 6); Fx.ringOn(first, reach, FIRE, 12); }
+                    else Kit.ring(ground, reach, FIRE, 12);
+                    Fx.Model bounce = Fx.model(at, 0, 1.1, 14, BALL);
+                    Kit.repeat(0, 1, 12, i -> {
+                        double k = (i + 1) / 12.0;
+                        Location to = Kit.alive(first) ? first.getLocation().add(0, 0.8, 0) : at;
+                        if (!to.getWorld().equals(at.getWorld())) return;
+                        bounce.move(at.clone().add(to.toVector().subtract(at.toVector()).multiply(k)).add(0, 10 * k * (1 - k), 0));
+                        bounce.pose(30 * i, 0, 1.1 + 0.4 * k, 1);
+                    });
                     Kit.later(12, () -> {
                         if (!c.isOnline() || !Kit.hasChampion(c)) return;
-                        Location end = Kit.alive(first) ? first.getLocation() : at;
-                        double radius = small ? 2.5 : 2.75;
+                        Location end = Kit.alive(first) ? first.getLocation() : ground;
+                        double radius = reach;
                         boolean champ = false;
                         for (var e : Kit.enemies(c, end, radius)) {
                             champ |= Kit.isChampion(e);
@@ -102,7 +172,7 @@ public final class Milio extends BaseChampion {
                             Kit.slow(e, slow, 30);
                         }
                         if (champ) Kit.resource(c, cost * 0.5);
-                        Kit.burst(end, Material.ORANGE_STAINED_GLASS, radius);
+                        Fx.explode(end, radius, FIRE, Material.MAGMA_BLOCK);
                         c.getWorld().playSound(end, Sound.ENTITY_GENERIC_EXPLODE, 0.7f, 1.5f);
                     });
                 });
@@ -146,10 +216,24 @@ public final class Milio extends BaseChampion {
             deferCooldown(); overrideCost(0);
             recast.open(124, () -> end(c, s));
             double tick = heal(s) / 24, bonus = Kit.at(getLevel(), 0.10, 0.125, 0.15, 0.175, 0.20);
-            BlockDisplay fire = Kit.display(at, Material.CAMPFIRE, 0.9f, 0.9f);
+            // Fuemigo sur son feu de bois, dans un cercle au rayon exact du soin ; tout glisse avec lui
+            List<Part> camp = new ArrayList<>(FUEMIGO);
+            camp.addAll(CAMP);
+            Fx.Model fire = Fx.model(at, c.getLocation().getYaw(), 1, 126, camp), edge = Fx.model(at, 0, 1, 126, circle(FIRE, 26, 4.15, 0.12, 0.3));
+            Fx.disc(at, 4.15, FIRE, 12);
+            Location[] shown = {at.clone()};
+            Kit.repeat(0, 1, 121, i -> {
+                if (!fire.alive()) return;
+                if (!shown[0].getWorld().equals(at.getWorld())) shown[0] = at.clone();
+                Vector left = at.toVector().subtract(shown[0].toVector());
+                if (left.lengthSquared() > 0.01) shown[0].add(left.multiply(0.3));
+                fire.move(shown[0].clone().add(0, 0.08 * Math.sin(i * 0.4), 0));
+                edge.move(shown[0]);
+                if (i % 2 == 0) { edge.pose(2 * i, 0, 1, 2); fire.pose(Kit.alive(c) ? c.getLocation().getYaw() : 0, 0, 1 + 0.06 * Math.sin(i * 0.5), 2); }
+            });
             Kit.repeat(0, 5, 25, i -> {
                 if (i >= 24 || !c.isOnline() || !Kit.hasChampion(c)) {
-                    fire.remove();
+                    fire.remove(); edge.remove();
                     for (Player p : new ArrayList<>(ranged.keySet())) dropRange(p);
                     return;
                 }
@@ -159,14 +243,12 @@ public final class Milio extends BaseChampion {
                             : at.clone().add(Kit.toward(at, followed.getLocation()).multiply(Math.min(1.6, d - 1.2)));
                     at.setY(followed.getLocation().getY());
                 }
-                Location shown = at.clone(); shown.setYaw(0); shown.setPitch(0);
-                fire.teleport(shown);
-                if (i % 2 == 0) Kit.ring(at, 4.15, Material.ORANGE_STAINED_GLASS, 12);
                 List<Player> in = Kit.allies(c, at, 4.15, true);
                 for (Player p : new ArrayList<>(ranged.keySet())) if (!in.contains(p)) dropRange(p);
                 for (Player p : in) {
                     Kit.heal(c, p, tick);
                     if (i % 12 == 0) fireUp(c, p);
+                    if (i % 4 == 0) Fx.rise(p, GLOW, 3);
                     if (ranged.containsKey(p)) continue;
                     BaseChampion ch = Kit.champ(p);
                     double r = ch.getAutoAttackRange(), v = r + (r - 1.3) * bonus;
@@ -206,6 +288,10 @@ public final class Milio extends BaseChampion {
         @Override public void cast(Player c, ChampionStats s, Player t) {
             Player ally = Kit.aimedAllyOrSelf(c, 7.15);
             Kit.shield(c, ally, shield(s), 50);
+            Fx.shield(ally, FIRE, 50);
+            List<Part> flames = new ArrayList<>(circle(Material.SHROOMLIGHT, 3, 1.0, 0, 0.2));
+            flames.addAll(circle(FIRE, 3, 1.0, 0.1, 0.36));
+            attach(ally, 1, 1, 12, 50, flames);
             Kit.speed(ally, Kit.at(getLevel(), 0.12, 0.14, 0.16, 0.18, 0.20), 50);
             fireUp(c, ally);
             Kit.sound(c, Sound.BLOCK_FIRE_AMBIENT, 1f, 1.5f);
@@ -232,8 +318,17 @@ public final class Milio extends BaseChampion {
                 ChampionStats as = Kit.stats(a);
                 Kit.buff(60, () -> as.addTenacity(0.65), () -> as.addTenacity(-0.65));
                 fireUp(c, a);
+                Fx.rise(a, GLOW, 8);
+                if (!a.equals(c)) Fx.pillar(a.getLocation(), 1.1, 3.5, FIRE, 16);
             }
-            Kit.ring(c.getLocation(), 7, Material.ORANGE_STAINED_GLASS, 20);
+            // Fuemigo géant qui jaillit au-dessus de Milio, et vague de flammes jusqu'au rayon exact
+            Location at = c.getLocation();
+            Fx.wave(at, 7, FIRE, 14);
+            Fx.disc(at, 7, GLOW, 16);
+            Fx.Model giant = Fx.model(at.clone().add(0, 1.5, 0), at.getYaw(), 0.3, 32, FUEMIGO);
+            Kit.later(1, () -> giant.pose(at.getYaw(), 0, 3.2, 7));
+            Kit.later(20, () -> giant.pose(at.getYaw() + 90, 0, 0.05, 8));
+            Kit.repeat(0, 1, 28, i -> giant.move(at.clone().add(0, 1.5 + 0.07 * i, 0)));
             Kit.sound(c, Sound.ITEM_TOTEM_USE, 0.7f, 1.4f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {

@@ -5,13 +5,13 @@ import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
 import fr.lolmc.champion.impl.mid.Yasuo;
 import fr.lolmc.champion.kit.Kit;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.stats.ChampionStats;
 import fr.lolmc.stats.ResourceSystem;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
-import org.bukkit.entity.BlockDisplay;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitTask;
@@ -19,6 +19,7 @@ import org.bukkit.util.Vector;
 
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -70,6 +71,8 @@ public final class Yuumi extends BaseChampion {
         setAutoAttackRange(0); // pas d'attaque de base tant qu'elle est attachée
         if (attachedAt < sharedHealUntil) { Kit.heal(c, ally, sharedHeal); sharedHealUntil = 0; }
         Kit.msg(ally, "Yuumi est avec toi", NamedTextColor.LIGHT_PURPLE);
+        Fx.rise(ally, Material.PINK_STAINED_GLASS, 8);
+        Fx.itemOn(ally, Material.PINK_TULIP, 2.75, 0.7, 30);
         Kit.sound(c, Sound.ENTITY_CAT_PURREOW, 1f, 1.2f);
         follow(c);
     }
@@ -134,6 +137,7 @@ public final class Yuumi extends BaseChampion {
         passiveReady = now + (long) (Kit.byLevel(self, 20, 8) * 1000);
         double heal = Kit.byLevel(self, 20, 110) + 0.30 * getStats().getFinalAP();
         Kit.heal(self, self, heal);
+        Fx.rise(attached() ? anchor : self, Material.LIME_STAINED_GLASS, 8);
         if (attached()) Kit.heal(self, anchor, heal);
         else { sharedHeal = heal; sharedHealUntil = now + 4000; }
         Kit.sound(self, Sound.ENTITY_CAT_PURR, 1f, 1.3f);
@@ -154,7 +158,10 @@ public final class Yuumi extends BaseChampion {
             int rank = getLevel(), life = guided ? 37 : (int) Math.ceil(8.5 / 9.5 * 20); // attachée : 1,35 s guidée puis 0,5 s accélérée
             Location pos = c.getEyeLocation();
             Vector dir = c.getEyeLocation().getDirection();
-            BlockDisplay fish = Kit.display(pos, Material.PRISMARINE, 0.35f, 0.35f);
+            Material scale = Material.ORANGE_CONCRETE, light = Material.PINK_STAINED_GLASS;
+            Fx.Model fish = Fx.model(pos, pos.getYaw(), 0.9, life + 3, List.of(new Fx.Part(scale, 0, 0, 0, 0.35, 0.5, 0.9), new Fx.Part(Material.WHITE_CONCRETE, 0, -0.05, 0.5, 0.28, 0.35, 0.25),
+                    new Fx.Part(scale, 0, 0, -0.65, 0.12, 0.7, 0.35), new Fx.Part(scale, 0, 0.32, -0.05, 0.1, 0.25, 0.4, -0.3),
+                    new Fx.Part(Material.BLACK_CONCRETE, 0, 0.08, 0.48, 0.38, 0.1, 0.1), new Fx.Part(light, 0, 0, 0, 0.7, 0.8, 1.3)));
             BukkitTask[] flight = new BukkitTask[1];
             flight[0] = Kit.repeat(0, 1, life, i -> {
                 boolean boosted = guided && i >= 27;
@@ -175,7 +182,12 @@ public final class Yuumi extends BaseChampion {
                     stop = true;
                     break;
                 }
-                fish.teleport(pos);
+                fish.move(pos);
+                if (i % 2 == 0) {
+                    Location look = pos.clone().setDirection(dir);
+                    fish.pose(look.getYaw(), look.getPitch(), boosted ? 1.5 : 0.9, 2);
+                }
+                if (guided && i == 27) pos.getWorld().playSound(pos, Sound.ENTITY_FIREWORK_ROCKET_LAUNCH, 0.8f, 1.6f);
                 if (stop) { fish.remove(); flight[0].cancel(); }
             });
             Kit.sound(c, Sound.ENTITY_CAT_HISS, 0.8f, 1.5f);
@@ -195,7 +207,8 @@ public final class Yuumi extends BaseChampion {
         private void strike(Player c, LivingEntity e, double dmg, boolean boosted, int rank) {
             boolean champion = Kit.isChampion(e);
             Kit.magic(c, e, dmg);
-            Kit.impact(e, Material.PRISMARINE);
+            Fx.scatter(e.getLocation().add(0, 0.6, 0), boosted ? 1.8 : 1.1, boosted ? Material.MAGENTA_STAINED_GLASS : Material.PINK_STAINED_GLASS, 10);
+            if (boosted) Fx.wave(e.getLocation(), 1.6, Material.MAGENTA_STAINED_GLASS, 8);
             if (!champion) return;
             Kit.reveal(c, e, 20);
             boolean friend = onBestFriend();
@@ -232,6 +245,8 @@ public final class Yuumi extends BaseChampion {
             if (ally == null) {
                 if (!attached()) { cancelCast(); Kit.msg(c, "Aucun allié visé", NamedTextColor.GRAY); return; }
                 detach();
+                busyUntil = now + 250;
+                Fx.trail(c, Material.PINK_STAINED_GLASS, 5);
                 Kit.dashForward(c, 2.5, 12, null);
                 return;
             }
@@ -242,6 +257,7 @@ public final class Yuumi extends BaseChampion {
             Kit.channel(c, 5, 5, false, null, done -> {
                 if (!done || !Kit.alive(to)) { busyUntil = 0; return; }
                 detach();
+                Fx.trail(c, Material.PINK_STAINED_GLASS, 12);
                 Kit.dashTo(c, to, speed, () -> {
                     busyUntil = 0;
                     if (Kit.immobilized(c)) { interrupted = true; triggerCooldown(c, s); return; }
@@ -271,7 +287,9 @@ public final class Yuumi extends BaseChampion {
             var res = Kit.champ(p).getResourceSystem();
             if (attached() && res != null && res.getType() == ResourceSystem.ResourceType.MANA)
                 Kit.resource(p, Kit.at(getLevel(), 20, 24, 28, 32, 36) * (2 - res.getRatio()));
-            Kit.ring(p.getLocation(), 1.2, Material.PINK_STAINED_GLASS, 15);
+            Fx.shield(p, Material.PINK_STAINED_GLASS, 60);
+            Fx.rise(p, Material.MAGENTA_STAINED_GLASS, 8);
+            Fx.trail(p, Material.PINK_STAINED_GLASS, 15);
             Kit.sound(c, Sound.ENTITY_CAT_AMBIENT, 1f, 1.6f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -291,31 +309,53 @@ public final class Yuumi extends BaseChampion {
         @Override public void cast(Player c, ChampionStats s, Player t) {
             double dmg = dmg(s), heal = heal(s);
             Map<UUID, Integer> hits = new HashMap<>();
+            Material cover = Material.PURPLE_CONCRETE, page = Material.WHITE_CONCRETE;
+            Fx.Model book = Fx.model(c.getLocation(), c.getLocation().getYaw(), 1, 72, List.of( // grand livre ouvert devant elle
+                    new Fx.Part(cover, 0.62, 1.7, 1.3, 1.25, 1.6, 0.1), new Fx.Part(cover, -0.62, 1.7, 1.3, 1.25, 1.6, 0.1),
+                    new Fx.Part(page, 0.58, 1.7, 1.4, 1.05, 1.4, 0.12), new Fx.Part(page, -0.58, 1.7, 1.4, 1.05, 1.4, 0.12),
+                    new Fx.Part(Material.GOLD_BLOCK, 0, 1.7, 1.25, 0.15, 1.65, 0.15), new Fx.Part(Material.MAGENTA_STAINED_GLASS, 0, 1.7, 1.5, 0.7, 0.7, 0.1)));
+            book.ride(c, 1, 70);
             Kit.channel(c, 70, 14, false, wave -> {
-                Location from = c.getLocation();
-                Vector dir = Kit.facing(c);
-                for (double side : new double[]{-2, 0, 2})
-                    Kit.beam(from.clone().add(dir.clone().rotateAroundY(Math.PI / 2).multiply(side)).add(0, 0.8, 0), dir, 11, Material.PINK_STAINED_GLASS, 7);
                 Kit.sound(c, Sound.ITEM_BOOK_PAGE_TURN, 1.5f, 0.8f);
-                for (var e : Kit.inLine(c, from, dir, 11, 2.25)) {
+                launch(c, wave, dmg, heal, hits);
+            }, done -> book.remove());
+        }
+        /** Une vague : elle part droit devant à 30 blocs/s et agit sur ceux qu'elle rejoint. */
+        private void launch(Player c, int wave, double dmg, double heal, Map<UUID, Integer> hits) {
+            Location from = c.getLocation();
+            Vector dir = Kit.facing(c);
+            Material glow = wave == 4 ? Material.MAGENTA_STAINED_GLASS : Material.PINK_STAINED_GLASS;
+            Fx.Model crest = Fx.model(from, from.getYaw(), 1, 10, List.of(new Fx.Part(glow, 0, 0.7, 0, 1.6, 1.4, 0.4, -0.3),
+                    new Fx.Part(glow, 1.4, 0.55, -0.3, 1.3, 1.1, 0.4, -0.3), new Fx.Part(glow, -1.4, 0.55, -0.3, 1.3, 1.1, 0.4, -0.3),
+                    new Fx.Part(Material.WHITE_CONCRETE, 0.8, 1.2, 0.1, 0.5, 0.06, 0.7), new Fx.Part(Material.WHITE_CONCRETE, -0.9, 0.9, 0.1, 0.5, 0.06, 0.7),
+                    new Fx.Part(glow, 0, 0.1, -0.6, 4.5, 0.15, 0.8)));
+            Set<UUID> reached = new HashSet<>();
+            if (attached() && Kit.alive(anchor)) { reached.add(anchor.getUniqueId()); mend(c, anchor, heal, wave); }
+            Kit.repeat(0, 1, 8, i -> {
+                if (!c.isOnline() || !Kit.hasChampion(c) || !from.getWorld().equals(c.getWorld())) return;
+                double front = Math.min(11, 1.5 * (i + 1));
+                crest.move(from.clone().add(dir.clone().multiply(front)));
+                for (var e : Kit.inLine(c, from, dir, front, 2.25)) {
+                    if (!reached.add(e.getUniqueId())) continue;
                     int n = hits.merge(e.getUniqueId(), 1, Integer::sum);
                     Kit.magic(c, e, n == 1 ? dmg : 0.25 * dmg);
                     Kit.slow(e, Math.min(0.50, 0.10 * n), 25);
+                    Kit.impact(e, glow);
                 }
-                Set<Player> healed = new HashSet<>();
                 for (Player p : Kit.allies(c, from, 13, false)) {
                     Vector to = p.getLocation().toVector().subtract(from.toVector()).setY(0);
                     double along = to.dot(dir);
-                    if (along >= -1 && along <= 11.5 && to.subtract(dir.clone().multiply(along)).length() <= 2.75) healed.add(p);
+                    if (along >= -1 && along <= front + 0.5 && to.subtract(dir.clone().multiply(along)).length() <= 2.75
+                            && Kit.alive(p) && reached.add(p.getUniqueId())) mend(c, p, heal, wave);
                 }
-                if (attached() && Kit.alive(anchor)) healed.add(anchor);
-                for (Player p : healed) {
-                    double v = heal * (bestFriend(p) ? 1 + Kit.byLevel(c, 0.30, 0.60) : 1), missing = Kit.missingHp(p);
-                    Kit.heal(c, p, v);
-                    if (v > missing) Kit.shield(c, p, v - missing, 30 + 14 * (4 - wave)); // surplus en bouclier
-                    if (attached()) felineHeal(c);
-                }
-            }, null);
+            });
+        }
+        private void mend(Player c, Player p, double heal, int wave) {
+            double v = heal * (bestFriend(p) ? 1 + Kit.byLevel(c, 0.30, 0.60) : 1), missing = Kit.missingHp(p);
+            Kit.heal(c, p, v);
+            Fx.rise(p, Material.LIME_STAINED_GLASS, 5);
+            if (v > missing) Kit.shield(c, p, v - missing, 30 + 14 * (4 - wave)); // surplus en bouclier
+            if (attached()) felineHeal(c);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
             return String.format("Cinq vagues en 3,5 s dans la direction visée. Ennemis : %.0f dégâts magiques puis 25%% aux vagues suivantes, ralentis jusqu'à 50%%. Alliés : %.0f PV par vague, le surplus devient un bouclier.", dmg(s), heal(s));

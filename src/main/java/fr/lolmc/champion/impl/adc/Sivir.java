@@ -1,5 +1,12 @@
 package fr.lolmc.champion.impl.adc;
 
+import java.util.List;
+import java.util.ArrayList;
+import org.bukkit.util.Vector;
+import org.bukkit.entity.Display;
+import fr.lolmc.champion.impl.mid.Yasuo;
+import fr.lolmc.champion.kit.Kit;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.LolPlugin;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
@@ -17,6 +24,10 @@ import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitRunnable;
 
 public final class Sivir extends BaseChampion implements fr.lolmc.champion.base.StatefulChampion {
+    /** Lame-croix de Sivir : moyeu doré et quatre branches, à plat. */
+    private static final List<Fx.Part> CROSS = List.of(new Fx.Part(Material.GOLD_BLOCK, 0, 0, 0, 0.45, 0.2, 0.45), new Fx.Part(Material.IRON_BLOCK, 0, 0, 0, 1.6, 0.1, 0.22), new Fx.Part(Material.IRON_BLOCK, 0, 0, 0, 0.22, 0.1, 1.6),
+            new Fx.Part(Material.GOLD_BLOCK, 0.8, 0, 0.12, 0.25, 0.14, 0.5), new Fx.Part(Material.GOLD_BLOCK, -0.8, 0, -0.12, 0.25, 0.14, 0.5), new Fx.Part(Material.GOLD_BLOCK, -0.12, 0, 0.8, 0.5, 0.14, 0.25), new Fx.Part(Material.GOLD_BLOCK, 0.12, 0, -0.8, 0.5, 0.14, 0.25));
+
     public Sivir() {
         super("sivir", "Sivir", ChampionRole.ADC,
             new ChampionStats(600,60,0,30,33,0.625,0,335,5,3.25));
@@ -46,6 +57,7 @@ public final class Sivir extends BaseChampion implements fr.lolmc.champion.base.
         double msPct = new double[]{0.20,0.25,0.30}[r-1];
         var cc = LolPlugin.getInstance().getCCManager();
         cc.speedPct(sivir, msPct, ticks);
+        Fx.rise(sivir, Material.ORANGE_STAINED_GLASS, 10);
         var tm = LolPlugin.getInstance().getTeamManager();
         for (var ally : sivir.getWorld().getPlayers())
             if (!ally.equals(sivir) && tm != null && tm.areAllies(sivir, ally) && ally.getLocation().distance(sivir.getLocation()) <= 10)
@@ -53,7 +65,14 @@ public final class Sivir extends BaseChampion implements fr.lolmc.champion.base.
     }
     @Override public void resetState(java.util.UUID id) { ricochetActive.remove(id); }
     @Override public void resetAllState()               { ricochetActive.clear(); huntUntil.clear(); }
-    public static void setRicochet(java.util.UUID id, boolean v) { ricochetActive.put(id, v); if (!v) ricochetLeft.remove(id); }
+    public static void setRicochet(java.util.UUID id, boolean v) { 
+        ricochetActive.put(id, v);
+        if (v) return;
+        ricochetLeft.remove(id);
+        List<Display> l = ricochetMark.remove(id);
+        if (l != null) Fx.clear(l);
+    }
+    private static final java.util.Map<java.util.UUID, List<Display>> ricochetMark = new java.util.concurrent.ConcurrentHashMap<>(); // lame affichée tant qu'il reste des rebonds
     /** Ricochet (données du jeu) : seules les 3 prochaines attaques rebondissent (4 s). */
     private static final java.util.Map<java.util.UUID, Integer> ricochetLeft = new java.util.concurrent.ConcurrentHashMap<>();
 
@@ -68,13 +87,14 @@ public final class Sivir extends BaseChampion implements fr.lolmc.champion.base.
         boolean active = fleetUntil.getOrDefault(c.getUniqueId(), 0L) > System.currentTimeMillis();
         fleetUntil.put(c.getUniqueId(), until);
         if (active) return; // rafraîchi, pas cumulé
-        s.addBonusMoveSpeed(ms);
-        new BukkitRunnable() { @Override public void run() {
-            // Rafraîchi par chaque attaque : retiré seulement 1.5 s après la dernière
-            if (fleetUntil.getOrDefault(c.getUniqueId(), 0L) > System.currentTimeMillis()) return;
-            s.addBonusMoveSpeed(-ms);
-            cancel();
-        }}.runTaskTimer(LolPlugin.getInstance(), 30L, 5L);
+        new BukkitRunnable() { double applied = 0; @Override public void run() {
+            // Décroît jusqu'à 0 en 1,5 s ; chaque attaque la remet au maximum
+            long left = fleetUntil.getOrDefault(c.getUniqueId(), 0L) - System.currentTimeMillis();
+            double want = ms * Math.clamp(left / 1500.0, 0, 1);
+            s.addBonusMoveSpeed(want - applied);
+            applied = want;
+            if (left <= 0) cancel();
+        }}.runTaskTimer(LolPlugin.getInstance(), 0L, 2L);
     }
 
     // Bouclier maléfique (données du jeu) : bloquer un sort soigne de 60-80 % AD (+50 % AP). Manquait.
@@ -84,7 +104,10 @@ public final class Sivir extends BaseChampion implements fr.lolmc.champion.base.
         double heal = new double[]{0.60,0.65,0.70,0.75,0.80}[r-1] * s.getFinalAD() + 0.50 * s.getFinalAP();
         getHPSystem().heal(heal);
         self.sendActionBar(Component.text("🛡 Sort bloqué ! +" + (int) heal + " PV", NamedTextColor.GREEN));
-        fleetOfFoot(self, s); // le blocage déclenche Mille-pattes (wiki)
+        Fx.explode(self.getLocation(), 1.4, Material.YELLOW_STAINED_GLASS, Material.GOLD_BLOCK);
+        Fx.rise(self, Material.LIME_STAINED_GLASS, 6);
+        Kit.sound(self, Sound.ITEM_SHIELD_BREAK, 1f, 1.5f);
+        Kit.later(5, () -> { if (Kit.alive(self)) fleetOfFoot(self, s); }); // le blocage déclenche Mille-pattes (wiki)
     }
 
     static class AA extends BasicAttackAbility {
@@ -132,9 +155,10 @@ public final class Sivir extends BaseChampion implements fr.lolmc.champion.base.
         struck.add(next.getUniqueId());
         final var tgt = next;
         TargetingUtil.launchHoming(c, from.getLocation().add(0, 1, 0), tgt, 10.0, // 1000 unités/s (données du jeu)
-                new org.bukkit.inventory.ItemStack(Material.IRON_AXE), 0.5f, Material.WHITE_STAINED_GLASS, true, () -> {
+                new org.bukkit.inventory.ItemStack(Material.IRON_AXE), 0.9f, Material.WHITE_STAINED_GLASS, true, () -> {
             // 65 % contre les sbires (données du jeu)
             DamageUtil.damageEntity(c, tgt, fr.lolmc.game.MinionManager.isMinion(tgt) ? dmg * 0.65 : dmg, false, DamageUtil.Type.PHYSICAL);
+            Fx.cut(tgt, Material.YELLOW_STAINED_GLASS, 1);
             bounce(c, tgt, dmg, struck, left - 1);
         });
     }
@@ -150,25 +174,48 @@ public final class Sivir extends BaseChampion implements fr.lolmc.champion.base.
             double dmg=base[getLevel()-1]+s.getBonusAD()*0.70+s.getFinalAP()*0.60;
             // Projectile réel : la lame part (1450/s), traverse, puis revient vers Sivir (1200/s)
             var out=c.getEyeLocation().getDirection();
-            var axe=new org.bukkit.inventory.ItemStack(Material.IRON_AXE);
+            Location from=c.getEyeLocation();
+            Fx.Model blade=Fx.model(from, 0, 1.1, 260, CROSS);
+            boolean[] back={false};
+            Vector unit=out.clone().normalize();
+            Kit.repeat(0, 1, 20, i -> { // aller : la lame suit exactement le projectile en tournoyant
+                if(back[0]) return;
+                blade.move(from.clone().add(unit.clone().multiply(Math.min(12.5, (i+1)*0.725))));
+                if(i%2==0) blade.pose(i*35, 0, 1.1, 2);
+            });
             // Chaque non-champion touché réduit de 15 % les dégâts suivants (40 % min., données du jeu)
             final double[] mult={1.0};
             java.util.function.Consumer<org.bukkit.entity.LivingEntity> hit = e -> {
                 DamageUtil.abilityDamageEntity(c, e, dmg*mult[0]);
+                Fx.cut(e, Material.ORANGE_STAINED_GLASS, 2);
                 if(!(e instanceof Player)) mult[0]=Math.max(0.40, mult[0]-0.15);
             };
-            TargetingUtil.launchSkillshot(c, c.getEyeLocation(), out, 12.5, 0.9, true, 14.5, axe, 1.0f, null, null,
+            TargetingUtil.launchSkillshot(c, c.getEyeLocation(), out, 12.5, 0.9, true, 14.5, null, 1.0f, null, null,
                     hit,
                     (hits, end) -> {
-                        // Retour depuis là où la lame s'est arrêtée (avant : toujours depuis 12.5 blocs,
-                        // même si elle avait heurté un mur)
-                        if(!c.isOnline() || !end.getWorld().equals(c.getWorld())) return;
-                        var back=c.getEyeLocation().toVector().subtract(end.toVector());
-                        if(back.lengthSquared()<1e-6) return;
-                        TargetingUtil.launchSkillshot(c, end, back, back.length(), 0.9, true, 12.0, axe, 1.0f, null,
-                                hit, null);
+                        // Retour depuis là où la lame s'est arrêtée ; elle suit Sivir où qu'elle aille
+                        back[0]=true;
+                        if(!c.isOnline() || !end.getWorld().equals(c.getWorld())){ blade.remove(); return; }
+                        comeBack(c, end, blade, hit);
                     });
             c.getWorld().playSound(c.getLocation(), Sound.ENTITY_PLAYER_ATTACK_SWEEP, 1f, 1.3f);
+        }
+        /** Retour à 12 blocs/s vers la position actuelle de Sivir ; chaque ennemi traversé est touché une fois. */
+        private static void comeBack(Player c, Location pos, Fx.Model blade, java.util.function.Consumer<org.bukkit.entity.LivingEntity> hit) {
+            var struck=new java.util.HashSet<java.util.UUID>();
+            boolean[] over={false};
+            Kit.repeat(0, 1, 200, i -> {
+                if(over[0]) return;
+                if(i>=199 || !Kit.alive(c) || !Kit.hasChampion(c) || !pos.getWorld().equals(c.getWorld())){ over[0]=true; blade.remove(); return; }
+                Vector to=c.getEyeLocation().toVector().subtract(pos.toVector());
+                double left=to.length();
+                Location next=pos.clone().add(left<=0.6 ? to : to.clone().multiply(0.6/left));
+                if(left<=0.9 || Yasuo.blocksProjectile(c, pos, next)){ over[0]=true; blade.remove(); return; }
+                pos.add(next.toVector().subtract(pos.toVector()));
+                for(var e : Kit.enemies(c, pos.clone().subtract(0,1,0), 1.4)) if(struck.add(e.getUniqueId())) hit.accept(e);
+                blade.move(pos);
+                if(i%2==0) blade.pose(i*35, 0, 1.1, 2);
+            });
         }
         @Override public String getDynamicDescription(ChampionStats s){
             double[] base=fr.lolmc.util.Balance.base("q_sivir",new double[]{60,85,110,135,160});double d=base[getLevel()-1]+s.getBonusAD()*0.70+s.getFinalAP()*0.60;
@@ -187,6 +234,9 @@ public final class Sivir extends BaseChampion implements fr.lolmc.champion.base.
             ricochetLeft.put(c.getUniqueId(), 3);
             double asBonus=new double[]{0.20,0.25,0.30,0.35,0.40}[getLevel()-1];
             s.addBonusAttackSpeed(asBonus);
+            ricochetMark.put(c.getUniqueId(), Fx.itemOn(c, Material.IRON_AXE, 2.8, 0.8, 80));
+            Fx.rise(c, Material.YELLOW_STAINED_GLASS, 8);
+            Kit.sound(c, Sound.ITEM_ARMOR_EQUIP_GOLD, 1f, 1.4f);
             c.sendActionBar(Component.text("🎯 Ricochets 4s!",NamedTextColor.YELLOW));
             new BukkitRunnable(){@Override public void run(){ setRicochet(c.getUniqueId(), false); s.addBonusAttackSpeed(-asBonus); }}.runTaskLater(LolPlugin.getInstance(),80L);
                 }
@@ -200,6 +250,8 @@ public final class Sivir extends BaseChampion implements fr.lolmc.champion.base.
         @Override public void cast(Player c,ChampionStats s,Player t){
             // Bouclier anti-sort : bloque le prochain sort ennemi pendant 1,5 s
             s.grantSpellShield(1500L);
+            Fx.shield(c, Material.YELLOW_STAINED_GLASS, 30);
+            Kit.sound(c, Sound.BLOCK_BEACON_ACTIVATE, 0.8f, 2f);
             c.sendActionBar(Component.text("🛡 Bouclier Maléfique!",NamedTextColor.GREEN));
         }
         @Override public String getDynamicDescription(ChampionStats s){return "1.5s : bloque le prochain sort ennemi et te soigne (60-80% AD +50% AP).";}
@@ -221,11 +273,23 @@ public final class Sivir extends BaseChampion implements fr.lolmc.champion.base.
             var tm0=LolPlugin.getInstance().getTeamManager();
             for(var ally : c.getWorld().getPlayers()){
                 if(ally.equals(c)) continue;
-                if(tm0!=null && tm0.areAllies(c, ally) && ally.getLocation().distance(c.getLocation())<=10)
+                if(tm0!=null && tm0.areAllies(c, ally) && ally.getLocation().distance(c.getLocation())<=10) {
                     fr.lolmc.LolPlugin.getInstance().getCCManager().speedPct(ally, msPct, ticks);
+                    Fx.rise(ally, Material.ORANGE_STAINED_GLASS, 6);
+                }
             }
+            // Lame-croix géante qui tournoie au-dessus de Sivir et onde de ralliement jusqu'à 10 blocs
+            Fx.wave(c.getLocation(), 10, Material.ORANGE_STAINED_GLASS, 14);
+            Fx.rise(c, Material.YELLOW_STAINED_GLASS, 10);
+            Fx.Model emblem=Fx.model(c.getLocation().add(0,2.6,0), 0, 0.1, 44, CROSS);
+            Kit.repeat(1, 2, 21, i -> {
+                if(!Kit.alive(c) || i==20){ emblem.remove(); return; }
+                emblem.move(c.getLocation().add(0, 2.6+Math.min(1, i*0.12), 0));
+                emblem.pose(i*50, 0, i<6 ? 0.4+i*0.4 : i>15 ? Math.max(0.05, 2.4-(i-15)*0.55) : 2.4, 2);
+            });
             c.sendActionBar(Component.text("⚡ À la Chasse! Les attaques réduisent les recharges",NamedTextColor.GOLD));
-            c.getWorld().playSound(c.getLocation(), org.bukkit.Sound.ENTITY_FIREWORK_ROCKET_BLAST, 1f, 1f);
+            c.getWorld().playSound(c.getLocation(), Sound.ENTITY_FIREWORK_ROCKET_BLAST, 1f, 1f);
+            Kit.sound(c, Sound.ITEM_GOAT_HORN_SOUND_1, 1f, 1.2f);
         }
         @Override public String getDynamicDescription(ChampionStats s){return "8-12s: +20-30% vitesse (alliés compris), chaque attaque contre un champion réduit les recharges de 0.5s. Une élimination relance la durée.";}
     }

@@ -4,6 +4,7 @@ import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
 import fr.lolmc.champion.base.EmpoweredAttack;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
 import fr.lolmc.stats.ChampionStats;
 import fr.lolmc.stats.ResourceSystem;
@@ -11,9 +12,13 @@ import fr.lolmc.util.DamageUtil;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
-import org.bukkit.entity.BlockDisplay;
+import org.bukkit.entity.Display;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
+import org.bukkit.util.Vector;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /** Gragas, valeurs du wiki LoL. */
 public final class Gragas extends BaseChampion {
@@ -24,6 +29,14 @@ public final class Gragas extends BaseChampion {
     private long guardUntil = 0;
     private double guard = 0;
     private boolean longArm = false;
+    private final List<Display> keg = new ArrayList<>(); // tonnelet affiché tant que l'attaque est armée
+
+    private static final Material BEER = Material.ORANGE_STAINED_GLASS;
+    /** Tonneau couché, cerclé de fer. */
+    private static final List<Fx.Part> CASK = List.of(
+            new Fx.Part(Material.BARREL, 0, 0.45, 0, 0.8, 0.8, 1.1), new Fx.Part(Material.STRIPPED_SPRUCE_WOOD, 0, 0.45, 0, 0.95, 0.95, 0.7),
+            new Fx.Part(Material.IRON_BLOCK, 0, 0.45, 0.38, 1.0, 1.0, 0.1), new Fx.Part(Material.IRON_BLOCK, 0, 0.45, -0.38, 1.0, 1.0, 0.1),
+            new Fx.Part(Material.GOLD_BLOCK, 0, 0.5, 0.62, 0.16, 0.16, 0.2), new Fx.Part(Material.HONEY_BLOCK, 0, 0.95, 0, 0.4, 0.12, 0.4));
 
     public Gragas() {
         super("gragas", "Gragas", ChampionRole.JUNGLE,
@@ -44,14 +57,26 @@ public final class Gragas extends BaseChampion {
         if (now < happyAt) return;
         happyAt = now + (long) (1000 * Kit.byStep(self, new int[]{6, 11, 16}, 12, 10, 8, 6));
         Kit.heal(self, self, 0.055 * getStats().getFinalMaxHP());
-        Kit.burst(self.getLocation(), Material.LIME_STAINED_GLASS, 0.8);
+        Fx.rise(self, Material.LIME_STAINED_GLASS, 7);
     }
 
     @Override public double incomingMultiplier(Player self, Player attacker, DamageUtil.Type type, boolean ability) {
         return System.currentTimeMillis() < guardUntil ? 1 - guard : 1;
     }
 
+    /** Lance un modèle en cloche : il arrive en {@code to} après exactement {@code ticks}, en tournant sur lui-même. */
+    private static void lob(Fx.Model m, Location from, Location to, double height, double scale, int ticks) {
+        Vector v = to.toVector().subtract(from.toVector());
+        double yaw = Math.toDegrees(Math.atan2(-v.getX(), v.getZ()));
+        Kit.repeat(0, 1, ticks, i -> {
+            if (!m.alive()) return;
+            double x = (i + 1) / (double) ticks;
+            m.move(from.clone().add(v.clone().multiply(x)).add(0, 4 * height * x * (1 - x), 0));
+            if (i % 2 == 0) m.pose(yaw, i >= ticks - 2 ? 0 : 30 * i, scale, 2);
+        });
+    }
     private void setLongArm(boolean on) {
+        if (!on) Fx.clear(keg);
         if (longArm == on) return;
         longArm = on;
         setAutoAttackRange(getAutoAttackRange() + (on ? 0.5 : -0.5));
@@ -59,7 +84,7 @@ public final class Gragas extends BaseChampion {
 
     class Q extends BaseAbility {
         private Location at;
-        private BlockDisplay cask;
+        private Fx.Model cask;
         private boolean active, flying, early;
         private long thrownAt, landedAt;
         private int castId;
@@ -80,14 +105,21 @@ public final class Gragas extends BaseChampion {
             int id = ++castId;
             at = Kit.ground(c, 8.5);
             int travel = 5 + (int) Math.round(Kit.flatDistance(c.getLocation(), at) / 10 * 20);
-            Kit.ring(at, 2.5, Material.ORANGE_STAINED_GLASS, travel);
+            Kit.ring(at, 2.5, BEER, travel);
+            Location spot = at;
+            Fx.Model b = cask = Fx.model(c.getEyeLocation(), 0, 0.9, travel + 85, CASK);
+            lob(b, c.getEyeLocation(), spot, 1.8, 0.9, travel);
             Kit.sound(c, Sound.BLOCK_BARREL_OPEN, 1f, 0.7f);
             Kit.later(travel, () -> {
                 flying = false;
                 landedAt = System.currentTimeMillis();
                 if (early || !c.isOnline()) { explode(c, s); return; }
-                cask = Kit.display(at, Material.BARREL, 0.8f, 0.8f);
-                Kit.repeat(0, 10, 8, _ -> { if (active && id == castId) Kit.ring(at, 2.5, Material.ORANGE_STAINED_GLASS, 11); });
+                // Il gonfle pendant les 2 s de fermentation ; le cercle passe au rouge quand il est à point
+                Kit.repeat(0, 10, 8, i -> {
+                    if (!active || id != castId) return;
+                    Kit.ring(spot, 2.5, i < 4 ? BEER : Material.RED_STAINED_GLASS, 11);
+                    b.pose(0, i % 2 == 0 ? 7 : -7, 0.9 + 0.12 * Math.min(4, i + 1), 9);
+                });
                 Kit.later(80, () -> { if (active && id == castId) explode(c, s); });
             });
         }
@@ -104,7 +136,7 @@ public final class Gragas extends BaseChampion {
                 Kit.magic(c, e, min(s) * ferment * (Kit.isMinion(e) ? 0.70 : 1));
                 Kit.slow(e, slow() * ferment, 40);
             }
-            Kit.burst(at, Material.ORANGE_STAINED_GLASS, 2.5);
+            Fx.explode(at, 2.5, ferment >= 1.5 ? Material.RED_STAINED_GLASS : BEER, Material.BARREL);
             at.getWorld().playSound(at, Sound.ENTITY_GENERIC_EXPLODE, 1f, 1.2f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -127,11 +159,16 @@ public final class Gragas extends BaseChampion {
             double dmg = dmg(s), red = reduction(s);
             Kit.sound(c, Sound.ENTITY_GENERIC_DRINK, 1f, 0.7f);
             Kit.disarm(c, 15);
+            List<Display> flask = Fx.itemOn(c, Material.HONEY_BOTTLE, 2.6, 0.9, 16);
             Kit.channel(c, 15, 5, false, null, done -> {
+                Fx.clear(flask);
                 if (!done) return;
                 guard = red; guardUntil = System.currentTimeMillis() + 2500;
-                Kit.ring(c.getLocation(), 1.2, Material.ORANGE_STAINED_GLASS, 10);
+                Fx.rise(c, BEER, 8);
+                Fx.ringOn(c, 0.9, BEER, 50); // durée de la réduction de dégâts
                 setLongArm(true);
+                Fx.clear(keg);
+                keg.addAll(Fx.itemOn(c, Material.BARREL, 2.7, 0.7, 100));
                 EmpoweredAttack.arm(c, 5000, (a, target, _) -> {
                     setLongArm(false);
                     var near = new java.util.LinkedHashSet<LivingEntity>(Kit.enemies(a, target.getLocation(), 2.5));
@@ -141,7 +178,7 @@ public final class Gragas extends BaseChampion {
                         if (Kit.isMonster(e)) part = Math.min(300, part);
                         Kit.magic(a, e, dmg + part);
                     }
-                    Kit.burst(target.getLocation(), Material.ORANGE_STAINED_GLASS, 2);
+                    Fx.explode(target.getLocation(), 2.5, BEER, Material.BARREL);
                     Kit.sound(a, Sound.ENTITY_IRON_GOLEM_ATTACK, 1f, 0.7f);
                     return false;
                 });
@@ -166,6 +203,7 @@ public final class Gragas extends BaseChampion {
             double dmg = dmg(s);
             var dir = Kit.facing(c);
             Kit.sound(c, Sound.ENTITY_HOGLIN_ANGRY, 1f, 0.7f);
+            Fx.trail(c, BEER, 14);
             Kit.dashThrough(c, dir, 6, 9.1, 1.0, first -> {
                 var hits = new java.util.LinkedHashSet<LivingEntity>(Kit.enemies(c, first.getLocation(), 1.8));
                 hits.add(first);
@@ -176,7 +214,7 @@ public final class Gragas extends BaseChampion {
                     Kit.stun(e, 20);
                 }
                 reduceCooldown(c, 0.40 * getRemainingCooldown(c));
-                Kit.burst(first.getLocation(), Material.ORANGE_STAINED_GLASS, 1.5);
+                Fx.explode(first.getLocation(), 1.8, BEER, Material.HONEY_BLOCK);
                 return true; // s'arrête sur le premier ennemi
             }, null);
         }
@@ -197,7 +235,15 @@ public final class Gragas extends BaseChampion {
             double dmg = dmg(s);
             Location at = Kit.ground(c, 10);
             Kit.sound(c, Sound.ENTITY_TNT_PRIMED, 1f, 0.8f);
+            Fx.Model b = Fx.model(c.getEyeLocation(), 0, 1.9, 16, CASK); // tonneau géant
+            lob(b, c.getEyeLocation(), at, 3, 1.9, 15);
             Kit.blast(c, at, 4, 15, Material.RED_STAINED_GLASS, l -> {
+                b.remove();
+                Fx.sphere(at.clone().add(0, 0.8, 0), 2.6, BEER, 10);
+                Fx.scatter(at, 5, Material.BARREL, 14);
+                Fx.crack(at, new Vector(1, 0, 0), 4, Material.MAGMA_BLOCK, 14);
+                Fx.crack(at, new Vector(-1, 0, 0.8), 4, Material.MAGMA_BLOCK, 14);
+                Fx.crack(at, new Vector(-0.3, 0, -1), 4, Material.MAGMA_BLOCK, 14);
                 Kit.reveal(c, at, 4, 20);
                 for (var e : l) {
                     Kit.magic(c, e, dmg);

@@ -5,14 +5,19 @@ import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
 import fr.lolmc.champion.base.EmpoweredAttack;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
+import fr.lolmc.champion.kit.Stealth;
 import fr.lolmc.stats.ChampionStats;
 import fr.lolmc.stats.ResourceSystem;
 import net.kyori.adventure.text.format.NamedTextColor;
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
+import org.bukkit.entity.Display;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
+import org.bukkit.util.Vector;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -31,6 +36,7 @@ public final class Sona extends BaseChampion {
     private long lastSongAt = 0;
     // Une seule aura à la fois
     private int auraId = 0;
+    private List<Display> auraRing, chordRing; // cercles qui la suivent : mélodie en cours, accord prêt
     // Bonus d'Hymne à la bravoure sur la prochaine attaque de Sona
     private double hymn = 0;
     private long hymnUntil = 0;
@@ -52,6 +58,29 @@ public final class Sona extends BaseChampion {
 
     private double byLvl(double a, double b) { return a + (b - a) * (getLevelSystem().getLevel() - 1) / 17.0; }
 
+    /** Modèle qui accompagne un projectile à la même vitesse, jusqu'à ce que {@code over[0]} soit vrai. */
+    private static void fly(Fx.Model m, Location from, Vector dir, double range, double speed, double scale, double spin, boolean[] over) {
+        Vector d = dir.clone().normalize();
+        double yaw = Math.toDegrees(Math.atan2(-d.getX(), d.getZ())), pitch = -Math.toDegrees(Math.asin(d.getY()));
+        m.pose(yaw, pitch, scale, 0);
+        Kit.repeat(0, 1, (int) Math.ceil(range / speed * 20) + 3, i -> {
+            if (over[0] || !m.alive()) { m.remove(); return; }
+            m.move(from.clone().add(d.clone().multiply(Math.min(range, speed / 20 * (i + 1)))));
+            if (spin != 0) m.pose(yaw + spin * (i + 1), pitch, scale, 1);
+        });
+    }
+    private static Material color(int song) {
+        return song == 1 ? Material.BLUE_STAINED_GLASS : song == 2 ? Material.LIME_STAINED_GLASS : Material.PURPLE_STAINED_GLASS;
+    }
+    private void clearAura() { if (auraRing != null) { Fx.clear(auraRing); auraRing = null; } }
+    private void clearChord() { if (chordRing != null) { Fx.clear(chordRing); chordRing = null; } }
+    /** Accord prêt : petit cercle à ses pieds, de la couleur du dernier sort. */
+    private void showChord(Player c) {
+        clearChord();
+        chordRing = Fx.ringOn(c, 0.9, color(lastSong), 400);
+        chordRing.addAll(Fx.itemOn(c, Material.NOTE_BLOCK, 2.7, 0.5, 400));
+    }
+
     private void accelerate(Player c) {
         if (accelerando >= 120) { getAbility(4).reduceCooldown(c, 1.5); return; }
         accelerando++;
@@ -64,10 +93,16 @@ public final class Sona extends BaseChampion {
     private void aura(Player c, Material color, Consumer<Player> bonus) {
         int id = ++auraId;
         Set<UUID> tagged = new HashSet<>();
+        clearAura();
+        auraRing = Fx.ringOn(c, 4, color, 60);
+        Fx.wave(c.getLocation(), 4, color, 10);
+        Fx.orbit(c, Material.JUKEBOX, 2, 1.1, 20);
         Kit.repeat(0, 5, 12, i -> {
             if (id != auraId || !Kit.alive(c) || !Kit.hasChampion(c)) return;
-            if (i % 2 == 0) Kit.ring(c.getLocation(), 4, color, 11);
-            for (Player p : Kit.allies(c, c.getLocation(), 4, true)) if (tagged.add(p.getUniqueId())) bonus.accept(p);
+            for (Player p : Kit.allies(c, c.getLocation(), 4, true)) if (tagged.add(p.getUniqueId())) {
+                bonus.accept(p);
+                if (!p.equals(c) && !Stealth.is(p)) Fx.rise(p, color, 6);
+            }
         });
     }
 
@@ -76,15 +111,18 @@ public final class Sona extends BaseChampion {
         lastSong = slot;
         lastSongAt = System.currentTimeMillis();
         if (chord < 3 && ++chord == 3) Kit.msg(self, "🎶 Accord de puissance prêt !", NamedTextColor.GOLD);
+        if (chord == 3) showChord(self);
     }
 
     @Override public void onTick(Player self) {
+        if (chord == 3 && lastSong > 0 && (chordRing == null || chordRing.isEmpty() || !chordRing.getFirst().isValid())
+                && !Stealth.is(self) && Kit.alive(self)) showChord(self);
         if (System.currentTimeMillis() < songUntil) Kit.speed(self, 0.20 + 0.02 * getStats().getFinalAP() / 100, 5);
     }
     @Override public void onDamageTaken(Player self, Player attacker, double taken, boolean ability) {
         songUntil = Math.min(songUntil, Math.max(System.currentTimeMillis(), songStart + 3000));
     }
-    @Override public void onDeath(Player self, Player killer) { auraId++; songUntil = 0; hymnUntil = 0; }
+    @Override public void onDeath(Player self, Player killer) { auraId++; clearAura(); clearChord(); songUntil = 0; hymnUntil = 0; }
 
     class AA extends BasicAttackAbility {
         AA() { super("sona", Material.NOTE_BLOCK, 6.8, DamageType.MAGICAL); }
@@ -92,11 +130,12 @@ public final class Sona extends BaseChampion {
             if (System.currentTimeMillis() < hymnUntil) { hymnUntil = 0; Kit.magic(c, t, hymn); }
             if (chord < 3) return;
             chord = 0;
+            clearChord();
             double ap = s.getFinalAP();
             Kit.magic(c, t, lastSong == 1 ? byLvl(30, 360) + 0.30 * ap : byLvl(20, 240) + 0.20 * ap);
             if (lastSong == 2 && t instanceof Player p) LolPlugin.getInstance().getSummonerSpellManager().exhaust(p, 3000);
             if (lastSong == 3) Kit.slow(t, Math.min(0.99, 0.50 + 0.04 * ap / 100), 40);
-            Kit.impact(t, lastSong == 1 ? Material.BLUE_STAINED_GLASS : lastSong == 2 ? Material.GREEN_STAINED_GLASS : Material.PURPLE_STAINED_GLASS);
+            Fx.explode(t.getLocation(), 1.3, color(lastSong), Material.GOLD_BLOCK);
             Kit.sound(c, Sound.BLOCK_NOTE_BLOCK_BELL, 1f, 0.8f);
         }
     }
@@ -127,8 +166,10 @@ public final class Sona extends BaseChampion {
             near.sort(java.util.Comparator.comparing((LivingEntity e) -> !Kit.isChampion(e))
                     .thenComparingDouble(e -> e.getLocation().distanceSquared(c.getLocation())));
             for (var e : near.subList(0, Math.min(2, near.size())))
-                Kit.homing(c, e, 13, Material.BLUE_STAINED_GLASS, () -> {
+                Kit.homing(c, e, 13, Material.SOUL_LANTERN, () -> {
                     Kit.magic(c, e, dmg);
+                    Fx.sphere(e.getLocation().add(0, 1, 0), 0.9, Material.BLUE_STAINED_GLASS, 9);
+                    Kit.impact(e, Material.LIGHT_BLUE_STAINED_GLASS);
                     if (Kit.isChampion(e)) accelerate(c);
                 });
             aura(c, Material.BLUE_STAINED_GLASS, p -> {
@@ -157,12 +198,14 @@ public final class Sona extends BaseChampion {
             for (Player p : Kit.allies(c, c.getLocation(), 10, false))
                 if (Kit.missingHp(p) > 1 && (hurt == null || Kit.hpRatio(p) < Kit.hpRatio(hurt))) hurt = p;
             Kit.heal(c, c, heal);
+            Fx.rise(c, Material.LIME_STAINED_GLASS, 8);
             if (hurt != null) {
                 Player ally = hurt;
-                Kit.homing(c, ally, 13, Material.LIME_STAINED_GLASS, () -> { Kit.heal(c, ally, heal); accelerate(c); });
+                Kit.homing(c, ally, 13, Material.LIME_STAINED_GLASS, () -> { Kit.heal(c, ally, heal); if (!Stealth.is(ally)) Fx.rise(ally, Material.LIME_STAINED_GLASS, 10); accelerate(c); });
             }
             aura(c, Material.LIME_STAINED_GLASS, p -> {
                 Kit.shield(c, p, shield, 30);
+                Fx.shield(p, Material.LIME_STAINED_GLASS, 30);
                 if (p.equals(c)) return;
                 double full = Kit.stats(p).getShield();
                 Kit.later(28, () -> { // assez de dégâts absorbés : un cumul
@@ -186,7 +229,10 @@ public final class Sona extends BaseChampion {
             double pct = ally(s);
             songStart = System.currentTimeMillis();
             songUntil = songStart + 7000;
-            aura(c, Material.PURPLE_STAINED_GLASS, p -> { if (!p.equals(c)) Kit.speed(p, pct, 60); });
+            aura(c, Material.PURPLE_STAINED_GLASS, p -> {
+                if (!p.equals(c)) Kit.speed(p, pct, 60);
+                if (!Stealth.is(p)) Fx.trail(p, Material.PURPLE_STAINED_GLASS, 30);
+            });
             Kit.sound(c, Sound.BLOCK_NOTE_BLOCK_FLUTE, 1f, 1.3f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -205,16 +251,39 @@ public final class Sona extends BaseChampion {
         private double dmg(ChampionStats s) { return Kit.at(getLevel(), 150, 250, 350) + 0.50 * s.getFinalAP(); }
         @Override public void cast(Player c, ChampionStats s, Player t) {
             double dmg = dmg(s);
+            Vector aim = c.getEyeLocation().getDirection(); // direction fixée au lancer
+            // Annonce : la bande exacte de l'accord
+            Fx.model(c.getLocation(), c.getLocation().getYaw(), 1, 14, List.of(new Fx.Part(Material.YELLOW_STAINED_GLASS, 0, 0.06, 5, 2.8, 0.04, 10),
+                    new Fx.Part(Material.GOLD_BLOCK, 1.4, 0.1, 5, 0.1, 0.1, 10), new Fx.Part(Material.GOLD_BLOCK, -1.4, 0.1, 5, 0.1, 0.1, 10)));
             Kit.later(5, () -> {
                 if (!Kit.alive(c)) return;
-                Kit.shot(c, 10, 1.4, 24, true, Material.GOLD_BLOCK, e -> {
+                Location from = c.getEyeLocation();
+                boolean[] over = {false};
+                fly(score(from), from, aim, 10, 24, 1, 0, over);
+                Kit.shotFrom(c, from, aim, 10, 1.4, 24, true, null, null, e -> {
                     Kit.magic(c, e, dmg);
                     Kit.stun(e, 30);
                     Kit.impact(e, Material.YELLOW_STAINED_GLASS);
-                }, null);
-                Kit.beam(c.getEyeLocation(), Kit.facing(c), 10, Material.YELLOW_STAINED_GLASS, 10);
+                    if (!Kit.alive(e)) return;
+                    Fx.itemOn(e, Material.NOTE_BLOCK, 2.8, 0.8, 30); // elle danse
+                    Fx.ringOn(e, 0.9, Material.YELLOW_STAINED_GLASS, 30);
+                }, (l, at) -> over[0] = true);
+                Fx.slash(c.getLocation().add(0, 1, 0), aim, 2, 160, Material.YELLOW_STAINED_GLASS);
                 Kit.sound(c, Sound.BLOCK_NOTE_BLOCK_PLING, 1.5f, 0.6f);
             });
+        }
+        /** Portée musicale dorée, large comme le sort, avec ses notes. */
+        private Fx.Model score(Location at) {
+            List<Fx.Part> l = new ArrayList<>();
+            for (int i = 0; i < 5; i++) l.add(new Fx.Part(Material.GOLD_BLOCK, -1.4 + 0.7 * i, -0.4, -1.2, 0.1, 0.1, 3.6));
+            l.add(new Fx.Part(Material.YELLOW_STAINED_GLASS, 0, -0.3, 0.7, 2.9, 1.2, 0.2));
+            double[][] notes = {{-1.05, 0.1}, {0.35, -0.6}, {1.05, -1.6}, {-0.35, -2.3}};
+            for (double[] n : notes) {
+                l.add(new Fx.Part(Material.BLACK_CONCRETE, n[0], -0.2, n[1], 0.42, 0.3, 0.36));
+                l.add(new Fx.Part(Material.BLACK_CONCRETE, n[0] + 0.18, 0.25, n[1], 0.08, 0.9, 0.08));
+                l.add(new Fx.Part(Material.BLACK_CONCRETE, n[0] + 0.18, 0.65, n[1] - 0.18, 0.08, 0.14, 0.4));
+            }
+            return Fx.model(at, 0, 1, 16, l);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
             return String.format("Accord irrésistible en ligne : %.0f dégâts magiques et étourdissement de 1,5 s.", dmg(s));

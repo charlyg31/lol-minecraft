@@ -1,5 +1,14 @@
 package fr.lolmc.champion.impl.jungle;
 
+import org.bukkit.scheduler.BukkitTask;
+import fr.lolmc.champion.kit.Recast;
+import fr.lolmc.champion.kit.Kit;
+import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Display;
+import java.util.ArrayList;
+import java.util.List;
+import fr.lolmc.champion.kit.Fx.Part;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.LolPlugin;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
@@ -7,16 +16,32 @@ import fr.lolmc.stats.ResourceSystem;
 import fr.lolmc.champion.base.BaseChampion;
 import fr.lolmc.stats.ChampionStats;
 import fr.lolmc.util.TargetingUtil;
-import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
-import org.bukkit.*;
+import org.bukkit.GameMode;
+import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.bukkit.entity.Player;
-import org.bukkit.potion.PotionEffect;
-import org.bukkit.potion.PotionEffectType;
-import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.Vector;
 
 public final class Warwick extends BaseChampion {
+    private static final List<Part> UPPER = List.of( // crocs du haut
+            new Part(Material.GRAY_CONCRETE, 0, 0, 0, 0.9, 0.22, 1.1), new Part(Material.BONE_BLOCK, 0.36, -0.25, 0.45, 0.13, 0.45, 0.13), new Part(Material.BONE_BLOCK, -0.36, -0.25, 0.45, 0.13, 0.45, 0.13),
+            new Part(Material.BONE_BLOCK, 0.12, -0.2, 0.5, 0.1, 0.25, 0.1), new Part(Material.BONE_BLOCK, -0.12, -0.2, 0.5, 0.1, 0.25, 0.1));
+    private static final List<Part> LOWER = List.of( // crocs du bas
+            new Part(Material.GRAY_CONCRETE, 0, 0, 0, 0.8, 0.18, 1.0), new Part(Material.RED_CONCRETE, 0, 0.1, 0, 0.5, 0.08, 0.8),
+            new Part(Material.BONE_BLOCK, 0.32, 0.22, 0.4, 0.12, 0.38, 0.12), new Part(Material.BONE_BLOCK, -0.32, 0.22, 0.4, 0.12, 0.38, 0.12));
+    private static final List<Part> WOLF = List.of( // tête de loup spectrale, gueule vers l'avant
+            new Part(Material.GRAY_CONCRETE, 0, 0, 0, 1.1, 1.0, 1.0), new Part(Material.LIGHT_GRAY_CONCRETE, 0, -0.1, 0.8, 0.6, 0.4, 0.9, -0.15), new Part(Material.BLACK_CONCRETE, 0, 0.05, 1.28, 0.25, 0.2, 0.15),
+            new Part(Material.GRAY_CONCRETE, 0, -0.45, 0.65, 0.5, 0.18, 0.8, 0.4), new Part(Material.GRAY_CONCRETE, 0.38, 0.75, -0.1, 0.28, 0.6, 0.18), new Part(Material.GRAY_CONCRETE, -0.38, 0.75, -0.1, 0.28, 0.6, 0.18),
+            new Part(Material.REDSTONE_BLOCK, 0.3, 0.2, 0.5, 0.2, 0.12, 0.06), new Part(Material.REDSTONE_BLOCK, -0.3, 0.2, 0.5, 0.2, 0.12, 0.06),
+            new Part(Material.BONE_BLOCK, 0.22, -0.38, 1.1, 0.1, 0.3, 0.1), new Part(Material.BONE_BLOCK, -0.22, -0.38, 1.1, 0.1, 0.3, 0.1), new Part(Material.RED_STAINED_GLASS, 0, 0, -0.8, 0.9, 0.9, 0.9));
+
+    @Override public void onDeath(Player self, Player killer) {
+        huntTarget.remove(self.getUniqueId());
+        if (getAbility(3) instanceof E e) e.finish(self);
+    }
+
     public Warwick() {
         super("warwick", "Warwick", ChampionRole.JUNGLE,
                 new ChampionStats(620,65,0,33,32,0.638,0,335,1.25,4));
@@ -99,7 +124,10 @@ public final class Warwick extends BaseChampion {
             double bonus=6+(55-6)*(lvl-1)/17.0+s.getBonusAD()*0.15+s.getFinalAP()*0.10; // 6-55 (données du jeu)
             TargetingUtil.dealDamage(c, tgt, bonus, TargetingUtil.DmgType.MAGICAL);
             double ratio=champ.getHPSystem().getHPRatio();
-            if(ratio<0.50) champ.getHPSystem().heal(bonus*(ratio<0.25?2.5:1.0));
+            if(ratio<0.50){
+                champ.getHPSystem().heal(bonus*(ratio<0.25?2.5:1.0));
+                Fx.rise(c, Material.RED_STAINED_GLASS, 5);
+            }
         }
     }
 
@@ -109,9 +137,27 @@ public final class Warwick extends BaseChampion {
             resourceCost = 80; resourceCosts = new double[]{80,85,90,95,100};}
         @Override public void cast(Player c,ChampionStats s,Player t){
             // LoL : bond + morsure, 100% AD + 6-10% PV max de la cible, soigne 100% des dégâts post-mitigation
-            org.bukkit.entity.LivingEntity tgt = (t!=null && TargetingUtil.isEnemy(c,t))?t:TargetingUtil.getTargetedEnemy(c,4.3); if(tgt==null){cancelCast();c.sendActionBar(Component.text("🐺 Aucune cible",NamedTextColor.GRAY));return;}
-            // Bond vers la cible
-            dashTo(c, tgt, -1.0);
+            org.bukkit.entity.LivingEntity tgt = (t!=null && TargetingUtil.isEnemy(c,t))?t:TargetingUtil.getTargetedEnemy(c,4.3); if(tgt==null){cancelCast();Kit.msg(c, "🐺 Aucune cible", NamedTextColor.GRAY);return;}
+            // Bond et mâchoires qui se referment ; la morsure tombe 0,264 s après le lancer
+            double yaw=c.getLocation().getYaw();
+            Fx.Model up=Fx.model(tgt.getLocation().add(0,2.6,0), yaw, 1.2, 12, UPPER), low=Fx.model(tgt.getLocation(), yaw, 1.2, 12, LOWER);
+            Kit.repeat(0,1,9,i -> {
+                if(!tgt.isValid()){ up.remove(); low.remove(); return; }
+                double gap=i>=4?0.3:1.3-0.25*i;
+                Location at=tgt.getLocation().add(0,1.1,0);
+                up.move(at.clone().add(0,gap,0)); low.move(at.clone().subtract(0,gap,0));
+            });
+            Fx.trail(c, Material.GRAY_CONCRETE, 6);
+            c.getWorld().playSound(c.getLocation(), Sound.ENTITY_WOLF_GROWL, 1f, 0.7f);
+            if(Kit.flatDistance(c.getLocation(), tgt.getLocation())>1.6)
+                Kit.dashTo(c, tgt, Math.max(8, Kit.flatDistance(c.getLocation(), tgt.getLocation())/0.264), null);
+            Kit.later(5, () -> bite(c, s, tgt));
+        }
+        private void bite(Player c, ChampionStats s, LivingEntity tgt){
+            if(!Kit.alive(c) || !Kit.hasChampion(c)) return;
+            if(!Kit.alive(tgt) || fr.lolmc.util.Untargetable.is(tgt)){ // cible perdue avant la morsure : sort rendu
+                resetCooldown(c); Kit.resource(c, getResourceCost()); return;
+            }
             double[] pct={0.06,0.07,0.08,0.09,0.10};
 
             // PV max LoL de la cible (l'attribut Minecraft vaut 40 pour un champion)
@@ -126,9 +172,9 @@ public final class Warwick extends BaseChampion {
             double[] healPct={0.25,0.375,0.50,0.625,0.75};
             var cm=LolPlugin.getInstance().getChampionManager();
             if(cm.hasChampion(c)) cm.getChampion(c).getHPSystem().heal(dmg*healPct[getLevel()-1]);
-            fr.lolmc.util.VisualEffectUtil.impactBurst(c.getWorld(),
-                    c.getLocation().add(0,1,0), Material.PINK_STAINED_GLASS, 0.25f, 0.5, 6, 6L);
-            c.getWorld().playSound(c.getLocation(), Sound.ENTITY_WOLF_GROWL, 1f, 0.7f);
+            Fx.cut(tgt, Material.RED_CONCRETE, 3);
+            Fx.rise(c, Material.RED_STAINED_GLASS, 8); // soin
+            c.getWorld().playSound(c.getLocation(), Sound.ENTITY_EVOKER_FANGS_ATTACK, 1f, 0.8f);
         }
         @Override public String getDynamicDescription(ChampionStats s){
             double[] pct={6,7,8,9,10};
@@ -143,6 +189,12 @@ public final class Warwick extends BaseChampion {
                 new double[]{80,70,60,50,40},0,0,DamageType.TRUE);
             resourceCost = 55;}
         @Override public void cast(Player c,ChampionStats s,Player t){
+            Kit.slow(c, 0.95, 10); // hume l'air pendant 0,5 s
+            Fx.rise(c, Material.RED_STAINED_GLASS, 10);
+            Kit.sound(c, Sound.ENTITY_WOLF_PANT, 1f, 0.7f);
+            Kit.later(10, () -> { if(Kit.alive(c) && Kit.hasChampion(c)) hunt(c); });
+        }
+        private void hunt(Player c){
             // Données du jeu : 8 s de traque du champion ennemi le plus proche (effets du passif
             // envers lui) ; sans cible, la recharge est réduite de 70 %
             Player best=null; double bd=40*40;
@@ -155,46 +207,69 @@ public final class Warwick extends BaseChampion {
             }
             if(best!=null){
                 huntTarget.put(c.getUniqueId(), new Object[]{best.getUniqueId(), System.currentTimeMillis()+8000L});
-                c.sendActionBar(Component.text("🐺 Traque : "+best.getName(),NamedTextColor.DARK_RED));
+                Fx.itemOn(best, Material.REDSTONE, 2.7, 0.9, 160); // marque de sang
+                Kit.msg(c, "🐺 Traque : "+best.getName(), NamedTextColor.DARK_RED);
             } else {
-                final BaseAbility w=this;
-                new BukkitRunnable(){@Override public void run(){ w.reduceCooldown(c, w.getRemainingCooldown(c)*0.70); }}
-                        .runTaskLater(LolPlugin.getInstance(),1L);
+                reduceCooldown(c, getRemainingCooldown(c)*0.70);
+                Kit.msg(c, "🐺 Aucune proie à portée", NamedTextColor.GRAY);
             }
-            c.sendActionBar(Component.text("🐺 Meute actif!",NamedTextColor.RED));
+            Fx.wave(c.getLocation(), 4, Material.RED_STAINED_GLASS, 14);
+            Kit.sound(c, Sound.ENTITY_WOLF_GROWL, 1.5f, 0.5f);
         }
-        @Override public String getDynamicDescription(ChampionStats s){return "Passif : ennemis sous 50% PV révélés, +35-65% vitesse vers eux et +70-110% vitesse d'attaque contre eux. Actif : boost vitesse 3s.";}
+        @Override public String getDynamicDescription(ChampionStats s){return "Passif : ennemis sous 50% PV révélés, +35-65% vitesse vers eux et +70-110% vitesse d'attaque contre eux. Actif : après 0.5s, traque 8s le champion ennemi le plus proche (mêmes bonus envers lui).";}
     }
 
     static class E extends BaseAbility {
         E(){super("e_warwick","Hurlement Primal",Material.SPIDER_EYE,AbilitySlot.E,
                 new double[]{15,14,13,12,11},5,3,DamageType.PHYSICAL);
             resourceCost = 40;}
-        @Override public void cast(Player c,ChampionStats s,Player t){
-            // Wiki : 35-55 % de réduction de dégâts pendant 2.75 s
-            double[] drArr={0.35,0.40,0.45,0.50,0.55};
-            double dr=drArr[getLevel()-1];
-            s.addPercentDamageReduction(dr);
-            new BukkitRunnable(){@Override public void run(){ s.addPercentDamageReduction(-dr); }}
-                    .runTaskLater(LolPlugin.getInstance(), 55L);
-            c.sendActionBar(Component.text("🛡 Hurlement Primal! Réduction de dégâts",NamedTextColor.GOLD));
-            c.getWorld().playSound(c.getLocation(), Sound.ENTITY_WOLF_GROWL, 1f, 1f);
-            new BukkitRunnable(){
-                @Override public void run(){
-                    // Peur 1 s sur tous les ennemis proches, sbires et monstres compris (wiki ; avant :
-                    // champions seulement)
-                    for(var __t : TargetingUtil.enemiesAround(c, 4.4)){ // rayon 375 + collision (65)
-                        fr.lolmc.LolPlugin.getInstance().getCCManager().stun(__t, 20); // peur : ni déplacement ni action
-                        if(__t instanceof Player __p)
-                            __p.sendActionBar(Component.text("😱 Peur! (Hurlement Primal)",NamedTextColor.DARK_RED));
-                    }
-                    fr.lolmc.util.VisualEffectUtil.impact(c.getWorld(),
-                            c.getLocation().add(0,1,0), Material.GRAY_STAINED_GLASS, 0.5f, 6L);
-                    c.getWorld().playSound(c.getLocation(), Sound.ENTITY_WOLF_GROWL, 1.5f, 0.6f);
-                }
-            }.runTaskLater(LolPlugin.getInstance(),55L); // hurlement à la fin des 2,75 s (avant : 1,5 s)
+        private final Recast howl = new Recast();
+        private long start;
+        private double guard = 0;                       // réduction de dégâts en cours
+        private ChampionStats guarded;
+        private List<Display> ring = new ArrayList<>(); // cercle collé à Warwick
+        /** Fin de la garde ; la recharge compte depuis le lancer. */
+        void finish(Player c){
+            if(guard == 0) return;
+            howl.close(); clearCostOverride();
+            guarded.addPercentDamageReduction(-guard);
+            guard = 0;
+            Fx.clear(ring);
+            triggerCooldown(c, guarded);
+            reduceCooldown(c, (System.currentTimeMillis()-start)/1000.0);
         }
-        @Override public String getDynamicDescription(ChampionStats s){return "Réduit les dégâts reçus (35-55%) 2.5s, puis terrifie + ralentit 90% les ennemis autour 1s.";}
+        @Override public void cast(Player c,ChampionStats s,Player t){
+            if(howl.active()){ // relance possible après 1 s
+                if(System.currentTimeMillis()-start < 1000){ cancelCast(); return; }
+                deferCooldown();
+                finish(c);
+                howl(c);
+                return;
+            }
+            // Wiki : 35-55 % de réduction de dégâts pendant 2,75 s, puis hurlement automatique
+            start = System.currentTimeMillis();
+            deferCooldown(); overrideCost(0);
+            guard = Kit.at(getLevel(), 0.35, 0.40, 0.45, 0.50, 0.55); guarded = s;
+            s.addPercentDamageReduction(guard);
+            howl.open(55, () -> { finish(c); howl(c); });
+            Fx.shield(c, Material.GRAY_STAINED_GLASS, 55);
+            ring = Fx.ringOn(c, 4, Material.LIGHT_GRAY_STAINED_GLASS, 55); // portée du hurlement
+            Kit.msg(c, "🛡 Hurlement Primal ! Relance pour hurler", NamedTextColor.GOLD);
+            c.getWorld().playSound(c.getLocation(), Sound.ENTITY_WOLF_GROWL, 1f, 1f);
+        }
+        private void howl(Player c){
+            if(!Kit.alive(c) || !Kit.hasChampion(c)) return;
+            // Peur 1 s et ralentissement de 90 % sur tous les ennemis proches, sbires et monstres compris
+            for(var e : TargetingUtil.enemiesAround(c, 4.4)){ // rayon 375 + collision (65)
+                Kit.slow(e, 0.90, 20);
+                Kit.fear(e, c.getLocation(), 20);
+                if(e instanceof Player) Fx.icon(e, Material.WITHER_SKELETON_SKULL, 20);
+            }
+            Location at = c.getLocation();
+            Kit.repeat(0, 3, 3, i -> Fx.wave(at.clone().add(0, 0.6 * i, 0), 4, i == 1 ? Material.WHITE_STAINED_GLASS : Material.LIGHT_GRAY_STAINED_GLASS, 10));
+            c.getWorld().playSound(at, Sound.ENTITY_RAVAGER_ROAR, 1.2f, 1.4f);
+        }
+        @Override public String getDynamicDescription(ChampionStats s){return "Réduit les dégâts reçus (35-55%) pendant 2.75s, puis terrifie et ralentit de 90% les ennemis autour 1s. Relance après 1s : hurle tout de suite.";}
     }
 
     static class R extends BaseAbility {
@@ -204,55 +279,67 @@ public final class Warwick extends BaseChampion {
         @Override public void cast(Player c,ChampionStats s,Player t){
             // Wiki : bond dans la direction visée sur 250 % de la vitesse de déplacement ; le 1er
             // champion ennemi percuté est supprimé (avant : sort ciblé à 8 blocs)
-            double leap=Math.max(3.0, s.getFinalMovementSpeed()*2.5/100.0);
-            org.bukkit.util.Vector dir=c.getLocation().getDirection().setY(0);
-            if(dir.lengthSquared()<1e-6) dir=new org.bukkit.util.Vector(1,0,0);
-            dir.normalize();
-            org.bukkit.entity.LivingEntity tgt=null;
-            var cmL=LolPlugin.getInstance().getChampionManager();
-            for(double d=0.5; d<=leap && tgt==null; d+=0.5){
-                Location pt=c.getLocation().add(dir.clone().multiply(d));
-                for(var e : TargetingUtil.entitiesInRadius(c, pt, 1.3))
-                    if(e instanceof Player p && cmL.hasChampion(p)){ tgt=e; break; }
-            }
-            if(tgt==null){
-                Location end=safeTeleport(c.getLocation(), c.getLocation().add(dir.clone().multiply(leap+1.5)) /* glisse ~150 unités de plus sans collision (wiki) */);
-                end.setYaw(c.getLocation().getYaw()); end.setPitch(c.getLocation().getPitch());
-                c.teleport(end);
-                fr.lolmc.LolPlugin.getInstance().getRuneManager().onDash(c); // Impact soudain
-                c.sendActionBar(Component.text("🐺 Emprise Infinie : aucun champion percuté",NamedTextColor.GRAY));
-                return;
-            }
-            dashTo(c, tgt, -0.8);
-            double[] base=fr.lolmc.util.Balance.base("r_warwick",new double[]{175,350,525});int r=Math.min(getLevel()-1,2);
-            double dmg=base[r]+s.getBonusAD()*fr.lolmc.util.Balance.ratio("r_warwick","ad",1.67); // AD bonus (wiki)
-            // Wiki : canalisation de 1.5 s, 6 coups toutes les 0.25 s : les 1er, 3e et 5e font 2/9 des
-            // dégâts avec les effets à l'impact, les 2e, 4e et 6e 1/9 ; soin de 100 % des dégâts
-            var cm=LolPlugin.getInstance().getChampionManager();
-            final org.bukkit.entity.LivingEntity ftgt=tgt; final double total=dmg;
-            new BukkitRunnable(){ int n=0;
-                @Override public void run(){
-                    if(n>=6 || !c.isOnline() || ftgt.isDead() || !ftgt.isValid()
-                            || c.getGameMode()==GameMode.SPECTATOR){ cancel(); return; }
-                    boolean big = n%2==0;
-                    double part = total*(big ? 2.0/9.0 : 1.0/9.0);
-                    TargetingUtil.dealDamage(c, ftgt, part, TargetingUtil.DmgType.MAGICAL);
-                    if(big) fr.lolmc.item.ItemEffects.applyOnHit(c, ftgt, part, 1.0);
-                    if(cm.hasChampion(c)) cm.getChampion(c).getHPSystem().heal(part);
-                    n++;
-                }
-            }.runTaskTimer(LolPlugin.getInstance(), 5L, 5L);
-            // Suppression 1.5s (30 ticks) — vrai CC verrouillant (stun)
+            double leap=Math.max(2.75, s.getFinalMovementSpeed()*2.5/100.0), speed=leap*2; // bond d'environ 0,5 s
+            Kit.sound(c, Sound.ENTITY_WOLF_GROWL, 1.5f, 0.5f);
+            Kit.later(2, () -> { // 0,1 s de lancer
+                if(!Kit.alive(c) || !Kit.hasChampion(c)) return;
+                Vector dir=Kit.facing(c);
+                Location from=c.getLocation();
+                double yaw=Math.toDegrees(Math.atan2(-dir.getX(), dir.getZ()));
+                Kit.ccImmune(c, (int) Math.ceil((leap+1.5)/speed*20)+1);
+                Fx.trail(c, Material.RED_STAINED_GLASS, 14);
+                Fx.Model wolf=Fx.model(from.clone().add(0,2,0), yaw, 1.2, 60, WOLF); // esprit du loup au-dessus de lui
+                boolean[] leaping={true};
+                Kit.repeat(0,1,20,i -> {
+                    if(!leaping[0]) return;
+                    if(Kit.alive(c)) wolf.move(c.getLocation().add(0,2,0)); else wolf.remove();
+                });
+                LivingEntity[] prey={null};
+                // Sans collision, il glisse environ 1,5 bloc de plus sans pouvoir saisir personne
+                Kit.dashThrough(c, dir, leap+1.5, speed, 0.8, e -> {
+                    if(!Kit.isChampion(e) || Kit.flatDistance(from, c.getLocation())>leap+0.3) return false;
+                    prey[0]=e;
+                    return true;
+                }, () -> {
+                    leaping[0]=false;
+                    if(prey[0]!=null && Kit.alive(prey[0])){ maul(c, s, prey[0], wolf); return; }
+                    wolf.remove();
+                    Kit.msg(c, "🐺 Emprise Infinie : aucun champion percuté", NamedTextColor.GRAY);
+                });
+            });
+        }
+        /** Suppression de 1,5 s : 6 coups toutes les 0,25 s ; un étourdissement ou la mort de l'un des deux y met fin. */
+        private void maul(Player c, ChampionStats s, LivingEntity t, Fx.Model wolf){
+            double[] base=fr.lolmc.util.Balance.base("r_warwick",new double[]{175,350,525});
+            double total=base[Math.min(getLevel()-1,2)]+s.getBonusAD()*fr.lolmc.util.Balance.ratio("r_warwick","ad",1.67); // AD bonus (wiki)
+            // 1er, 3e et 5e coups : 2/9 des dégâts avec les effets à l'impact ; les autres 1/9 ; soin de 100 % des dégâts
             var cc=LolPlugin.getInstance().getCCManager();
-            if(cc!=null) cc.stun(tgt, 30);
-            if(tgt instanceof Player __p){
-                __p.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS,30,20,false,true));
-                __p.sendActionBar(Component.text("🐺 EMPRISE INFINIE! Supprimé 1.5s!",NamedTextColor.DARK_RED));
-            }
-            tgt.setVelocity(new Vector(0,0.2,0));
-            fr.lolmc.util.VisualEffectUtil.impactBurst(c.getWorld(),
-                    c.getLocation().add(0,1,0), Material.PINK_STAINED_GLASS, 0.3f, 1.0, 10, 8L);
-            c.getWorld().playSound(c.getLocation(), Sound.ENTITY_WOLF_GROWL, 1.5f, 0.5f);
+            cc.stun(t, 30);
+            if(t instanceof Player p) Kit.msg(p, "🐺 EMPRISE INFINIE ! Supprimé 1.5s !", NamedTextColor.DARK_RED);
+            Fx.wave(t.getLocation(), 1.6, Material.RED_STAINED_GLASS, 8);
+            Vector dir=Kit.toward(c.getLocation(), t.getLocation());
+            double yaw=Math.toDegrees(Math.atan2(-dir.getX(), dir.getZ()));
+            Location above=t.getLocation().add(0,2.3,0).subtract(dir.clone().multiply(1.1));
+            wolf.move(above);
+            wolf.pose(yaw, 35, 1.5, 3);
+            BukkitTask[] task={null};
+            task[0]=Kit.channel(c, 31, 1, true, age -> {
+                if(!Kit.alive(t)){ wolf.remove(); task[0].cancel(); return; }
+                if(age%5==3) wolf.pose(yaw, 10, 1.5, 2);  // la tête se relève…
+                if(age==0 || age%5!=0) return;
+                wolf.pose(yaw, 50, 1.6, 2);               // …et mord à chaque coup
+                boolean big=(age/5)%2==1;
+                double part=total*(big ? 2.0/9.0 : 1.0/9.0);
+                TargetingUtil.dealDamage(c, t, part, TargetingUtil.DmgType.MAGICAL);
+                if(big) fr.lolmc.item.ItemEffects.applyOnHit(c, t, part, 1.0);
+                Kit.champ(c).getHPSystem().heal(part);
+                Fx.cut(t, big ? Material.REDSTONE_BLOCK : Material.RED_STAINED_GLASS, big ? 3 : 2);
+                if(big) Fx.rise(c, Material.RED_STAINED_GLASS, 6);
+                Kit.sound(c, Sound.ENTITY_PLAYER_ATTACK_SWEEP, 0.9f, 0.7f);
+            }, done -> {
+                wolf.remove();
+                if(!done && Kit.alive(t)) cc.cleanse(t); // emprise rompue : la cible est libérée
+            });
         }
         @Override public String getDynamicDescription(ChampionStats s){
             double[] base=fr.lolmc.util.Balance.base("r_warwick",new double[]{175,350,525});int r=Math.min(getLevel()-1,2);

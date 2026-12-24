@@ -1,5 +1,8 @@
 package fr.lolmc.champion.impl.mid;
 
+import fr.lolmc.champion.kit.Stealth;
+import org.bukkit.util.Vector;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
@@ -26,6 +29,17 @@ public final class Vladimir extends BaseChampion {
     private double pactAP = 0, pactHP = 0;       // Pacte de sang déjà appliqué
     private double rushPending = 0, rushRate = 0; // Ruée gagnée peu à peu pendant la recharge du Q
     private boolean surge = false;
+    private int surgeTicks = 0;                  // rythme de l'orbe de Ruée écarlate
+
+    private static final List<Fx.Part> POOL = List.of( // mare de sang de 3,5 blocs de rayon
+            new Fx.Part(Material.RED_CONCRETE, 0, 0.03, 0, 6.6, 0.04, 2.3), new Fx.Part(Material.RED_CONCRETE, 0, 0.035, 0, 5.4, 0.04, 4.4),
+            new Fx.Part(Material.RED_CONCRETE, 0, 0.04, 0, 4.4, 0.04, 5.4), new Fx.Part(Material.RED_CONCRETE, 0, 0.045, 0, 2.3, 0.04, 6.6),
+            new Fx.Part(Material.RED_STAINED_GLASS, 0, 0.1, 0, 5.0, 0.05, 5.0), new Fx.Part(Material.RED_NETHER_BRICKS, 0, 0.07, 0, 2.2, 0.06, 2.2));
+    private static final List<Fx.Part> PLAGUE = List.of( // caillot hérissé qui grossit sur le champion infecté
+            new Fx.Part(Material.NETHER_WART_BLOCK, 0, 0, 0, 0.7, 0.7, 0.7, 0.78), new Fx.Part(Material.REDSTONE_BLOCK, 0, 0, 0, 0.55, 0.8, 0.55),
+            new Fx.Part(Material.RED_NETHER_BRICKS, 0, 0.65, 0, 0.14, 0.6, 0.14), new Fx.Part(Material.RED_NETHER_BRICKS, 0, -0.65, 0, 0.14, 0.6, 0.14),
+            new Fx.Part(Material.RED_NETHER_BRICKS, 0.65, 0, 0, 0.6, 0.14, 0.14), new Fx.Part(Material.RED_NETHER_BRICKS, -0.65, 0, 0, 0.6, 0.14, 0.14),
+            new Fx.Part(Material.RED_NETHER_BRICKS, 0, 0, 0.65, 0.14, 0.14, 0.6), new Fx.Part(Material.RED_NETHER_BRICKS, 0, 0, -0.65, 0.14, 0.14, 0.6));
     private long poolUntil = 0;
     private final Set<UUID> infected = new HashSet<>(); // sbires et monstres atteints par la Peste
 
@@ -61,6 +75,7 @@ public final class Vladimir extends BaseChampion {
 
         var rush = getResourceSystem();
         if (surge) { // la Ruée se vide en 2,5 s (75 % plus lentement pendant W et E)
+            if (surgeTicks++ % 2 == 0 && !inPool()) Fx.orbit(c, Material.REDSTONE, 4, 0.95, 10);
             boolean held = inPool() || ((E) getAbility(3)).charging();
             rush.addCurrent(-2 * 0.25 / 2.5 * (held ? 0.25 : 1));
             if (rush.getCurrent() <= 0.001) { rush.setCurrent(0); surge = false; }
@@ -76,6 +91,8 @@ public final class Vladimir extends BaseChampion {
         if (rush.getCurrent() < rush.getMax() - 0.001) return;
         rushPending = 0;
         surge = true;
+        surgeTicks = 0;
+        Fx.rise(c, Material.REDSTONE_BLOCK, 10);
         Kit.speedDecaying(c, Kit.byStep(c, new int[]{6, 11, 16}, 0.10, 0.20, 0.30, 0.40), 10);
         Kit.msg(c, "🩸 Ruée écarlate : Transfusion renforcée !", NamedTextColor.RED);
         Kit.sound(c, Sound.BLOCK_BEACON_POWER_SELECT, 0.6f, 0.6f);
@@ -123,9 +140,11 @@ public final class Vladimir extends BaseChampion {
                 rushRate = 1 / Math.max(0.5, getCurrentCooldown(s));
             }
             Kit.heal(c, c, heal);
-            var link = c.getEyeLocation().toVector().subtract(target.getLocation().add(0, 1, 0).toVector());
-            if (link.lengthSquared() > 0.1)
-                Kit.beam(target.getLocation().add(0, 1, 0), link, link.length(), strong ? Material.REDSTONE_BLOCK : Material.RED_STAINED_GLASS, 6);
+            // Le sang est arraché à la cible et coule vers Vladimir
+            Fx.link(target, c, strong ? Material.REDSTONE_BLOCK : Material.RED_STAINED_GLASS, strong ? 0.4 : 0.22, strong ? 12 : 8);
+            Kit.homingFrom(c, target.getLocation().add(0, 1, 0), c, 14, strong ? Material.REDSTONE_BLOCK : Material.REDSTONE, () -> Fx.rise(c, Material.RED_STAINED_GLASS, strong ? 10 : 5));
+            Fx.cut(target, Material.RED_STAINED_GLASS, strong ? 4 : 2);
+            if (strong) Fx.explode(target.getLocation(), 1.5, Material.RED_STAINED_GLASS, Material.REDSTONE_BLOCK);
             Kit.sound(c, Sound.ENTITY_GENERIC_DRINK, 1f, strong ? 0.6f : 1f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -147,7 +166,11 @@ public final class Vladimir extends BaseChampion {
             Kit.untargetable(c, 40);
             Kit.disarm(c, 40);
             Kit.speedDecaying(c, 0.375, 20);
-            Kit.aura(c, 3.5, 40, 10, Material.REDSTONE_BLOCK, hit -> {
+            Fx.model(c.getLocation(), 0, 1, 41, POOL).ride(c, 1, 40);
+            Fx.ringOn(c, 3.5, Material.REDSTONE_BLOCK, 40);
+            Fx.scatter(c.getLocation(), 2.5, Material.REDSTONE_BLOCK, 12);
+            Kit.aura(c, 3.5, 40, 10, null, hit -> {
+                Fx.rise(c, Material.RED_STAINED_GLASS, 6); // bulles
                 double heal = 0;
                 for (LivingEntity e : hit) {
                     Kit.magic(c, e, tick);
@@ -185,7 +208,9 @@ public final class Vladimir extends BaseChampion {
             charge = Kit.channel(c, 30, 5, false, i -> {
                 if (i < 4 && Kit.hpRatio(c) > 0.12) payHP(0.02 * getHPSystem().getMaxHP());
                 if (i == 4) Kit.slow(c, 0.20, 10);
-                Kit.ring(c.getLocation(), 1 + Math.min(i, 4) * 0.4, Material.RED_STAINED_GLASS, 7);
+                // Le sang s'amasse autour de lui : plus de gouttes et plus large à mesure de la charge
+                Fx.orbit(c, Material.REDSTONE, 4 + 2 * Math.min(i, 4), 0.8 + Math.min(i, 4) * 0.2, 6);
+                if (i == 4) Kit.ring(c.getLocation(), 6, Material.RED_STAINED_GLASS, 10); // pleine charge
             }, done -> { release(c, s); triggerCooldown(c, s); }); // interrompu ou fini : les vagues partent
             Kit.sound(c, Sound.BLOCK_BUBBLE_COLUMN_UPWARDS_INSIDE, 1f, 0.6f);
         }
@@ -195,13 +220,20 @@ public final class Vladimir extends BaseChampion {
             double k = Math.min(1, (System.currentTimeMillis() - startedAt) / 1000.0);
             double dmg = min(s) + (max(s) - min(s)) * k;
             double slow = Kit.at(getLevel(), 0.40, 0.45, 0.50, 0.55, 0.60);
-            Kit.burst(c.getLocation(), Material.REDSTONE_BLOCK, 6);
+            // Quinze traits de sang jusqu'à 6 blocs, à 40 blocs/s
+            for (int i = 0; i < 15; i++) {
+                double a = 2 * Math.PI * i / 15;
+                Fx.thrust(c.getLocation().add(0, 0.9, 0), new Vector(Math.cos(a), 0, Math.sin(a)), 6, 0.45, i % 2 == 0 ? Material.REDSTONE_BLOCK : Material.RED_STAINED_GLASS);
+            }
             Kit.ring(c.getLocation(), 6, Material.RED_STAINED_GLASS, 8);
             Kit.sound(c, Sound.ENTITY_PLAYER_SPLASH, 1f, 0.7f);
-            for (LivingEntity e : Kit.enemies(c, c.getLocation(), 6)) {
-                Kit.magic(c, e, dmg);
-                if (k >= 1) Kit.slow(e, slow, 10);
-            }
+            for (LivingEntity e : Kit.enemies(c, c.getLocation(), 6))
+                Kit.later((int) Math.round(Kit.flatDistance(c.getLocation(), e.getLocation()) / 2), () -> {
+                    if (!Kit.hasChampion(c) || !Kit.isEnemy(c, e)) return;
+                    Kit.magic(c, e, dmg);
+                    Fx.cut(e, Material.RED_STAINED_GLASS, 1);
+                    if (k >= 1) Kit.slow(e, slow, 10);
+                });
         }
         @Override public String getDynamicDescription(ChampionStats s) {
             return String.format("Charge jusqu'à 1,5 s (2 à 8%% des PV max) puis libère des vagues de sang autour de lui : %.0f à %.0f dégâts magiques. Après 1 s de charge, ralentit de %.0f%%.",
@@ -220,14 +252,15 @@ public final class Vladimir extends BaseChampion {
             Location at = Kit.ground(c, 6.25);
             double dmg = dmg(s);
             List<LivingEntity> hit = Kit.enemies(c, at, 3.75);
-            Kit.burst(at, Material.REDSTONE_BLOCK, 3.75);
-            Kit.ring(at, 3.75, Material.RED_STAINED_GLASS, 20);
+            Fx.explode(at, 3.75, Material.RED_STAINED_GLASS, Material.NETHER_WART_BLOCK);
+            Fx.disc(at, 3.75, Material.RED_STAINED_GLASS, 14);
             Kit.sound(c, Sound.ENTITY_WITHER_AMBIENT, 0.7f, 1.4f);
             for (LivingEntity e : hit) {
                 // Un champion subit 10 % de dégâts en plus de toutes les sources
                 ChampionStats victim = e instanceof Player p && Kit.hasChampion(p) ? Kit.stats(p) : null;
                 if (victim != null) victim.addPercentDamageReduction(-0.10); else infected.add(e.getUniqueId());
-                Kit.repeat(0, 20, 4, i -> { if (Kit.alive(e)) Kit.impact(e, Material.REDSTONE_BLOCK); });
+                if (e instanceof Player p) infect(p);
+                else Fx.itemOn(e, Material.NETHER_WART, 2.2, 0.6, 80);
                 Kit.later(81, () -> { // après la détonation, qu'il amplifie aussi
                     if (victim != null) victim.addPercentDamageReduction(0.10); else infected.remove(e.getUniqueId());
                 });
@@ -239,10 +272,24 @@ public final class Vladimir extends BaseChampion {
                     if (!Kit.isEnemy(c, e)) continue;
                     if (Kit.isChampion(e)) champions++;
                     Kit.magic(c, e, dmg);
+                    if (Kit.isChampion(e)) {
+                        Fx.explode(e.getLocation(), 1.6, Material.RED_STAINED_GLASS, Material.REDSTONE_BLOCK);
+                        Kit.homingFrom(c, e.getLocation().add(0, 1, 0), c, 20, Material.REDSTONE_BLOCK, null); // le sang revient à Vladimir
+                    } else Kit.impact(e, Material.REDSTONE_BLOCK);
                 }
                 if (champions == 0) return;
                 double heal = dmg * (1 + 0.40 * (champions - 1));
-                Kit.later(8, () -> Kit.heal(c, c, heal));
+                Kit.later(8, () -> { Kit.heal(c, c, heal); if (Kit.alive(c)) Fx.rise(c, Material.REDSTONE_BLOCK, 12); });
+            });
+        }
+        /** Le caillot suit la victime et grossit pendant les 4 s d'incubation. */
+        private void infect(Player p) {
+            Fx.Model clot = Fx.model(p.getLocation().add(0, 2.9, 0), 0, 0.25, 82, PLAGUE);
+            Kit.repeat(0, 1, 80, i -> {
+                if (!clot.alive()) return;
+                if (!Kit.alive(p) || Stealth.is(p) || i == 79) { clot.remove(); return; }
+                clot.move(p.getLocation().add(0, 2.9, 0));
+                if (i % 4 == 0) clot.pose(i * 6, 0, 0.25 + 0.6 * i / 80.0 + (i % 8 == 0 ? 0.08 : 0), 4); // il palpite
             });
         }
         @Override public String getDynamicDescription(ChampionStats s) {

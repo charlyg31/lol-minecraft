@@ -3,17 +3,21 @@ package fr.lolmc.champion.impl.top;
 import fr.lolmc.LolPlugin;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
-import fr.lolmc.stats.ResourceSystem;
 import fr.lolmc.champion.base.BaseChampion;
+import fr.lolmc.champion.kit.Fx.Part;
+import fr.lolmc.champion.kit.Fx;
+import fr.lolmc.champion.kit.Kit;
 import fr.lolmc.stats.ChampionStats;
+import fr.lolmc.stats.ResourceSystem;
 import fr.lolmc.util.TargetingUtil;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.*;
+import org.bukkit.entity.Display;
 import org.bukkit.entity.Player;
-import org.bukkit.potion.PotionEffect;
-import org.bukkit.potion.PotionEffectType;
 import org.bukkit.util.Vector;
+
+import java.util.List;
 
 public final class Malphite extends BaseChampion implements fr.lolmc.champion.base.StatefulChampion {
     public Malphite() {
@@ -28,10 +32,24 @@ public final class Malphite extends BaseChampion implements fr.lolmc.champion.ba
         initSystems(7, ResourceSystem.ResourceType.MANA, 280, 60, 7.3, 0.55);
     }
 
+    private static double yaw(Vector d) { return Math.toDegrees(Math.atan2(-d.getX(), d.getZ())); }
+    /** Coup de Tonnerre prêt, montré au-dessus de la tête (par joueur). */
+    private static final java.util.Map<java.util.UUID, List<Display>> thunderShown = new java.util.concurrent.ConcurrentHashMap<>();
+    private static void hideThunder(java.util.UUID id) { var l = thunderShown.remove(id); if (l != null) Fx.clear(l); }
+    /** Attaques qui déclenchent encore l'onde (5 s après l'attaque renforcée). */
+    private static final java.util.Map<java.util.UUID, Long> coneUntil = new java.util.concurrent.ConcurrentHashMap<>();
+    /** Bélier de roche porté pendant la charge : la vue reste dégagée. */
+    private static final List<Part> RAM = List.of(
+            new Part(Material.STONE, 0, 0.6, 1.3, 1.5, 1.1, 0.9), new Part(Material.COBBLESTONE, 0, 0.6, 1.9, 0.9, 0.8, 0.7),
+            new Part(Material.MAGMA_BLOCK, 0, 0.6, 1.35, 1.6, 0.18, 0.95), new Part(Material.DEEPSLATE, 1.0, 0.7, 0.5, 0.6, 1.0, 1.5),
+            new Part(Material.DEEPSLATE, -1.0, 0.7, 0.5, 0.6, 1.0, 1.5), new Part(Material.STONE, 0.9, 0.5, -0.7, 0.6, 0.7, 0.9),
+            new Part(Material.STONE, -0.9, 0.5, -0.7, 0.6, 0.7, 0.9), new Part(Material.COBBLESTONE, 0.6, 1.3, 1.2, 0.3, 0.6, 0.3, 0.7),
+            new Part(Material.COBBLESTONE, -0.6, 1.3, 1.2, 0.3, 0.6, 0.3, 0.7));
+
     // Passif Granite Shield : bouclier 10% HP max, se recharge 10s hors combat
     private static final java.util.Map<java.util.UUID, Long> shieldCooldown = new java.util.concurrent.ConcurrentHashMap<>();
-    @Override public void resetState(java.util.UUID id)    { shieldCooldown.remove(id); thunderclapUntil.remove(id); armorApplied.remove(id); }
-    @Override public void resetAllState()                   { shieldCooldown.clear(); thunderclapUntil.clear(); armorApplied.clear(); }
+    @Override public void resetState(java.util.UUID id)    { shieldCooldown.remove(id); thunderclapUntil.remove(id); armorApplied.remove(id); coneUntil.remove(id); hideThunder(id); }
+    @Override public void resetAllState()                   { shieldCooldown.clear(); thunderclapUntil.clear(); armorApplied.clear(); coneUntil.clear(); }
     /** Armure bonus du passif de W actuellement appliquée (par joueur). */
     private static final java.util.Map<java.util.UUID, Double> armorApplied = new java.util.concurrent.ConcurrentHashMap<>();
     public static void onDamageTaken(java.util.UUID id) { shieldCooldown.put(id, System.currentTimeMillis()); }
@@ -47,6 +65,7 @@ public final class Malphite extends BaseChampion implements fr.lolmc.champion.ba
             double shield = champ.getStats().getFinalMaxHP() * 0.10;
             // Recharge jusqu'à 10 % des PV max (avant : effaçait aussi les autres boucliers)
             if (champ.getStats().getShield() < shield) {
+                if (champ.getStats().getShield() <= 0 && Kit.alive(p) && !fr.lolmc.champion.kit.Stealth.is(p)) Fx.shield(p, Material.LIGHT_GRAY_STAINED_GLASS, 20); // carapace refaite
                 champ.getStats().addShield(shield - champ.getStats().getShield());
             }
         }
@@ -66,30 +85,33 @@ public final class Malphite extends BaseChampion implements fr.lolmc.champion.ba
     static class AA extends BasicAttackAbility {
         AA(){super("malphite",Material.STONE_SWORD,2.5f,DamageType.PHYSICAL);}
         @Override protected void onHit(Player c, ChampionStats s, org.bukkit.entity.LivingEntity tgt, double dmg){
-            // Coup de Tonnerre : la PROCHAINE attaque (5 s) inflige 30-70 (+20 % AP) (+15 % armure)
-            // à la cible, et une onde de 15-55 (+30 % AP) (+15 % armure) aux ennemis proches.
-            // Avant : toutes les attaques pendant 6 s, sans les dégâts bonus sur la cible.
-            if (thunderclapUntil.remove(c.getUniqueId()) instanceof Long until && until > System.currentTimeMillis()) {
-                int wlvl = LolPlugin.getInstance().getChampionManager().hasChampion(c)
-                    ? Math.max(1, LolPlugin.getInstance().getChampionManager().getChampion(c).getAbility(2).getLevel()) : 1;
-                int wr = Math.min(wlvl-1,4);
+            // Coup de Tonnerre : la prochaine attaque (6 s) inflige 30-70 (+20 % AP) (+15 % armure) à la
+            // cible ; elle et toutes celles des 5 s suivantes propagent une onde de 15-55 (+30 % AP)
+            // (+15 % armure) en cône derrière la cible.
+            java.util.UUID id = c.getUniqueId();
+            long now = System.currentTimeMillis();
+            int wr = Math.clamp(Kit.rank(c, 2) - 1, 0, 4);
+            // 180 % contre les monstres (wiki, V26.02)
+            if (thunderclapUntil.remove(id) instanceof Long until && until > now) {
+                coneUntil.put(id, now + 5000L);
+                hideThunder(id);
                 double bonusDmg = new double[]{30,40,50,60,70}[wr] + s.getFinalAP()*0.20 + s.getFinalArmor()*0.15;
-                double coneDmg = new double[]{15,25,35,45,55}[wr] + s.getFinalAP()*0.30 + s.getFinalArmor()*0.15;
-                // Coup de Tonnerre : 180 % contre les monstres (wiki, V26.02)
-                double monsterMod = fr.lolmc.game.JungleManager.isJungleMonster(tgt) ? 1.8 : 1.0;
-                TargetingUtil.dealDamage(c, tgt, bonusDmg * monsterMod, TargetingUtil.DmgType.PHYSICAL);
-                // Onde en cône derrière la cible, dans l'axe Malphite → cible (wiki ; avant : cercle
-                // autour de Malphite)
-                org.bukkit.util.Vector axis = tgt.getLocation().toVector().subtract(c.getLocation().toVector()).setY(0);
-                for (var e : TargetingUtil.entitiesInRadius(c, tgt.getLocation(), 4.0)) {
-                    if (e.equals(tgt)) continue;
-                    org.bukkit.util.Vector to = e.getLocation().toVector().subtract(tgt.getLocation().toVector()).setY(0);
-                    if (axis.lengthSquared() > 1e-6 && to.lengthSquared() > 1e-6 && axis.angle(to) > Math.toRadians(45)) continue;
-                    TargetingUtil.dealDamage(c, e, coneDmg * (fr.lolmc.game.JungleManager.isJungleMonster(e) ? 1.8 : 1.0), TargetingUtil.DmgType.PHYSICAL);
-                }
-                fr.lolmc.util.VisualEffectUtil.impact(c.getWorld(),
-                        tgt.getLocation().add(0,1,0), Material.STONE, 0.3f, 4L);
+                TargetingUtil.dealDamage(c, tgt, bonusDmg * (Kit.isMonster(tgt) ? 1.8 : 1.0), TargetingUtil.DmgType.PHYSICAL);
+                Fx.scatter(tgt.getLocation(), 1.6, Material.COBBLESTONE, 10);
+                Kit.sound(c, Sound.ITEM_MACE_SMASH_GROUND, 1f, 0.8f);
             }
+            if (coneUntil.getOrDefault(id, 0L) <= now) return;
+            double coneDmg = new double[]{15,25,35,45,55}[wr] + s.getFinalAP()*0.30 + s.getFinalArmor()*0.15;
+            Vector axis = tgt.getLocation().toVector().subtract(c.getLocation().toVector()).setY(0);
+            for (var e : TargetingUtil.entitiesInRadius(c, tgt.getLocation(), 4.0)) {
+                if (e.equals(tgt)) continue;
+                Vector to = e.getLocation().toVector().subtract(tgt.getLocation().toVector()).setY(0);
+                if (axis.lengthSquared() > 1e-6 && to.lengthSquared() > 1e-6 && axis.angle(to) > Math.toRadians(45)) continue;
+                TargetingUtil.dealDamage(c, e, coneDmg * (Kit.isMonster(e) ? 1.8 : 1.0), TargetingUtil.DmgType.PHYSICAL);
+            }
+            Location at = tgt.getLocation().add(0, 0.3, 0);
+            Fx.slash(at, Kit.flat(axis), 4, 90, Material.STONE);
+            for (int a = -30; a <= 30; a += 30) Fx.crack(tgt.getLocation(), Kit.flat(axis).rotateAroundY(Math.toRadians(a)), 4, Material.MAGMA_BLOCK, 5);
         }
     }
 
@@ -104,7 +126,7 @@ public final class Malphite extends BaseChampion implements fr.lolmc.champion.ba
             // Éclat de roche à tête chercheuse (1200 unités/s)
             final org.bukkit.entity.LivingEntity ftgt=tgt;
             TargetingUtil.launchHoming(c, c.getEyeLocation(), tgt, 12.0,
-                    new org.bukkit.inventory.ItemStack(Material.COBBLESTONE), 0.7f, Material.STONE, true, () -> shardHit(c, ftgt, dmg));
+                    new org.bukkit.inventory.ItemStack(Material.COBBLESTONE), 1.4f, Material.STONE, true, () -> shardHit(c, ftgt, dmg));
             c.getWorld().playSound(c.getLocation(), Sound.BLOCK_STONE_BREAK, 1f, 0.8f);
         }
 
@@ -116,8 +138,12 @@ public final class Malphite extends BaseChampion implements fr.lolmc.champion.ba
             double slowPct=new double[]{0.20,0.25,0.30,0.35,0.40}[qrank];
             fr.lolmc.LolPlugin.getInstance().getCCManager().slowPct(tgt, slowPct, 60);
             fr.lolmc.LolPlugin.getInstance().getCCManager().speedPct(c, slowPct, 60);
-            fr.lolmc.util.VisualEffectUtil.impactBurst(tgt.getWorld(),
-                    tgt.getLocation().add(0,1,0), Material.STONE, 0.28f, 0.3, 6, 5L);
+            Fx.scatter(tgt.getLocation().add(0, 0.6, 0), 1.6, Material.COBBLESTONE, 12);
+            if (Kit.alive(tgt)) Fx.ringOn(tgt, 0.8, Material.STONE, 60); // jambes prises dans la roche
+            if (Kit.alive(c)) { // la vitesse volée passe à Malphite
+                Fx.link(tgt, c, Material.LIGHT_GRAY_STAINED_GLASS, 0.15, 8);
+                Fx.trail(c, Material.LIGHT_GRAY_STAINED_GLASS, 30);
+            }
         }
         @Override public String getDynamicDescription(ChampionStats s){
             double[] base=fr.lolmc.util.Balance.base("q_malphite",new double[]{70,120,170,220,270});
@@ -126,7 +152,7 @@ public final class Malphite extends BaseChampion implements fr.lolmc.champion.ba
         }
     }
 
-    // W — Coup de Tonnerre : 6s d'AA renforcées (+dégâts en cône)
+    // W — Coup de Tonnerre : attaque renforcée (6 s) puis 5 s d'ondes en cône
     private static final java.util.Map<java.util.UUID, Long> thunderclapUntil = new java.util.concurrent.ConcurrentHashMap<>();
     public static boolean hasThunderclap(java.util.UUID id){ Long u=thunderclapUntil.get(id); return u!=null && u>System.currentTimeMillis(); }
     static class W extends BaseAbility {
@@ -134,16 +160,18 @@ public final class Malphite extends BaseChampion implements fr.lolmc.champion.ba
             new double[]{10,9.5,9,8.5,8},0,3,DamageType.PHYSICAL);
             resourceCost = 30; resourceCosts = new double[]{30,35,40,45,50};}
         @Override public void cast(Player c,ChampionStats s,Player t){
-            // Active : la prochaine attaque dans les 5 s est renforcée (wiki)
-            thunderclapUntil.put(c.getUniqueId(), System.currentTimeMillis()+5000L);
-            c.sendActionBar(Component.text("⚡ Coup de Tonnerre : prochaine attaque renforcée (5s)",NamedTextColor.YELLOW));
-            fr.lolmc.util.VisualEffectUtil.impact(c.getWorld(),
-                    c.getLocation().add(0,0.5,0), Material.STONE, 0.4f, 5L);
+            // Active : la prochaine attaque dans les 6 s est renforcée (wiki)
+            thunderclapUntil.put(c.getUniqueId(), System.currentTimeMillis()+6000L);
+            LolPlugin.getInstance().getAutoAttackManager().resetAttackTimer(c);
+            c.sendActionBar(Component.text("⚡ Coup de Tonnerre : prochaine attaque renforcée (6s)",NamedTextColor.YELLOW));
+            hideThunder(c.getUniqueId());
+            thunderShown.put(c.getUniqueId(), Fx.itemOn(c, Material.MAGMA_BLOCK, 2.8, 0.7, 120));
+            Fx.rise(c, Material.COBBLESTONE, 8);
             c.getWorld().playSound(c.getLocation(), Sound.ENTITY_LIGHTNING_BOLT_THUNDER, 0.6f, 1.5f);
         }
         @Override public String getDynamicDescription(ChampionStats s){
             int r=getLevel()-1;
-            return String.format("Passif : +%.0f%% d'armure (x3 avec le bouclier). Prochaine attaque : +%.0f dégâts et onde de %.0f autour.",
+            return String.format("Passif : +%.0f%% d'armure (x3 avec le bouclier). Prochaine attaque (6 s) : +%.0f dégâts, puis 5 s d'attaques qui propagent une onde de %.0f derrière la cible.",
                     (0.05+0.05*(r+1))*100, new double[]{30,40,50,60,70}[r]+s.getFinalAP()*0.20+s.getFinalArmor()*0.15,
                     new double[]{15,25,35,45,55}[r]+s.getFinalAP()*0.30+s.getFinalArmor()*0.15);
         }
@@ -170,8 +198,11 @@ public final class Malphite extends BaseChampion implements fr.lolmc.champion.ba
                             .runTaskLater(LolPlugin.getInstance(), 60L);
                 }
             }
-            fr.lolmc.util.VisualEffectUtil.impactBurst(c.getWorld(),
-                    c.getLocation(), Material.STONE, 0.32f, 2.0, 10, 8L);
+            Fx.wave(c.getLocation(), 4, Material.STONE, 9);
+            for (int i = 0; i < 6; i++)
+                Fx.crack(c.getLocation(), new Vector(1, 0, 0).rotateAroundY(Math.PI * i / 3), 4, Material.MAGMA_BLOCK, 14);
+            Fx.scatter(c.getLocation(), 3, Material.COBBLESTONE, 10);
+            Kit.sound(c, Sound.ITEM_MACE_SMASH_GROUND_HEAVY, 1f, 0.6f);
         }
         @Override public String getDynamicDescription(ChampionStats s){
             double[] eBase={60,95,130,165,200};
@@ -196,15 +227,23 @@ public final class Malphite extends BaseChampion implements fr.lolmc.champion.ba
             double[] baseR={200,300,400};int rr=Math.min(getLevel()-1,2);
             final double dmg=baseR[rr]+s.getFinalAP()*0.9;
             fr.lolmc.LolPlugin.getInstance().getRuneManager().onDash(c); // Impact soudain
+            int flight=Math.max(1,(int)Math.ceil(total/perTick));
+            Kit.ring(dest, 3.25, Material.ORANGE_STAINED_GLASS, flight); // point d'impact visible pendant la charge
+            Fx.disc(dest, 3.25, Material.ORANGE_STAINED_GLASS, flight);
+            final double yaw=yaw(unit.lengthSquared()>1e-6 ? unit : c.getLocation().getDirection());
+            final Fx.Model ram=Fx.model(from, yaw, 1, flight+6, RAM);
+            Fx.trail(c, Material.COBBLESTONE, flight);
+            Kit.sound(c, Sound.ENTITY_RAVAGER_ROAR, 1f, 0.6f);
             new org.bukkit.scheduler.BukkitRunnable(){ double done=0;
                 @Override public void run(){
-                    if(!c.isOnline() || c.getGameMode()==org.bukkit.GameMode.SPECTATOR){ cancel(); return; }
+                    if(!c.isOnline() || c.getGameMode()==org.bukkit.GameMode.SPECTATOR){ cancel(); ram.remove(); return; }
                     done=Math.min(total, done+perTick);
                     Location p=from.clone().add(unit.clone().multiply(done));
                     p.setYaw(c.getLocation().getYaw()); p.setPitch(c.getLocation().getPitch());
                     c.teleport(p);
+                    ram.move(p);
                     if(done<total) return;
-                    cancel();
+                    cancel(); ram.remove();
                     var cc=LolPlugin.getInstance().getCCManager();
                     for(var __t : TargetingUtil.enemiesAround(c, 3.9)){ // rayon 325 + collision (65)
                         TargetingUtil.dealDamage(c, __t, dmg, TargetingUtil.DmgType.MAGICAL);
@@ -212,8 +251,12 @@ public final class Malphite extends BaseChampion implements fr.lolmc.champion.ba
                         if(__t instanceof Player __p)
                             __p.sendActionBar(Component.text("🪨 Projeté par Malphite !",NamedTextColor.DARK_GRAY));
                     }
-                    fr.lolmc.util.VisualEffectUtil.impactBurst(c.getWorld(),
-                            c.getLocation(), Material.STONE, 0.45f, 1.0, 10, 8L);
+                    Location at=c.getLocation();
+                    Fx.wave(at, 3.25, Material.ORANGE_STAINED_GLASS, 9);
+                    Fx.spikes(at, 3.1, 14, Material.STONE, 22);
+                    Fx.scatter(at, 3.25, Material.COBBLESTONE, 12);
+                    for(int i=0;i<5;i++) Fx.crack(at, new Vector(1,0,0).rotateAroundY(Math.PI*2*i/5), 3.9, Material.MAGMA_BLOCK, 20);
+                    Kit.sound(c, Sound.ITEM_MACE_SMASH_GROUND_HEAVY, 1.5f, 0.5f);
                 }
             }.runTaskTimer(LolPlugin.getInstance(), 0L, 1L);
         }

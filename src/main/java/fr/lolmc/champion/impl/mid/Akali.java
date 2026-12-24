@@ -1,5 +1,13 @@
 package fr.lolmc.champion.impl.mid;
 
+import fr.lolmc.LolPlugin;
+import org.bukkit.scheduler.BukkitRunnable;
+import org.bukkit.entity.BlockDisplay;
+import org.bukkit.entity.Display;
+import java.util.ArrayList;
+import java.util.List;
+import fr.lolmc.champion.kit.Fx.Part;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
@@ -25,8 +33,24 @@ public final class Akali extends BaseChampion {
     private boolean ringInside;
     private double lastDistance;
     private boolean kamaHit = false;
+    private List<Display> kamaIcon = new ArrayList<>();
     // Linceul nébuleux
     private long hiddenAgainAt = 0;
+
+    /** Nuages du linceul, pour un rayon de 3,5 blocs : une couronne dense et quelques volutes au centre. */
+    private static final List<Part> SMOKE = smoke();
+    private static List<Part> smoke() {
+        List<Part> l = new ArrayList<>();
+        for (int i = 0; i < 16; i++) {
+            double a = Math.PI * 2 * i / 16, s = 0.9 + 0.35 * (i % 3);
+            l.add(new Part(i % 2 == 0 ? Material.LIGHT_GRAY_WOOL : Material.LIGHT_GRAY_STAINED_GLASS, 3.1 * Math.cos(a), s * 0.4, 3.1 * Math.sin(a), s, s * 0.8, s));
+        }
+        for (int i = 0; i < 7; i++) {
+            double a = i * 2.4, r = 0.5 + 0.28 * i, s = 1.0 + 0.2 * (i % 3);
+            l.add(new Part(i % 2 == 0 ? Material.GRAY_STAINED_GLASS : Material.LIGHT_GRAY_STAINED_GLASS, r * Math.cos(a), 0.4 + 0.25 * (i % 3), r * Math.sin(a), s, s * 0.6, s));
+        }
+        return l;
+    }
 
     public Akali() {
         super("akali", "Akali", ChampionRole.MID,
@@ -50,15 +74,35 @@ public final class Akali extends BaseChampion {
             ring = target.getLocation().clone();
             lastDistance = Kit.flatDistance(self.getLocation(), ring);
             ringInside = lastDistance < 5;
+            showRing(self, ring);
         }
         ringUntil = now + 4000;
     }
+
+    /** Anneau du passif : seuls Akali et ses alliés le voient. */
+    private void showRing(Player self, Location at) {
+        List<BlockDisplay> dots = new ArrayList<>();
+        List<Player> friends = Kit.allies(self, at, 1e6, true);
+        for (int i = 0; i < 32; i++) {
+            double a = Math.PI * 2 * i / 32;
+            BlockDisplay d = Kit.display(at.clone().add(5 * Math.cos(a), 0.05, 5 * Math.sin(a)), i % 2 == 0 ? Material.LIME_CONCRETE : Material.LIME_STAINED_GLASS, 0.6f, 0.12f);
+            d.setVisibleByDefault(false);
+            for (Player p : friends) p.showEntity(LolPlugin.getInstance(), d);
+            dots.add(d);
+        }
+        new BukkitRunnable() { @Override public void run() {
+            if (ring == at && self.isOnline() && Kit.hasChampion(self) && System.currentTimeMillis() <= ringUntil) return;
+            for (BlockDisplay d : dots) d.remove();
+            cancel();
+        }}.runTaskTimer(LolPlugin.getInstance(), 2L, 2L);
+    }
+
+    @Override public void onDeath(Player self, Player killer) { ring = null; kamaUntil = 0; Fx.clear(kamaIcon); }
 
     @Override public void onTick(Player self) {
         setLolAttackRange(kama() ? 250 : 125);
         if (ring == null) return;
         if (System.currentTimeMillis() > ringUntil || !ring.getWorld().equals(self.getWorld())) { ring = null; return; }
-        Kit.ring(ring, 5, Material.LIME_STAINED_GLASS, 6);
         double d = Kit.flatDistance(self.getLocation(), ring), bonus = Kit.byStep(self, new int[]{6, 11, 16}, 0.30, 0.40, 0.50, 0.60);
         if (d > lastDistance + 0.1) Kit.speed(self, bonus, 5);
         lastDistance = d;
@@ -66,6 +110,8 @@ public final class Akali extends BaseChampion {
         ring = null; // anneau franchi
         kamaUntil = System.currentTimeMillis() + 4000;
         setLolAttackRange(250);
+        Fx.clear(kamaIcon);
+        kamaIcon = Fx.itemOn(self, Material.IRON_HOE, 2.7, 0.8, 80);
         Kit.speed(self, bonus, 40);
         Kit.msg(self, "🗡 Kama prêt !", NamedTextColor.GREEN);
         Kit.sound(self, Sound.ITEM_TRIDENT_RETURN, 1f, 1.5f);
@@ -84,11 +130,12 @@ public final class Akali extends BaseChampion {
             breakCover(c);
             if (!kama()) return;
             kamaUntil = 0;
+            Fx.clear(kamaIcon);
             setLolAttackRange(125);
             kamaHit = true; // le coup de kama ne crée pas d'anneau
             try { Kit.magic(c, t, Kit.byLevel(c, 35, 182) + 0.60 * s.getBonusAD() + 0.55 * s.getFinalAP()); }
             finally { kamaHit = false; }
-            Kit.impact(t, Material.LIME_STAINED_GLASS);
+            Fx.slash(t.getLocation().add(0, 1.1, 0), Kit.facing(c).multiply(-1), 1.3, 200, Material.LIME_STAINED_GLASS);
         }
     }
 
@@ -106,10 +153,12 @@ public final class Akali extends BaseChampion {
                     double d = Kit.flatDistance(c.getLocation(), e.getLocation());
                     Kit.magic(c, e, dmg);
                     if (d > 4.2) Kit.slow(e, 0.50, 10); // bout de portée
-                    Kit.impact(e, Material.IRON_BLOCK);
+                    Fx.cut(e, Material.IRON_BLOCK, 1);
                 }
-                for (int a = -16; a <= 16; a += 8)
-                    Kit.beam(c.getEyeLocation().subtract(0, 0.4, 0), Kit.facing(c).rotateAroundY(Math.toRadians(a)), 5, Material.IRON_BLOCK, 4);
+                Location hand = c.getEyeLocation().subtract(0, 0.4, 0); Vector dir = Kit.facing(c);
+                for (int a = -16; a <= 16; a += 8) // cinq kunais
+                    Fx.thrust(hand, dir.clone().rotateAroundY(Math.toRadians(a)), 5, 0.2, a % 16 == 0 ? Material.IRON_BLOCK : Material.LIME_CONCRETE);
+                Fx.slash(hand, dir, 5, 40, Material.LIME_STAINED_GLASS);
                 Kit.sound(c, Sound.ENTITY_PLAYER_ATTACK_SWEEP, 1f, 1.6f);
             });
         }
@@ -130,13 +179,14 @@ public final class Akali extends BaseChampion {
             Kit.speedDecaying(c, Kit.at(getLevel(), 0.30, 0.35, 0.40, 0.45, 0.50), 40);
             Location at = Kit.ground(c, 2.5);
             hiddenAgainAt = 0;
+            Fx.sphere(at, 2, Material.LIGHT_GRAY_STAINED_GLASS, 12);
+            Fx.Model cloud = Fx.model(at, 0, 0.15, ticks, SMOKE);
+            Kit.later(1, () -> cloud.pose(25, 0, 1, 6));
             Kit.sound(c, Sound.BLOCK_FIRE_EXTINGUISH, 1f, 0.7f);
             Kit.repeat(0, 2, ticks / 2, i -> {
                 double radius = 3.5 + 2.4 * Math.min(1, i / 50.0); // s'étend pendant 5 s
-                if (i % 5 == 0) {
-                    Kit.ring(at, radius, Material.LIGHT_GRAY_WOOL, 12);
-                    Kit.ring(at, radius * 0.55, Material.LIGHT_GRAY_STAINED_GLASS, 12);
-                }
+                // Le nuage s'étend en tournant lentement, au même rythme que la zone
+                if (i % 10 == 5) cloud.pose(25 + 2.5 * (i + 5), 0, (3.5 + 2.4 * Math.min(1, (i + 10) / 50.0)) / 3.5, 20);
                 if (Kit.alive(c) && Kit.hasChampion(c) && c.getWorld().equals(at.getWorld())
                         && Kit.flatDistance(c.getLocation(), at) <= radius && System.currentTimeMillis() >= hiddenAgainAt)
                     Stealth.invisible(c, 5);
@@ -158,6 +208,7 @@ public final class Akali extends BaseChampion {
         private final Recast mark = new Recast();
         private LivingEntity target;
         private long flyingUntil = 0;
+        private List<Display> star = new ArrayList<>(); // shuriken planté dans la cible
         E() {
             super("e_akali", "Lancer acrobatique", Material.NETHER_STAR, AbilitySlot.E,
                     new double[]{16, 14.5, 13, 11.5, 10}, 8.25, 0, DamageType.MAGICAL);
@@ -166,15 +217,17 @@ public final class Akali extends BaseChampion {
         }
         private double first(ChampionStats s) { return Kit.at(getLevel(), 21, 42, 63, 84, 105) + 0.30 * s.getFinalAD() + 0.33 * s.getFinalAP(); }
         private double second(ChampionStats s) { return Kit.at(getLevel(), 49, 98, 147, 196, 245) + 0.70 * s.getFinalAD() + 0.77 * s.getFinalAP(); }
-        private void finish(Player c, ChampionStats s) { clearCostOverride(); triggerCooldown(c, s); }
+        private void finish(Player c, ChampionStats s) { Fx.clear(star); clearCostOverride(); triggerCooldown(c, s); }
 
         @Override public void cast(Player c, ChampionStats s, Player t) {
             if (mark.active()) {
                 if (!Kit.alive(target) || fr.lolmc.util.Untargetable.is(target)) { cancelCast(); return; }
                 mark.close(); clearCostOverride();
+                Fx.clear(star);
+                Fx.trail(c, Material.LIME_STAINED_GLASS, 20);
                 double dmg = second(s);
                 LivingEntity e = target;
-                Kit.dashTo(c, e, 15, () -> { Kit.magic(c, e, dmg); Kit.impact(e, Material.IRON_BLOCK); });
+                Kit.dashTo(c, e, 15, () -> { Kit.magic(c, e, dmg); Fx.cut(e, Material.LIME_CONCRETE, 3); });
                 Kit.sound(c, Sound.ENTITY_PLAYER_ATTACK_SWEEP, 1f, 0.8f);
                 return;
             }
@@ -188,12 +241,15 @@ public final class Akali extends BaseChampion {
                 Kit.magic(c, e, dmg);
                 if (!Kit.alive(e)) { target = null; return; }
                 Kit.reveal(c, e, 60);
+                Fx.clear(star);
+                star = Fx.itemOn(e, Material.NETHER_STAR, 2.7, 0.8, 60);
                 overrideCost(0);
                 mark.open(60, () -> finish(c, s));
                 Kit.msg(c, "🎯 Marquée : relance pour foncer dessus", NamedTextColor.GREEN);
             }, null);
             Kit.later(13, () -> { if (target == null) finish(c, s); }); // raté
             Vector back = Kit.facing(c).multiply(-4);
+            Fx.trail(c, Material.LIME_STAINED_GLASS, 8);
             if (!Kit.immobilized(c)) Kit.dash(c, c.getLocation().add(back), 12, null);
             Kit.sound(c, Sound.ENTITY_ARROW_SHOOT, 1f, 1.4f);
         }
@@ -205,6 +261,7 @@ public final class Akali extends BaseChampion {
     class R extends BaseAbility {
         private final Recast second = new Recast();
         private long start;
+        private List<Display> blade = new ArrayList<>(); // second assaut disponible
         R() {
             super("r_akali", "Maîtrise absolue", Material.NETHERITE_SWORD, AbilitySlot.R,
                     new double[]{120, 90, 60}, 6.75, 0, DamageType.MAGICAL);
@@ -213,6 +270,7 @@ public final class Akali extends BaseChampion {
         private double last(ChampionStats s) { return Kit.at(getLevel(), 70, 140, 210) + 0.30 * s.getFinalAP(); }
         /** La recharge compte depuis le premier lancer. */
         private void finish(Player c, ChampionStats s) {
+            Fx.clear(blade);
             triggerCooldown(c, s);
             reduceCooldown(c, (System.currentTimeMillis() - start) / 1000.0);
         }
@@ -224,9 +282,13 @@ public final class Akali extends BaseChampion {
                 deferCooldown();
                 finish(c, s);
                 double dmg = last(s);
+                // Trait d'exécution rouge sur toute la ligne, puis entailles sur chaque touché
+                Fx.beam(c.getLocation().add(0, 1, 0), Kit.facing(c), 8, 0.7, Material.RED_CONCRETE, Material.RED_STAINED_GLASS, 14);
+                Fx.trail(c, Material.RED_STAINED_GLASS, 8);
                 Kit.dashThrough(c, Kit.facing(c), 8, 30, 1.1, e -> {
                     Kit.magic(c, e, dmg * (1 + 2 * (1 - Kit.hpRatio(e))));
-                    Kit.impact(e, Material.REDSTONE_BLOCK);
+                    Fx.cut(e, Material.REDSTONE_BLOCK, 4);
+                    Fx.slash(e.getLocation().add(0, 1, 0), Kit.facing(c), 1.9, 300, Material.RED_STAINED_GLASS);
                     return false;
                 }, null);
                 Kit.sound(c, Sound.ITEM_TRIDENT_RIPTIDE_1, 1f, 1.4f);
@@ -237,10 +299,18 @@ public final class Akali extends BaseChampion {
             start = System.currentTimeMillis();
             deferCooldown();
             second.open(200, () -> finish(c, s));
+            long cast = start;
+            Kit.later(50, () -> { // prête à être relancée
+                if (!second.active() || start != cast || !Kit.alive(c)) return;
+                blade = Fx.itemOn(c, Material.NETHERITE_SWORD, 3.3, 0.8, 150);
+                Kit.sound(c, Sound.ITEM_TRIDENT_RETURN, 0.8f, 0.8f);
+            });
+            Fx.trail(c, Material.LIME_STAINED_GLASS, 14);
             double dmg = first(s), dist = Math.max(7.5, Kit.flatDistance(c.getLocation(), target.getLocation()) + 1.5);
             Kit.dashThrough(c, Kit.toward(c.getLocation(), target.getLocation()), dist, 15, 1.1, e -> {
                 Kit.magic(c, e, dmg);
-                Kit.impact(e, Material.LIME_STAINED_GLASS);
+                Fx.cut(e, Material.LIME_CONCRETE, 2);
+                Fx.slash(e.getLocation().add(0, 1, 0), Kit.facing(c), 1.8, 240, Material.LIME_STAINED_GLASS);
                 return false;
             }, null);
             Kit.sound(c, Sound.ITEM_TRIDENT_RIPTIDE_1, 1f, 1f);

@@ -3,6 +3,7 @@ package fr.lolmc.champion.impl.adc;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
 import fr.lolmc.stats.ChampionStats;
 import fr.lolmc.stats.ResourceSystem;
@@ -10,6 +11,7 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
+import org.bukkit.entity.Display;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitTask;
@@ -17,8 +19,10 @@ import org.bukkit.util.Vector;
 import fr.lolmc.LolPlugin;
 import fr.lolmc.util.DamageUtil;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -34,6 +38,8 @@ public final class Lucian extends BaseChampion {
     private final Set<UUID> controlled = new HashSet<>();
     private final Map<UUID, Long> blazed = new HashMap<>(); // cible → fin de la marque de Flamboiement
     private long nextRush = 0;
+    private final List<Display> ready = new ArrayList<>();             // attaque double prête
+    private final Map<UUID, List<Display>> blazeIcons = new HashMap<>(); // marque visible
 
     public Lucian() {
         super("lucian", "Lucian", ChampionRole.ADC,
@@ -50,7 +56,11 @@ public final class Lucian extends BaseChampion {
 
     // ── Passif : Pistolero et Vigilance ──
 
-    @Override public void onAbilityCast(Player c, int slot) { doubleUntil = System.currentTimeMillis() + 3500; }
+    @Override public void onAbilityCast(Player c, int slot) {
+        doubleUntil = System.currentTimeMillis() + 3500;
+        Fx.clear(ready);
+        ready.addAll(Fx.itemOn(c, Material.SPECTRAL_ARROW, 2.7, 0.6, 70));
+    }
 
     private void addVigilance() {
         vigilance = Math.min(4, (System.currentTimeMillis() < vigilanceUntil ? vigilance : 0) + 2);
@@ -88,6 +98,7 @@ public final class Lucian extends BaseChampion {
             }
             if (secondShot || now >= doubleUntil) return;
             doubleUntil = 0;
+            Fx.clear(ready);
             refundDash(c, t);
             double pct = Kit.isMinion(t) ? 1 : Kit.byStep(c, new int[]{7, 13}, 0.50, 0.55, 0.60);
             Kit.later(5, () -> {
@@ -120,10 +131,11 @@ public final class Lucian extends BaseChampion {
             int cast = (int) Math.round(Kit.byLevel(c, 8, 5));
             Vector[] dir = {Kit.toward(c.getLocation(), e.getLocation())};
             Kit.slow(c, 0.95, cast);
+            Fx.beam(c.getLocation().add(0, 1.1, 0), dir[0], 10, 0.25, Material.WHITE_STAINED_GLASS, null, cast); // visée
             Kit.later(cast, () -> {
                 if (!Kit.alive(c) || !Kit.hasChampion(c)) return;
                 if (Kit.alive(e) && e.getWorld().equals(c.getWorld())) dir[0] = Kit.toward(c.getLocation(), e.getLocation());
-                Kit.beam(c.getLocation().add(0, 1.1, 0), dir[0], 10, Material.WHITE_STAINED_GLASS, 6);
+                Fx.beam(c.getLocation().add(0, 1.1, 0).add(dir[0].clone().multiply(0.6)), dir[0], 9.4, 1.2, Material.SEA_LANTERN, Material.WHITE_STAINED_GLASS, 10);
                 Kit.sound(c, Sound.ENTITY_FIREWORK_ROCKET_BLAST, 1f, 1.5f);
                 for (LivingEntity x : Kit.inLine(c, c.getLocation(), dir[0], 10, 0.6)) Kit.phys(c, x, dmg);
             });
@@ -146,7 +158,7 @@ public final class Lucian extends BaseChampion {
             double dmg = dmg(s);
             Vector f = Kit.facing(c), side = new Vector(-f.getZ(), 0, f.getX());
             Kit.sound(c, Sound.ENTITY_BLAZE_SHOOT, 1f, 1.5f);
-            Kit.shot(c, 9, 0.55, 16, false, Material.BLAZE_POWDER, null, (hit, at) -> {
+            Kit.shot(c, 9, 0.55, 16, false, Material.NETHER_STAR, null, (hit, at) -> {
                 if (!Kit.hasChampion(c)) return;
                 // Explosion en étoile : deux branches perpendiculaires
                 Set<LivingEntity> all = new HashSet<>(hit);
@@ -154,11 +166,15 @@ public final class Lucian extends BaseChampion {
                 for (Vector d : new Vector[]{f, side}) {
                     Location from = low.clone().subtract(d.clone().multiply(1.75));
                     all.addAll(Kit.inLine(c, from, d, 3.5, 0.4));
-                    Kit.beam(from.clone().add(0, 1, 0), d, 3.5, Material.LIGHT_BLUE_STAINED_GLASS, 7);
+                    Fx.beam(from.clone().add(0, 1, 0), d, 3.5, 0.8, Material.SEA_LANTERN, Material.LIGHT_BLUE_STAINED_GLASS, 12);
                 }
+                Fx.sphere(at, 0.8, Material.WHITE_STAINED_GLASS, 9);
                 Kit.reveal(c, at, 3, 20);
                 for (LivingEntity e : all) {
                     Kit.magic(c, e, dmg);
+                    List<Display> old = blazeIcons.remove(e.getUniqueId());
+                    if (old != null) Fx.clear(old);
+                    if (Kit.alive(e)) blazeIcons.put(e.getUniqueId(), Fx.itemOn(e, Material.NETHER_STAR, 2.7, 0.6, 120));
                     blazed.put(e.getUniqueId(), System.currentTimeMillis() + 6000);
                 }
             });
@@ -177,6 +193,7 @@ public final class Lucian extends BaseChampion {
             previewLine(4.25, 1);
         }
         @Override public void cast(Player c, ChampionStats s, Player t) {
+            Fx.trail(c, Material.LIGHT_BLUE_STAINED_GLASS, 8);
             Kit.dashForward(c, 4.25, 13.5, null);
             var aa = LolPlugin.getInstance().getAutoAttackManager();
             if (aa != null) aa.resetAttackTimer(c);
@@ -189,6 +206,7 @@ public final class Lucian extends BaseChampion {
 
     class R extends BaseAbility {
         private BukkitTask channel;
+        private Fx.Model lane; // couloir de tir au sol
         private long since = 0;
         R() {
             super("r_lucian", "Déluge de balles", Material.FIREWORK_ROCKET, AbilitySlot.R,
@@ -209,7 +227,12 @@ public final class Lucian extends BaseChampion {
             Vector dir = c.getEyeLocation().getDirection(); // direction fixée au lancer
             int n = shots(s);
             int[] fired = {0};
+            float yaw = c.getLocation().setDirection(Kit.flat(dir)).getYaw();
+            Material y = Material.YELLOW_STAINED_GLASS;
+            Fx.Model path = lane = Fx.model(c.getLocation(), yaw, 1, 62, List.of(new Fx.Part(Material.WHITE_STAINED_GLASS, 0, 0.04, 6, 1.9, 0.02, 12),
+                    new Fx.Part(y, 0.95, 0.07, 6, 0.08, 0.08, 12), new Fx.Part(y, -0.95, 0.07, 6, 0.08, 0.08, 12)));
             channel = Kit.channel(c, 60, 1, false, i -> {
+                path.move(c.getLocation());
                 if (i % 5 == 0) {
                     Kit.disarm(c, 6);
                     Kit.msg(c, "🔫 Déluge de balles", NamedTextColor.GOLD);
@@ -218,6 +241,7 @@ public final class Lucian extends BaseChampion {
                     double off = fired[0]++ % 2 == 0 ? 0.35 : -0.35; // un pistolet après l'autre
                     Location from = c.getEyeLocation().add(Kit.flat(dir).setY(0).crossProduct(new Vector(0, 1, 0)).multiply(off));
                     double d = dmg(s);
+                    Fx.thrust(from.clone().subtract(0, 0.35, 0).add(dir.clone().multiply(0.6)), dir, 1.4, 0.3, fired[0] % 2 == 0 ? Material.YELLOW_STAINED_GLASS : Material.WHITE_STAINED_GLASS); // flamme du canon
                     Kit.shotFrom(c, from, dir, 12, 0.6, 28, false, Material.SPECTRAL_ARROW, null,
                             e -> Kit.phys(c, e, Kit.isMinion(e) ? d * 2 : d), null);
                     if (fired[0] % 2 == 0) Kit.sound(c, Sound.ENTITY_FIREWORK_ROCKET_BLAST, 0.5f, 1.6f);
@@ -227,6 +251,7 @@ public final class Lucian extends BaseChampion {
         private void end(Player c, ChampionStats s) {
             if (channel == null) return;
             channel.cancel(); channel = null;
+            if (lane != null) { lane.remove(); lane = null; }
             clearCostOverride();
             triggerCooldown(c, s);
         }

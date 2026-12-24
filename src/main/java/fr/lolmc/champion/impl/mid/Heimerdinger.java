@@ -1,5 +1,9 @@
 package fr.lolmc.champion.impl.mid;
 
+import org.bukkit.scheduler.BukkitRunnable;
+import org.bukkit.entity.Display;
+import fr.lolmc.util.TargetingUtil;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
@@ -33,6 +37,7 @@ import java.util.UUID;
 public final class Heimerdinger extends BaseChampion {
 
     private final List<Turret> turrets = new ArrayList<>();
+    private List<Display> upgradeMark = new ArrayList<>(); // engrenage au-dessus de la tête tant que l'amélioration est prête
     private boolean upgraded = false; // AMÉLIORATION !!! : le prochain sort de base est renforcé
     private double affinityMS = 0;
 
@@ -69,6 +74,51 @@ public final class Heimerdinger extends BaseChampion {
         return false;
     }
 
+    private static final List<Fx.Part> TURRET = List.of(
+            new Fx.Part(Material.CUT_COPPER, 0, 0.12, 0, 0.8, 0.24, 0.8), new Fx.Part(Material.IRON_BLOCK, 0, 0.42, 0, 0.24, 0.45, 0.24),
+            new Fx.Part(Material.CUT_COPPER, 0, 0.82, 0, 0.55, 0.45, 0.6), new Fx.Part(Material.IRON_BLOCK, 0.14, 0.85, 0.5, 0.14, 0.14, 0.6),
+            new Fx.Part(Material.IRON_BLOCK, -0.14, 0.85, 0.5, 0.14, 0.14, 0.6), new Fx.Part(Material.SEA_LANTERN, 0, 1.12, -0.05, 0.26, 0.2, 0.26));
+    private static final List<Fx.Part> APEX = List.of(
+            new Fx.Part(Material.CUT_COPPER, 0, 0.12, 0, 1.0, 0.24, 1.0), new Fx.Part(Material.GOLD_BLOCK, 0, 0.42, 0, 0.36, 0.45, 0.36),
+            new Fx.Part(Material.RED_CONCRETE, 0, 0.9, 0, 0.75, 0.55, 0.75), new Fx.Part(Material.POLISHED_DEEPSLATE, 0, 0.92, 0.7, 0.42, 0.42, 0.8),
+            new Fx.Part(Material.GOLD_BLOCK, 0, 0.92, 1.1, 0.52, 0.52, 0.14), new Fx.Part(Material.IRON_BLOCK, 0.46, 0.9, 0.1, 0.14, 0.3, 0.7),
+            new Fx.Part(Material.IRON_BLOCK, -0.46, 0.9, 0.1, 0.14, 0.3, 0.7), new Fx.Part(Material.SEA_LANTERN, 0, 1.28, -0.1, 0.36, 0.26, 0.36));
+    private static final List<Fx.Part> ROCKET = List.of(
+            new Fx.Part(Material.RED_CONCRETE, 0, 0, 0, 0.2, 0.2, 0.55), new Fx.Part(Material.WHITE_CONCRETE, 0, 0, 0.36, 0.13, 0.13, 0.2),
+            new Fx.Part(Material.ORANGE_STAINED_GLASS, 0, 0, -0.42, 0.14, 0.14, 0.35));
+    private static final List<Fx.Part> GRENADE = List.of(
+            new Fx.Part(Material.SEA_LANTERN, 0, 0, 0, 0.42, 0.42, 0.42), new Fx.Part(Material.CUT_COPPER, 0, 0, 0, 0.52, 0.14, 0.52),
+            new Fx.Part(Material.CUT_COPPER, 0, 0, 0, 0.14, 0.52, 0.52), new Fx.Part(Material.LIGHT_BLUE_STAINED_GLASS, 0, 0, 0, 0.6, 0.6, 0.6, 0.78));
+
+    /** Projectile dont le modèle avance exactement avec la zone de dégâts. */
+    private static void fly(Player c, Location from, Vector dir, double range, double width, double speed, boolean pierce,
+                            double scale, List<Fx.Part> parts, java.util.function.Predicate<LivingEntity> canHit,
+                            java.util.function.Consumer<LivingEntity> onHit,
+                            java.util.function.BiConsumer<List<LivingEntity>, Location> onEnd) {
+        Vector d = dir.lengthSquared() < 1e-6 ? Kit.facing(c) : dir.clone().normalize();
+        Location look = from.clone().setDirection(d);
+        Fx.Model m = Fx.model(from, look.getYaw(), scale, (int) (range / speed * 20) + 10, parts);
+        m.pose(look.getYaw(), look.getPitch(), scale, 0);
+        TargetingUtil.launchSkillshot(c, from, d, range, width, pierce, done -> {
+            m.move(from.clone().add(d.clone().multiply(Math.min(range, done + speed / 20))));
+            return speed;
+        }, null, 1f, null, canHit, onHit, (hits, at) -> { m.remove(); if (onEnd != null) onEnd.accept(hits, at); });
+    }
+
+    /** Habille la créature d'un modèle de tourelle qui se tourne vers sa cible et disparaît avec elle. */
+    private static void dress(Summon pet, List<Fx.Part> parts, double scale) {
+        pet.mob().setInvisible(true);
+        Location at = pet.location();
+        Fx.Model m = Fx.model(at, at.getYaw(), 0.2, 1_000_000, parts);
+        Fx.scatter(at, 1, Material.CUT_COPPER, 6);
+        new BukkitRunnable() { float last = Float.NaN; @Override public void run() {
+            if (!pet.alive()) { m.remove(); cancel(); return; }
+            float yaw = pet.location().getYaw();
+            if (yaw != last) m.pose(yaw, 0, scale, 4);
+            last = yaw;
+        }}.runTaskTimer(LolPlugin.getInstance(), 1L, 4L);
+    }
+
     /** Tourelle posée : tire toute seule et charge un rayon. */
     private final class Turret {
         final boolean apex;
@@ -101,9 +151,14 @@ public final class Heimerdinger extends BaseChampion {
             Location from = pet.location().add(0, 1, 0);
             Vector dir = best.getLocation().add(0, 1, 0).toVector().subtract(from.toVector());
             if (dir.lengthSquared() < 1e-4) dir = Kit.facing(owner);
-            Kit.beam(from, dir, 9, Material.LIGHT_BLUE_STAINED_GLASS, 6);
-            from.getWorld().playSound(from, Sound.BLOCK_BEACON_ACTIVATE, 1f, 1.8f);
-            for (var e : Kit.inLine(owner, pet.location(), dir, 9, 0.5)) Kit.magic(owner, e, beam);
+            Vector line = dir;
+            Fx.sphere(from, 0.6, Material.LIGHT_BLUE_STAINED_GLASS, 9); // le canon s'illumine avant de tirer
+            Kit.later(5, () -> {
+                if (!pet.alive() || !owner.isOnline() || !Kit.hasChampion(owner)) return;
+                Fx.beam(from, line, 9, 1.0, Material.SEA_LANTERN, Material.LIGHT_BLUE_STAINED_GLASS, 9);
+                from.getWorld().playSound(from, Sound.BLOCK_BEACON_ACTIVATE, 1f, 1.8f);
+                for (var e : Kit.inLine(owner, pet.location(), line, 9, 0.5)) Kit.magic(owner, e, beam);
+            });
         }
     }
 
@@ -123,6 +178,7 @@ public final class Heimerdinger extends BaseChampion {
 
     private void setUpgraded(boolean on) {
         upgraded = on;
+        if (!on) Fx.clear(upgradeMark);
         for (int i = 1; i <= 3; i++) ((Basic) getAbility(i)).free(on);
     }
 
@@ -159,6 +215,7 @@ public final class Heimerdinger extends BaseChampion {
                     .attack(tur.attack, 1.75, 5.5, DmgType.MAGICAL).ranged(Material.IRON_NUGGET)
                     .fixed().scale(0.45).life(1_000_000).onTick(x -> tur.tick()).spawn();
             turrets.add(tur);
+            dress(tur.pet, TURRET, 1);
             Kit.sound(c, Sound.BLOCK_ANVIL_PLACE, 0.7f, 1.6f);
         }
         private void apex(Player c, ChampionStats s) {
@@ -173,6 +230,7 @@ public final class Heimerdinger extends BaseChampion {
                     .onHit((pet, target) -> {
                         tur.charge = Math.min(100, tur.charge + 20);
                         Kit.slow(target, 0.25, 20);
+                        Fx.wave(target.getLocation(), 1.5, Material.ORANGE_STAINED_GLASS, 7);
                         for (var e : Kit.enemies(c, target.getLocation(), 1.5)) {
                             if (e.equals(target)) continue;
                             Kit.magic(c, e, atk);
@@ -180,6 +238,7 @@ public final class Heimerdinger extends BaseChampion {
                         }
                     }).spawn();
             turrets.add(tur);
+            dress(tur.pet, APEX, 1.5);
             Kit.sound(c, Sound.BLOCK_ANVIL_PLACE, 1f, 0.8f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -226,8 +285,8 @@ public final class Heimerdinger extends BaseChampion {
             for (int k = -2; k <= 2; k++) {
                 Location from = eye.clone().add(side.clone().multiply(0.7 * k));
                 if (from.getBlock().getType().isSolid()) from = eye.clone();
-                Kit.shotFrom(c, from, focus.clone().subtract(from.toVector()), 11.5, 0.4, 20, false,
-                        Material.FIREWORK_ROCKET, null, onHit, null);
+                fly(c, from.subtract(0, 0.3, 0), focus.clone().subtract(from.toVector()), 11.5, 0.4, 20, false, 1.2, ROCKET, null, onHit,
+                        (hits, at) -> Fx.scatter(at, 0.8, Material.ORANGE_STAINED_GLASS, 4));
             }
             Kit.sound(c, Sound.ENTITY_FIREWORK_ROCKET_LAUNCH, 1f, 1.2f);
         }
@@ -243,6 +302,23 @@ public final class Heimerdinger extends BaseChampion {
             resourceCost = 85;
             previewCircle(9.25, 2.5);
         }
+        /** Grenade en cloche : touche le sol exactement au moment de chaque explosion. */
+        private void lob(Location from, Location at, Vector dir, int flight, int jumps, double scale) {
+            int end = flight + 10 * (jumps - 1);
+            Fx.Model m = Fx.model(from, 0, scale, end + 4, GRENADE);
+            Vector first = at.toVector().subtract(from.toVector());
+            Kit.repeat(0, 1, end + 1, i -> {
+                if (i >= end) { m.remove(); return; }
+                if (i <= flight) {
+                    double k = i / (double) flight;
+                    m.move(from.clone().add(first.clone().multiply(k)).add(0, 0.3 + 7.2 * k * (1 - k), 0));
+                } else {
+                    double k = (i - flight) / 10.0, h = k % 1;
+                    m.move(at.clone().add(dir.clone().multiply(3 * k)).add(0, 0.3 + 6 * h * (1 - h), 0));
+                }
+                if (i % 2 == 0) m.pose(0, i * 22, scale, 2);
+            });
+        }
         private double dmg(ChampionStats s) { return Kit.at(getLevel(), 60, 100, 140, 180, 220) + 0.60 * s.getFinalAP(); }
         @Override public void cast(Player c, ChampionStats s, Player t) {
             boolean up = upgraded;
@@ -251,10 +327,15 @@ public final class Heimerdinger extends BaseChampion {
             Vector dir = Kit.facing(c);
             int flight = 5 + (int) Math.max(3, at.distance(c.getLocation()) / 12 * 20);
             Set<UUID> hurt = new HashSet<>(); // un champion ne subit les dégâts qu'une fois par lancer
+            int jumps = 0;
             for (int i = 0; i < (up ? 3 : 1); i++) {
                 Location spot = at.clone().add(dir.clone().multiply(3.0 * i));
                 if (i > 0 && Kit.wallAhead(at, dir, 3.0 * i)) break;
+                jumps++;
+                Kit.ring(spot, up ? 1.5 : 1, Material.YELLOW_STAINED_GLASS, flight + 10 * i);
                 Kit.blast(c, spot, up ? 3 : 2.5, flight + 10 * i, Material.LIGHT_BLUE_STAINED_GLASS, l -> {
+                    Fx.sphere(spot.clone().add(0, 0.5, 0), up ? 1.5 : 1, Material.SEA_LANTERN, 9); // cœur : zone d'étourdissement
+                    Fx.bolt(spot, Material.LIGHT_BLUE_STAINED_GLASS);
                     boolean champion = false;
                     for (var e : l) {
                         if (!Kit.isChampion(e) || hurt.add(e.getUniqueId())) Kit.magic(c, e, dmg);
@@ -267,6 +348,7 @@ public final class Heimerdinger extends BaseChampion {
                     spot.getWorld().playSound(spot, Sound.ENTITY_LIGHTNING_BOLT_IMPACT, 0.8f, 1.5f);
                 });
             }
+            lob(c.getEyeLocation(), at, dir, flight, jumps, up ? 1.7 : 1.1);
             Kit.sound(c, Sound.ENTITY_SNOWBALL_THROW, 1f, 0.7f);
             if (up) spendUpgrade(c, s);
         }
@@ -293,6 +375,8 @@ public final class Heimerdinger extends BaseChampion {
             setUpgraded(true);
             overrideCost(0);
             deferCooldown();
+            upgradeMark = Fx.itemOn(c, Material.COMPARATOR, 2.7, 0.9, 12_000);
+            Fx.rise(c, Material.GOLD_BLOCK, 10);
             Kit.msg(c, "🔧 Prochain sort amélioré !", NamedTextColor.GOLD);
             Kit.sound(c, Sound.BLOCK_BEACON_POWER_SELECT, 1f, 1.6f);
         }

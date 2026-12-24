@@ -4,21 +4,28 @@ import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
 import fr.lolmc.champion.kit.Kit;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.stats.ChampionStats;
 import fr.lolmc.stats.ResourceSystem;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Location;
+import org.bukkit.util.Vector;
+import org.bukkit.entity.Display;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitTask;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /** Karma, valeurs du wiki LoL. */
 public final class Karma extends BaseChampion {
 
     // Mantra : renforce le prochain sort de base lancé dans les 8 s
     private long mantraUntil = 0;
+    private final List<Display> halo = new ArrayList<>(); // visible tant que Mantra est prête
 
     public Karma() {
         super("karma", "Karma", ChampionRole.SUPPORT,
@@ -48,12 +55,33 @@ public final class Karma extends BaseChampion {
         }
     }
 
-    @Override public void onDeath(Player self, Player killer) { mantraUntil = 0; }
+    @Override public void onDeath(Player self, Player killer) { mantraUntil = 0; Fx.clear(halo); }
 
     private boolean useMantra() {
         boolean on = System.currentTimeMillis() < mantraUntil;
         mantraUntil = 0;
+        Fx.clear(halo);
         return on;
+    }
+
+    /** Fait avancer un modèle au même pas que le projectile (à retirer à l'impact). */
+    private static void fly(Fx.Model m, Location from, Vector dir, double scale, double range, double speed) {
+        Vector d = dir.clone().normalize();
+        Location look = from.clone().setDirection(d);
+        m.pose(look.getYaw(), look.getPitch(), scale, 1);
+        Kit.repeat(0, 1, (int) Math.ceil(range / speed * 20) + 1, i -> {
+            if (m.alive()) m.move(from.clone().add(d.clone().multiply(Math.min(range, (i + 1) * speed / 20))));
+        });
+    }
+
+    /** Lotus de huit pétales qui s'ouvre au sol. */
+    private static void lotus(Location at, double scale, Material petal, int ticks) {
+        for (int k = 0; k < 4; k++) {
+            float yaw = 45 * k;
+            Fx.Model m = Fx.model(at, yaw, 0.05, ticks, List.of(new Fx.Part(petal, 0, 0.35, 0.9, 0.55, 0.1, 1.3, -0.5), new Fx.Part(petal, 0, 0.35, -0.9, 0.55, 0.1, 1.3, 0.5)));
+            m.pose(yaw, 0, scale, 5);
+            Kit.later(Math.max(6, ticks - 4), () -> m.pose(yaw, 0, 0.05, 4));
+        }
     }
 
     /** Passif Concentration ardente : chaque champion touché réduit la recharge de Mantra de 4 s. */
@@ -75,16 +103,24 @@ public final class Karma extends BaseChampion {
             boolean mantra = useMantra();
             double dmg = dmg(s) + (mantra ? Kit.at(tier(), 40, 100, 160, 220) + 0.30 * s.getFinalAP() : 0);
             double field = Kit.at(tier(), 40, 130, 220, 310) + 0.50 * s.getFinalAP();
-            Kit.shot(c, 9.5, mantra ? 0.8 : 0.6, 17, false, mantra ? Material.MAGMA_CREAM : Material.EMERALD, null, (hits, at) -> {
+            Material core = mantra ? Material.GOLD_BLOCK : Material.EMERALD_BLOCK, glow = mantra ? Material.ORANGE_STAINED_GLASS : Material.LIME_STAINED_GLASS;
+            double size = mantra ? 1.4 : 0.9;
+            Fx.Model flame = Fx.model(c.getEyeLocation(), 0, size, 16, List.of(new Fx.Part(core, 0, 0, 0.2, 0.45, 0.45, 0.6), new Fx.Part(glow, 0, 0, 0, 0.8, 0.8, 0.9, 0.78),
+                    new Fx.Part(glow, 0, 0, -0.7, 0.5, 0.5, 0.8), new Fx.Part(core, 0, 0, -1.2, 0.2, 0.2, 0.7)));
+            fly(flame, c.getEyeLocation(), c.getEyeLocation().getDirection(), size, 9.5, 17);
+            Kit.shot(c, 9.5, mantra ? 0.8 : 0.6, 17, false, null, null, (hits, at) -> {
+                flame.remove();
                 if (hits.isEmpty() && !mantra) return;
                 Location center = hits.isEmpty() ? at.clone().subtract(0, 1.5, 0) : hits.get(0).getLocation();
-                Kit.burst(center, Material.LIME_STAINED_GLASS, 2.8);
+                Fx.explode(center, 2.8, glow, core);
                 for (var e : Kit.enemies(c, center, 2.8)) { hit(c, e, dmg); Kit.slow(e, 0.40, 30); }
                 if (!mantra) return;
+                lotus(center, 1.8, Material.ORANGE_STAINED_GLASS, 30);
                 Kit.zone(c, center, 2.8, 30, 5, Material.ORANGE_STAINED_GLASS, in -> { for (var e : in) Kit.slow(e, 0.50, 10); });
                 Kit.later(30, () -> {
                     if (!c.isOnline() || !Kit.hasChampion(c)) return;
-                    Kit.burst(center, Material.ORANGE_STAINED_GLASS, 2.8);
+                    Fx.explode(center, 2.8, Material.ORANGE_STAINED_GLASS, Material.GOLD_BLOCK);
+                    Fx.pillar(center, 1.6, 4, Material.YELLOW_STAINED_GLASS, 12);
                     for (var e : Kit.enemies(c, center, 2.8)) hit(c, e, field);
                 });
             });
@@ -103,7 +139,7 @@ public final class Karma extends BaseChampion {
             resourceCosts = new double[]{50, 55, 60, 65, 70};
         }
         private double dmg(ChampionStats s) { return Kit.at(getLevel(), 40, 65, 90, 115, 140) + 0.45 * s.getFinalAP(); }
-        private void renew(Player c, ChampionStats s) { Kit.heal(c, c, Kit.missingHp(c) * (0.17 + 0.0001 * s.getFinalAP())); }
+        private void renew(Player c, ChampionStats s) { Fx.rise(c, Material.LIME_STAINED_GLASS, 10); Kit.heal(c, c, Kit.missingHp(c) * (0.17 + 0.0001 * s.getFinalAP())); }
         @Override public void cast(Player c, ChampionStats s, Player t) {
             LivingEntity e = Kit.aimed(c, 7.4);
             if (e == null || Kit.isMinion(e)) { cancelCast(); Kit.msg(c, "Vise un champion ou un monstre", NamedTextColor.GRAY); return; }
@@ -122,14 +158,16 @@ public final class Karma extends BaseChampion {
                     if (mantra && Kit.alive(c) && dead) renew(c, s); // la cible est morte : second soin quand même
                     return;
                 }
-                if (i % 3 == 0) {
-                    var from = c.getLocation().add(0, 1, 0);
-                    var to = e.getLocation().add(0, 1, 0).toVector().subtract(from.toVector());
-                    if (to.lengthSquared() > 0.01) Kit.beam(from, to, to.length(), mantra ? Material.ORANGE_STAINED_GLASS : Material.LIME_STAINED_GLASS, 6);
+                Material glow = mantra ? Material.ORANGE_STAINED_GLASS : Material.LIME_STAINED_GLASS;
+                if (i % 2 == 0) { // par petits bouts : le lien disparaît dès qu'il casse
+                    Fx.link(c, e, glow, 0.22, 5);
+                    Fx.link(c, e, mantra ? Material.GOLD_BLOCK : Material.EMERALD_BLOCK, 0.08, 5);
                 }
                 if (i < 19) return;
                 hit(c, e, dmg);
                 Kit.root(e, root);
+                Fx.ringOn(e, 0.9, glow, root);
+                Fx.wave(e.getLocation(), 1.6, glow, 8);
                 Kit.reveal(c, e, root);
                 if (mantra) renew(c, s);
             });
@@ -153,12 +191,14 @@ public final class Karma extends BaseChampion {
             boolean mantra = useMantra();
             Kit.shield(c, ally, shield(s) + (mantra ? bonus(s) : 0), 50);
             Kit.speed(ally, 0.40, 40);
-            Kit.ring(ally.getLocation(), 1.2, Material.LIME_STAINED_GLASS, 15);
+            Fx.shield(ally, mantra ? Material.ORANGE_STAINED_GLASS : Material.LIME_STAINED_GLASS, 50);
+            Fx.rise(ally, Material.LIME_STAINED_GLASS, 8);
             if (mantra) {
-                Kit.ring(ally.getLocation(), 7, Material.LIME_STAINED_GLASS, 15);
+                Fx.wave(ally.getLocation(), 7, Material.LIME_STAINED_GLASS, 10);
                 for (Player p : Kit.allies(c, ally.getLocation(), 7, true)) {
                     if (p.equals(ally)) continue;
                     Kit.shield(c, p, bonus(s), 50);
+                    Fx.shield(p, Material.LIME_STAINED_GLASS, 50);
                     Kit.speed(p, 0.15, 40);
                 }
             }
@@ -179,7 +219,10 @@ public final class Karma extends BaseChampion {
         }
         @Override public void cast(Player c, ChampionStats s, Player t) {
             mantraUntil = System.currentTimeMillis() + 8000;
-            Kit.ring(c.getLocation(), 1.5, Material.ORANGE_STAINED_GLASS, 20);
+            Fx.clear(halo);
+            halo.addAll(Fx.ringOn(c, 0.9, Material.GOLD_BLOCK, 160));
+            halo.addAll(Fx.itemOn(c, Material.NETHER_STAR, 2.75, 0.8, 160));
+            lotus(c.getLocation(), 1.2, Material.ORANGE_STAINED_GLASS, 24);
             Kit.msg(c, "Mantra : prochain sort renforcé (8 s)", NamedTextColor.GOLD);
             Kit.sound(c, Sound.BLOCK_ENCHANTMENT_TABLE_USE, 1f, 1.2f);
         }

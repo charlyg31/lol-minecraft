@@ -6,19 +6,21 @@ import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
 import fr.lolmc.champion.impl.mid.Yasuo;
 import fr.lolmc.champion.kit.Kit;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.item.HotbarManager;
 import fr.lolmc.stats.ChampionStats;
 import fr.lolmc.stats.ResourceSystem;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Location;
+import org.bukkit.entity.Display;
 import org.bukkit.Material;
 import org.bukkit.Sound;
-import org.bukkit.entity.BlockDisplay;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.util.Vector;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -37,6 +39,7 @@ public final class Jayce extends BaseChampion {
     private double hyperDamage = 1;
     private long hyperUntil = 0;
     private Gate gate;
+    private final List<Display> hyperMarks = new ArrayList<>(); // un éclat par tir d'Hypercharge restant
 
     public Jayce() {
         super("jayce", "Jayce", ChampionRole.TOP,
@@ -66,6 +69,7 @@ public final class Jayce extends BaseChampion {
     private void endHyper() {
         if (hyperShots == 0) return;
         hyperShots = 0;
+        Fx.clear(hyperMarks);
         getStats().addBonusAttackSpeed(-3.60);
     }
 
@@ -86,7 +90,11 @@ public final class Jayce extends BaseChampion {
         double dmg = super.basicAttackDamage(attacker, target, ad, crit);
         if (hyperShots == 0) return dmg;
         dmg *= hyperDamage;
-        if (hyperShots == 1) endHyper(); else hyperShots--;
+        if (hyperShots == 1) endHyper();
+        else {
+            hyperShots--;
+            if (hyperMarks.size() > hyperShots) hyperMarks.removeLast().remove();
+        }
         return dmg;
     }
 
@@ -116,7 +124,23 @@ public final class Jayce extends BaseChampion {
             Kit.shredArmor(t, pct, 100);
             Kit.shredMR(t, pct, 100);
         } else Kit.magic(c, t, Kit.at(tier(), 25, 60, 95, 130) + 0.30 * getStats().getBonusAD());
-        Kit.impact(t, Material.YELLOW_STAINED_GLASS);
+        Fx.cut(t, cannon ? Material.LIGHT_BLUE_STAINED_GLASS : Material.YELLOW_STAINED_GLASS, 2);
+    }
+
+    /** Marteau Mercury levé, puis abattu après {@code raise} ticks ; il suit Jayce. */
+    private static void hammer(Player c, int raise, double size) {
+        Material gold = Material.GOLD_BLOCK, iron = Material.IRON_BLOCK;
+        Fx.Model m = Fx.model(c.getLocation().add(0, 1.1, 0), c.getLocation().getYaw(), size, raise + 9, List.of(
+                new Fx.Part(Material.POLISHED_BLACKSTONE, 0, 0, 0.9, 0.12, 0.12, 1.8), new Fx.Part(iron, 0, 0, 1.9, 0.6, 1.2, 0.6),
+                new Fx.Part(gold, 0, 0.65, 1.9, 0.75, 0.2, 0.75), new Fx.Part(gold, 0, -0.65, 1.9, 0.75, 0.2, 0.75),
+                new Fx.Part(Material.SEA_LANTERN, 0, 0, 1.9, 0.68, 0.35, 0.68), new Fx.Part(gold, 0, 0, 0.05, 0.2, 0.2, 0.2)));
+        m.pose(c.getLocation().getYaw(), -80, size, 1);
+        Kit.repeat(1, 1, raise + 7, i -> {
+            if (!m.alive()) return;
+            if (!Kit.alive(c)) { m.remove(); return; }
+            m.move(c.getLocation().add(0, 1.1, 0));
+            if (i == Math.max(1, raise - 3)) m.pose(c.getLocation().getYaw(), 35, size, 3);
+        });
     }
 
     // ══ Forme marteau ══
@@ -141,13 +165,32 @@ public final class Jayce extends BaseChampion {
             LivingEntity e = Kit.aimed(c, 6.65);
             if (e == null) { cancelCast(); Kit.msg(c, "Aucune cible visée", NamedTextColor.GRAY); return; }
             double dmg = dmg(s), slow = Kit.at(getLevel(), 0.35, 0.40, 0.45, 0.50, 0.55);
-            Kit.dashTo(c, e, Math.max(8, 2 * Kit.flatDistance(c.getLocation(), e.getLocation())), () -> {
-                Kit.burst(e.getLocation(), Material.YELLOW_STAINED_GLASS, 3);
+            Fx.trail(c, Material.YELLOW_STAINED_GLASS, 10);
+            hammer(c, 10, 1.1);
+            Kit.sound(c, Sound.ITEM_MACE_SMASH_AIR, 1f, 0.8f);
+            leap(c, e, () -> {
+                Location at = e.getLocation();
+                Fx.explode(at, 3, Material.YELLOW_STAINED_GLASS, Material.GOLD_BLOCK);
                 Kit.sound(c, Sound.ITEM_MACE_SMASH_GROUND, 1f, 0.9f);
-                for (var x : Kit.enemies(c, e.getLocation(), 3)) {
+                for (var x : Kit.enemies(c, at, 3)) {
                     Kit.phys(c, x, dmg + (Kit.isMonster(x) ? 10 : 0));
                     Kit.slow(x, slow, 40);
                 }
+            });
+        }
+        /** Bond de 0,5 s exactement, quelle que soit la distance ; il suit la cible. */
+        private void leap(Player c, LivingEntity e, Runnable onLand) {
+            LolPlugin.getInstance().getRuneManager().onDash(c);
+            BukkitTask[] jump = new BukkitTask[1];
+            jump[0] = Kit.repeat(1, 1, 10, i -> {
+                if (!Kit.alive(c) || !Kit.alive(e) || !c.getWorld().equals(e.getWorld())) { jump[0].cancel(); return; }
+                double left = Kit.flatDistance(c.getLocation(), e.getLocation()) - 1.4;
+                if (left > 0.05) {
+                    Location next = c.getLocation().add(Kit.toward(c.getLocation(), e.getLocation()).multiply(Math.min(2, left / (10 - i))));
+                    if (!Kit.free(next)) next.add(0, 1, 0);
+                    if (Kit.free(next)) c.teleport(next);
+                }
+                if (i == 9 && Kit.flatDistance(c.getLocation(), e.getLocation()) <= 3) onLand.run();
             });
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -164,7 +207,12 @@ public final class Jayce extends BaseChampion {
         private double tick(ChampionStats s) { return Kit.at(getLevel(), 35, 50, 65, 80, 95) + 0.25 * s.getFinalAP(); }
         @Override public void cast(Player c, ChampionStats s, Player t) {
             double tick = tick(s);
-            Kit.aura(c, 3.5, 80, 20, Material.LIGHT_BLUE_STAINED_GLASS, in -> { for (var e : in) Kit.magic(c, e, tick); });
+            Fx.ringOn(c, 3.5, Material.LIGHT_BLUE_STAINED_GLASS, 80);
+            Fx.orbit(c, Material.LIGHTNING_ROD, 4, 1.3, 80);
+            Kit.aura(c, 3.5, 80, 20, null, in -> {
+                Fx.wave(c.getLocation(), 3.5, Material.LIGHT_BLUE_STAINED_GLASS, 8);
+                for (var e : in) { Fx.link(c, e, Material.SEA_LANTERN, 0.12, 6); Kit.magic(c, e, tick); }
+            });
             Kit.sound(c, Sound.BLOCK_BEACON_ACTIVATE, 1f, 1.8f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -186,13 +234,16 @@ public final class Jayce extends BaseChampion {
             double dmg = pct() * Kit.maxHp(e) + s.getBonusAD();
             double hit = Kit.isMonster(e) ? Math.min(dmg, Kit.at(getLevel(), 200, 300, 400, 500, 600)) : dmg;
             Kit.root(e, 5);
+            hammer(c, 5, 0.9);
             Kit.later(5, () -> {
                 if (!Kit.alive(c)) return;
                 if (!Kit.isEnemy(c, e)) { Kit.resource(c, 55); return; } // cible perdue : rien n'est dépensé
                 triggerCooldown(c, s);
                 Kit.magic(c, e, hit);
                 if (Kit.alive(e)) Kit.knockback(e, c.getLocation(), 6, 20);
-                Kit.impact(e, Material.YELLOW_STAINED_GLASS);
+                Fx.slash(c, 2.4, 110, Material.YELLOW_STAINED_GLASS);
+                Fx.scatter(e.getLocation(), 1.5, Material.GOLD_BLOCK, 8);
+                Fx.trail(e, Material.YELLOW_STAINED_GLASS, 7);
                 Kit.sound(c, Sound.ENTITY_LIGHTNING_BOLT_IMPACT, 0.8f, 1.2f);
             });
         }
@@ -225,7 +276,9 @@ public final class Jayce extends BaseChampion {
         private void fly(Player c, double dmg) {
             Location pos = c.getEyeLocation();
             Vector dir = pos.getDirection();
-            BlockDisplay orb = Kit.display(pos, Material.SEA_LANTERN, 0.4f, 0.4f);
+            Fx.Model orb = Fx.model(pos, 0, 0.8, 45, List.of(
+                    new Fx.Part(Material.SEA_LANTERN, 0, 0, 0, 0.5, 0.5, 0.5), new Fx.Part(Material.LIGHT_BLUE_STAINED_GLASS, 0, 0, 0, 0.85, 0.85, 0.85, 0.78),
+                    new Fx.Part(Material.YELLOW_STAINED_GLASS, 0, 0, 0, 1.4, 0.1, 0.1), new Fx.Part(Material.YELLOW_STAINED_GLASS, 0, 0, 0, 0.1, 0.1, 1.4)));
             boolean[] boosted = {false};
             double[] travelled = {0};
             BukkitTask[] flight = new BukkitTask[1];
@@ -244,13 +297,14 @@ public final class Jayce extends BaseChampion {
                     travelled[0] += st;
                     if (travelled[0] >= (boosted[0] ? 16 : 10.5) || !Kit.enemies(c, pos.clone().subtract(0, 1, 0), 1.2).isEmpty()) stop = explode = true;
                 }
-                orb.teleport(pos);
+                orb.move(pos);
+                if (i % 2 == 0) orb.pose(i * 40, 20, boosted[0] ? 1.5 : 0.9, 2);
                 if (!stop && i < 39) return;
                 orb.remove(); flight[0].cancel();
                 if (!explode) return;
                 double radius = boosted[0] ? 2.5 : 1.7, total = boosted[0] ? 1.4 * dmg : dmg;
                 Location ground = pos.clone().subtract(0, 1, 0);
-                Kit.burst(ground, Material.LIGHT_BLUE_STAINED_GLASS, radius);
+                Fx.explode(ground, radius, Material.LIGHT_BLUE_STAINED_GLASS, Material.SEA_LANTERN);
                 pos.getWorld().playSound(pos, Sound.ENTITY_GENERIC_EXPLODE, 0.8f, 1.5f);
                 for (var e : Kit.enemies(c, ground, radius)) Kit.phys(c, e, total + (Kit.isMonster(e) ? 10 : 0));
             });
@@ -280,6 +334,8 @@ public final class Jayce extends BaseChampion {
             hyperDamage = pct();
             hyperUntil = System.currentTimeMillis() + 4000;
             s.addBonusAttackSpeed(3.60);
+            for (int i = 0; i < 3; i++) hyperMarks.addAll(Fx.itemOn(c, Material.GLOWSTONE_DUST, 2.6 + 0.4 * i, 0.5, 80));
+            Fx.rise(c, Material.YELLOW_STAINED_GLASS, 8);
             LolPlugin.getInstance().getAutoAttackManager().resetAttackTimer(c);
             Kit.msg(c, "Hypercharge : 3 tirs", NamedTextColor.YELLOW);
             Kit.sound(c, Sound.BLOCK_RESPAWN_ANCHOR_CHARGE, 1f, 1.5f);
@@ -300,12 +356,16 @@ public final class Jayce extends BaseChampion {
             Vector along = Kit.facing(c).rotateAroundY(Math.PI / 2);
             double pct = Kit.at(getLevel(), 0.35, 0.40, 0.45, 0.50, 0.55);
             gate = new Gate(at, along, System.currentTimeMillis() + 4000);
-            Location start = at.clone().subtract(along.clone().multiply(3.75)).add(0, 0.3, 0);
+            Material gold = Material.GOLD_BLOCK, glass = Material.LIGHT_BLUE_STAINED_GLASS;
+            float yaw = c.getLocation().getYaw();
+            Fx.Model frame = Fx.model(at, yaw, 0.05, 80, List.of(
+                    new Fx.Part(gold, 3.75, 1.2, 0, 0.35, 2.4, 0.35), new Fx.Part(gold, -3.75, 1.2, 0, 0.35, 2.4, 0.35),
+                    new Fx.Part(Material.SEA_LANTERN, 3.75, 2.6, 0, 0.5, 0.4, 0.5), new Fx.Part(Material.SEA_LANTERN, -3.75, 2.6, 0, 0.5, 0.4, 0.5),
+                    new Fx.Part(gold, 0, 0.06, 0, 7.5, 0.12, 0.3), new Fx.Part(glass, 0, 1.2, 0, 7.2, 2.2, 0.06)));
+            frame.pose(yaw, 0, 1, 4);
             Map<UUID, Integer> boosted = new HashMap<>(); // les accélérations s'additionnent : une seule à la fois
             Kit.repeat(0, 4, 20, i -> {
                 if (!c.isOnline() || !Kit.hasChampion(c)) return;
-                if (i % 5 == 0) for (double y : new double[]{0, 1, 2})
-                    Kit.beam(start.clone().add(0, y, 0), along, 7.5, Material.LIGHT_BLUE_STAINED_GLASS, 21);
                 List<Player> near = Kit.allies(c, at, 5, true);
                 for (Player p : near) {
                     Vector to = p.getLocation().toVector().subtract(at.toVector()).setY(0);
@@ -315,6 +375,7 @@ public final class Jayce extends BaseChampion {
                     if (last != null && i - last < 15) continue;
                     boosted.put(p.getUniqueId(), i);
                     Kit.speedDecaying(p, pct, 60);
+                    Fx.trail(p, Material.LIGHT_BLUE_STAINED_GLASS, 12);
                 }
             });
             Kit.sound(c, Sound.BLOCK_BEACON_ACTIVATE, 1f, 1.3f);
@@ -333,6 +394,8 @@ public final class Jayce extends BaseChampion {
         }
         @Override public void cast(Player c, ChampionStats s, Player t) {
             transform(c);
+            Fx.icon(c, cannon ? Material.CROSSBOW : Material.MACE, 20);
+            Fx.rise(c, cannon ? Material.LIGHT_BLUE_STAINED_GLASS : Material.YELLOW_STAINED_GLASS, 10);
             Kit.buff(15, () -> s.addBonusMoveSpeed(30), () -> s.addBonusMoveSpeed(-30));
             Kit.msg(c, cannon ? "Forme canon" : "Forme marteau", NamedTextColor.YELLOW);
             Kit.sound(c, cannon ? Sound.ITEM_CROSSBOW_LOADING_END : Sound.ITEM_ARMOR_EQUIP_IRON, 1f, 0.8f);

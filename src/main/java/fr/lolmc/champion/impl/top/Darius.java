@@ -1,5 +1,7 @@
 package fr.lolmc.champion.impl.top;
 
+import fr.lolmc.champion.kit.Kit;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.LolPlugin;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
@@ -37,6 +39,14 @@ public final class Darius extends BaseChampion implements fr.lolmc.champion.base
         setAbility(2,new W()); setAbility(3,new E()); setAbility(4,new R());
         initSystems(10, ResourceSystem.ResourceType.MANA, 263, 58, 6.6, 0.35);
     }
+
+    /** Hache de guerre tenue par le bout du manche, tranchant vers le bas. */
+    private static final java.util.List<Fx.Part> AXE = java.util.List.of(
+            new Fx.Part(Material.STRIPPED_DARK_OAK_LOG, 0, 0, 0.95, 0.16, 0.16, 2.3), new Fx.Part(Material.POLISHED_BLACKSTONE, 0, -0.4, 1.75, 0.14, 0.75, 0.75),
+            new Fx.Part(Material.IRON_BLOCK, 0, -0.85, 1.75, 0.1, 0.25, 1.1), new Fx.Part(Material.POLISHED_BLACKSTONE, 0, 0.4, 1.75, 0.14, 0.5, 0.55),
+            new Fx.Part(Material.IRON_BLOCK, 0, 0.7, 1.75, 0.09, 0.18, 0.75), new Fx.Part(Material.RED_CONCRETE, 0, 0, 1.3, 0.24, 0.24, 0.16),
+            new Fx.Part(Material.IRON_BLOCK, 0, 0, 2.25, 0.12, 0.12, 0.4));
+    private static float yaw(Vector dir) { return (float) Math.toDegrees(Math.atan2(-dir.getX(), dir.getZ())); }
 
     // Passif Hémorragie (LoL) : les AA et sorts appliquent 1 stack (max 5, 5 s, rafraîchi) ; chaque
     // stack inflige 13-30 (+30 % AD bonus) dégâts physiques sur 5 s. À 5 stacks : Puissance noxienne,
@@ -89,8 +99,7 @@ public final class Darius extends BaseChampion implements fr.lolmc.champion.base
                     double monster = fr.lolmc.game.JungleManager.isJungleMonster(victim) ? 2.5 : 1.0;
                     fr.lolmc.util.DamageUtil.damageEntity(darius, victim, st * perStack / 4.0 * monster, false,
                             fr.lolmc.util.DamageUtil.Type.PHYSICAL);
-                    fr.lolmc.util.VisualEffectUtil.impact(victim.getWorld(),
-                        victim.getLocation().add(0,1.5,0), Material.RED_STAINED_GLASS, 0.24f, 4L);
+                    Fx.scatter(victim.getLocation().add(0, 0.8, 0), 0.5, Material.REDSTONE_BLOCK, 2 + st); // une goutte par effet
                 }
             }.runTaskTimer(LolPlugin.getInstance(), 25L, 25L));
         }
@@ -101,6 +110,9 @@ public final class Darius extends BaseChampion implements fr.lolmc.champion.base
             double bonus = lvl <= 10 ? 30 + 5 * (lvl - 1) : lvl <= 13 ? 75 + 10 * (lvl - 10) : 105 + 25 * (lvl - 13);
             var stats = cm.getChampion(darius).getStats();
             stats.addBonusAD(bonus);
+            Fx.rise(darius, Material.RED_STAINED_GLASS, 12);
+            Fx.ringOn(darius, 0.9, Material.RED_CONCRETE, 100);
+            Fx.itemOn(darius, Material.NETHERITE_AXE, 2.75, 0.85, 100);
             noxianMightUntil.put(darius.getUniqueId(), now + 5000L);
             new org.bukkit.scheduler.BukkitRunnable() {
                 @Override public void run() { stats.addBonusAD(-bonus); }
@@ -119,7 +131,7 @@ public final class Darius extends BaseChampion implements fr.lolmc.champion.base
 
     static class Q extends BaseAbility {
         Q(){super("q_darius","Décimation",Material.NETHERITE_AXE,AbilitySlot.Q,
-            new double[]{9,8,7,6,5},5,5,DamageType.PHYSICAL);
+            new double[]{9,7.75,6.5,5.25,4},5,5,DamageType.PHYSICAL);
             resourceCost = 25; resourceCosts = new double[]{25,30,35,40,45};}
         @Override public void cast(Player c,ChampionStats s,Player t){
             // LoL : bord 14/24.5/35/45.5/56 + 35-49% AD (plein), centre (manche) = 35% des dégâts
@@ -131,7 +143,18 @@ public final class Darius extends BaseChampion implements fr.lolmc.champion.base
             double edgeDmg=base[rank]+s.getFinalAD()*adR[rank];
             // Windup 0.75s (15 ticks) avant la frappe — LoL
             c.sendActionBar(Component.text("🪓 Décimation...",NamedTextColor.DARK_RED));
+            // Annonce qui suit Darius jusqu'à la frappe : lame entre les deux cercles, manche au centre
+            Fx.ringOn(c, 4.6, Material.RED_STAINED_GLASS, 15);
+            Fx.ringOn(c, 2.4, Material.GRAY_STAINED_GLASS, 15);
+            float start=yaw(Kit.facing(c));
+            Fx.Model axe=Fx.model(c.getLocation().add(0,1.1,0), start+60, 1.3, 24, AXE);
+            Kit.repeat(1, 1, 21, i -> { // armée en arrière, puis un tour complet à l'impact
+                if(!Kit.alive(c)){axe.remove();return;}
+                axe.move(c.getLocation().add(0,1.1,0));
+                axe.pose(start+(i<12?60+i*3:96-(i-11)*48), i<12?-25:0, i<12?1.3:1.9, 1);
+            });
             new BukkitRunnable(){@Override public void run(){
+                if(!Kit.alive(c) || !Kit.hasChampion(c)) return;
                 int hitChamps=0;
                 for(var __t : TargetingUtil.enemiesAround(c, 5.25)){ // rayon 460 + collision (65)
                     double dist=__t.getLocation().distance(c.getLocation());
@@ -150,8 +173,8 @@ public final class Darius extends BaseChampion implements fr.lolmc.champion.base
                         hp.heal(missing*healPct);
                     }
                 }
-                fr.lolmc.util.VisualEffectUtil.groundRing(c.getWorld(),
-                        c.getLocation().add(0,1,0), 2.5, Material.RED_STAINED_GLASS, 16, 0.35f, 0.1f, 5L);
+                Fx.slash(c.getLocation().add(0,1,0), Kit.facing(c), 4.6, 360, Material.RED_STAINED_GLASS);
+                if(hitChamps>0) Fx.rise(c, Material.REDSTONE_BLOCK, 8);
                 c.getWorld().playSound(c.getLocation(), Sound.ENTITY_PLAYER_ATTACK_SWEEP, 1f, 0.7f);
             }}.runTaskLater(LolPlugin.getInstance(), 15L);
         }
@@ -171,7 +194,9 @@ public final class Darius extends BaseChampion implements fr.lolmc.champion.base
             double[] adMult={1.40,1.45,1.50,1.55,1.60};
             final double mult=adMult[getLevel()-1];
             final BaseAbility wThis=this;
+            final var ready=Fx.itemOn(c, Material.GOLDEN_AXE, 2.75, 0.85, 80); // hache prête pendant 4 s
             fr.lolmc.champion.base.EmpoweredAttack.arm(c, 4000L, (att, tgt, normal) -> {
+                Fx.clear(ready);
                 TargetingUtil.dealDamage(att, tgt, s.getFinalAD()*mult, TargetingUtil.DmgType.PHYSICAL);
                 // (l'Hémorragie est appliquée par l'attaque de base elle-même)
                 fr.lolmc.LolPlugin.getInstance().getCCManager().slowPct(tgt, 0.90, 20); // 90 % 1 s (wiki)
@@ -186,8 +211,9 @@ public final class Darius extends BaseChampion implements fr.lolmc.champion.base
                         cmW.getChampion(att).getResourceSystem().addCurrent(wThis.getResourceCost());
                     att.sendActionBar(Component.text("🪓 Frappe Estropiante : mana rendu, -50% de recharge",NamedTextColor.DARK_RED));
                 }}.runTaskLater(LolPlugin.getInstance(),1L);
-                fr.lolmc.util.VisualEffectUtil.impact(att.getWorld(),
-                        tgt.getLocation().add(0,1,0), Material.WHITE_STAINED_GLASS, 0.32f, 5L);
+                Fx.slash(att.getLocation().add(0,0.7,0), Kit.toward(att.getLocation(), tgt.getLocation()), 2.6, 100, Material.RED_STAINED_GLASS);
+                Fx.cut(tgt, Material.IRON_BLOCK, 2);
+                Fx.ringOn(tgt, 0.8, Material.GRAY_CONCRETE, 20); // jambes entravées le temps du ralentissement
                 att.getWorld().playSound(att.getLocation(), Sound.ENTITY_PLAYER_ATTACK_CRIT, 1f, 0.8f);
                 return true;
             });
@@ -204,24 +230,33 @@ public final class Darius extends BaseChampion implements fr.lolmc.champion.base
             new double[]{26,23.5,21,18.5,16},5,5,DamageType.PHYSICAL);
             resourceCost = 70; resourceCosts = new double[]{70,60,50,40,30};}
         @Override public void cast(Player c,ChampionStats s,Player t){
-            // LoL : cône devant, tire les ennemis vers Darius + ralentit 40% 1s
-            var targets=TargetingUtil.enemiesInCone(c, 6.0, 50); // 535 unités + collision (65), 50° (wiki)
-            if(targets.isEmpty()){c.sendActionBar(Component.text("🪝 Personne à attraper",NamedTextColor.GRAY));return;}
-            for(var __t : targets){
-                TargetingUtil.pullTo(__t, c, 1.6, 22.0); // attiré devant Darius (avant : simple poussée)
-                if(__t instanceof Player __p){
-                    fr.lolmc.LolPlugin.getInstance().getCCManager().slowPct(__p, 0.40, 20); // 40 % 1 s (wiki)
-                    __p.sendActionBar(Component.text("🪝 Appréhension!",NamedTextColor.DARK_RED));
-                }
-            }
-            // Animation : ligne de cône devant
-            var dir=c.getEyeLocation().getDirection().normalize();
-            for(double d=1; d<=5.5; d+=0.5){
-                fr.lolmc.util.VisualEffectUtil.impact(c.getWorld(),
-                        c.getEyeLocation().add(dir.clone().multiply(d)), Material.WHITE_STAINED_GLASS, 0.2f, 3L);
-            }
+            // Wiki : 0,25 s de lancement, puis le cône de 50° ramène les ennemis en 0,5 s ; le
+            // ralentissement de 40 % (1 s) commence à la fin de la traction
+            final Vector dir=Kit.facing(c);
+            final float yaw=yaw(dir);
+            Fx.model(c.getLocation(), yaw-25, 1, 6, EDGE); Fx.model(c.getLocation(), yaw+25, 1, 6, EDGE); // bords du cône
+            Fx.Model axe=Fx.model(c.getLocation().add(0,1.1,0), yaw-40, 1.2, 14, AXE);
             c.getWorld().playSound(c.getLocation(), Sound.ENTITY_FISHING_BOBBER_THROW, 1f, 0.6f);
+            Kit.later(1, () -> axe.pose(yaw+25, 0, 2.4, 4));
+            Kit.later(5, () -> {
+                if(!Kit.alive(c) || !Kit.hasChampion(c)){axe.remove();return;}
+                axe.pose(yaw, 15, 0.9, 7); // la hache revient avec ses prises
+                Fx.slash(c.getLocation().add(0,0.6,0), dir, 5.35, 50, Material.GRAY_STAINED_GLASS);
+                boolean any=false;
+                for(var __t : Kit.enemies(c, c.getLocation(), 6.0)){ // 535 unités + collision (65)
+                    if(Kit.flatDistance(c.getLocation(), __t.getLocation())>0.8
+                            && Kit.toward(c.getLocation(), __t.getLocation()).dot(dir)<Math.cos(Math.toRadians(25))) continue;
+                    any=true;
+                    double pull=Kit.flatDistance(c.getLocation(), __t.getLocation())-1.5;
+                    Kit.pullTo(__t, c, Math.max(4, pull/0.5));
+                    Fx.link(c, __t, Material.IRON_BLOCK, 0.12, 10);
+                    Kit.later(10, () -> { if(Kit.alive(__t) && Kit.isEnemy(c, __t)) Kit.slow(__t, 0.40, 20); });
+                    if(__t instanceof Player __p) __p.sendActionBar(Component.text("🪝 Appréhension!",NamedTextColor.DARK_RED));
+                }
+                if(!any) c.sendActionBar(Component.text("🪝 Personne à attraper",NamedTextColor.GRAY));
+            });
         }
+        private static final java.util.List<Fx.Part> EDGE=java.util.List.of(new Fx.Part(Material.RED_STAINED_GLASS, 0, 0.08, 2.7, 0.14, 0.1, 5.35));
         @Override public String getDynamicDescription(ChampionStats s){return "Tire les ennemis dans un cône devant (5.5 blocs) + ralentit 40% 1s.";}
     }
 
@@ -240,32 +275,47 @@ public final class Darius extends BaseChampion implements fr.lolmc.champion.base
             // Wiki : 0.3667 s de lancement, puis bond sur la cible et dégâts bruts
             final org.bukkit.entity.LivingEntity finalTgt = tgt;
             final BaseAbility thisAbility = this;
+            Kit.slow(c, 0.95, 7);
+            Kit.ring(finalTgt.getLocation(), 1, Material.RED_STAINED_GLASS, 8);
+            // Hache géante levée derrière la cible, qui s'abat exactement à l'impact
+            final Vector dir = Kit.toward(c.getLocation(), finalTgt.getLocation());
+            final float yaw = yaw(dir);
+            final Fx.Model axe = Fx.model(finalTgt.getLocation().subtract(dir.clone().multiply(2.6)).add(0, 1.4, 0), yaw, 0.3, 18, AXE);
+            Kit.repeat(1, 1, 7, i -> {
+                if (!Kit.alive(c) || !Kit.alive(finalTgt)) { axe.remove(); return; }
+                axe.move(finalTgt.getLocation().subtract(dir.clone().multiply(2.6)).add(0, 1.4, 0));
+                if (i == 0) axe.pose(yaw, -110, 1.7, 3);
+                if (i == 3) axe.pose(yaw, 25, 1.7, 3);
+            });
             new org.bukkit.scheduler.BukkitRunnable() { @Override public void run() {
-            if (!c.isOnline() || finalTgt.isDead() || !finalTgt.isValid()) return;
+            if (!Kit.alive(c) || !Kit.hasChampion(c) || !Kit.alive(finalTgt)) return;
             var tgt = finalTgt;
             double dmg = rawDmg * (1.0 + 0.20 * getBleedStacks(tgt.getUniqueId())); // 5 effets = +100 %
             dashTo(c, tgt, -1.2);
-            tgt.getWorld().strikeLightningEffect(tgt.getLocation());
-            fr.lolmc.util.VisualEffectUtil.impactBurst(tgt.getWorld(),
-                    tgt.getLocation().add(0,1,0), Material.RED_STAINED_GLASS, 0.4f, 0.6, 10, 10L);
+            Fx.explode(tgt.getLocation(), 2, Material.RED_STAINED_GLASS, Material.REDSTONE_BLOCK);
+            Fx.crack(tgt.getLocation(), dir, 3.5, Material.BLACKSTONE, 14);
+            c.getWorld().playSound(tgt.getLocation(), Sound.BLOCK_ANVIL_LAND, 1f, 0.5f);
             TargetingUtil.dealDamage(c, tgt, dmg, TargetingUtil.DmgType.TRUE);
             if(tgt instanceof Player _tp)_tp.sendMessage(Component.text("☠ GUILLOTINE NOXIENNE!",NamedTextColor.DARK_RED));
             c.getWorld().playSound(c.getLocation(), Sound.ENTITY_PLAYER_ATTACK_CRIT, 1.5f, 0.5f);
-            // Reset du CD si la cible meurt dans le tick suivant (mécanique Juggernaut LoL)
+            // Recharge rendue si la cible meurt dans les 0,15 s (wiki)
             new org.bukkit.scheduler.BukkitRunnable() {
+                int n = 0;
                 @Override public void run() {
+                    if (++n > 3) { cancel(); return; }
                     boolean killed = finalTgt.isDead() || finalTgt.getHealth() <= 0;
                     if (!killed && finalTgt instanceof Player pTgt) {
                         var cm = LolPlugin.getInstance().getChampionManager();
                         if (cm.hasChampion(pTgt)) killed = cm.getChampion(pTgt).getHPSystem().isDead();
                     }
                     if (killed) {
+                        cancel();
                         // Délai remis à zéro (Juggernaut) ; le coût est déjà payé (LoL : relance gratuite 20 s)
                         thisAbility.reduceCooldown(c, thisAbility.getRemainingCooldown(c));
                         c.sendActionBar(Component.text("☠ JUGGERNAUT — Guillotine reset!", NamedTextColor.DARK_RED));
                     }
                 }
-            }.runTaskLater(LolPlugin.getInstance(), 1L);
+            }.runTaskTimer(LolPlugin.getInstance(), 1L, 1L);
             }}.runTaskLater(LolPlugin.getInstance(), 7L);
         }
         @Override public String getDynamicDescription(ChampionStats s){

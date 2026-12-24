@@ -1,5 +1,9 @@
 package fr.lolmc.champion.impl.support;
 
+import java.util.ArrayList;
+import org.bukkit.entity.Display;
+import java.util.List;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
@@ -37,6 +41,24 @@ public final class Rell extends BaseChampion {
     private double crashShield = 0;
     private BukkitTask chargeRange;                      // portée bonus de l'attaque « à cheval »
     private long tiltUntil = 0;                          // Joute endiablée : prochain coup explosif
+    private List<Display> tiltMark = new ArrayList<>();
+
+    private static final List<Fx.Part> LANCE = List.of( // lance de 5,2 blocs, pointe vers l'avant
+            new Fx.Part(Material.IRON_BLOCK, 0, 0, 2.0, 0.2, 0.2, 4.0), new Fx.Part(Material.GOLD_BLOCK, 0, 0, 0.7, 0.8, 0.8, 0.16),
+            new Fx.Part(Material.LIGHT_GRAY_CONCRETE, 0, 0, 1.3, 0.55, 0.55, 1.0), new Fx.Part(Material.LIGHT_GRAY_CONCRETE, 0, 0, 2.3, 0.38, 0.38, 1.0),
+            new Fx.Part(Material.IRON_BLOCK, 0, 0, 4.2, 0.5, 0.12, 0.8), new Fx.Part(Material.IRON_BLOCK, 0, 0, 4.85, 0.22, 0.1, 0.7));
+    private static final List<Fx.Part> LANE = List.of(new Fx.Part(Material.YELLOW_STAINED_GLASS, 0, 0.06, 2.6, 1.5, 0.04, 5.2));
+    private static final List<Fx.Part> STEED = List.of( // destrier de fer
+            new Fx.Part(Material.POLISHED_DEEPSLATE, 0, 1.0, 0, 0.75, 0.75, 1.7), new Fx.Part(Material.IRON_BLOCK, 0, 1.55, 0.95, 0.4, 0.95, 0.45, 0.5),
+            new Fx.Part(Material.IRON_BLOCK, 0, 1.95, 1.4, 0.36, 0.38, 0.75, 0.3), new Fx.Part(Material.RED_CONCRETE, 0, 1.75, 0.68, 0.12, 0.9, 0.2, 0.5),
+            new Fx.Part(Material.GOLD_BLOCK, 0, 1.2, 0.9, 0.82, 0.45, 0.12), new Fx.Part(Material.GOLD_BLOCK, 0, 1.4, 0, 0.8, 0.1, 0.7),
+            new Fx.Part(Material.POLISHED_DEEPSLATE, 0.27, 0.35, 0.65, 0.2, 0.75, 0.2, -0.3), new Fx.Part(Material.POLISHED_DEEPSLATE, -0.27, 0.35, 0.65, 0.2, 0.75, 0.2, 0.3),
+            new Fx.Part(Material.POLISHED_DEEPSLATE, 0.27, 0.35, -0.65, 0.2, 0.75, 0.2, 0.3), new Fx.Part(Material.POLISHED_DEEPSLATE, -0.27, 0.35, -0.65, 0.2, 0.75, 0.2, -0.3),
+            new Fx.Part(Material.RED_CONCRETE, 0, 1.0, -1.0, 0.15, 0.7, 0.2, 0.4));
+    private static final List<Fx.Part> MAGNET = List.of( // aimant en fer à cheval, pôles vers le bas
+            new Fx.Part(Material.RED_CONCRETE, 0, 1.2, 0, 1.7, 0.5, 0.5), new Fx.Part(Material.RED_CONCRETE, 0.6, 0.7, 0, 0.5, 0.7, 0.5),
+            new Fx.Part(Material.RED_CONCRETE, -0.6, 0.7, 0, 0.5, 0.7, 0.5), new Fx.Part(Material.IRON_BLOCK, 0.6, 0.2, 0, 0.5, 0.35, 0.5),
+            new Fx.Part(Material.IRON_BLOCK, -0.6, 0.2, 0, 0.5, 0.35, 0.5));
 
     public Rell() {
         super("rell", "Rell", ChampionRole.SUPPORT,
@@ -60,6 +82,7 @@ public final class Rell extends BaseChampion {
 
     @Override public void onDeath(Player c, Player killer) {
         tiltUntil = 0;
+        Fx.clear(tiltMark);
         if (dismounted) { mount(c); mountUp.resetCooldown(c); }
         dropShield();
         endChargeRange();
@@ -129,8 +152,9 @@ public final class Rell extends BaseChampion {
     private void explode(Player c, LivingEntity t) {
         if (System.currentTimeMillis() >= tiltUntil) return;
         tiltUntil = 0;
+        Fx.clear(tiltMark);
         double pct = ((E) getAbility(3)).pct(getStats());
-        Kit.burst(t.getLocation(), Material.YELLOW_STAINED_GLASS, 3);
+        Fx.explode(t.getLocation(), 3, Material.YELLOW_STAINED_GLASS, Material.GOLD_BLOCK);
         Kit.sound(c, Sound.ENTITY_GENERIC_EXPLODE, 0.8f, 1.4f);
         for (LivingEntity e : Kit.enemies(c, t.getLocation(), 3)) {
             double dmg = pct * Kit.maxHp(e);
@@ -160,16 +184,28 @@ public final class Rell extends BaseChampion {
             double dmg = dmg(s);
             Vector dir = Kit.facing(c);
             Kit.dash(c, c.getLocation().add(dir), 5, null);
+            // 0,4 s d'élan : le couloir est tracé au sol, la lance recule puis jaillit
+            double yaw = c.getLocation().setDirection(dir).getYaw();
+            Fx.Model lane = Fx.model(c.getLocation(), yaw, 1, 9, LANE), lance = Fx.model(c.getLocation().add(0, 1, 0), yaw, 0.45, 18, LANCE);
+            Kit.repeat(0, 1, 8, i -> {
+                if (!Kit.alive(c)) { lane.remove(); lance.remove(); return; }
+                lane.move(c.getLocation());
+                lance.move(c.getLocation().add(0, 1, 0).subtract(dir.clone().multiply(0.12 * i)));
+            });
             Kit.later(8, () -> {
                 if (!Kit.alive(c)) return;
                 Location from = c.getLocation();
-                Kit.beam(from.clone().add(0, 1, 0), dir, 5.2, Material.IRON_BLOCK, 6);
+                lance.move(from.clone().add(0, 1, 0));
+                lance.pose(yaw, 0, 1, 2);
+                Kit.later(6, () -> lance.pose(yaw, 0, 0.05, 3));
+                Fx.thrust(from.clone().add(0, 1, 0), dir, 5.2, 1.5, Material.YELLOW_STAINED_GLASS);
                 Kit.sound(c, Sound.ITEM_TRIDENT_THROW, 1f, 0.6f);
                 LivingEntity first = null;
                 for (LivingEntity e : Kit.inLine(c, from, dir, 5.2, 0.75)) {
                     if (e instanceof Player p && Kit.hasChampion(p)) Kit.stats(p).reduceShield(1); // brise les boucliers
                     Kit.magic(c, e, dmg);
                     Kit.stun(e, 13);
+                    Fx.scatter(e.getLocation().add(0, 0.8, 0), 1, Material.IRON_BLOCK, 5);
                     shatter(c, e);
                     if (first == null || !Kit.isChampion(first) && Kit.isChampion(e)) first = e;
                 }
@@ -200,10 +236,23 @@ public final class Rell extends BaseChampion {
             s.addShield(shield); // tient jusqu'à être brisé ou à la remontée en selle
             crashShield = shield;
             Kit.sound(c, Sound.ENTITY_HORSE_JUMP, 1f, 0.7f);
+            Location land = c.getLocation().add(dir.clone().multiply(dist));
+            Kit.ring(land, 1.8, Material.YELLOW_STAINED_GLASS, 13); // zone d'atterrissage, puis glissade
+            Fx.disc(land, 1.8, Material.YELLOW_STAINED_GLASS, 13);
+            Fx.crack(land, dir, 3.2, Material.YELLOW_STAINED_GLASS, 10);
+            Fx.shield(c, Material.LIGHT_GRAY_STAINED_GLASS, 30);
+            Fx.Model steed = Fx.model(c.getLocation(), c.getLocation().getYaw(), 1, 20, STEED); // le destrier bondit avec elle
+            Kit.repeat(0, 1, 13, i -> {
+                if (!Kit.alive(c)) { steed.remove(); return; }
+                steed.move(c.getLocation().add(0, 1.8 * Math.sin(Math.PI * (i + 1) / 13), 0));
+            });
             Kit.dash(c, c.getLocation().add(dir.clone().multiply(dist)), dist / 0.625, () -> {
+                steed.remove(); // il se disloque et devient l'armure
                 if (!Kit.alive(c)) return;
                 dismount(c);
-                Kit.burst(c.getLocation(), Material.IRON_BLOCK, 1.8);
+                Fx.explode(c.getLocation(), 1.8, Material.LIGHT_GRAY_STAINED_GLASS, Material.IRON_BLOCK);
+                Fx.spikes(c.getLocation(), 1.6, 8, Material.IRON_BLOCK, 8);
+                Fx.trail(c, Material.IRON_BLOCK, 10);
                 Kit.sound(c, Sound.BLOCK_ANVIL_LAND, 1f, 0.7f);
                 java.util.Set<UUID> struck = new java.util.HashSet<>();
                 java.util.function.Consumer<LivingEntity> hit = e -> {
@@ -233,6 +282,9 @@ public final class Rell extends BaseChampion {
         @Override public void cast(Player c, ChampionStats s, Player t) {
             double dmg = dmg(s);
             mount(c);
+            Fx.model(c.getLocation(), c.getLocation().getYaw(), 1, 16, STEED).ride(c, 1, 14); // le destrier se reforme sous elle
+            Fx.rise(c, Material.IRON_BLOCK, 10);
+            Fx.trail(c, Material.LIGHT_GRAY_STAINED_GLASS, 20);
             Kit.speedDecaying(c, 0.30, 40);
             endChargeRange();
             setAutoAttackRange(getAutoAttackRange() + 1);
@@ -240,6 +292,8 @@ public final class Rell extends BaseChampion {
             EmpoweredAttack.arm(c, 3500, (a, target, normal) -> {
                 endChargeRange();
                 Vector over = Kit.toward(target.getLocation(), a.getLocation());
+                Fx.trail(a, Material.IRON_BLOCK, 8);
+                Fx.explode(target.getLocation(), 1.3, Material.LIGHT_GRAY_STAINED_GLASS, Material.GOLD_BLOCK);
                 Kit.dashTo(a, target, 20, null);
                 Kit.magic(a, target, dmg);
                 Kit.push(target, over, 1.5, 3.75, null); // projetée par-dessus Rell
@@ -267,6 +321,13 @@ public final class Rell extends BaseChampion {
         @Override public void cast(Player c, ChampionStats s, Player t) {
             Player ally = Kit.aimedAlly(c, 12);
             tiltUntil = System.currentTimeMillis() + 5000;
+            Fx.clear(tiltMark);
+            tiltMark = Fx.itemOn(c, Material.GOLDEN_HORSE_ARMOR, 2.7, 0.8, 100); // coup explosif prêt
+            Fx.rise(c, Material.GOLD_BLOCK, 8);
+            if (ally != null) {
+                Fx.link(c, ally, Material.YELLOW_STAINED_GLASS, 0.2, 16);
+                Fx.rise(ally, Material.GOLD_BLOCK, 8);
+            }
             Kit.repeat(0, 5, 12, i -> {
                 boost(c, ally);
                 if (ally != null) boost(ally, c);
@@ -284,6 +345,7 @@ public final class Rell extends BaseChampion {
             if (!facing) for (Player e : Kit.enemyChampions(p, p.getLocation(), 16))
                 if (p.canSee(e) && look.dot(Kit.toward(p.getLocation(), e.getLocation())) > 0.5) { facing = true; break; }
             Kit.speed(p, facing ? 0.30 : 0.15, 5);
+            if (!fr.lolmc.champion.kit.Stealth.is(p)) Fx.trail(p, facing ? Material.GOLD_BLOCK : Material.YELLOW_STAINED_GLASS, 5);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
             return String.format("Rell et l'allié visé gagnent 15%% de vitesse pendant 3 s (30%% l'un vers l'autre ou vers un champion ennemi). Sa prochaine attaque ou Frappe dislocatrice (5 s) explose : %.1f%% des PV max en dégâts magiques.", pct(s) * 100);
@@ -300,13 +362,28 @@ public final class Rell extends BaseChampion {
         @Override public void cast(Player c, ChampionStats s, Player t) {
             double tick = dmg(s) / 8;
             Kit.sound(c, Sound.BLOCK_BEACON_ACTIVATE, 1f, 0.5f);
+            // L'aimant se dresse au-dessus d'elle pendant tout le sort
+            Fx.Model magnet = Fx.model(c.getLocation().add(0, 2.4, 0), 0, 0.2, 48, MAGNET);
+            magnet.pose(90, 0, 1.2, 5);
+            Kit.repeat(0, 1, 46, i -> {
+                if (!Kit.alive(c) || i == 45) { magnet.remove(); return; }
+                magnet.move(c.getLocation().add(0, 2.4, 0));
+                if (i >= 6 && i % 4 == 0) magnet.pose(90 + 15 * i, 0, 1.2, 4);
+            });
+            Kit.ring(c.getLocation(), 4.5, Material.RED_STAINED_GLASS, 6);
             Kit.later(5, () -> {
                 if (!Kit.alive(c)) return;
+                int links = 0;
                 for (LivingEntity e : Kit.enemies(c, c.getLocation(), 4.5)) {
+                    if (links++ < 6) Fx.link(e, c, Material.RED_STAINED_GLASS, 0.18, 14); // champ magnétique
                     if (Kit.flatDistance(e.getLocation(), c.getLocation()) > 2.25) Kit.pull(e, c.getLocation(), 2.25, 12);
                     shatter(c, e);
                 }
-                Kit.aura(c, 4.5, 40, 5, Material.IRON_BLOCK, hit -> {
+                Fx.wave(c.getLocation(), 4.5, Material.LIGHT_GRAY_STAINED_GLASS, 8);
+                Fx.ringOn(c, 4.5, Material.IRON_BLOCK, 40);
+                Fx.orbit(c, Material.IRON_INGOT, 6, 2.25, 40); // ferraille aspirée
+                Fx.orbit(c, Material.IRON_BLOCK, 7, 4, 40);
+                Kit.aura(c, 4.5, 40, 5, null, hit -> {
                     var cc = fr.lolmc.LolPlugin.getInstance().getCCManager();
                     for (LivingEntity e : hit) {
                         Kit.magic(c, e, tick);

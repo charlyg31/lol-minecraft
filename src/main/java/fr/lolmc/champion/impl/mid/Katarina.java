@@ -1,5 +1,6 @@
 package fr.lolmc.champion.impl.mid;
 
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.LolPlugin;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
@@ -11,7 +12,6 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
-import org.bukkit.entity.BlockDisplay;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitTask;
@@ -27,14 +27,46 @@ import java.util.UUID;
 /** Katarina, valeurs du wiki LoL. Aucune ressource. */
 public final class Katarina extends BaseChampion {
 
+    /** Dague : lame vers l'avant, garde dorée et poignée rouge. */
+    private static final List<Fx.Part> DAGGER = List.of(
+            new Fx.Part(Material.IRON_BLOCK, 0, 0, 0.45, 0.2, 0.06, 0.8), new Fx.Part(Material.QUARTZ_BLOCK, 0, 0, 0.92, 0.1, 0.05, 0.22),
+            new Fx.Part(Material.GOLD_BLOCK, 0, 0, 0, 0.5, 0.12, 0.1), new Fx.Part(Material.RED_CONCRETE, 0, 0, -0.25, 0.12, 0.12, 0.4));
+    /** Couronne de lames du Lotus mortel. */
+    private static final List<Fx.Part> LOTUS = lotusParts();
+    private static List<Fx.Part> lotusParts() {
+        List<Fx.Part> l = new ArrayList<>();
+        for (int i = 0; i < 8; i++) {
+            double a = Math.PI / 4 * i, x = Math.cos(a), z = Math.sin(a);
+            boolean alongX = i % 4 == 0, alongZ = i % 4 == 2;
+            l.add(new Fx.Part(Material.IRON_BLOCK, x * 1.6, 1.0 + 0.25 * (i % 2), z * 1.6, alongX ? 1.1 : alongZ ? 0.16 : 0.5, 0.07, alongZ ? 1.1 : alongX ? 0.16 : 0.5));
+            l.add(new Fx.Part(Material.RED_STAINED_GLASS, x * 2.2, 1.0 + 0.25 * (i % 2), z * 2.2, 0.35, 0.1, 0.35));
+        }
+        return l;
+    }
+
     /** Dague au sol (4 s) : la ramasser frappe tout autour. */
     private static final class Dagger {
-        final Location at; final BlockDisplay display; boolean gone;
-        Dagger(Location at) { this.at = at.clone(); display = Kit.display(at, Material.IRON_BLOCK, 0.2f, 1f); }
-        void remove() { gone = true; display.remove(); }
+        final Location at; final Fx.Model model; boolean gone;
+        Dagger(Location at) {
+            this.at = at.clone();
+            model = Fx.model(at.clone().add(0, 0.75, 0), 30, 1.1, 90, DAGGER);
+            model.pose(30, 80, 1.1, 1); // plantée, pointe en bas
+        }
+        void remove() { gone = true; model.remove(); }
+    }
+    /** Dague qui tournoie de {@code from} à {@code to} en {@code ticks}, en cloche de {@code height} blocs. */
+    private static void toss(Location from, Location to, double height, int ticks) {
+        Fx.Model d = Fx.model(from, 30, 1.1, ticks + 1, DAGGER);
+        Vector path = to.clone().add(0, 0.75, 0).toVector().subtract(from.toVector());
+        Kit.repeat(1, 1, ticks - 1, i -> {
+            double k = (i + 1.0) / ticks;
+            d.move(from.clone().add(path.clone().multiply(k)).add(0, 4 * height * k * (1 - k), 0));
+            d.pose(30, ticks - i <= 5 ? 80 : i * 55, 1.1, 1);
+        });
     }
     private final List<Dagger> daggers = new ArrayList<>();
     private BukkitTask lotus;
+    private Fx.Model blades;
 
     public Katarina() {
         super("katarina", "Katarina", ChampionRole.MID,
@@ -71,7 +103,7 @@ public final class Katarina extends BaseChampion {
                 d.remove();
                 slash(c);
             } else if (i == 39 || !Kit.hasChampion(c)) d.remove();
-            else if (i % 5 == 0) Kit.ring(at, 1.4, Material.RED_STAINED_GLASS, 11);
+            else if (i % 10 == 0) Kit.ring(at, 1.5, Material.RED_STAINED_GLASS, 21); // portée de ramassage
             if (d.gone) { daggers.remove(d); task[0].cancel(); }
         });
     }
@@ -84,13 +116,17 @@ public final class Katarina extends BaseChampion {
         }
         BaseAbility e = getAbility(3);
         e.reduceCooldown(c, e.getCurrentCooldown(getStats()) * Kit.byStep(c, new int[]{6, 11, 16}, 0.78, 0.84, 0.90, 0.96));
-        Kit.ring(c.getLocation(), 3.4, Material.RED_STAINED_GLASS, 8);
+        Fx.slash(c.getLocation().add(0, 0.9, 0), Kit.facing(c), 3.4, 360, Material.RED_STAINED_GLASS);
+        Fx.wave(c.getLocation(), 3.4, Material.LIGHT_GRAY_STAINED_GLASS, 7);
         Kit.sound(c, Sound.ENTITY_PLAYER_ATTACK_SWEEP, 1f, 1.3f);
     }
 
     // Lancer un autre sort arrête le Lotus mortel
     @Override public void onAbilityCast(Player c, int slot) { if (slot != 4) stopLotus(); }
-    private void stopLotus() { if (lotus != null) { lotus.cancel(); lotus = null; } }
+    private void stopLotus() {
+        if (lotus != null) { lotus.cancel(); lotus = null; }
+        if (blades != null) { blades.remove(); blades = null; }
+    }
 
     class Q extends BaseAbility {
         Q() {
@@ -105,9 +141,12 @@ public final class Katarina extends BaseChampion {
             bounce(c, c.getEyeLocation(), target, dmg(s), new HashSet<>());
         }
         private void bounce(Player c, Location from, LivingEntity e, double dmg, Set<UUID> hit) {
+            // Premier trajet à 1600 unités/s, puis 0,15 s par rebond
+            double speed = hit.isEmpty() ? 16 : Math.max(4, from.distance(e.getLocation().add(0, 1, 0)) / 0.15);
             hit.add(e.getUniqueId());
-            Kit.homingFrom(c, from, e, 16, Material.IRON_SWORD, () -> {
+            Kit.homingFrom(c, from, e, speed, Material.IRON_SWORD, () -> {
                 Location at = e.getLocation();
+                Fx.cut(e, Material.RED_STAINED_GLASS, 1);
                 Kit.magic(c, e, dmg);
                 if (hit.size() == 1) { // la dague retombe derrière la première cible
                     Vector dir = Kit.toward(c.getLocation(), at);
@@ -118,7 +157,8 @@ public final class Katarina extends BaseChampion {
                         fall = l;
                     }
                     Location spot = fall;
-                    Kit.ring(spot, 1.4, Material.GRAY_STAINED_GLASS, 20);
+                    Kit.ring(spot, 1.5, Material.GRAY_STAINED_GLASS, 20);
+                    toss(at.clone().add(0, 1.2, 0), spot, 2.5, 20);
                     Kit.later(20, () -> land(c, spot));
                 }
                 if (hit.size() >= 3) return;
@@ -140,7 +180,10 @@ public final class Katarina extends BaseChampion {
         @Override public void cast(Player c, ChampionStats s, Player t) {
             Location at = c.getLocation().clone();
             Kit.speedDecaying(c, Kit.at(getLevel(), 0.50, 0.60, 0.70, 0.80, 0.90), 25);
-            Kit.ring(at, 1.4, Material.GRAY_STAINED_GLASS, 25);
+            Kit.ring(at, 1.5, Material.GRAY_STAINED_GLASS, 25);
+            toss(at.clone().add(0, 1.8, 0), at, 5, 25);
+            Fx.rise(c, Material.RED_STAINED_GLASS, 8);
+            Fx.trail(c, Material.RED_STAINED_GLASS, 15);
             Kit.sound(c, Sound.ITEM_TRIDENT_RIPTIDE_1, 0.6f, 1.6f);
             Kit.later(25, () -> land(c, at));
         }
@@ -157,14 +200,18 @@ public final class Katarina extends BaseChampion {
         }
         private double dmg(ChampionStats s) { return Kit.at(getLevel(), 20, 30, 40, 50, 60) + 0.40 * s.getFinalAD() + 0.25 * s.getFinalAP(); }
         @Override public void cast(Player c, ChampionStats s, Player t) {
-            Location dest = destination(c, t);
+            Location dest = destination(c, t), left = c.getLocation();
             if (dest == null || !Kit.blinkTo(c, dest)) { cancelCast(); Kit.msg(c, "Vise une dague, un ennemi ou un allié", NamedTextColor.GRAY); return; }
             Kit.sound(c, Sound.ENTITY_ENDERMAN_TELEPORT, 0.8f, 1.6f);
             Location here = c.getLocation();
+            Fx.scatter(left, 1, Material.RED_STAINED_GLASS, 8); // disparaît ici, réapparaît là-bas
+            Vector path = here.toVector().subtract(left.toVector());
+            if (path.lengthSquared() > 1) Fx.beam(left.clone().add(0, 1, 0), path, path.length(), 0.25, Material.RED_CONCRETE, Material.RED_STAINED_GLASS, 7);
+            Fx.wave(here, 1.2, Material.RED_STAINED_GLASS, 7);
             LivingEntity e = Kit.enemies(c, here, 2.8).stream()
                     .min(Comparator.<LivingEntity>comparingInt(x -> Kit.isChampion(x) ? 0 : 1)
                             .thenComparingDouble(x -> x.getLocation().distanceSquared(here))).orElse(null);
-            if (e != null) { Kit.magic(c, e, dmg(s)); Kit.impact(e, Material.RED_STAINED_GLASS); }
+            if (e != null) { Kit.magic(c, e, dmg(s)); Fx.cut(e, Material.IRON_BLOCK, 2); }
             if (e == null || Kit.alive(e)) LolPlugin.getInstance().getAutoAttackManager().resetAttackTimer(c);
         }
         /** Dague visée d'abord, puis ennemi, puis allié. */
@@ -206,10 +253,17 @@ public final class Katarina extends BaseChampion {
             stopLotus();
             double magic = magic(s), phys = phys(s);
             LolPlugin.getInstance().getAutoAttackManager().clearLock(c); // attaquer l'interromprait
-            // 15 salves en 2,5 s sur les 3 champions les plus proches
-            lotus = Kit.channel(c, 45, 3, true, i -> {
+            float yaw = c.getLocation().getYaw();
+            Fx.Model wheel = blades = Fx.model(c.getLocation(), yaw, 0.3, 54, LOTUS);
+            Fx.wave(c.getLocation(), 5.5, Material.RED_STAINED_GLASS, 10);
+            // 15 salves en 2,5 s (une toutes les 0,166 s) sur les 3 champions les plus proches
+            lotus = Kit.channel(c, 50, 1, true, tick -> {
                 Location at = c.getLocation();
-                if (i % 3 == 0) Kit.ring(at, 5.5, Material.RED_STAINED_GLASS, 10);
+                wheel.move(at);
+                wheel.pose(yaw + tick * 40, 0, Math.min(1, 0.4 + tick * 0.1), 1);
+                if (tick % 12 == 0) Kit.ring(at, 5.5, Material.RED_STAINED_GLASS, Math.min(13, 50 - tick)); // portée
+                if (tick * 3 % 10 >= 3) return;
+                int i = tick * 3 / 10;
                 Kit.sound(c, Sound.ENTITY_PLAYER_ATTACK_SWEEP, 0.5f, 1.7f);
                 Kit.enemyChampions(c, at, 5.5).stream().filter(e -> Kit.alive(e) && c.canSee(e))
                         .sorted(Comparator.comparingDouble(e -> e.getLocation().distanceSquared(at))).limit(3)
@@ -219,7 +273,7 @@ public final class Katarina extends BaseChampion {
                             Kit.grievousWounds(e, 60);
                             if (i % 4 == 0) Kit.onHitEffects(c, e); // effets à l'impact à 25 % : une salve sur quatre
                         }));
-            }, done -> lotus = null);
+            }, done -> { lotus = null; stopLotus(); });
         }
         @Override public String getDynamicDescription(ChampionStats s) {
             return String.format("Tourne 2,5 s et lance 15 salves de dagues sur 3 champions : %.0f dégâts magiques et %.0f physiques par dague, "

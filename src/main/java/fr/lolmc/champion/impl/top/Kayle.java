@@ -1,5 +1,10 @@
 package fr.lolmc.champion.impl.top;
 
+import java.util.ArrayList;
+import org.bukkit.entity.Display;
+import fr.lolmc.util.TargetingUtil;
+import fr.lolmc.champion.kit.Stealth;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
@@ -39,6 +44,30 @@ public final class Kayle extends BaseChampion {
         initSystems(5, ResourceSystem.ResourceType.MANA, 330, 50, 8, 0.8);
     }
 
+    /** Épée céleste, pointe vers l'avant. */
+    private static final List<Fx.Part> SWORD = List.of(
+            new Fx.Part(Material.QUARTZ_BLOCK, 0, 0, 0.3, 0.18, 0.09, 1.6), new Fx.Part(Material.YELLOW_STAINED_GLASS, 0, 0, 0.3, 0.36, 0.05, 1.7),
+            new Fx.Part(Material.GOLD_BLOCK, 0, 0, -0.55, 0.8, 0.13, 0.15), new Fx.Part(Material.GOLD_BLOCK, 0, 0, -0.82, 0.1, 0.1, 0.4));
+    /** Croissant de feu du passif, large comme sa zone de dégâts. */
+    private static final List<Fx.Part> FLAME = List.of(
+            new Fx.Part(Material.ORANGE_STAINED_GLASS, 0, 0, 0.2, 1.0, 0.1, 0.6), new Fx.Part(Material.YELLOW_STAINED_GLASS, 0, 0.02, 0.3, 0.8, 0.14, 0.25),
+            new Fx.Part(Material.ORANGE_STAINED_GLASS, 0.75, 0, -0.05, 0.6, 0.1, 0.45), new Fx.Part(Material.ORANGE_STAINED_GLASS, -0.75, 0, -0.05, 0.6, 0.1, 0.45));
+
+    /** Projectile dont le modèle avance exactement avec la zone de dégâts. */
+    private static void fly(Player c, Location from, Vector dir, double range, double width, double speed, boolean pierce,
+                            double scale, List<Fx.Part> parts, java.util.function.Predicate<LivingEntity> canHit,
+                            java.util.function.Consumer<LivingEntity> onHit,
+                            java.util.function.BiConsumer<List<LivingEntity>, Location> onEnd) {
+        Vector d = dir.lengthSquared() < 1e-6 ? Kit.facing(c) : dir.clone().normalize();
+        Location look = from.clone().setDirection(d);
+        Fx.Model m = Fx.model(from, look.getYaw(), scale, (int) (range / speed * 20) + 10, parts);
+        m.pose(look.getYaw(), look.getPitch(), scale, 0);
+        TargetingUtil.launchSkillshot(c, from, d, range, width, pierce, done -> {
+            m.move(from.clone().add(d.clone().multiply(Math.min(range, done + speed / 20))));
+            return speed;
+        }, null, 1f, null, canHit, onHit, (hits, at) -> { m.remove(); if (onEnd != null) onEnd.accept(hits, at); });
+    }
+
     private boolean exalted() { return zeal >= 5; }
 
     /** Met à jour portée, vitesse d'attaque et vitesse selon le niveau et les cumuls. */
@@ -64,13 +93,14 @@ public final class Kayle extends BaseChampion {
             int e = Kit.rank(c, 3);
             if (e > 0) Kit.magic(c, t, onHitDamage(e, s));
             boolean wave = exalted() && Kit.level(c) >= 11;
+            if (zeal == 4) Fx.rise(c, Material.GOLD_BLOCK, 8); // exaltation atteinte
             zeal = Math.min(5, zeal + 1);
             zealUntil = System.currentTimeMillis() + 5000;
             refresh(c);
             if (!wave) return;
             double fire = 20 + 21 * Math.max(0, Kit.level(c) - 11) / 7.0 + 0.10 * s.getBonusAD() + 0.25 * s.getFinalAP();
             Vector dir = t.getLocation().add(0, 1, 0).toVector().subtract(c.getEyeLocation().toVector());
-            Kit.shotFrom(c, c.getEyeLocation(), dir, 7.55, 1.0, 28, true, Material.BLAZE_POWDER, null,
+            fly(c, c.getEyeLocation().subtract(0, 0.4, 0), dir, 7.55, 1.0, 28, true, 1, FLAME, null,
                     x -> Kit.magic(c, x, fire), null);
         }
     }
@@ -92,7 +122,7 @@ public final class Kayle extends BaseChampion {
         @Override public void cast(Player c, ChampionStats s, Player t) {
             double dmg = dmg(s), slow = Kit.at(getLevel(), 0.25, 0.30, 0.35, 0.40, 0.45);
             Vector dir = Kit.facing(c);
-            Kit.shot(c, 9, 0.75, 16, false, Material.GOLDEN_SWORD, null, (hit, at) -> {
+            fly(c, c.getEyeLocation(), c.getEyeLocation().getDirection(), 9, 0.75, 16, false, 1.6, SWORD, null, null, (hit, at) -> {
                 if (hit.isEmpty()) return;
                 // L'épée s'agrandit : petite croix au point d'impact, prolongée de 4 blocs vers l'arrière de la cible
                 Location center = at.clone().add(dir.clone().multiply(1)).subtract(0, 1, 0);
@@ -100,7 +130,9 @@ public final class Kayle extends BaseChampion {
                 for (var e : Kit.inLine(c, center, dir, 4, 0.9)) if (!all.contains(e)) all.add(e);
                 for (var e : hit) if (!all.contains(e)) all.add(e);
                 Kit.burst(at, Material.YELLOW_STAINED_GLASS, 1.5);
-                Kit.beam(at, dir, 5, Material.YELLOW_STAINED_GLASS, 6);
+                float yaw = center.clone().setDirection(dir).getYaw(); // garde sur la petite zone, lame sur les 4 blocs derrière
+                Fx.Model big = Fx.model(center.clone().add(dir.clone().multiply(1.45)), yaw, 1.4, 11, SWORD);
+                Kit.later(1, () -> big.pose(yaw, 0, 2.7, 3));
                 for (var e : all) {
                     Kit.magic(c, e, dmg);
                     Kit.slow(e, slow, 40);
@@ -131,7 +163,9 @@ public final class Kayle extends BaseChampion {
             for (Player p : ally == null ? List.of(c) : List.of(c, ally)) {
                 Kit.heal(c, p, heal(s));
                 Kit.speed(p, ms, 40);
-                Kit.ring(p.getLocation(), 1.2, Material.YELLOW_STAINED_GLASS, 12);
+                if (Stealth.is(p)) continue; // ne pas trahir un allié invisible
+                Fx.rise(p, Material.YELLOW_STAINED_GLASS, 10);
+                Fx.orbit(p, Material.FEATHER, 3, 0.9, 40);
             }
             Kit.sound(c, Sound.BLOCK_AMETHYST_BLOCK_CHIME, 1f, 1.4f);
         }
@@ -145,19 +179,24 @@ public final class Kayle extends BaseChampion {
             super("e_kayle", "Lame de feu stellaire", Material.BLAZE_ROD, AbilitySlot.E,
                     new double[]{8, 7.5, 7, 6.5, 6}, 0, 0, DamageType.MAGICAL);
         }
+        private List<Display> mark; // lame prête, retirée à l'impact
         private double pct(ChampionStats s) {
             return Kit.at(getLevel(), 0.08, 0.085, 0.09, 0.095, 0.10) + 0.015 * s.getFinalAP() / 100;
         }
         @Override public void cast(Player c, ChampionStats s, Player t) {
             double pct = pct(s);
+            if (mark != null) Fx.clear(mark);
+            mark = Fx.itemOn(c, Material.BLAZE_POWDER, 2.7, 0.8, 120);
+            Fx.rise(c, Material.ORANGE_STAINED_GLASS, 6);
             EmpoweredAttack.arm(c, 6000, (a, target, normal) -> {
+                Fx.clear(mark);
                 double dmg = pct * Kit.missingHp(target);
                 if (!Kit.isChampion(target)) dmg = Math.min(400, dmg);
                 Location at = target.getLocation();
                 Kit.magic(a, target, dmg);
-                Kit.impact(target, Material.ORANGE_STAINED_GLASS);
+                Fx.cut(target, Material.ORANGE_STAINED_GLASS, 2);
                 if (Kit.level(a) >= 11) { // niveau 11 : l'attaque explose
-                    Kit.burst(at, Material.ORANGE_STAINED_GLASS, 3.5);
+                    Fx.explode(at, 3.5, Material.ORANGE_STAINED_GLASS, Material.GOLD_BLOCK);
                     for (var e : Kit.enemies(a, at, 3.5)) if (!e.equals(target)) Kit.magic(a, e, dmg);
                 }
                 return false;
@@ -183,17 +222,32 @@ public final class Kayle extends BaseChampion {
         @Override public void cast(Player c, ChampionStats s, Player t) {
             Player ally = Kit.aimedAllyOrSelf(c, 9.65);
             double dmg = dmg(s), radius = Kit.at(getLevel(), 6.75, 6.75, 7.75);
+            Kit.slow(c, 0.95, 10); // immobile pendant l'incantation (0,5 s)
             Kit.untargetable(ally, 50);
             Kit.msg(ally, "✨ Invulnérable !", NamedTextColor.GOLD);
             Location[] at = {ally.getLocation()};
-            Kit.repeat(0, 5, 10, i -> {
-                if (Kit.alive(ally)) at[0] = ally.getLocation();
-                Kit.ring(at[0], radius, Material.YELLOW_STAINED_GLASS, 6);
+            boolean shown = !Stealth.is(ally);
+            List<Fx.Model> swords = new ArrayList<>();
+            if (shown) {
+                Fx.ringOn(ally, radius, Material.YELLOW_STAINED_GLASS, 50);
+                Fx.shield(ally, Material.YELLOW_STAINED_GLASS, 50);
+                for (int k = 0; k < 8; k++) swords.add(Fx.model(at[0].clone().add(0, 3.6, 0), 0, 1.4, 62, SWORD));
+            }
+            Kit.repeat(0, 1, 58, i -> { // huit épées tournent au-dessus de l'allié, puis s'abattent sur toute la zone
+                if (i <= 50 && Kit.alive(ally)) at[0] = ally.getLocation();
+                if (swords.isEmpty() || i > 51) return;
+                if (i < 50 && Stealth.is(ally)) { swords.forEach(Fx.Model::remove); swords.clear(); return; }
+                double fall = Math.clamp((i - 43) / 7.0, 0, 1), r = 1.8 + (radius * 0.7 - 1.8) * fall;
+                for (int k = 0; k < swords.size(); k++) {
+                    double a = Math.PI / 4 * k + 0.08 * i;
+                    if (i == 0) swords.get(k).pose(0, 90, 1.4, 1);
+                    swords.get(k).move(at[0].clone().add(Math.cos(a) * r, 3.6 - 2.2 * fall, Math.sin(a) * r));
+                }
             });
             Kit.later(50, () -> { // les épées tombent à la fin de l'invulnérabilité
                 if (!c.isOnline() || !Kit.hasChampion(c)) return;
                 Location center = Kit.alive(ally) ? ally.getLocation() : at[0];
-                Kit.burst(center, Material.GOLD_BLOCK, radius);
+                Kit.burst(center, Material.YELLOW_STAINED_GLASS, radius);
                 for (var e : Kit.enemies(c, center, radius)) Kit.magic(c, e, dmg);
                 center.getWorld().playSound(center, Sound.ENTITY_LIGHTNING_BOLT_IMPACT, 1f, 1.2f);
             });

@@ -1,5 +1,8 @@
 package fr.lolmc.champion.impl.jungle;
 
+import org.bukkit.entity.Display;
+import fr.lolmc.champion.kit.Fx.Part;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.LolPlugin;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
@@ -42,6 +45,20 @@ public final class BelVeth extends BaseChampion {
     private boolean trueForm = false, remoras = false;
     private long formUntil = 0;
     private double formHp = 0, formAs = 0;
+
+    private static final List<Part> TAIL = List.of( // queue de 6,6 blocs, large nageoire au bout
+            new Part(Material.PURPLE_TERRACOTTA, 0, 0, 0.8, 0.9, 0.5, 1.6), new Part(Material.PURPLE_TERRACOTTA, 0, 0, 2.2, 0.75, 0.42, 1.4),
+            new Part(Material.MAGENTA_TERRACOTTA, 0, 0, 3.5, 0.6, 0.36, 1.4), new Part(Material.PURPLE_TERRACOTTA, 0, 0, 4.7, 0.48, 0.3, 1.2),
+            new Part(Material.MAGENTA_CONCRETE, 0, 0.02, 5.9, 2.0, 0.14, 0.9), new Part(Material.PURPLE_STAINED_GLASS, 0, 0, 6.3, 1.4, 0.1, 0.6),
+            new Part(Material.AMETHYST_BLOCK, 0, 0.3, 2.2, 0.16, 0.3, 0.5), new Part(Material.AMETHYST_BLOCK, 0, 0.26, 3.6, 0.14, 0.28, 0.45));
+    private static final List<Part> MANTA = List.of( // forme véritable : raie du Néant, ailes déployées
+            new Part(Material.PURPLE_TERRACOTTA, 0, 0, 0, 1.1, 0.5, 2.0), new Part(Material.MAGENTA_TERRACOTTA, 0, 0.05, 1.2, 0.9, 0.4, 0.6),
+            new Part(Material.PURPLE_CONCRETE, 1.2, 0.1, 0.1, 1.4, 0.16, 1.5), new Part(Material.PURPLE_CONCRETE, -1.2, 0.1, 0.1, 1.4, 0.16, 1.5),
+            new Part(Material.MAGENTA_STAINED_GLASS, 2.3, 0.2, -0.1, 1.0, 0.1, 0.9), new Part(Material.MAGENTA_STAINED_GLASS, -2.3, 0.2, -0.1, 1.0, 0.1, 0.9),
+            new Part(Material.PURPLE_TERRACOTTA, 0, 0, -1.6, 0.35, 0.25, 1.4), new Part(Material.AMETHYST_BLOCK, 0, 0, -2.6, 0.18, 0.15, 0.9),
+            new Part(Material.SEA_LANTERN, 0.32, 0.22, 1.35, 0.14, 0.14, 0.14), new Part(Material.SEA_LANTERN, -0.32, 0.22, 1.35, 0.14, 0.14, 0.14));
+
+    private static double yaw(Vector d) { return Math.toDegrees(Math.atan2(-d.getX(), d.getZ())); }
 
     public BelVeth() {
         super("belveth", "Bel'Veth", ChampionRole.JUNGLE,
@@ -132,6 +149,7 @@ public final class BelVeth extends BaseChampion {
         s.addBonusHP(formHp); s.multiplyAS(1 + formAs);
         Kit.heal(c, c, formHp);
         setLolAttackRange(150 + Kit.at(r, 25, 75, 125));
+        Fx.rise(c, Material.AMETHYST_BLOCK, 12);
         Kit.msg(c, "🌌 Forme véritable !", NamedTextColor.DARK_PURPLE);
     }
     private void endForm() {
@@ -190,14 +208,17 @@ public final class BelVeth extends BaseChampion {
                 double d = dmg + (Kit.isMonster(e) ? 70 : 0);
                 if (first[0] && Math.random() < s.getFinalCritChance()) d *= s.getFinalCritDamage();
                 Kit.phys(c, e, d);
+                Fx.cut(e, Material.MAGENTA_STAINED_GLASS, 1);
                 if (first[0]) { first[0] = false; Kit.onHitEffects(c, e); }
                 return false;
             };
             Location from = c.getLocation(), dest = from.clone().add(dir.clone().multiply(4));
             LolPlugin.getInstance().getAutoAttackManager().resetAttackTimer(c);
             Kit.sound(c, Sound.ENTITY_DOLPHIN_JUMP, 1f, 0.7f);
+            Fx.trail(c, trueForm ? Material.MAGENTA_STAINED_GLASS : Material.PURPLE_STAINED_GLASS, 9);
             // Forme véritable : la ruée franchit les murs
             if (trueForm && Kit.wallAhead(from, dir, 4) && Kit.blinkTo(c, dest)) {
+                Fx.beam(from.clone().add(0, 1, 0), dir, 4, 0.6, Material.MAGENTA_STAINED_GLASS, Material.PURPLE_STAINED_GLASS, 10);
                 for (var e : Kit.inLine(c, from, dir, 4, 1)) hit.test(e);
                 return;
             }
@@ -219,17 +240,25 @@ public final class BelVeth extends BaseChampion {
             double dmg = dmg(s);
             int up = (int) Kit.at(getLevel(), 12, 14, 16, 18, 20);
             Kit.slow(c, 0.95, 10);
+            Location from = c.getLocation(); Vector dir = Kit.facing(c); // le coup part de la position du lancer
+            double yaw = yaw(dir);
+            Vector edge = new Vector(-dir.getZ(), 0, dir.getX());
+            for (int k = -1; k <= 1; k += 2) // annonce : les bords du couloir, jusqu'à l'impact
+                Fx.beam(from.clone().add(edge.clone().multiply(k)).add(0, 0.1, 0), dir, 6.6, 0.24, Material.PURPLE_STAINED_GLASS, null, 10);
+            Fx.Model tail = Fx.model(from.clone().add(0, 0.4, 0), yaw, 1, 18, TAIL);
+            tail.pose(yaw, -80, 1, 1);
+            Kit.later(6, () -> tail.pose(yaw, 0, 1, 4));
             Kit.later(10, () -> {
-                if (!Kit.alive(c)) return;
-                Vector dir = Kit.facing(c);
-                for (var e : Kit.inLine(c, c.getLocation(), dir, 6.6, 1)) {
+                if (!Kit.alive(c)) { tail.remove(); return; }
+                for (var e : Kit.inLine(c, from, dir, 6.6, 1)) {
                     Vector to = Kit.toward(c.getLocation(), e.getLocation());
                     Kit.magic(c, e, dmg);
                     if (Kit.isChampion(e)) ((Q) getAbility(1)).refresh(to);
+                    if (!Kit.alive(e)) continue;
                     Kit.knockup(e, up);
                     Kit.slow(e, 0.30, 40);
                 }
-                Kit.beam(c.getLocation().add(0, 0.3, 0), dir, 6.6, Material.PURPLE_STAINED_GLASS, 8);
+                for (double d = 1.5; d < 6.6; d += 2.2) Fx.scatter(from.clone().add(dir.clone().multiply(d)), 1.1, Material.PURPLE_CONCRETE, 8);
                 Kit.sound(c, Sound.ENTITY_PLAYER_SPLASH_HIGH_SPEED, 1f, 0.7f);
             });
         }
@@ -244,6 +273,7 @@ public final class BelVeth extends BaseChampion {
         private org.bukkit.scheduler.BukkitTask task;
         private long startedAt;
         boolean slashing = false; // les dégâts en cours soignent
+        private List<Display> ring = new ArrayList<>(); // cercle collé à Bel'Veth
         E() {
             super("e_belveth", "Maelström impérial", Material.HEART_OF_THE_SEA, AbilitySlot.E,
                     new double[]{24, 21, 18, 15, 12}, 0, 5, DamageType.PHYSICAL);
@@ -258,7 +288,9 @@ public final class BelVeth extends BaseChampion {
             if (!window.active()) return;
             window.close();
             if (task != null) task.cancel();
+            Fx.clear(ring);
             triggerCooldown(c, getStats());
+            reduceCooldown(c, (System.currentTimeMillis() - startedAt) / 1000.0); // compte depuis le lancer
         }
         @Override public void cast(Player c, ChampionStats s, Player t) {
             deferCooldown();
@@ -268,10 +300,10 @@ public final class BelVeth extends BaseChampion {
             }
             startedAt = System.currentTimeMillis();
             window.open(40, null); // marge : la canalisation la ferme à 1,5 s
+            ring = Fx.ringOn(c, 5, Material.PURPLE_STAINED_GLASS, 30);
             int total = slashes(s);
             int[] n = {0};
             task = Kit.channel(c, 30, 1, true, i -> {
-                if (i % 10 == 0) Kit.ring(c.getLocation(), 5, Material.PURPLE_STAINED_GLASS, 12);
                 while (n[0] < total * (i + 1) / 30) slash(c, s, n[0]++);
             }, done -> stop(c));
         }
@@ -286,7 +318,10 @@ public final class BelVeth extends BaseChampion {
                 Kit.phys(c, low, d);
                 if (i % 6 == 0) Kit.onHitEffects(c, low); // effets à l'impact affaiblis : un coup sur six
             } finally { slashing = false; }
-            Kit.impact(low, Material.MAGENTA_STAINED_GLASS);
+            Location center = c.getLocation().add(0, 0.8 + 0.25 * (i % 3), 0);
+            Fx.slash(center, Kit.toward(center, low.getLocation()), Math.max(1.5, Kit.flatDistance(center, low.getLocation()) + 0.4), 70,
+                    i % 2 == 0 ? Material.MAGENTA_STAINED_GLASS : Material.PURPLE_STAINED_GLASS);
+            Fx.cut(low, Material.MAGENTA_CONCRETE, 1);
             Kit.sound(c, Sound.ENTITY_PLAYER_ATTACK_SWEEP, 0.6f, 1.5f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -314,19 +349,34 @@ public final class BelVeth extends BaseChampion {
             corals.remove(coral);
             coral.display().remove();
             double dmg = dmg(s);
-            Kit.dash(c, coral.at(), 12, () -> Kit.channel(c, 20, 4, true, i -> {
-                Kit.ring(c.getLocation(), 5, Material.MAGENTA_STAINED_GLASS, 5);
-                for (var e : Kit.enemies(c, c.getLocation(), 5)) Kit.slow(e, 0.25 + 0.71 * i / 4.0, 6);
-            }, done -> {
-                if (!done) return;
-                for (var e : Kit.enemies(c, c.getLocation(), 5)) {
-                    double d = dmg + 0.20 * Kit.missingHp(e);
-                    Kit.pure(c, e, Kit.isMonster(e) ? Math.min(1500, d) : d);
-                }
-                Kit.burst(c.getLocation(), Material.PURPLE_CONCRETE, 4);
-                Kit.sound(c, Sound.ENTITY_WARDEN_SONIC_BOOM, 1f, 0.7f);
-                startForm(c, coral.enhanced());
-            }));
+            int began = org.bukkit.Bukkit.getCurrentTick();
+            Fx.trail(c, Material.PURPLE_STAINED_GLASS, 10);
+            Kit.sound(c, Sound.ENTITY_WARDEN_SONIC_CHARGE, 1f, 1.3f);
+            Kit.dash(c, coral.at(), 12, () -> {
+                int left = Math.max(6, 20 - (org.bukkit.Bukkit.getCurrentTick() - began)); // 1 s en tout, ruée comprise
+                Location at = c.getLocation();
+                Kit.ring(at, 5, Material.MAGENTA_STAINED_GLASS, left);
+                Fx.disc(at, 5, Material.PURPLE_STAINED_GLASS, left);
+                Fx.Model manta = Fx.model(at.clone().subtract(0, 2, 0), at.getYaw(), 0.5, left + 14, MANTA); // elle surgit du corail
+                Kit.repeat(1, 1, left, i -> {
+                    manta.move(at.clone().add(0, -2 + 5.0 * (i + 1) / left, 0));
+                    if (i == 0) manta.pose(at.getYaw(), -35, 1.3, left);
+                });
+                Kit.channel(c, left, 4, true, i -> {
+                    for (var e : Kit.enemies(c, c.getLocation(), 5)) Kit.slow(e, 0.25 + 0.71 * Math.min(1, (20 - left + 4 * i) / 16.0), 6);
+                }, done -> {
+                    if (!done) { manta.remove(); return; }
+                    for (var e : Kit.enemies(c, c.getLocation(), 5)) {
+                        double d = dmg + 0.20 * Kit.missingHp(e);
+                        Kit.pure(c, e, Kit.isMonster(e) ? Math.min(1500, d) : d);
+                    }
+                    manta.pose(at.getYaw(), 0, 2.2, 5);
+                    Kit.later(7, () -> manta.pose(at.getYaw(), 0, 0, 5));
+                    Fx.explode(c.getLocation(), 5, Material.PURPLE_STAINED_GLASS, Material.CRYING_OBSIDIAN);
+                    Kit.sound(c, Sound.ENTITY_WARDEN_SONIC_BOOM, 1f, 0.7f);
+                    startForm(c, coral.enhanced());
+                });
+            });
         }
         @Override public String getDynamicDescription(ChampionStats s) {
             return String.format("Passif : les attaques répétées infligent des dégâts bruts croissants. Actif : dévore un corail laissé par un champion ou un monstre épique, %.0f + 20%% des PV manquants en dégâts bruts, puis Forme véritable (PV, portée, vitesse d'attaque, ruée à travers les murs).", dmg(s));

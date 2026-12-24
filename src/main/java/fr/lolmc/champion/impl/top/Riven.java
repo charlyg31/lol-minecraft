@@ -4,11 +4,13 @@ import fr.lolmc.LolPlugin;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
 import fr.lolmc.champion.kit.Recast;
 import fr.lolmc.stats.ChampionStats;
 import fr.lolmc.stats.ResourceSystem;
 import net.kyori.adventure.text.format.NamedTextColor;
+import fr.lolmc.champion.kit.Stealth;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
@@ -17,6 +19,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.util.Vector;
 
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
@@ -49,6 +52,15 @@ public final class Riven extends BaseChampion {
         chargesUntil = System.currentTimeMillis() + 6000;
     }
 
+    /** Épée runique géante, pointe en haut. */
+    private static List<Fx.Part> blade() {
+        Material g = Material.LIME_STAINED_GLASS, m = Material.GREEN_CONCRETE, i = Material.LIGHT_GRAY_CONCRETE;
+        return List.of(new Fx.Part(Material.BROWN_CONCRETE, 0, 0.3, 0, 0.14, 0.6, 0.14), new Fx.Part(m, 0, 0.65, 0, 0.9, 0.14, 0.2),
+                new Fx.Part(i, 0.12, 1.2, 0, 0.5, 0.95, 0.12), new Fx.Part(g, -0.18, 1.2, 0, 0.12, 0.95, 0.16),
+                new Fx.Part(i, 0.1, 2.0, 0, 0.44, 0.6, 0.12), new Fx.Part(g, -0.15, 2.0, 0, 0.12, 0.6, 0.16),
+                new Fx.Part(g, 0, 2.55, 0, 0.34, 0.45, 0.14), new Fx.Part(g, 0.04, 2.9, 0, 0.16, 0.25, 0.12));
+    }
+
     class AA extends BasicAttackAbility {
         AA() { super("riven", Material.NETHERITE_SWORD, 2.55, DamageType.PHYSICAL); }
         @Override protected void onHit(Player c, ChampionStats s, LivingEntity t, double dmg) {
@@ -57,7 +69,7 @@ public final class Riven extends BaseChampion {
             chargesUntil = System.currentTimeMillis() + 6000;
             // dmg contient déjà le critique : le bonus en profite aussi
             Kit.phys(c, t, Kit.byLevel(c, 0.30, 0.45) * dmg + (Kit.isMonster(t) ? 50 : 0));
-            Kit.impact(t, Material.LIME_STAINED_GLASS);
+            Fx.cut(t, Material.LIME_STAINED_GLASS, 2);
         }
     }
 
@@ -86,10 +98,15 @@ public final class Riven extends BaseChampion {
                     Kit.phys(c, e, dmg);
                     if (third) Kit.knockback(e, c.getLocation(), 0.75, 1.5);
                 }
-                Kit.burst(at, Material.LIME_STAINED_GLASS, radius);
+                Fx.slash(at.clone().add(0, 1, 0), dir, radius, 330, Material.LIME_STAINED_GLASS);
+                if (third) { // frappe au sol
+                    Fx.wave(at, radius, Material.LIME_STAINED_GLASS, 9);
+                    for (int a = -40; a <= 40; a += 40) Fx.crack(at, dir.clone().rotateAroundY(Math.toRadians(a)), radius, Material.LIME_CONCRETE, 8);
+                }
                 Kit.sound(c, Sound.ENTITY_PLAYER_ATTACK_SWEEP, 1f, third ? 0.7f : 1.1f);
                 LolPlugin.getInstance().getAutoAttackManager().resetAttackTimer(c);
             };
+            Fx.trail(c, Material.LIME_STAINED_GLASS, 6);
             // Le troisième bond passe par-dessus les murs
             Location over = c.getLocation().add(dir.clone().multiply(2.25));
             if (third && Kit.wallAhead(c.getLocation(), dir, 2.25) && Kit.blinkTo(c, over)) { slash.run(); return; }
@@ -109,7 +126,7 @@ public final class Riven extends BaseChampion {
         @Override public void cast(Player c, ChampionStats s, Player t) {
             double r = exile() ? 3.6 : 3.0, dmg = dmg(s);
             for (var e : Kit.enemies(c, c.getLocation(), r)) { Kit.phys(c, e, dmg); Kit.stun(e, 15); }
-            Kit.burst(c.getLocation(), Material.LIME_STAINED_GLASS, r);
+            Fx.explode(c.getLocation(), r, Material.LIME_STAINED_GLASS, Material.GREEN_STAINED_GLASS);
             Kit.sound(c, Sound.ENTITY_EVOKER_CAST_SPELL, 1f, 1.5f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -125,6 +142,8 @@ public final class Riven extends BaseChampion {
         private double shield(ChampionStats s) { return Kit.at(getLevel(), 70, 95, 120, 145, 170) + 1.10 * s.getBonusAD(); }
         @Override public void cast(Player c, ChampionStats s, Player t) {
             Kit.shield(c, c, shield(s), 30);
+            Fx.shield(c, Material.LIME_STAINED_GLASS, 30);
+            Fx.trail(c, Material.LIME_STAINED_GLASS, 5);
             Kit.dashForward(c, 2.5, 12, null);
             Kit.sound(c, Sound.ITEM_ARMOR_EQUIP_IRON, 1f, 1.2f);
         }
@@ -160,24 +179,49 @@ public final class Riven extends BaseChampion {
             double ad = 0.20 * s.getFinalAD();
             recast.open(310, () -> startCooldown(c, s));
             Kit.sound(c, Sound.BLOCK_BEACON_ACTIVATE, 1f, 1.4f);
+            // La lame se reforge au-dessus d'elle en 0,5 s, puis des éclats runiques l'entourent
+            Fx.Model sword = Fx.model(c.getLocation().add(0, 2.2, 0), c.getLocation().getYaw(), 0.2, 26, blade());
+            Kit.repeat(1, 1, 24, i -> {
+                if (!Kit.alive(c)) { sword.remove(); return; }
+                sword.move(c.getLocation().add(0, 2.2, 0));
+                if (i == 0) sword.pose(c.getLocation().getYaw(), 0, 1, 9);
+                if (i == 10) sword.pose(c.getLocation().getYaw() + 180, 0, 1, 8);
+            });
+            Fx.rise(c, Material.LIME_STAINED_GLASS, 10);
             Kit.later(10, () -> {
                 if (!Kit.alive(c)) return;
                 exileUntil = System.currentTimeMillis() + 15_000;
                 Kit.buff(300, () -> { s.addBonusAD(ad); autoAttackRange += 0.75; },
                         () -> { s.addBonusAD(-ad); autoAttackRange -= 0.75; });
+                Kit.repeat(0, 20, 15, i -> {
+                    if (Kit.alive(c) && exile() && !Stealth.is(c)) Fx.orbit(c, Material.LIME_STAINED_GLASS_PANE, 4, 0.9, 20);
+                });
                 Kit.msg(c, "⚔ Lame reforgée ! Relance pour la Vague de vent", NamedTextColor.GREEN);
             });
         }
         private void windSlash(Player c, double min) {
             Set<UUID> hit = new HashSet<>();
-            for (int a = -9; a <= 9; a += 9)
-                Kit.shotFrom(c, c.getEyeLocation(), Kit.facing(c).rotateAroundY(Math.toRadians(a)), 11, 1.0, 16, true,
-                        Material.LIME_STAINED_GLASS_PANE, e -> !hit.contains(e.getUniqueId()), e -> {
+            Fx.slash(c, 2.2, 150, Material.LIME_STAINED_GLASS);
+            for (int a = -9; a <= 9; a += 9) {
+                Vector dir = Kit.facing(c).rotateAroundY(Math.toRadians(a));
+                Fx.Model gust = gust(c.getEyeLocation().subtract(0, 0.5, 0), dir);
+                Kit.shotFrom(c, c.getEyeLocation(), dir, 11, 1.0, 16, true, null, e -> !hit.contains(e.getUniqueId()), e -> {
                     hit.add(e.getUniqueId());
                     // Maximum (x3) quand il manque 75 % des PV
                     Kit.phys(c, e, min * (1 + Math.min(2, 2.667 * (1 - Kit.hpRatio(e)))));
-                }, null);
+                    Fx.cut(e, Material.LIME_STAINED_GLASS, 2);
+                }, (all, at) -> gust.remove());
+            }
             Kit.sound(c, Sound.ENTITY_BREEZE_SHOOT, 1f, 0.7f);
+        }
+        /** Croissant de vent large de 2 blocs, qui avance avec le tir (16 blocs/s). */
+        private Fx.Model gust(Location from, Vector dir) {
+            Material g = Material.LIME_STAINED_GLASS;
+            Fx.Model m = Fx.model(from, from.clone().setDirection(dir).getYaw(), 1, 16, List.of(new Fx.Part(g, 0, 0, 0.3, 0.7, 0.9, 0.35),
+                    new Fx.Part(g, 0.55, 0, 0.05, 0.5, 0.7, 0.35), new Fx.Part(g, -0.55, 0, 0.05, 0.5, 0.7, 0.35),
+                    new Fx.Part(g, 0.9, 0, -0.3, 0.3, 0.45, 0.4), new Fx.Part(g, -0.9, 0, -0.3, 0.3, 0.45, 0.4)));
+            Kit.repeat(0, 1, 14, i -> m.move(from.clone().add(dir.clone().multiply(0.8 * (i + 1)))));
+            return m;
         }
         @Override public String getDynamicDescription(ChampionStats s) {
             return String.format("15 s : +20%% d'AD et plus de portée. Relance, Vague de vent : cône de %.0f à %.0f dégâts physiques selon les PV manquants.",

@@ -1,5 +1,8 @@
 package fr.lolmc.champion.impl.top;
 
+import org.bukkit.entity.Display;
+import java.util.List;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.LolPlugin;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
@@ -13,7 +16,6 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
-import org.bukkit.entity.BlockDisplay;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitTask;
@@ -27,6 +29,19 @@ public final class DrMundo extends BaseChampion {
     private double passiveAD = 0;           // AD du passif de Contusion déjà appliqué
     private double doseHP = 0;              // PV de base donnés par Dosage maximal
     private BukkitTask doseRegen;
+
+    private static final List<Fx.Part> SAW = List.of( // scie de boucher couverte de poison
+            new Fx.Part(Material.IRON_BLOCK, 0, 0, 0.25, 0.08, 0.55, 1.1), new Fx.Part(Material.LIME_CONCRETE, 0, 0.16, 0.35, 0.1, 0.14, 0.7),
+            new Fx.Part(Material.LIGHT_GRAY_CONCRETE, 0, -0.33, 0, 0.07, 0.16, 0.16, 0.78), new Fx.Part(Material.LIGHT_GRAY_CONCRETE, 0, -0.33, 0.3, 0.07, 0.16, 0.16, 0.78),
+            new Fx.Part(Material.LIGHT_GRAY_CONCRETE, 0, -0.33, 0.6, 0.07, 0.16, 0.16, 0.78), new Fx.Part(Material.BROWN_TERRACOTTA, 0, 0.05, -0.55, 0.14, 0.24, 0.5));
+    private static final List<Fx.Part> CANISTER = List.of(
+            new Fx.Part(Material.LIME_CONCRETE, 0, 0.4, 0, 0.42, 0.55, 0.42), new Fx.Part(Material.IRON_BLOCK, 0, 0.08, 0, 0.52, 0.16, 0.52),
+            new Fx.Part(Material.IRON_BLOCK, 0, 0.72, 0, 0.52, 0.14, 0.52), new Fx.Part(Material.PURPLE_CONCRETE, 0, 0.86, 0, 0.22, 0.16, 0.22));
+    private static final List<Fx.Part> SYRINGE = List.of( // seringue géante, aiguille vers le bas
+            new Fx.Part(Material.IRON_BLOCK, 0, 0.45, 0, 0.08, 0.9, 0.08), new Fx.Part(Material.LIGHT_GRAY_CONCRETE, 0, 0.95, 0, 0.3, 0.16, 0.3),
+            new Fx.Part(Material.LIME_CONCRETE, 0, 1.5, 0, 0.36, 0.95, 0.36), new Fx.Part(Material.WHITE_STAINED_GLASS, 0, 1.75, 0, 0.56, 1.5, 0.56),
+            new Fx.Part(Material.IRON_BLOCK, 0, 2.5, 0, 0.95, 0.1, 0.3), new Fx.Part(Material.IRON_BLOCK, 0, 2.75, 0, 0.14, 0.6, 0.14),
+            new Fx.Part(Material.PURPLE_CONCRETE, 0, 3.05, 0, 0.55, 0.12, 0.55));
 
     public DrMundo() {
         super("drmundo", "Dr. Mundo", ChampionRole.TOP,
@@ -68,20 +83,26 @@ public final class DrMundo extends BaseChampion {
         Kit.sound(c, Sound.ITEM_SHIELD_BLOCK, 1f, 0.7f);
         Vector dir = lastHitFrom != null && lastHitFrom.getWorld().equals(c.getWorld())
                 ? Kit.toward(c.getLocation(), lastHitFrom) : Kit.facing(c);
+        Fx.shield(c, Material.LIME_STAINED_GLASS, 12);
         dropCanister(c, dir);
     }
 
     private void dropCanister(Player c, Vector dir) {
         Location at = c.getLocation();
         for (double d = 0; d < 5.25 && Kit.free(at.clone().add(dir)); d++) at.add(dir);
-        BlockDisplay can = Kit.display(at, Material.MAGENTA_GLAZED_TERRACOTTA, 0.5f, 0.7f);
+        Location start = c.getLocation();
+        Fx.Model can = Fx.model(start, 0, 1, 150, CANISTER);
+        Vector way = at.toVector().subtract(start.toVector());
+        Kit.repeat(0, 1, 5, i -> can.move(start.clone().add(way.clone().multiply((i + 1) / 5.0)).add(0, 1.2 * Math.sin(Math.PI * (i + 1) / 5), 0)));
         boolean[] gone = {false};
         Kit.repeat(5, 5, 28, i -> {
             if (gone[0]) return;
+            if (i % 4 == 0) Kit.ring(at, 1.4, Material.LIME_STAINED_GLASS, 21);
             if (Kit.alive(c) && c.getWorld().equals(at.getWorld()) && c.getLocation().distance(at) < 1.6) {
                 gone[0] = true;
                 Kit.heal(c, c, getHPSystem().getMaxHP() * 0.04);
                 passiveReadyAt -= 15_000;
+                Fx.rise(c, Material.LIME_CONCRETE, 8);
                 Kit.msg(c, "💊 Capsule ramassée", NamedTextColor.GREEN);
             } else if (!c.isOnline() || !Kit.enemyChampions(c, at, 1.4).isEmpty()) gone[0] = true; // écrasée
             if (gone[0] || i == 27) can.remove();
@@ -96,6 +117,7 @@ public final class DrMundo extends BaseChampion {
     @Override public void onDeath(Player c, Player killer) {
         passiveReadyAt = 0;
         if (doseRegen != null) { doseRegen.cancel(); doseRegen = null; }
+        ((E) getAbility(3)).endRange();
     }
 
     class AA extends BasicAttackAbility {
@@ -114,13 +136,23 @@ public final class DrMundo extends BaseChampion {
         @Override public void cast(Player c, ChampionStats s, Player t) {
             double pct = pct(), min = min(), cost = cost(), cap = Kit.at(getLevel(), 250, 325, 400, 475, 550);
             payHP(cost);
-            Kit.shot(c, 10.5, 0.6, 20, false, Material.IRON_AXE, e -> {
+            Location eye = c.getEyeLocation();
+            Fx.Model saw = Fx.model(eye, eye.getYaw(), 1.1, 14, SAW);
+            Vector v = eye.getDirection();
+            Kit.repeat(0, 1, 13, i -> { // la scie tournoie jusqu'à sa cible
+                if (!saw.alive()) return;
+                saw.move(eye.clone().add(v.clone().multiply(i + 1)));
+                saw.pose(eye.getYaw(), eye.getPitch() + 65 * (i + 1), 1.1, 1);
+            });
+            Kit.shot(c, 10.5, 0.6, 20, false, null, e -> {
                 double dmg = Math.max(min, pct * Kit.hp(e));
                 boolean monster = Kit.isMonster(e);
                 Kit.magic(c, e, monster ? Math.min(cap, dmg) : dmg);
                 Kit.slow(e, 0.40, 40);
+                Fx.cut(e, Material.LIME_STAINED_GLASS, 2);
+                Fx.scatter(e.getLocation().add(0, 0.8, 0), 1.1, Material.PURPLE_CONCRETE, 6);
                 Kit.heal(c, c, Kit.isChampion(e) || monster ? cost : cost * 0.5);
-            }, null);
+            }, (hit, at) -> saw.remove());
             Kit.sound(c, Sound.ENTITY_PLAYER_ATTACK_SWEEP, 1f, 0.6f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -134,6 +166,7 @@ public final class DrMundo extends BaseChampion {
         private long startedAt;
         private double grey;
         private BukkitTask task;
+        private List<Display> field = new java.util.ArrayList<>(); // cercle électrique collé à Mundo
         W() {
             super("w_drmundo", "Défibrillateur", Material.LIGHTNING_ROD, AbilitySlot.W,
                     new double[]{17, 16.5, 16, 15.5, 15}, 0, 3.25, DamageType.MAGICAL);
@@ -154,11 +187,17 @@ public final class DrMundo extends BaseChampion {
             active = true; grey = 0; startedAt = System.currentTimeMillis();
             deferCooldown();
             double tick = Kit.at(getLevel(), 5, 8.75, 12.5, 16.25, 20);
+            field = Fx.ringOn(c, 3.25, Material.LIGHT_BLUE_STAINED_GLASS, 61);
+            Fx.icon(c, Material.LIGHTNING_ROD, 12);
             task = Kit.repeat(5, 5, 12, i -> {
                 if (!active) return;
                 if (Kit.alive(c)) {
-                    if (i % 2 == 0) Kit.ring(c.getLocation(), 3.25, Material.LIGHT_BLUE_STAINED_GLASS, 12);
-                    for (LivingEntity e : Kit.enemies(c, c.getLocation(), 3.25)) Kit.magic(c, e, tick);
+                    if (i % 2 == 0) Fx.orbit(c, Material.LIGHTNING_ROD, 4, 1.1, 10);
+                    int arcs = 0;
+                    for (LivingEntity e : Kit.enemies(c, c.getLocation(), 3.25)) {
+                        if (arcs++ < 5) Fx.link(c, e, Material.LIGHT_BLUE_STAINED_GLASS, 0.09, 3); // décharge
+                        Kit.magic(c, e, tick);
+                    }
                 }
                 if (i == 11 || !Kit.alive(c)) { detonate(c); triggerCooldown(c, s); }
             });
@@ -168,6 +207,7 @@ public final class DrMundo extends BaseChampion {
             if (!active) return;
             active = false;
             if (task != null) { task.cancel(); task = null; }
+            Fx.clear(field);
             if (!Kit.alive(c)) return;
             boolean big = false;
             double dmg = burst();
@@ -177,7 +217,8 @@ public final class DrMundo extends BaseChampion {
             }
             Kit.heal(c, c, grey * (big ? 1 : 0.5));
             grey = 0;
-            Kit.burst(c.getLocation(), Material.LIGHT_BLUE_STAINED_GLASS, 3.25);
+            Fx.explode(c.getLocation(), 3.25, Material.LIGHT_BLUE_STAINED_GLASS, Material.YELLOW_STAINED_GLASS);
+            for (int i = 0; i < 6; i++) Fx.crack(c.getLocation(), new Vector(Math.cos(i * Math.PI / 3), 0, Math.sin(i * Math.PI / 3)), 3.1, Material.YELLOW_STAINED_GLASS, 3);
             Kit.sound(c, Sound.ENTITY_LIGHTNING_BOLT_IMPACT, 0.8f, 1.4f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -188,6 +229,7 @@ public final class DrMundo extends BaseChampion {
 
     class E extends BaseAbility {
         private BukkitTask rangeTask;
+        private List<Display> ready = new java.util.ArrayList<>(); // massue au-dessus de la tête tant que le coup est armé
         E() {
             super("e_drmundo", "Contusion", Material.BONE, AbilitySlot.E,
                     new double[]{9, 8.25, 7.5, 6.75, 6}, 0, 0, DamageType.PHYSICAL);
@@ -196,6 +238,7 @@ public final class DrMundo extends BaseChampion {
         private void endRange() {
             if (rangeTask == null) return;
             rangeTask.cancel(); rangeTask = null;
+            Fx.clear(ready);
             setAutoAttackRange(getAutoAttackRange() - 0.5);
         }
         @Override public void cast(Player c, ChampionStats s, Player t) {
@@ -204,11 +247,14 @@ public final class DrMundo extends BaseChampion {
             endRange();
             setAutoAttackRange(getAutoAttackRange() + 0.5);
             rangeTask = Kit.later(80, this::endRange);
+            ready = Fx.itemOn(c, Material.BONE, 2.6, 0.9, 80);
+            Fx.rise(c, Material.PURPLE_STAINED_GLASS, 6);
             EmpoweredAttack.arm(c, 4000, (a, target, normal) -> {
                 endRange();
                 double dmg = min * (1 + 0.4 * (1 - Kit.hpRatio(a)));
                 Kit.phys(a, target, Kit.isChampion(target) ? dmg : dmg * 1.4);
-                Kit.impact(target, Material.PURPLE_STAINED_GLASS);
+                Fx.slash(a, 2.6, 130, Material.PURPLE_STAINED_GLASS);
+                Fx.scatter(target.getLocation().add(0, 0.8, 0), 1.3, Material.BONE_BLOCK, 8);
                 Kit.sound(a, Sound.ENTITY_PLAYER_ATTACK_KNOCKBACK, 1f, 0.6f);
                 // Cible achevée par l'attaque : elle est projetée et blesse ceux qu'elle traverse
                 Location from = target.getLocation().add(0, 1, 0);
@@ -230,6 +276,19 @@ public final class DrMundo extends BaseChampion {
     }
 
     class R extends BaseAbility {
+        /** La seringue géante s'abat sur Mundo, se vide, puis disparaît. */
+        private void inject(Player c) {
+            Fx.Model needle = Fx.model(c.getLocation().add(0, 4.5, 0), 0, 1.1, 26, SYRINGE);
+            Kit.repeat(0, 1, 24, i -> {
+                if (!Kit.alive(c)) { needle.remove(); return; }
+                needle.move(c.getLocation().add(0, i < 6 ? 4.5 - 0.5 * i : 1.5, 0));
+                if (i == 6) {
+                    Fx.explode(c.getLocation(), 2, Material.LIME_STAINED_GLASS, Material.PURPLE_CONCRETE);
+                    Kit.sound(c, Sound.ENTITY_WITCH_DRINK, 1f, 0.5f);
+                }
+                if (i == 18) needle.pose(0, 0, 0.05, 5);
+            });
+        }
         R() {
             super("r_drmundo", "Dosage maximal", Material.SPLASH_POTION, AbilitySlot.R,
                     new double[]{120, 120, 120}, 0, 0, DamageType.MAGICAL);
@@ -246,8 +305,9 @@ public final class DrMundo extends BaseChampion {
             doseRegen = Kit.repeat(10, 10, 20, i -> {
                 if (!Kit.alive(c)) return;
                 Kit.heal(c, c, regen * getHPSystem().getMaxHP());
-                if (i % 2 == 0) Kit.ring(c.getLocation(), 1, Material.LIME_STAINED_GLASS, 12);
+                if (i % 2 == 0) Fx.rise(c, i % 4 == 0 ? Material.LIME_STAINED_GLASS : Material.PURPLE_STAINED_GLASS, 6);
             });
+            inject(c);
             Kit.sound(c, Sound.ENTITY_RAVAGER_ROAR, 1f, 0.8f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {

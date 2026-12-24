@@ -1,5 +1,9 @@
 package fr.lolmc.champion.impl.support;
 
+import org.bukkit.scheduler.BukkitRunnable;
+import fr.lolmc.util.TargetingUtil;
+import fr.lolmc.LolPlugin;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
@@ -11,7 +15,6 @@ import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
-import org.bukkit.entity.BlockDisplay;
 import org.bukkit.entity.Creeper;
 import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.util.Vector;
@@ -36,6 +39,37 @@ public final class Zyra extends BaseChampion {
     private final Stacks lashes = new Stacks(2, 2000);
     private long nextSeedAt = 0;
 
+    private static final List<Fx.Part> BUD = List.of(
+            new Fx.Part(Material.MOSS_BLOCK, 0, 0.12, 0, 0.42, 0.24, 0.42), new Fx.Part(Material.RED_CONCRETE, 0, 0.38, 0, 0.22, 0.34, 0.22, 0.3),
+            new Fx.Part(Material.AZALEA_LEAVES, 0, 0.05, 0, 0.9, 0.06, 0.26), new Fx.Part(Material.AZALEA_LEAVES, 0, 0.05, 0, 0.26, 0.06, 0.9));
+    /** Crache-épines : fleur rouge gueule ouverte sur une tige. */
+    private static final List<Fx.Part> SPITTER = List.of(
+            new Fx.Part(Material.GREEN_CONCRETE, 0, 0.5, 0, 0.16, 1.0, 0.16), new Fx.Part(Material.RED_CONCRETE, 0, 1.3, 0.1, 0.55, 0.22, 0.75, -0.35),
+            new Fx.Part(Material.RED_CONCRETE, 0, 0.98, 0.12, 0.5, 0.18, 0.65, 0.35), new Fx.Part(Material.YELLOW_CONCRETE, 0, 1.13, 0.1, 0.24, 0.16, 0.4),
+            new Fx.Part(Material.AZALEA_LEAVES, 0, 0.12, 0, 1.1, 0.08, 0.3), new Fx.Part(Material.AZALEA_LEAVES, 0, 0.12, 0, 0.3, 0.08, 1.1));
+    /** Fouet-liane : longue liane épineuse recourbée. */
+    private static final List<Fx.Part> LASHER = List.of(
+            new Fx.Part(Material.GREEN_CONCRETE, 0, 0.6, 0, 0.26, 1.25, 0.26, -0.15), new Fx.Part(Material.GREEN_CONCRETE, 0, 1.5, 0.1, 0.2, 0.9, 0.2, 0.6),
+            new Fx.Part(Material.LIME_CONCRETE, 0, 1.8, 0.7, 0.15, 0.15, 0.9, 0.2), new Fx.Part(Material.RED_CONCRETE, 0, 1.65, 1.2, 0.22, 0.22, 0.3, 0.4),
+            new Fx.Part(Material.AZALEA_LEAVES, 0, 0.12, 0, 1.2, 0.1, 0.4), new Fx.Part(Material.AZALEA_LEAVES, 0, 0.12, 0, 0.4, 0.1, 1.2));
+    /** Tentacule de ronces de l'ultime, recourbé vers l'avant. */
+    private static final List<Fx.Part> TENDRIL = List.of(
+            new Fx.Part(Material.DARK_OAK_WOOD, 0, 0.6, 0.05, 0.42, 1.35, 0.42, 0.1), new Fx.Part(Material.DARK_OAK_WOOD, 0, 1.7, 0.3, 0.34, 1.2, 0.34, 0.35),
+            new Fx.Part(Material.GREEN_CONCRETE, 0, 2.55, 0.85, 0.26, 1.05, 0.26, 0.85), new Fx.Part(Material.GREEN_CONCRETE, 0, 2.85, 1.5, 0.18, 0.7, 0.18, 1.5),
+            new Fx.Part(Material.RED_CONCRETE, 0, 2.75, 1.95, 0.24, 0.24, 0.4, 0.4));
+
+    /** Habille la plante d'un modèle qui se tourne vers sa cible et disparaît avec elle. */
+    private static void dress(Summon pet, List<Fx.Part> parts, double scale) {
+        pet.mob().setInvisible(true);
+        Location at = pet.location();
+        Fx.Model m = Fx.model(at, at.getYaw(), 0.15, 400, parts);
+        Fx.scatter(at, 1, Material.AZALEA_LEAVES, 6);
+        new BukkitRunnable() { @Override public void run() {
+            if (!pet.alive()) { m.remove(); cancel(); return; }
+            m.pose(pet.location().getYaw(), 0, scale, 4);
+        }}.runTaskTimer(LolPlugin.getInstance(), 1L, 4L);
+    }
+
     private record Claim(Plant plant, long until) {}
 
     /** Graine au sol : un sort la change en plante, un champion ennemi qui marche dessus la détruit. */
@@ -43,18 +77,19 @@ public final class Zyra extends BaseChampion {
         final Location at;
         final boolean fromW;
         final long steppableAt;
-        private final BlockDisplay display;
+        private final Fx.Model model;
         private final BukkitTask expiry;
         Seed(Location at, boolean fromW) {
             this.at = at.clone(); this.fromW = fromW;
             steppableAt = System.currentTimeMillis() + (fromW ? 1500 : 1000);
-            display = Kit.display(at, Material.FLOWERING_AZALEA, 0.5f, 0.5f);
+            model = Fx.model(at, 0, 0.2, 1210, BUD);
+            Kit.later(1, () -> model.pose(45, 0, 1, 6));
             expiry = Kit.later(fromW ? 1200 : 600, this::remove);
             seeds.add(this);
             while (seeds.size() > 8) // 8 au plus ; celles de Croissance incontrôlée passent en priorité
                 seeds.stream().filter(x -> !x.fromW).findFirst().orElse(seeds.getFirst()).remove();
         }
-        void remove() { seeds.remove(this); expiry.cancel(); display.remove(); }
+        void remove() { seeds.remove(this); expiry.cancel(); model.remove(); }
     }
 
     /** Plante vivante 8 s, immobile, qui attaque seule. */
@@ -69,6 +104,7 @@ public final class Zyra extends BaseChampion {
                     .onHit((p, t) -> strike(c, t, dmg, lasher));
             if (!lasher) s.ranged(Material.SWEET_BERRIES);
             pet = s.spawn();
+            dress(pet, lasher ? LASHER : SPITTER, 1.1);
             plants.removeIf(x -> !x.pet.alive());
             plants.add(this);
         }
@@ -78,7 +114,10 @@ public final class Zyra extends BaseChampion {
             boolean second = first != null && first.plant() != this && first.until() > now && first.plant().pet.alive();
             if (!second) { claims.values().removeIf(x -> x.until() <= now); claims.put(t.getUniqueId(), new Claim(this, now + 2500)); }
             Kit.magic(c, t, dmg * mult * (second ? 0.5 : 1));
-            if (lasher) Kit.slow(t, 0.30 * lashes.add(t), 40);
+            if (!lasher) return;
+            Kit.slow(t, 0.30 * lashes.add(t), 40);
+            Vector v = t.getLocation().add(0, 1, 0).toVector().subtract(pet.location().add(0, 1.6, 0).toVector());
+            if (v.lengthSquared() > 0.1) Fx.thrust(pet.location().add(0, 1.6, 0), v, v.length(), 0.3, Material.LIME_CONCRETE);
         }
     }
 
@@ -158,10 +197,16 @@ public final class Zyra extends BaseChampion {
             Location at = Kit.ground(c, 8);
             Vector dir = Kit.toward(c.getLocation(), at), side = new Vector(-dir.getZ(), 0, dir.getX());
             Location left = at.clone().subtract(side.clone().multiply(4)); // bande en travers du tir
-            Kit.beam(left.clone().add(0, 0.2, 0), side, 8, Material.GREEN_STAINED_GLASS, 12);
+            float yaw = left.clone().setDirection(side).getYaw();
+            Fx.model(left, yaw, 1, 12, List.of( // bande annoncée : dimensions exactes des épines
+                    new Fx.Part(Material.GREEN_STAINED_GLASS, 0, 0.06, 4, 2, 0.03, 8),
+                    new Fx.Part(Material.LIME_CONCRETE, 1, 0.08, 4, 0.1, 0.06, 8), new Fx.Part(Material.LIME_CONCRETE, -1, 0.08, 4, 0.1, 0.06, 8)));
             Kit.later(12, () -> {
                 if (!c.isOnline() || !Kit.hasChampion(c)) return;
-                Kit.beam(left.clone().add(0, 0.8, 0), side, 8, Material.CACTUS, 6);
+                for (int k = 0; k < 5; k++) {
+                    Location spot = left.clone().add(side.clone().multiply(0.8 + 1.6 * k));
+                    Fx.spikes(spot, 0.95, 5, k % 2 == 0 ? Material.GREEN_CONCRETE : Material.LIME_CONCRETE, 8);
+                }
                 at.getWorld().playSound(at, Sound.BLOCK_SWEET_BERRY_BUSH_BREAK, 1f, 0.6f);
                 for (var e : Kit.inLine(c, left, side, 8, 1.0)) Kit.magic(c, e, dmg);
                 for (Seed seed : new ArrayList<>(seeds)) if (inBand(seed.at, left, side, 8, 1.5)) {
@@ -190,7 +235,9 @@ public final class Zyra extends BaseChampion {
             maxCharges = 2; chargeLockout = 0.3;
         }
         @Override public void cast(Player c, ChampionStats s, Player t) {
-            new Seed(Kit.ground(c, 8.5), true);
+            Location at = Kit.ground(c, 8.5);
+            new Seed(at, true);
+            Fx.wave(at, 1, Material.LIME_STAINED_GLASS, 7);
             Kit.sound(c, Sound.ITEM_CROP_PLANT, 1f, 1f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -213,9 +260,15 @@ public final class Zyra extends BaseChampion {
             Kit.later(5, () -> {
                 if (!Kit.alive(c)) return;
                 Location from = c.getLocation();
-                Kit.shotFrom(c, from.clone().add(0, 1, 0), dir, 11, 0.7, 11.5, true, Material.VINE, null, e -> {
+                double[] grown = {0.8}; // les racines sortent de terre au rythme du projectile
+                TargetingUtil.launchSkillshot(c, from.clone().add(0, 1, 0), dir, 11, 0.7, true, done -> {
+                    for (; grown[0] <= done + 0.6; grown[0] += 1.1)
+                        Fx.spikes(from.clone().add(dir.clone().multiply(grown[0])), 0.75, 4, Material.MANGROVE_ROOTS, 14);
+                    return 11.5;
+                }, null, 1f, null, null, e -> {
                     Kit.magic(c, e, dmg);
                     Kit.root(e, root);
+                    Fx.spikes(e.getLocation(), 0.9, 7, Material.GREEN_CONCRETE, root - 5);
                 }, null);
                 for (Seed seed : new ArrayList<>(seeds)) if (inBand(seed.at, from, dir, 11, 1.2)) // au passage des racines
                     Kit.later((int) (Kit.flatDistance(from, seed.at) / 11.5 * 20) + 1, () -> {
@@ -250,10 +303,22 @@ public final class Zyra extends BaseChampion {
                             || Kit.flatDistance(p.pet.location(), at) > 5.6) continue;
                     p.mult = 1.5;
                     VirtualHP.heal(p.pet.mob(), 0.5 * VirtualHP.getCurrent(p.pet.mob()));
-                    Kit.impact(p.pet.mob(), Material.RED_STAINED_GLASS);
+                    Fx.rise(p.pet.mob(), Material.RED_STAINED_GLASS, 7);
                 }
             });
-            Kit.blast(c, at, 5.6, 45, Material.RED_STAINED_GLASS, l -> { for (var e : l) Kit.knockup(e, 20); });
+            Kit.later(6, () -> Fx.spikes(at, 5.2, 24, Material.DARK_OAK_WOOD, 32)); // le fourré pousse
+            Kit.blast(c, at, 5.6, 45, Material.RED_STAINED_GLASS, l -> { // puis se dresse d'un coup
+                for (int k = 0; k < 7; k++) {
+                    double a = 2 * Math.PI * k / 7;
+                    Vector in = new Vector(-Math.cos(a), 0, -Math.sin(a));
+                    float yaw = at.clone().setDirection(in).getYaw();
+                    Fx.Model m = Fx.model(at.clone().subtract(in.clone().multiply(4)), yaw, 0.15, 28, TENDRIL);
+                    Kit.later(1, () -> m.pose(yaw, -12, 1.35, 4));
+                    Kit.later(12, () -> m.pose(yaw, 14, 1.3, 6));
+                    Kit.later(20, () -> m.pose(yaw, 30, 0.1, 6));
+                }
+                for (var e : l) Kit.knockup(e, 20);
+            });
             Kit.sound(c, Sound.ENTITY_EVOKER_PREPARE_ATTACK, 1f, 0.7f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {

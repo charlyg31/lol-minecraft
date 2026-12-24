@@ -1,5 +1,9 @@
 package fr.lolmc.champion.impl.mid;
 
+import java.util.List;
+import java.util.ArrayList;
+import fr.lolmc.champion.kit.Fx.Part;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
@@ -46,6 +50,20 @@ public final class Galio extends BaseChampion {
 
     private double bonusHp() { return Math.max(0, hpSystem.getMaxHP() - (stats.getFinalMaxHP() - stats.getBonusHP())); }
 
+    private static double yaw(Vector dir) { return Math.toDegrees(Math.atan2(-dir.getX(), dir.getZ())); }
+
+    /** Le colosse : pierre taillée, plastron d'or et grandes ailes bleues. */
+    private static List<Part> colossus() {
+        Material stone = Material.CHISELED_STONE_BRICKS, wing = Material.LIGHT_BLUE_TERRACOTTA;
+        return List.of(new Part(stone, 0, 1.4, 0, 1.1, 1.2, 0.7), new Part(Material.GOLD_BLOCK, 0, 1.6, 0.38, 0.6, 0.6, 0.1),
+                new Part(Material.STONE_BRICKS, 0, 2.3, 0.1, 0.5, 0.5, 0.5), new Part(Material.SEA_LANTERN, 0, 2.35, 0.37, 0.36, 0.1, 0.04),
+                new Part(stone, 0.85, 1.3, 0.1, 0.45, 1.3, 0.45), new Part(stone, -0.85, 1.3, 0.1, 0.45, 1.3, 0.45),
+                new Part(Material.GOLD_BLOCK, 0.85, 0.6, 0.15, 0.6, 0.5, 0.6), new Part(Material.GOLD_BLOCK, -0.85, 0.6, 0.15, 0.6, 0.5, 0.6),
+                new Part(stone, 0.32, 0.4, 0, 0.38, 0.8, 0.42), new Part(stone, -0.32, 0.4, 0, 0.38, 0.8, 0.42),
+                new Part(wing, 1.5, 2.1, -0.45, 1.8, 1.1, 0.12, 0.2), new Part(wing, -1.5, 2.1, -0.45, 1.8, 1.1, 0.12, 0.2),
+                new Part(wing, 2.5, 2.7, -0.55, 0.7, 1.2, 0.1, 0.2), new Part(wing, -2.5, 2.7, -0.55, 0.7, 1.2, 0.1, 0.2));
+    }
+
     /** Un sort touche un champion ou un monstre épique : Frappe colossale 3 s plus tôt, une fois par lancer. */
     private void spellHit(LivingEntity t, boolean[] used) {
         if (used[0] || !Kit.isChampion(t) && !Kit.isEpic(t)) return;
@@ -61,14 +79,18 @@ public final class Galio extends BaseChampion {
         double dmg = (Kit.byLevel(c, 15, 115) + s.getFinalAD() + 0.40 * s.getFinalAP() + 0.60 * Math.max(0, s.getBonusMagicResistValue())) * crit;
         Kit.magic(c, t, dmg);
         for (var e : Kit.enemies(c, t.getLocation(), 2.5)) if (!e.equals(t)) Kit.magic(c, e, dmg);
-        Kit.burst(t.getLocation(), Material.CHISELED_STONE_BRICKS, 2.5);
+        Fx.explode(t.getLocation(), 2.5, Material.YELLOW_STAINED_GLASS, Material.CHISELED_STONE_BRICKS);
+        Fx.crack(c.getLocation(), Kit.toward(c.getLocation(), t.getLocation()), 3, Material.GOLD_BLOCK, 8);
         Kit.sound(c, Sound.ITEM_MACE_SMASH_GROUND, 1f, 0.7f);
         return true;
     }
 
     @Override public void onTick(Player self) {
         long now = System.currentTimeMillis();
-        if (now >= passiveAt && !EmpoweredAttack.isArmed(self.getUniqueId())) EmpoweredAttack.arm(self, 10_000, this::colossal);
+        if (now >= passiveAt && !EmpoweredAttack.isArmed(self.getUniqueId())) {
+            EmpoweredAttack.arm(self, 10_000, this::colossal);
+            if (Kit.alive(self)) Fx.icon(self, Material.CHISELED_STONE_BRICKS, 20); // Frappe colossale prête
+        }
 
         double magic = getStats().getMagicShield();
         if (magic < lastMagicShield - 0.01) lastHurt = now; // dégâts absorbés par le bouclier
@@ -126,14 +148,21 @@ public final class Galio extends BaseChampion {
             Set<UUID> hit = new HashSet<>();
             boolean[] used = {false};
             // Deux bourrasques en arc, de chaque côté, qui se rejoignent au point visé
+            List<Part> wind = List.of(new Part(Material.WHITE_STAINED_GLASS, 0, 0.3, 0, 0.9, 0.25, 0.9), new Part(Material.LIGHT_BLUE_STAINED_GLASS, 0, 0.7, 0, 1.3, 0.25, 0.35),
+                    new Part(Material.WHITE_STAINED_GLASS, 0, 1.1, 0, 0.4, 0.25, 1.7), new Part(Material.LIGHT_BLUE_STAINED_GLASS, 0, 1.5, 0, 2, 0.25, 0.4));
+            Fx.Model[] gusts = {Fx.model(from, 0, 0.3, steps + 8, wind), Fx.model(from, 45, 0.3, steps + 8, wind)};
             Kit.repeat(5, 1, steps, i -> {
                 double x = (i + 1) / (double) steps, bend = Math.sin(Math.PI * x) * Math.min(2.5, dist / 2);
                 for (int sign = -1; sign <= 1; sign += 2) {
                     Location at = from.clone().add(path.clone().multiply(x)).add(side.clone().multiply(sign * bend));
-                    if (i % 2 == 0) Kit.beam(at.clone().add(0, 0.8, 0), new Vector(0, 1, 0), 0.6, Material.WHITE_STAINED_GLASS, 4);
+                    Fx.Model gust = gusts[sign < 0 ? 0 : 1];
+                    gust.move(at);
+                    if (i % 2 == 0) gust.pose(sign * i * 35, 0, 1, 2);
                     for (var e : Kit.enemies(c, at, 1.1)) if (hit.add(e.getUniqueId())) { Kit.magic(c, e, dmg); spellHit(e, used); }
                 }
                 if (i < steps - 1) return;
+                for (var g : gusts) g.remove();
+                Fx.tornado(to, 1.5, 3.6, Material.WHITE_STAINED_GLASS, 40);
                 Kit.zone(c, to, 1.5, 40, 10, Material.WHITE_STAINED_GLASS, l -> {
                     for (var e : l) {
                         double d = pct * Kit.maxHp(e);
@@ -152,6 +181,7 @@ public final class Galio extends BaseChampion {
     class W extends BaseAbility {
         private int age = 0;
         private BukkitTask task;
+        private Fx.Model wings; // ailes de pierre repliées devant lui
         W() {
             super("w_galio", "Bouclier de Durand", Material.SHIELD, AbilitySlot.W,
                     new double[]{18, 17, 16, 15, 14}, 0, 3.5, DamageType.MAGICAL);
@@ -169,11 +199,18 @@ public final class Galio extends BaseChampion {
             deferCooldown(); overrideCost(0);
             Kit.slow(c, 0.15, 40);
             Kit.sound(c, Sound.ITEM_SHIELD_BLOCK, 1f, 0.6f);
+            wings = Fx.model(c.getLocation(), c.getLocation().getYaw(), 1, 42, List.of(
+                    new Part(Material.LIGHT_BLUE_TERRACOTTA, 0.5, 1.2, 0.8, 0.9, 1.9, 0.12, 0.1), new Part(Material.LIGHT_BLUE_TERRACOTTA, -0.5, 1.2, 0.8, 0.9, 1.9, 0.12, 0.1),
+                    new Part(Material.CHISELED_STONE_BRICKS, 1, 1.4, 0.55, 0.18, 2.1, 0.5), new Part(Material.CHISELED_STONE_BRICKS, -1, 1.4, 0.55, 0.18, 2.1, 0.5),
+                    new Part(Material.GOLD_BLOCK, 0, 1.4, 0.9, 0.5, 0.5, 0.1, 0.78)));
+            wings.ride(c, 1, 42);
+            Fx.shield(c, Material.YELLOW_STAINED_GLASS, 12);
             task = Kit.channel(c, 40, 1, false, i -> {
                 age = i + 1;
+                if (age == 25) Fx.rise(c, Material.GOLD_BLOCK, 12); // charge complète
                 if (i % 5 == 0) Kit.ring(c.getLocation(), radius(), Material.GOLD_BLOCK, 6);
             }, done -> {
-                if (done) release(c, s); else { charging = false; clearCostOverride(); }
+                if (done) release(c, s); else { charging = false; wings.remove(); clearCostOverride(); }
                 triggerCooldown(c, s);
             });
         }
@@ -182,17 +219,20 @@ public final class Galio extends BaseChampion {
         private double radius() { return 1.75 + 1.75 * charge(); }
         private void release(Player c, ChampionStats s) {
             charging = false;
+            if (wings != null) wings.remove();
             clearCostOverride();
             guardUntil = System.currentTimeMillis() + 2000;
             double f = charge(), dmg = min(s) * (1 + 2 * f);
             int taunt = (int) (10 + 20 * f);
             boolean[] used = {false};
-            Kit.burst(c.getLocation(), Material.GOLD_BLOCK, radius());
+            Fx.explode(c.getLocation(), radius(), Material.YELLOW_STAINED_GLASS, Material.GOLD_BLOCK);
+            Fx.disc(c.getLocation(), radius(), Material.ORANGE_STAINED_GLASS, 10);
             Kit.sound(c, Sound.BLOCK_ANVIL_LAND, 0.8f, 0.7f);
             for (var e : Kit.enemyChampions(c, c.getLocation(), radius() + 0.65)) {
                 Kit.magic(c, e, dmg);
                 spellHit(e, used);
                 Kit.taunt(e, c, taunt);
+                Fx.itemOn(e, Material.GOLD_BLOCK, 2.8, 0.6, taunt);
                 Kit.slow(e, 0.80, taunt + 10); // vitesse réduite à presque rien pendant la provocation
             }
         }
@@ -214,9 +254,17 @@ public final class Galio extends BaseChampion {
             double dmg = dmg(s);
             Vector dir = Kit.facing(c);
             boolean[] used = {false};
+            // Couloir de la charge, montré pendant les 0,4 s d'élan, et poing de pierre brandi
+            Fx.model(c.getLocation(), yaw(dir), 1, 9, List.of(new Part(Material.YELLOW_STAINED_GLASS, 0, 0.06, 3.25, 4, 0.03, 6.5),
+                    new Part(Material.GOLD_BLOCK, 2, 0.08, 3.25, 0.12, 0.08, 6.5), new Part(Material.GOLD_BLOCK, -2, 0.08, 3.25, 0.12, 0.08, 6.5)));
+            var fist = Fx.model(c.getLocation(), yaw(dir), 0.5, 22, List.of(new Part(Material.CHISELED_STONE_BRICKS, 0, 1.2, 1.3, 1.1, 1.1, 0.8),
+                    new Part(Material.GOLD_BLOCK, 0, 1.2, 0.8, 1.3, 1.3, 0.25), new Part(Material.STONE_BRICKS, 0, 1.2, 0.4, 0.7, 0.7, 0.6),
+                    new Part(Material.STONE_BRICKS, 0.3, 1.2, 1.8, 0.22, 0.9, 0.3), new Part(Material.STONE_BRICKS, 0, 1.2, 1.8, 0.22, 0.9, 0.3), new Part(Material.STONE_BRICKS, -0.3, 1.2, 1.8, 0.22, 0.9, 0.3)));
+            fist.ride(c, 1, 18);
             Kit.dash(c, c.getLocation().subtract(dir.clone().multiply(2.5)), 6.25, null); // recul d'élan
-            Kit.later(9, () -> {
-                if (!Kit.alive(c) || Kit.immobilized(c)) return;
+            Kit.later(8, () -> { // 0,4 s d'élan
+                if (!Kit.alive(c) || Kit.immobilized(c)) { fist.remove(); return; }
+                Fx.trail(c, Material.LIGHT_BLUE_STAINED_GLASS, 8);
                 Kit.dashThrough(c, dir, 9, 23, 2, e -> {
                     boolean champion = Kit.isChampion(e);
                     Kit.magic(c, e, champion ? dmg : 0.80 * dmg);
@@ -224,7 +272,7 @@ public final class Galio extends BaseChampion {
                     Kit.reveal(c, e, 15);
                     spellHit(e, used);
                     return champion; // s'arrête sur le premier champion
-                }, () -> Kit.burst(c.getLocation(), Material.STONE, 2));
+                }, () -> { fist.remove(); Fx.explode(c.getLocation(), 2, Material.YELLOW_STAINED_GLASS, Material.STONE_BRICKS); });
                 Kit.sound(c, Sound.ENTITY_IRON_GOLEM_ATTACK, 1f, 0.6f);
             });
         }
@@ -247,7 +295,12 @@ public final class Galio extends BaseChampion {
             if (ally == null) { cancelCast(); Kit.msg(c, "Aucun allié visé à portée", NamedTextColor.GRAY); return; }
             Location land = ally.getLocation();
             double dmg = dmg(s), shield = passiveShield(Math.max(1, Kit.rank(c, 2)));
-            Kit.repeat(0, 10, 5, i -> Kit.ring(land, 6.5, Material.GOLD_BLOCK, 12));
+            // Zone d'atterrissage, affichée jusqu'à l'impact et retirée si la canalisation est interrompue
+            List<Part> zone = new ArrayList<>();
+            for (int z = -6; z <= 6; z++) zone.add(new Part(Material.YELLOW_STAINED_GLASS, 0, 0.05, z, 2 * Math.sqrt(6.5 * 6.5 - z * z), 0.03, 0.96));
+            for (int i = 0; i < 28; i++) zone.add(new Part(Material.GOLD_BLOCK, 6.5 * Math.cos(i * Math.PI / 14), 0.12, 6.5 * Math.sin(i * Math.PI / 14), 0.45, 0.2, 0.45));
+            var mark = Fx.model(land, 0, 0.1, 62, zone);
+            Kit.later(1, () -> mark.pose(0, 0, 1, 6));
             for (Player a : Kit.allies(c, land, 6.5, false)) {
                 ChampionStats as = Kit.stats(a);
                 Kit.buff(100, () -> as.addMagicShield(shield), () -> as.addMagicShield(-shield));
@@ -256,7 +309,8 @@ public final class Galio extends BaseChampion {
             Kit.sound(c, Sound.ITEM_TRIDENT_RIPTIDE_3, 1f, 0.5f);
             // 1,25 s interruptible, puis intouchable jusqu'à l'atterrissage
             Kit.channel(c, 25, 25, true, null, done -> {
-                if (!done) return;
+                if (!done) { mark.remove(); return; }
+                takeOff(c.getLocation());
                 Kit.untargetable(c, 31);
                 Kit.disarm(c, 31);
                 Location air = c.getLocation();
@@ -265,18 +319,42 @@ public final class Galio extends BaseChampion {
                     Location back = air.clone(); back.setYaw(c.getLocation().getYaw()); back.setPitch(c.getLocation().getPitch());
                     c.teleport(back);
                 });
+                fall(c, land);
                 Kit.later(30, () -> {
+                    mark.remove();
                     if (!Kit.alive(c) || !Kit.hasChampion(c) || !c.getWorld().equals(land.getWorld())) return;
                     Kit.blinkTo(c, land);
-                    Kit.burst(land, Material.CHISELED_STONE_BRICKS, 6.5);
+                    Kit.slow(c, 0.95, 10); // 0,5 s sur place après l'impact
+                    Fx.explode(land, 6.5, Material.YELLOW_STAINED_GLASS, Material.CHISELED_STONE_BRICKS);
+                    for (int k = 0; k < 4; k++) Fx.crack(land, new Vector(1, 0, 0).rotateAroundY(0.5 + k * Math.PI / 2), 6, Material.GOLD_BLOCK, 16);
                     Kit.sound(c, Sound.ENTITY_GENERIC_EXPLODE, 1.5f, 0.6f);
                     boolean[] used = {false};
                     for (var e : Kit.enemies(c, land, 6.5)) {
                         Kit.magic(c, e, dmg);
                         spellHit(e, used);
-                        Kit.knockback(e, land, 1, 4);
+                        Kit.knockback(e, land, 1, 1.35); // 1 bloc en 0,75 s
                         Kit.knockup(e, 15);
                     }
+                });
+            });
+        }
+        /** Envol : le colosse disparaît dans le ciel. */
+        private void takeOff(Location from) {
+            Location at = from.clone();
+            var m = Fx.model(at, at.getYaw(), 1.3, 14, colossus());
+            Fx.wave(at, 2.5, Material.LIGHT_BLUE_STAINED_GLASS, 8);
+            Kit.repeat(1, 1, 12, i -> m.move(at.clone().add(0, 0.15 * (i + 1) * (i + 1), 0)));
+        }
+        /** Chute du colosse sur la zone pendant les 8 derniers ticks, poing en avant ; il reste 0,5 s à genoux. */
+        private void fall(Player c, Location land) {
+            Kit.later(21, () -> {
+                if (!Kit.alive(c) || !land.getWorld().equals(c.getWorld())) return;
+                float yaw = c.getLocation().getYaw();
+                var m = Fx.model(land.clone().add(0, 20, 0), yaw, 1.6, 20, colossus());
+                m.pose(yaw, 35, 1.6, 1);
+                Kit.repeat(1, 1, 8, i -> {
+                    m.move(land.clone().add(0, 20 * (1 - (i + 1) / 8.0), 0));
+                    if (i == 6) m.pose(yaw, 0, 1.6, 3);
                 });
             });
         }

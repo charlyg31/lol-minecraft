@@ -5,6 +5,8 @@ import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.stats.ResourceSystem;
 import fr.lolmc.champion.base.BaseChampion;
+import fr.lolmc.champion.kit.Fx;
+import fr.lolmc.champion.kit.Kit;
 import fr.lolmc.stats.ChampionStats;
 import fr.lolmc.util.TargetingUtil;
 import net.kyori.adventure.text.Component;
@@ -12,6 +14,7 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.*;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.bukkit.util.Vector;
 import java.util.*;
 
 public final class Veigar extends BaseChampion implements fr.lolmc.champion.base.StatefulChampion {
@@ -49,6 +52,24 @@ public final class Veigar extends BaseChampion implements fr.lolmc.champion.base
             net.kyori.adventure.text.format.NamedTextColor.DARK_PURPLE));
     }
 
+    /** Modèle qui accompagne un projectile à la même vitesse, jusqu'à ce que {@code over[0]} soit vrai. */
+    private static void fly(Fx.Model m, Location from, Vector dir, double range, double speed, double scale, double spin, boolean[] over) {
+        Vector d = dir.clone().normalize();
+        double yaw = Math.toDegrees(Math.atan2(-d.getX(), d.getZ())), pitch = -Math.toDegrees(Math.asin(d.getY()));
+        m.pose(yaw, pitch, scale, 0);
+        Kit.repeat(0, 1, (int) Math.ceil(range / speed * 20) + 3, i -> {
+            if (over[0] || !m.alive()) { m.remove(); return; }
+            m.move(from.clone().add(d.clone().multiply(Math.min(range, speed / 20 * (i + 1)))));
+            if (spin != 0) m.pose(yaw + spin * (i + 1), pitch, scale, 1);
+        });
+    }
+    /** Orbe de matière noire : cœur sombre, gaine violette, éclats. */
+    private static List<Fx.Part> orb() {
+        return List.of(new Fx.Part(Material.BLACK_CONCRETE, 0, 0, 0, 0.5, 0.5, 0.5), new Fx.Part(Material.PURPLE_STAINED_GLASS, 0, 0, 0, 0.8, 0.8, 0.8),
+                new Fx.Part(Material.PURPLE_STAINED_GLASS, 0, 0, 0, 0.75, 0.75, 0.75, 0.78), new Fx.Part(Material.MAGENTA_CONCRETE, 0.55, 0.1, 0, 0.16, 0.16, 0.16),
+                new Fx.Part(Material.MAGENTA_CONCRETE, -0.55, -0.1, 0, 0.16, 0.16, 0.16), new Fx.Part(Material.PURPLE_CONCRETE, 0, 0, -1.0, 0.3, 0.3, 1.0));
+    }
+
     static class AA extends BasicAttackAbility {
         AA(){super("veigar",Material.PURPLE_DYE,5.5f,DamageType.MAGICAL);}
     }
@@ -76,9 +97,15 @@ public final class Veigar extends BaseChampion implements fr.lolmc.champion.base
             double dmg=base[getLevel()-1]+s.getFinalAP()*apR[getLevel()-1];
             // Projectile réel (1050 unités à 2200/s), touche 2 ennemis au plus
             final int[] touched={0};
-            TargetingUtil.launchSkillshot(c, c.getEyeLocation(), c.getEyeLocation().getDirection(), 10.5, 0.7, true, 22.0, // missile : 1050 unités à 2200/s (données du jeu)
-                    new org.bukkit.inventory.ItemStack(Material.AMETHYST_SHARD), 0.8f, Material.PURPLE_STAINED_GLASS,
-                    __t -> { if(touched[0]++ < 2) balefulHit(c, s, __t, dmg); }, null);
+            Location from=c.getEyeLocation(); Vector dir=from.getDirection();
+            final boolean[] over={false};
+            fly(Fx.model(from, 0, 1, 20, orb()), from, dir, 10.5, 22, 1.1, 0, over);
+            Kit.shotFrom(c, from, dir, 10.5, 0.7, 22, true, null, __t -> touched[0]<2, // missile : 1050 unités à 2200/s (données du jeu)
+                    __t -> {
+                        balefulHit(c, s, __t, dmg);
+                        Kit.impact(__t, Material.PURPLE_STAINED_GLASS);
+                        if(++touched[0]>=2) over[0]=true; // il se dissipe sur la deuxième cible
+                    }, (l, at) -> over[0]=true);
             c.getWorld().playSound(c.getLocation(), Sound.ENTITY_EVOKER_CAST_SPELL, 1f, 1.3f);
         }
 
@@ -116,11 +143,21 @@ public final class Veigar extends BaseChampion implements fr.lolmc.champion.base
                 w.reduceCooldown(c, w.getRemainingCooldown(c)*(1-keep));
             }}.runTaskLater(LolPlugin.getInstance(),1L);
             Location loc=TargetingUtil.getAimedGroundLocation(c, 9.5);
-            fr.lolmc.util.VisualEffectUtil.groundRing(loc.getWorld(), loc, 3.0,
-                    Material.PURPLE_STAINED_GLASS, 18, 0.35f, 0.1f, 25L);
+            // Annonce au rayon exact, puis un bloc de matière noire tombe du ciel et arrive avec les dégâts
+            Kit.ring(loc, 2.9, Material.PURPLE_CONCRETE, 24);
+            Fx.disc(loc, 2.9, Material.PURPLE_STAINED_GLASS, 24);
+            Fx.Model rock=Fx.model(loc.clone().add(0,14,0), 0, 0.5, 25, List.of(new Fx.Part(Material.OBSIDIAN, 0, 0, 0, 1.5, 1.5, 1.5), new Fx.Part(Material.CRYING_OBSIDIAN, 0, 0, 0, 1.35, 1.35, 1.35, 0.78),
+                    new Fx.Part(Material.PURPLE_STAINED_GLASS, 0, 0.4, 0, 2.1, 2.1, 2.1), new Fx.Part(Material.MAGENTA_STAINED_GLASS, 0, 2.2, 0, 1.2, 2.4, 1.2), new Fx.Part(Material.PURPLE_STAINED_GLASS, 0, 4, 0, 0.6, 2.4, 0.6)));
+            Kit.repeat(0, 1, 24, i -> {
+                double k=(i+1)/24.0;
+                rock.move(loc.clone().add(0, 0.7+13.3*(1-k*k), 0)); // chute qui accélère
+                rock.pose(12*i, 0, 0.5+0.6*k, 1);
+            });
             loc.getWorld().playSound(loc, Sound.ENTITY_ENDER_DRAGON_GROWL, 0.6f, 1.5f);
             new BukkitRunnable(){
                 @Override public void run(){
+                    rock.remove();
+                    if(!c.isOnline() || !Kit.hasChampion(c)) return;
                     // Wiki : 85-305 (+70/80/90/100/110 % AP)
                     double[] base=fr.lolmc.util.Balance.base("w_veigar",new double[]{85,140,195,250,305});
                     double[] apR={0.70,0.80,0.90,1.00,1.10};
@@ -129,8 +166,7 @@ public final class Veigar extends BaseChampion implements fr.lolmc.champion.base
                         TargetingUtil.dealDamage(c, __t, dmg, TargetingUtil.DmgType.MAGICAL);
                         onChampionHit(c, s, __t);
                     }
-                    fr.lolmc.util.VisualEffectUtil.impactBurst(loc.getWorld(),
-                            loc, Material.PURPLE_STAINED_GLASS, 0.35f, 1.5, 10, 8L);
+                    Fx.explode(loc, 2.9, Material.PURPLE_STAINED_GLASS, Material.OBSIDIAN);
                     loc.getWorld().playSound(loc, Sound.ENTITY_GENERIC_EXPLODE, 1f, 0.8f);
                 }
             }.runTaskLater(LolPlugin.getInstance(),24L);
@@ -154,13 +190,18 @@ public final class Veigar extends BaseChampion implements fr.lolmc.champion.base
             final int stunTicks=(int)(stunSec[getLevel()-1]*20);
             final int r=4;
             // Délai 0.5s (10 ticks) avant apparition de la cage — LoL
-            fr.lolmc.util.VisualEffectUtil.groundRing(fcenter.getWorld(), fcenter, r,
-                    Material.PURPLE_STAINED_GLASS, 20, 0.35f, 0.1f, 10L);
+            Kit.ring(fcenter, r, Material.PURPLE_STAINED_GLASS, 10);
             new BukkitRunnable(){@Override public void run(){
                 // Barreaux affichés (entités) : avant, de vrais blocs de fer étaient posés dans la
                 // map, bloquaient le passage dans les deux sens et restaient si le serveur s'arrêtait
-                fr.lolmc.util.VisualEffectUtil.groundRing(fcenter.getWorld(), fcenter.clone().add(0,0.05,0), r,
-                        Material.IRON_BARS, 28, 0.95f, 1.4f, 60L);
+                if(!c.isOnline() || !Kit.hasChampion(c)) return;
+                for(int i=0;i<14;i++){ // piliers d'obsidienne reliés par deux cercles
+                    double a=2*Math.PI*i/14;
+                    Fx.pillar(fcenter.clone().add(r*Math.cos(a),0,r*Math.sin(a)), 0.32, i%2==0?3.2:2.4, i%2==0?Material.OBSIDIAN:Material.PURPLE_CONCRETE, 60);
+                }
+                Kit.ring(fcenter, r, Material.MAGENTA_STAINED_GLASS, 60);
+                Kit.ring(fcenter.clone().add(0,2.1,0), r, Material.PURPLE_STAINED_GLASS, 60);
+                fcenter.getWorld().playSound(fcenter, Sound.BLOCK_END_PORTAL_FRAME_FILL, 1.2f, 0.6f);
                 // Surveiller les ennemis qui touchent le périmètre pendant 3s (60 ticks)
                 var cc=LolPlugin.getInstance().getCCManager();
                 final java.util.Set<UUID> stunned=new java.util.HashSet<>();
@@ -173,6 +214,7 @@ public final class Veigar extends BaseChampion implements fr.lolmc.champion.base
                             if(dist>=r-1 && !stunned.contains(e.getUniqueId())){
                                 stunned.add(e.getUniqueId());
                                 if(cc!=null) cc.stun(e, stunTicks);
+                                Fx.bolt(e.getLocation(), Material.PURPLE_STAINED_GLASS);
                                 if(e instanceof Player ep) ep.sendActionBar(Component.text("⬛ Étourdi par la Cage!",NamedTextColor.DARK_PURPLE));
                             }
                         }
@@ -200,16 +242,34 @@ public final class Veigar extends BaseChampion implements fr.lolmc.champion.base
             // Orbe à tête chercheuse : les dégâts dépendent des PV manquants À L'IMPACT
             final org.bukkit.entity.LivingEntity ftgt=tgt;
             TargetingUtil.launchHoming(c, c.getEyeLocation(), tgt, 10.0,
-                    new org.bukkit.inventory.ItemStack(Material.NETHER_STAR), 1.0f, Material.PURPLE_STAINED_GLASS, true, () -> burstHit(c, s, ftgt, baseDmg));
+                    null, 1.0f, null, true, () -> burstHit(c, s, ftgt, baseDmg));
+            chase(c.getEyeLocation(), ftgt, 10.0);
             c.getWorld().playSound(c.getLocation(), Sound.ENTITY_WITHER_SHOOT, 1.5f, 0.6f);
+        }
+
+        /** Grand orbe qui poursuit la cible à la vitesse du sort et grossit en chemin. */
+        private static void chase(Location from, org.bukkit.entity.LivingEntity t, double speed){
+            Fx.Model m=Fx.model(from, 0, 0.8, 100, orb());
+            Fx.orbit(t, Material.WITHER_ROSE, 3, 1, 10); // la cible se sait visée
+            final Location[] pos={from.clone()};
+            Kit.repeat(0, 1, 100, i -> {
+                if(!m.alive()) return;
+                if(!Kit.alive(t) || !t.getWorld().equals(pos[0].getWorld())){ m.remove(); return; }
+                Vector to=t.getLocation().add(0,1,0).toVector().subtract(pos[0].toVector());
+                if(to.length()<=speed/20){ m.remove(); return; }
+                pos[0].add(to.normalize().multiply(speed/20));
+                m.move(pos[0]);
+                m.pose(25*i, 0, Math.min(2, 0.8+0.08*i), 1);
+            });
         }
 
         private void burstHit(Player c, ChampionStats s, org.bukkit.entity.LivingEntity tgt, double baseDmg){
             double missingPct=1.0-(TargetingUtil.getRealHealth(tgt)/Math.max(1, TargetingUtil.getRealMaxHealth(tgt)));
             double dmg=baseDmg*(1.0+Math.min(1.0, missingPct/0.6667));
-            tgt.getWorld().strikeLightningEffect(tgt.getLocation());
-            fr.lolmc.util.VisualEffectUtil.impactBurst(tgt.getWorld(),
-                    tgt.getLocation().add(0,1,0), Material.PURPLE_STAINED_GLASS, 0.42f, 0.6, 12, 10L);
+            Fx.bolt(tgt.getLocation(), Material.MAGENTA_STAINED_GLASS);
+            Fx.explode(tgt.getLocation(), 2, Material.PURPLE_STAINED_GLASS, Material.BLACK_CONCRETE);
+            Fx.spikes(tgt.getLocation(), 1.4, 8, Material.CRYING_OBSIDIAN, 8);
+            tgt.getWorld().playSound(tgt.getLocation(), Sound.ENTITY_LIGHTNING_BOLT_IMPACT, 1f, 0.7f);
             TargetingUtil.dealDamage(c, tgt, dmg, TargetingUtil.DmgType.MAGICAL);
             onChampionHit(c, s, tgt);
             if(tgt instanceof Player _tp)_tp.sendMessage(Component.text("☠ EXPLOSION PRIMORDIALE!",NamedTextColor.DARK_PURPLE));

@@ -4,6 +4,7 @@ import fr.lolmc.LolPlugin;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
 import fr.lolmc.champion.kit.Recast;
 import fr.lolmc.game.SummonerSpellManager.Spell;
@@ -15,6 +16,7 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.BlockDisplay;
+import org.bukkit.entity.Display;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitTask;
@@ -39,6 +41,7 @@ public final class Zoe extends BaseChampion {
     private final List<Shard> shards = new ArrayList<>();
     private String stolen;
     private long stolenUntil = 0;
+    private int orbitId = 0; // étincelles affichées : seule la dernière ronde compte
     private final Map<String, Boolean> watched = new HashMap<>(); // sorts d'invocateur vus en recharge
 
     public Zoe() {
@@ -55,6 +58,33 @@ public final class Zoe extends BaseChampion {
     }
 
     private double byLvl(double a, double b) { return a + (b - a) * (getLevelSystem().getLevel() - 1) / 17.0; }
+
+    /** Modèle qui accompagne un projectile à la même vitesse, jusqu'à ce que {@code over[0]} soit vrai. */
+    private static void fly(Fx.Model m, Location from, Vector dir, double range, double speed, double scale, double spin, boolean[] over) {
+        Vector d = dir.clone().normalize();
+        double yaw = Math.toDegrees(Math.atan2(-d.getX(), d.getZ())), pitch = -Math.toDegrees(Math.asin(d.getY()));
+        m.pose(yaw, pitch, scale, 0);
+        Kit.repeat(0, 1, (int) Math.ceil(range / speed * 20) + 3, i -> {
+            if (over[0] || !m.alive()) { m.remove(); return; }
+            m.move(from.clone().add(d.clone().multiply(Math.min(range, speed / 20 * (i + 1)))));
+            if (spin != 0) m.pose(yaw + spin * (i + 1), pitch, scale, 1);
+        });
+    }
+    /** Les étincelles restantes tournent autour d'elle. */
+    private void orbitBolts(Player self) {
+        int id = ++orbitId;
+        List<Fx.Model> l = new ArrayList<>();
+        for (int i = 0; i < 3; i++) l.add(Fx.model(self.getLocation().add(0, 1.2, 0), 0, 1, 202, List.of(
+                new Fx.Part(Material.MAGENTA_STAINED_GLASS, 0, 0, 0, 0.36, 0.36, 0.36), new Fx.Part(Material.YELLOW_CONCRETE, 0, 0, 0, 0.18, 0.18, 0.18))));
+        Kit.repeat(0, 1, 200, t -> {
+            boolean on = id == orbitId && Kit.alive(self) && Kit.hasChampion(self) && !fr.lolmc.champion.kit.Stealth.is(self);
+            for (int i = 0; i < 3; i++) {
+                if (!on || i >= bolts) { l.get(i).remove(); continue; }
+                double a = 2 * Math.PI * i / 3 + 0.18 * t;
+                l.get(i).move(self.getLocation().add(Math.cos(a), 1.2 + 0.2 * Math.sin(0.2 * t + i), Math.sin(a)));
+            }
+        });
+    }
 
     /** Plus d'étincelles ! : dégâts bonus si un sort vient d'être lancé, puis consommé. */
     private double takeSparkle() {
@@ -139,6 +169,8 @@ public final class Zoe extends BaseChampion {
         Kit.speed(self, Kit.at(rank, 0.30, 0.40, 0.50, 0.60, 0.70), (int) Kit.at(rank, 40, 45, 50, 55, 60));
         bolts = 3;
         boltsUntil = System.currentTimeMillis() + 10000;
+        orbitBolts(self);
+        Fx.rise(self, Material.PURPLE_STAINED_GLASS, 8);
     }
 
     class AA extends BasicAttackAbility {
@@ -148,6 +180,7 @@ public final class Zoe extends BaseChampion {
             if (bonus <= 0) return;
             Kit.magic(c, t, bonus);
             Kit.impact(t, Material.YELLOW_STAINED_GLASS);
+            Fx.cut(t, Material.MAGENTA_STAINED_GLASS, 2);
         }
     }
 
@@ -165,15 +198,16 @@ public final class Zoe extends BaseChampion {
 
         /** Étoile : avance, attend 1 s au bout, puis repart une fois vers le point choisi. */
         private final class Star {
-            final Player c; final double dmg; final BlockDisplay display;
+            final Player c; final double dmg; final Fx.Model model; int age = 0;
             Location pos; Vector dir; double left = 8, speed = 12, boosted = 0; int wait = 20; boolean over;
             BukkitTask task;
             Star(Player c, double dmg) {
                 this.c = c; this.dmg = dmg;
                 pos = c.getLocation().add(0, 1.1, 0);
                 dir = Kit.facing(c);
-                display = Kit.display(pos, Material.YELLOW_STAINED_GLASS, 0.5f, 0.5f);
-                display.setGlowing(true);
+                Material y = Material.YELLOW_CONCRETE;
+                model = Fx.model(pos, 0, 0.8, 210, List.of(new Fx.Part(Material.SHROOMLIGHT, 0, 0, 0, 0.45, 0.45, 0.45), new Fx.Part(y, 0, 0, 0, 1.2, 0.18, 0.18),
+                        new Fx.Part(y, 0, 0, 0, 0.18, 1.2, 0.18), new Fx.Part(y, 0, 0, 0, 0.18, 0.18, 1.2), new Fx.Part(Material.MAGENTA_STAINED_GLASS, 0, 0, 0, 0.75, 0.75, 0.75)));
                 task = Kit.repeat(5, 1, 200, i -> { tick(); if (i == 199) end(); });
             }
             void redirect(Location to) {
@@ -185,6 +219,7 @@ public final class Zoe extends BaseChampion {
             void tick() {
                 if (over) return;
                 if (!c.isOnline() || !Kit.hasChampion(c)) { end(); return; }
+                model.pose(18 * ++age, 0, speed > 12 ? 1.4 : 0.8, 1); // plus grosse une fois renvoyée
                 if (left <= 0) { if (wait-- <= 0) end(); else touch(); return; }
                 double move = Math.min(speed / 20, left);
                 while (move > 1e-6 && !over) {
@@ -195,7 +230,7 @@ public final class Zoe extends BaseChampion {
                     if (speed > 12) boosted += st;
                     touch();
                 }
-                if (!over) display.teleport(pos);
+                if (!over) model.move(pos);
             }
             void touch() {
                 boolean hit = false;
@@ -205,17 +240,19 @@ public final class Zoe extends BaseChampion {
                 double total = dmg * (1 + 1.5 * Math.min(1, boosted / 16)); // +150 % au plus, selon le trajet
                 for (var e : Kit.enemies(c, pos, 2.3))
                     if (Kit.flatDistance(e.getLocation(), pos) <= 1.8 + 0.5) Kit.magic(c, e, total);
-                Kit.burst(pos.clone().subtract(0, 1, 0), Material.YELLOW_STAINED_GLASS, 1.8);
+                Fx.explode(pos.clone().subtract(0, 1, 0), 1.8, Material.YELLOW_STAINED_GLASS, Material.MAGENTA_STAINED_GLASS);
                 pos.getWorld().playSound(pos, Sound.BLOCK_AMETHYST_BLOCK_BREAK, 1f, 1.4f);
                 end();
             }
-            void end() { over = true; task.cancel(); display.remove(); }
+            void end() { over = true; task.cancel(); model.remove(); }
         }
 
         @Override public void cast(Player c, ChampionStats s, Player t) {
             if (recast.active()) {
                 if (star == null || star.over || System.currentTimeMillis() - start < 250) { cancelCast(); return; }
-                star.redirect(Kit.ground(c, 8));
+                Location to = Kit.ground(c, 8);
+                star.redirect(to);
+                Kit.ring(to, 1.8, Material.YELLOW_STAINED_GLASS, 14);
                 recast.close();
                 deferCooldown();
                 finish(c, s);
@@ -312,7 +349,10 @@ public final class Zoe extends BaseChampion {
             Kit.sound(c, Sound.BLOCK_BUBBLE_COLUMN_UPWARDS_INSIDE, 1f, 1.3f);
         }
         private void launch(Player c, ChampionStats s, Location from, Vector dir, double dmg, boolean canPierce) {
-            Kit.shotFrom(c, from, dir, 8, 0.5, 18.5, false, Material.PINK_STAINED_GLASS, null, e -> hit(c, s, e, dmg), (l, end) -> {
+            boolean[] over = {false};
+            fly(bubble(from, 30), from, dir, 8, 18.5, 1, 14, over);
+            Kit.shotFrom(c, from, dir, 8, 0.5, 18.5, false, null, null, e -> hit(c, s, e, dmg), (l, end) -> {
+                over[0] = true;
                 if (!l.isEmpty() || !Kit.hasChampion(c)) return;
                 Vector flat = Kit.flat(dir);
                 // Un mur traversé une seule fois : la bulle repart de l'autre côté avec toute sa portée
@@ -324,21 +364,50 @@ public final class Zoe extends BaseChampion {
                 Location floor = end.clone();
                 for (int i = 0; i < 4 && !solid(floor.clone().subtract(0, 1, 0)); i++) floor.subtract(0, 1, 0);
                 floor.setY(floor.getBlockY());
-                Kit.ring(floor, 1.5, Material.PINK_STAINED_GLASS, 100);
-                Kit.trap(c, floor, 1.5, 4, 100, Material.PINK_STAINED_GLASS, false, e -> hit(c, s, e, dmg));
+                if (Kit.free(floor.clone().add(flat.clone().multiply(0.5)))) floor.add(flat.clone().multiply(0.5));
+                settle(c, s, end, floor, dmg);
             });
+        }
+        /** En bout de course, la bulle rebondit 1 s puis devient un piège de 5 s. */
+        private void settle(Player c, ChampionStats s, Location from, Location floor, double dmg) {
+            Fx.Model b = bubble(from, 122);
+            Vector path = floor.clone().add(0, 0.5, 0).toVector().subtract(from.toVector());
+            Kit.repeat(0, 1, 20, i -> {
+                double k = (i + 1) / 20.0;
+                b.move(from.clone().add(path.clone().multiply(k)).add(0, 0.9 * Math.abs(Math.sin(2 * Math.PI * k)), 0));
+            });
+            List<Fx.Part> tiles = new ArrayList<>();
+            for (int i = 0; i < 6; i++) {
+                double z = -1.25 + 0.5 * i;
+                tiles.add(new Fx.Part(Material.PINK_STAINED_GLASS, 0, 0.05, z, 2 * Math.sqrt(2.25 - z * z), 0.04, 0.5));
+            }
+            Fx.Model[] zone = {null};
+            Kit.Trap trap = Kit.trap(c, floor, 1.5, 20, 120, Material.MAGENTA_STAINED_GLASS, false, e -> hit(c, s, e, dmg));
+            Kit.repeat(20, 2, 51, i -> { // la bulle respire tant que le piège est armé
+                if (!trap.active()) { b.remove(); if (zone[0] != null) zone[0].remove(); return; }
+                if (zone[0] == null) zone[0] = Fx.model(floor, 0, 1, 102, tiles);
+                if (i % 5 == 0) b.pose(9 * i, 0, i % 10 == 0 ? 1.7 : 1.4, 10);
+            });
+        }
+        private Fx.Model bubble(Location at, int life) {
+            return Fx.model(at, 0, 1, life, List.of(new Fx.Part(Material.PINK_STAINED_GLASS, 0, 0, 0, 0.8, 0.8, 0.8), new Fx.Part(Material.PINK_STAINED_GLASS, 0, 0, 0, 0.75, 0.75, 0.75, 0.78),
+                    new Fx.Part(Material.MAGENTA_CONCRETE, 0, 0, 0, 0.28, 0.28, 0.28), new Fx.Part(Material.WHITE_CONCRETE, 0.25, 0.25, 0.25, 0.14, 0.14, 0.14)));
         }
         private boolean solid(Location l) { return l.getBlock().getType().isSolid(); }
         private void hit(Player c, ChampionStats s, LivingEntity e, double dmg) {
             Kit.magic(c, e, dmg);
             if (Kit.isChampion(e)) reduceCooldown(c, getCurrentCooldown(s) * Kit.at(getLevel(), 0.16, 0.195, 0.23, 0.265, 0.30));
             Kit.slow(e, Kit.at(getLevel(), 0.10, 0.15, 0.20, 0.25, 0.30), 28);
+            Fx.explode(e.getLocation(), 1.2, Material.PINK_STAINED_GLASS, Material.MAGENTA_STAINED_GLASS);
+            if (Kit.alive(e)) Fx.itemOn(e, Material.PINK_PETALS, 2.7, 0.7, 28); // somnolence
             Kit.later(28, () -> { if (Kit.alive(e) && Kit.hasChampion(c)) asleep(c, e, dmg); });
         }
         /** Sommeil de 2,25 s ; le coup qui réveille la cible est doublé en dégâts bruts, plafonné. */
         private void asleep(Player c, LivingEntity e, double cap) {
             Kit.sleep(e, 45);
             if (!Kit.isAsleep(e)) return;
+            List<Display> dream = Fx.ringOn(e, 0.8, Material.PINK_CONCRETE, 47); // endormie : lit et cercle, jusqu'au réveil
+            dream.addAll(Fx.itemOn(e, Material.PINK_BED, 2.7, 0.8, 47));
             ChampionStats ts = e instanceof Player p && Kit.hasChampion(p) ? Kit.stats(p) : null;
             double mr = ts == null ? 0 : ts.getFinalMagicResist() * 0.30;
             if (ts != null) ts.addBonusMR(-mr);
@@ -349,6 +418,7 @@ public final class Zoe extends BaseChampion {
                 boolean awake = !Kit.alive(e) || !Kit.isAsleep(e);
                 if (!awake && i < 46) { before[0] = Kit.hp(e); return; }
                 done[0] = true;
+                Fx.clear(dream);
                 if (ts != null) ts.addBonusMR(mr);
                 double lost = Kit.alive(e) ? before[0] - Kit.hp(e) : 0;
                 if (lost > 0.5 && Kit.hasChampion(c)) { Kit.pure(c, e, Math.min(cap, lost)); Kit.impact(e, Material.PINK_STAINED_GLASS); }
@@ -369,8 +439,9 @@ public final class Zoe extends BaseChampion {
         @Override public void cast(Player c, ChampionStats s, Player t) {
             Location origin = c.getLocation().clone();
             Location dest = Kit.ground(c, 5.75);
-            Kit.ring(origin, 0.8, Material.PURPLE_STAINED_GLASS, 28);
-            Kit.later(5, () -> {
+            portal(origin, 31);
+            portal(dest, 31);
+            Kit.later(8, () -> { // lancement 0,25 s, puis 0,15 s avant la téléportation
                 if (!Kit.alive(c) || !Kit.blinkTo(c, dest)) return;
                 Kit.slow(c, 0.99, 20); // sur place jusqu'au retour, mais elle peut attaquer et lancer ses sorts
                 Kit.sound(c, Sound.ENTITY_ENDERMAN_TELEPORT, 0.8f, 1.5f);
@@ -381,6 +452,17 @@ public final class Zoe extends BaseChampion {
                     Kit.sound(c, Sound.ENTITY_ENDERMAN_TELEPORT, 0.8f, 1.2f);
                 });
             });
+        }
+        /** Portail dressé, ouvert pendant {@code ticks}. */
+        private void portal(Location at, int ticks) {
+            Material rim = Material.PURPLE_CONCRETE, star = Material.YELLOW_CONCRETE;
+            double yaw = at.getYaw();
+            Fx.Model m = Fx.model(at, yaw, 0.05, ticks + 1, List.of(new Fx.Part(Material.MAGENTA_STAINED_GLASS, 0, 1.2, -0.6, 1.3, 2.0, 0.06),
+                    new Fx.Part(rim, 0.85, 1.2, -0.6, 0.18, 1.5, 0.18), new Fx.Part(rim, -0.85, 1.2, -0.6, 0.18, 1.5, 0.18), new Fx.Part(rim, 0, 2.35, -0.6, 1.0, 0.18, 0.18), new Fx.Part(rim, 0, 0.1, -0.6, 1.0, 0.18, 0.18),
+                    new Fx.Part(rim, 0.65, 2.1, -0.6, 0.4, 0.4, 0.16), new Fx.Part(rim, -0.65, 2.1, -0.6, 0.4, 0.4, 0.16), new Fx.Part(rim, 0.65, 0.3, -0.6, 0.4, 0.4, 0.16), new Fx.Part(rim, -0.65, 0.3, -0.6, 0.4, 0.4, 0.16),
+                    new Fx.Part(star, 0.35, 1.6, -0.55, 0.16, 0.16, 0.1), new Fx.Part(star, -0.3, 0.9, -0.55, 0.16, 0.16, 0.1)));
+            Kit.later(1, () -> m.pose(yaw, 0, 1, 5));
+            Kit.later(ticks - 5, () -> m.pose(yaw, 0, 0.02, 5));
         }
         @Override public String getDynamicDescription(ChampionStats s) {
             return "Se téléporte au point visé pendant 1 s, sans pouvoir marcher, puis revient à son point de départ. Elle peut attaquer et lancer ses sorts.";

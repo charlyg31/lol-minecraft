@@ -4,6 +4,8 @@ import fr.lolmc.LolPlugin;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
+import fr.lolmc.champion.kit.Fx.Part;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
 import fr.lolmc.champion.kit.Stealth;
 import fr.lolmc.item.ItemEffects;
@@ -13,6 +15,7 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
+import org.bukkit.entity.Display;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.util.Vector;
@@ -42,10 +45,39 @@ public final class Hwei extends BaseChampion {
     private final Map<UUID, Mark> marks = new HashMap<>();
     private final Map<UUID, Integer> consumedBy = new HashMap<>();
     private int casts = 0;
+    private final Map<UUID, List<Display>> markIcons = new HashMap<>();
     // Lueurs vibrantes : 3 prochains coups renforcés
     private int lights = 0, lastLightCast = -1;
     private long lightsUntil = 0;
     private double lightDmg = 0, lightMana = 0;
+    private final Fx.Model[] flares = new Fx.Model[3]; // une lueur par charge restante
+    private Fx.Model brush;                            // taches de peinture tant que la palette est ouverte
+
+    // ── Modèles ──
+    private static final Material LAVA = Material.ORANGE_STAINED_GLASS, WATER = Material.LIGHT_BLUE_STAINED_GLASS, DREAD = Material.PURPLE_STAINED_GLASS;
+    private static final Material[] TINT = {null, Material.ORANGE_CONCRETE, Material.CYAN_CONCRETE, Material.PURPLE_CONCRETE};
+    private static final List<Part> FIREBALL = List.of(
+            new Part(Material.SHROOMLIGHT, 0, 0, 0, 0.6, 0.6, 0.6), new Part(LAVA, 0, 0, 0, 1.1, 1.1, 1.1, 0.78), new Part(Material.MAGMA_BLOCK, 0, 0, -0.1, 0.8, 0.8, 0.8, 0.4),
+            new Part(LAVA, 0, 0, -0.9, 0.7, 0.7, 0.9), new Part(Material.YELLOW_STAINED_GLASS, 0, 0, -1.5, 0.35, 0.35, 0.8));
+    private static final List<Part> CREST = List.of(
+            new Part(WATER, 0, 0.25, 0, 2.2, 0.4, 0.3, -0.5), new Part(Material.WHITE_STAINED_GLASS, 0, 0.45, 0.15, 1.9, 0.12, 0.25), new Part(WATER, 0, 0.12, -0.5, 1.6, 0.2, 0.7));
+    /** Visage au rictus : masque pâle, yeux et sourire violets. */
+    private static final List<Part> GRIN = List.of(
+            new Part(Material.BLACK_CONCRETE, 0, 0, 0, 1.4, 1.4, 0.5), new Part(DREAD, 0, 0, -0.6, 1.1, 1.1, 0.9), new Part(DREAD, 0, 0, -1.3, 0.6, 0.6, 0.8),
+            new Part(Material.PEARLESCENT_FROGLIGHT, 0.36, 0.3, 0.26, 0.34, 0.2, 0.06), new Part(Material.PEARLESCENT_FROGLIGHT, -0.36, 0.3, 0.26, 0.34, 0.2, 0.06),
+            new Part(Material.BONE_BLOCK, 0, -0.35, 0.26, 0.7, 0.2, 0.06), new Part(Material.BONE_BLOCK, 0.45, -0.18, 0.26, 0.24, 0.24, 0.06), new Part(Material.BONE_BLOCK, -0.45, -0.18, 0.26, 0.24, 0.24, 0.06));
+    /** Œil des abysses, pupille vers l'avant. */
+    private static final List<Part> EYE = List.of(
+            new Part(Material.WHITE_CONCRETE, 0, 0, 0, 0.9, 0.9, 0.9), new Part(Material.WHITE_CONCRETE, 0, 0, 0, 1.05, 0.7, 0.7), new Part(Material.PURPLE_CONCRETE, 0, 0, 0.44, 0.55, 0.55, 0.1),
+            new Part(Material.BLACK_CONCRETE, 0, 0, 0.5, 0.2, 0.42, 0.1), new Part(Material.BLACK_CONCRETE, 0, 0.5, 0.1, 1.15, 0.2, 1.0, -0.3), new Part(Material.BLACK_CONCRETE, 0, -0.5, 0.1, 1.15, 0.2, 1.0, 0.3), new Part(DREAD, 0, 0, -0.1, 1.5, 1.5, 1.1));
+    /** Moitié de mâchoire : gencive de 6,8 blocs de large sur la demi-largeur du sort (1,7), crocs au bout. */
+    private static final List<Part> JAW = List.of(
+            new Part(Material.BLACK_CONCRETE, 0, 0.35, 0.75, 6.8, 0.3, 1.5), new Part(DREAD, 0, 0.55, 0.7, 6.4, 0.25, 1.2),
+            new Part(Material.BONE_BLOCK, -2.9, 0.1, 1.5, 0.4, 0.7, 0.35), new Part(Material.BONE_BLOCK, -1.45, 0.1, 1.5, 0.4, 0.9, 0.35), new Part(Material.BONE_BLOCK, 0, 0.1, 1.5, 0.4, 1.0, 0.35),
+            new Part(Material.BONE_BLOCK, 1.45, 0.1, 1.5, 0.4, 0.9, 0.35), new Part(Material.BONE_BLOCK, 2.9, 0.1, 1.5, 0.4, 0.7, 0.35));
+    private static final List<Part> DESPAIR = List.of(
+            new Part(Material.BLACK_CONCRETE, 0, 0, 0, 0.7, 0.7, 0.7, 0.78), new Part(Material.BLACK_STAINED_GLASS, 0, 0, 0, 1.2, 1.2, 1.2), new Part(DREAD, 0, 0, 0, 1.5, 0.9, 0.9, 0.5),
+            new Part(Material.PEARLESCENT_FROGLIGHT, 0, 0, 0.62, 0.5, 0.12, 0.06), new Part(Material.BLACK_STAINED_GLASS, 0, 0, -1.0, 0.5, 0.5, 0.9));
 
     public Hwei() {
         super("hwei", "Hwei", ChampionRole.MID,
@@ -66,6 +98,48 @@ public final class Hwei extends BaseChampion {
         initSystems(5.5, ResourceSystem.ResourceType.MANA, 480, 30, 7.5, 0.75);
     }
 
+    /** Modèle accroché à une unité ({@code spin} : degrés par tick, 0 = tourné comme elle) ; disparaît si elle meurt ou devient invisible. */
+    private static Fx.Model attach(LivingEntity e, double height, double scale, double spin, int ticks, List<Part> parts) {
+        Fx.Model m = Fx.model(e.getLocation().add(0, height, 0), e.getLocation().getYaw(), scale, ticks + 1, parts);
+        Kit.repeat(0, 1, ticks, i -> {
+            if (!m.alive()) return;
+            if (!Kit.alive(e) || e instanceof Player p && Stealth.is(p)) { m.remove(); return; }
+            Location at = e.getLocation().add(0, height, 0);
+            m.move(at);
+            if (spin != 0) m.pose(spin * (i + 1), 0, scale, 1);
+            else if (i % 2 == 0) m.pose(at.getYaw(), 0, scale, 2);
+        });
+        return m;
+    }
+    /** Modèle qui vole comme un projectile, à la même vitesse ; à retirer quand le projectile s'arrête. */
+    private static Fx.Model fly(Location from, Vector dir, double range, double speed, double scale, double spin, List<Part> parts) {
+        Vector d = dir.clone().normalize();
+        Location start = from.clone().setDirection(d);
+        int ticks = (int) Math.ceil(range / speed * 20) + 1;
+        Fx.Model m = Fx.model(start, start.getYaw(), scale, ticks + 2, parts);
+        m.pose(start.getYaw(), start.getPitch(), scale, 1);
+        Kit.repeat(0, 1, ticks, i -> {
+            if (!m.alive()) return;
+            m.move(start.clone().add(d.clone().multiply(Math.min(range, speed / 20 * (i + 1)))));
+            if (spin != 0) m.pose(start.getYaw() + spin * (i + 1), start.getPitch(), scale, 1);
+        });
+        return m;
+    }
+    /** Bande au sol de la longueur et de la largeur exactes du sort, pendant {@code ticks}. */
+    private static void strip(Location from, Vector dir, double length, double width, Material fill, Material edge, int ticks) {
+        double yaw = from.clone().setDirection(dir).getYaw(), w = width / 2;
+        Fx.Model m = Fx.model(from, yaw, 0.05, ticks, List.of(
+                new Part(fill, 0, 0.06, length / 2, width, 0.03, length),
+                new Part(edge, w, 0.1, length / 2, 0.1, 0.1, length), new Part(edge, -w, 0.1, length / 2, 0.1, 0.1, length)));
+        Kit.later(1, () -> m.pose(yaw, 0, 1, 4));
+    }
+    /** Cercle de {@code n} cubes, rayon {@code r} (pièces d'un modèle). */
+    private static List<Part> circle(Material m, int n, double r, double y, double size) {
+        List<Part> l = new ArrayList<>();
+        for (int i = 0; i < n; i++) l.add(new Part(m, r * Math.cos(2 * Math.PI * i / n), y, r * Math.sin(2 * Math.PI * i / n), size, size, size));
+        return l;
+    }
+
     // ── Dégâts et passif ──
 
     private void hit(Player c, LivingEntity t, double dmg, int cast) {
@@ -77,16 +151,24 @@ public final class Hwei extends BaseChampion {
         if (m != null && m.until() >= now && m.cast() != cast) {
             marks.remove(id);
             consumedBy.put(id, cast);
+            var icon = markIcons.remove(id);
+            if (icon != null) Fx.clear(icon);
             Location at = t.getLocation();
             Kit.blast(c, at, 2.85, 17, Material.MAGENTA_STAINED_GLASS, list -> {
+                Fx.sphere(at.clone().add(0, 0.8, 0), 1.6, Material.MAGENTA_STAINED_GLASS, 10);
                 for (var e : list) Kit.magic(c, e, Kit.byLevel(c, 40, 285) + 0.35 * getStats().getFinalAP());
             });
-        } else if (consumedBy.getOrDefault(id, -1) != cast) marks.put(id, new Mark(cast, now + 4000));
+        } else if (consumedBy.getOrDefault(id, -1) != cast) {
+            marks.put(id, new Mark(cast, now + 4000));
+            var icon = markIcons.get(id);
+            if (icon == null || icon.isEmpty() || !icon.getFirst().isValid()) markIcons.put(id, Fx.itemOn(t, Material.MAGENTA_DYE, 2.7, 0.6, 80));
+        }
     }
     /** Dégâts bonus des Lueurs vibrantes (une charge par sort ou par attaque). */
     private double light(Player c, LivingEntity t, int cast) {
         if (lights <= 0 || cast == lastLightCast || System.currentTimeMillis() > lightsUntil) return 0;
         lights--; lastLightCast = cast;
+        if (flares[lights] != null) flares[lights].remove();
         Kit.resource(c, lightMana);
         Kit.impact(t, Material.YELLOW_STAINED_GLASS);
         return Kit.isChampion(t) ? lightDmg : lightDmg / 2;
@@ -101,6 +183,10 @@ public final class Hwei extends BaseChampion {
             default -> new BaseAbility[]{new EQ(), new EW(), new EE(), new Wash()};
         };
         mood = m;
+        if (brush != null) brush.remove();
+        List<Part> paint = new ArrayList<>(circle(TINT[m], 3, 0.8, 0, 0.26));
+        paint.addAll(circle(Material.WHITE_STAINED_GLASS, 6, 0.8, 0, 0.12));
+        brush = attach(c, 1.3, 1, 8, 300, paint);
         for (int i = 1; i <= 4; i++) {
             palettes[m][i - 1].setLevel(1);
             setAbility(i, palettes[m][i - 1]);
@@ -110,13 +196,14 @@ public final class Hwei extends BaseChampion {
     }
     private void leaveMood(Player c) {
         mood = 0;
+        if (brush != null) { brush.remove(); brush = null; }
         for (int i = 1; i <= 4; i++) {
             base[i].setLevel(getLevelSystem().getAbilityRank(i));
             setAbility(i, base[i]);
             refreshSlot(c, i);
         }
     }
-    @Override public void onDeath(Player self, Player killer) { if (mood != 0) leaveMood(self); lights = 0; }
+    @Override public void onDeath(Player self, Player killer) { if (mood != 0) leaveMood(self); lights = 0; markIcons.values().forEach(Fx::clear); markIcons.clear(); }
 
     /** Sujet ouvert : les sorts dépendent du rang du sujet, pas de celui de l'emplacement. */
     @Override public void tryUseAbility(Player c, int slot, Player target) {
@@ -192,8 +279,10 @@ public final class Hwei extends BaseChampion {
         private double dmg(ChampionStats s) { return Kit.at(getLevel(), 50, 80, 110, 140, 170) + 0.80 * s.getFinalAP(); }
         @Override void paint(Player c, ChampionStats s, int cast) {
             double dmg = dmg(s), pct = Kit.at(getLevel(), 0.03, 0.04, 0.05, 0.06, 0.07);
-            Kit.shot(c, 10.75, 0.7, 20, false, Material.FIRE_CHARGE, null, (hits, at) -> {
-                Kit.burst(at, Material.ORANGE_STAINED_GLASS, 1.75);
+            Fx.Model ball = fly(c.getEyeLocation(), c.getEyeLocation().getDirection(), 10.75, 20, 1, 0, FIREBALL);
+            Kit.shot(c, 10.75, 0.7, 20, false, null, null, (hits, at) -> {
+                ball.remove();
+                Fx.explode(at.clone().subtract(0, 1, 0), 1.75, LAVA, Material.MAGMA_BLOCK);
                 Set<LivingEntity> all = new HashSet<>(Kit.enemies(c, at, 1.75));
                 all.addAll(hits);
                 for (var e : all) {
@@ -213,7 +302,11 @@ public final class Hwei extends BaseChampion {
         private double dmg(ChampionStats s) { return Kit.at(getLevel(), 60, 85, 110, 135, 160) + 0.30 * s.getFinalAP(); }
         @Override void paint(Player c, ChampionStats s, int cast) {
             double dmg = dmg(s), max = Kit.at(getLevel(), 2.0, 2.375, 2.75, 3.125, 3.5);
-            Kit.blast(c, Kit.ground(c, 19), 2.25, 30, Material.YELLOW_STAINED_GLASS, list -> {
+            Location at = Kit.ground(c, 19);
+            Kit.slow(c, 0.99, 10); // 0,5 s de lancement, puis 1 s avant la foudre
+            Kit.blast(c, at, 2.25, 30, Material.YELLOW_STAINED_GLASS, list -> {
+                Fx.bolt(at, Material.YELLOW_STAINED_GLASS);
+                Fx.pillar(at, 0.9, 11, Material.WHITE_STAINED_GLASS, 10);
                 for (var e : list) {
                     boolean alone = Kit.enemies(c, e.getLocation(), 4).size() <= 1;
                     double bonus = alone || Kit.immobilized(e) ? dmg * (max - 1) * (1 - Kit.hpRatio(e)) : 0;
@@ -241,16 +334,23 @@ public final class Hwei extends BaseChampion {
             Vector dir = Kit.facing(c);
             Set<UUID> blown = new HashSet<>();
             List<Location> lava = new ArrayList<>();
+            Kit.slow(c, 0.99, 7); // 0,35 s de lancement, puis 0,6 s avant la première éruption
+            strip(from, dir, 14.2, 4.5, LAVA, Material.MAGMA_BLOCK, 19);
+            Fx.crack(from, dir, 13, Material.MAGMA_BLOCK, 20);
             for (int k = 0; k < 7; k++) {
                 Location at = from.clone().add(dir.clone().multiply(1.8 + 1.7 * k));
-                Kit.blast(c, at, 2.25, 12 + 4 * k, Material.MAGMA_BLOCK, list -> {
-                    for (var e : list) if (blown.add(e.getUniqueId())) hit(c, e, dmg * scale(e), cast);
+                Kit.later(19 + 4 * k, () -> {
+                    if (!c.isOnline() || !Kit.hasChampion(c)) return;
+                    Fx.pillar(at, 1.3, 3.5, LAVA, 12);
+                    Fx.scatter(at, 2.25, Material.MAGMA_BLOCK, 6);
+                    Fx.disc(at, 2.25, LAVA, 50); // lave : même rayon et même durée que la brûlure
+                    c.getWorld().playSound(at, Sound.ENTITY_GENERIC_EXPLODE, 0.5f, 0.8f);
+                    for (var e : Kit.enemies(c, at, 2.25)) if (blown.add(e.getUniqueId())) hit(c, e, dmg * scale(e), cast);
                     lava.add(at);
-                    Kit.ring(at, 2.25, Material.MAGMA_BLOCK, 50);
                     Kit.later(50, () -> lava.remove(at));
                 });
             }
-            Kit.repeat(17, 5, 15, i -> {
+            Kit.repeat(24, 5, 15, i -> {
                 if (!c.isOnline() || !Kit.hasChampion(c)) return;
                 Set<LivingEntity> in = new HashSet<>(); // une seule brûlure même si deux fissures se chevauchent
                 for (Location at : lava) in.addAll(Kit.enemies(c, at, 2.25));
@@ -270,10 +370,11 @@ public final class Hwei extends BaseChampion {
             Location from = c.getLocation();
             Vector dir = Kit.facing(c);
             double ms = Kit.at(getLevel(), 0.30, 0.325, 0.35, 0.375, 0.40) + 0.03 * s.getFinalAP() / 100;
-            Kit.repeat(5, 10, (int) Kit.at(getLevel(), 8, 9, 10, 11, 12), i -> {
+            int waves = (int) Kit.at(getLevel(), 8, 9, 10, 11, 12);
+            Kit.later(5, () -> strip(from, dir, 12, 2.25, WATER, Material.WHITE_STAINED_GLASS, 10 * waves));
+            Kit.repeat(5, 10, waves, i -> {
                 if (!c.isOnline() || !Kit.hasChampion(c) || !c.getWorld().equals(from.getWorld())) return;
-                if (i % 2 == 0) for (double d = 1; d <= 12; d += 2.2)
-                    Kit.ring(from.clone().add(dir.clone().multiply(d)), 1.1, Material.LIGHT_BLUE_STAINED_GLASS, 22);
+                fly(from, dir, 11.5, 12, 1, 0, CREST); // vaguelettes qui montrent le sens du courant
                 for (Player a : Kit.allies(c, from, 14, true)) {
                     Vector to = a.getLocation().toVector().subtract(from.toVector()).setY(0);
                     double along = to.dot(dir);
@@ -295,12 +396,17 @@ public final class Hwei extends BaseChampion {
             Location at = Kit.ground(c, 6.5);
             double first = first(s);
             Map<UUID, Integer> given = new HashMap<>();
+            Kit.later(5, () -> {
+                Fx.disc(at, 3.5, Material.CYAN_STAINED_GLASS, 60);
+                Kit.ring(at, 3.5, WATER, 60);
+                Fx.wave(at, 3.5, WATER, 12);
+            });
             Kit.repeat(5, 5, 12, i -> {
                 if (!c.isOnline() || !Kit.hasChampion(c) || !c.getWorld().equals(at.getWorld())) return;
-                if (i % 2 == 0) Kit.ring(at, 3.5, Material.CYAN_STAINED_GLASS, 12);
                 for (Player a : Kit.allies(c, at, 3.5, true)) {
                     int n = given.merge(a.getUniqueId(), 1, Integer::sum);
                     if (n > 7) continue; // bouclier plein : le double du bouclier initial
+                    if (n == 1) Fx.shield(a, Material.CYAN_STAINED_GLASS, 60 - 5 * i);
                     double v = (n == 1 ? first : first / 6) * (a.equals(c) ? 1 : 0.85);
                     Kit.shield(c, a, v, 60 - 5 * i);
                 }
@@ -318,7 +424,13 @@ public final class Hwei extends BaseChampion {
         @Override void paint(Player c, ChampionStats s, int cast) {
             lights = 3; lightsUntil = System.currentTimeMillis() + 9000;
             lightDmg = dmg(s); lightMana = Kit.at(getLevel(), 45, 50, 55, 60, 65);
-            Kit.ring(c.getLocation(), 1, Material.YELLOW_STAINED_GLASS, 20);
+            Fx.rise(c, Material.YELLOW_STAINED_GLASS, 6);
+            for (int k = 0; k < 3; k++) {
+                double a = 2 * Math.PI * k / 3;
+                if (flares[k] != null) flares[k].remove();
+                flares[k] = attach(c, 1.3, 1, 6, 180, List.of(
+                        new Part(Material.SHROOMLIGHT, Math.cos(a), 0, Math.sin(a), 0.22, 0.22, 0.22), new Part(Material.YELLOW_STAINED_GLASS, Math.cos(a), 0, Math.sin(a), 0.38, 0.38, 0.38, 0.78)));
+            }
             Kit.sound(c, Sound.BLOCK_AMETHYST_BLOCK_CHIME, 1f, 1.5f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -335,11 +447,14 @@ public final class Hwei extends BaseChampion {
         @Override void paint(Player c, ChampionStats s, int cast) {
             double dmg = torment(getLevel(), s);
             int dur = (int) Math.round(20 * Kit.at(getLevel(), 1, 1.125, 1.25, 1.375, 1.5));
-            Kit.shot(c, 11, 0.7, 13, false, Material.CARVED_PUMPKIN, e -> {
+            Fx.Model face = fly(c.getEyeLocation(), c.getEyeLocation().getDirection(), 11, 13, 1, 0, GRIN);
+            Kit.shot(c, 11, 0.7, 13, false, null, e -> {
                 hit(c, e, dmg, cast);
                 Kit.fear(e, c.getLocation(), dur);
                 Kit.slow(e, 0.99 - 0.29 * Math.min(1, e.getLocation().distance(c.getLocation()) / 11), dur);
-            }, null);
+                Fx.itemOn(e, Material.WITHER_SKELETON_SKULL, 2.7, 0.8, dur);
+                Fx.sphere(e.getLocation().add(0, 1, 0), 1, DREAD, 10);
+            }, (hits, at) -> face.remove());
             Kit.sound(c, Sound.ENTITY_GHAST_SCREAM, 0.6f, 0.7f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -353,12 +468,19 @@ public final class Hwei extends BaseChampion {
             double dmg = torment(getLevel(), s);
             int root = (int) Math.round(20 * Kit.at(getLevel(), 1.2, 1.4, 1.6, 1.8, 2.0));
             Location at = Kit.ground(c, 9);
-            var eye = Kit.display(at.clone().add(0, 1, 0), Material.SEA_LANTERN, 0.5f, 0.5f);
+            Location hover = at.clone().add(0, 1.4, 0);
+            float yaw = c.getLocation().getYaw();
+            // Lancement (0,25 s), puis vol jusqu'au point visé à 17 blocs/s : l'œil ne guette qu'une fois posé
+            int landing = 5 + (int) Math.round(c.getEyeLocation().distance(hover) / 17 * 20);
+            Fx.Model eye = Fx.model(c.getEyeLocation(), yaw, 0.4, landing + 74, EYE);
+            Location start = c.getEyeLocation();
+            Kit.repeat(5, 1, landing - 4, i -> eye.move(start.clone().add(hover.toVector().subtract(start.toVector()).multiply(Math.min(1, (i + 1.0) / Math.max(1, landing - 5))))));
+            Kit.later(landing, () -> { eye.pose(yaw, 0, 1, 4); });
             boolean[] done = {false};
-            Kit.repeat(5, 2, 31, i -> {
+            Kit.repeat(landing, 2, 31, i -> {
                 if (done[0]) return;
                 if (i >= 30 || !c.isOnline() || !Kit.hasChampion(c)) { done[0] = true; eye.remove(); return; }
-                if (i % 5 == 0) Kit.ring(at, 3.5, Material.PURPLE_STAINED_GLASS, 12);
+                if (i % 10 == 0) { Kit.ring(at, 3.5, DREAD, 21); Fx.disc(at, 3.5, Material.BLACK_STAINED_GLASS, 21); }
                 if (i < 7) return; // l'œil s'ouvre après 0,7 s
                 Player best = null;
                 for (Player p : Kit.enemyChampions(c, at, 3.5))
@@ -366,12 +488,15 @@ public final class Hwei extends BaseChampion {
                 if (best == null) return;
                 done[0] = true;
                 Player target = best;
+                eye.pose(target.getLocation().setDirection(target.getLocation().toVector().subtract(hover.toVector())).getYaw(), 0, 1.25, 4); // l'œil fixe sa proie
                 Kit.later(6, () -> {
                     eye.remove();
                     if (!Kit.alive(target) || !Kit.hasChampion(c)) return;
-                    Kit.homingFrom(c, at.clone().add(0, 1, 0), target, 17, Material.ENDER_EYE, () -> {
+                    Fx.beam(hover, target.getLocation().add(0, 1, 0).toVector().subtract(hover.toVector()), hover.distance(target.getLocation().add(0, 1, 0)), 0.3, Material.PURPLE_CONCRETE, DREAD, 8);
+                    Kit.homingFrom(c, hover, target, 17, Material.ENDER_EYE, () -> {
                         hit(c, target, dmg, cast);
                         Kit.root(target, root);
+                        if (Kit.alive(target)) { Fx.ringOn(target, 0.9, Material.PURPLE_CONCRETE, root); Fx.spikes(target.getLocation(), 1, 6, Material.BLACK_CONCRETE, root); }
                         Kit.reveal(c, target, 50);
                     });
                 });
@@ -389,15 +514,21 @@ public final class Hwei extends BaseChampion {
             Location at = Kit.ground(c, 8);
             Vector f = Kit.facing(c), side = new Vector(-f.getZ(), 0, f.getX());
             Location from = at.clone().subtract(side.clone().multiply(3.4));
-            Kit.beam(from.clone().add(0, 0.2, 0), side, 6.8, Material.PURPLE_STAINED_GLASS, 12);
-            Kit.later(12, () -> {
+            Kit.slow(c, 0.99, 7); // 0,35 s de lancement, puis 0,6 s avant que la mâchoire claque
+            strip(from, side, 6.8, 3.4, Material.BLACK_STAINED_GLASS, DREAD, 20);
+            double yaw = from.clone().setDirection(f).getYaw();
+            Fx.Model near = Fx.model(at.clone().subtract(f.clone().multiply(1.7)), yaw, 1, 30, JAW), far = Fx.model(at.clone().add(f.clone().multiply(1.7)), yaw + 180, 1, 30, JAW);
+            near.pose(yaw, -20, 0.05, 1); far.pose(yaw + 180, -20, 0.05, 1);
+            Kit.later(3, () -> { near.pose(yaw, -75, 1, 8); far.pose(yaw + 180, -75, 1, 8); });
+            Kit.later(16, () -> { near.pose(yaw, 0, 1, 3); far.pose(yaw + 180, 0, 1, 3); });
+            Kit.later(19, () -> {
                 if (!c.isOnline() || !Kit.hasChampion(c)) return;
                 for (var e : Kit.inLine(c, from, side, 6.8, 1.7)) {
                     hit(c, e, dmg, cast);
                     Kit.pull(e, at, 3.4, 17);
                     Kit.slowDecaying(e, slow, 25);
                 }
-                Kit.burst(at, Material.PURPLE_STAINED_GLASS, 2);
+                Fx.scatter(at, 2.5, Material.BONE_BLOCK, 10);
                 Kit.sound(c, Sound.ENTITY_EVOKER_FANGS_ATTACK, 1f, 0.7f);
             });
         }
@@ -418,21 +549,34 @@ public final class Hwei extends BaseChampion {
         @Override public void cast(Player c, ChampionStats s, Player t) {
             double end = end(s), tick = tick(s);
             int cast = ++casts;
-            Kit.shotFrom(c, c.getEyeLocation(), c.getEyeLocation().getDirection(), 13.4, 0.9, 14, false, Material.ECHO_SHARD,
-                    Kit::isChampion, e -> despair(c, e, end, tick, cast), null);
+            Fx.Model blob = fly(c.getEyeLocation(), c.getEyeLocation().getDirection(), 13.4, 14, 1.2, 0, DESPAIR);
+            Kit.shotFrom(c, c.getEyeLocation(), c.getEyeLocation().getDirection(), 13.4, 0.9, 14, false, null,
+                    Kit::isChampion, e -> despair(c, e, end, tick, cast), (hits, at) -> blob.remove());
             Kit.sound(c, Sound.ENTITY_WARDEN_SONIC_CHARGE, 0.7f, 1.4f);
         }
+        /** Rayon de l'aura après {@code ticks} : elle s'étend de 2 à 5 blocs en 3 s. */
+        private static double radius(int ticks) { return 2 + 3 * Math.min(1, ticks / 60.0); }
         private void despair(Player c, LivingEntity e, double end, double tick, int cast) {
             Map<UUID, Integer> stacks = new HashMap<>();
             Location[] at = {e.getLocation()};
             boolean[] done = {false};
             Kit.reveal(c, e, 60);
+            // Le tableau grandit avec la zone : cercle au rayon exact, vision au-dessus de la victime
+            Fx.Model edge = Fx.model(at[0].clone().add(0, 0.15, 0), 0, radius(0), 64, circle(Material.BLACK_CONCRETE, 28, 1, 0, 0.09));
+            Fx.Model inner = Fx.model(at[0].clone().add(0, 0.1, 0), 0, radius(0), 64, circle(DREAD, 14, 0.6, 0, 0.12));
+            Fx.Model orb = Fx.model(at[0].clone().add(0, 3.4, 0), 0, 0.5, 64, DESPAIR);
+            Kit.repeat(0, 1, 60, i -> {
+                if (done[0] || !Kit.alive(e) || !c.isOnline()) { edge.remove(); inner.remove(); orb.remove(); return; }
+                if (e instanceof Player p && Stealth.is(p)) return; // ne pas trahir une victime devenue invisible
+                Location l = e.getLocation();
+                edge.move(l.clone().add(0, 0.15, 0)); inner.move(l.clone().add(0, 0.1, 0)); orb.move(l.clone().add(0, 3.4, 0));
+                edge.pose(3 * i, 0, radius(i + 1), 1); inner.pose(-6 * i, 0, radius(i + 1), 1); orb.pose(8 * i, 0, 0.5 + i / 50.0, 1);
+            });
             Kit.repeat(0, 5, 13, i -> {
                 if (done[0] || !c.isOnline() || !Kit.hasChampion(c)) return;
                 if (Kit.alive(e)) at[0] = e.getLocation();
                 if (i < 12 && Kit.alive(e)) {
-                    if (i % 2 == 0) Kit.ring(at[0], 5, Material.BLACK_STAINED_GLASS, 12);
-                    for (var x : Kit.enemies(c, at[0], 5)) {
+                    for (var x : Kit.enemies(c, at[0], radius(5 * i))) {
                         int n = stacks.merge(x.getUniqueId(), 1, Integer::sum);
                         hit(c, x, tick, cast);
                         Kit.slow(x, Math.min(0.99, 0.10 * n), 6);
@@ -440,13 +584,15 @@ public final class Hwei extends BaseChampion {
                     return;
                 }
                 done[0] = true;
-                Kit.burst(at[0], Material.BLACK_STAINED_GLASS, 5);
-                for (var x : Kit.enemies(c, at[0], 5)) hit(c, x, end, cast);
+                double r = radius(5 * i); // rayon atteint, 5 blocs au bout des 3 s
+                Fx.explode(at[0], r, Material.BLACK_STAINED_GLASS, Material.PURPLE_CONCRETE);
+                Fx.spikes(at[0], r, 14, DREAD, 8);
+                for (var x : Kit.enemies(c, at[0], r)) hit(c, x, end, cast);
                 Kit.sound(c, Sound.ENTITY_WARDEN_SONIC_BOOM, 0.7f, 1.2f);
             });
         }
         @Override public String getDynamicDescription(ChampionStats s) {
-            return String.format("Vision accrochée à un champion pendant 3 s : ralentit de plus en plus autour de lui (%.1f dégâts par quart de seconde), puis explose : %.0f dégâts magiques.", tick(s), end(s));
+            return String.format("Vision accrochée à un champion pendant 3 s : ralentit de plus en plus autour de lui, sur une zone qui s'étend (%.1f dégâts par quart de seconde), puis explose : %.0f dégâts magiques.", tick(s), end(s));
         }
     }
 }

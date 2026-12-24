@@ -1,5 +1,6 @@
 package fr.lolmc.champion.impl.mid;
 
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.LolPlugin;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
@@ -39,6 +40,11 @@ public final class Talon extends BaseChampion {
     // R : lames au sol, en attente de revenir
     private final List<Location> blades = new ArrayList<>();
     private boolean shadow = false;
+    private final List<Fx.Model> planted = new ArrayList<>(); // lames affichées, plantées en anneau
+
+    /** Lame de Talon : pointe vers l'avant. */
+    private static final List<Fx.Part> BLADE = List.of(new Fx.Part(Material.IRON_BLOCK, 0, 0, 0.3, 0.22, 0.06, 1), new Fx.Part(Material.POLISHED_BLACKSTONE, 0, 0, -0.35, 0.4, 0.1, 0.14));
+    private void clearPlanted() { planted.forEach(Fx.Model::remove); planted.clear(); }
     private long shadowAt;
 
     public Talon() {
@@ -57,7 +63,7 @@ public final class Talon extends BaseChampion {
     private void wound(LivingEntity t) {
         if (!Kit.alive(t) || !Kit.isChampion(t) && !Kit.isMonster(t)) return;
         if (bleeding.getOrDefault(t.getUniqueId(), 0L) > System.currentTimeMillis()) return;
-        if (wounds.add(t) == 3) Kit.impact(t, Material.REDSTONE_BLOCK);
+        if (wounds.add(t) == 3) { Fx.cut(t, Material.RED_STAINED_GLASS, 2); Fx.icon(t, Material.REDSTONE, 40); } // prête à saigner
     }
 
     private void setQRange(double v) { setAutoAttackRange(getAutoAttackRange() + v - qRange); qRange = v; }
@@ -69,7 +75,7 @@ public final class Talon extends BaseChampion {
     }
     @Override public void onDeath(Player self, Player killer) {
         setQRange(0);
-        if (shadow) { shadow = false; blades.clear(); ((R) getAbility(4)).finish(self); }
+        if (shadow) { shadow = false; blades.clear(); clearPlanted(); ((R) getAbility(4)).finish(self); }
     }
 
     /** Les lames d'Assaut ténébreux reviennent vers la cible, ou vers Talon. */
@@ -84,6 +90,7 @@ public final class Talon extends BaseChampion {
         r.finish(c);
         int wait = (int) Math.max(1, (800 - (System.currentTimeMillis() - shadowAt)) / 50);
         Kit.later(wait, () -> {
+            clearPlanted();
             if (!c.isOnline() || !Kit.hasChampion(c)) return;
             Location dest = (Kit.alive(target) ? target : c).getLocation().add(0, 1, 0);
             Set<UUID> hit = new HashSet<>();
@@ -106,7 +113,9 @@ public final class Talon extends BaseChampion {
                 wounds.consume(t);
                 bleeding.put(t.getUniqueId(), System.currentTimeMillis() + 2000);
                 Kit.dot(c, t, Kit.byLevel(c, 80, 280) + 2.10 * s.getBonusAD(), 8, 5, DmgType.PHYSICAL);
-                Kit.impact(t, Material.RED_CONCRETE);
+                Fx.cut(t, Material.RED_CONCRETE, 3);
+                Fx.scatter(t.getLocation(), 1.3, Material.REDSTONE_BLOCK, 8);
+                Kit.repeat(10, 10, 3, i -> { if (Kit.alive(t)) Kit.impact(t, Material.REDSTONE_BLOCK); }); // saigne 2 s
                 Kit.msg(c, "🩸 Saignée fatale !", NamedTextColor.RED);
             } else if (wounds.get(t) > 0) wounds.add(t.getUniqueId(), 0); // durée prolongée
             converge(c, t);
@@ -127,11 +136,12 @@ public final class Talon extends BaseChampion {
             leapUntil = System.currentTimeMillis() + 1000;
             if (c.getLocation().distance(target.getLocation()) <= 3) { // au contact : coup critique
                 LolPlugin.getInstance().getAutoAttackManager().resetAttackTimer(c);
-                Kit.later(4, () -> strike(c, target, dmg * 1.5));
+                Kit.later(4, () -> { if (Kit.alive(c) && Kit.alive(target)) Fx.slash(c, 2.8, 130, Material.LIGHT_GRAY_STAINED_GLASS); strike(c, target, dmg * 1.5); });
                 return;
             }
             if (Kit.immobilized(c)) { cancelCast(); leapUntil = 0; return; }
             Kit.sound(c, Sound.ENTITY_PHANTOM_FLAP, 1f, 1.4f);
+            Fx.trail(c, Material.GRAY_STAINED_GLASS, 8);
             Kit.dashTo(c, target, 14, () -> {
                 strike(c, target, dmg);
                 setQRange(0.75); qRangeUntil = System.currentTimeMillis() + 1000;
@@ -141,6 +151,8 @@ public final class Talon extends BaseChampion {
             leapUntil = 0;
             if (!Kit.alive(c) || !Kit.alive(t) || !Kit.isEnemy(c, t)) return;
             Kit.phys(c, t, dmg);
+            Fx.thrust(c.getLocation().add(0, 1.1, 0), Kit.toward(c.getLocation(), t.getLocation()), 2.2, 0.3, Material.IRON_BLOCK);
+            Fx.cut(t, Material.RED_STAINED_GLASS, 2);
             Kit.sound(c, Sound.ENTITY_PLAYER_ATTACK_CRIT, 1f, 0.8f);
             if (!Kit.alive(t) || Kit.hp(t) <= 0) { // cible tuée
                 Kit.heal(c, c, Kit.byLevel(c, 9, 55));
@@ -167,17 +179,23 @@ public final class Talon extends BaseChampion {
             double out = out(s), back = back(s), slow = Kit.at(getLevel(), 0.40, 0.45, 0.50, 0.55, 0.60);
             Set<UUID> first = new HashSet<>(), second = new HashSet<>();
             for (int a = -11; a <= 11; a += 11)
-                Kit.shotFrom(c, c.getEyeLocation(), c.getEyeLocation().getDirection().rotateAroundY(Math.toRadians(a)), 9, 0.75, 25, true,
+                Kit.shotFrom(c, c.getEyeLocation(), c.getEyeLocation().getDirection().rotateAroundY(Math.toRadians(a)), 9, 0.75, 25.7, true,
                         Material.IRON_SWORD, null, e -> {
                     if (first.add(e.getUniqueId())) { Kit.phys(c, e, out); wound(e); }
-                }, (l, end) -> Kit.later(14, () -> {
+                }, (l, end) -> {
+                    // La lame tourne sur place 0,7 s avant de revenir
+                    Fx.Model hover = Fx.model(end, 0, 1.2, 16, BLADE);
+                    Kit.repeat(1, 2, 7, i -> hover.pose((i + 1) * 60, 0, 1.2, 2));
+                    Kit.later(14, () -> {
+                    hover.remove();
                     if (!c.isOnline() || !Kit.hasChampion(c) || !end.getWorld().equals(c.getWorld())) return;
                     Vector v = c.getEyeLocation().toVector().subtract(end.toVector());
                     Kit.shotFrom(c, end, v, Math.min(50, v.length()), 0.75, 30, true, Material.IRON_SWORD, null, e -> {
                         if (!second.add(e.getUniqueId())) return;
                         Kit.phys(c, e, back); Kit.slow(e, slow, 20); wound(e);
                     }, null);
-                }));
+                    });
+                });
             Kit.sound(c, Sound.ITEM_TRIDENT_THROW, 1f, 1.5f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -217,6 +235,7 @@ public final class Talon extends BaseChampion {
             }
             used.put(wall, now + (long) (1000 * Kit.at(getLevel(), 160, 135, 110, 85, 60)));
             // Rester invisible : franchir un mur n'interrompt pas Assaut ténébreux
+            if (!shadow) Fx.scatter(from, 1.2, Material.LIGHT_GRAY_STAINED_GLASS, 8); // rien de visible pendant l'ultime
             if (shadow) Stealth.invisible(c, (int) Math.max(1, (2500 - (now - shadowAt)) / 50));
             Location end = dest;
             Vector path = end.toVector().subtract(from.toVector());
@@ -271,7 +290,19 @@ public final class Talon extends BaseChampion {
                     if (hit.add(e.getUniqueId())) { Kit.phys(c, e, dmg); wound(e); }
                 }, null);
             }
-            Kit.ring(c.getLocation(), 5.5, Material.LIGHT_GRAY_STAINED_GLASS, 50);
+            // Les lames se plantent au bout de leur course et y restent jusqu'à leur retour
+            clearPlanted();
+            Kit.later(5, () -> {
+                if (!Kit.alive(c)) return;
+                for (int i = 0; i < 12; i++) {
+                    Location end = center.clone().add(new Vector(1, 0, 0).rotateAroundY(Math.PI * i / 6).multiply(5.5)).subtract(0, 0.5, 0);
+                    Fx.Model b = Fx.model(end, end.getYaw(), 1.2, 70, BLADE);
+                    b.pose(end.clone().setDirection(new Vector(1, 0, 0).rotateAroundY(Math.PI * i / 6)).getYaw(), 65, 1.2, 2);
+                    planted.add(b);
+                }
+            });
+            Fx.wave(c.getLocation(), 5.5, Material.LIGHT_GRAY_STAINED_GLASS, 10);
+            Kit.ring(c.getLocation(), 5.5, Material.GRAY_STAINED_GLASS, 50);
             Stealth.invisible(c, 50);
             Kit.speed(c, Kit.at(getLevel(), 0.40, 0.55, 0.70), 50);
             Kit.sound(c, Sound.ENTITY_ILLUSIONER_CAST_SPELL, 1f, 0.7f);

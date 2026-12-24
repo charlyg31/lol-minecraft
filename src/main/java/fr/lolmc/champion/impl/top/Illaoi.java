@@ -4,6 +4,7 @@ import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
 import fr.lolmc.champion.base.EmpoweredAttack;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
 import fr.lolmc.champion.kit.Stacks;
 import fr.lolmc.champion.kit.Summon;
@@ -14,13 +15,17 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.Allay;
+import org.bukkit.entity.Display;
 import org.bukkit.entity.Guardian;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
+import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.util.Vector;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /** Illaoi, valeurs du wiki LoL. */
 public final class Illaoi extends BaseChampion {
@@ -32,6 +37,30 @@ public final class Illaoi extends BaseChampion {
     private long nextTentacle = 0;
     private long leapUntil = 0; // R actif : recharge du W divisée par deux
     private final Stacks recentSlams = new Stacks(2, 660);
+    private final Map<Summon, Fx.Model> bodies = new HashMap<>(); // corps visible de chaque tentacule
+    private final List<Display> lessonMark = new ArrayList<>();   // Âpre leçon prête
+
+    private static final double IDLE = 0.45; // taille d'une tentacule au repos
+    /** Tentacule de 8 blocs couchée vers l'avant : elle se dresse et s'abat en changeant d'inclinaison. */
+    private static final List<Fx.Part> TENTACLE_PARTS = tentacleParts();
+    private static List<Fx.Part> tentacleParts() {
+        List<Fx.Part> l = new ArrayList<>();
+        for (int i = 0; i < 8; i++) {
+            double w = 1.15 - 0.12 * i, x = 0.14 * Math.sin(i * 1.1);
+            l.add(new Fx.Part(i % 2 == 0 ? Material.DARK_PRISMARINE : Material.PRISMARINE_BRICKS, x, 0.5, i + 0.5, w, w * 0.8, 1.1));
+            if (i % 2 == 1) l.add(new Fx.Part(Material.SEA_LANTERN, x, 0.5 - w * 0.42, i + 0.5, w * 0.45, 0.1, 0.45)); // ventouses
+        }
+        return l;
+    }
+    /** Idole dorée qu'Illaoi abat avec Acte de foi. */
+    private static final List<Fx.Part> IDOL = List.of(
+            new Fx.Part(Material.GOLD_BLOCK, 0, 1.0, 0, 1.5, 1.5, 1.2), new Fx.Part(Material.GOLD_BLOCK, 0, 0.2, 0, 1.1, 0.5, 0.9),
+            new Fx.Part(Material.RAW_GOLD_BLOCK, 0, 1.95, 0, 1.1, 0.5, 0.9), new Fx.Part(Material.DARK_PRISMARINE, 0.4, 1.2, 0.6, 0.35, 0.3, 0.15),
+            new Fx.Part(Material.DARK_PRISMARINE, -0.4, 1.2, 0.6, 0.35, 0.3, 0.15), new Fx.Part(Material.SEA_LANTERN, 0, 0.7, 0.62, 0.8, 0.2, 0.12),
+            new Fx.Part(Material.PRISMARINE_BRICKS, 0.95, 0.9, 0, 0.4, 0.4, 0.9, 0.6), new Fx.Part(Material.PRISMARINE_BRICKS, -0.95, 0.9, 0, 0.4, 0.4, 0.9, 0.6));
+    private static double yaw(Vector d) { return Math.toDegrees(Math.atan2(-d.getX(), d.getZ())); }
+
+    @Override public void onDeath(Player c, Player killer) { Fx.clear(lessonMark); }
 
     public Illaoi() {
         super("illaoi", "Illaoi", ChampionRole.TOP,
@@ -82,6 +111,16 @@ public final class Illaoi extends BaseChampion {
         else s.onTick(x -> { if (Kit.alive(c) && x.location().distance(c.getLocation()) <= 20) x.extend(5); });
         s.spawn();
         Kit.burst(at, Material.PRISMARINE, 1);
+        // Corps de la tentacule : dressé tant qu'elle vit, recréé s'il disparaît
+        BukkitTask[] task = new BukkitTask[1];
+        task[0] = Kit.repeat(1, 5, Integer.MAX_VALUE, i -> {
+            Fx.Model m = bodies.get(s);
+            if (!s.alive()) { if (m != null) m.remove(); bodies.remove(s); task[0].cancel(); return; }
+            if (m != null && m.alive()) return;
+            Fx.Model body = Fx.model(s.location(), 0, 0.05, 6000, TENTACLE_PARTS);
+            bodies.put(s, body);
+            Kit.later(1, () -> body.pose(0, -84, IDLE, 5)); // jaillit en 0,25 s
+        });
     }
 
     private double slamDamage(ChampionStats s) {
@@ -91,10 +130,23 @@ public final class Illaoi extends BaseChampion {
         return (base + 1.10 * s.getFinalAD() + 0.40 * s.getFinalAP()) * (1 + bonus);
     }
 
-    private void slam(Player c, Location from, Vector dir, int delay) {
+    /** La tentacule se dresse, puis touche le sol exactement au bout de {@code delay} ticks. */
+    private void strike(Fx.Model body, Location at, Vector d, int delay) {
+        boolean once = body == null || !body.alive();
+        Fx.Model m = once ? Fx.model(at, yaw(d), 0.05, delay + 13, TENTACLE_PARTS) : body;
+        double y = yaw(d);
+        Kit.later(1, () -> m.pose(y, -78, 1, Math.max(3, delay - 6)));
+        Kit.later(delay - 4, () -> m.pose(y, -42, 1, 2));
+        Kit.later(delay - 2, () -> m.pose(y, 0, 1, 2));
+        Kit.later(delay + 6, () -> m.pose(y, once ? 0 : -84, once ? 0.03 : IDLE, 6));
+    }
+
+    private void slam(Player c, Location from, Vector dir, int delay, Fx.Model body) {
         Location at = from.clone();
         Vector d = Kit.flat(dir);
-        Kit.beam(at.clone().add(0, 0.3, 0), d, SLAM_RANGE, Material.PRISMARINE_BRICKS, delay);
+        // Bande au sol : la zone frappée, visible jusqu'à l'impact
+        Fx.model(at, yaw(d), 1, delay, List.of(new Fx.Part(Material.CYAN_STAINED_GLASS, 0, 0.06, SLAM_RANGE / 2, 2, 0.04, SLAM_RANGE)));
+        strike(body, at, d, delay);
         Kit.later(delay, () -> {
             if (!Kit.alive(c) || !Kit.hasChampion(c)) return;
             double dmg = slamDamage(getStats());
@@ -107,6 +159,8 @@ public final class Illaoi extends BaseChampion {
                 healed |= Kit.isChampion(e) || isSpirit(e);
             }
             if (healed) Kit.heal(c, c, 0.05 * Kit.missingHp(c));
+            Fx.crack(at, d, SLAM_RANGE, Material.DARK_PRISMARINE, 6);
+            Fx.scatter(at.clone().add(d.clone().multiply(SLAM_RANGE * 0.7)), 1.6, Material.PRISMARINE, 8);
             c.getWorld().playSound(at, Sound.ENTITY_GENERIC_SPLASH, 1f, 0.6f);
         });
     }
@@ -117,7 +171,7 @@ public final class Illaoi extends BaseChampion {
     private void command(Player c, LivingEntity t) {
         for (Summon s : Summon.of(c, TENTACLE))
             if (Kit.flatDistance(s.location(), t.getLocation()) <= SLAM_RANGE + 1)
-                slam(c, s.location(), Kit.toward(s.location(), t.getLocation()), leapUntil > System.currentTimeMillis() ? 10 : 15);
+                slam(c, s.location(), Kit.toward(s.location(), t.getLocation()), leapUntil > System.currentTimeMillis() ? 10 : 15, bodies.get(s));
     }
 
     class AA extends BasicAttackAbility {
@@ -133,7 +187,8 @@ public final class Illaoi extends BaseChampion {
         }
         @Override public void cast(Player c, ChampionStats s, Player t) {
             Kit.slow(c, 0.95, 15); // immobile pendant le coup
-            slam(c, c.getLocation(), Kit.facing(c), 15);
+            slam(c, c.getLocation(), Kit.facing(c), 15, null);
+            Kit.sound(c, Sound.ENTITY_ELDER_GUARDIAN_AMBIENT_LAND, 1f, 0.8f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
             return String.format("Une tentacule s'abat devant Illaoi : %.0f dégâts physiques. Passif : dégâts des tentacules +%.0f%%. "
@@ -154,17 +209,24 @@ public final class Illaoi extends BaseChampion {
         }
         @Override public void cast(Player c, ChampionStats s, Player t) {
             double min = min();
+            Fx.clear(lessonMark);
+            lessonMark.addAll(Fx.itemOn(c, Material.HEART_OF_THE_SEA, 2.7, 0.7, 120));
             EmpoweredAttack.arm(c, 6000, (a, e, normal) -> {
+                Fx.clear(lessonMark);
                 double bonus = Math.max(min, pct(s) * Kit.maxHp(e));
                 if (!Kit.isChampion(e)) bonus = Math.min(300, bonus);
                 command(a, e);
                 Kit.phys(a, e, bonus);
-                Kit.impact(e, Material.GOLD_BLOCK);
+                Fx.cut(e, Material.GOLD_BLOCK, 1);
+                Fx.wave(e.getLocation(), 1.4, Material.CYAN_STAINED_GLASS, 7);
                 return false;
             });
             // Cible visée hors de portée d'attaque : Illaoi bondit sur elle
             LivingEntity far = Kit.aimed(c, 4.8);
-            if (far != null && Kit.flatDistance(c.getLocation(), far.getLocation()) > getAutoAttackRange()) Kit.dashTo(c, far, 12, null);
+            if (far != null && Kit.flatDistance(c.getLocation(), far.getLocation()) > getAutoAttackRange()) {
+                Fx.trail(c, Material.CYAN_STAINED_GLASS, 9);
+                Kit.dashTo(c, far, 12, null);
+            }
             Kit.sound(c, Sound.ITEM_TRIDENT_RIPTIDE_1, 1f, 0.8f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -201,7 +263,11 @@ public final class Illaoi extends BaseChampion {
             ChampionStats vs = Kit.stats(victim);
             double[] last = {Math.max(1, Kit.hp(victim))};
             boolean[] broken = {false};
-            Summon.of(victim, at, Allay.class, SPIRIT).hp(last[0]).resist(vs.getFinalArmor(), vs.getFinalMagicResist())
+            int[] beats = {0};
+            int rhythm = (int) (4 * Kit.byStep(c, new int[]{7, 13}, 4.5, 4, 3.5)); // passages (5 ticks) entre deux coups des tentacules
+            Location torn = victim.getLocation();
+            Fx.link(c, victim, Material.CYAN_STAINED_GLASS, 0.22, 15); // la vrille arrache l'esprit
+            Summon spirit = Summon.of(victim, torn, Allay.class, SPIRIT).hp(last[0]).resist(vs.getFinalArmor(), vs.getFinalMagicResist())
                     .fixed().scale(2.5).life(140)
                     .onTick(x -> {
                         double hp = Kit.hp(x.mob()), lost = last[0] - hp;
@@ -209,8 +275,10 @@ public final class Illaoi extends BaseChampion {
                         if (lost > 0.5) echoDamage(c, victim, lost * echo);
                         if (!Kit.alive(victim) || !Kit.alive(c)) x.end();
                         else if (x.location().distance(victim.getLocation()) > 15) { broken[0] = true; x.end(); }
-                        else Kit.beam(x.location().add(0, 1, 0), victim.getLocation().toVector().subtract(x.location().toVector()),
-                                    x.location().distance(victim.getLocation()), Material.SOUL_SAND, 5);
+                        else {
+                            if (!fr.lolmc.champion.kit.Stealth.is(victim)) Fx.link(x.mob(), victim, Material.LIGHT_BLUE_STAINED_GLASS, 0.14, 7);
+                            if (++beats[0] % rhythm == 4) command(c, x.mob());
+                        }
                     })
                     .onEnd(x -> {
                         if (!broken[0] && Kit.hp(x.mob()) <= 0) { // esprit détruit
@@ -219,6 +287,8 @@ public final class Illaoi extends BaseChampion {
                         }
                         if (broken[0]) vessel(c, victim);
                     }).spawn();
+            Vector pull = at.toVector().subtract(torn.toVector());
+            Kit.repeat(0, 1, 15, i -> { if (spirit.alive()) spirit.mob().teleport(torn.clone().add(pull.clone().multiply((i + 1) / 15.0))); }); // tiré en 0,75 s
             Kit.msg(victim, "👻 Illaoi t'arrache ton esprit : éloigne-toi !", NamedTextColor.DARK_AQUA);
         }
         private void echoDamage(Player c, Player victim, double amount) {
@@ -229,6 +299,8 @@ public final class Illaoi extends BaseChampion {
             if (!Kit.alive(c) || !Kit.hasChampion(c) || !Kit.alive(victim)) return;
             Kit.slow(victim, 0.80, 30);
             Kit.msg(victim, "🐙 Réceptacle : les tentacules te traquent !", NamedTextColor.DARK_AQUA);
+            Fx.itemOn(victim, Material.SOUL_LANTERN, 2.7, 0.8, 80);
+            Fx.scatter(victim.getLocation(), 1.5, Material.LIGHT_BLUE_STAINED_GLASS, 10);
             growAtWall(c, victim.getLocation());
             int period = (int) (20 * Kit.byStep(c, new int[]{7, 13}, 4.5, 4, 3.5));
             Kit.repeat(5, period, 1 + 75 / period, i -> { if (Kit.alive(c) && Kit.alive(victim)) command(c, victim); });
@@ -250,11 +322,22 @@ public final class Illaoi extends BaseChampion {
         @Override public void cast(Player c, ChampionStats s, Player t) {
             double dmg = dmg(s);
             Kit.slow(c, 0.95, 10);
-            Kit.ring(c.getLocation(), 5, Material.GOLD_BLOCK, 12);
+            Location land = c.getLocation();
+            Kit.ring(land, 5, Material.GOLD_BLOCK, 10);
+            Fx.disc(land, 5, Material.CYAN_STAINED_GLASS, 10);
+            // L'idole géante monte puis s'écrase avec elle
+            Fx.Model idol = Fx.model(land, land.getYaw(), 0.1, 30, IDOL);
+            Kit.repeat(0, 1, 11, i -> {
+                if (!Kit.alive(c)) { idol.remove(); return; }
+                idol.move(land.clone().add(0, i <= 5 ? 2.5 + 0.7 * i : 6 - 1.2 * (i - 5), 0));
+                if (i == 1) idol.pose(land.getYaw(), 0, 1.6, 5);
+            });
+            c.setVelocity(new Vector(0, 0.42, 0)); // bond de 0,5 s
             Kit.later(10, () -> {
                 if (!Kit.alive(c)) return;
                 leapUntil = System.currentTimeMillis() + 8000;
-                Kit.burst(c.getLocation(), Material.GOLD_BLOCK, 5);
+                Fx.explode(land, 5, Material.CYAN_STAINED_GLASS, Material.GOLD_BLOCK);
+                Kit.later(12, () -> idol.pose(land.getYaw(), 0, 0.03, 5));
                 Kit.sound(c, Sound.ENTITY_GENERIC_EXPLODE, 1f, 0.6f);
                 List<Vector> dirs = new ArrayList<>();
                 for (var e : Kit.enemies(c, c.getLocation(), 5)) {

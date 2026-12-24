@@ -5,19 +5,24 @@ import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
 import fr.lolmc.champion.base.EmpoweredAttack;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
 import fr.lolmc.champion.kit.Stealth;
 import fr.lolmc.stats.ChampionStats;
 import fr.lolmc.stats.ResourceSystem;
 import net.kyori.adventure.text.format.NamedTextColor;
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
+import org.bukkit.entity.Display;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
+import org.bukkit.util.Vector;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
@@ -42,6 +47,9 @@ public final class Rengar extends BaseChampion {
     // Traque
     private long huntStart = 0, huntUntil = 0;
     private UUID quarry;
+    // Visuels : griffes prêtes, marque de la proie
+    private List<Display> claws, preyMark;
+    private UUID preyMarked;
 
     public Rengar() {
         super("rengar", "Rengar", ChampionRole.JUNGLE,
@@ -60,7 +68,22 @@ public final class Rengar extends BaseChampion {
     private boolean ferocious() { return getResourceSystem() != null && getResourceSystem().getCurrent() >= 4; }
     private void gain(Player c) {
         Kit.resource(c, 1);
-        if (ferocious()) Kit.msg(c, "🦁 Férocité : prochain sort renforcé !", NamedTextColor.GOLD);
+        if (!ferocious()) return;
+        Kit.msg(c, "🦁 Férocité : prochain sort renforcé !", NamedTextColor.GOLD);
+        if (!Stealth.is(c)) Fx.rise(c, Material.ORANGE_STAINED_GLASS, 8);
+    }
+    private void clearClaws() { if (claws != null) { Fx.clear(claws); claws = null; } }
+    private void clearPrey() { if (preyMark != null) { Fx.clear(preyMark); preyMark = null; } preyMarked = null; }
+    /** Modèle qui accompagne un projectile à la même vitesse, jusqu'à ce que {@code over[0]} soit vrai. */
+    private static void fly(Fx.Model m, Location from, Vector dir, double range, double speed, double scale, double spin, boolean[] over) {
+        Vector d = dir.clone().normalize();
+        double yaw = Math.toDegrees(Math.atan2(-d.getX(), d.getZ())), pitch = -Math.toDegrees(Math.asin(d.getY()));
+        m.pose(yaw, pitch, scale, 0);
+        Kit.repeat(0, 1, (int) Math.ceil(range / speed * 20) + 3, i -> {
+            if (over[0] || !m.alive()) { m.remove(); return; }
+            m.move(from.clone().add(d.clone().multiply(Math.min(range, speed / 20 * (i + 1)))));
+            if (spin != 0) m.pose(yaw + spin * (i + 1), pitch, scale, 1);
+        });
     }
     /** Consomme la férocité pleine ; vrai si le sort est renforcé. */
     private boolean spend(Player c) {
@@ -82,7 +105,7 @@ public final class Rengar extends BaseChampion {
         double own = getStats().getBonusAD() - trophyAD, want = trophies.size() * trophies.size() / 100.0 * Math.max(0, own);
         if (Math.abs(want - trophyAD) > 0.01) { getStats().addBonusAD(want - trophyAD); trophyAD = want; }
         setAutoAttackRange(EmpoweredAttack.isArmed(self.getUniqueId()) ? 2.8 : 2.55);
-        if (hunting()) hunt(self, now);
+        if (hunting()) hunt(self, now); else clearPrey();
         var bush = LolPlugin.getInstance().getBushManager();
         if (bush != null && bush.isInBush(self)) lastBrush = now;
         if (now - lastBrush < 350 || hunting() && now - huntStart > 2000) tryLeap(self, now);
@@ -98,9 +121,16 @@ public final class Rengar extends BaseChampion {
             if (Kit.alive(p) && d <= best) { best = d; near = p; }
         }
         quarry = near == null ? null : near.getUniqueId();
+        if (near == null || best >= 16) clearPrey();
         if (near == null) return;
         Kit.reveal(self, near, 8);
-        if (best < 16) Kit.msg(near, "🦁 Rengar te traque !", NamedTextColor.RED);
+        if (best >= 16) return;
+        Kit.msg(near, "🦁 Rengar te traque !", NamedTextColor.RED);
+        // Marque au-dessus de la proie, dès qu'elle est prévenue
+        if (near.getUniqueId().equals(preyMarked) && !preyMark.isEmpty() && preyMark.getFirst().isValid()) return;
+        clearPrey();
+        preyMarked = near.getUniqueId();
+        preyMark = Fx.itemOn(near, Material.REDSTONE, 2.8, 0.8, 400);
     }
 
     /** Bondit sur la cible verrouillée quand l'attaque est prête ; l'attaque part à l'arrivée. */
@@ -111,6 +141,7 @@ public final class Rengar extends BaseChampion {
             if (!aa.isLockedOn(self, e) || !self.canSee(e) || e.getLocation().distance(self.getLocation()) < 2.6) continue;
             leapUntil = now + 1500;
             Kit.dashTo(self, e, 14.5, null);
+            if (!Stealth.is(self)) Fx.trail(self, Material.ORANGE_STAINED_GLASS, 10);
             Kit.sound(self, Sound.ENTITY_CAT_HISS, 0.8f, 0.6f);
             return;
         }
@@ -130,7 +161,7 @@ public final class Rengar extends BaseChampion {
             Kit.msg(self, "🦷 Trophée " + trophies.size() + "/5", NamedTextColor.GOLD);
     }
     @Override public void onDeath(Player self, Player killer) {
-        setSpeed(0); huntUntil = 0; wounds.clear(); leapFerocity = false; getResourceSystem().setCurrent(0);
+        setSpeed(0); huntUntil = 0; clearClaws(); clearPrey(); wounds.clear(); leapFerocity = false; getResourceSystem().setCurrent(0);
     }
 
     class AA extends BasicAttackAbility {
@@ -138,6 +169,7 @@ public final class Rengar extends BaseChampion {
         @Override protected void onHit(Player c, ChampionStats s, LivingEntity t, double dmg) {
             boolean leap = System.currentTimeMillis() < leapUntil;
             leapUntil = 0;
+            if (leap) Fx.cut(t, Material.WHITE_STAINED_GLASS, 3);
             if (leap && !leapFerocity) { leapFerocity = true; gain(c); }
             if (hunting()) {
                 if (leap || t.getUniqueId().equals(quarry)) {
@@ -147,7 +179,8 @@ public final class Rengar extends BaseChampion {
                         ChampionStats ts = Kit.stats(p);
                         Kit.buff(80, () -> ts.addBonusArmor(-v), () -> ts.addBonusArmor(v));
                     }
-                    Kit.impact(t, Material.RED_STAINED_GLASS);
+                    Fx.cut(t, Material.RED_CONCRETE, 5); // coup de grâce de la traque
+                    Fx.explode(t.getLocation(), 1.6, Material.RED_STAINED_GLASS, Material.REDSTONE_BLOCK);
                 }
                 huntUntil = 0;
             }
@@ -183,9 +216,14 @@ public final class Rengar extends BaseChampion {
             setSpeed(strong ? byLvl(0.50, 1.01) : 0.40);
             speedHits = strong ? Integer.MAX_VALUE : 2;
             speedUntil = System.currentTimeMillis() + (strong ? 5000 : 3000);
+            clearClaws();
+            claws = Fx.itemOn(c, Material.IRON_SWORD, 2.7, strong ? 1.0 : 0.7, 60);
+            Fx.rise(c, strong ? Material.RED_STAINED_GLASS : Material.ORANGE_STAINED_GLASS, strong ? 12 : 6);
             EmpoweredAttack.arm(c, 3000, (a, e, dmg) -> {
+                clearClaws();
                 Kit.phys(a, e, bonus);
-                Kit.impact(e, Material.ORANGE_STAINED_GLASS);
+                Fx.slash(a, 2.6, 120, strong ? Material.RED_STAINED_GLASS : Material.ORANGE_STAINED_GLASS);
+                Fx.cut(e, strong ? Material.RED_CONCRETE : Material.ORANGE_CONCRETE, strong ? 5 : 3);
                 if (!strong) gain(a);
                 return false;
             });
@@ -213,7 +251,11 @@ public final class Rengar extends BaseChampion {
             wounds.clear();
             Kit.heal(c, c, grey);
             if (strong) Kit.cleanse(c); else gain(c);
-            Kit.ring(c.getLocation(), 4.5, Material.ORANGE_STAINED_GLASS, 10);
+            // Rugissement : deux ondes au rayon de la zone, rouge et or s'il est renforcé
+            Location at = c.getLocation();
+            Fx.wave(at, 4.5, strong ? Material.RED_STAINED_GLASS : Material.ORANGE_STAINED_GLASS, 10);
+            Kit.later(4, () -> Fx.wave(at, 4.5, strong ? Material.YELLOW_STAINED_GLASS : Material.WHITE_STAINED_GLASS, 10));
+            if (grey > 0 || strong) Fx.rise(c, Material.LIME_STAINED_GLASS, 8);
             Kit.sound(c, Sound.ENTITY_RAVAGER_ROAR, 0.8f, 1.3f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -236,11 +278,21 @@ public final class Rengar extends BaseChampion {
             if (!strong) gain(c);
             Kit.later(5, () -> {
                 if (!Kit.alive(c)) return;
-                Kit.shot(c, 10, 0.7, 15, false, Material.LEAD, e -> {
+                Location from = c.getEyeLocation();
+                Vector dir = from.getDirection();
+                boolean[] over = {false};
+                // Bolas : trois boulets reliés, qui tournoient
+                Material ball = strong ? Material.RED_CONCRETE : Material.POLISHED_ANDESITE;
+                fly(Fx.model(from, 0, 1, 24, List.of(new Fx.Part(ball, 0, 0, 0.6, 0.36, 0.36, 0.36), new Fx.Part(ball, 0.55, 0, -0.35, 0.36, 0.36, 0.36), new Fx.Part(ball, -0.55, 0, -0.35, 0.36, 0.36, 0.36),
+                        new Fx.Part(Material.BROWN_CONCRETE, 0, 0, 0.1, 0.07, 0.07, 0.9), new Fx.Part(Material.BROWN_CONCRETE, 0, 0, -0.35, 1.1, 0.07, 0.07))), from, dir, 10, 15, 1.1, 50, over);
+                Kit.shotFrom(c, from, dir, 10, 0.7, 15, false, null, null, e -> {
                     Kit.phys(c, e, dmg);
                     if (strong) Kit.root(e, 35); else Kit.slow(e, slow, 35);
                     Kit.reveal(c, e, 40);
-                }, null);
+                    if (!Kit.alive(e)) return;
+                    Fx.ringOn(e, 0.7, strong ? Material.RED_CONCRETE : Material.BROWN_CONCRETE, 35); // liens autour des jambes
+                    Kit.impact(e, Material.BROWN_CONCRETE);
+                }, (l, at) -> over[0] = true);
                 Kit.sound(c, Sound.ENTITY_FISHING_BOBBER_THROW, 1f, 0.7f);
             });
         }
@@ -258,7 +310,23 @@ public final class Rengar extends BaseChampion {
         @Override public void cast(Player c, ChampionStats s, Player t) {
             huntStart = System.currentTimeMillis();
             huntUntil = huntStart + (long) Kit.at(getLevel(), 12000, 16000, 20000);
+            beast(c);
             Kit.sound(c, Sound.ENTITY_RAVAGER_AMBIENT, 1f, 0.6f);
+        }
+        /** Tête de fauve qui surgit au-dessus de lui, puis s'efface avant le camouflage. */
+        private void beast(Player c) {
+            Material fur = Material.LIGHT_GRAY_CONCRETE, white = Material.WHITE_CONCRETE;
+            Fx.Model m = Fx.model(c.getLocation().add(0, 3.4, 0), c.getLocation().getYaw(), 0.2, 30, List.of(
+                    new Fx.Part(Material.WHITE_WOOL, 0, 0, -0.45, 1.9, 1.7, 0.5), new Fx.Part(fur, 0, 0, 0, 1.2, 1.0, 1.0), new Fx.Part(fur, 0, -0.1, 0.65, 0.65, 0.35, 0.5),
+                    new Fx.Part(white, 0, -0.55, 0.55, 0.55, 0.14, 0.5, 0.35), new Fx.Part(white, 0.22, -0.36, 0.82, 0.1, 0.28, 0.1), new Fx.Part(white, -0.22, -0.36, 0.82, 0.1, 0.28, 0.1),
+                    new Fx.Part(fur, 0.45, 0.65, 0, 0.3, 0.4, 0.2), new Fx.Part(fur, -0.45, 0.65, 0, 0.3, 0.4, 0.2),
+                    new Fx.Part(Material.RED_CONCRETE, 0.32, 0.16, 0.5, 0.24, 0.12, 0.06), new Fx.Part(Material.RED_CONCRETE, -0.32, 0.16, 0.5, 0.24, 0.12, 0.06)));
+            Kit.repeat(1, 1, 28, i -> {
+                if (!Kit.alive(c) || Stealth.is(c)) { m.remove(); return; }
+                m.move(c.getLocation().add(0, 3.4, 0));
+                if (i % 2 == 0) m.pose(c.getLocation().getYaw(), 0, i < 22 ? Math.min(1.4, 0.3 + 0.18 * i) : 0.05, i < 22 ? 2 : 5);
+            });
+            Fx.wave(c.getLocation(), 2.5, Material.RED_STAINED_GLASS, 10);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
             return String.format("Pendant %.0f s : +%.0f%% de vitesse, champion ennemi le plus proche révélé, camouflage après 2 s. L'attaque suivante bondit, inflige +%.0f dégâts physiques et retire %.0f d'armure (4 s).",

@@ -3,265 +3,315 @@ package fr.lolmc.champion.impl.adc;
 import fr.lolmc.LolPlugin;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
-import fr.lolmc.stats.ResourceSystem;
 import fr.lolmc.champion.base.BaseChampion;
+import fr.lolmc.champion.kit.Fx;
+import fr.lolmc.champion.kit.Fx.Part;
+import fr.lolmc.champion.kit.Kit;
+import fr.lolmc.champion.kit.Stealth;
+import fr.lolmc.instance.InstanceHelper;
+import fr.lolmc.rune.RuneManager;
 import fr.lolmc.stats.ChampionStats;
+import fr.lolmc.stats.ResourceSystem;
+import fr.lolmc.util.Balance;
 import fr.lolmc.util.TargetingUtil;
-import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
-import org.bukkit.*;
+import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.Sound;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
+import org.bukkit.scheduler.BukkitRunnable;
+import org.bukkit.util.Vector;
 
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.UUID;
+
+/** Ashe, valeurs du wiki LoL. */
 public final class Ashe extends BaseChampion {
+
+    private boolean lastCrit = false;                 // la dernière attaque était-elle critique ?
+    // Concentration : 4 charges au plus, gardées 4 s puis perdues une par seconde
+    private int focus = 0;
+    private long focusUntil = 0;
+    // Tir concentré : 6 s d'attaques en rafale
+    private long flurryUntil = 0;
+    private double flurry = 1.10;
+
+    private static final Material FROST = Material.LIGHT_BLUE_STAINED_GLASS;
+    /** Flèche de cristal géante, pointe vers l'avant. */
+    private static final List<Part> CRYSTAL_ARROW = List.of(
+            new Part(Material.PACKED_ICE, 0, 0, -0.6, 0.3, 0.3, 3.4), new Part(Material.SEA_LANTERN, 0, 0, 1.0, 0.45, 0.45, 0.9),
+            new Part(Material.BLUE_ICE, 0, 0, 1.5, 1.7, 0.3, 0.6), new Part(Material.BLUE_ICE, 0, 0, 1.5, 0.3, 1.2, 0.6), new Part(Material.BLUE_ICE, 0, 0, 2.0, 1.0, 0.8, 0.6), new Part(Material.BLUE_ICE, 0, 0, 2.5, 0.4, 0.4, 0.7),
+            new Part(FROST, 0, 0, 1.4, 2.2, 0.9, 1.6), new Part(FROST, 0.4, 0, -2.0, 0.7, 0.08, 0.9), new Part(FROST, -0.4, 0, -2.0, 0.7, 0.08, 0.9), new Part(FROST, 0, 0.4, -2.0, 0.08, 0.7, 0.9), new Part(FROST, 0, 0, -3.0, 0.5, 0.5, 1.8));
+    /** Esprit faucon aux ailes déployées. */
+    private static final List<Part> HAWK = List.of(
+            new Part(Material.PACKED_ICE, 0, 0, 0, 0.4, 0.35, 1.1), new Part(Material.SEA_LANTERN, 0, 0.12, 0.65, 0.32, 0.3, 0.35), new Part(Material.GOLD_BLOCK, 0, 0.05, 0.88, 0.1, 0.1, 0.16),
+            new Part(FROST, 0.75, 0.12, 0, 1.1, 0.08, 0.7), new Part(FROST, -0.75, 0.12, 0, 1.1, 0.08, 0.7), new Part(FROST, 1.5, 0.2, -0.2, 0.6, 0.06, 0.45), new Part(FROST, -1.5, 0.2, -0.2, 0.6, 0.06, 0.45), new Part(FROST, 0, 0, -0.8, 0.5, 0.06, 0.7));
+
     public Ashe() {
         super("ashe", "Ashe", ChampionRole.ADC,
-            new ChampionStats(610,59,0,26,33,0.658,0,325,6,3.5));
-        getStats().setGrowthStats(101,3,4.6,1.1,0.03,0.55);
-        setLolAttackRange(600); // stats LoL (wiki)
+                new ChampionStats(610, 59, 0, 26, 33, 0.658, 0, 325, 6, 3.5));
+        getStats().setGrowthStats(101, 3, 4.6, 1.1, 0.03, 0.55);
+        setLolAttackRange(600);
     }
+
     @Override protected void registerAbilities() {
-        setAbility(0,new AA()); setAbility(1,new Q());
-        setAbility(2,new W()); setAbility(3,new E()); setAbility(4,new R());
+        setAbility(0, new AA()); setAbility(1, new Q());
+        setAbility(2, new W()); setAbility(3, new E()); setAbility(4, new R());
         initSystems(3.5, ResourceSystem.ResourceType.MANA, 280, 35, 7, 0.65);
     }
 
+    /** Modèle accroché à une unité ({@code spin} : degrés par tick, 0 = tourné comme elle) ; disparaît si elle meurt ou devient invisible. */
+    private static Fx.Model attach(LivingEntity e, double height, double scale, double spin, int ticks, List<Part> parts) {
+        Fx.Model m = Fx.model(e.getLocation().add(0, height, 0), e.getLocation().getYaw(), scale, ticks + 1, parts);
+        Kit.repeat(0, 1, ticks, i -> {
+            if (!m.alive()) return;
+            if (!Kit.alive(e) || e instanceof Player p && Stealth.is(p)) { m.remove(); return; }
+            Location at = e.getLocation().add(0, height, 0);
+            m.move(at);
+            if (spin != 0) m.pose(spin * (i + 1), 0, scale, 1);
+            else if (i % 2 == 0) m.pose(at.getYaw(), 0, scale, 2);
+        });
+        return m;
+    }
+
+    // ── Passif Tir de givre ──
+
+    /** Ralentissement selon le niveau (20 → 30 %). */
+    private static double frost(Player c) { return Kit.byLevel(c, 0.20, 0.30); }
+    private boolean flurrying() { return System.currentTimeMillis() < flurryUntil; }
+
     /**
-     * Passif Tir de Givre (données du jeu) : les critiques d'Ashe n'infligent pas de dégâts bonus
-     * mais appliquent un ralentissement renforcé (40 → 60 %) ; ses attaques contre une cible
-     * ralentie sont multipliées par 1 + chance de critique × (1 + dégâts critiques bonus).
-     * Avant : critiques classiques et aucun bonus contre les cibles ralenties.
+     * Les critiques n'infligent pas de dégâts bonus ; les attaques contre une cible ralentie sont
+     * multipliées par 1 + chance de critique × (1 + dégâts critiques bonus).
      */
-    private static final java.util.Map<java.util.UUID, Boolean> lastCrit = new java.util.concurrent.ConcurrentHashMap<>();
-    @Override public double basicAttackDamage(Player attacker, org.bukkit.entity.LivingEntity target, double ad, boolean crit) {
-        lastCrit.put(attacker.getUniqueId(), crit);
-        // Tir Concentré : chaque attaque est une rafale de 5 flèches de 22-26 % AD (110-130 %)
-        if (rangersFocusUntil.getOrDefault(attacker.getUniqueId(), 0L) > System.currentTimeMillis())
-            ad *= flurryMult.getOrDefault(attacker.getUniqueId(), 1.10);
+    @Override public double basicAttackDamage(Player attacker, LivingEntity target, double ad, boolean crit) {
+        lastCrit = crit;
+        if (flurrying()) ad *= flurry; // rafale de 5 flèches : 110 à 130 % AD au total
         var cc = LolPlugin.getInstance().getCCManager();
-        if (cc != null && cc.isSlowed(target)) {
-            var st = getStats();
-            return ad * (1.0 + st.getFinalCritChance() * (1.0 + st.getBonusCritDamage()));
-        }
+        if (cc != null && cc.isSlowed(target)) return ad * (1 + getStats().getFinalCritChance() * (1 + getStats().getBonusCritDamage()));
         return ad;
     }
-    static double empoweredFrost(int lvl) { return 0.40 + 0.20 * (lvl - 1) / 17.0; }
 
-    /** Ralentissement de Tir de Givre selon le niveau (20 % → 30 %, wiki). */
-    static double frostShot(int lvl) { return 0.20 + 0.10 * (lvl - 1) / 17.0; }
-    static double frostShot(Player ashe) {
-        var cm = LolPlugin.getInstance().getChampionManager();
-        return frostShot(cm.hasChampion(ashe) ? cm.getChampion(ashe).getLevelSystem().getLevel() : 1);
+    /** Charges actuelles, moins une par seconde passé les 4 s. */
+    private int focusStacks() {
+        long over = System.currentTimeMillis() - focusUntil;
+        return over <= 0 ? focus : Math.max(0, focus - 1 - (int) (over / 1000));
     }
+    private void gainFocus(Player c) {
+        if (flurrying()) return;
+        int before = focusStacks();
+        focus = Math.min(4, before + 1);
+        focusUntil = System.currentTimeMillis() + 4000;
+        if (before < 4 && focus == 4) Fx.rise(c, FROST, 6); // Tir concentré prêt
+    }
+    @Override public void onDeath(Player self, Player killer) { focus = 0; flurryUntil = 0; }
 
-    /**
-     * Concentration (wiki) : hors Tir Concentré, chaque attaque donne une charge (4 max, 4 s,
-     * rafraîchies par les attaques suivantes, puis perdues une par seconde). Il en faut 4 pour
-     * lancer le Q. Avant : Q lançable à tout moment.
-     */
-    private static final java.util.Map<java.util.UUID, int[]> focus = new java.util.concurrent.ConcurrentHashMap<>();
-    private static final java.util.Map<java.util.UUID, Long> focusUntil = new java.util.concurrent.ConcurrentHashMap<>();
-    private static final java.util.Map<java.util.UUID, Long> rangersFocusUntil = new java.util.concurrent.ConcurrentHashMap<>();
-    private static final java.util.Map<java.util.UUID, Double> flurryMult = new java.util.concurrent.ConcurrentHashMap<>();
-    /** Charges actuelles, en appliquant la perte d'une charge par seconde après les 4 s. */
-    static int focusStacks(java.util.UUID id) {
-        int[] f = focus.get(id);
-        if (f == null) return 0;
-        long over = System.currentTimeMillis() - focusUntil.getOrDefault(id, 0L);
-        return over <= 0 ? f[0] : Math.max(0, f[0] - 1 - (int) (over / 1000));
-    }
-    static void gainFocus(Player c) {
-        var id = c.getUniqueId();
-        if (rangersFocusUntil.getOrDefault(id, 0L) > System.currentTimeMillis()) return;
-        int n = Math.min(4, focusStacks(id) + 1);
-        focus.put(id, new int[]{n});
-        focusUntil.put(id, System.currentTimeMillis() + 4000L);
-    }
-
-    static class AA extends BasicAttackAbility {
-        AA(){super("ashe",Material.ARROW,6.0f,DamageType.PHYSICAL);}
-        @Override protected void onHit(Player c, ChampionStats s, org.bukkit.entity.LivingEntity tgt, double dmg){
+    class AA extends BasicAttackAbility {
+        AA() { super("ashe", Material.ARROW, 6.0f, DamageType.PHYSICAL); }
+        @Override protected void onHit(Player c, ChampionStats s, LivingEntity t, double dmg) {
             gainFocus(c);
-            // Passif Tir de Givre : slow 15-30% selon niveau (2s = 40 ticks)
-            if(tgt instanceof Player __p){
-                var cm=LolPlugin.getInstance().getChampionManager();
-                int lvl=cm.hasChampion(c)?cm.getChampion(c).getLevelSystem().getLevel():1;
-                // Tir de Givre : 20 → 30 % selon le niveau, 40 → 60 % sur un critique, 2 s
-                boolean crit = lastCrit.getOrDefault(c.getUniqueId(), false);
-                fr.lolmc.LolPlugin.getInstance().getCCManager().slowPct(__p, crit ? empoweredFrost(lvl) : frostShot(lvl), 40);
-            }
+            if (flurrying()) Fx.cut(t, FROST, 2);
+            if (!(t instanceof Player)) return;
+            double slow = frost(c);
+            Kit.slow(t, slow, 40);
+            // Critique : ralentissement doublé, qui retombe à la valeur normale en 1 s
+            if (lastCrit) { Kit.slowDecaying(t, 2 * slow, 40); Kit.impact(t, Material.PACKED_ICE); }
         }
     }
 
-    static class Q extends BaseAbility {
-        Q(){super("q_ashe","Tir Concentré",Material.SPECTRAL_ARROW,AbilitySlot.Q,
-            new double[]{6,6,6,6,6},25,0,DamageType.PHYSICAL);
-            resourceCost = 30;}
-        @Override public void cast(Player c,ChampionStats s,Player t){
-            int stacks=focusStacks(c.getUniqueId());
-            if(stacks<4){
+    // ── Sorts ──
+
+    class Q extends BaseAbility {
+        Q() {
+            super("q_ashe", "Tir concentré", Material.SPECTRAL_ARROW, AbilitySlot.Q,
+                    new double[]{0, 0, 0, 0, 0}, 0, 0, DamageType.PHYSICAL); // limité par les charges, pas par une recharge
+            resourceCost = 30;
+        }
+        @Override public void cast(Player c, ChampionStats s, Player t) {
+            if (flurrying() || focusStacks() < 4) {
                 cancelCast();
-                c.sendActionBar(Component.text("🏹 Concentration "+stacks+"/4 : attaque pour charger le Tir Concentré",NamedTextColor.GRAY));
+                Kit.msg(c, flurrying() ? "Tir concentré déjà actif" : "🏹 Concentration " + focusStacks() + "/4 : attaque pour charger", NamedTextColor.GRAY);
                 return;
             }
-            focus.remove(c.getUniqueId()); focusUntil.remove(c.getUniqueId());
-            rangersFocusUntil.put(c.getUniqueId(), System.currentTimeMillis()+6000L);
-            // Wiki : 6 s, +20-60 % de vitesse d'attaque ; la rafale inflige 110-130 % AD par attaque
-            int r=getLevel()-1;
-            double asBonus=new double[]{0.20,0.30,0.40,0.50,0.60}[r];
-            // Rafale : multiplicateur appliqué aux attaques de base (avant : +10-30 % d'AD, qui
-            // renforçait aussi ses sorts)
-            flurryMult.put(c.getUniqueId(), new double[]{1.10,1.15,1.20,1.25,1.30}[r]);
-            s.addBonusAttackSpeed(asBonus);
-            new org.bukkit.scheduler.BukkitRunnable(){@Override public void run(){
-                s.addBonusAttackSpeed(-asBonus);
-            }}.runTaskLater(LolPlugin.getInstance(), 120L);
-            c.sendActionBar(Component.text("🏹 Tir Concentré 6s!",NamedTextColor.AQUA));
+            focus = 0;
+            flurryUntil = System.currentTimeMillis() + 6000;
+            flurry = Kit.at(getLevel(), 1.10, 1.15, 1.20, 1.25, 1.30);
+            Kit.attackSpeed(c, Kit.at(getLevel(), 0.20, 0.30, 0.40, 0.50, 0.60), 120);
+            LolPlugin.getInstance().getAutoAttackManager().resetAttackTimer(c);
+            // Cinq flèches de glace tournent autour d'elle tant que la rafale dure
+            attach(c, 1.1, 1, 9, 120, List.of(
+                    new Part(Material.BLUE_ICE, 1.0, 0, 0, 0.1, 0.1, 0.8), new Part(Material.BLUE_ICE, 0.31, 0.15, 0.95, 0.8, 0.1, 0.1), new Part(Material.BLUE_ICE, -0.81, -0.1, 0.59, 0.1, 0.1, 0.8),
+                    new Part(Material.BLUE_ICE, -0.81, 0.2, -0.59, 0.1, 0.1, 0.8), new Part(Material.BLUE_ICE, 0.31, -0.15, -0.95, 0.8, 0.1, 0.1), new Part(FROST, 0, 0, 0, 1.5, 0.05, 1.5)));
+            Fx.wave(c.getLocation(), 1.6, FROST, 9);
+            Kit.msg(c, "🏹 Tir concentré (6 s)", NamedTextColor.AQUA);
+            Kit.sound(c, Sound.ITEM_CROSSBOW_QUICK_CHARGE_3, 1f, 1.4f);
         }
-        @Override public String getDynamicDescription(ChampionStats s){return "6s: +20-60% vitesse d'attaque, attaques en rafale (110-130% AD).";}
+        @Override public String getDynamicDescription(ChampionStats s) {
+            return String.format("Demande 4 charges (une par attaque). Pendant 6 s : +%.0f%% de vitesse d'attaque et attaques en rafale (%.0f%% de l'AD).",
+                    Kit.at(getLevel(), 20, 30, 40, 50, 60), Kit.at(getLevel(), 110, 115, 120, 125, 130));
+        }
     }
 
-    static class W extends BaseAbility {
-        W(){super("w_ashe","Volée",Material.TIPPED_ARROW,AbilitySlot.W,
-            new double[]{18,14.5,11,7.5,4},25,4,DamageType.PHYSICAL);
-            resourceCost = 75; resourceCosts = new double[]{75,70,65,60,55};}
-        @Override public void cast(Player c,ChampionStats s,Player t){
-            // LoL : tire des flèches en cône. 60/95/130/165/200 + 100% AD, applique Tir de Givre (ralentit)
-            double[] base=fr.lolmc.util.Balance.base("w_ashe",new double[]{60,95,130,165,200});double dmg=base[getLevel()-1]+s.getBonusAD()*fr.lolmc.util.Balance.ratio("w_ashe","ad",1); // AD bonus (wiki)
-            // Wiki : 7/8/9/10/11 flèches en éventail (40°), 2000 unités/s, chacune s'arrête au 1er
-            // ennemi ; un même ennemi n'est touché qu'une fois par volée
-            int arrows=7+getLevel()-1;
-            var dir=c.getEyeLocation().getDirection().normalize();
-            var struck=java.util.concurrent.ConcurrentHashMap.<java.util.UUID>newKeySet();
-            for(int i=0;i<arrows;i++){
-                double ang=Math.toRadians(-20+40.0*i/(arrows-1));
-                var d=dir.clone().rotateAroundY(ang);
-                TargetingUtil.launchSkillshot(c, c.getEyeLocation(), d, 12.0, 0.4, false, 15.0, // 1200 unités à 1500/s (données du jeu)
-                        new org.bukkit.inventory.ItemStack(Material.ARROW), 0.6f, Material.WHITE_STAINED_GLASS,
-                        __t -> {
-                            if(!struck.add(__t.getUniqueId())) return;
-                            TargetingUtil.dealDamage(c, __t, dmg, TargetingUtil.DmgType.PHYSICAL);
-                            if(__t instanceof Player __p) fr.lolmc.LolPlugin.getInstance().getCCManager().slowPct(__p, frostShot(c), 40);
+    class W extends BaseAbility {
+        W() {
+            super("w_ashe", "Volée", Material.TIPPED_ARROW, AbilitySlot.W,
+                    new double[]{18, 14.5, 11, 7.5, 4}, 25, 4, DamageType.PHYSICAL);
+            resourceCost = 75; resourceCosts = new double[]{75, 70, 65, 60, 55};
+        }
+        private int arrows() { return 6 + getLevel(); }
+        private double dmg(ChampionStats s) {
+            return Balance.base("w_ashe", new double[]{60, 95, 130, 165, 200})[getLevel() - 1] + s.getBonusAD() * Balance.ratio("w_ashe", "ad", 1);
+        }
+        @Override public void cast(Player c, ChampionStats s, Player t) {
+            double dmg = dmg(s), cone = 4.625 * (arrows() - 1); // 27,75° à 46,25° selon le rang
+            Vector dir = c.getEyeLocation().getDirection();
+            Set<UUID> struck = new HashSet<>(); // une seule flèche blesse un même ennemi
+            Fx.slash(c, 1.8, cone + 20, FROST);
+            for (int i = 0; i < arrows(); i++) {
+                Vector d = dir.clone().rotateAroundY(Math.toRadians(-cone / 2 + 4.625 * i));
+                TargetingUtil.launchSkillshot(c, c.getEyeLocation(), d, 12, 0.4, false, 20,
+                        new ItemStack(Material.SPECTRAL_ARROW), 0.8f, FROST, e -> {
+                            if (!struck.add(e.getUniqueId())) return;
+                            Kit.phys(c, e, dmg);
+                            Fx.cut(e, FROST, 1);
+                            if (e instanceof Player) Kit.slow(e, frost(c), 40);
                         }, null);
             }
-            c.getWorld().playSound(c.getLocation(), Sound.ENTITY_ARROW_SHOOT, 1f, 1.2f);
+            Kit.sound(c, Sound.ENTITY_ARROW_SHOOT, 1f, 1.2f);
+            Kit.sound(c, Sound.BLOCK_GLASS_BREAK, 0.5f, 1.6f);
         }
-        @Override public String getDynamicDescription(ChampionStats s){
-            double[] base=fr.lolmc.util.Balance.base("w_ashe",new double[]{60,95,130,165,200});
-            return String.format("%d flèches en éventail: %.0f dégâts (+100%%AD bonus) + ralentit.",7+getLevel()-1,base[getLevel()-1]+s.getBonusAD());
+        @Override public String getDynamicDescription(ChampionStats s) {
+            return String.format("%d flèches en éventail : %.0f dégâts physiques et Tir de givre (2 s) au premier ennemi touché par chacune.", arrows(), dmg(s));
         }
     }
 
-    static class E extends BaseAbility {
-        E(){super("e_ashe","Faucon Explorateur",Material.FEATHER,AbilitySlot.E,
-            new double[]{90,80,70,60,50},60,0,DamageType.TRUE);
-            resourceCost = 0; maxCharges = 2;} // 2 charges (wiki)
-        @Override public void cast(Player c,ChampionStats s,Player t){
-            // Wiki / données du jeu : le faucon vole jusqu'au point visé (portée globale) à 1400
-            // unités/s, révèle son trajet, puis la zone d'arrivée (rayon 1000) pendant 5 s
-            org.bukkit.Location start = c.getEyeLocation();
-            org.bukkit.Location goal = TargetingUtil.getAimedGroundLocation(c, 250.0, false);
-            org.bukkit.util.Vector dir0 = goal.toVector().subtract(start.toVector());
-            if (dir0.lengthSquared() < 1e-6) dir0 = start.getDirection();
-            int maxSteps = (int) Math.max(1, Math.ceil(dir0.length() / 0.7)); // 0.7 bloc/tick = 1400 unités/s
-            final org.bukkit.util.Vector dir = dir0.normalize();
-            var tm = LolPlugin.getInstance().getTeamManager();
-            var fogMgr = fr.lolmc.instance.InstanceHelper.fogOfWarManager(c);
-            var casterTeam = tm.getTeam(c);
-            // Faucon affiché comme un projectile lissé (avant : cube jaune téléporté à chaque tick)
-            var hawkDisplay = fr.lolmc.util.VisualEffectUtil.spawnProjectile(start, dir, new org.bukkit.inventory.ItemStack(Material.FEATHER), 0.9f);
-            new org.bukkit.scheduler.BukkitRunnable() {
+    class E extends BaseAbility {
+        E() {
+            super("e_ashe", "Faucon", Material.FEATHER, AbilitySlot.E,
+                    new double[]{90, 80, 70, 60, 50}, 60, 0, DamageType.TRUE);
+            maxCharges = 2; chargeLockout = 5;
+        }
+        /** Le faucon file au point visé à 14 blocs/s, révèle son trajet, puis la zone d'arrivée pendant 5 s. */
+        @Override public void cast(Player c, ChampionStats s, Player t) {
+            Location start = c.getEyeLocation(), goal = TargetingUtil.getAimedGroundLocation(c, 250, false);
+            Vector path = goal.toVector().subtract(start.toVector());
+            if (path.lengthSquared() < 1e-6) path = start.getDirection();
+            int steps = (int) Math.max(1, Math.ceil(path.length() / 0.7));
+            Vector dir = path.normalize();
+            var teams = LolPlugin.getInstance().getTeamManager();
+            var fog = InstanceHelper.fogOfWarManager(c);
+            var team = teams.getTeam(c);
+            Location facing = start.clone().setDirection(dir);
+            Fx.Model hawk = Fx.model(start, facing.getYaw(), 1, steps + 4, HAWK);
+            hawk.pose(facing.getYaw(), facing.getPitch(), 1, 1);
+            new BukkitRunnable() {
                 int step = 0;
-                final org.bukkit.Location pos = start.clone();
+                final Location pos = start.clone();
                 @Override public void run() {
-                    if (step >= maxSteps || !c.isOnline() || pos.getBlock().getType().isSolid()) {
-                        fr.lolmc.util.VisualEffectUtil.endProjectile(hawkDisplay, pos, null);
-                        // Vision de la zone d'arrivée : rayon 1000, 5 s
-                        if (fogMgr != null && casterTeam != null) fogMgr.revealPoint(casterTeam, pos, 10.0, 100L);
-                        for (var nearby : pos.getWorld().getNearbyEntities(pos, 10, 5, 10))
-                            if (nearby instanceof Player enemy && tm.areEnemies(c, enemy))
-                                enemy.addPotionEffect(new org.bukkit.potion.PotionEffect(
-                                        org.bukkit.potion.PotionEffectType.GLOWING, 100, 0, false, false));
-                        cancel(); return;
+                    boolean landed = step >= steps || pos.getBlock().getType().isSolid();
+                    if (landed || !c.isOnline()) {
+                        cancel();
+                        hawk.remove();
+                        if (!c.isOnline()) return;
+                        Fx.explode(pos, 1.5, FROST, Material.PACKED_ICE);
+                        Kit.ring(pos, 10, FROST, 100); // zone révélée
+                        if (fog != null && team != null) fog.revealPoint(team, pos, 10, 100L);
+                        glow(100);
+                        return;
                     }
                     pos.add(dir.clone().multiply(0.7));
-                    fr.lolmc.util.VisualEffectUtil.moveProjectile(hawkDisplay, pos, dir, 0.9f, 0);
-                    // Révèle la zone survolée pour l'équipe d'Ashe pendant 0.5s
-                    // (fenêtre glissante qui suit le faucon le long de son trajet)
-                    if (fogMgr != null && casterTeam != null) {
-                        fogMgr.revealPoint(casterTeam, pos, 10.0, 10L);
-                    }
-                    // Révéler les ennemis dans un rayon de 8 blocs
-                    for (var nearby : pos.getWorld().getNearbyEntities(pos, 10, 5, 10)) {
-                        if (nearby instanceof Player enemy
-                                && !enemy.equals(c)
-                                && tm.areEnemies(c, enemy)) {
-                            // Rendre temporairement visible via GLOWING
-                            enemy.addPotionEffect(new org.bukkit.potion.PotionEffect(
-                                org.bukkit.potion.PotionEffectType.GLOWING, 60, 0, false, false));
-                            c.sendActionBar(Component.text(
-                                "🦅 Faucon: " + enemy.getName() + " détecté!",
-                                NamedTextColor.YELLOW));
-                        }
-                    }
+                    hawk.move(pos);
+                    if (step % 6 == 0) hawk.pose(facing.getYaw(), facing.getPitch() + (step % 12 == 0 ? 10 : -10), 1, 6); // battement
+                    if (fog != null && team != null) fog.revealPoint(team, pos, 10, 10L);
+                    for (Player p : glow(55)) Kit.msg(c, "🦅 Faucon : " + p.getName() + " détecté !", NamedTextColor.YELLOW);
                     step++;
                 }
+                private List<Player> glow(int ticks) {
+                    List<Player> seen = new ArrayList<>();
+                    for (var e : pos.getWorld().getNearbyEntities(pos, 10, 5, 10)) {
+                        if (!(e instanceof Player p) || p.equals(c) || !teams.areEnemies(c, p)) continue;
+                        p.addPotionEffect(new PotionEffect(PotionEffectType.GLOWING, ticks, 0, false, false));
+                        seen.add(p);
+                    }
+                    return seen;
+                }
             }.runTaskTimer(LolPlugin.getInstance(), 0L, 1L);
-            c.sendActionBar(Component.text("🦅 Faucon envoyé!", NamedTextColor.YELLOW));
-            c.getWorld().playSound(c.getLocation(), org.bukkit.Sound.ENTITY_PARROT_FLY, 0.8f, 1.5f);
+            Kit.msg(c, "🦅 Faucon envoyé !", NamedTextColor.YELLOW);
+            Kit.sound(c, Sound.ENTITY_PARROT_FLY, 0.8f, 1.5f);
         }
-        @Override public String getDynamicDescription(ChampionStats s){
-            return "Envoie un faucon au point visé (portée globale) : révèle son trajet, puis la zone d'arrivée 5 s.";
+        @Override public String getDynamicDescription(ChampionStats s) {
+            return "Envoie un faucon au point visé (portée globale) : révèle son trajet, puis la zone d'arrivée pendant 5 s. 2 charges, 5 s entre deux lancers.";
         }
     }
 
-    static class R extends BaseAbility {
-        R(){super("r_ashe","Flèche de Cristal Enchantée",Material.DIAMOND,AbilitySlot.R,
-            new double[]{100,80,60},25,2,DamageType.MAGICAL);
-            resourceCost = 100;}
-        @Override public void cast(Player c,ChampionStats s,Player t){
-            // LoL : skillshot longue portée. Stun 1-3.5s selon distance parcourue. Zone autour = 50% dégâts + slow
-            double[] base=fr.lolmc.util.Balance.base("r_ashe",new double[]{200,400,600});int rr=Math.min(getLevel()-1,2);double dmg=base[rr]+s.getFinalAP()*fr.lolmc.util.Balance.ratio("r_ashe","ap",1.2);
-            // Projectile réel : flèche de cristal (≈1800 unités/s), s'arrête au 1er ennemi
-            final Location from=c.getLocation();
-            // Portée globale ; 1500 unités/s, +200 unités/s², 2100 max (données du jeu)
-            TargetingUtil.launchSkillshot(c, c.getEyeLocation(), c.getEyeLocation().getDirection(), 250.0, 1.2, false,
-                    travelled -> Math.min(21.0, Math.sqrt(15.0*15.0 + 2*2.0*travelled)),
-                    new org.bukkit.inventory.ItemStack(Material.BLUE_ICE), 0.8f, Material.LIGHT_BLUE_STAINED_GLASS,
-                    e -> e instanceof Player, // ne percute que les champions (wiki)
-                    main -> arrowHit(c, s, main, dmg, from.distance(main.getLocation())),
-                    (hits, at) -> { if(hits.isEmpty()) c.sendActionBar(Component.text("❄ Flèche tirée (aucune cible touchée)",NamedTextColor.AQUA)); });
-            c.getWorld().playSound(c.getLocation(), Sound.ENTITY_ARROW_SHOOT, 1.2f, 0.6f);
+    class R extends BaseAbility {
+        R() {
+            super("r_ashe", "Flèche de cristal enchantée", Material.DIAMOND, AbilitySlot.R,
+                    new double[]{100, 80, 60}, 25, 2, DamageType.MAGICAL);
+            resourceCost = 100;
         }
-
-        private void arrowHit(Player c, ChampionStats s, org.bukkit.entity.LivingEntity main, double dmg, double dist){
-            // Distance parcourue → durée du stun (1 à 3.5s = 20 à 70 ticks)
-            int stunTicks=(int)Math.min(70, 20+dist*2.5);
-            fr.lolmc.rune.RuneManager.beginSingleTarget(); // cible principale : dégâts à cible unique
-            try { TargetingUtil.dealDamage(c, main, dmg, TargetingUtil.DmgType.MAGICAL); }
-            finally { fr.lolmc.rune.RuneManager.endSingleTarget(); }
-            // Vrai stun (immobilise + empêche d'agir, réduit par la ténacité)
-            fr.lolmc.LolPlugin.getInstance().getCCManager().stun(main, stunTicks);
-            fr.lolmc.LolPlugin.getInstance().getCCManager().markCoordinatedFire(c, main);
-            fr.lolmc.LolPlugin.getInstance().getCCManager().applyZekeConduit(c, main);
-            fr.lolmc.LolPlugin.getInstance().getCCManager().applyAftershock(c, main);
-            if(main instanceof Player __p){
-                __p.sendActionBar(Component.text("❄ ÉTOURDI par la Flèche de Cristal!",NamedTextColor.AQUA));
-            }
-            // Zone autour de la cible principale (rayon 400) : mêmes dégâts + ralentissement (wiki)
-            for(var __t : TargetingUtil.entitiesInRadius(c, main.getLocation(), 4.0)){
-                if(__t.equals(main)) continue;
-                TargetingUtil.dealDamage(c, __t, dmg, TargetingUtil.DmgType.MAGICAL);
-                if(__t instanceof Player __p2) fr.lolmc.LolPlugin.getInstance().getCCManager().slowPct(__p2, frostShot(c), 40);
-            }
-            fr.lolmc.util.VisualEffectUtil.groundRing(main.getWorld(),
-                    main.getLocation().add(0,1,0), 1.5, Material.LIGHT_BLUE_STAINED_GLASS, 14, 0.3f, 0.1f, 8L);
-            main.getWorld().playSound(main.getLocation(), Sound.BLOCK_GLASS_BREAK, 1.5f, 0.8f);
+        private double dmg(ChampionStats s) {
+            return Balance.base("r_ashe", new double[]{200, 400, 600})[Math.min(getLevel() - 1, 2)] + s.getFinalAP() * Balance.ratio("r_ashe", "ap", 1.2);
         }
-        @Override public String getDynamicDescription(ChampionStats s){
-            double[] base=fr.lolmc.util.Balance.base("r_ashe",new double[]{200,400,600});int r=Math.min(getLevel()-1,2);
-            return String.format("Skillshot: %.0f dégâts (+120%%AP) + étourdit 1-3.5s selon distance + zone.",base[r]+s.getFinalAP()*fr.lolmc.util.Balance.ratio("r_ashe","ap",1.2));
+        /** 15 blocs/s au départ, accélère jusqu'à 21. */
+        private static double speed(double travelled) { return Math.min(21, Math.sqrt(15 * 15 + 4 * travelled)); }
+        @Override public void cast(Player c, ChampionStats s, Player t) {
+            double dmg = dmg(s);
+            Location from = c.getLocation(), eye = c.getEyeLocation();
+            Vector dir = eye.getDirection().normalize();
+            Fx.Model arrow = Fx.model(eye, eye.getYaw(), 1, 270, CRYSTAL_ARROW);
+            arrow.pose(eye.getYaw(), eye.getPitch(), 1, 1);
+            double[] done = {0};
+            Kit.repeat(0, 1, 265, i -> { // même accélération que le projectile
+                if (!arrow.alive()) return;
+                done[0] += speed(done[0]) / 20;
+                Location at = eye.clone().add(dir.clone().multiply(done[0]));
+                arrow.move(at);
+                if (i % 3 == 0) Fx.scatter(at, 0.8, FROST, 2); // sillage de givre
+            });
+            Fx.wave(from, 1.8, FROST, 9);
+            // Portée globale, ne percute que les champions
+            TargetingUtil.launchSkillshot(c, eye, dir, 250, 1.2, false, R::speed, null, 0.8f, null, e -> e instanceof Player,
+                    e -> shatter(c, e, dmg, from.distance(e.getLocation())), (hits, at) -> {
+                        arrow.remove();
+                        if (hits.isEmpty()) Kit.burst(at, Material.PACKED_ICE, 1.2);
+                    });
+            Kit.sound(c, Sound.ENTITY_ARROW_SHOOT, 1.2f, 0.6f);
+            Kit.sound(c, Sound.ENTITY_PLAYER_HURT_FREEZE, 1f, 0.6f);
+        }
+        private void shatter(Player c, LivingEntity main, double dmg, double dist) {
+            int stun = (int) Math.min(70, 20 + dist * 2.5); // 1 à 3,5 s selon la distance
+            var cc = LolPlugin.getInstance().getCCManager();
+            Location at = main.getLocation();
+            RuneManager.beginSingleTarget(); // cible principale : dégâts à cible unique
+            try { Kit.magic(c, main, dmg); } finally { RuneManager.endSingleTarget(); }
+            Kit.stun(main, stun);
+            cc.markCoordinatedFire(c, main);
+            cc.applyZekeConduit(c, main);
+            cc.applyAftershock(c, main);
+            if (main instanceof Player p) Kit.msg(p, "❄ Étourdi par la Flèche de cristal !", NamedTextColor.AQUA);
+            for (var e : Kit.enemies(c, at, 4)) { // autour : mêmes dégâts et Tir de givre
+                if (e.equals(main)) continue;
+                Kit.magic(c, e, dmg);
+                if (e instanceof Player) Kit.slow(e, frost(c), 40);
+            }
+            Fx.explode(at, 4, FROST, Material.BLUE_ICE);
+            Fx.spikes(at, 3.6, 16, Material.PACKED_ICE, 14);
+            // Prison de glace pendant tout l'étourdissement
+            if (Kit.alive(main)) attach(main, 0, 1, 0, stun, List.of(
+                    new Part(FROST, 0, 1.0, 0, 1.3, 2.1, 1.3), new Part(Material.PACKED_ICE, 0.65, 0.5, 0.4, 0.35, 1.2, 0.35, 0.25), new Part(Material.PACKED_ICE, -0.65, 0.6, 0.3, 0.35, 1.4, 0.35, -0.2),
+                    new Part(Material.BLUE_ICE, 0.4, 0.4, -0.65, 0.35, 1.0, 0.35, -0.3), new Part(Material.BLUE_ICE, -0.4, 0.4, -0.65, 0.35, 0.9, 0.35, 0.3)));
+            at.getWorld().playSound(at, Sound.BLOCK_GLASS_BREAK, 1.5f, 0.8f);
+        }
+        @Override public String getDynamicDescription(ChampionStats s) {
+            return String.format("Flèche géante de portée globale : %.0f dégâts magiques, étourdit le premier champion touché de 1 à 3,5 s selon la distance ; mêmes dégâts et ralentissement autour de lui.", dmg(s));
         }
     }
 }

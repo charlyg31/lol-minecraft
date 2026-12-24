@@ -3,6 +3,7 @@ package fr.lolmc.champion.impl.mid;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
 import fr.lolmc.champion.kit.Stacks;
 import fr.lolmc.stats.ChampionStats;
@@ -13,9 +14,12 @@ import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
+import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.util.Vector;
 
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.Consumer;
@@ -35,6 +39,41 @@ public final class Orianna extends BaseChampion {
     private Player carrier;
     private int flight = 0; // numéro du vol en cours, 0 = immobile
     private int flights = 0, age = 0;
+    private Fx.Model ballModel;
+    private BukkitTask ballTask;
+    private double ballSize = 1;
+
+    /** La Balle : sphère de laiton et d'acier, cœur bleu et lames. */
+    private static final List<Fx.Part> BALL = List.of(
+            new Fx.Part(Material.IRON_BLOCK, 0, 0, 0, 0.62, 0.62, 0.62), new Fx.Part(Material.IRON_BLOCK, 0, 0, 0, 0.6, 0.6, 0.6, 0.78),
+            new Fx.Part(Material.GOLD_BLOCK, 0, 0, 0, 0.72, 0.12, 0.72), new Fx.Part(Material.GOLD_BLOCK, 0, 0, 0, 0.12, 0.74, 0.74, 0.4),
+            new Fx.Part(Material.SEA_LANTERN, 0, 0.05, 0.3, 0.26, 0.26, 0.2), new Fx.Part(Material.IRON_BLOCK, 0, 0.42, -0.1, 0.1, 0.35, 0.3, -0.5));
+    /** Cercle de pieux d'acier de 4,15 blocs, aspiré vers la Balle par l'Onde de choc. */
+    private static final List<Fx.Part> INWARD = inward();
+    private static List<Fx.Part> inward() {
+        List<Fx.Part> l = new ArrayList<>();
+        for (int k = 0; k < 24; k++) {
+            double a = k * Math.PI / 12;
+            l.add(new Fx.Part(k % 2 == 0 ? Material.IRON_BLOCK : Material.LIGHT_BLUE_STAINED_GLASS, 4.15 * Math.cos(a), 0.5, 4.15 * Math.sin(a), 0.4, 1, 0.4));
+        }
+        return l;
+    }
+
+    /** Affiche la Balle là où elle est, tick par tick ; renouvelée par onTick, elle s'efface donc seule. */
+    private void showBall(Player c) {
+        if (ballTask != null) ballTask.cancel();
+        Fx.Model old = ballModel, m = Fx.model(floating(c), 0, ballSize, 105, BALL);
+        ballModel = m;
+        if (old != null) Kit.later(1, old::remove);
+        ballTask = Kit.repeat(0, 1, 100, i -> {
+            if (!m.alive()) return;
+            if (!Kit.alive(c) || ballAt == null && fr.lolmc.champion.kit.Stealth.is(carrier != null ? carrier : c)) { m.remove(); return; }
+            m.move(floating(c));
+            if (i % 2 == 0) m.pose(flight != 0 ? i * 40 : i * 5, 0, ballSize, 2);
+        });
+    }
+    /** Au sol : à hauteur de genou ; portée : au-dessus de la tête. */
+    private Location floating(Player c) { return ballLoc(c).add(0, ballAt != null ? 0.7 : 2.9, 0); }
 
     public Orianna() {
         super("orianna", "Orianna", ChampionRole.MID,
@@ -70,13 +109,13 @@ public final class Orianna extends BaseChampion {
             double v = Kit.at(r, 6, 12, 18, 24, 30);
             Kit.resist(carrier != null ? carrier : c, v, v, 5);
         }
-        if (flight == 0 && age++ % 2 == 0) {
-            Location at = ballLoc(c);
-            if (ballAt != null) Kit.ring(at, 0.5, Material.IRON_BLOCK, 12);
-            else Kit.beam(at.add(0, 1.7, 0), new Vector(0, 1, 0), 1, Material.IRON_BLOCK, 11);
-        }
+        boolean hidden = ballAt == null && fr.lolmc.champion.kit.Stealth.is(carrier != null ? carrier : c);
+        if (Kit.alive(c) && !hidden && (age++ % 18 == 0 || ballModel == null || !ballModel.alive())) { age = 1; showBall(c); }
     }
-    @Override public void onDeath(Player c, Player killer) { recall(); }
+    @Override public void onDeath(Player c, Player killer) {
+        recall();
+        if (ballModel != null) ballModel.remove();
+    }
 
     /** Fait voler la Balle vers {@code dest} (qui peut bouger) ; {@code onHit} une fois par ennemi traversé. */
     private void fly(Player c, Supplier<Location> dest, double speed, double width, Set<UUID> seen,
@@ -89,7 +128,7 @@ public final class Orianna extends BaseChampion {
             Vector v = to.toVector().subtract(ballAt.toVector());
             double left = v.length(), st = Math.min(speed / 20, left);
             if (left > 1e-3) ballAt.add(v.multiply(st / left));
-            Kit.beam(ballAt.clone().add(0, 0.6, 0), new Vector(0, 1, 0), 1, Material.IRON_BLOCK, 3);
+            if (i % 3 == 0) Fx.scatter(ballAt.clone().add(0, 0.4, 0), 0.6, Material.LIGHT_BLUE_STAINED_GLASS, 2); // sillage
             for (var e : Kit.enemies(c, ballAt, width + 0.5)) if (seen.add(e.getUniqueId())) onHit.accept(e);
             if (flight == id && (left <= speed / 20 || i == 59)) { flight = 0; ballAt = to.clone(); onEnd.run(); }
         });
@@ -104,6 +143,7 @@ public final class Orianna extends BaseChampion {
             double bonus = base * (1 + 0.15 * winding.get(t));
             winding.add(t);
             Kit.magic(c, t, bonus);
+            Fx.cut(t, Material.LIGHT_BLUE_STAINED_GLASS, winding.get(t));
         }
     }
 
@@ -126,8 +166,9 @@ public final class Orianna extends BaseChampion {
             boolean[] first = {true};
             Consumer<LivingEntity> hit = e -> { Kit.magic(c, e, first[0] ? dmg : dmg * 0.70); first[0] = false; };
             Set<UUID> seen = new HashSet<>();
+            Kit.ring(to, 1.75, Material.LIGHT_BLUE_STAINED_GLASS, Math.max(7, (int) (Kit.flatDistance(ballLoc(c), to) / 14 * 20))); // arrivée annoncée
             fly(c, () -> to, 14, 0.8, seen, hit, () -> {
-                Kit.ring(to, 1.75, Material.LIGHT_BLUE_STAINED_GLASS, 8);
+                Fx.wave(to, 1.75, Material.IRON_BLOCK, 7);
                 for (var e : Kit.enemies(c, to, 1.75)) if (seen.add(e.getUniqueId())) hit.accept(e);
             });
             Kit.sound(c, Sound.ENTITY_IRON_GOLEM_ATTACK, 1f, 1.6f);
@@ -148,7 +189,11 @@ public final class Orianna extends BaseChampion {
         @Override public void cast(Player c, ChampionStats s, Player t) {
             Location at = ballLoc(c);
             double dmg = dmg(s), pct = Kit.at(getLevel(), 0.20, 0.25, 0.30, 0.35, 0.40);
-            Kit.burst(at, Material.LIGHT_BLUE_STAINED_GLASS, 2.25);
+            Fx.explode(at, 2.25, Material.LIGHT_BLUE_STAINED_GLASS, Material.SEA_LANTERN);
+            for (int k = 0; k < 4; k++) { // décharges électriques en étoile
+                double a = k * Math.PI / 2 + 0.4;
+                Fx.crack(at, new Vector(Math.cos(a), 0, Math.sin(a)), 2.25, Material.SEA_LANTERN, 8);
+            }
             for (var e : Kit.enemies(c, at, 2.25)) Kit.magic(c, e, dmg);
             Set<Player> inside = new HashSet<>();
             Kit.zone(c, at, 2.25, 60, 5, Material.LIGHT_BLUE_STAINED_GLASS, l -> {
@@ -184,7 +229,8 @@ public final class Orianna extends BaseChampion {
                 if (!Kit.alive(ally)) return; // la Balle reste où elle est
                 ballAt = null; carrier = ally.equals(c) ? null : ally;
                 Kit.shield(c, ally, shield, 50);
-                Kit.ring(ally.getLocation(), 1, Material.IRON_BLOCK, 10);
+                Fx.shield(ally, Material.LIGHT_BLUE_STAINED_GLASS, 50);
+                Fx.rise(ally, Material.IRON_BLOCK, 6);
             });
             Kit.sound(c, Sound.ITEM_ARMOR_EQUIP_IRON, 1f, 1.2f);
         }
@@ -204,11 +250,24 @@ public final class Orianna extends BaseChampion {
         @Override public Location getAoeTargetFor(Player p) { return ballLoc(p); }
         @Override public void cast(Player c, ChampionStats s, Player t) {
             double dmg = dmg(s);
-            Kit.ring(ballLoc(c), 4.15, Material.IRON_BLOCK, 10);
+            Kit.slow(c, 0.95, 10); // immobile pendant le lancer
+            // La zone annoncée suit la Balle, qui enfle jusqu'à l'onde
+            Fx.Model stakes = Fx.model(ballLoc(c), 0, 1, 22, INWARD);
+            Kit.repeat(0, 1, 10, i -> {
+                if (!Kit.alive(c)) { stakes.remove(); ballSize = 1; return; }
+                ballSize = 1 + 0.13 * i;
+                stakes.move(ballLoc(c));
+            });
+            Fx.disc(ballLoc(c), 4.15, Material.LIGHT_BLUE_STAINED_GLASS, 10);
+            Kit.sound(c, Sound.BLOCK_BEACON_ACTIVATE, 1f, 1.8f);
             Kit.later(10, () -> {
+                ballSize = 1;
                 if (!Kit.alive(c)) return;
                 Location at = ballLoc(c);
-                Kit.burst(at, Material.IRON_BLOCK, 4.15);
+                stakes.move(at);
+                stakes.pose(120, 0, 0.12, 7); // tout est aspiré vers la Balle
+                Fx.sphere(at.clone().add(0, 0.8, 0), 2.2, Material.LIGHT_BLUE_STAINED_GLASS, 12);
+                Fx.wave(at, 4.15, Material.IRON_BLOCK, 8);
                 for (var e : Kit.enemies(c, at, 4.15)) {
                     Kit.magic(c, e, dmg);
                     if (!Kit.alive(e)) continue;

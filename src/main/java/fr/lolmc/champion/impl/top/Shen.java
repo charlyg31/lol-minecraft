@@ -3,6 +3,7 @@ package fr.lolmc.champion.impl.top;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
 import fr.lolmc.stats.ChampionStats;
 import fr.lolmc.stats.ResourceSystem;
@@ -10,11 +11,15 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
+import org.bukkit.entity.Display;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitTask;
+import org.bukkit.util.Vector;
 
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 /** Shen, valeurs du wiki LoL. */
@@ -24,6 +29,15 @@ public final class Shen extends BaseChampion {
     private long kiReadyAt = 0;
     private Location blade; // lame spirituelle (null : sur Shen)
     private int bladeAge = 0;
+    private boolean bladeFlying = false;
+    private Fx.Model bladeModel;
+    private final List<Display> chargeMark = new ArrayList<>();
+
+    /** Lame spirituelle plantée pointe en bas. */
+    private static final List<Fx.Part> BLADE = List.of(
+            new Fx.Part(Material.LIGHT_BLUE_STAINED_GLASS, 0, 0.85, 0, 0.32, 1.7, 0.12), new Fx.Part(Material.IRON_BLOCK, 0, 0.85, 0, 0.14, 1.7, 0.16),
+            new Fx.Part(Material.GOLD_BLOCK, 0, 1.75, 0, 0.7, 0.12, 0.2), new Fx.Part(Material.PURPLE_CONCRETE, 0, 2.05, 0, 0.13, 0.5, 0.13),
+            new Fx.Part(Material.GOLD_BLOCK, 0, 2.33, 0, 0.2, 0.12, 0.2));
 
     // Assaut crépusculaire : 3 attaques renforcées
     private int charges = 0;
@@ -48,6 +62,7 @@ public final class Shen extends BaseChampion {
         if (now < kiReadyAt) return;
         kiReadyAt = now + 11000;
         Kit.shield(c, c, Kit.byLevel(c, 47, 120) + 0.13 * getStats().getBonusHP(), 50);
+        Fx.shield(c, Material.MAGENTA_STAINED_GLASS, 50);
     }
 
     /** Un sort a touché un champion : la Barrière de ki revient plus vite. */
@@ -61,23 +76,32 @@ public final class Shen extends BaseChampion {
     @Override public void onTick(Player c) {
         if (charges > 0 && System.currentTimeMillis() > chargesUntil) endCharges();
         if (blade == null) blade = c.getLocation();
-        if (bladeAge++ % 4 == 0) {
-            Kit.ring(bladeLoc(c), 0.5, Material.LIGHT_BLUE_STAINED_GLASS, 22);
-            Kit.beam(bladeLoc(c), new org.bukkit.util.Vector(0, 1, 0), 1.7, Material.IRON_BLOCK, 22);
-        }
+        // Lame plantée au sol : renouvelée avant d'expirer, pour s'effacer seule si Shen quitte
+        if (bladeFlying || !Kit.alive(c)) return;
+        if (bladeAge++ % 18 == 0 || bladeModel == null || !bladeModel.alive()) placeBlade(c);
+    }
+    private void placeBlade(Player c) {
+        if (bladeModel != null) bladeModel.remove();
+        bladeAge = 1;
+        bladeModel = Fx.model(bladeLoc(c), 0, 1, 110, BLADE);
     }
 
-    @Override public void onDeath(Player c, Player killer) { endCharges(); blade = null; }
+    @Override public void onDeath(Player c, Player killer) {
+        endCharges(); blade = null; bladeFlying = false;
+        if (bladeModel != null) bladeModel.remove();
+    }
 
-    private void startCharges(boolean hitChampion) {
+    private void startCharges(Player c, boolean hitChampion) {
         endCharges();
         charges = 3; chargesUntil = System.currentTimeMillis() + 8000;
         strong = hitChampion; empowered = true; kiReduced = hitChampion;
+        chargeMark.addAll(Fx.itemOn(c, strong ? Material.NETHERITE_SWORD : Material.DIAMOND_SWORD, 2.7, 0.7, 160));
         setAutoAttackRange(getAutoAttackRange() + 0.75);
         if (strong) getStats().addBonusAttackSpeed(0.50);
     }
     private void endCharges() {
         charges = 0;
+        Fx.clear(chargeMark);
         if (!empowered) return;
         empowered = false;
         setAutoAttackRange(getAutoAttackRange() - 0.75);
@@ -99,7 +123,7 @@ public final class Shen extends BaseChampion {
                 restoreEnergy(c);
                 if (!kiReduced) { kiReduced = true; abilityHitChampion(c); } // une fois par lancer
             }
-            Kit.impact(t, Material.LIGHT_BLUE_STAINED_GLASS);
+            Fx.cut(t, strong ? Material.MAGENTA_STAINED_GLASS : Material.LIGHT_BLUE_STAINED_GLASS, 2);
         }
     }
 
@@ -113,20 +137,35 @@ public final class Shen extends BaseChampion {
             Location from = bladeLoc(c);
             double dist = Kit.flatDistance(from, c.getLocation());
             double slow = Kit.at(getLevel(), 0.25, 0.30, 0.35, 0.40, 0.45);
-            int travel = (int) Math.min(20, Math.max(1, dist)); // 20 blocs/s, plus vite de loin
-            if (dist > 1) Kit.beam(from.clone().add(0, 1, 0), Kit.toward(from, c.getLocation()), Math.min(dist, 60), Material.LIGHT_BLUE_STAINED_GLASS, travel + 2);
-            Kit.later(travel, () -> {
-                if (!Kit.alive(c)) return;
-                boolean champion = false;
-                double len = Kit.flatDistance(from, c.getLocation());
-                if (len > 0.5 && from.getWorld().equals(c.getWorld()))
-                    for (var e : Kit.inLine(c, from, c.getLocation().toVector().subtract(from.toVector()), len, 0.8)) {
-                        Kit.slow(e, slow, 40);
-                        champion |= Kit.isChampion(e);
-                    }
+            double speed = Math.clamp(dist, 20, 50); // 20 à 50 blocs/s, plus vite de loin
+            if (bladeModel != null) bladeModel.remove();
+            bladeFlying = true;
+            blade = from; // Refuge spirituel lancé pendant le vol part de la lame
+            Fx.Model m = Fx.model(from, 0, 1, 72, BLADE);
+            Set<LivingEntity> crossed = new HashSet<>();
+            boolean[] champion = {false};
+            BukkitTask[] task = new BukkitTask[1];
+            // La lame revient vers Shen même s'il bouge et ralentit ceux qu'elle traverse
+            task[0] = Kit.repeat(0, 1, 70, i -> {
+                if (!Kit.alive(c) || !from.getWorld().equals(c.getWorld())) { bladeFlying = false; m.remove(); task[0].cancel(); return; }
+                Vector v = c.getLocation().toVector().subtract(from.toVector());
+                double left = v.length(), st = speed / 20;
+                if (left > 1e-3) from.add(v.clone().multiply(Math.min(1, st / left)));
+                m.move(from);
+                if (i % 2 == 0) m.pose(Math.toDegrees(Math.atan2(-v.getX(), v.getZ())), left > 1 ? 70 : 0, 1, 2);
+                if (i > 0 || left > 1) for (var e : Kit.enemies(c, from, 1.3)) if (crossed.add(e)) {
+                    Kit.slow(e, slow, 40);
+                    Fx.cut(e, Material.LIGHT_BLUE_STAINED_GLASS, 1);
+                    champion[0] |= Kit.isChampion(e);
+                }
+                if (left > st && i < 69) return;
+                task[0].cancel(); m.remove();
+                bladeFlying = false;
                 blade = c.getLocation();
-                startCharges(champion);
-                if (champion) abilityHitChampion(c);
+                placeBlade(c);
+                startCharges(c, champion[0]);
+                if (champion[0]) abilityHitChampion(c);
+                Fx.rise(c, champion[0] ? Material.MAGENTA_STAINED_GLASS : Material.LIGHT_BLUE_STAINED_GLASS, 8);
                 Kit.sound(c, Sound.ITEM_TRIDENT_RETURN, 1f, 1.2f);
             });
         }
@@ -146,18 +185,25 @@ public final class Shen extends BaseChampion {
         }
         @Override public void cast(Player c, ChampionStats s, Player t) {
             Location at = bladeLoc(c);
-            Kit.ring(at, 3.5, Material.CYAN_STAINED_GLASS, 40);
             boolean[] started = {false};
+            List<Fx.Part> stones = new ArrayList<>(); // cercle d'attente, retiré dès que la zone s'ouvre
+            for (int k = 0; k < 20; k++) stones.add(new Fx.Part(k % 2 == 0 ? Material.PURPLE_CONCRETE : Material.CYAN_STAINED_GLASS,
+                    3.5 * Math.cos(k * Math.PI / 10), 0.12, 3.5 * Math.sin(k * Math.PI / 10), 0.3, 0.24, 0.3));
+            Fx.Model waiting = Fx.model(at, 0, 1, 42, stones);
             // La zone s'active dès qu'un champion allié y entre, au plus tard après 2 s
             Kit.repeat(0, 2, 21, i -> {
                 if (started[0] || i < 20 && Kit.allies(c, at, 3.5, true).isEmpty()) return;
                 started[0] = true;
-                open(c, at);
+                waiting.remove();
+                if (Kit.hasChampion(c)) open(c, at);
             });
             Kit.sound(c, Sound.BLOCK_BEACON_ACTIVATE, 1f, 1.4f);
         }
         private void open(Player c, Location at) {
-            Kit.ring(at, 3.5, Material.LIGHT_BLUE_STAINED_GLASS, 35);
+            Kit.ring(at, 3.5, Material.MAGENTA_STAINED_GLASS, 35);
+            Fx.disc(at, 3.5, Material.PURPLE_STAINED_GLASS, 35);
+            Fx.sphere(at, 3, Material.LIGHT_BLUE_STAINED_GLASS, 35);
+            at.getWorld().playSound(at, Sound.BLOCK_BEACON_POWER_SELECT, 1f, 1.3f);
             Set<ChampionStats> covered = new HashSet<>();
             Kit.repeat(0, 1, 36, i -> {
                 Set<ChampionStats> now = new HashSet<>();
@@ -188,10 +234,13 @@ public final class Shen extends BaseChampion {
                 if (!Kit.isChampion(e) && !Kit.isMonster(e)) return false;
                 Kit.phys(c, e, dmg);
                 Kit.taunt(e, c, 30);
+                Fx.cut(e, Material.PURPLE_STAINED_GLASS, 2);
+                Fx.link(c, e, Material.MAGENTA_STAINED_GLASS, 0.1, 30); // provoqué
                 if (!energy[0]) { energy[0] = true; restoreEnergy(c); } // une fois par ruée
                 if (Kit.isChampion(e) && !champion[0]) { champion[0] = true; abilityHitChampion(c); }
                 return false;
             }, null);
+            Fx.trail(c, Material.PURPLE_STAINED_GLASS, 14);
             Kit.sound(c, Sound.ENTITY_ENDERMAN_TELEPORT, 1f, 0.8f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -215,12 +264,24 @@ public final class Shen extends BaseChampion {
             Kit.shield(c, target, min(s) * (1 + Math.min(0.60, 1 - Kit.hpRatio(target))), 100);
             Kit.msg(target, "🛡 Shen arrive !", NamedTextColor.AQUA);
             Kit.msg(c, "🛡 Tu rejoins " + target.getName(), NamedTextColor.AQUA);
+            Fx.shield(target, Material.PURPLE_STAINED_GLASS, 100);
+            // Lames spirituelles géantes : l'une veille sur l'allié, l'autre s'enfonce avec Shen
+            Fx.Model above = Fx.model(target.getLocation(), 0, 0.1, 75, BLADE), mine = Fx.model(c.getLocation(), 0, 0.1, 75, BLADE);
+            boolean[] over = {false};
+            Kit.repeat(0, 1, 62, i -> {
+                if (over[0] || i == 61 || !Kit.alive(target) || fr.lolmc.champion.kit.Stealth.is(target)) above.remove();
+                if (over[0] || i == 61 || !Kit.alive(c)) mine.remove();
+                above.move(target.getLocation().add(0, i < 50 ? 3.2 : 3.2 - 0.3 * (i - 50), 0));
+                mine.move(c.getLocation().add(0, 2.6, 0));
+                if (i % 2 == 1) { above.pose(i * 9, 0, 1.4, 2); mine.pose(-i * 9, 0, 0.8, 2); }
+            });
             BukkitTask[] task = new BukkitTask[1];
             task[0] = Kit.channel(c, 60, 10, true, i -> {
-                if (!Kit.alive(target)) { task[0].cancel(); return; } // cible morte : canalisation annulée
-                Kit.ring(c.getLocation(), 1.2, Material.LIGHT_BLUE_STAINED_GLASS, 12);
-                Kit.ring(target.getLocation(), 1.2, Material.LIGHT_BLUE_STAINED_GLASS, 12);
+                if (!Kit.alive(target)) { over[0] = true; task[0].cancel(); return; } // cible morte : canalisation annulée
+                Kit.ring(c.getLocation(), 1.2, Material.MAGENTA_STAINED_GLASS, 12);
+                if (!fr.lolmc.champion.kit.Stealth.is(target)) Kit.ring(target.getLocation(), 1.5, Material.MAGENTA_STAINED_GLASS, 12);
             }, done -> {
+                over[0] = true;
                 if (!done || !Kit.alive(target) || !target.getWorld().equals(c.getWorld())) return;
                 Player foe = null; double best = 15;
                 for (Player p : Kit.enemyChampions(c, target.getLocation(), 15)) {
@@ -231,6 +292,9 @@ public final class Shen extends BaseChampion {
                 Location side = target.getLocation().add(dir.multiply(1.5));
                 if (!Kit.blinkTo(c, side)) Kit.blinkTo(c, target.getLocation());
                 blade = c.getLocation();
+                placeBlade(c);
+                Fx.pillar(blade, 1.6, 7, Material.MAGENTA_STAINED_GLASS, 14);
+                Fx.explode(blade, 2, Material.PURPLE_STAINED_GLASS, Material.LIGHT_BLUE_STAINED_GLASS);
                 Kit.sound(c, Sound.ENTITY_PLAYER_TELEPORT, 1f, 0.8f);
             });
         }

@@ -5,20 +5,24 @@ import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
 import fr.lolmc.champion.impl.mid.Yasuo;
+import fr.lolmc.champion.kit.Fx.Part;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
+import fr.lolmc.champion.kit.Stealth;
 import fr.lolmc.stats.ChampionStats;
 import fr.lolmc.stats.ResourceSystem;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
-import org.bukkit.entity.BlockDisplay;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.util.Vector;
 
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
@@ -33,6 +37,38 @@ public final class Draven extends BaseChampion {
 
     private double wSpeed = 0;          // vitesse d'attaque donnée par W
     private BukkitTask wEnd;
+
+    private Fx.Model held;              // haches qui tournoient à ses côtés
+
+    /** Hache vue de profil, à {@code x} blocs sur le côté. */
+    private static List<Part> axe(double x) {
+        return List.of(new Part(Material.DARK_OAK_PLANKS, x, 0, 0, 0.1, 0.1, 1.3), new Part(Material.IRON_BLOCK, x, 0.32, 0.4, 0.08, 0.5, 0.5),
+                new Part(Material.REDSTONE_BLOCK, x, 0.6, 0.4, 0.06, 0.1, 0.7), new Part(Material.IRON_BLOCK, x, -0.25, 0.4, 0.08, 0.35, 0.35));
+    }
+    /** Volée mortelle : deux haches doubles croisées, à plat, de 3,2 blocs. */
+    private static final List<Part> GIANT = List.of(
+            new Part(Material.DARK_OAK_PLANKS, 0, 0, 0, 0.2, 0.2, 2.8), new Part(Material.NETHERITE_BLOCK, 0, 0, 1.1, 1.3, 0.16, 0.8),
+            new Part(Material.REDSTONE_BLOCK, 0, 0, 1.5, 1.6, 0.12, 0.2), new Part(Material.NETHERITE_BLOCK, 0, 0, -1.1, 1.3, 0.16, 0.8),
+            new Part(Material.REDSTONE_BLOCK, 0, 0, -1.5, 1.6, 0.12, 0.2),
+            new Part(Material.DARK_OAK_PLANKS, 0, 0.35, 0, 2.8, 0.2, 0.2), new Part(Material.NETHERITE_BLOCK, 1.1, 0.35, 0, 0.8, 0.16, 1.3),
+            new Part(Material.REDSTONE_BLOCK, 1.5, 0.35, 0, 0.2, 0.12, 1.6), new Part(Material.NETHERITE_BLOCK, -1.1, 0.35, 0, 0.8, 0.16, 1.3),
+            new Part(Material.REDSTONE_BLOCK, -1.5, 0.35, 0, 0.2, 0.12, 1.6));
+    /** Orientation Minecraft (degrés) d'une direction. */
+    private static double yaw(Vector d) { return Math.toDegrees(Math.atan2(-d.getX(), d.getZ())); }
+    /** Une hache par charge tournoie à côté de Draven, jusqu'à ce qu'elle parte ou expire. */
+    private void showAxes(Player c) {
+        if (held != null) { held.remove(); held = null; }
+        if (axes <= 0) return;
+        List<Part> parts = new ArrayList<>(axe(0.85));
+        if (axes > 1) parts.addAll(axe(-0.85));
+        Fx.Model m = held = Fx.model(c.getLocation().add(0, 1, 0), c.getLocation().getYaw(), 1, 118, parts);
+        Kit.repeat(0, 1, 118, i -> {
+            if (!m.alive()) return;
+            if (m != held || !Kit.alive(c) || Stealth.is(c)) { m.remove(); return; }
+            m.move(c.getLocation().add(0, 1, 0));
+            if (i % 2 == 0) m.pose(c.getLocation().getYaw(), i * 40, 1, 2);
+        });
+    }
 
     public Draven() {
         super("draven", "Draven", ChampionRole.ADC,
@@ -51,7 +87,7 @@ public final class Draven extends BaseChampion {
         Location now = self.getLocation();
         run = lastPos != null && lastPos.getWorld().equals(now.getWorld()) ? now.toVector().subtract(lastPos.toVector()).setY(0) : new Vector();
         lastPos = now;
-        if (axes > 0 && System.currentTimeMillis() > axesUntil) axes = 0;
+        if (axes > 0 && System.currentTimeMillis() > axesUntil) { axes = 0; showAxes(self); }
     }
 
     @Override public void onUnitKill(Player self, LivingEntity victim) { adoration++; }
@@ -62,16 +98,17 @@ public final class Draven extends BaseChampion {
         LolPlugin.getInstance().getGoldManager().addGold(self.getUniqueId(), gold);
         Kit.msg(self, "🏆 League of Draven : +" + gold + " or !", NamedTextColor.GOLD);
     }
-    @Override public void onDeath(Player self, Player killer) { adoration /= 2; axes = 0; lastPos = null; endW(); }
+    @Override public void onDeath(Player self, Player killer) { adoration /= 2; axes = 0; lastPos = null; endW(); showAxes(self); }
 
     private void readyAxe(Player c) {
         axes = Math.min(2, axes + 1);
         axesUntil = System.currentTimeMillis() + 5800;
+        showAxes(c);
         Kit.msg(c, "🪓 Haches prêtes : " + axes, NamedTextColor.RED);
     }
 
     /** La hache ricoche et retombe là où Draven se dirige : l'y attendre la rattrape. */
-    private void ricochet(Player c) {
+    private void ricochet(Player c, LivingEntity t) {
         Location land = c.getLocation();
         double speed = run.length() * 4; // déplacement sur 5 ticks → blocs/s
         if (speed > 0.8) {
@@ -79,14 +116,23 @@ public final class Draven extends BaseChampion {
             if (Kit.free(ahead)) land = ahead;
         }
         Location at = land;
-        Kit.ring(at, 1.2, Material.RED_STAINED_GLASS, 28);
-        BlockDisplay axe = Kit.display(at.clone().add(0, 0.2, 0), Material.IRON_BLOCK, 0.4f, 0.2f);
+        Kit.ring(at, 1.5, Material.RED_STAINED_GLASS, 28);
+        Fx.disc(at, 1.5, Material.RED_STAINED_GLASS, 28);
+        Location from = t.getLocation().add(0, 1, 0);
+        boolean flies = from.getWorld().equals(at.getWorld());
+        Fx.Model axe = Fx.model(flies ? from : at, 0, 1.2, 30, axe(0));
+        Kit.repeat(1, 1, 27, i -> { // monte haut puis retombe au centre du cercle
+            double k = (i + 1) / 27.0;
+            if (flies) axe.move(from.clone().add(at.toVector().subtract(from.toVector()).multiply(k)).add(0, 16 * k * (1 - k) + 0.4 * k, 0));
+            if (i % 2 == 0) axe.pose(0, i * 40, 1.2, 2);
+        });
         Kit.later(28, () -> {
             axe.remove();
             if (!Kit.alive(c) || !Kit.hasChampion(c) || !c.getWorld().equals(at.getWorld())
                     || Kit.flatDistance(at, c.getLocation()) > 1.5 || Math.abs(at.getY() - c.getLocation().getY()) > 3) return;
             adoration++;
             readyAxe(c);
+            Fx.rise(c, Material.GOLD_BLOCK, 6);
             getAbility(2).resetCooldown(c);
             Kit.sound(c, Sound.ITEM_ARMOR_EQUIP_IRON, 1f, 1.4f);
         });
@@ -105,8 +151,9 @@ public final class Draven extends BaseChampion {
             if (axes <= 0 || System.currentTimeMillis() > axesUntil) return;
             axes--;
             Kit.phys(c, t, ((Q) getAbility(1)).bonus(s));
-            Kit.impact(t, Material.RED_STAINED_GLASS);
-            ricochet(c);
+            showAxes(c);
+            Fx.cut(t, Material.REDSTONE_BLOCK, 2);
+            ricochet(c, t);
         }
     }
 
@@ -140,6 +187,8 @@ public final class Draven extends BaseChampion {
             wSpeed = Kit.at(getLevel(), 0.20, 0.25, 0.30, 0.35, 0.40);
             s.addBonusAttackSpeed(wSpeed);
             wEnd = Kit.later(60, Draven.this::endW);
+            Fx.trail(c, Material.RED_STAINED_GLASS, 30);
+            Fx.rise(c, Material.REDSTONE_BLOCK, 10);
             Kit.speedDecaying(c, Kit.at(getLevel(), 0.50, 0.55, 0.60, 0.65, 0.70), 30);
             Kit.sound(c, Sound.ENTITY_RAVAGER_CELEBRATE, 0.8f, 1.5f);
         }
@@ -161,14 +210,29 @@ public final class Draven extends BaseChampion {
             double dmg = dmg(s), slow = Kit.at(getLevel(), 0.20, 0.25, 0.30, 0.35, 0.40);
             Vector dir = Kit.facing(c);
             Location from = c.getLocation();
-            Kit.shot(c, 11, 1.3, 14, true, Material.GOLDEN_AXE, e -> {
+            // Trois haches de front, à la largeur et à la vitesse du projectile
+            Location pos = c.getEyeLocation();
+            Vector step = pos.getDirection().multiply(0.7);
+            double yaw = yaw(dir);
+            List<Part> parts = new ArrayList<>(axe(0));
+            parts.addAll(axe(1.1)); parts.addAll(axe(-1.1));
+            parts.add(new Part(Material.RED_STAINED_GLASS, 0, -0.3, -0.5, 2.6, 0.06, 0.9));
+            Fx.Model row = Fx.model(pos, yaw, 1, 20, parts);
+            Kit.repeat(1, 1, 17, i -> {
+                if (!row.alive()) return;
+                pos.add(step);
+                row.move(pos);
+                if (i % 2 == 0) row.pose(yaw, i * 40, 1, 2);
+            });
+            Kit.shot(c, 11, 1.3, 14, true, null, e -> {
                 Kit.phys(c, e, dmg);
+                Fx.cut(e, Material.IRON_BLOCK, 2);
                 if (!Kit.alive(e)) return;
                 Vector side = dir.clone().rotateAroundY(Math.PI / 2);
                 if (side.dot(e.getLocation().toVector().subtract(from.toVector())) < 0) side.multiply(-1);
                 Kit.push(e, side, 1.5, 6, null);
                 Kit.slow(e, slow, 40);
-            }, null);
+            }, (hits, at) -> row.remove());
             Kit.sound(c, Sound.ITEM_TRIDENT_THROW, 1f, 0.8f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -202,6 +266,12 @@ public final class Draven extends BaseChampion {
             Vector dir = Kit.facing(c);
             double dmg = dmg(s);
             Kit.slow(c, 0.95, 10);
+            Fx.Model lift = Fx.model(c.getLocation().add(0, 2.8, 0), 0, 0.3, 11, GIANT); // haches levées, qui grossissent
+            Kit.repeat(1, 1, 10, i -> {
+                if (!Kit.alive(c)) { lift.remove(); return; }
+                lift.move(c.getLocation().add(0, 2.8, 0));
+                lift.pose(i * 40, 0, 0.3 + 0.07 * i, 1);
+            });
             Kit.later(10, () -> {
                 if (!Kit.alive(c)) { flight = 0; clearCostOverride(); triggerCooldown(c, s); return; }
                 fly(c, s, dir, dmg);
@@ -210,8 +280,7 @@ public final class Draven extends BaseChampion {
         /** Traverse les murs jusqu'à un champion, 120 blocs ou la relance, puis revient vers Draven. */
         private void fly(Player c, ChampionStats s, Vector dir, double dmg) {
             Location pos = c.getLocation().add(0, 1, 0);
-            BlockDisplay axe = Kit.display(pos, Material.ANVIL, 1.4f, 0.5f);
-            axe.setTeleportDuration(1);
+            Fx.Model axe = Fx.model(pos, 0, 1, 402, GIANT);
             Set<UUID> hit = new HashSet<>();
             BukkitTask[] task = new BukkitTask[1];
             Kit.sound(c, Sound.ITEM_TRIDENT_THUNDER, 1f, 1.4f);
@@ -229,11 +298,13 @@ public final class Draven extends BaseChampion {
                     if (early && c.isOnline()) triggerCooldown(c, s);
                     return;
                 }
-                axe.teleport(pos);
+                axe.move(pos);
+                axe.pose(i * 50, 0, 1, 1);
                 if (flight == 2) return;
                 for (var e : Kit.enemies(c, pos, 2.1)) {
                     if (!hit.add(e.getUniqueId())) continue;
                     Kit.phys(c, e, dmg * Math.max(0.5, 1 - 0.08 * (hit.size() - 1)));
+                    Fx.cut(e, Material.REDSTONE_BLOCK, 3);
                     if (!Kit.isChampion(e)) continue;
                     if (Kit.alive(e) && Kit.hp(e) <= adoration) Kit.pure(c, e, (Kit.hp(e) + Kit.stats((Player) e).getShield() + 1) * 3); // exécution
                     if (flight == 1) { turnBack(8); triggerCooldown(c, s); return; }

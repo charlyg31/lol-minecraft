@@ -4,7 +4,10 @@ import fr.lolmc.LolPlugin;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
+import fr.lolmc.champion.kit.Fx.Part;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
+import fr.lolmc.champion.kit.Stealth;
 import fr.lolmc.item.ItemEffects;
 import fr.lolmc.stats.ChampionStats;
 import fr.lolmc.stats.ResourceSystem;
@@ -28,6 +31,19 @@ public final class Tryndamere extends BaseChampion {
     private long rageUntil = 0;      // Rage inépuisable
     private double rageMinHp = 30;
 
+    // Grande épée qui tournoie (rayon 2,25) et spectre de rage au-dessus des épaules
+    private static final List<Part> SWORD = List.of(
+            new Part(Material.DARK_OAK_PLANKS, 0, 0, 0.55, 0.12, 0.12, 0.6), new Part(Material.GOLD_BLOCK, 0, 0, 0.9, 0.7, 0.14, 0.14),
+            new Part(Material.IRON_BLOCK, 0, 0, 1.5, 0.36, 0.07, 1.1), new Part(Material.IRON_BLOCK, 0, 0, 2.12, 0.2, 0.07, 0.26),
+            new Part(Material.RED_STAINED_GLASS, -0.7, 0, 1.35, 1.0, 0.04, 1.1), new Part(Material.RED_STAINED_GLASS, -1.45, 0, 0.7, 0.8, 0.04, 1.1),
+            new Part(Material.WHITE_STAINED_GLASS, -1.8, 0, -0.2, 0.5, 0.03, 0.9));
+    private static final List<Part> FURY = List.of(
+            new Part(Material.RED_STAINED_GLASS, 0, 2.9, -0.5, 0.8, 0.75, 0.7), new Part(Material.BLACK_CONCRETE, 0.62, 3.35, -0.5, 0.5, 0.16, 0.16),
+            new Part(Material.BLACK_CONCRETE, -0.62, 3.35, -0.5, 0.5, 0.16, 0.16), new Part(Material.BLACK_CONCRETE, 0.8, 3.6, -0.5, 0.14, 0.45, 0.14),
+            new Part(Material.BLACK_CONCRETE, -0.8, 3.6, -0.5, 0.14, 0.45, 0.14), new Part(Material.SHROOMLIGHT, 0.2, 3.0, -0.13, 0.18, 0.1, 0.06),
+            new Part(Material.SHROOMLIGHT, -0.2, 3.0, -0.13, 0.18, 0.1, 0.06), new Part(Material.RED_STAINED_GLASS, 0, 2.15, -0.6, 1.9, 0.6, 0.5),
+            new Part(Material.RED_STAINED_GLASS, 1.05, 1.5, -0.4, 0.4, 1.2, 0.4, -0.3), new Part(Material.RED_STAINED_GLASS, -1.05, 1.5, -0.4, 0.4, 1.2, 0.4, -0.3));
+
     public Tryndamere() {
         super("tryndamere", "Tryndamere", ChampionRole.TOP,
                 new ChampionStats(696, 66, 0, 33, 32, 0.67, 0, 345, 1.75, 8.5));
@@ -39,6 +55,20 @@ public final class Tryndamere extends BaseChampion {
         setAbility(0, new AA()); setAbility(1, new Q());
         setAbility(2, new W()); setAbility(3, new E()); setAbility(4, new R());
         initSystems(8.5, ResourceSystem.ResourceType.FURY, 100, 0, 0, 0);
+    }
+
+    /** Modèle accroché à une unité ({@code spin} : degrés par tick, 0 = tourné comme elle) ; disparaît si elle meurt ou devient invisible. */
+    private static Fx.Model attach(LivingEntity e, double height, double scale, double spin, int ticks, List<Part> parts) {
+        Fx.Model m = Fx.model(e.getLocation().add(0, height, 0), e.getLocation().getYaw(), scale, ticks + 1, parts);
+        Kit.repeat(0, 1, ticks, i -> {
+            if (!m.alive()) return;
+            if (!Kit.alive(e) || e instanceof Player p && Stealth.is(p)) { m.remove(); return; }
+            Location at = e.getLocation().add(0, height, 0);
+            m.move(at);
+            if (spin != 0) m.pose(spin * (i + 1), 0, scale, 1);
+            else if (i % 2 == 0) m.pose(at.getYaw(), 0, scale, 2);
+        });
+        return m;
     }
 
     private void fury(double v) {
@@ -119,7 +149,8 @@ public final class Tryndamere extends BaseChampion {
             getResourceSystem().setCurrent(0);
             syncCrit();
             Kit.heal(c, c, flat(s) + perFury(s) * f);
-            Kit.burst(c.getLocation(), Material.RED_STAINED_GLASS, 1);
+            Fx.rise(c, Material.RED_STAINED_GLASS, 5 + (int) (f / 10)); // d'autant plus que la fureur était haute
+            Fx.wave(c.getLocation(), 1.2, Material.REDSTONE_BLOCK, 8);
             Kit.sound(c, Sound.ENTITY_RAVAGER_ROAR, 0.6f, 1.3f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -138,10 +169,16 @@ public final class Tryndamere extends BaseChampion {
             near.removeIf(p -> !Kit.alive(p));
             if (near.isEmpty()) { cancelCast(); Kit.msg(c, "Aucun champion ennemi proche", NamedTextColor.GRAY); return; }
             double ad = Kit.at(getLevel(), 20, 35, 50, 65, 80), slow = Kit.at(getLevel(), 0.30, 0.35, 0.40, 0.45, 0.50);
+            Fx.wave(c.getLocation(), 8.5, Material.ORANGE_STAINED_GLASS, 12);
+            Fx.wave(c.getLocation(), 2.5, Material.RED_STAINED_GLASS, 8);
             for (Player p : near) {
                 Kit.bonusAD(p, -ad, 80);
-                // Dos tourné : ralenti
-                if (Kit.facing(p).dot(Kit.toward(p.getLocation(), c.getLocation())) < 0) Kit.slow(p, slow, 65);
+                Fx.itemOn(p, Material.FEATHER, 2.7, 0.8, 65);
+                // Ralenti tant qu'il tourne le dos, pendant 3,25 s
+                Kit.repeat(0, 5, 13, i -> {
+                    if (Kit.alive(p) && Kit.hasChampion(p) && c.isOnline() && p.getWorld().equals(c.getWorld())
+                            && Kit.facing(p).dot(Kit.toward(p.getLocation(), c.getLocation())) < 0) Kit.slow(p, slow, 6);
+                });
                 Kit.msg(p, "🐔 Moqué par Tryndamere !", NamedTextColor.RED);
             }
             Kit.sound(c, Sound.ENTITY_CHICKEN_HURT, 1f, 0.7f);
@@ -164,11 +201,15 @@ public final class Tryndamere extends BaseChampion {
             Location to = Kit.ground(c, 6.6);
             Vector dir = to.toVector().subtract(c.getLocation().toVector()).setY(0);
             double dist = Math.max(1, Math.min(6.6, dir.length()));
+            int spin = (int) Math.ceil(dist / 9 * 20) + 1;
+            Fx.Model sword = attach(c, 1, 1, 55, spin, SWORD);
+            Fx.trail(c, Material.RED_STAINED_GLASS, spin);
             Kit.dashThrough(c, dir.lengthSquared() < 0.01 ? Kit.facing(c) : dir, dist, 9, 1.75, e -> {
                 Kit.phys(c, e, dmg);
+                Fx.cut(e, Material.RED_STAINED_GLASS, 2);
                 fury(Kit.isChampion(e) ? 5 : 2);
                 return false;
-            }, null);
+            }, sword::remove);
             Kit.sound(c, Sound.ENTITY_PLAYER_ATTACK_SWEEP, 1f, 0.7f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -185,7 +226,10 @@ public final class Tryndamere extends BaseChampion {
             rageMinHp = Kit.at(getLevel(), 30, 50, 70);
             rageUntil = System.currentTimeMillis() + 5000;
             fury(Kit.at(getLevel(), 50, 75, 100));
-            Kit.repeat(0, 10, 10, i -> { if (raging() && Kit.alive(c)) Kit.ring(c.getLocation(), 1.2, Material.REDSTONE_BLOCK, 10); });
+            Fx.explode(c.getLocation(), 2.5, Material.RED_STAINED_GLASS, Material.REDSTONE_BLOCK);
+            Fx.pillar(c.getLocation(), 1.4, 5, Material.RED_STAINED_GLASS, 16);
+            attach(c, 0, 1, 0, 100, FURY); // reste visible tant qu'il ne peut pas mourir
+            Fx.ringOn(c, 1.2, Material.REDSTONE_BLOCK, 100);
             Kit.msg(c, "🔥 Rage inépuisable !", NamedTextColor.RED);
             Kit.sound(c, Sound.ENTITY_ENDER_DRAGON_GROWL, 0.7f, 1.3f);
         }

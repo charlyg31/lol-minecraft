@@ -4,6 +4,8 @@ import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
 import fr.lolmc.champion.base.EmpoweredAttack;
+import fr.lolmc.champion.kit.Fx.Part;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
 import fr.lolmc.stats.ChampionStats;
 import fr.lolmc.stats.ResourceSystem;
@@ -12,10 +14,14 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
+import org.bukkit.entity.Display;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
+import org.bukkit.util.Vector;
 
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 /** Kassadin, valeurs du wiki LoL. */
@@ -26,6 +32,20 @@ public final class Kassadin extends BaseChampion {
     private int rifts = 0;             // cumuls de Fissure
     private long riftsUntil = 0;
     private final Set<String> busy = new HashSet<>(); // sorts en recharge des champions proches
+
+    private List<Display> bladeShown = new ArrayList<>();
+    /** Déchirure du Néant : fente verticale. */
+    private static final List<Part> RIFT = List.of(
+            new Part(Material.BLACK_CONCRETE, 0, 1.2, 0, 0.35, 2.2, 0.1), new Part(Material.PURPLE_STAINED_GLASS, 0, 1.2, 0, 0.8, 2.6, 0.06),
+            new Part(Material.CRYING_OBSIDIAN, 0.45, 1.8, 0, 0.18, 0.5, 0.18), new Part(Material.CRYING_OBSIDIAN, -0.45, 0.7, 0, 0.18, 0.5, 0.18),
+            new Part(Material.AMETHYST_BLOCK, 0, 2.55, 0, 0.2, 0.3, 0.2), new Part(Material.AMETHYST_BLOCK, 0, -0.05, 0, 0.2, 0.3, 0.2));
+    /** Ouvre une déchirure en {@code at}, qui se referme en {@code ticks}. */
+    private static void rift(Location at, int ticks) {
+        double yaw = at.getYaw();
+        Fx.Model m = Fx.model(at, yaw, 0.15, ticks + 1, RIFT);
+        Kit.later(1, () -> m.pose(yaw, 0, 1, 3));
+        Kit.later(ticks - 5, () -> m.pose(yaw + 90, 0, 0.05, 5));
+    }
 
     public Kassadin() {
         super("kassadin", "Kassadin", ChampionRole.MID,
@@ -71,7 +91,7 @@ public final class Kassadin extends BaseChampion {
     }
     private void pulse(Player self) { if (getLevelSystem().getAbilityRank(3) > 0) getAbility(3).reduceCooldown(self, 0.75); }
     @Override public void onAbilityCast(Player self, int slot) { if (slot != 3) pulse(self); }
-    @Override public void onDeath(Player self, Player killer) { rifts = 0; bladeUntil = 0; }
+    @Override public void onDeath(Player self, Player killer) { rifts = 0; bladeUntil = 0; Fx.clear(bladeShown); }
 
     class AA extends BasicAttackAbility {
         AA() { super("kassadin", Material.AMETHYST_SHARD, 2.8, DamageType.PHYSICAL); }
@@ -94,10 +114,12 @@ public final class Kassadin extends BaseChampion {
             if (e == null) { cancelCast(); Kit.msg(c, "Aucune cible", NamedTextColor.GRAY); return; }
             double dmg = dmg(s), shield = shield(s) * (1 + s.getHealShieldPower());
             Kit.buff(30, () -> s.addMagicShield(shield), () -> s.addMagicShield(-shield));
+            Fx.shield(c, Material.PURPLE_STAINED_GLASS, 30);
             Kit.homing(c, e, 14, Material.ENDER_PEARL, () -> {
                 Kit.magic(c, e, dmg);
                 Kit.silence(e, 2); // coupe les canalisations
-                Kit.impact(e, Material.PURPLE_STAINED_GLASS);
+                Fx.sphere(e.getLocation().add(0, 1, 0), 1.1, Material.PURPLE_STAINED_GLASS, 10);
+                Fx.scatter(e.getLocation().add(0, 0.6, 0), 1.3, Material.CRYING_OBSIDIAN, 8);
             });
             Kit.sound(c, Sound.ENTITY_ENDERMAN_TELEPORT, 0.7f, 0.6f);
         }
@@ -115,12 +137,18 @@ public final class Kassadin extends BaseChampion {
         private double dmg(ChampionStats s) { return Kit.at(getLevel(), 50, 75, 100, 125, 150) + 0.80 * s.getFinalAP(); }
         @Override public void cast(Player c, ChampionStats s, Player t) {
             bladeUntil = System.currentTimeMillis() + 5000;
+            Fx.clear(bladeShown);
+            bladeShown = Fx.itemOn(c, Material.AMETHYST_CLUSTER, 2.7, 0.8, 100);
+            Fx.rise(c, Material.PURPLE_STAINED_GLASS, 6);
             EmpoweredAttack.arm(c, 5000, (a, e, normal) -> {
+                Fx.clear(bladeShown);
                 bladeUntil = 0; bladeHit = true;
                 Kit.magic(a, e, dmg(s));
                 double missing = getResourceSystem().getMax() - getResourceSystem().getCurrent();
                 Kit.resource(a, missing * Kit.at(getLevel(), 0.04, 0.045, 0.05, 0.055, 0.06) * (Kit.isChampion(e) ? 5 : 1));
-                Kit.impact(e, Material.AMETHYST_BLOCK);
+                Fx.slash(a.getLocation().add(0, 1, 0), Kit.toward(a.getLocation(), e.getLocation()), 3, 110, Material.AMETHYST_BLOCK);
+                Fx.cut(e, Material.PURPLE_STAINED_GLASS, 2);
+                Fx.rise(a, Material.BLUE_STAINED_GLASS, 5); // mana rendu
                 return false;
             });
             Kit.sound(c, Sound.BLOCK_AMETHYST_BLOCK_CHIME, 1f, 0.6f);
@@ -143,8 +171,15 @@ public final class Kassadin extends BaseChampion {
             Kit.later(5, () -> {
                 if (!Kit.alive(c)) return;
                 for (LivingEntity e : Kit.cone(c, 6.5, 78)) { Kit.magic(c, e, dmg); Kit.slow(e, slow, 20); }
-                for (int a = -30; a <= 30; a += 20)
-                    Kit.beam(c.getLocation().add(0, 1, 0), Kit.facing(c).rotateAroundY(Math.toRadians(a)), 6, Material.PURPLE_STAINED_GLASS, 6);
+                // Onde qui s'élargit jusqu'au bout du cône
+                Location from = c.getLocation();
+                Vector dir = Kit.facing(c);
+                for (int i = 1; i <= 4; i++) {
+                    double r = 1.5 * i;
+                    Material m = i % 2 == 0 ? Material.PURPLE_STAINED_GLASS : Material.AMETHYST_BLOCK;
+                    Kit.later(i, () -> Fx.slash(from.clone().add(0, 0.7, 0), dir, r, 78, m));
+                }
+                for (int a = -39; a <= 39; a += 26) Fx.crack(from, dir.clone().rotateAroundY(Math.toRadians(a)), 6, Material.CRYING_OBSIDIAN, 6);
                 Kit.sound(c, Sound.ENTITY_WARDEN_SONIC_BOOM, 0.6f, 1.3f);
             });
         }
@@ -176,8 +211,10 @@ public final class Kassadin extends BaseChampion {
             Kit.sound(c, Sound.ENTITY_ENDERMAN_TELEPORT, 1f, 0.8f);
             Kit.later(5, () -> {
                 if (!Kit.alive(c)) return;
+                rift(c.getLocation(), 14);
                 Location at = Kit.blink(c, 5);
-                Kit.burst(at, Material.PURPLE_STAINED_GLASS, 2.7);
+                Fx.explode(at, 2.7, Material.PURPLE_STAINED_GLASS, Material.CRYING_OBSIDIAN);
+                Fx.spikes(at, 2.4, 4 + 2 * rifts, Material.AMETHYST_BLOCK, 8); // plus de cristaux à chaque cumul
                 for (LivingEntity e : Kit.enemies(c, at, 2.7)) Kit.magic(c, e, dmg);
             });
         }

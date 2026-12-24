@@ -4,16 +4,18 @@ import fr.lolmc.LolPlugin;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
+import fr.lolmc.champion.kit.Fx.Part;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
 import fr.lolmc.champion.kit.Stacks;
 import fr.lolmc.champion.kit.Stealth;
 import fr.lolmc.stats.ChampionStats;
 import fr.lolmc.stats.ResourceSystem;
+import java.util.List;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
-import org.bukkit.entity.BlockDisplay;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.util.Vector;
@@ -36,6 +38,7 @@ public final class RekSai extends BaseChampion {
     private boolean wrathSpeed;
     private int ticks;
     private boolean traveling;
+    private Location mound;                   // dernière position sous terre
     private final Stacks prey = new Stacks(1, 5000);              // champions blessés, cibles possibles du R
     private final Map<UUID, Long> knockImmune = new HashMap<>();
     private final Map<UUID, Location> lastSeen = new HashMap<>();
@@ -78,6 +81,10 @@ public final class RekSai extends BaseChampion {
                 Kit.heal(c, c, used / 100 * Kit.byLevel(c, 0.09, 0.20) * Kit.maxHp(c));
             }
             if (ticks % 4 == 0) tremorSense(c);
+            // Bosse de terre qui trahit son passage sous le sol
+            if (mound != null && mound.getWorld().equals(c.getWorld()) && mound.distance(c.getLocation()) > 0.4 && !traveling && !Stealth.is(c))
+                Fx.scatter(mound, 0.6, Material.COARSE_DIRT, 4);
+            mound = c.getLocation();
         } else if (fury > 0 && now - lastCombat > 8000) Kit.resource(c, -5);
         if (c.isSneaking() && !traveling) for (Burrow b : tunnels) if (b.enter(c)) break;
         for (Burrow b : tunnels.toArray(new Burrow[0])) b.watch(c);
@@ -88,7 +95,7 @@ public final class RekSai extends BaseChampion {
             Location old = lastSeen.put(p.getUniqueId(), p.getLocation());
             if (old == null || !old.getWorld().equals(p.getWorld()) || old.distance(p.getLocation()) < 0.4) continue;
             Kit.reveal(c, p, 22);
-            Kit.ring(p.getLocation(), 0.8, Material.PURPLE_STAINED_GLASS, 10);
+            Kit.ring(p.getLocation(), 1.2, Material.PURPLE_STAINED_GLASS, 14);
         }
     }
 
@@ -110,7 +117,11 @@ public final class RekSai extends BaseChampion {
         healAfter = 0;
         lastSeen.clear();
         if (on) endWrath();
-        Kit.burst(c.getLocation(), Material.COARSE_DIRT, 1.3);
+        mound = null;
+        if (on) { // elle plonge : la terre s'ouvre
+            Fx.scatter(c.getLocation(), 1.6, Material.COARSE_DIRT, 12);
+            Fx.disc(c.getLocation(), 1.1, Material.BLACK_STAINED_GLASS, 14);
+        } else Fx.scatter(c.getLocation(), 1.6, Material.COARSE_DIRT, 10);
         Kit.sound(c, on ? Sound.ENTITY_WARDEN_DIG : Sound.ENTITY_WARDEN_EMERGE, 0.8f, 1.5f);
     }
     private void endWrath() {
@@ -123,6 +134,8 @@ public final class RekSai extends BaseChampion {
         double dmg = Kit.at(rank, 30, 55, 80, 105, 130) + 0.80 * getStats().getFinalAP();
         setBurrowed(c, false);
         long now = System.currentTimeMillis();
+        Fx.spikes(c.getLocation(), 2.4, 12, Material.DRIPSTONE_BLOCK, 8);
+        Fx.wave(c.getLocation(), 2.5, Material.PURPLE_STAINED_GLASS, 9);
         var hit = Kit.enemies(c, c.getLocation(), 2.5);
         for (var e : hit) {
             Kit.magic(c, e, dmg);
@@ -145,7 +158,7 @@ public final class RekSai extends BaseChampion {
                 double bonus = wrathPct() * s.getFinalAD();
                 Kit.phys(c, t, bonus);
                 for (var e : Kit.enemies(c, c.getLocation(), 3.25)) if (!e.equals(t)) Kit.phys(c, e, bonus);
-                Kit.ring(c.getLocation(), 2, Material.PURPLE_TERRACOTTA, 6);
+                Fx.slash(c, 3.25, 360, Material.PURPLE_STAINED_GLASS); // ses lames balaient tout autour
             }
             if (burrowed) surface(c); // attaquer la fait sortir de terre
         }
@@ -162,6 +175,8 @@ public final class RekSai extends BaseChampion {
             if (!wrathSpeed) { wrathSpeed = true; s.addBonusAttackSpeed(0.35); }
             LolPlugin.getInstance().getAutoAttackManager().resetAttackTimer(c);
             Kit.sound(c, Sound.ENTITY_RAVAGER_ATTACK, 1f, 1.4f);
+            Fx.rise(c, Material.PURPLE_STAINED_GLASS, 8);
+            Fx.icon(c, Material.AMETHYST_SHARD, 20);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
             return String.format("3 prochaines attaques : +35%% de vitesse d'attaque et +%.0f dégâts physiques à la cible et autour.",
@@ -190,12 +205,26 @@ public final class RekSai extends BaseChampion {
             boolean full = getResourceSystem().getCurrent() >= 100;
             if (full) { getResourceSystem().setCurrent(0); Kit.pure(c, e, dmg(s) * 1.20); }
             else { Kit.phys(c, e, dmg(s)); fury(c, 25); }
-            Kit.impact(e, full ? Material.WHITE_CONCRETE : Material.RED_CONCRETE);
+            jaws(e, full);
             Kit.sound(c, Sound.ENTITY_RAVAGER_ATTACK, 1f, full ? 0.6f : 1f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
             return String.format("Mord la cible : %.0f dégâts physiques. À 100 de fureur : %.0f dégâts bruts.", dmg(s), dmg(s) * 1.20);
         }
+    }
+
+    /** Mâchoires qui se referment sur la cible ; blanches et plus grandes à pleine fureur. */
+    private void jaws(LivingEntity e, boolean full) {
+        Location at = e.getLocation().add(0, 1, 0);
+        Material tooth = full ? Material.WHITE_CONCRETE : Material.BONE_BLOCK, gum = full ? Material.RED_CONCRETE : Material.PURPLE_CONCRETE;
+        double yaw = at.getYaw(), k = full ? 1.3 : 1;
+        for (int side : new int[]{1, -1}) {
+            Fx.Model m = Fx.model(at, yaw, k, 9, List.of(new Part(gum, 0, 0.55 * side, 0, 1.4, 0.25, 0.9),
+                    new Part(tooth, -0.5, 0.25 * side, 0.3, 0.2, 0.5, 0.2), new Part(tooth, 0, 0.25 * side, 0.4, 0.2, 0.5, 0.2), new Part(tooth, 0.5, 0.25 * side, 0.3, 0.2, 0.5, 0.2)));
+            m.pose(yaw, -55 * side, k * 1.4, 0);
+            Kit.later(1, () -> m.pose(yaw, 0, k * 0.9, 3));
+        }
+        Fx.scatter(e.getLocation().add(0, 0.8, 0), 1, gum, 5);
     }
 
     // ══ Enfouie ═══════════════════════════════════════════════════
@@ -209,9 +238,14 @@ public final class RekSai extends BaseChampion {
         @Override public void cast(Player c, ChampionStats s, Player t) {
             double dmg = dmg(s);
             Kit.sound(c, Sound.ENTITY_WARDEN_SONIC_CHARGE, 1f, 1.8f);
-            Kit.shot(c, 15, 0.65, 19.5, false, Material.ECHO_SHARD, null, (hits, at) -> {
+            Location eye = c.getEyeLocation();
+            Fx.Model bolt = fly(eye, eye.getDirection(), 19.5, 15, 1, List.of(
+                    new Part(Material.CRYING_OBSIDIAN, 0, 0, 0, 0.5, 0.5, 0.9), new Part(Material.PURPLE_STAINED_GLASS, 0, 0, 0, 0.85, 0.85, 0.85, 0.78),
+                    new Part(Material.MAGENTA_STAINED_GLASS, 0, 0, -0.8, 0.45, 0.45, 0.9), new Part(Material.PURPLE_STAINED_GLASS, 0, 0, -1.5, 0.22, 0.22, 0.8)));
+            Kit.shotFrom(c, eye, eye.getDirection(), 15, 0.65, 19.5, false, null, null, null, (hits, at) -> {
+                bolt.remove();
                 if (hits.isEmpty()) return;
-                Kit.burst(at, Material.PURPLE_STAINED_GLASS, 1.5);
+                Fx.explode(at.clone().subtract(0, 0.8, 0), 1.5, Material.PURPLE_STAINED_GLASS, Material.CRYING_OBSIDIAN);
                 boolean champion = false;
                 for (var e : Kit.enemies(c, at, 1.5)) {
                     Kit.magic(c, e, dmg);
@@ -269,14 +303,19 @@ public final class RekSai extends BaseChampion {
     /** Un tunnel et ses deux entrées. */
     private final class Burrow {
         private final Location a, b;
-        private final BlockDisplay da, db;
+        private final Fx.Model da, db;
         private long readyAt;
         private int trampled;
         Burrow(Player c, Location a, Location b) {
             this.a = a.clone(); this.b = b.clone();
-            da = Kit.display(this.a, Material.ROOTED_DIRT, 1.2f, 0.12f);
-            db = Kit.display(this.b, Material.ROOTED_DIRT, 1.2f, 0.12f);
+            da = hole(this.a); db = hole(this.b);
             Kit.repeat(20, 20, 600, i -> { if (i >= 599 || !c.isOnline() || Kit.champ(c) != RekSai.this) destroy(); });
+        }
+        /** Trou noir bordé de terre retournée. */
+        private Fx.Model hole(Location at) {
+            return Fx.model(at, 0, 1, 12050, List.of(new Part(Material.BLACK_CONCRETE, 0, 0.03, 0, 1.2, 0.05, 1.2),
+                    new Part(Material.ROOTED_DIRT, 0, 0.1, 0.7, 1.6, 0.3, 0.3, 0.3), new Part(Material.ROOTED_DIRT, 0, 0.1, -0.7, 1.6, 0.3, 0.3, -0.3),
+                    new Part(Material.COARSE_DIRT, 0.7, 0.1, 0, 0.3, 0.28, 1.2), new Part(Material.COARSE_DIRT, -0.7, 0.1, 0, 0.3, 0.28, 1.2)));
         }
         boolean enter(Player c) {
             if (System.currentTimeMillis() < readyAt || !a.getWorld().equals(c.getWorld())
@@ -293,7 +332,7 @@ public final class RekSai extends BaseChampion {
             traveling = true;
             boolean wasUp = !burrowed;
             if (wasUp) setBurrowed(c, true);
-            Kit.beam(c.getLocation().add(0, 0.1, 0), to.toVector().subtract(c.getLocation().toVector()), dist, Material.COARSE_DIRT, time);
+            Fx.crack(c.getLocation(), to.toVector().subtract(c.getLocation().toVector()), dist, Material.COARSE_DIRT, time);
             Kit.sound(c, Sound.ENTITY_WARDEN_DIG, 0.8f, 1.6f);
             Kit.channel(c, time, 1, true, null, done -> {
                 traveling = false;
@@ -312,6 +351,15 @@ public final class RekSai extends BaseChampion {
 
     // ══ R, commun aux deux formes ═════════════════════════════════
 
+    /** La reine Xer'Sai gueule ouverte, lames en avant. */
+    private static final List<Part> QUEEN = List.of(
+            new Part(Material.PURPLE_TERRACOTTA, 0, 1.1, -0.5, 1, 0.9, 1.6), new Part(Material.BLACK_CONCRETE, 0, 1.6, -0.5, 0.6, 0.3, 1.7),
+            new Part(Material.PURPLE_CONCRETE, 0, 1.55, 0.7, 0.8, 0.35, 0.9, -0.35), new Part(Material.PURPLE_CONCRETE, 0, 0.95, 0.7, 0.7, 0.25, 0.8, 0.35),
+            new Part(Material.BONE_BLOCK, -0.25, 1.3, 1.05, 0.12, 0.3, 0.12), new Part(Material.BONE_BLOCK, 0.25, 1.3, 1.05, 0.12, 0.3, 0.12),
+            new Part(Material.MAGENTA_STAINED_GLASS, 0, 1.25, 0.6, 0.5, 0.25, 0.5),
+            new Part(Material.BONE_BLOCK, -0.85, 1.2, 0.7, 0.14, 0.3, 1.6, 0.3), new Part(Material.BONE_BLOCK, 0.85, 1.2, 0.7, 0.14, 0.3, 1.6, 0.3),
+            new Part(Material.PURPLE_TERRACOTTA, 0, 0.8, -1.7, 0.5, 0.45, 1.2, -0.25));
+
     class R extends BaseAbility {
         R() { super("r_reksai", "Rush du Néant", Material.ENDER_EYE, AbilitySlot.R, new double[]{120, 100, 80}, 15, 0, DamageType.PHYSICAL); }
         private boolean casting;
@@ -328,6 +376,8 @@ public final class RekSai extends BaseChampion {
             casting = true;
             Kit.msg(e, "⚠ Rek'Sai te traque !", NamedTextColor.RED);
             Kit.sound(c, Sound.ENTITY_WARDEN_ROAR, 1f, 1.4f);
+            Fx.ringOn(e, 1.3, Material.PURPLE_STAINED_GLASS, 26); // proie marquée jusqu'au bond
+            Fx.itemOn(e, Material.ENDER_EYE, 2.8, 0.9, 26);
             Kit.channel(c, 5, 5, true, null, done -> {
                 casting = false;
                 triggerCooldown(c, s);
@@ -335,20 +385,32 @@ public final class RekSai extends BaseChampion {
                     reduceCooldown(c, getRemainingCooldown(c) - 5); // cible perdue : 5 s
                     return;
                 }
+                boolean below = burrowed;
                 setBurrowed(c, false); // ressort toujours en surface
+                Kit.reveal(c, e, 30);
                 Kit.untargetable(c, 18);
                 Stealth.set(c, 18, 0, false);
-                Kit.burst(c.getLocation(), Material.COARSE_DIRT, 1.5);
+                Fx.explode(c.getLocation(), 1.8, Material.PURPLE_STAINED_GLASS, Material.COARSE_DIRT);
+                Fx.disc(c.getLocation(), 1.3, Material.BLACK_STAINED_GLASS, 40); // trou qu'elle laisse derrière elle
                 Kit.later(18, () -> {
+                    if (below && Kit.champ(c) == RekSai.this) { // Enfouissement revient 1 s après le bond
+                        BaseAbility w = RekSai.this.getAbility(2);
+                        w.triggerCooldown(c, getStats());
+                        w.reduceCooldown(c, w.getRemainingCooldown(c) - 1);
+                    }
                     if (!Kit.alive(c) || !Kit.alive(e) || !e.getWorld().equals(c.getWorld())) return;
                     Stealth.end(c);
                     Vector dir = Kit.toward(c.getLocation(), e.getLocation());
                     if (!Kit.blinkTo(c, e.getLocation().subtract(dir.clone().multiply(3)))) Kit.blinkTo(c, e.getLocation());
+                    Fx.spikes(c.getLocation(), 1.4, 7, Material.DRIPSTONE_BLOCK, 10);
+                    Fx.scatter(c.getLocation(), 1.6, Material.COARSE_DIRT, 8);
+                    Fx.model(c.getLocation(), c.getLocation().setDirection(dir).getYaw(), 1.2, 18, QUEEN).ride(c, 1.2, 12);
                     Kit.dashTo(c, e, 14, () -> {
                         if (!Kit.alive(e)) return;
                         Kit.phys(c, e, flat + pct * Kit.maxHp(e));
                         fury(c, 25);
-                        Kit.impact(e, Material.PURPLE_STAINED_GLASS);
+                        Fx.cut(e, Material.PURPLE_CONCRETE, 4);
+                        Fx.explode(e.getLocation(), 1.6, Material.PURPLE_STAINED_GLASS, Material.CRYING_OBSIDIAN);
                         Kit.sound(c, Sound.ENTITY_RAVAGER_ATTACK, 1.2f, 0.6f);
                         Kit.dash(c, c.getLocation().add(dir.clone().multiply(2.5)), 14, null); // traverse la cible
                     });
@@ -359,5 +421,16 @@ public final class RekSai extends BaseChampion {
             return String.format("Bondit sur un champion blessé depuis moins de 5 s : intouchable, puis %.0f + %.0f%% des PV max en dégâts physiques.",
                     flat(s), Kit.at(getLevel(), 15, 20, 25));
         }
+    }
+
+    /** Modèle qui file droit avec un projectile ; à retirer quand le projectile s'arrête. */
+    private static Fx.Model fly(Location from, Vector dir, double speed, double range, double scale, List<Part> parts) {
+        Location p = from.clone().setDirection(dir);
+        Vector step = dir.clone().normalize().multiply(speed / 20);
+        int n = (int) Math.ceil(range / speed * 20) + 1;
+        Fx.Model m = Fx.model(p, p.getYaw(), scale, n + 2, parts);
+        m.pose(p.getYaw(), p.getPitch(), scale, 0);
+        Kit.repeat(0, 1, n, i -> m.move(p.add(step)));
+        return m;
     }
 }

@@ -4,6 +4,7 @@ import fr.lolmc.LolPlugin;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
 import fr.lolmc.champion.kit.ProjectileBlock;
 import fr.lolmc.champion.kit.Recast;
@@ -14,10 +15,14 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
+import org.bukkit.entity.Display;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.util.Vector;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /** Gwen, valeurs du wiki LoL. */
 public final class Gwen extends BaseChampion {
@@ -36,6 +41,10 @@ public final class Gwen extends BaseChampion {
     private double skipSpeed = 0;
     private boolean skipRefund = false;
     private BukkitTask skipTask;
+    // Visuels : nappe de brume, ciseaux prêts
+    private Fx.Model fog;
+    private double fogYaw = 0;
+    private List<Display> ready;
 
     public Gwen() {
         super("gwen", "Gwen", ChampionRole.TOP,
@@ -78,10 +87,59 @@ public final class Gwen extends BaseChampion {
     private void moveMist(Player c) {
         mist = c.getLocation().clone();
         mistMoved = true;
-        Kit.burst(mist, Material.LIGHT_BLUE_STAINED_GLASS, 2);
+        if (fog != null) fog.move(mist);
+        Kit.burst(mist, Material.WHITE_STAINED_GLASS, 1.4);
+    }
+
+    /** Orientation Minecraft d'une direction. */
+    private static double yaw(Vector d) { return Math.toDegrees(Math.atan2(-d.getX(), d.getZ())); }
+    /** Modèle qui accompagne un projectile à la même vitesse, jusqu'à ce que {@code over[0]} soit vrai. */
+    private static void fly(Fx.Model m, Location from, Vector dir, double range, double speed, double scale, double spin, boolean[] over) {
+        Vector d = dir.clone().normalize();
+        double yaw = Math.toDegrees(Math.atan2(-d.getX(), d.getZ())), pitch = -Math.toDegrees(Math.asin(d.getY()));
+        m.pose(yaw, pitch, scale, 0);
+        Kit.repeat(0, 1, (int) Math.ceil(range / speed * 20) + 3, i -> {
+            if (over[0] || !m.alive()) { m.remove(); return; }
+            m.move(from.clone().add(d.clone().multiply(Math.min(range, speed / 20 * (i + 1)))));
+            if (spin != 0) m.pose(yaw + spin * (i + 1), pitch, scale, 1);
+        });
+    }
+    /** Nappe de brume au rayon exact de la zone, avec des volutes sur le bord. */
+    private void spawnFog() {
+        if (fog != null) fog.remove();
+        List<Fx.Part> l = new ArrayList<>();
+        for (int i = 0; i < 12; i++) {
+            double z = -4.4 + 0.8 * i;
+            l.add(new Fx.Part(Material.LIGHT_BLUE_STAINED_GLASS, 0, 0.05, z, 2 * Math.sqrt(4.8 * 4.8 - z * z), 0.03, 0.8));
+        }
+        for (int i = 0; i < 18; i++) {
+            double a = 2 * Math.PI * i / 18, size = i % 2 == 0 ? 0.8 : 0.5;
+            l.add(new Fx.Part(i % 2 == 0 ? Material.WHITE_STAINED_GLASS : Material.LIGHT_BLUE_STAINED_GLASS,
+                    4.8 * Math.cos(a), 0.35, 4.8 * Math.sin(a), size, size * 0.8, size));
+        }
+        fog = Fx.model(mist, 0, 0.2, 80, l);
+        Fx.Model m = fog;
+        fogYaw = 0;
+        Kit.later(1, () -> m.pose(0, 0, 1, 4));
+    }
+    /** Grands ciseaux dans les mains de Gwen, ouverts à la largeur du cône. */
+    private static final class Scissors {
+        private final Fx.Model a, b;
+        private final double yaw;
+        private Scissors(Location at, double yaw) {
+            this.yaw = yaw;
+            List<Fx.Part> blade = List.of(new Fx.Part(Material.SMOOTH_QUARTZ, 0, 0, 2.5, 0.42, 0.08, 4.2), new Fx.Part(Material.LIGHT_BLUE_CONCRETE, 0, 0, 4.85, 0.2, 0.08, 0.6),
+                    new Fx.Part(Material.LIGHT_BLUE_CONCRETE, 0, 0, -0.1, 0.22, 0.14, 1.1), new Fx.Part(Material.YELLOW_CONCRETE, 0, 0, -0.8, 0.5, 0.16, 0.4));
+            a = Fx.model(at, yaw - 33, 1, 18, blade);
+            b = Fx.model(at, yaw + 33, 1, 18, blade);
+        }
+        private void angle(double open, double scale, int ticks) { a.pose(yaw - open, 0, scale, ticks); b.pose(yaw + open, 0, scale, ticks); }
+        private void move(Location at) { a.move(at); b.move(at); }
+        private void remove() { a.remove(); b.remove(); }
     }
 
     private void endSkip() {
+        if (ready != null) { Fx.clear(ready); ready = null; }
         if (skipTask != null) { skipTask.cancel(); skipTask = null; }
         if (skipSpeed == 0) return;
         getStats().addBonusAttackSpeed(-skipSpeed);
@@ -95,7 +153,7 @@ public final class Gwen extends BaseChampion {
         if (!inMist(self) && !mistMoved) moveMist(self);
         boolean inside = inMist(self);
         setResist(inside ? mistResist : 0);
-        Kit.ring(mist, 4.8, Material.LIGHT_BLUE_STAINED_GLASS, 7);
+        if (fog != null) fog.pose(fogYaw += 6, 0, 1, 5); // la brume tournoie lentement
         // Projectiles venus de l'extérieur détruits (tant qu'aucun champion ennemi n'est dans la brume)
         if (inside && Kit.enemyChampions(self, mist, 4.8).isEmpty()) ProjectileBlock.around(self, 1.6, 6);
         else ProjectileBlock.remove(self);
@@ -105,7 +163,7 @@ public final class Gwen extends BaseChampion {
         return attacker != null && !attacker.equals(self) && mistActive() && inMist(self) && !inMist(attacker) ? 0 : 1;
     }
 
-    @Override public void onDeath(Player self, Player killer) { mistUntil = 0; setResist(0); endSkip(); snips = 0; }
+    @Override public void onDeath(Player self, Player killer) { mistUntil = 0; if (fog != null) fog.remove(); setResist(0); endSkip(); snips = 0; }
 
     class AA extends BasicAttackAbility {
         AA() { super("gwen", Material.SHEARS, 2.8, DamageType.PHYSICAL); }
@@ -114,6 +172,7 @@ public final class Gwen extends BaseChampion {
             snipsUntil = System.currentTimeMillis() + 6000;
             thousandCuts(c, t);
             if (System.currentTimeMillis() < skipUntil) {
+                Fx.cut(t, Material.LIGHT_BLUE_STAINED_GLASS, 2);
                 Kit.magic(c, t, 15 + 0.20 * s.getFinalAP());
                 if (skipRefund) {
                     skipRefund = false;
@@ -135,14 +194,19 @@ public final class Gwen extends BaseChampion {
         private double last(ChampionStats s) { return Kit.at(getLevel(), 60, 85, 110, 135, 160) + 0.35 * s.getFinalAP(); }
         @Override public void cast(Player c, ChampionStats s, Player t) {
             double small = small(s), last = last(s);
-            int n = 1 + snipCount();
+            int extra = snipCount();
             snips = 0;
             Vector dir = Kit.facing(c);
-            boolean[] first = {true};
-            for (int i = 0; i < n; i++) Kit.later(2 + i * 7 / n, () -> { snip(c, dir, small, first[0]); first[0] = false; });
-            Kit.later(10, () -> snip(c, dir, last, false));
+            Kit.slow(c, 0.95, 10); // lancement de 0,5 s
+            Scissors tool = new Scissors(c.getLocation().add(0, 1, 0), yaw(dir));
+            Kit.repeat(0, 1, 16, i -> { if (Kit.alive(c) && i < 15) tool.move(c.getLocation().add(0, 1, 0)); else tool.remove(); });
+            // Premier coup à 0,13 s, puis un par cumul (0,45, 0,40, 0,35 et 0,23 s), et le grand coup final à 0,5 s
+            Kit.later(3, () -> snip(c, dir, small, true, false, tool));
+            int[] times = {9, 8, 7, 5};
+            for (int i = 0; i < Math.min(4, extra); i++) Kit.later(times[i], () -> snip(c, dir, small, false, false, tool));
+            Kit.later(10, () -> snip(c, dir, last, false, true, tool));
         }
-        private void snip(Player c, Vector dir, double dmg, boolean first) {
+        private void snip(Player c, Vector dir, double dmg, boolean first, boolean last, Scissors tool) {
             if (!Kit.alive(c)) return;
             var center = Kit.inLine(c, c.getLocation(), dir, 5.15, 0.4);
             for (var e : Kit.enemies(c, c.getLocation(), 5.15)) {
@@ -153,7 +217,11 @@ public final class Gwen extends BaseChampion {
                 Kit.magic(c, e, mid ? d / 2 : d);
                 if (mid) { Kit.pure(c, e, d / 2); thousandCuts(c, e); }
             }
-            Kit.beam(c.getLocation().add(0, 1, 0), dir, 4.6, Material.WHITE_STAINED_GLASS, 4);
+            tool.angle(4, last ? 1.1 : 1, 1);
+            if (last) {
+                Fx.slash(c.getLocation().add(0, 1, 0), dir, 5.15, 70, Material.LIGHT_BLUE_STAINED_GLASS);
+                Fx.beam(c.getLocation().add(0, 1, 0), dir, 5.15, 0.8, Material.WHITE_CONCRETE, null, 7);
+            } else Kit.later(1, () -> tool.angle(30, 1, 1));
             Kit.sound(c, Sound.ENTITY_SHEEP_SHEAR, 0.9f, 1.3f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -185,6 +253,7 @@ public final class Gwen extends BaseChampion {
             mistUntil = start + 4000;
             mistMoved = false;
             mistResist = resist(s);
+            spawnFog();
             onTick(c);
             deferCooldown(); overrideCost(0);
             recast.open(80, () -> finish(c, s));
@@ -217,6 +286,8 @@ public final class Gwen extends BaseChampion {
             skipRefund = true;
             skipTask = Kit.later(80, Gwen.this::endSkip);
             Kit.dashForward(c, 4.5, 14, null);
+            Fx.trail(c, Material.LIGHT_BLUE_STAINED_GLASS, 8);
+            ready = Fx.itemOn(c, Material.SHEARS, 2.7, 0.7, 80);
             LolPlugin.getInstance().getAutoAttackManager().resetAttackTimer(c);
             Kit.sound(c, Sound.ENTITY_BREEZE_JUMP, 0.8f, 1.4f);
         }
@@ -228,7 +299,7 @@ public final class Gwen extends BaseChampion {
 
     class R extends BaseAbility {
         private final Recast recast = new Recast();
-        private long lastCast;
+        private long firstCast, lastCast;
         R() {
             super("r_gwen", "Piqûre", Material.TRIDENT, AbilitySlot.R,
                     new double[]{120, 100, 80}, 13.5, 0, DamageType.MAGICAL);
@@ -242,21 +313,36 @@ public final class Gwen extends BaseChampion {
             lastCast = System.currentTimeMillis();
             double dmg = dmg(s);
             double firstSlow = Kit.at(getLevel(), 0.40, 0.50, 0.60), nextSlow = Kit.at(getLevel(), 0.15, 0.20, 0.25);
-            int needles = 1 + 2 * step;
+            if (step == 0) firstCast = lastCast;
+            else Kit.slow(c, 0.95, 10); // lancement de 0,5 s aux 2e et 3e temps
+            // Départ des aiguilles : 0,26 s, puis 0,13 et 0,10 s (2e temps) ou 0,066 s (3e temps) d'écart
+            int[] times = step == 0 ? new int[]{5} : step == 1 ? new int[]{5, 8, 10} : new int[]{5, 7, 8, 9, 11};
             Vector dir = c.getEyeLocation().getDirection();
-            Kit.repeat(5, 2, needles, i -> {
-                if (!Kit.alive(c)) return;
-                Kit.shotFrom(c, c.getEyeLocation(), dir, 13.5, 0.5, 18, true, Material.TRIDENT, null, e -> {
-                    Kit.magic(c, e, dmg);
-                    thousandCuts(c, e);
-                    Kit.slow(e, i == 0 ? firstSlow : nextSlow, 30);
-                }, null);
-                Kit.sound(c, Sound.ITEM_TRIDENT_THROW, 0.7f, 1.6f);
-            });
+            for (int i = 0; i < times.length; i++) {
+                double slow = i == 0 ? firstSlow : nextSlow;
+                Kit.later(times[i], () -> needle(c, dir, dmg, slow));
+            }
             if (step >= 2) { recast.close(); clearCostOverride(); return; } // la recharge part ici
             deferCooldown(); overrideCost(0);
-            recast.open(160, () -> { clearCostOverride(); triggerCooldown(c, s); });
-            Kit.msg(c, "🪡 Encore " + (2 - step) + " lancer(s) pendant 8 s", NamedTextColor.AQUA);
+            int left = (int) Math.max(1, 160 - (lastCast - firstCast) / 50); // 8 s depuis le premier lancer
+            recast.open(left, () -> { clearCostOverride(); triggerCooldown(c, s); });
+            Kit.msg(c, "🪡 Encore " + (2 - step) + " lancer(s) pendant " + left / 20 + " s", NamedTextColor.AQUA);
+        }
+        /** Aiguille géante et son fil. */
+        private void needle(Player c, Vector dir, double dmg, double slow) {
+            if (!Kit.alive(c)) return;
+            Location from = c.getEyeLocation();
+            boolean[] over = {false};
+            fly(Fx.model(from, 0, 1.2, 30, List.of(new Fx.Part(Material.SMOOTH_QUARTZ, 0, 0, 0, 0.16, 0.16, 1.8), new Fx.Part(Material.IRON_BLOCK, 0, 0, 1.15, 0.08, 0.08, 0.5),
+                    new Fx.Part(Material.YELLOW_CONCRETE, 0, 0, -0.95, 0.3, 0.12, 0.35), new Fx.Part(Material.LIGHT_BLUE_CONCRETE, 0, 0, -2.2, 0.06, 0.06, 2.2))),
+                    from, dir, 13.5, 18, 1.2, 0, over);
+            Kit.shotFrom(c, from, dir, 13.5, 0.5, 18, true, null, null, e -> {
+                Kit.magic(c, e, dmg);
+                thousandCuts(c, e);
+                Kit.slow(e, slow, 30);
+                Kit.impact(e, Material.LIGHT_BLUE_STAINED_GLASS);
+            }, (l, at) -> over[0] = true);
+            Kit.sound(c, Sound.ITEM_TRIDENT_THROW, 0.7f, 1.6f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
             return String.format("Lance 1, puis 3, puis 5 aiguilles (relance dans les 8 s) : %.0f dégâts magiques chacune, ralentissement et Mille coupures.", dmg(s));

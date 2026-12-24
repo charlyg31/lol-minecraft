@@ -5,6 +5,7 @@ import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
 import fr.lolmc.champion.base.EmpoweredAttack;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
 import fr.lolmc.champion.kit.Recast;
 import fr.lolmc.stats.ChampionStats;
@@ -16,11 +17,15 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
+import org.bukkit.entity.Display;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
+import org.bukkit.util.Vector;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -48,6 +53,9 @@ public final class Zaahen extends BaseChampion {
         setAbility(2, new W()); setAbility(3, new E()); setAbility(4, new R());
         initSystems(7.5, ResourceSystem.ResourceType.MANA, 350, 55, 8.15, 0.75);
     }
+
+    /** Orientation Minecraft (degrés) d'une direction. */
+    private static double yaw(Vector d) { return Math.toDegrees(Math.atan2(-d.getX(), d.getZ())); }
 
     // ── Passif ──
 
@@ -89,10 +97,13 @@ public final class Zaahen extends BaseChampion {
         Kit.cleanse(c);
         Kit.untargetable(c, 80);
         Kit.stun(c, (int) Math.round(80 / (1 - getStats().getFinalTenacity())));
+        Fx.pillar(c.getLocation(), 1.6, 7, Material.YELLOW_STAINED_GLASS, 80);
+        Kit.ring(c.getLocation(), 1.5, Material.GOLD_BLOCK, 80);
+        Kit.later(80, () -> { if (Kit.alive(c)) Fx.explode(c.getLocation(), 2.5, Material.YELLOW_STAINED_GLASS, Material.GOLD_BLOCK); });
         Kit.repeat(5, 5, 16, i -> {
             if (!Kit.alive(c)) return;
             getHPSystem().setCurrentHP(getHPSystem().getCurrentHP() + each);
-            if (i % 2 == 0) Kit.ring(c.getLocation(), 1.5, Material.GOLD_BLOCK, 12);
+            if (i % 2 == 0) Fx.rise(c, Material.GOLD_BLOCK, 5);
         });
         Kit.msg(c, "☀ Zaahen refuse la mort !", NamedTextColor.GOLD);
         Kit.sound(c, Sound.ITEM_TOTEM_USE, 1f, 0.8f);
@@ -125,6 +136,8 @@ public final class Zaahen extends BaseChampion {
         private int stage = 0, token = 0; // 1 : double frappe armée, 2 : relance ouverte
         private long readyAt = 0;
         private final Recast recast = new Recast();
+        private final List<Display> ready = new ArrayList<>(); // glaive au-dessus de la tête : coup prêt
+        private void show(Player c, double size, int ticks) { Fx.clear(ready); ready.addAll(Fx.itemOn(c, Material.TRIDENT, 2.6, size, ticks)); }
         Q() {
             super("q_zaahen", "Glaive des Darkin", Material.TRIDENT, AbilitySlot.Q,
                     new double[]{8, 7.5, 7, 6.5, 6}, 0, 0, DamageType.PHYSICAL);
@@ -136,40 +149,48 @@ public final class Zaahen extends BaseChampion {
         private void finish(Player c, ChampionStats s) { stage = 0; clearCostOverride(); triggerCooldown(c, s); }
         @Override public void cast(Player c, ChampionStats s, Player t) {
             long now = System.currentTimeMillis();
-            if (stage == 1 || stage == 2 && now < readyAt) { cancelCast(); return; }
+            if (stage == 1 || stage == 2 && now < readyAt - 60) { cancelCast(); return; }
             if (stage == 2) {
-                recast.close(); stage = 0; token++; clearCostOverride();
+                recast.close(); stage = 0; token++; Fx.clear(ready); clearCostOverride();
                 double bonus = second(s);
                 setAutoAttackRange(3.30);
+                show(c, 1.0, 80);
                 int id = token;
                 Kit.later(81, () -> { if (token == id) setAutoAttackRange(3.05); });
                 EmpoweredAttack.arm(c, 4000, (a, e, normal) -> {
                     setAutoAttackRange(3.05);
                     Kit.phys(a, e, bonus * (Kit.isMonster(e) ? 2 : 1));
                     if (Kit.alive(e)) Kit.knockup(e, 15);
+                    Fx.clear(ready);
+                    Fx.thrust(e.getLocation(), new Vector(0, 1, 0), 3.2, 0.9, Material.YELLOW_STAINED_GLASS); // glaive relevé
+                    Fx.slash(a, 3.3, 110, Material.GOLD_BLOCK);
                     Kit.sound(a, Sound.ITEM_TRIDENT_RIPTIDE_1, 1f, 1.2f);
                     return false;
                 });
                 return;
             }
-            stage = 1; readyAt = now + 1500;
+            stage = 1;
+            show(c, 0.7, 80);
             deferCooldown(); overrideCost(0);
             int id = ++token;
             double bonus = first(s), heal = Kit.at(getLevel(), 0.05, 0.06, 0.07, 0.08, 0.09);
             EmpoweredAttack.arm(c, 4000, (a, e, normal) -> {
                 double half = (normal + bonus * (Kit.isMonster(e) ? 2 : 1)) / 2;
                 Kit.heal(a, a, s.getFinalMaxHP() * heal * (Kit.isChampion(e) ? 1 : 0.5));
+                Fx.clear(ready);
+                Fx.slash(a, 3.05, 120, Material.YELLOW_STAINED_GLASS);
                 strike(a, e, half);
                 Kit.later(4, () -> {
                     if (!Kit.alive(a) || !Kit.alive(e) || !Kit.isEnemy(a, e)) return;
                     strike(a, e, half);
                     Kit.onHitEffects(a, e); // chaque frappe applique les effets à l'impact
-                    Kit.impact(e, Material.GOLD_BLOCK);
+                    Fx.cut(e, Material.GOLD_BLOCK, 2);
                 });
                 if (stage == 1 && token == id) {
                     stage = 2;
-                    int wait = (int) Math.max(0, (readyAt - System.currentTimeMillis()) / 50);
-                    recast.open(wait + 80, () -> finish(c, s));
+                    readyAt = System.currentTimeMillis() + 1500; // relance 1,5 s après la double frappe, pendant 4 s
+                    recast.open(110, () -> finish(c, s));
+                    Kit.later(30, () -> { if (stage == 2 && token == id && Kit.alive(c)) { show(c, 0.7, 80); Kit.msg(c, "Glaive prêt : relance pour projeter", NamedTextColor.GOLD); } });
                 }
                 return true;
             });
@@ -193,10 +214,14 @@ public final class Zaahen extends BaseChampion {
         @Override public void cast(Player c, ChampionStats s, Player t) {
             double out = out(s), back = back(s);
             Kit.slow(c, 0.95, 10);
+            Vector dir = c.getEyeLocation().getDirection(); // fixée au lancer
+            Fx.model(c.getLocation(), yaw(Kit.flat(dir)), 1, 11, List.of( // couloir du glaive
+                    new Fx.Part(Material.YELLOW_STAINED_GLASS, 0, 0.05, 4.25, 1.4, 0.03, 8.5), new Fx.Part(Material.GOLD_BLOCK, 0.7, 0.07, 4.25, 0.07, 0.07, 8.5),
+                    new Fx.Part(Material.GOLD_BLOCK, -0.7, 0.07, 4.25, 0.07, 0.07, 8.5), new Fx.Part(Material.GOLD_BLOCK, 0, 0.07, 8.5, 1.4, 0.07, 0.07)));
             Kit.later(10, () -> {
                 if (!Kit.alive(c)) return;
                 Kit.sound(c, Sound.ITEM_TRIDENT_THROW, 1f, 0.7f);
-                Kit.shot(c, 8.5, 0.7, 29, true, Material.TRIDENT, e -> Kit.phys(c, e, out), (hits, end) -> {
+                Kit.shotFrom(c, c.getEyeLocation(), dir, 8.5, 0.7, 29, true, Material.TRIDENT, null, e -> { Kit.phys(c, e, out); Fx.cut(e, Material.GOLD_BLOCK, 1); }, (hits, end) -> {
                     if (!Kit.alive(c)) return;
                     Set<LivingEntity> done = new HashSet<>();
                     for (var e : hits) {
@@ -208,6 +233,7 @@ public final class Zaahen extends BaseChampion {
                             Kit.phys(c, e, back);
                             if (!Kit.alive(e)) return;
                             Kit.stun(e, 5);
+                            Fx.link(c, e, Material.GOLD_BLOCK, 0.1, 8); // ramené par le glaive
                             Kit.pull(e, c.getLocation(), 2.25, 9);
                         });
                     }
@@ -231,6 +257,7 @@ public final class Zaahen extends BaseChampion {
         private double inner(ChampionStats s) { return Kit.at(getLevel(), 40, 60, 80, 100, 120) + 0.50 * s.getBonusAD(); }
         @Override public void cast(Player c, ChampionStats s, Player t) {
             double inner = inner(s), pct = Kit.at(getLevel(), 0.04, 0.045, 0.05, 0.055, 0.06);
+            Fx.trail(c, Material.YELLOW_STAINED_GLASS, 8);
             Kit.dashForward(c, 3.5, 9, () -> {
                 if (!Kit.alive(c) || Kit.immobilized(c)) return;
                 Location at = c.getLocation();
@@ -240,10 +267,11 @@ public final class Zaahen extends BaseChampion {
                     if (!edge || !Kit.alive(e)) continue;
                     double m = Kit.maxHp(e) * pct;
                     Kit.magic(c, e, Kit.isMonster(e) ? Math.min(400, m) : m);
-                    Kit.impact(e, Material.GOLD_BLOCK);
+                    Fx.cut(e, Material.GOLD_BLOCK, 2);
                 }
+                // Lame tournoyante : elle couvre exactement le bord renforcé (2 à 3,75 blocs)
+                Fx.slash(at.clone().add(0, 0.9, 0), Kit.facing(c), 3.75, 360, Material.GOLD_BLOCK);
                 Kit.ring(at, 2, Material.YELLOW_STAINED_GLASS, 8);
-                Kit.ring(at, 3.75, Material.GOLD_BLOCK, 10);
                 Kit.sound(c, Sound.ENTITY_PLAYER_ATTACK_SWEEP, 1f, 0.6f);
             });
         }
@@ -273,13 +301,17 @@ public final class Zaahen extends BaseChampion {
                 c.teleport(l);
             });
             Kit.sound(c, Sound.ENTITY_WITHER_SPAWN, 0.6f, 1.4f);
-            Kit.later(11, () -> {
+            Fx.rise(c, Material.GOLD_BLOCK, 12);
+            Kit.later(10, () -> {
                 if (!Kit.alive(c)) return;
+                Fx.trail(c, Material.YELLOW_STAINED_GLASS, 6);
                 Kit.dash(c, dest, 28, () -> {
                     Location at = c.getLocation().clone();
                     double dmg = dmg(s), heal = heal(s);
-                    Kit.blast(c, at, 5.5, 12, Material.GOLD_BLOCK, hits -> {
+                    glaive(c, at);
+                    Kit.blast(c, at, 5.5, 12, Material.YELLOW_STAINED_GLASS, hits -> {
                         if (!Kit.alive(c)) return;
+                        Fx.spikes(at, 3.5, 12, Material.GOLD_BLOCK, 8);
                         guardUntil = 0;
                         for (var e : hits) {
                             if (Kit.isChampion(e)) Kit.heal(c, c, heal);
@@ -288,6 +320,19 @@ public final class Zaahen extends BaseChampion {
                         Kit.sound(c, Sound.ENTITY_GENERIC_EXPLODE, 1f, 0.6f);
                     });
                 });
+            });
+        }
+        /** Glaive géant qui tombe du ciel et se plante au centre à l'instant de l'impact (0,6 s). */
+        private void glaive(Player c, Location at) {
+            Fx.Model m = Fx.model(at.clone().add(0, 10, 0), yaw(Kit.facing(c)), 1, 26, List.of(
+                    new Fx.Part(Material.POLISHED_BLACKSTONE, 0, 4.2, 0, 0.28, 4.4, 0.28), new Fx.Part(Material.GOLD_BLOCK, 0, 1.3, 0, 1.0, 1.7, 0.18),
+                    new Fx.Part(Material.GOLD_BLOCK, 0, 0.3, 0, 0.5, 0.7, 0.14), new Fx.Part(Material.GOLD_BLOCK, 0, 2.2, 0, 1.8, 0.25, 0.35),
+                    new Fx.Part(Material.REDSTONE_BLOCK, 0, 1.6, 0, 0.35, 0.35, 0.3), new Fx.Part(Material.GOLD_BLOCK, 0, 6.5, 0, 0.5, 0.4, 0.5)));
+            Kit.repeat(1, 1, 24, i -> {
+                if (!Kit.alive(c) && i < 11) { m.remove(); return; }
+                double k = (i + 1) / 11.0;
+                if (i < 11) m.move(at.clone().add(0, 10 * (1 - k * k), 0));
+                if (i == 19) m.pose(yaw(Kit.facing(c)), 0, 0.05, 4);
             });
         }
         @Override public String getDynamicDescription(ChampionStats s) {

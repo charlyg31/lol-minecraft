@@ -4,6 +4,8 @@ import fr.lolmc.LolPlugin;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
+import fr.lolmc.champion.kit.Fx.Part;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
 import fr.lolmc.champion.kit.Recast;
 import fr.lolmc.champion.kit.Stealth;
@@ -19,6 +21,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.util.Vector;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -37,6 +40,23 @@ public final class Viego extends BaseChampion {
     private double mistAS = 0;
     private long lastAction = 0;
 
+    private static final Material MIST = Material.CYAN_STAINED_GLASS, DARK = Material.BLACK_STAINED_GLASS;
+    /** Spectre : capuche, yeux et traîne de brume. */
+    private static final List<Part> GHOST = List.of(
+            new Part(MIST, 0, 1.6, 0, 0.6, 0.6, 0.6), new Part(DARK, 0, 1.55, 0.2, 0.42, 0.42, 0.3), new Part(Material.SEA_LANTERN, 0.12, 1.62, 0.36, 0.1, 0.08, 0.04),
+            new Part(Material.SEA_LANTERN, -0.12, 1.62, 0.36, 0.1, 0.08, 0.04), new Part(MIST, 0, 0.95, -0.1, 0.8, 0.8, 0.45), new Part(MIST, 0, 0.4, -0.35, 0.5, 0.5, 0.7, 0.4),
+            new Part(MIST, 0.55, 1.0, 0.3, 0.16, 0.16, 0.8), new Part(MIST, -0.55, 1.0, 0.3, 0.16, 0.16, 0.8));
+    /** Gueule de brume (Gueule spectrale), ouverte vers l'avant. */
+    private static final List<Part> MAW = List.of(
+            new Part(MIST, 0, 0.3, 0, 1.0, 0.3, 1.1, -0.3), new Part(MIST, 0, -0.3, 0, 0.9, 0.25, 1.0, 0.3), new Part(DARK, 0, 0, -0.3, 0.8, 0.5, 0.6),
+            new Part(Material.BONE_BLOCK, 0.3, 0.2, 0.5, 0.12, 0.3, 0.12), new Part(Material.BONE_BLOCK, -0.3, 0.2, 0.5, 0.12, 0.3, 0.12), new Part(Material.BONE_BLOCK, 0, -0.15, 0.5, 0.12, 0.3, 0.12),
+            new Part(Material.SEA_LANTERN, 0.3, 0.52, 0.1, 0.16, 0.1, 0.16), new Part(Material.SEA_LANTERN, -0.3, 0.52, 0.1, 0.16, 0.1, 0.16), new Part(MIST, 0, 0, -1.0, 0.5, 0.4, 1.0));
+    /** Lame du roi déchu, pointe en bas à y = 0. */
+    private static final List<Part> BLADE = List.of(
+            new Part(Material.DARK_PRISMARINE, 0, 0.35, 0, 0.35, 0.7, 0.14), new Part(Material.DARK_PRISMARINE, 0, 2.1, 0, 0.7, 2.9, 0.18), new Part(Material.SEA_LANTERN, 0, 2.1, 0, 0.16, 2.6, 0.24),
+            new Part(Material.BLACK_CONCRETE, 0, 3.65, 0, 2.2, 0.3, 0.35), new Part(Material.BLACK_CONCRETE, 1.05, 3.4, 0, 0.25, 0.6, 0.3), new Part(Material.BLACK_CONCRETE, -1.05, 3.4, 0, 0.25, 0.6, 0.3),
+            new Part(Material.BLACK_CONCRETE, 0, 4.4, 0, 0.22, 1.2, 0.22), new Part(MIST, 0, 2.1, 0, 1.2, 3.4, 0.5));
+
     public Viego() {
         super("viego", "Viego", ChampionRole.JUNGLE,
                 new ChampionStats(630, 57, 0, 34, 32, 0.658, 0, 345, 2, 7));
@@ -50,6 +70,42 @@ public final class Viego extends BaseChampion {
         initSystems(7, ResourceSystem.ResourceType.NONE, 0, 0, 0, 0);
     }
 
+    /** Modèle accroché à une unité ({@code spin} : degrés par tick, 0 = tourné comme elle) ; disparaît si elle meurt ou devient invisible. */
+    private static Fx.Model attach(LivingEntity e, double height, double scale, double spin, int ticks, List<Part> parts) {
+        Fx.Model m = Fx.model(e.getLocation().add(0, height, 0), e.getLocation().getYaw(), scale, ticks + 1, parts);
+        Kit.repeat(0, 1, ticks, i -> {
+            if (!m.alive()) return;
+            if (!Kit.alive(e) || e instanceof Player p && Stealth.is(p)) { m.remove(); return; }
+            Location at = e.getLocation().add(0, height, 0);
+            m.move(at);
+            if (spin != 0) m.pose(spin * (i + 1), 0, scale, 1);
+            else if (i % 2 == 0) m.pose(at.getYaw(), 0, scale, 2);
+        });
+        return m;
+    }
+    /** Modèle qui vole comme un projectile, à la même vitesse ; à retirer quand le projectile s'arrête. */
+    private static Fx.Model fly(Location from, Vector dir, double range, double speed, double scale, double spin, List<Part> parts) {
+        Vector d = dir.clone().normalize();
+        Location start = from.clone().setDirection(d);
+        int ticks = (int) Math.ceil(range / speed * 20) + 1;
+        Fx.Model m = Fx.model(start, start.getYaw(), scale, ticks + 2, parts);
+        m.pose(start.getYaw(), start.getPitch(), scale, 1);
+        Kit.repeat(0, 1, ticks, i -> {
+            if (!m.alive()) return;
+            m.move(start.clone().add(d.clone().multiply(Math.min(range, speed / 20 * (i + 1)))));
+            if (spin != 0) m.pose(start.getYaw() + spin * (i + 1), start.getPitch(), scale, 1);
+        });
+        return m;
+    }
+    /** Bande au sol de la longueur et de la largeur exactes du sort, pendant {@code ticks}. */
+    private static void strip(Location from, Vector dir, double length, double width, Material fill, Material edge, int ticks) {
+        double yaw = from.clone().setDirection(dir).getYaw(), w = width / 2;
+        Fx.Model m = Fx.model(from, yaw, 0.05, ticks, List.of(
+                new Part(fill, 0, 0.06, length / 2, width, 0.03, length),
+                new Part(edge, w, 0.1, length / 2, 0.1, 0.1, length), new Part(edge, -w, 0.1, length / 2, 0.1, 0.1, length)));
+        Kit.later(1, () -> m.pose(yaw, 0, 1, 4));
+    }
+
     // ── Possession ──
 
     @Override public void onTakedown(Player self, Player victim, boolean kill) {
@@ -57,13 +113,14 @@ public final class Viego extends BaseChampion {
         String id = Kit.champ(victim).getId();
         double hp = Kit.maxHp(victim);
         Location at = victim.getLocation();
-        var soul = Kit.display(at, Material.SOUL_LANTERN, 0.8f, 0.8f);
+        Fx.Model soul = Fx.model(at, at.getYaw(), 1, 166, GHOST);
         Kit.msg(self, "👻 Spectre : approche-toi et accroupis-toi pour le posséder", NamedTextColor.AQUA);
         boolean[] done = {false};
         Kit.repeat(0, 5, 33, i -> {
             if (done[0]) return;
             if (i == 32 || !self.isOnline() || !self.getWorld().equals(at.getWorld())) { done[0] = true; soul.remove(); return; }
-            if (i % 4 == 0) Kit.ring(at, 1, Material.CYAN_STAINED_GLASS, 22);
+            soul.move(at.clone().add(0, 0.25 + 0.2 * Math.sin(i * 0.8), 0)); // flotte sur place
+            if (i % 4 == 0) Kit.ring(at, 1, MIST, 22);
             if (!Kit.alive(self) || !self.isSneaking() || self.getLocation().distance(at) > RANGE || Kit.immobilized(self)) return;
             done[0] = true; soul.remove();
             possess(self, id, hp, at);
@@ -78,6 +135,8 @@ public final class Viego extends BaseChampion {
         Kit.untargetable(self, 20);
         Kit.stun(self, 20);
         Kit.blinkTo(self, at);
+        Fx.tornado(at, 1.3, 2.6, MIST, 20);
+        Fx.rise(self, MIST, 8);
         Kit.heal(self, self, victimHp * (0.02 + 0.025 * s.getBonusAD() / 100 + 0.02 * s.getFinalAP() / 100 + 0.05 * s.getBonusAttackSpeedRatio()));
         Kit.sound(self, Sound.ENTITY_WITHER_AMBIENT, 0.8f, 1.4f);
         // L'instance possédée reprend le niveau, les rangs et les bonus de Viego
@@ -98,6 +157,7 @@ public final class Viego extends BaseChampion {
             setAbility(4, free);
             setAutoAttackRange(inst.getAutoAttackRange());
             syncHost(self);
+            Fx.explode(self.getLocation(), 1.8, MIST, Material.DARK_PRISMARINE);
             for (int i = 1; i <= 4; i++) refreshSlot(self, i);
             Kit.msg(self, "👻 Tu possèdes " + inst.getDisplayName() + " (10 s)", NamedTextColor.AQUA);
         });
@@ -190,7 +250,7 @@ public final class Viego extends BaseChampion {
             double before = Kit.hp(t), heal = Kit.isMinion(t) ? 1.0 : Kit.isMonster(t) ? 1.25 : 1.5;
             Kit.phys(c, t, 0.20 * s.getFinalAD() + 0.15 * s.getFinalAP()); // seconde frappe
             Kit.heal(c, c, heal * Math.max(0, before - Kit.hp(t)));
-            Kit.impact(t, Material.CYAN_STAINED_GLASS);
+            Fx.cut(t, MIST, 2);
         }
     }
 
@@ -204,11 +264,14 @@ public final class Viego extends BaseChampion {
         @Override public void cast(Player c, ChampionStats s, Player t) {
             double dmg = dmg(s);
             int windup = (int) Math.max(3, Math.round(7 / (1 + s.getBonusAttackSpeedRatio())));
+            Vector dir = Kit.facing(c); // direction fixée au lancer, comme l'annonce au sol
+            Kit.slow(c, 0.99, windup);
+            strip(c.getLocation(), dir, 6, 1.25, Material.GRAY_STAINED_GLASS, MIST, windup + 3);
             Kit.later(windup, () -> {
                 if (!Kit.alive(c)) return;
-                Vector dir = Kit.facing(c);
                 for (var e : Kit.inLine(c, c.getLocation(), dir, 6, 0.625)) { Kit.phys(c, e, dmg); markQ(e); }
-                Kit.beam(c.getLocation().add(0, 1, 0), dir, 6, Material.CYAN_STAINED_GLASS, 5);
+                Fx.thrust(c.getLocation().add(0, 1, 0), dir, 6, 1.25, MIST);
+                Fx.thrust(c.getLocation().add(0, 1.1, 0), dir, 6, 0.45, Material.DARK_PRISMARINE);
                 Kit.sound(c, Sound.ITEM_TRIDENT_THROW, 1f, 0.8f);
             });
         }
@@ -221,6 +284,7 @@ public final class Viego extends BaseChampion {
     class W extends BaseAbility {
         private final Recast recast = new Recast();
         private long chargedFrom;
+        private Fx.Model charging; // gueule qui grossit pendant la charge
         W() {
             super("w_viego", "Gueule spectrale", Material.SOUL_TORCH, AbilitySlot.W,
                     new double[]{8, 8, 8, 8, 8}, 9, 0, DamageType.MAGICAL);
@@ -232,17 +296,32 @@ public final class Viego extends BaseChampion {
             chargedFrom = System.currentTimeMillis();
             long run = chargedFrom;
             deferCooldown();
-            Kit.slow(c, 0.10, 60);
-            recast.open(60, () -> interrupted(c, s));
+            charging = Fx.model(c.getLocation(), c.getLocation().getYaw(), 0.3, 64, MAW);
+            Fx.Model maw = charging;
+            Kit.repeat(0, 1, 60, i -> {
+                if (!maw.alive()) return;
+                if (!Kit.alive(c) || Stealth.is(c)) { maw.remove(); return; }
+                Location l = c.getLocation();
+                maw.move(l.clone().add(Kit.facing(c).multiply(0.9)).add(0, 1.1, 0));
+                if (i % 2 == 0) maw.pose(l.getYaw(), 0, 0.3 + 0.5 * Math.min(1, i / 20.0), 2);
+            });
+            recast.open(60, () -> { // charge jamais relâchée : recharge complète
+                charging.remove();
+                triggerCooldown(c, s); refreshSlot(c, 2);
+            });
             Kit.repeat(2, 2, 29, i -> { // un étourdissement ou la mort interrompt la charge
                 if (!recast.active() || run != chargedFrom) return;
                 if (!Kit.alive(c) || !LolPlugin.getInstance().getCCManager().canCastAbility(c.getUniqueId())) {
                     recast.close(); interrupted(c, s);
-                } else if (i % 5 == 0) Kit.ring(c.getLocation(), 0.5 + Math.min(1, i / 10.0), Material.CYAN_STAINED_GLASS, 10);
+                    return;
+                }
+                Kit.slow(c, 0.10, 3); // seulement tant que la charge dure
+                if (i == 9) Fx.wave(c.getLocation(), 1.3, MIST, 8); // charge pleine
             });
             Kit.msg(c, "Relance pour bondir (charge complète en 1 s)", NamedTextColor.AQUA);
         }
         private void interrupted(Player c, ChampionStats s) {
+            charging.remove();
             triggerCooldown(c, s);
             reduceCooldown(c, Math.max(0, getRemainingCooldown(c) - 3));
             refreshSlot(c, 2);
@@ -250,16 +329,21 @@ public final class Viego extends BaseChampion {
         private void release(Player c, ChampionStats s) {
             double charge = Math.min(1, (System.currentTimeMillis() - chargedFrom) / 1000.0), dmg = dmg(s);
             Vector dir = c.getEyeLocation().getDirection();
+            double range = 5 + 4 * charge, speed = 10 + 3 * charge;
+            charging.remove();
+            Fx.trail(c, MIST, 6);
+            Fx.Model maw = fly(c.getEyeLocation(), dir, range, speed, 1, 0, MAW);
             Kit.dashForward(c, 3, 13, null);
-            Kit.shotFrom(c, c.getEyeLocation(), dir, 5 + 4 * charge, 0.6, 13, false, Material.SOUL_LANTERN, null, e -> {
+            Kit.shotFrom(c, c.getEyeLocation(), dir, range, 0.6, speed, false, null, null, e -> {
                 Kit.magic(c, e, dmg);
                 Kit.stun(e, (int) Math.round(5 + 20 * charge));
+                Fx.sphere(e.getLocation().add(0, 1, 0), 1, MIST, (int) Math.round(5 + 20 * charge) + 4);
                 markQ(e);
-            }, null);
+            }, (hits, at) -> maw.remove());
             Kit.sound(c, Sound.ENTITY_VEX_CHARGE, 1f, 0.7f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
-            return String.format("Charge puis relance : bond et brume qui inflige %.0f dégâts magiques et étourdit le premier ennemi de 0,25 à 1,25 s selon la charge.", dmg(s));
+            return String.format("Charge puis relance : bond et brume qui inflige %.0f dégâts magiques et étourdit le premier ennemi de 0,25 à 1,25 s selon la charge (3 s au plus ; interrompue, recharge de 3 s).", dmg(s));
         }
     }
 
@@ -274,10 +358,15 @@ public final class Viego extends BaseChampion {
             Vector dir = Kit.facing(c);
             double as = Kit.at(getLevel(), 0.30, 0.35, 0.40, 0.45, 0.50);
             double ms = Kit.at(getLevel(), 0.25, 0.275, 0.30, 0.325, 0.35) + 0.04 * s.getFinalAP() / 100;
+            // Le spectre file devant et la brume s'étale derrière lui, sur toute la zone
+            fly(from.clone().add(0, 0.2, 0), dir, 7.75, 16, 1.4, 0, GHOST);
+            for (int k = 0; k < 3; k++) {
+                Location at = from.clone().add(dir.clone().multiply(1.5 + 2.4 * k));
+                int late = 1 + 3 * k;
+                Kit.later(late, () -> { Fx.disc(at, 2.5, Material.GRAY_STAINED_GLASS, 160 - late); Kit.ring(at, 2.5, MIST, 160 - late); });
+            }
             Kit.repeat(0, 5, 33, i -> {
                 if (!c.isOnline() || !c.getWorld().equals(from.getWorld())) return;
-                if (i % 4 == 0 && i < 32) for (double d = 1; d <= 7.75; d += 2.25)
-                    Kit.ring(from.clone().add(dir.clone().multiply(d)), 2.5, Material.GRAY_STAINED_GLASS, 22);
                 Vector to = c.getLocation().toVector().subtract(from.toVector()).setY(0);
                 double along = to.dot(dir), side = to.subtract(dir.clone().multiply(along)).length();
                 boolean in = i < 32 && Kit.alive(c) && along >= -1 && along <= 8.75 && side <= 2.5;
@@ -302,15 +391,23 @@ public final class Viego extends BaseChampion {
             this.free = free;
             previewCircle(5, 3);
         }
+        private static Vector dir(double deg) { return new Vector(Math.cos(Math.toRadians(deg)), 0, Math.sin(Math.toRadians(deg))); }
         private double area(ChampionStats s) { return 1.20 * s.getFinalAD() * (1 + 0.70 * Math.min(1, s.getFinalCritChance())); }
         private double missing(ChampionStats s) { return Kit.at(getLevel(), 0.12, 0.16, 0.20) + 0.05 * s.getBonusAD() / 100; }
         @Override public void cast(Player c, ChampionStats s, Player t) {
             Location to = Kit.ground(c, 5);
             double area = area(s), missing = missing(s);
             if (free) endPossession(c);
-            Kit.ring(to, 3, Material.CYAN_STAINED_GLASS, 10);
+            Kit.slow(c, 0.99, 10);
+            Kit.ring(to, 3, MIST, 10);
+            Fx.disc(to, 3, DARK, 10);
+            // La lame géante tombe du ciel et se plante à l'instant de l'impact
+            double yaw = c.getLocation().getYaw();
+            Fx.Model blade = Fx.model(to.clone().add(0, 9, 0), yaw, 1.2, 30, BLADE);
+            Kit.repeat(1, 1, 10, i -> blade.move(to.clone().add(0, Math.max(-0.4, 9 - 0.094 * (i + 1) * (i + 1)), 0)));
+            Kit.later(24, () -> blade.pose(yaw, 0, 0.05, 4));
             Kit.later(10, () -> {
-                if (!Kit.alive(c)) return;
+                if (!Kit.alive(c)) { blade.remove(); return; }
                 Kit.blinkTo(c, to);
                 Player weakest = null;
                 for (Player p : Kit.enemyChampions(c, to, 3))
@@ -323,7 +420,10 @@ public final class Viego extends BaseChampion {
                     else Kit.knockback(e, to, Math.max(1, 4 - Kit.flatDistance(e.getLocation(), to)), 10);
                     markQ(e);
                 }
-                Kit.burst(to, Material.CYAN_STAINED_GLASS, 3);
+                Fx.wave(to, 3, MIST, 9);
+                Fx.scatter(to, 3, Material.DARK_PRISMARINE, 10);
+                for (int k = 0; k < 4; k++) Fx.crack(to, dir(k * 90 + 45), 3, MIST, 12);
+                if (weakest != null) Fx.cut(weakest, Material.RED_STAINED_GLASS, 3); // le cœur brisé
                 Kit.sound(c, Sound.ENTITY_WITHER_BREAK_BLOCK, 0.7f, 1.4f);
             });
         }

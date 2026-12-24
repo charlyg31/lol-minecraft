@@ -3,16 +3,21 @@ package fr.lolmc.champion.impl.adc;
 import fr.lolmc.LolPlugin;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
-import fr.lolmc.stats.ResourceSystem;
 import fr.lolmc.champion.base.BaseChampion;
+import fr.lolmc.champion.kit.Fx.Part;
+import fr.lolmc.champion.kit.Fx;
+import fr.lolmc.champion.kit.Kit;
 import fr.lolmc.stats.ChampionStats;
+import fr.lolmc.stats.ResourceSystem;
 import fr.lolmc.util.TargetingUtil;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.*;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
-import org.bukkit.potion.PotionEffect;
-import org.bukkit.potion.PotionEffectType;
+import org.bukkit.util.Vector;
+
+import java.util.List;
 
 public final class Jinx extends BaseChampion implements fr.lolmc.champion.base.StatefulChampion {
     public Jinx() {
@@ -21,6 +26,26 @@ public final class Jinx extends BaseChampion implements fr.lolmc.champion.base.S
         getStats().setGrowthStats(105,3.25,4.2,1.1,0.01,0.5);
         setLolAttackRange(525); // stats LoL (wiki)
     }
+    private static double yaw(Vector d) { return Math.toDegrees(Math.atan2(-d.getX(), d.getZ())); }
+    /** Inclinaison d'un modèle qui suit {@code d} (positif : nez vers le bas). */
+    private static double pitch(Vector d) { return Math.toDegrees(-Math.asin(Math.clamp(d.clone().normalize().getY(), -1, 1))); }
+    /** Super Méga Roquette : fusée rose à gueule de requin. */
+    private static final List<Part> ROCKET = List.of(
+            new Part(Material.PINK_CONCRETE, 0, 0, 0, 1.2, 1.2, 2.6), new Part(Material.WHITE_CONCRETE, 0, 0, 1.6, 0.9, 0.9, 0.7),
+            new Part(Material.RED_CONCRETE, 0, 0, 2.1, 0.5, 0.5, 0.5), new Part(Material.LIGHT_BLUE_CONCRETE, 0, 0, -0.9, 1.26, 1.26, 0.3),
+            new Part(Material.BLACK_CONCRETE, 0, -0.25, 1.1, 1.24, 0.2, 0.9), new Part(Material.WHITE_CONCRETE, 0, -0.1, 1.15, 1.26, 0.12, 0.8),
+            new Part(Material.BLACK_CONCRETE, 0.6, 0.3, 0.9, 0.1, 0.25, 0.25), new Part(Material.BLACK_CONCRETE, -0.6, 0.3, 0.9, 0.1, 0.25, 0.25),
+            new Part(Material.LIGHT_BLUE_CONCRETE, 1, 0, -1.2, 0.9, 0.12, 0.8), new Part(Material.LIGHT_BLUE_CONCRETE, -1, 0, -1.2, 0.9, 0.12, 0.8),
+            new Part(Material.LIGHT_BLUE_CONCRETE, 0, 1, -1.2, 0.12, 0.9, 0.8), new Part(Material.ORANGE_STAINED_GLASS, 0, 0, -1.9, 0.9, 0.9, 1.2),
+            new Part(Material.YELLOW_CONCRETE, 0, 0, -1.7, 0.45, 0.45, 0.9));
+    /** Croque-Flammes : mâchoire à ressort. */
+    private static final List<Part> CHOMPER = List.of(
+            new Part(Material.IRON_BLOCK, 0, 0.1, 0, 0.9, 0.18, 0.9), new Part(Material.RED_CONCRETE, 0, 0.42, 0.3, 0.8, 0.18, 0.6, -0.9),
+            new Part(Material.RED_CONCRETE, 0, 0.42, -0.3, 0.8, 0.18, 0.6, 0.9), new Part(Material.WHITE_CONCRETE, 0.25, 0.75, 0.42, 0.14, 0.28, 0.12),
+            new Part(Material.WHITE_CONCRETE, -0.25, 0.75, 0.42, 0.14, 0.28, 0.12), new Part(Material.WHITE_CONCRETE, 0, 0.75, -0.42, 0.14, 0.28, 0.12),
+            new Part(Material.MAGMA_BLOCK, 0, 0.3, 0, 0.35, 0.3, 0.35),
+            new Part(Material.ORANGE_STAINED_GLASS, 0, 0.03, 0, 2.5, 0.03, 1.4), new Part(Material.ORANGE_STAINED_GLASS, 0, 0.05, 0, 1.4, 0.03, 2.5)); // zone de contact
+
     // Passif Get Excited : kill/assist → +175% vitesse 6s (décroît après 3s)
     public static void getExcited(Player jinx) {
         fr.lolmc.LolPlugin.getInstance().getCCManager().speedDecaying(jinx, 1.75, 120); // +175 %, décroît sur 6 s (wiki)
@@ -32,8 +57,8 @@ public final class Jinx extends BaseChampion implements fr.lolmc.champion.base.S
             new org.bukkit.scheduler.BukkitRunnable(){@Override public void run(){ st.addBonusAttackSpeed(-0.25); }}
                     .runTaskLater(LolPlugin.getInstance(), 120L);
         }
-        fr.lolmc.util.VisualEffectUtil.impactBurst(jinx.getWorld(),
-            jinx.getLocation().add(0,1,0), Material.RED_STAINED_GLASS, 0.28f, 0.5, 8, 8L);
+        Fx.rise(jinx, Material.PINK_CONCRETE, 12);
+        Fx.trail(jinx, Material.PINK_STAINED_GLASS, 60);
         jinx.sendActionBar(net.kyori.adventure.text.Component.text(
             "🎉 GET EXCITED! +175% vitesse 6s!", net.kyori.adventure.text.format.NamedTextColor.RED));
     }
@@ -99,8 +124,7 @@ public final class Jinx extends BaseChampion implements fr.lolmc.champion.base.S
                     if (nearby.equals(tgt)) continue; // cible principale déjà touchée
                     fr.lolmc.util.DamageUtil.damageEntity(c, nearby, dmg * 1.10, false, fr.lolmc.util.DamageUtil.Type.PHYSICAL);
                 }
-                fr.lolmc.util.VisualEffectUtil.impact(tgt.getWorld(),
-                    tgt.getLocation().add(0,0.5,0), Material.ORANGE_STAINED_GLASS, 0.3f, 4L);
+                Kit.burst(tgt.getLocation(), Material.ORANGE_STAINED_GLASS, 2.5);
             }
         }
     }
@@ -112,6 +136,8 @@ public final class Jinx extends BaseChampion implements fr.lolmc.champion.base.S
         @Override public void cast(Player c,ChampionStats s,Player t){
             boolean fish = !fishbonesMode.getOrDefault(c.getUniqueId(), false);
             fishbonesMode.put(c.getUniqueId(), fish);
+            Fx.icon(c, fish ? Material.FIREWORK_ROCKET : Material.CROSSBOW, 20);
+            Fx.rise(c, fish ? Material.PINK_CONCRETE : Material.LIGHT_BLUE_CONCRETE, 6);
             if (fish) {
                 // Mode Fishbones (bazooka) : portée étendue +2 blocs, dégâts AoE
                 c.sendActionBar(Component.text("💥 Fishbones! Bazooka activé (+portée, AoE)", NamedTextColor.RED));
@@ -138,12 +164,31 @@ public final class Jinx extends BaseChampion implements fr.lolmc.champion.base.S
             resourceCost = 40; resourceCosts = new double[]{40,45,50,55,60};}
         @Override public void cast(Player c,ChampionStats s,Player t){
             double[] base=fr.lolmc.util.Balance.base("w_jinx",new double[]{10,60,110,160,210});double dmg=base[getLevel()-1]+s.getFinalAD()*fr.lolmc.util.Balance.ratio("w_jinx","ad",1.4);
-            // Projectile réel : 1500 unités à 3300/s
-            TargetingUtil.launchSkillshot(c, c.getEyeLocation(), c.getEyeLocation().getDirection(), 15.0, 0.6, false, 33.0, // missile : 1500 unités (données du jeu)
-                    new org.bukkit.inventory.ItemStack(Material.LIGHTNING_ROD), 0.8f, Material.YELLOW_STAINED_GLASS,
-                    main -> zapHit(c, s, main, dmg),
-                    hits -> { if(hits.isEmpty()) c.sendActionBar(Component.text("⚡ Zap manqué!",NamedTextColor.GRAY)); });
-            c.getWorld().playSound(c.getLocation(), Sound.ENTITY_FIREWORK_ROCKET_BLAST, 1f, 1.4f);
+            // Lancer de 0,6 s, jusqu'à 0,4 s avec 250 % de vitesse d'attaque bonus ; direction fixée au départ
+            int cast=(int)Math.round(20*Math.clamp(0.6-0.08*s.getBonusAttackSpeedRatio(),0.4,0.6));
+            final Vector dir=c.getEyeLocation().getDirection();
+            Kit.slow(c, 0.95, cast);
+            // Fine ligne de visée : le tir se voit avant de partir
+            final Fx.Model aim=Fx.model(c.getEyeLocation(), yaw(dir), 1, cast+1, List.of(
+                    new Part(Material.PINK_STAINED_GLASS, 0, -0.35, 7.5, 0.12, 0.05, 15), new Part(Material.LIGHT_BLUE_CONCRETE, 0.35, -0.3, 0.9, 0.2, 0.2, 1.4),
+                    new Part(Material.SEA_LANTERN, 0.35, -0.3, 1.7, 0.3, 0.3, 0.25)));
+            aim.pose(yaw(dir), pitch(dir), 1, 1);
+            Kit.repeat(1, 1, cast, i -> { if(Kit.alive(c)) aim.move(c.getEyeLocation()); else aim.remove(); });
+            Kit.sound(c, Sound.BLOCK_BEACON_POWER_SELECT, 0.8f, 1.8f);
+            Kit.later(cast, () -> {
+                if(!Kit.alive(c) || !Kit.hasChampion(c)) return;
+                final Location from=c.getEyeLocation().subtract(0,0.3,0);
+                // Projectile réel : 1500 unités à 3300/s
+                TargetingUtil.launchSkillshot(c, c.getEyeLocation(), dir, 15.0, 0.6, false, 33.0, // missile : 1500 unités (données du jeu)
+                        new org.bukkit.inventory.ItemStack(Material.LIGHTNING_ROD), 1.2f, Material.PINK_STAINED_GLASS, null,
+                        main -> zapHit(c, s, main, dmg),
+                        (hits, at) -> {
+                            double len=from.distance(at);
+                            if(len>0.5) Fx.beam(from, at.toVector().subtract(from.toVector()), len, 0.5, Material.SEA_LANTERN, Material.PINK_STAINED_GLASS, 10);
+                            if(hits.isEmpty()) c.sendActionBar(Component.text("⚡ Zap manqué!",NamedTextColor.GRAY));
+                        });
+                c.getWorld().playSound(c.getLocation(), Sound.ENTITY_FIREWORK_ROCKET_BLAST, 1f, 1.4f);
+            });
         }
 
         private void zapHit(Player c, ChampionStats s, org.bukkit.entity.LivingEntity main, double dmg){
@@ -152,24 +197,24 @@ public final class Jinx extends BaseChampion implements fr.lolmc.champion.base.S
             if(main instanceof Player __p){
                 fr.lolmc.LolPlugin.getInstance().getCCManager().slowPct(__p, new double[]{0.40,0.50,0.60,0.70,0.80}[getLevel()-1], 40); // wiki
             }
-            fr.lolmc.util.VisualEffectUtil.impactBurst(main.getWorld(),
-                    main.getLocation().add(0,1,0), Material.YELLOW_STAINED_GLASS, 0.25f, 0.5, 6, 6L);
+            Kit.reveal(c, main, 40);
+            Fx.sphere(main.getLocation().add(0,1,0), 0.9, Material.PINK_STAINED_GLASS, 10);
+            Fx.scatter(main.getLocation().add(0,0.6,0), 1.4, Material.SEA_LANTERN, 8);
         }
         @Override public String getDynamicDescription(ChampionStats s){
             double[] base=fr.lolmc.util.Balance.base("w_jinx",new double[]{10,60,110,160,210});
-            return String.format("Skillshot: %.0f dégâts (+140%%AD) au 1er touché + slow 40-80%%.",base[getLevel()-1]+s.getFinalAD()*fr.lolmc.util.Balance.ratio("w_jinx","ad",1.4));
+            return String.format("Skillshot: %.0f dégâts (+140%%AD) au 1er touché + slow 40-80%% (2s). Tir après 0,4 à 0,6s.",base[getLevel()-1]+s.getFinalAD()*fr.lolmc.util.Balance.ratio("w_jinx","ad",1.4));
         }
     }
 
     static class E extends BaseAbility {
         E(){super("e_jinx","Croque-Flammes!",Material.TRIPWIRE_HOOK,AbilitySlot.E,
-                new double[]{24,20.5,17,13.5,10},25,2,DamageType.MAGICAL);
+                new double[]{24,20.5,17,13.5,10},25,2.25,DamageType.MAGICAL);
             resourceCost = 90;}
         @Override public void cast(Player c,ChampionStats s,Player t){
-            // Wiki : 3 pièges posés en ligne perpendiculaire à Jinx au point visé ; armés après
-            // 0.5 s, ils durent 5 s et explosent au contact d'un champion ennemi (dégâts magiques
-            // et enracinement 1.5 s autour). Avant : explosion immédiate sur toute la zone.
-            Location loc=TargetingUtil.getAimedGroundLocation(c, 9.0);
+            // Wiki : 3 pièges lancés en ligne au point visé ; ils retombent en 0,4 s, s'arment à 0,5 s et
+            // explosent au contact d'un champion ennemi (enraciné 1,5 s) ou au bout de 5 s.
+            Location loc=TargetingUtil.getAimedGroundLocation(c, 9.25);
             double[] base=fr.lolmc.util.Balance.base("e_jinx",new double[]{90,140,190,240,290});double dmg=base[getLevel()-1]+s.getFinalAP()*fr.lolmc.util.Balance.ratio("e_jinx","ap",1);
             org.bukkit.util.Vector fwd=loc.toVector().subtract(c.getLocation().toVector()).setY(0);
             if(fwd.lengthSquared()<1e-6) fwd=c.getLocation().getDirection().setY(0);
@@ -178,39 +223,45 @@ public final class Jinx extends BaseChampion implements fr.lolmc.champion.base.S
             org.bukkit.util.Vector side=new org.bukkit.util.Vector(-fwd.getZ(),0,fwd.getX());
             var traps=new java.util.ArrayList<Location>();
             for(int i=-1;i<=1;i++) traps.add(loc.clone().add(side.clone().multiply(1.5*i)));
-            var cm=LolPlugin.getInstance().getChampionManager();
+            final Location hand=c.getLocation().add(0,1.2,0);
+            final double yaw=yaw(fwd);
+            var models=new java.util.HashMap<Location, Fx.Model>();
+            for(var tr : traps) models.put(tr, Fx.model(hand, yaw, 0.9, 114, CHOMPER));
+            var hurt=new java.util.HashSet<java.util.UUID>(); // un ennemi n'est blessé que par une des trois explosions
             new org.bukkit.scheduler.BukkitRunnable(){
                 int ticks=0;
                 @Override public void run(){
-                    if(ticks>110 || traps.isEmpty() || !c.isOnline()){cancel();return;}
-                    if(ticks%10==0) for(var tr : traps)
-                        fr.lolmc.util.VisualEffectUtil.impact(tr.getWorld(), tr.clone().add(0,0.2,0),
-                                ticks<10 ? Material.YELLOW_STAINED_GLASS : Material.ORANGE_STAINED_GLASS, 0.35f, 10L);
-                    if(ticks>=10) for(var it=traps.iterator(); it.hasNext();){
-                        var tr=it.next();
-                        boolean sprung=false;
-                        for(var e : TargetingUtil.entitiesInRadius(c, tr, 1.0))
-                            if(e instanceof Player p && cm.hasChampion(p) && p.getGameMode()!=GameMode.SPECTATOR){ sprung=true; break; }
-                        if(!sprung) continue;
-                        it.remove();
-                        for(var __t : TargetingUtil.entitiesInRadius(c, tr, 1.5)){
-                            TargetingUtil.dealDamage(c, __t, dmg, TargetingUtil.DmgType.MAGICAL);
-                            if(__t instanceof Player __p){
-                                fr.lolmc.LolPlugin.getInstance().getCCManager().root(__p, 30); // root 1.5 s (wiki)
-                                __p.sendActionBar(Component.text("🦷 ENRACINÉ par les Croque-Flammes!",NamedTextColor.RED));
-                            }
+                    if(traps.isEmpty() || !c.isOnline() || !Kit.hasChampion(c)){ models.values().forEach(Fx.Model::remove); cancel(); return; }
+                    if(ticks<=8){ // vol en cloche jusqu'au sol
+                        double k=ticks/8.0;
+                        for(var tr : traps) models.get(tr).move(hand.clone().add(tr.toVector().subtract(hand.toVector()).multiply(k)).add(0,8*k*(1-k),0));
+                    }
+                    if(ticks>=10) for(var tr : List.copyOf(traps)){
+                        var caught=Kit.enemyChampions(c, tr, 1.15);
+                        caught.removeIf(p -> !Kit.alive(p));
+                        if(caught.isEmpty() && ticks<108) continue;
+                        traps.remove(tr);
+                        models.get(tr).remove();
+                        for(var __t : TargetingUtil.entitiesInRadius(c, tr, 2.25)){
+                            if(hurt.add(__t.getUniqueId())) TargetingUtil.dealDamage(c, __t, dmg, TargetingUtil.DmgType.MAGICAL);
                         }
-                        fr.lolmc.util.VisualEffectUtil.impactBurst(tr.getWorld(), tr, Material.MAGMA_BLOCK, 0.28f, 1.0, 6, 8L);
+                        for(Player __p : caught){
+                            fr.lolmc.LolPlugin.getInstance().getCCManager().root(__p, 30); // root 1.5 s (wiki)
+                            __p.sendActionBar(Component.text("🦷 ENRACINÉ par les Croque-Flammes!",NamedTextColor.RED));
+                            Fx.ringOn(__p, 0.9, Material.MAGMA_BLOCK, 30);
+                        }
+                        Fx.wave(tr, 2.25, Material.ORANGE_STAINED_GLASS, 9);
+                        Fx.scatter(tr, 2.25, Material.MAGMA_BLOCK, 8);
                         tr.getWorld().playSound(tr, Sound.ENTITY_GENERIC_EXPLODE, 0.6f, 1.4f);
                     }
-                    ticks+=2;
+                    ticks++;
                 }
-            }.runTaskTimer(LolPlugin.getInstance(), 0L, 2L);
+            }.runTaskTimer(LolPlugin.getInstance(), 0L, 1L);
             c.getWorld().playSound(loc, Sound.BLOCK_TRIPWIRE_ATTACH, 1f, 1f);
         }
         @Override public String getDynamicDescription(ChampionStats s){
             double[] base=fr.lolmc.util.Balance.base("e_jinx",new double[]{90,140,190,240,290});
-            return String.format("3 pièges (5s) : au contact d'un champion, %.0f dégâts magiques + enracine 1.5s.",base[getLevel()-1]+s.getFinalAP());
+            return String.format("3 pièges : au contact d'un champion, %.0f dégâts magiques autour + enracine 1.5s. Ils explosent seuls au bout de 5s.",base[getLevel()-1]+s.getFinalAP());
         }
     }
 
@@ -219,15 +270,47 @@ public final class Jinx extends BaseChampion implements fr.lolmc.champion.base.S
                 new double[]{85,65,45},25,5,DamageType.PHYSICAL);
             resourceCost = 100;}
         @Override public void cast(Player c,ChampionStats s,Player t){
-            // Projectile réel : roquette (≈2000 unités/s) qui explose sur le 1er champion
+            // Lancer de 0,6 s, direction fixée au départ, puis roquette qui explose sur le 1er champion
+            final Vector dir=c.getEyeLocation().getDirection().normalize();
+            final double yaw=yaw(dir), pitch=pitch(dir);
+            Kit.slow(c, 0.95, 12);
+            final Fx.Model load=Fx.model(c.getEyeLocation(), yaw, 0.2, 13, ROCKET); // la roquette grossit sur l'épaule
+            Kit.repeat(1, 1, 12, i -> {
+                if(!Kit.alive(c)){ load.remove(); return; }
+                load.move(c.getEyeLocation().add(dir.clone().multiply(1.2)).subtract(0,0.6,0));
+                load.pose(yaw, pitch, 0.2+0.025*i, 1);
+            });
+            Kit.sound(c, Sound.ENTITY_CREEPER_PRIMED, 1f, 0.7f);
+            Kit.later(12, () -> { if(Kit.alive(c) && Kit.hasChampion(c)) launch(c, s, dir); });
+        }
+
+        private void launch(Player c, ChampionStats s, Vector dir){
             final Location from=c.getLocation();
+            final double yaw=yaw(dir), pitch=pitch(dir);
+            final Location pos=c.getEyeLocation();
+            final boolean[] over={false};
+            final Fx.Model rocket=Fx.model(pos, yaw, 0.6, 300, ROCKET);
+            rocket.pose(yaw, pitch, 1, 3);
             // Portée globale ; 1700 unités/s, puis 2200 après 1350 unités (données du jeu, wiki)
-            TargetingUtil.launchSkillshot(c, c.getEyeLocation(), c.getEyeLocation().getDirection(), 250.0, 1.2, false,
-                    travelled -> travelled < 13.5 ? 17.0 : 22.0,
-                    new org.bukkit.inventory.ItemStack(Material.FIREWORK_ROCKET), 1.2f, Material.ORANGE_STAINED_GLASS,
+            TargetingUtil.launchSkillshot(c, c.getEyeLocation(), dir, 250.0, 1.4, false,
+                    travelled -> travelled < 13.5 ? 17.0 : 22.0, null, 1.2f, null,
                     e -> e instanceof Player, // explose sur le 1er champion (wiki), traverse les sbires
                     main -> rocketHit(c, s, main, from.distance(main.getLocation())),
-                    (hits, at) -> { if(hits.isEmpty()) c.sendActionBar(Component.text("🚀 Roquette tirée (aucune cible)",NamedTextColor.GRAY)); });
+                    (hits, at) -> {
+                        over[0]=true; rocket.remove();
+                        if(!hits.isEmpty()) return;
+                        Kit.burst(at, Material.ORANGE_STAINED_GLASS, 2);
+                        c.sendActionBar(Component.text("🚀 Roquette tirée (aucune cible)",NamedTextColor.GRAY));
+                    });
+            // Le modèle avance exactement comme le projectile, avec une traînée de fumée
+            final double[] travelled={0};
+            Kit.repeat(0, 1, 298, i -> {
+                if(over[0]) return;
+                double st=(travelled[0]<13.5 ? 17.0 : 22.0)/20;
+                travelled[0]+=st; pos.add(dir.clone().multiply(st));
+                rocket.move(pos);
+                if(i%3==0) Fx.scatter(pos.clone().subtract(dir.clone().multiply(2.2)), 0.6, i%2==0 ? Material.ORANGE_STAINED_GLASS : Material.GRAY_STAINED_GLASS, 3);
+            });
             c.getWorld().playSound(c.getLocation(), Sound.ENTITY_FIREWORK_ROCKET_LAUNCH, 1.5f, 0.6f);
         }
 
@@ -248,8 +331,9 @@ public final class Jinx extends BaseChampion implements fr.lolmc.champion.base.S
                 if(!__t.equals(main)) dmg*=0.80; // explosion : 80 % autour de la cible
                 TargetingUtil.dealDamage(c, __t, dmg, TargetingUtil.DmgType.PHYSICAL);
             }
-            fr.lolmc.util.VisualEffectUtil.impactBurst(main.getWorld(),
-                    main.getLocation(), Material.ORANGE_STAINED_GLASS, 0.45f, 2.5, 16, 10L);
+            Fx.explode(main.getLocation(), 4, Material.ORANGE_STAINED_GLASS, Material.PINK_CONCRETE);
+            Fx.pillar(main.getLocation(), 2, 5, Material.PINK_STAINED_GLASS, 16);
+            Fx.wave(main.getLocation(), 2.5, Material.MAGMA_BLOCK, 14);
             main.getWorld().playSound(main.getLocation(), Sound.ENTITY_GENERIC_EXPLODE, 2f, 0.6f);
             if(main instanceof Player _tp)_tp.sendMessage(Component.text("🚀 SUPER MÉGA ROQUETTE DE LA MORT!",NamedTextColor.RED));
         }

@@ -3,6 +3,7 @@ package fr.lolmc.champion.impl.support;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
 import fr.lolmc.stats.ChampionStats;
 import fr.lolmc.stats.ResourceSystem;
@@ -10,10 +11,12 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitTask;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -22,6 +25,42 @@ public final class Soraka extends BaseChampion {
 
     private long rejuvenatedUntil = 0; // Récupération : soin sur la durée, réduit le coût en PV du W
     private final Map<UUID, BukkitTask> rejuvenation = new HashMap<>();
+
+    /** Étoile dorée à branches croisées. */
+    private static List<Fx.Part> star(Material core, Material rays) {
+        return List.of(new Fx.Part(core, 0, 0, 0, 0.6, 0.6, 0.6, 0.78), new Fx.Part(core, 0, 0, 0, 0.62, 0.62, 0.62),
+                new Fx.Part(rays, 0, 0, 0, 2.0, 0.22, 0.22), new Fx.Part(rays, 0, 0, 0, 0.22, 2.0, 0.22), new Fx.Part(rays, 0, 0, 0, 0.22, 0.22, 2.0),
+                new Fx.Part(rays, 0, 0, 0, 0.18, 1.5, 0.18, 0.78), new Fx.Part(rays, 0, 0, 0, 0.18, 1.5, 0.18, -0.78));
+    }
+    private static final List<Fx.Part> GOLD_STAR = star(Material.GLOWSTONE, Material.YELLOW_STAINED_GLASS), LIFE_STAR = star(Material.SEA_LANTERN, Material.LIME_STAINED_GLASS);
+    /** Étoile qui tombe du ciel et touche le sol au bout de {@code ticks}. */
+    private static void fallingStar(Location at, List<Fx.Part> star, double height, double size, int ticks) {
+        Fx.Model m = Fx.model(at.clone().add(height * 0.3, height, 0), 0, size, ticks + 2, star);
+        Kit.repeat(0, 1, ticks, i -> {
+            double left = 1 - (i + 1.0) / ticks;
+            m.move(at.clone().add(height * 0.3 * left, 0.4 + height * left, 0));
+            if (i % 2 == 0) m.pose(i * 25, 0, size, 2);
+            if (i == ticks - 1) m.remove();
+        });
+    }
+    /** Carré tracé au sol ; deux carrés tournant en sens inverse dessinent l'Équinoxe. */
+    private static final List<Fx.Part> RUNE = List.of(
+            new Fx.Part(Material.AMETHYST_BLOCK, 0, 0.12, 1.75, 3.6, 0.08, 0.14), new Fx.Part(Material.AMETHYST_BLOCK, 0, 0.12, -1.75, 3.6, 0.08, 0.14),
+            new Fx.Part(Material.AMETHYST_BLOCK, 1.75, 0.12, 0, 0.14, 0.08, 3.6), new Fx.Part(Material.AMETHYST_BLOCK, -1.75, 0.12, 0, 0.14, 0.08, 3.6));
+    /** Cristaux qui retiennent une cible immobilisée. */
+    private static final List<Fx.Part> BONDS = List.of(
+            new Fx.Part(Material.AMETHYST_BLOCK, 0, 0.5, 0.6, 0.22, 1.2, 0.22, -0.35), new Fx.Part(Material.AMETHYST_BLOCK, 0, 0.5, -0.6, 0.22, 1.2, 0.22, 0.35),
+            new Fx.Part(Material.PURPLE_STAINED_GLASS, 0.6, 0.5, 0, 0.22, 1.1, 0.22), new Fx.Part(Material.PURPLE_STAINED_GLASS, -0.6, 0.5, 0, 0.22, 1.1, 0.22));
+
+    /** Modèle collé à une unité ({@code spin} : degrés par tick, 0 = tourné comme elle) ; retiré si elle meurt, devient invisible ou si {@code keep} est faux. */
+    private static void wear(Fx.Model m, LivingEntity e, int ticks, double scale, double spin, java.util.function.BooleanSupplier keep) {
+        Kit.repeat(0, 1, ticks + 1, i -> {
+            if (!m.alive()) return;
+            if (i >= ticks || !Kit.alive(e) || e instanceof Player p && fr.lolmc.champion.kit.Stealth.is(p) || !keep.getAsBoolean()) { m.remove(); return; }
+            m.move(e.getLocation());
+            if (i % 2 == 0) m.pose(spin == 0 ? e.getLocation().getYaw() : i * spin, 0, scale, 2);
+        });
+    }
 
     public Soraka() {
         super("soraka", "Soraka", ChampionRole.SUPPORT,
@@ -49,7 +88,10 @@ public final class Soraka extends BaseChampion {
     private void rejuvenate(Player c, Player target, double total, double speed) {
         BukkitTask old = rejuvenation.remove(target.getUniqueId());
         if (old != null) old.cancel();
-        rejuvenation.put(target.getUniqueId(), Kit.repeat(4, 4, 12, i -> Kit.heal(c, target, total / 12)));
+        rejuvenation.put(target.getUniqueId(), Kit.repeat(4, 4, 12, i -> {
+            Kit.heal(c, target, total / 12);
+            if (i % 4 == 0 && Kit.alive(target) && !fr.lolmc.champion.kit.Stealth.is(target)) Fx.rise(target, Material.LIME_STAINED_GLASS, 5);
+        }));
         Kit.speedDecaying(target, speed, 50);
         if (target.equals(c)) rejuvenatedUntil = System.currentTimeMillis() + 2500;
     }
@@ -73,14 +115,20 @@ public final class Soraka extends BaseChampion {
             double dmg = dmg(s), heal = heal(s), speed = speed();
             // L'étoile tombe en 0,25 à 1 s selon la distance
             int delay = 5 + (int) (5 + 15 * Math.min(1, Kit.flatDistance(c.getLocation(), at) / 8));
+            // L'étoile apparaît après le geste de 0,25 s et s'écrase pile à l'impact
+            Kit.later(5, () -> fallingStar(at, GOLD_STAR, 12, 1.2, delay - 5));
             Kit.blast(c, at, 2.65, delay, Material.YELLOW_STAINED_GLASS, hit -> {
+                Fx.explode(at, 2.65, Material.YELLOW_STAINED_GLASS, Material.GLOWSTONE);
                 boolean champion = false;
                 for (var e : hit) {
                     Kit.magic(c, e, dmg);
                     Kit.slow(e, 0.30, 30);
                     champion |= Kit.isChampion(e);
                 }
-                if (champion && Kit.alive(c)) rejuvenate(c, c, heal, speed);
+                if (champion && Kit.alive(c)) {
+                    rejuvenate(c, c, heal, speed);
+                    Kit.homingFrom(c, at.clone().add(0, 1, 0), c, 18, Material.GLOWSTONE_DUST, null); // poussière d'étoile qui lui revient
+                }
                 at.getWorld().playSound(at, Sound.BLOCK_AMETHYST_CLUSTER_BREAK, 1f, 0.8f);
             });
         }
@@ -105,13 +153,16 @@ public final class Soraka extends BaseChampion {
             double cost = 0.10 * s.getFinalMaxHP() * (rejuvenated ? 1 - Kit.at(getLevel(), 0.80, 0.85, 0.90, 0.95, 1.0) : 1);
             getHPSystem().setCurrentHP(Math.max(1, getHPSystem().getCurrentHP() - cost));
             double heal = heal(s);
+            Fx.rise(c, rejuvenated ? Material.YELLOW_STAINED_GLASS : Material.RED_STAINED_GLASS, 6); // PV offerts
             Kit.later(5, () -> {
                 if (!Kit.alive(c) || !Kit.alive(ally)) return;
                 Kit.heal(c, ally, heal);
                 if (rejuvenated && getAbility(1) instanceof Q q) rejuvenate(c, ally, q.heal(s), q.speed()); // partagée avec l'allié
-                Kit.ring(ally.getLocation(), 1, Material.LIME_STAINED_GLASS, 10);
-                Kit.beam(c.getLocation().add(0, 1, 0), ally.getLocation().toVector().subtract(c.getLocation().toVector()),
-                        ally.getLocation().distance(c.getLocation()), Material.LIME_STAINED_GLASS, 5);
+                if (!fr.lolmc.champion.kit.Stealth.is(ally)) {
+                    Fx.link(c, ally, Material.LIME_STAINED_GLASS, 0.2, 10);
+                    Fx.rise(ally, Material.LIME_STAINED_GLASS, 12);
+                    Fx.wave(ally.getLocation(), 1.4, Material.YELLOW_STAINED_GLASS, 8);
+                }
                 Kit.sound(c, Sound.BLOCK_AMETHYST_BLOCK_CHIME, 1f, 1.4f);
             });
         }
@@ -135,11 +186,19 @@ public final class Soraka extends BaseChampion {
             int root = (int) Kit.at(getLevel(), 20, 25, 30, 35, 40);
             Kit.blast(c, at, 2.6, 5, Material.PURPLE_STAINED_GLASS, first -> {
                 for (var e : first) Kit.magic(c, e, dmg);
+                Fx.Model rune = Fx.model(at, 0, 1, 31, RUNE), other = Fx.model(at, 45, 1, 31, RUNE);
+                Kit.repeat(1, 2, 15, i -> { rune.pose(i * 9, 0, 1, 2); other.pose(45 - i * 9, 0, 1, 2); });
                 Kit.zone(c, at, 2.6, 30, 5, Material.PURPLE_STAINED_GLASS, in -> { for (var e : in) Kit.silence(e, 6); });
                 Kit.later(30, () -> {
                     if (!c.isOnline() || !Kit.hasChampion(c)) return;
-                    Kit.burst(at, Material.AMETHYST_BLOCK, 2.6);
-                    for (var e : Kit.enemies(c, at, 2.6)) { Kit.magic(c, e, dmg); Kit.root(e, root); }
+                    Fx.explode(at, 2.6, Material.PURPLE_STAINED_GLASS, Material.AMETHYST_BLOCK);
+                    Fx.spikes(at, 2.4, 10, Material.AMETHYST_BLOCK, 8);
+                    for (var e : Kit.enemies(c, at, 2.6)) {
+                        Kit.magic(c, e, dmg);
+                        if (!Kit.alive(e)) continue;
+                        Kit.root(e, root);
+                        wear(Fx.model(e.getLocation(), 0, 1, root + 2, BONDS), e, root, 1, 0.01, () -> Kit.immobilized(e));
+                    }
                     at.getWorld().playSound(at, Sound.BLOCK_AMETHYST_BLOCK_BREAK, 1f, 0.6f);
                 });
             });
@@ -159,11 +218,19 @@ public final class Soraka extends BaseChampion {
         private double heal(ChampionStats s) { return Kit.at(getLevel(), 150, 250, 350) + 0.50 * s.getFinalAP(); }
         @Override public void cast(Player c, ChampionStats s, Player t) {
             double heal = heal(s);
+            // Une étoile de vie descend sur chaque allié, la plus grande sur Soraka
+            for (Player a : Kit.allies(c, c.getLocation(), 1e6, true))
+                if (!fr.lolmc.champion.kit.Stealth.is(a)) fallingStar(a.getLocation().add(0, 2, 0), LIFE_STAR, 7, a.equals(c) ? 1.6 : 1, 5);
             Kit.later(5, () -> {
                 if (!Kit.alive(c)) return;
+                Fx.wave(c.getLocation(), 5, Material.YELLOW_STAINED_GLASS, 14);
                 for (Player a : Kit.allies(c, c.getLocation(), 1e6, true)) {
                     Kit.heal(c, a, Kit.hpRatio(a) < 0.40 ? heal * 1.5 : heal);
-                    Kit.ring(a.getLocation(), 1.2, Material.LIME_STAINED_GLASS, 15);
+                    if (!fr.lolmc.champion.kit.Stealth.is(a)) {
+                        Fx.pillar(a.getLocation(), 1.4, 7, Material.LIME_STAINED_GLASS, 18);
+                        Fx.wave(a.getLocation(), 1.8, Material.LIME_STAINED_GLASS, 10);
+                        Fx.rise(a, Material.YELLOW_STAINED_GLASS, 10);
+                    }
                     a.playSound(a.getLocation(), Sound.BLOCK_BEACON_POWER_SELECT, 1f, 1.6f);
                 }
             });

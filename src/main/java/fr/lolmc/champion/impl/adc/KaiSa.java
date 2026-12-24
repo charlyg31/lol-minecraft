@@ -1,5 +1,10 @@
 package fr.lolmc.champion.impl.adc;
 
+import org.bukkit.entity.Display;
+import java.util.ArrayList;
+import org.bukkit.util.Vector;
+import fr.lolmc.champion.kit.Fx.Part;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.LolPlugin;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
@@ -33,6 +38,38 @@ public final class KaiSa extends BaseChampion {
     private boolean evolvedQ, evolvedW, evolvedE;
     private double superchargeAS = 0;
 
+    private final Map<UUID, List<Display>> marks = new HashMap<>(); // cristal de plasma, plus gros à chaque cumul
+
+    private static final List<Part> SEEKER = List.of( // trait du Néant, large de 2 blocs
+            new Part(Material.WHITE_CONCRETE, 0, 0, 0.3, 0.3, 0.3, 2.0), new Part(Material.PURPLE_CONCRETE, 0, 0, 0, 0.6, 0.6, 1.5), new Part(Material.MAGENTA_STAINED_GLASS, 0, 0, -0.5, 1.0, 1.0, 1.8),
+            new Part(Material.PURPLE_STAINED_GLASS, 0.6, 0, -0.5, 0.8, 0.12, 1.2), new Part(Material.PURPLE_STAINED_GLASS, -0.6, 0, -0.5, 0.8, 0.12, 1.2), new Part(Material.MAGENTA_CONCRETE, 0, 0, 1.4, 0.18, 0.18, 0.6));
+    private static final List<Part> WINGS = List.of( // ailes de la seconde peau, repliées vers l'arrière
+            new Part(Material.PURPLE_CONCRETE, 0.4, 1.5, -0.4, 0.3, 0.5, 0.6), new Part(Material.PURPLE_CONCRETE, -0.4, 1.5, -0.4, 0.3, 0.5, 0.6),
+            new Part(Material.BLACK_CONCRETE, 0.8, 1.7, -0.9, 0.7, 0.14, 1.2), new Part(Material.BLACK_CONCRETE, -0.8, 1.7, -0.9, 0.7, 0.14, 1.2),
+            new Part(Material.MAGENTA_STAINED_GLASS, 1.3, 1.85, -1.5, 0.7, 0.1, 1.5), new Part(Material.MAGENTA_STAINED_GLASS, -1.3, 1.85, -1.5, 0.7, 0.1, 1.5),
+            new Part(Material.MAGENTA_CONCRETE, 0.4, 1.4, -1.0, 0.18, 0.18, 0.8), new Part(Material.MAGENTA_CONCRETE, -0.4, 1.4, -1.0, 0.18, 0.18, 0.8));
+
+    private static double yaw(Vector d) { return Math.toDegrees(Math.atan2(-d.getX(), d.getZ())); }
+    /** Modèle qui avance avec un projectile ; celui-ci le retire en s'arrêtant. */
+    private static Fx.Model fly(Location start, Vector dir, double speed, double range, List<Part> parts) {
+        Location from = start.clone();
+        Vector d = dir.clone().normalize();
+        double yaw = yaw(d), pitch = -Math.toDegrees(Math.asin(Math.clamp(d.getY(), -1, 1)));
+        int life = (int) (range / speed * 20) + 3;
+        Fx.Model m = Fx.model(from, yaw, 1, life, parts);
+        m.pose(yaw, pitch, 1, 1);
+        Kit.repeat(0, 1, life, i -> { if (m.alive()) m.move(from.clone().add(d.clone().multiply(speed / 20 * (i + 1)))); });
+        return m;
+    }
+    /** Cristal au-dessus de la cible, à la taille de ses cumuls. */
+    private void showPlasma(LivingEntity t) {
+        List<Display> old = marks.remove(t.getUniqueId());
+        if (old != null) Fx.clear(old);
+        marks.values().removeIf(l -> l.isEmpty() || !l.getFirst().isValid());
+        int n = plasma.get(t);
+        if (n > 0 && Kit.alive(t)) marks.put(t.getUniqueId(), Fx.itemOn(t, n >= 4 ? Material.AMETHYST_CLUSTER : Material.AMETHYST_SHARD, 2.7, 0.35 + 0.13 * n, 80));
+    }
+
     public KaiSa() {
         super("kaisa", "Kai'Sa", ChampionRole.ADC,
                 new ChampionStats(640, 59, 0, 25, 33, 0.644, 0, 335, 6.5, 4));
@@ -52,12 +89,14 @@ public final class KaiSa extends BaseChampion {
             int before = plasma.get(t);
             Kit.magic(c, t, Kit.byLevel(c, 4, 30) + before * Kit.byLevel(c, 1, 8) + (0.12 + 0.03 * before) * ap);
             plasmaAt.put(t.getUniqueId(), System.currentTimeMillis());
-            if (before < 4) { plasma.add(t); continue; }
+            if (before < 4) { plasma.add(t); showPlasma(t); continue; }
             plasma.consume(t);
+            showPlasma(t);
             if (!Kit.alive(t)) return;
             double burst = Kit.missingHp(t) * (0.15 + 0.0006 * ap);
             Kit.magic(c, t, Kit.isMonster(t) ? Math.min(400, burst) : burst);
-            Kit.burst(t.getLocation(), Material.PURPLE_STAINED_GLASS, 0.8);
+            Fx.sphere(t.getLocation().add(0, 1, 0), 1, Material.PURPLE_STAINED_GLASS, 10);
+            Fx.scatter(t.getLocation().add(0, 0.6, 0), 1.3, Material.AMETHYST_BLOCK, 8);
             Kit.sound(c, Sound.BLOCK_AMETHYST_CLUSTER_BREAK, 0.8f, 0.6f);
         }
     }
@@ -103,15 +142,20 @@ public final class KaiSa extends BaseChampion {
             if (targets.isEmpty()) { cancelCast(); Kit.msg(c, "Aucun ennemi à portée", NamedTextColor.GRAY); return; }
             Map<UUID, Integer> hits = new HashMap<>();
             Kit.sound(c, Sound.ENTITY_FIREWORK_ROCKET_LAUNCH, 1f, 0.8f);
-            Kit.repeat(4, 1, missiles, i -> {
+            // Salve d'environ 1 s ; chaque missile touche 0,4 s après son départ
+            Kit.repeat(0, missiles == 12 ? 2 : 3, missiles, i -> {
                 if (!Kit.alive(c)) return;
                 LivingEntity e = targets.get(i % targets.size()); // réparties à tour de rôle
                 if (!Kit.alive(e)) return;
-                Kit.homing(c, e, 20, Material.PURPLE_STAINED_GLASS, () -> {
+                Vector dir = Kit.facing(c);
+                Location pod = c.getEyeLocation().add(new Vector(-dir.getZ(), 0, dir.getX()).multiply(i % 2 == 0 ? 0.7 : -0.7)).add(0, 0.3, 0); // une épaule puis l'autre
+                double speed = Math.max(4, pod.distance(e.getLocation().add(0, 1, 0)) / 0.35);
+                Kit.homingFrom(c, pod, e, speed, Material.AMETHYST_CLUSTER, () -> {
                     if (!Kit.isEnemy(c, e)) return;
                     boolean first = hits.merge(e.getUniqueId(), 1, Integer::sum) == 1;
                     double k = Kit.isMinion(e) ? (Kit.hpRatio(e) < 0.35 ? 2 : 1) : first ? 1 : 0.25;
                     Kit.phys(c, e, dmg * k);
+                    if (Kit.alive(e)) Fx.cut(e, Material.PURPLE_STAINED_GLASS, 1);
                 });
             });
         }
@@ -132,15 +176,21 @@ public final class KaiSa extends BaseChampion {
             double dmg = dmg(s);
             boolean evolved = evolvedW;
             Kit.slow(c, 0.95, 8);
+            Fx.rise(c, Material.PURPLE_STAINED_GLASS, 8);
+            Kit.sound(c, Sound.ENTITY_WARDEN_SONIC_CHARGE, 0.6f, 2f);
             Kit.later(8, () -> {
                 if (!Kit.alive(c)) return;
                 Kit.sound(c, Sound.ENTITY_WARDEN_SONIC_BOOM, 0.7f, 1.8f);
-                Kit.shot(c, 30, 1, 17.5, false, Material.END_ROD, e -> {
+                Location from = c.getEyeLocation(); Vector dir = from.getDirection();
+                Fx.beam(from.clone().add(dir), dir, 2.5, 0.8, Material.WHITE_CONCRETE, Material.MAGENTA_STAINED_GLASS, 7);
+                Fx.Model bolt = fly(from, dir, 17.5, 30, SEEKER);
+                Kit.shotFrom(c, from, dir, 30, 1, 17.5, false, null, null, e -> {
+                    Fx.explode(e.getLocation(), 1.3, Material.PURPLE_STAINED_GLASS, Material.AMETHYST_BLOCK);
                     Kit.reveal(c, e, 40);
                     applyPlasma(c, e, evolved ? 3 : 2);
                     Kit.magic(c, e, dmg);
                     if (evolved && Kit.isChampion(e)) reduceCooldown(c, getCurrentCooldown(s) * 0.75);
-                }, null);
+                }, (hits, end) -> bolt.remove());
             });
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -160,13 +210,17 @@ public final class KaiSa extends BaseChampion {
             double as = Kit.at(getLevel(), 0.40, 0.50, 0.60, 0.70, 0.80);
             Kit.speed(c, Kit.at(getLevel(), 0.55, 0.60, 0.65, 0.70, 0.75) * (1 + bonus), charge);
             Kit.disarm(c, charge);
-            if (evolvedE) Stealth.invisible(c, 10);
+            if (evolvedE) Stealth.invisible(c, 10); // aucun effet ne doit alors la trahir
+            else { Fx.rise(c, Material.MAGENTA_STAINED_GLASS, 10); Fx.ringOn(c, 0.9, Material.PURPLE_STAINED_GLASS, charge); }
             Kit.sound(c, Sound.BLOCK_BEACON_ACTIVATE, 0.8f, 1.8f);
             Kit.later(charge, () -> {
                 if (!Kit.alive(c)) return;
                 Kit.buff(80, () -> { s.addBonusAttackSpeed(as); superchargeAS += as; },
                         () -> { s.addBonusAttackSpeed(-as); superchargeAS -= as; });
                 Kit.sound(c, Sound.BLOCK_BEACON_POWER_SELECT, 0.8f, 1.8f);
+                if (Stealth.is(c)) return;
+                Fx.wave(c.getLocation(), 1.4, Material.MAGENTA_STAINED_GLASS, 8);
+                Fx.itemOn(c, Material.AMETHYST_SHARD, 2.7, 0.6, 80);
             });
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -204,7 +258,25 @@ public final class KaiSa extends BaseChampion {
             s.addShield(v);
             Runnable drop = () -> { if (on[0]) { on[0] = false; s.addShield(-v); } };
             Kit.later(40, drop);
+            Location start = c.getLocation();
+            double yaw = yaw(Kit.toward(start, dest));
+            boolean[] flying = {true};
+            Fx.Model wings = Fx.model(start, yaw, 1.2, 40, WINGS);
+            Fx.wave(start, 1.8, Material.PURPLE_STAINED_GLASS, 8);
+            Fx.shield(c, Material.PURPLE_STAINED_GLASS, 40);
+            Fx.trail(c, Material.MAGENTA_STAINED_GLASS, 18);
+            Fx.icon(target, Material.ENDER_EYE, 20);
+            Kit.repeat(0, 1, 38, i -> {
+                if (!flying[0]) return;
+                if (!Kit.alive(c)) { wings.remove(); return; }
+                wings.move(c.getLocation());
+                if (i % 4 == 0) wings.pose(yaw, i % 8 == 0 ? 15 : -5, 1.2, 4);
+            });
             Runnable land = () -> {
+                flying[0] = false;
+                Kit.later(4, wings::remove);
+                Fx.explode(c.getLocation(), 1.8, Material.PURPLE_STAINED_GLASS, Material.AMETHYST_BLOCK);
+                Fx.shield(c, Material.PURPLE_STAINED_GLASS, 40);
                 drop.run(); // le bouclier est renouvelé à l'arrivée
                 Kit.shield(c, c, shield(s), 40);
                 LolPlugin.getInstance().getAutoAttackManager().resetAttackTimer(c);

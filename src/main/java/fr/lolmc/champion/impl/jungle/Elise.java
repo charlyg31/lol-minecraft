@@ -4,6 +4,8 @@ import fr.lolmc.LolPlugin;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
+import fr.lolmc.champion.kit.Fx.Part;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
 import fr.lolmc.champion.kit.Recast;
 import fr.lolmc.champion.kit.Stealth;
@@ -96,9 +98,18 @@ public final class Elise extends BaseChampion {
         setFrenzy(0);
         if (toSpider) { while (stored > 0) { stored--; hatch(c); } }
         else recallBrood();
-        Kit.burst(c.getLocation(), toSpider ? Material.BLACK_WOOL : Material.PURPLE_WOOL, 1.2);
+        Fx.explode(c.getLocation(), 1.5, toSpider ? Material.BLACK_STAINED_GLASS : Material.PURPLE_STAINED_GLASS, toSpider ? Material.BLACK_WOOL : Material.PURPLE_WOOL);
+        if (toSpider && !Stealth.is(c)) Fx.model(c.getLocation(), c.getLocation().getYaw(), 2, 22, SPIDER).ride(c, 2, 20); // elle devient araignée
+        else if (!toSpider) Fx.rise(c, Material.PURPLE_STAINED_GLASS, 8);
         Kit.sound(c, toSpider ? Sound.ENTITY_SPIDER_AMBIENT : Sound.ENTITY_EVOKER_CAST_SPELL, 1f, 0.8f);
     }
+    /** Araignée au ventre gonflé de venin. */
+    private static final List<Part> SPIDER = List.of(
+            new Part(Material.BLACK_WOOL, 0, 0.4, -0.35, 0.55, 0.45, 0.6), new Part(Material.LIME_STAINED_GLASS, 0, 0.48, -0.4, 0.68, 0.5, 0.45),
+            new Part(Material.BLACK_CONCRETE, 0, 0.35, 0.15, 0.35, 0.28, 0.4), new Part(Material.RED_CONCRETE, 0, 0.4, 0.36, 0.26, 0.08, 0.04),
+            new Part(Material.BLACK_CONCRETE, 0, 0.3, -0.25, 1.6, 0.06, 0.07), new Part(Material.BLACK_CONCRETE, 0, 0.32, -0.05, 1.8, 0.06, 0.07),
+            new Part(Material.BLACK_CONCRETE, 0, 0.32, 0.15, 1.8, 0.06, 0.07), new Part(Material.BLACK_CONCRETE, 0, 0.3, 0.32, 1.5, 0.06, 0.07));
+
     private void hatch(Player c) {
         ChampionStats s = getStats();
         int lvl = getLevelSystem().getLevel(), w = getLevelSystem().getAbilityRank(2);
@@ -146,6 +157,8 @@ public final class Elise extends BaseChampion {
                 double part = pct(s) * Kit.hp(e);
                 if (Kit.isMonster(e)) part = Math.min(part, monsterCap(getLevel(), s));
                 Kit.magic(c, e, base() + part);
+                Fx.rise(e, Material.LIME_STAINED_GLASS, 8); // le poison agit
+                Fx.wave(e.getLocation(), 1, Material.LIME_STAINED_GLASS, 7);
                 store(c);
             });
         }
@@ -165,7 +178,7 @@ public final class Elise extends BaseChampion {
         @Override public void cast(Player c, ChampionStats s, Player t) {
             double dmg = dmg(s);
             Location goal = Kit.ground(c, 9.5), pos = c.getLocation().add(Kit.facing(c).multiply(0.6));
-            var body = Kit.display(pos, Material.BLACK_WOOL, 0.6f, 0.4f);
+            Fx.Model body = Fx.model(pos, pos.getYaw(), 1, 62, SPIDER);
             BukkitTask[] task = new BukkitTask[1];
             boolean[] arrived = {false};
             Kit.sound(c, Sound.ENTITY_SPIDER_STEP, 1f, 1.3f);
@@ -180,14 +193,15 @@ public final class Elise extends BaseChampion {
                     if (!Kit.free(next)) next.add(0, 1, 0);
                     else if (Kit.free(next.clone().subtract(0, 1, 0)) && next.getY() > to.getY()) next.subtract(0, 1, 0);
                     if (Kit.free(next)) { pos.setX(next.getX()); pos.setY(next.getY()); pos.setZ(next.getZ()); }
-                    body.teleport(pos);
+                    body.move(pos);
+                    if (i % 3 == 0 && d > 0.3) body.pose(pos.clone().setDirection(Kit.toward(pos, to)).getYaw(), 0, prey != null ? 1.2 : 1, 3); // elle gonfle en chassant
                 }
                 boolean touch = !Kit.enemies(c, pos, 0.9).isEmpty();
                 if (!touch && i < 59) return;
                 task[0].cancel();
                 body.remove();
                 if (!c.isOnline() || !Kit.hasChampion(c)) return;
-                Kit.burst(pos, Material.LIME_STAINED_GLASS, 2.75);
+                Fx.explode(pos, 2.75, Material.LIME_STAINED_GLASS, Material.SLIME_BLOCK);
                 pos.getWorld().playSound(pos, Sound.ENTITY_GENERIC_EXPLODE, 0.8f, 1.5f);
                 var l = Kit.enemies(c, pos, 2.75);
                 for (var e : l) Kit.magic(c, e, dmg);
@@ -207,6 +221,11 @@ public final class Elise extends BaseChampion {
         }
     }
 
+    /** Toile tendue, face à sa trajectoire. */
+    private static final List<Part> WEB = List.of(
+            new Part(Material.COBWEB, 0, 0, 0, 1, 1, 1), new Part(Material.WHITE_WOOL, 0, 0, 0, 1.3, 0.06, 0.06),
+            new Part(Material.WHITE_WOOL, 0, 0, 0, 0.06, 1.3, 0.06), new Part(Material.WHITE_WOOL, 0, 0, -0.9, 0.07, 0.07, 1.8));
+
     class E extends BaseAbility {
         E() {
             super("e_elise", "Cocon", Material.COBWEB, AbilitySlot.E, new double[]{12, 11.5, 11, 10.5, 10}, 11, 0, DamageType.MAGICAL);
@@ -217,12 +236,25 @@ public final class Elise extends BaseChampion {
             int ticks = (int) Kit.at(getLevel(), 32, 36, 40, 44, 48);
             Kit.sound(c, Sound.ENTITY_SPIDER_HURT, 1f, 1.5f);
             Kit.later(5, () -> {
-                if (Kit.alive(c)) Kit.shot(c, 11, 0.55, 16, false, Material.COBWEB, e -> {
+                if (!Kit.alive(c)) return;
+                Location eye = c.getEyeLocation();
+                Fx.Model web = fly(eye, eye.getDirection(), 16, 11, 1, WEB);
+                Kit.shotFrom(c, eye, eye.getDirection(), 11, 0.55, 16, false, null, null, e -> {
                     Kit.stun(e, ticks);
                     Kit.reveal(c, e, ticks);
+                    wrap(e, ticks);
                     store(c);
-                }, null);
+                }, (l, at) -> web.remove());
             });
+        }
+        /** Cocon de soie autour de la cible, tant qu'elle est étourdie. */
+        private void wrap(LivingEntity e, int ticks) {
+            if (!Kit.immobilized(e)) return;
+            Fx.Model m = Fx.model(e.getLocation(), e.getLocation().getYaw(), 1, ticks + 2, List.of(
+                    new Part(Material.WHITE_STAINED_GLASS, 0, 1, 0, 0.95, 2, 0.95), new Part(Material.WHITE_WOOL, 0, 0.3, 0, 1.05, 0.25, 1.05, 0.12),
+                    new Part(Material.WHITE_WOOL, 0, 0.85, 0, 1.1, 0.25, 1.1, -0.15), new Part(Material.WHITE_WOOL, 0, 1.4, 0, 1.05, 0.25, 1.05, 0.15),
+                    new Part(Material.COBWEB, 0, 0.5, 0, 1.6, 1, 1.6)));
+            Kit.repeat(1, 1, ticks, i -> { if (Kit.alive(e) && Kit.immobilized(e)) m.move(e.getLocation()); else m.remove(); });
         }
         @Override public String getDynamicDescription(ChampionStats s) {
             return String.format("Toile : étourdit et révèle le premier ennemi touché pendant %.1f s.", Kit.at(getLevel(), 1.6, 1.8, 2, 2.2, 2.4));
@@ -268,11 +300,12 @@ public final class Elise extends BaseChampion {
                 double part = pct(s) * Kit.missingHp(e);
                 if (Kit.isMonster(e)) part = Math.min(part, monsterCap(getLevel(), s));
                 Kit.magic(c, e, base() + part);
-                Kit.impact(e, Material.LIME_STAINED_GLASS);
+                Fx.cut(e, Material.LIME_CONCRETE, 2); // deux crocs
+                Fx.rise(e, Material.LIME_STAINED_GLASS, 6);
                 Kit.sound(c, Sound.ENTITY_SPIDER_HURT, 1f, 0.7f);
             };
             if (c.getLocation().distance(e.getLocation()) <= getAutoAttackRange()) bite.run();
-            else Kit.dashTo(c, e, 11.5, bite);
+            else { Fx.trail(c, Material.BLACK_WOOL, 9); Kit.dashTo(c, e, 11.5, bite); }
         }
         @Override public String getDynamicDescription(ChampionStats s) {
             return String.format("Bondit sur la cible : %.0f + %.1f%% des PV manquants en dégâts magiques.", base(), pct(s) * 100);
@@ -288,6 +321,9 @@ public final class Elise extends BaseChampion {
             frenzyEnd = Kit.later(60, () -> { frenzyEnd = null; setFrenzy(0); });
             LolPlugin.getInstance().getAutoAttackManager().resetAttackTimer(c);
             Kit.sound(c, Sound.ENTITY_SPIDER_AMBIENT, 1f, 1.6f);
+            Fx.rise(c, Material.RED_STAINED_GLASS, 10);
+            Fx.wave(c.getLocation(), 1.4, Material.RED_STAINED_GLASS, 8);
+            for (Summon p : brood) if (p.alive()) Fx.rise(p.mob(), Material.RED_STAINED_GLASS, 4);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
             return String.format("Elise et ses araignées : +%.0f%% de vitesse d'attaque pendant 3 s. Passif : araignées +%.0f%%.",
@@ -298,28 +334,44 @@ public final class Elise extends BaseChampion {
     class SpiderE extends BaseAbility {
         private final Recast recast = new Recast();
         private BukkitTask thread;
+        private long since;
         SpiderE() {
             super("e2_elise", "Suspension", Material.LEAD, AbilitySlot.E, new double[]{22, 21, 20, 19, 18}, 8.9, 0, DamageType.MAGICAL);
         }
         @Override public void cast(Player c, ChampionStats s, Player t) {
-            if (hanging && !recast.active()) { cancelCast(); return; } // déjà en train de descendre
+            // Elle met 0,6 s à monter, et ne se relance plus pendant la descente
+            if (hanging && (!recast.active() || System.currentTimeMillis() - since < 600)) { cancelCast(); return; }
             LivingEntity e = Kit.aimed(c, 8.9);
             deferCooldown();
-            if (recast.active()) { recast.close(); land(c, s, e, 7); return; }
+            if (recast.active()) { recast.close(); land(c, s, e, 8); return; } // descente : 0,4 s
             hanging = true;
+            since = System.currentTimeMillis();
             Location from = c.getLocation();
-            Kit.beam(from.clone().add(0, 1, 0), new Vector(0, 1, 0), 5, Material.WHITE_STAINED_GLASS, 14);
+            silk(from, 12);
+            Fx.wave(from, 1.3, Material.WHITE_STAINED_GLASS, 8);
             Kit.sound(c, Sound.ENTITY_SPIDER_STEP, 1f, 0.6f);
-            Stealth.set(c, 62, 0, false);
+            Kit.later(12, () -> { if (hanging) Stealth.set(c, 50, 0, false); }); // disparaît une fois en haut
             if (thread != null) thread.cancel();
             thread = Kit.channel(c, 80, 1, true, i -> { // intouchable et sans attaque tant qu'elle est suspendue
                 Kit.untargetable(c, 3);
                 LolPlugin.getInstance().getAutoAttackManager().triggerCooldown(c);
             }, done -> { if (hanging) { recast.close(); release(c, s); } });
             if (e != null) land(c, s, e, 20); // cible visée : descend sur elle après la montée
-            else recast.open(51, () -> land(c, s, null, 1));
+            else recast.open(51, () -> land(c, s, null, 8));
+        }
+        /** Fil de soie vertical, avec une araignée au bout. */
+        private Fx.Model silk(Location at, int ticks) {
+            return Fx.model(at, at.getYaw(), 1, ticks, List.of(new Part(Material.WHITE_WOOL, 0, 6, 0, 0.09, 9, 0.09),
+                    new Part(Material.WHITE_WOOL, 0, 2.2, 0, 0.7, 0.07, 0.07), new Part(Material.WHITE_WOOL, 0, 2.2, 0, 0.07, 0.07, 0.7)));
         }
         private void land(Player c, ChampionStats s, LivingEntity e, int delay) {
+            // Le fil descend 0,4 s avant l'arrivée et suit la cible
+            Kit.later(Math.max(1, delay - 8), () -> {
+                if (!hanging || !Kit.alive(c)) return;
+                LivingEntity on = Kit.alive(e) && e.getWorld().equals(c.getWorld()) ? e : c;
+                Fx.Model m = silk(on.getLocation(), 9);
+                Kit.repeat(0, 1, 7, i -> { if (Kit.alive(on)) m.move(on.getLocation()); });
+            });
             Kit.later(delay, () -> {
                 if (!hanging || !Kit.alive(c)) return;
                 if (Kit.alive(e) && e.getWorld().equals(c.getWorld()) && Kit.flatDistance(e.getLocation(), c.getLocation()) <= 12) {
@@ -328,6 +380,7 @@ public final class Elise extends BaseChampion {
                     if (!Kit.blinkTo(c, e.getLocation().add(behind))) Kit.blinkTo(c, e.getLocation());
                     LolPlugin.getInstance().getAutoAttackManager().resetAttackTimer(c);
                 }
+                Fx.wave(c.getLocation(), 1.5, Material.BLACK_STAINED_GLASS, 8);
                 release(c, s);
             });
         }
@@ -356,5 +409,16 @@ public final class Elise extends BaseChampion {
         @Override public String getDynamicDescription(ChampionStats s) {
             return "Redevient humaine : attaques à distance. Les araignées retournent en réserve.";
         }
+    }
+
+    /** Modèle qui file droit avec un projectile ; à retirer quand le projectile s'arrête. */
+    private static Fx.Model fly(Location from, Vector dir, double speed, double range, double scale, List<Part> parts) {
+        Location p = from.clone().setDirection(dir);
+        Vector step = dir.clone().normalize().multiply(speed / 20);
+        int n = (int) Math.ceil(range / speed * 20) + 1;
+        Fx.Model m = Fx.model(p, p.getYaw(), scale, n + 2, parts);
+        m.pose(p.getYaw(), p.getPitch(), scale, 0);
+        Kit.repeat(0, 1, n, i -> m.move(p.add(step)));
+        return m;
     }
 }

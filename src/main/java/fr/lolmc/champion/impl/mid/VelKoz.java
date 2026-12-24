@@ -1,5 +1,8 @@
 package fr.lolmc.champion.impl.mid;
 
+import fr.lolmc.util.TargetingUtil;
+import java.util.List;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
@@ -30,6 +33,29 @@ public final class VelKoz extends BaseChampion {
     private final Stacks stacks = new Stacks(3, 7000);
     private final Map<UUID, Long> researched = new HashMap<>();
 
+    /** Boule de plasma à noyau clair. */
+    private static final List<Fx.Part> PLASMA = List.of(
+            new Fx.Part(Material.MAGENTA_STAINED_GLASS, 0, 0, 0, 0.9, 0.9, 0.9), new Fx.Part(Material.PURPLE_STAINED_GLASS, 0, 0, 0, 0.85, 0.85, 0.85, 0.78),
+            new Fx.Part(Material.PEARLESCENT_FROGLIGHT, 0, 0, 0, 0.45, 0.45, 0.45), new Fx.Part(Material.MAGENTA_CONCRETE, 0, 0, -0.7, 0.25, 0.25, 0.7));
+    /** Rayon de 15,5 blocs, large comme la zone de dégâts, sorti d'un œil à trois tentacules. */
+    private static final List<Fx.Part> RAY = List.of(
+            new Fx.Part(Material.WHITE_CONCRETE, 0, 0, 8.4, 0.35, 0.35, 14.2), new Fx.Part(Material.PINK_STAINED_GLASS, 0, 0, 8.4, 0.8, 0.6, 14.2),
+            new Fx.Part(Material.MAGENTA_STAINED_GLASS, 0, 0, 8.5, 1.75, 0.8, 14), new Fx.Part(Material.PURPLE_CONCRETE, 0, 0, 0.85, 0.8, 0.8, 0.35),
+            new Fx.Part(Material.PEARLESCENT_FROGLIGHT, 0, 0, 1.05, 0.5, 0.5, 0.2), new Fx.Part(Material.PURPLE_CONCRETE, 0, 0.75, 1.0, 0.2, 0.2, 1.2, 0.35),
+            new Fx.Part(Material.PURPLE_CONCRETE, 0.7, -0.35, 1.0, 0.2, 0.2, 1.2, -0.2), new Fx.Part(Material.PURPLE_CONCRETE, -0.7, -0.35, 1.0, 0.2, 0.2, 1.2, -0.2));
+
+    private static float yaw(Vector dir) { return (float) Math.toDegrees(Math.atan2(-dir.getX(), dir.getZ())); }
+    /** Boule de plasma qui file à {@code perTick} blocs par tick ; à retirer à l'arrêt du projectile. */
+    private static Fx.Model plasma(Location from, Vector dir, double perTick, double range, double scale) {
+        int ticks = (int) Math.ceil(range / perTick);
+        float yaw = from.clone().setDirection(dir).getYaw(), pitch = from.clone().setDirection(dir).getPitch();
+        Fx.Model m = Fx.model(from, yaw, scale, ticks + 2, PLASMA);
+        m.pose(yaw, pitch, scale, 1);
+        Vector step = dir.clone().normalize().multiply(perTick);
+        Kit.repeat(0, 1, ticks, i -> { if (m.alive()) m.move(from.clone().add(step.clone().multiply(i + 1))); });
+        return m;
+    }
+
     public VelKoz() {
         super("velkoz", "Vel'Koz", ChampionRole.MID,
                 new ChampionStats(590, 55, 0, 22, 30, 0.643, 0, 340, 5.25, 5.5));
@@ -47,7 +73,8 @@ public final class VelKoz extends BaseChampion {
         if (!Kit.alive(t) || stacks.add(t) < 3) return;
         stacks.consume(t);
         Kit.pure(c, t, Kit.byLevel(c, 35, 205) + 0.65 * getStats().getFinalAP());
-        Kit.impact(t, Material.MAGENTA_STAINED_GLASS);
+        Fx.explode(t.getLocation(), 1.3, Material.MAGENTA_STAINED_GLASS, Material.PURPLE_CONCRETE);
+        if (Kit.isChampion(t)) Fx.itemOn(t, Material.ENDER_EYE, 2.75, 0.75, 140); // étudié pendant 7 s
         if (Kit.isChampion(t)) researched.put(t.getUniqueId(), System.currentTimeMillis() + 7000);
     }
     private boolean isResearched(LivingEntity t) { return researched.getOrDefault(t.getUniqueId(), 0L) > System.currentTimeMillis(); }
@@ -60,10 +87,10 @@ public final class VelKoz extends BaseChampion {
     }
 
     class Q extends BaseAbility {
-        private static final double SEGMENT = 2.55; // le projectile avance par tronçons, il peut se diviser entre deux
         private boolean flying, splitAsked;
         private long launchedAt;
         private int manaBack;
+        private Fx.Model bolt;
         Q() {
             super("q_velkoz", "Fission du plasma", Material.PRISMARINE_CRYSTALS, AbilitySlot.Q,
                     new double[]{7, 7, 7, 7, 7}, 11, 0, DamageType.MAGICAL);
@@ -73,7 +100,7 @@ public final class VelKoz extends BaseChampion {
         private double dmg(ChampionStats s) { return Kit.at(getLevel(), 80, 120, 160, 200, 240) + 0.90 * s.getFinalAP(); }
         @Override public void cast(Player c, ChampionStats s, Player t) {
             if (flying && System.currentTimeMillis() - launchedAt < 3000) { // relance : division
-                if (System.currentTimeMillis() - launchedAt < 450) { cancelCast(); return; } // 0,25 s après le tir
+                if (System.currentTimeMillis() - launchedAt < 500) { cancelCast(); return; } // 0,25 s après le tir
                 deferCooldown();
                 splitAsked = true;
                 return;
@@ -87,28 +114,48 @@ public final class VelKoz extends BaseChampion {
             Kit.later(5, () -> {
                 if (!Kit.alive(c)) { finish(c, s); return; }
                 Kit.sound(c, Sound.ENTITY_ILLUSIONER_CAST_SPELL, 0.8f, 1.6f);
-                fly(c, s, c.getEyeLocation(), c.getEyeLocation().getDirection(), 11, dmg, slow);
+                Location from = c.getEyeLocation();
+                bolt = plasma(from, from.getDirection(), 0.65, 11, 0.8);
+                fly(c, s, from, from.getDirection(), dmg, slow);
             });
         }
-        private void fly(Player c, ChampionStats s, Location from, Vector dir, double left, double dmg, int slow) {
-            double len = Math.min(SEGMENT, left);
-            Kit.shotFrom(c, from, dir, len, 0.5, 17, false, Material.PRISMARINE_CRYSTALS, null, e -> strike(c, e, dmg, slow), (hits, end) -> {
-                boolean wall = hits.isEmpty() && end.distance(from) < len - 0.3;
-                if (hits.isEmpty() && !wall && !splitAsked && left - len > 0.05) { fly(c, s, end, dir, left - len, dmg, slow); return; }
-                finish(c, s);
+        private void fly(Player c, ChampionStats s, Location from, Vector dir, double dmg, int slow) {
+            boolean[] cut = {false}; // divisé par la relance : le projectile d'origine ne touche plus rien
+            TargetingUtil.launchSkillshot(c, from, dir, 11, 0.5, false, travelled -> {
+                if (splitAsked && !cut[0]) {
+                    cut[0] = true;
+                    split(c, s, from.clone().add(dir.clone().normalize().multiply(travelled)), dir, List.of(), dmg, slow);
+                }
+                return cut[0] ? 1e6 : 13; // achève aussitôt la course devenue inutile
+            }, null, 0, null, e -> !cut[0], e -> strike(c, e, dmg, slow), (hits, end) -> {
+                if (!cut[0]) split(c, s, end, dir, hits, dmg, slow);
+            });
+        }
+        private void split(Player c, ChampionStats s, Location end, Vector dir, List<LivingEntity> hits, double dmg, int slow) {
+            finish(c, s);
+            bolt.remove();
+            if (!c.isOnline() || !Kit.hasChampion(c)) return;
+            Set<UUID> done = new HashSet<>(); // un ennemi n'est touché qu'une fois
+            hits.forEach(e -> done.add(e.getUniqueId()));
+            Vector f = Kit.flat(dir);
+            Vector side = new Vector(-f.getZ(), 0, f.getX());
+            // La boule enfle 0,25 s, en montrant les deux directions, puis se divise
+            Fx.sphere(end, 0.7, Material.MAGENTA_STAINED_GLASS, 8);
+            Fx.beam(end.clone().subtract(side.clone().multiply(1.5)), side, 3, 0.2, Material.PINK_STAINED_GLASS, null, 7);
+            Kit.later(5, () -> {
                 if (!c.isOnline() || !Kit.hasChampion(c)) return;
-                Set<UUID> done = new HashSet<>(); // un ennemi n'est touché qu'une fois
-                hits.forEach(e -> done.add(e.getUniqueId()));
-                Vector f = Kit.flat(dir);
-                for (int side = -1; side <= 1; side += 2)
-                    Kit.shotFrom(c, end, new Vector(-f.getZ() * side, 0, f.getX() * side), 11, 0.45, 21, false, Material.PRISMARINE_CRYSTALS,
-                            e -> !done.contains(e.getUniqueId()), e -> { done.add(e.getUniqueId()); strike(c, e, dmg, slow); }, null);
-                Kit.burst(end, Material.PURPLE_STAINED_GLASS, 0.6);
+                for (int k = -1; k <= 1; k += 2) {
+                    Vector out = side.clone().multiply(k);
+                    Fx.Model half = plasma(end, out, 1.05, 11, 0.6);
+                    Kit.shotFrom(c, end, out, 11, 0.45, 21, false, null, e -> !done.contains(e.getUniqueId()),
+                            e -> { done.add(e.getUniqueId()); strike(c, e, dmg, slow); }, (h, stop) -> half.remove());
+                }
             });
         }
         private void strike(Player c, LivingEntity e, double dmg, int slow) {
             Kit.magic(c, e, dmg);
             Kit.slowDecaying(e, 0.70, slow);
+            Fx.scatter(e.getLocation().add(0, 0.8, 0), 0.9, Material.MAGENTA_STAINED_GLASS, 8);
             stack(c, e);
             if (!Kit.alive(e) && manaBack++ < 3) Kit.resource(c, Kit.at(getLevel(), 20, 22.5, 25, 27.5, 30));
         }
@@ -142,13 +189,24 @@ public final class VelKoz extends BaseChampion {
             Kit.sound(c, Sound.BLOCK_PORTAL_TRIGGER, 0.4f, 1.8f);
             for (int i = 0; i < 4; i++) { // la faille s'ouvre de proche en proche, puis explose 0,75 s plus tard
                 Location part = from.clone().add(dir.clone().multiply(2.75 * i));
-                Kit.later(5 + i * 4, () -> rip(c, part, dir, d1, opened, Material.PURPLE_STAINED_GLASS, 15));
-                Kit.later(20 + i * 4, () -> rip(c, part, dir, d2, closed, Material.MAGENTA_STAINED_GLASS, 6));
+                Kit.later(5 + i * 4, () -> rip(c, part, dir, d1, opened, false));
+                Kit.later(20 + i * 4, () -> rip(c, part, dir, d2, closed, true));
             }
         }
-        private void rip(Player c, Location part, Vector dir, double dmg, Set<UUID> hit, Material block, int ticks) {
+        /** Faille ouverte sur un tronçon : sol noir bordé de violet, fissuré au milieu. */
+        private static final List<Fx.Part> RIFT = List.of(
+                new Fx.Part(Material.PURPLE_STAINED_GLASS, 0, 0.04, 1.375, 1.75, 0.04, 2.75), new Fx.Part(Material.BLACK_CONCRETE, 0, 0.07, 1.375, 0.9, 0.04, 2.75),
+                new Fx.Part(Material.MAGENTA_CONCRETE, 0.87, 0.1, 1.375, 0.09, 0.14, 2.75), new Fx.Part(Material.MAGENTA_CONCRETE, -0.87, 0.1, 1.375, 0.09, 0.14, 2.75));
+        private void rip(Player c, Location part, Vector dir, double dmg, Set<UUID> hit, boolean explode) {
             if (!c.isOnline() || !Kit.hasChampion(c)) return;
-            Kit.beam(part.clone().add(0, 0.2, 0), dir, 2.75, block, ticks);
+            Location mid = part.clone().add(dir.clone().multiply(1.375));
+            if (explode) {
+                Fx.spikes(mid, 0.95, 5, Material.MAGENTA_STAINED_GLASS, 4);
+                Fx.scatter(mid, 1, Material.PURPLE_CONCRETE, 5);
+            } else {
+                Fx.model(part, yaw(dir), 1, 15, RIFT); // reste ouverte jusqu'à l'explosion
+                Fx.crack(part, dir, 2.75, Material.PEARLESCENT_FROGLIGHT, 8);
+            }
             for (var e : Kit.inLine(c, part, dir, 2.75, 0.875))
                 if (hit.add(e.getUniqueId())) { Kit.magic(c, e, dmg); stack(c, e); }
         }
@@ -171,14 +229,28 @@ public final class VelKoz extends BaseChampion {
             double dist = Kit.flatDistance(c.getLocation(), at);
             Vector dir = Kit.toward(c.getLocation(), at);
             Kit.sound(c, Sound.ENTITY_EVOKER_PREPARE_ATTACK, 0.7f, 1.5f);
-            Kit.blast(c, at, 2.25, 10 + (int) (6 * Math.min(1, dist / 8)), Material.PURPLE_STAINED_GLASS, hits -> {
-                for (var e : hits) {
-                    Kit.magic(c, e, dmg);
-                    Kit.knockup(e, 15);
-                    if (dist <= 3.5) Kit.push(e, dir, 1.5, 6, null); // lancé au contact : repousse un peu
-                    stack(c, e);
-                }
-                Kit.sound(c, Sound.ENTITY_GENERIC_EXPLODE, 0.6f, 1.3f);
+            // 0,25 s de lancement, puis l'annonce apparaît et l'impact suit 0,25 à 0,55 s après selon la distance
+            int travel = 5 + (int) Math.round(6 * Math.min(1, dist / 8));
+            Kit.later(5, () -> {
+                if (!Kit.alive(c)) return;
+                Location eye = c.getEyeLocation();
+                Fx.Model orb = Fx.model(eye, 0, 0.7, travel + 1, PLASMA);
+                Vector path = at.clone().add(0, 0.5, 0).toVector().subtract(eye.toVector());
+                Kit.repeat(0, 1, travel, i -> {
+                    double k = (i + 1.0) / travel;
+                    orb.move(eye.clone().add(path.clone().multiply(k)).add(0, 6 * k * (1 - k), 0));
+                });
+                Kit.blast(c, at, 2.25, travel, Material.PURPLE_STAINED_GLASS, hits -> {
+                    Fx.spikes(at, 1.9, 10, Material.PURPLE_CONCRETE, 7);
+                    Fx.pillar(at, 1.2, 3.5, Material.MAGENTA_STAINED_GLASS, 10);
+                    for (var e : hits) {
+                        Kit.magic(c, e, dmg);
+                        Kit.knockup(e, 15);
+                        if (dist <= 3.5) Kit.push(e, dir, 1.5, 6, null); // lancé au contact : repousse un peu
+                        stack(c, e);
+                    }
+                    Kit.sound(c, Sound.ENTITY_GENERIC_EXPLODE, 0.6f, 1.3f);
+                });
             });
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -190,6 +262,7 @@ public final class VelKoz extends BaseChampion {
         private final Recast ray = new Recast();
         private BukkitTask channel;
         private long startedAt;
+        private Fx.Model beam;
         R() {
             super("r_velkoz", "Désintégrateur de formes de vie", Material.END_CRYSTAL, AbilitySlot.R,
                     new double[]{100, 90, 80}, 15.5, 0, DamageType.MAGICAL);
@@ -199,7 +272,7 @@ public final class VelKoz extends BaseChampion {
         private double dmg(ChampionStats s) { return Kit.at(getLevel(), 45, 70, 95) + 0.125 * s.getFinalAP(); }
         @Override public void cast(Player c, ChampionStats s, Player t) {
             if (ray.active()) { // relance après 1 s : arrête le rayon
-                if (System.currentTimeMillis() - startedAt < 1000) { cancelCast(); return; }
+                if (System.currentTimeMillis() - startedAt < 1250) { cancelCast(); return; } // 0,25 s de préparation comprise
                 deferCooldown();
                 if (channel != null) channel.cancel();
                 stop(c, s);
@@ -213,10 +286,18 @@ public final class VelKoz extends BaseChampion {
             Vector[] dir = {Kit.facing(c)};
             Map<UUID, Integer> ticksOn = new HashMap<>();
             Kit.sound(c, Sound.BLOCK_BEACON_POWER_SELECT, 1f, 1.4f);
-            channel = Kit.channel(c, 55, 5, true, i -> {
-                if (i == 0) return; // 0,25 s de préparation
-                dir[0] = Kit.flat(dir[0].clone().multiply(0.6).add(Kit.facing(c).multiply(0.4))); // suit le regard avec un retard
-                Kit.beam(c.getLocation().add(0, 1, 0), dir[0], 15.5, i % 2 == 0 ? Material.MAGENTA_STAINED_GLASS : Material.PURPLE_STAINED_GLASS, 6);
+            Fx.orbit(c, Material.AMETHYST_SHARD, 3, 1.1, 5);
+            Fx.sphere(c.getLocation().add(0, 1, 0).add(dir[0].clone().multiply(1.2)), 0.7, Material.MAGENTA_STAINED_GLASS, 8);
+            // 0,25 s de préparation puis 2,6 s de rayon, un coup tous les quarts de seconde dès l'ouverture
+            channel = Kit.channel(c, 57, 1, true, tick -> {
+                if (tick < 5) return;
+                dir[0] = Kit.flat(dir[0].clone().multiply(0.9).add(Kit.facing(c).multiply(0.1))); // suit le regard avec un retard
+                Location eye = c.getLocation().add(0, 0.8, 0); // sous les yeux : ne bouche pas la vue
+                if (beam == null) beam = Fx.model(eye, yaw(dir[0]), 1, 58, RAY);
+                beam.move(eye);
+                beam.pose(yaw(dir[0]), 0, 1, 1);
+                if (tick % 5 != 0) return;
+                Fx.scatter(eye.clone().add(dir[0].clone().multiply(15)).subtract(0, 0.8, 0), 1, Material.MAGENTA_STAINED_GLASS, 4);
                 for (var e : Kit.inLine(c, c.getLocation(), dir[0], 15.5, 0.875)) {
                     if (isResearched(e)) Kit.pure(c, e, dmg); else Kit.magic(c, e, dmg);
                     Kit.slow(e, 0.20, 20);
@@ -226,12 +307,13 @@ public final class VelKoz extends BaseChampion {
         }
         private void stop(Player c, ChampionStats s) {
             channel = null;
+            if (beam != null) { beam.remove(); beam = null; }
             clearCostOverride();
             ray.close();
             if (!isOnCooldown(c)) triggerCooldown(c, s);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
-            return String.format("Rayon qui suit le regard pendant 2,5 s : %.0f dégâts magiques par quart de seconde et ralentissement de 20%%. "
+            return String.format("Rayon qui suit le regard pendant 2,6 s : %.0f dégâts magiques par quart de seconde et ralentissement de 20%%. "
                     + "Dégâts bruts contre un champion étudié (3 cumuls du passif). Relance pour arrêter.", dmg(s));
         }
     }

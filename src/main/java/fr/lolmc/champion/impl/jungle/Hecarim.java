@@ -6,15 +6,26 @@ import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
 import fr.lolmc.champion.base.EmpoweredAttack;
 import fr.lolmc.champion.kit.Kit;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.stats.ChampionStats;
 import fr.lolmc.stats.ResourceSystem;
 import fr.lolmc.util.Compat;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.util.Vector;
+import org.bukkit.entity.Display;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Sound;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
+import org.bukkit.scheduler.BukkitTask;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.UUID;
 
 /** Hecarim, valeurs du wiki LoL. */
 public final class Hecarim extends BaseChampion {
@@ -28,6 +39,7 @@ public final class Hecarim extends BaseChampion {
     private double unitHealLeft = 0;
     private long chargeStart = 0;              // Charge dévastatrice (0 : inactive)
     private double chargeSpeed = 0;
+    private final List<Display> spear = new ArrayList<>(); // lance prête pendant la charge
 
     public Hecarim() {
         super("hecarim", "Hecarim", ChampionRole.JUNGLE,
@@ -58,6 +70,7 @@ public final class Hecarim extends BaseChampion {
     private void endCharge() {
         if (chargeStart == 0) return;
         chargeStart = 0;
+        Fx.clear(spear);
         setChargeSpeed(0);
         setAutoAttackRange(ATTACK_RANGE);
     }
@@ -104,7 +117,7 @@ public final class Hecarim extends BaseChampion {
             var hits = Kit.enemies(c, c.getLocation(), 3.75);
             for (var e : hits) Kit.phys(c, e, Kit.isMinion(e) ? 0.60 * dmg : dmg);
             if (!hits.isEmpty()) { rampage = Math.min(3, rampage + 1); rampageUntil = System.currentTimeMillis() + 8000; }
-            Kit.ring(c.getLocation(), 3.75, Material.CYAN_STAINED_GLASS, 8);
+            Fx.slash(c, 3.75, 360, rampage >= 3 ? Material.SEA_LANTERN : Material.CYAN_STAINED_GLASS);
             Kit.sound(c, Sound.ENTITY_PLAYER_ATTACK_SWEEP, 1f, 0.7f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -124,7 +137,11 @@ public final class Hecarim extends BaseChampion {
             dreadUntil = System.currentTimeMillis() + 4000;
             unitHealLeft = Kit.at(getLevel(), 120, 150, 180, 210, 240);
             Kit.resist(c, res, res, 80);
-            Kit.aura(c, 5.25, 80, 20, Material.CYAN_STAINED_GLASS, in -> { for (var e : in) Kit.magic(c, e, tick); });
+            Fx.ringOn(c, 5.25, Material.CYAN_STAINED_GLASS, 80);
+            Fx.orbit(c, Material.SOUL_LANTERN, 4, 1.6, 80);
+            Kit.aura(c, 5.25, 80, 20, null, in -> {
+                for (var e : in) { Fx.link(e, c, Material.CYAN_STAINED_GLASS, 0.12, 9); Kit.magic(c, e, tick); }
+            });
             Kit.sound(c, Sound.PARTICLE_SOUL_ESCAPE, 2f, 0.7f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -142,11 +159,15 @@ public final class Hecarim extends BaseChampion {
         private double dmg(ChampionStats s) { return Kit.at(getLevel(), 30, 45, 60, 75, 90) + 0.50 * s.getBonusAD(); }
         @Override public void cast(Player c, ChampionStats s, Player t) {
             endCharge();
-            chargeStart = System.currentTimeMillis();
+            long start = chargeStart = System.currentTimeMillis();
+            spear.addAll(Fx.itemOn(c, Material.IRON_SPEAR, 2.8, 0.9, 80));
+            Kit.repeat(0, 5, 16, i -> { if (chargeStart == start) Fx.trail(c, Material.CYAN_STAINED_GLASS, 5); });
             EmpoweredAttack.arm(c, 4000, (a, e, normal) -> {
                 double r = chargeStart > 0 ? chargeRatio() : 1;
                 endCharge();
                 Kit.phys(a, e, dmg(s) * (1 + r));
+                Fx.explode(e.getLocation(), 1 + r, Material.CYAN_STAINED_GLASS, Material.PRISMARINE_BRICKS);
+                Fx.thrust(a.getLocation().add(0, 1, 0), Kit.toward(a.getLocation(), e.getLocation()), 3, 0.35, Material.SEA_LANTERN);
                 var dir = Kit.toward(a.getLocation(), e.getLocation());
                 double dist = 1.5 + 2 * r;
                 Kit.dash(a, e.getLocation().subtract(dir.clone().multiply(1.4)), 14, null);
@@ -175,25 +196,60 @@ public final class Hecarim extends BaseChampion {
             double dist = Math.clamp(Kit.flatDistance(from, aim), 3, 10);
             Location dest = Kit.flatDistance(from, aim) >= 3 ? aim : from.clone().add(Kit.facing(c).multiply(dist));
             Kit.sound(c, Sound.ENTITY_WITHER_SPAWN, 0.6f, 1.4f);
-            Kit.ccImmune(c, (int) Math.ceil(dist / 11 * 20)); // inarrêtable pendant la charge
-            Kit.dashThrough(c, Kit.toward(from, dest), dist, 11, 2.4, e -> {
-                Kit.magic(c, e, dmg);
-                Kit.reveal(c, e, 50);
-                Kit.impact(e, Material.CYAN_STAINED_GLASS);
-                return false;
-            }, () -> {
-                if (Kit.flatDistance(c.getLocation(), dest) > 1 && Kit.free(dest)) Kit.blinkTo(c, dest); // la charge traverse les murs
-                Location at = c.getLocation();
-                Kit.burst(at, Material.CYAN_STAINED_GLASS, 3.15);
-                int fear = (int) Math.round(15 + 15 * (dist - 3) / 7);
-                for (var e : Kit.enemies(c, at, 3.15)) {
-                    Kit.slow(e, 0.99 * Math.min(1, Kit.flatDistance(at, e.getLocation()) / 3.15), fear);
-                    Kit.fear(e, at, fear);
+            int time = (int) Math.ceil(dist / 11 * 20), started = Bukkit.getCurrentTick();
+            Kit.ccImmune(c, time); // inarrêtable pendant la charge
+            riders(c, from, Kit.toward(from, dest), dmg);
+            Kit.dashThrough(c, Kit.toward(from, dest), dist, 11, 2.4, e -> false,
+                    () -> Kit.later(time - (Bukkit.getCurrentTick() - started), () -> arrive(c, dest, dist)));
+        }
+        private void arrive(Player c, Location dest, double dist) {
+            if (!Kit.alive(c) || !Kit.hasChampion(c) || !c.getWorld().equals(dest.getWorld())) return;
+            if (Kit.flatDistance(c.getLocation(), dest) > 1 && Kit.free(dest)) Kit.blinkTo(c, dest); // la charge traverse les murs
+            Location at = c.getLocation();
+            Fx.explode(at, 3.15, Material.CYAN_STAINED_GLASS, Material.SOUL_SAND);
+            Kit.sound(c, Sound.ENTITY_WITHER_SHOOT, 1f, 0.5f);
+            int fear = (int) Math.round(15 + 15 * (dist - 3) / 7);
+            for (var e : Kit.enemies(c, at, 3.15)) {
+                Kit.slow(e, 0.99 * Math.min(1, Kit.flatDistance(at, e.getLocation()) / 3.15), fear);
+                Kit.fear(e, at, fear);
+                Fx.icon(e, Material.WITHER_SKELETON_SKULL, fear);
+            }
+        }
+        /** Cinq cavaliers en pointe de flèche : ils parcourent 15,1 blocs et blessent ceux qu'ils rattrapent. */
+        private void riders(Player c, Location from, Vector dir, double dmg) {
+            Material ghost = Material.CYAN_STAINED_GLASS, bone = Material.PRISMARINE_BRICKS;
+            List<Fx.Part> spec = List.of(
+                    new Fx.Part(ghost, 0, 0.95, 0, 0.6, 0.65, 1.5), new Fx.Part(ghost, 0, 1.5, 0.85, 0.35, 0.9, 0.4, 0.4),
+                    new Fx.Part(bone, 0, 1.9, 1.2, 0.35, 0.35, 0.7, 0.3), new Fx.Part(ghost, 0, 0.35, 0.55, 0.5, 0.7, 0.18, -0.4),
+                    new Fx.Part(ghost, 0, 0.35, -0.55, 0.5, 0.7, 0.18, 0.4), new Fx.Part(bone, 0, 1.75, -0.1, 0.55, 0.9, 0.35),
+                    new Fx.Part(Material.SEA_LANTERN, 0, 2.4, -0.1, 0.35, 0.35, 0.35), new Fx.Part(Material.IRON_BLOCK, 0.45, 1.7, 0.8, 0.1, 0.1, 2.6));
+            float yaw = from.clone().setDirection(dir).getYaw();
+            Vector side = dir.clone().rotateAroundY(Math.PI / 2);
+            double[] lateral = {0, 1.05, -1.05, 2.1, -2.1};
+            List<Fx.Model> riders = new ArrayList<>();
+            for (double x : lateral) riders.add(Fx.model(spot(from, dir, side, 0, x), yaw, 0.9, 32, spec));
+            Set<UUID> hit = new HashSet<>();
+            BukkitTask[] run = new BukkitTask[1];
+            run[0] = Kit.repeat(0, 1, 28, i -> {
+                if (!c.isOnline() || !Kit.hasChampion(c)) { riders.forEach(Fx.Model::remove); run[0].cancel(); return; }
+                double front = Math.min(15.1, 0.55 * (i + 1));
+                for (int k = 0; k < riders.size(); k++) riders.get(k).move(spot(from, dir, side, front, lateral[k]));
+                for (var e : Kit.inLine(c, from, dir, front, 2.4)) {
+                    double off = Math.abs(e.getLocation().toVector().subtract(from.toVector()).setY(0).dot(side));
+                    double along = e.getLocation().toVector().subtract(from.toVector()).setY(0).dot(dir);
+                    if (along > front - 1.2 * off + 0.8 || !hit.add(e.getUniqueId())) continue; // les ailes arrivent après la pointe
+                    Kit.magic(c, e, dmg);
+                    Kit.reveal(c, e, 50);
+                    Kit.impact(e, Material.CYAN_STAINED_GLASS);
                 }
+                if (i == 27) riders.forEach(Fx.Model::remove);
             });
         }
+        private Location spot(Location from, Vector dir, Vector side, double front, double x) {
+            return from.clone().add(dir.clone().multiply(front - 1.2 * Math.abs(x))).add(side.clone().multiply(x));
+        }
         @Override public String getDynamicDescription(ChampionStats s) {
-            return String.format("Charge avec des cavaliers spectraux : %.0f dégâts magiques aux ennemis traversés. À l'arrivée, les ennemis proches sont effrayés de 0,75 à 1,5 s.", dmg(s));
+            return String.format("Charge avec des cavaliers spectraux : %.0f dégâts magiques aux ennemis que les cavaliers traversent (15 blocs). À l'arrivée, les ennemis proches sont effrayés de 0,75 à 1,5 s.", dmg(s));
         }
     }
 }

@@ -1,5 +1,10 @@
 package fr.lolmc.champion.impl.top;
 
+import java.util.List;
+import java.util.ArrayList;
+import org.bukkit.entity.Display;
+import fr.lolmc.champion.kit.Fx.Part;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.LolPlugin;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
@@ -30,6 +35,16 @@ public final class KSante extends BaseChampion {
     private double lostArmor = 0, lostMR = 0, allOutAS = 0;
 
     private boolean charging = false; // W en cours de charge
+    private final List<Display> aura = new ArrayList<>(); // cercle doré de Grand jeu
+
+    /** Un ntofo géant couché vers l'avant : manche noir, tranchants d'or, 4,65 blocs de long. */
+    private static List<Part> ntofo() {
+        return List.of(new Part(Material.POLISHED_BLACKSTONE, 0, 0, 2.6, 0.5, 0.3, 3.8),
+                new Part(Material.GOLD_BLOCK, 0.32, 0, 2.7, 0.14, 0.4, 3.5), new Part(Material.GOLD_BLOCK, -0.32, 0, 2.7, 0.14, 0.4, 3.5),
+                new Part(Material.RAW_GOLD_BLOCK, 0, 0, 4.4, 0.9, 0.45, 0.5), new Part(Material.GOLD_BLOCK, 0, 0, 0.75, 0.7, 0.4, 0.25),
+                new Part(Material.DARK_OAK_PLANKS, 0, 0.3, 1.2, 0.16, 0.6, 0.16));
+    }
+    private static double yaw(Vector dir) { return Math.toDegrees(Math.atan2(-dir.getX(), dir.getZ())); }
 
     public KSante() {
         super("ksante", "K'Sante", ChampionRole.TOP,
@@ -64,13 +79,18 @@ public final class KSante extends BaseChampion {
         s.addBonusArmorPenPercent(0.50); s.addBonusOmnivamp(0.20);
         hpSystem.setCurrentHP(Math.min(hpSystem.getCurrentHP(), 0.65 * hpSystem.getMaxHP()));
         getAbility(1).resetCooldown(c); getAbility(2).resetCooldown(c);
-        Kit.ring(c.getLocation(), 1.5, Material.GOLD_BLOCK, 20);
+        // Les ntofos volent en éclats, l'or reste autour de lui
+        Fx.pillar(c.getLocation(), 1.3, 7, Material.YELLOW_STAINED_GLASS, 16);
+        Fx.explode(c.getLocation(), 2, Material.ORANGE_STAINED_GLASS, Material.RAW_GOLD_BLOCK);
+        aura.addAll(Fx.ringOn(c, 0.9, Material.GOLD_BLOCK, 300));
+        Kit.sound(c, Sound.ITEM_SHIELD_BREAK, 1f, 0.6f);
         Kit.msg(c, "⚔ Grand jeu !", NamedTextColor.GOLD);
     }
 
     private void endAllOut() {
         if (!allOut) return;
         allOut = false;
+        Fx.clear(aura);
         ChampionStats s = getStats();
         s.addBonusArmor(lostArmor); s.addBonusMR(lostMR);
         s.addBonusAttackSpeed(-allOutAS);
@@ -81,7 +101,7 @@ public final class KSante extends BaseChampion {
     @Override public void onTick(Player self) {
         if (allOut && System.currentTimeMillis() >= allOutUntil) endAllOut();
     }
-    @Override public void onDeath(Player self, Player killer) { endAllOut(); }
+    @Override public void onDeath(Player self, Player killer) { endAllOut(); charging = false; }
 
     @Override public double incomingMultiplier(Player self, Player attacker, DamageUtil.Type type, boolean ability) {
         return charging ? (allOut ? 0.30 : 0.75) : 1; // W : 25 % de réduction, 70 % pendant Grand jeu
@@ -105,7 +125,7 @@ public final class KSante extends BaseChampion {
             if (Kit.isMinion(t)) d = Math.max(d, Kit.byLevel(c, 15, 100));
             else if (Kit.isMonster(t)) d = Math.min(d, Kit.byLevel(c, 20, 105));
             Kit.phys(c, t, 12 + d);
-            Kit.impact(t, Material.GOLD_BLOCK);
+            Fx.cut(t, Material.GOLD_BLOCK, allOut ? 3 : 2);
         }
     }
 
@@ -127,20 +147,35 @@ public final class KSante extends BaseChampion {
             if (System.currentTimeMillis() > hitsUntil) hits = 0;
             boolean wave = hits >= 2;
             if (wave) hits = 0;
-            Kit.later((int) Math.round(9 - 2 * Math.min(1, bonusResist() / 120)), () -> {
-                if (!Kit.alive(c)) return;
+            int cast = (int) Math.round(9 - 2 * Math.min(1, bonusResist() / 120)); // 0,45 à 0,35 s
+            Vector dir = Kit.facing(c);
+            Kit.slow(c, 0.95, cast);
+            // Le ntofo se lève pendant le lancer et s'abat à l'instant des dégâts
+            var club = Fx.model(c.getLocation().add(0, 0.3, 0), yaw(dir), 1, cast + 5, ntofo());
+            club.pose(yaw(dir), -85, 1, 1);
+            Kit.later(cast - 4, () -> club.pose(yaw(dir), 0, 1, 4));
+            Kit.later(cast, () -> {
+                if (!Kit.alive(c)) { club.remove(); return; }
                 Kit.sound(c, Sound.ITEM_MACE_SMASH_GROUND, 1f, wave ? 0.7f : 1.2f);
                 if (wave) {
                     Location from = c.getLocation();
-                    Kit.shotFrom(c, c.getEyeLocation(), Kit.facing(c), 9.3, 0.5, 18, true, Material.GOLD_BLOCK, null, e -> {
+                    // Onde de choc : trois lames d'or qui filent au ras du sol
+                    var blades = Fx.model(from, yaw(dir), 1, 14, List.of(
+                            new Part(Material.GOLD_BLOCK, 0, 0.7, 0.3, 0.25, 1.4, 0.7, 0.5), new Part(Material.RAW_GOLD_BLOCK, 0.45, 0.45, 0, 0.2, 0.9, 0.5, 0.5),
+                            new Part(Material.RAW_GOLD_BLOCK, -0.45, 0.45, 0, 0.2, 0.9, 0.5, 0.5), new Part(Material.YELLOW_STAINED_GLASS, 0, 0.5, -0.7, 1, 0.9, 1.2)));
+                    Kit.repeat(0, 1, 13, i -> blades.move(from.clone().add(dir.clone().multiply(0.9 * (i + 1)))));
+                    Fx.crack(from, dir, 9.3, Material.ORANGE_STAINED_GLASS, 8);
+                    Kit.shotFrom(c, c.getEyeLocation(), dir, 9.3, 0.5, 18, true, null, null, e -> {
                         hit(c, e, dmg);
-                        Kit.pull(e, from, 3, 8);
+                        Kit.pull(e, from, 3, 4.6); // attirés en 0,65 s
                         Kit.stun(e, 16);
-                    }, null);
+                        Fx.cut(e, Material.GOLD_BLOCK, 2);
+                    }, (hits, at) -> blades.remove());
                     return;
                 }
-                Kit.beam(c.getEyeLocation().subtract(0, 0.8, 0), Kit.facing(c), 4.65, Material.GOLD_BLOCK, 6);
-                var l = Kit.inLine(c, c.getLocation(), Kit.facing(c), 4.65, 0.5);
+                Fx.crack(c.getLocation(), dir, 4.65, Material.ORANGE_STAINED_GLASS, 6);
+                Fx.scatter(c.getLocation().add(dir.clone().multiply(4)), 1, Material.RAW_GOLD_BLOCK, 6);
+                var l = Kit.inLine(c, c.getLocation(), dir, 4.65, 0.5);
                 for (var e : l) { hit(c, e, dmg); Kit.slow(e, 0.80, 10); }
                 if (l.isEmpty()) return;
                 hits = Math.min(2, hits + 1);
@@ -156,6 +191,7 @@ public final class KSante extends BaseChampion {
     class W extends Basic {
         private int age = 0;
         private BukkitTask task;
+        private Fx.Model guard; // ntofos croisés devant lui
         W() {
             super("w_ksante", "Pour Nazumah !", Material.SHIELD, AbilitySlot.W, new double[]{14, 13, 12, 11, 10}, 4.5);
             resourceCost = 45;
@@ -173,27 +209,37 @@ public final class KSante extends BaseChampion {
             charging = true; age = 0;
             deferCooldown(); overrideCost(0);
             Kit.sound(c, Sound.ITEM_SHIELD_BLOCK, 1f, 0.7f);
+            guard = Fx.model(c.getLocation(), c.getLocation().getYaw(), 1, 22, List.of(
+                    new Part(Material.POLISHED_BLACKSTONE, 0.4, 1.1, 0.8, 0.35, 2, 0.14), new Part(Material.POLISHED_BLACKSTONE, -0.4, 1.1, 0.8, 0.35, 2, 0.14),
+                    new Part(Material.GOLD_BLOCK, 0.65, 1.1, 0.8, 0.12, 2.1, 0.2), new Part(Material.GOLD_BLOCK, -0.65, 1.1, 0.8, 0.12, 2.1, 0.2),
+                    new Part(Material.GOLD_BLOCK, 0, 1.5, 0.9, 1.5, 0.2, 0.14), new Part(Material.GOLD_BLOCK, 0, 0.7, 0.9, 1.5, 0.2, 0.14)));
+            guard.ride(c, 1, 22);
             task = Kit.channel(c, 20, 1, true, i -> {
                 age = i + 1;
-                if (i % 5 == 0) Kit.ring(c.getLocation(), 1, Material.GOLD_BLOCK, 6);
+                if (age == 8) Fx.rise(c, Material.GOLD_BLOCK, 8); // charge minimale atteinte
+                if (age == 18) Fx.rise(c, Material.RAW_GOLD_BLOCK, 12); // charge pleine
             }, done -> {
-                if (done) release(c); else { charging = false; clearCostOverride(); }
+                if (done) release(c); else { charging = false; guard.remove(); clearCostOverride(); }
                 triggerCooldown(c, s);
             });
         }
         private void release(Player c) {
             charging = false;
+            if (guard != null) guard.remove();
             clearCostOverride();
             double f = Math.max(0, Math.min(1, (age - 8) / 10.0));
             boolean out = allOut;
             double flat = flat(), pct = pct();
             double cap = Kit.at(getLevel(), 180, 260, 340, 420, 500);
             Vector dir = Kit.facing(c);
-            double speed = Kit.at(getLevel(), 13, 15, 18, 18, 18) * (out ? 1.2 : 1);
+            double speed = out ? 18 : 15;
+            Fx.trail(c, Material.YELLOW_STAINED_GLASS, (int) Math.ceil((2.5 + 2 * f) / speed * 20) + 1);
+            Fx.thrust(c.getLocation().add(0, 1, 0), dir, 2.5 + 2 * f, 1.6, Material.GOLD_BLOCK);
             Kit.dashThrough(c, dir, 2.5 + 2 * f, speed, 0.8, e -> {
                 double d = flat + pct * Kit.maxHp(e);
                 if (Kit.isMonster(e)) d = Math.min(d, cap);
                 hit(c, e, d);
+                Fx.explode(e.getLocation(), 1.2, Material.YELLOW_STAINED_GLASS, Material.RAW_GOLD_BLOCK);
                 if (out) Kit.pure(c, e, d * (0.10 + 0.65 * f));
                 else { Kit.push(e, dir, 2, speed, null); Kit.stun(e, (int) (10 + 25 * f)); }
                 return false;
@@ -215,13 +261,16 @@ public final class KSante extends BaseChampion {
         @Override public double getCurrentCooldown(ChampionStats s) { return super.getCurrentCooldown(s) * (allOut ? 0.5 : 1); }
         @Override public void cast(Player c, ChampionStats s, Player t) {
             double v = shield();
-            double speed = (allOut ? 14 : 5) + s.getFinalMovementSpeed() / 100;
+            double ms = s.getFinalMovementSpeed() / 100;
             Player ally = Kit.aimedAlly(c, 6.15);
             Kit.shield(c, c, v, 40);
+            Fx.shield(c, Material.YELLOW_STAINED_GLASS, 40);
+            Fx.trail(c, Material.GOLD_BLOCK, ally != null ? 8 : 6);
             if (ally != null) {
                 Kit.shield(c, ally, v, 40);
-                Kit.dashTo(c, ally, speed + 6, null);
-            } else Kit.dashForward(c, 2.5, speed, null);
+                Fx.shield(ally, Material.YELLOW_STAINED_GLASS, 40);
+                Kit.dashTo(c, ally, (allOut ? 14 : 11) + ms, null);
+            } else Kit.dashForward(c, 2.5, (allOut ? 12.5 : 5) + ms, null);
             Kit.sound(c, Sound.ENTITY_BREEZE_JUMP, 0.8f, 1f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -242,20 +291,36 @@ public final class KSante extends BaseChampion {
             double dmg = dmg(), slam = dmg + 0.05 * bonusHp();
             int rank = getLevel();
             Kit.root(e, 10);
+            Kit.slow(c, 0.95, 8);
+            // Deux ntofos géants se lèvent puis s'abattent sur la cible
+            double face = yaw(Kit.toward(c.getLocation(), e.getLocation()));
+            for (int side = -1; side <= 1; side += 2) {
+                double a = face + side * 14;
+                var club = Fx.model(c.getLocation().add(0, 0.6, 0), a, 0.85, 13, ntofo());
+                club.pose(a, -95, 0.85, 1);
+                Kit.later(4, () -> club.pose(a, 5, 0.85, 4));
+            }
+            Fx.ringOn(e, 1.1, Material.GOLD_BLOCK, 9);
             Kit.sound(c, Sound.ITEM_MACE_SMASH_GROUND_HEAVY, 1f, 0.6f);
             Kit.later(8, () -> {
                 if (!Kit.alive(c)) return;
                 if (Kit.alive(e) && e.getWorld().equals(c.getWorld()) && Kit.isEnemy(c, e)) {
                     Vector dir = Kit.toward(c.getLocation(), e.getLocation());
                     hit(c, e, dmg);
+                    Fx.explode(e.getLocation(), 1.6, Material.ORANGE_STAINED_GLASS, Material.POLISHED_BLACKSTONE);
+                    Fx.crack(c.getLocation(), dir, 5, Material.GOLD_BLOCK, 12);
                     boolean immune = LolPlugin.getInstance().getCCManager().isCcImmune(e);
                     Location over = immune || !Kit.wallAhead(e.getLocation(), dir, 3.5) ? null : beyondWall(e.getLocation(), dir);
                     if (over != null) { // projeté à travers le mur
                         Kit.blinkTo(e, over);
                         Kit.blinkTo(c, over.clone().subtract(dir.clone().multiply(0.4)));
-                        hit(c, e, slam);
-                        Kit.stun(e, 15);
-                        Kit.burst(over, Material.GOLD_BLOCK, 2);
+                        Kit.stun(e, 15); // 0,26 s en l'air puis 0,5 s
+                        Kit.later(3, () -> {
+                            if (!Kit.alive(c) || !Kit.alive(e)) return;
+                            hit(c, e, slam);
+                            Fx.explode(over, 2.2, Material.YELLOW_STAINED_GLASS, Material.CRACKED_STONE_BRICKS);
+                            Fx.spikes(over, 1.8, 8, Material.GOLD_BLOCK, 14);
+                        });
                     } else {
                         Kit.push(e, dir, 3, 20, blocked -> { if (Kit.alive(e)) Kit.stun(e, 6); });
                         Kit.dash(c, e.getLocation().add(dir.clone().multiply(1.75)), 24, null);

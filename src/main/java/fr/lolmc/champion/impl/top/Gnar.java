@@ -3,10 +3,13 @@ package fr.lolmc.champion.impl.top;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
+import fr.lolmc.champion.kit.Fx.Part;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
 import fr.lolmc.champion.kit.Stacks;
 import fr.lolmc.stats.ChampionStats;
 import fr.lolmc.stats.ResourceSystem;
+import fr.lolmc.util.TargetingUtil;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -109,7 +112,8 @@ public final class Gnar extends BaseChampion {
         holdMega(true);
         getHPSystem().getMaxHP(); // les PV actuels montent avec les PV max
         setLolAttackRange(175);
-        Kit.burst(c.getLocation(), Material.ORANGE_TERRACOTTA, 1.8);
+        Fx.explode(c.getLocation(), 2, Material.ORANGE_STAINED_GLASS, Material.ORANGE_TERRACOTTA);
+        Fx.rise(c, Material.RED_CONCRETE, 8);
         Kit.sound(c, Sound.ENTITY_RAVAGER_ROAR, 1f, 0.9f);
     }
     private void calmDown(Player c) {
@@ -152,13 +156,20 @@ public final class Gnar extends BaseChampion {
     private double hyperSpeed() { int r = getLevelSystem().getAbilityRank(4); return r == 0 ? 0.20 : Kit.at(r, 0.40, 0.60, 0.80); }
     private void hyper(Player c, LivingEntity t) {
         int rank = getLevelSystem().getAbilityRank(2);
-        if (mega || rank <= 0 || !Kit.alive(t) || hyper.add(t) < 3) return;
+        if (mega || rank <= 0 || !Kit.alive(t)) return;
+        int n = hyper.add(t);
+        if (n < 3) {
+            if (n == 2) Fx.itemOn(t, Material.SUGAR, 2.75, 0.7, 30); // le prochain coup déclenche
+            return;
+        }
         hyper.consume(t);
         double dmg = Kit.at(rank, 0, 10, 20, 30, 40) + Kit.at(rank, 0.06, 0.08, 0.10, 0.12, 0.14) * Kit.maxHp(t) + getStats().getFinalAP();
         if (Kit.isMonster(t)) dmg = Math.min(300, dmg);
         Kit.magic(c, t, dmg);
         Kit.speedDecaying(c, hyperSpeed(), 60);
-        Kit.impact(t, Material.LIGHT_BLUE_STAINED_GLASS);
+        Fx.cut(t, Material.LIGHT_BLUE_STAINED_GLASS, 3);
+        Fx.wave(t.getLocation(), 1.2, Material.LIGHT_BLUE_STAINED_GLASS, 8);
+        Fx.trail(c, Material.LIGHT_BLUE_STAINED_GLASS, 20);
     }
 
     // ══ Mini Gnar ═════════════════════════════════════════════════
@@ -182,21 +193,49 @@ public final class Gnar extends BaseChampion {
             double dmg = dmg(s), slow = Kit.at(getLevel(), 0.15, 0.20, 0.25, 0.30, 0.35), refund = 0.40 * getCurrentCooldown(s);
             Set<UUID> hit = new HashSet<>();
             Kit.sound(c, Sound.ENTITY_WITCH_THROW, 1f, 1.3f);
-            Kit.shot(c, 11.25, 0.55, 19, false, Material.BONE, e -> strike(c, e, dmg, slow, hit), (l, at) -> {
+            // Aller : 2500 unités/s qui tombent à 1400 en bout de course
+            java.util.function.DoubleUnaryOperator out = d -> Math.sqrt(Math.max(196, 625 - 429 * d / 11.25));
+            Location eye = c.getEyeLocation();
+            Fx.Model going = boomerang(eye, eye.getDirection(), 11.25, out);
+            TargetingUtil.launchSkillshot(c, eye, eye.getDirection(), 11.25, 0.55, false, out, null, 1f, null, null,
+                    e -> strike(c, e, dmg, slow, hit), (l, at) -> {
+                going.remove();
                 // Retour vers la position de Gnar : moitié des dégâts, à rattraper
                 if (!Kit.alive(c)) return;
                 Vector back = c.getEyeLocation().toVector().subtract(at.toVector());
                 double dist = Math.min(30, back.length());
                 Runnable caught = () -> { reduceCooldown(c, refund); Kit.sound(c, Sound.ENTITY_ITEM_PICKUP, 1f, 1f); };
                 if (dist < 1) { caught.run(); return; }
-                Kit.shotFrom(c, at, back, dist, 0.75, 16, true, Material.BONE, e -> !hit.contains(e.getUniqueId()),
+                // Retour : presque arrêté, puis jusqu'à 2600 unités/s
+                java.util.function.DoubleUnaryOperator in = d -> Math.min(26, Math.sqrt(0.36 + 60 * d));
+                Fx.Model coming = boomerang(at, back, dist, in);
+                TargetingUtil.launchSkillshot(c, at, back, dist, 0.75, true, in, null, 1f, null, e -> !hit.contains(e.getUniqueId()),
                         e -> strike(c, e, dmg * 0.5, slow, hit), (l2, end) -> {
+                    coming.remove();
                     if (Kit.alive(c) && Kit.flatDistance(end, c.getLocation()) <= 2) caught.run();
                 });
             });
         }
+        /** Boomerang en os qui tournoie, à la même vitesse que le projectile. */
+        private Fx.Model boomerang(Location from, Vector dir, double range, java.util.function.DoubleUnaryOperator speed) {
+            Location p = from.clone();
+            Vector d = dir.clone().normalize();
+            Fx.Model m = Fx.model(p, 0, 1, 80, List.of(
+                    new Part(Material.BONE_BLOCK, 0.4, 0, 0, 0.9, 0.14, 0.26), new Part(Material.BONE_BLOCK, 0, 0, 0.4, 0.26, 0.14, 0.9),
+                    new Part(Material.RED_CONCRETE, 0.8, 0, 0, 0.2, 0.17, 0.3), new Part(Material.RED_CONCRETE, 0, 0, 0.8, 0.3, 0.17, 0.2)));
+            double[] done = {0};
+            Kit.repeat(0, 1, 80, i -> {
+                if (!m.alive()) return;
+                double st = Math.min(speed.applyAsDouble(done[0]) / 20, range - done[0]);
+                done[0] += st;
+                m.move(p.add(d.clone().multiply(st)));
+                m.pose(70 * (i + 1), 0, 1, 1);
+            });
+            return m;
+        }
         private void strike(Player c, LivingEntity e, double dmg, double slow, Set<UUID> hit) {
             hit.add(e.getUniqueId());
+            Fx.cut(e, Material.BONE_BLOCK, 1);
             Kit.phys(c, e, dmg);
             Kit.slow(e, slow, 40);
             hyper(c, e);
@@ -235,8 +274,11 @@ public final class Gnar extends BaseChampion {
             Vector go = dir.lengthSquared() < 0.01 ? Kit.facing(c) : Kit.flat(dir);
             Kit.attackSpeed(c, Kit.at(getLevel(), 0.40, 0.45, 0.50, 0.55, 0.60), 120);
             Kit.sound(c, Sound.ENTITY_RABBIT_JUMP, 1f, 0.8f);
+            Fx.trail(c, Material.ORANGE_STAINED_GLASS, 8);
+            Fx.rise(c, Material.YELLOW_STAINED_GLASS, 6);
             Kit.dash(c, to, 12, () -> {
                 if (!Kit.alive(c)) return;
+                Fx.wave(c.getLocation(), 1.5, Material.ORANGE_STAINED_GLASS, 8);
                 LivingEntity on = null; double best = 9;
                 for (var e : Kit.enemies(c, c.getLocation(), 1.5)) {
                     double d = Kit.flatDistance(e.getLocation(), c.getLocation());
@@ -245,6 +287,7 @@ public final class Gnar extends BaseChampion {
                 if (on != null) { Kit.phys(c, on, dmg); Kit.slow(on, 0.80, 10); hyper(c, on); }
                 else if (Kit.allies(c, c.getLocation(), 1.5, false).isEmpty()) return;
                 Kit.sound(c, Sound.ENTITY_SLIME_JUMP, 1f, 1.2f);
+                Fx.trail(c, Material.ORANGE_STAINED_GLASS, 9);
                 Kit.dash(c, c.getLocation().add(go.clone().multiply(5)), 12, null); // rebond
             });
         }
@@ -269,6 +312,22 @@ public final class Gnar extends BaseChampion {
 
     class MegaAA extends BasicAttackAbility {
         MegaAA() { super("gnar", Material.BONE_BLOCK, 3.05, DamageType.PHYSICAL); }
+    }
+
+    /** Rocher grossièrement arrondi. */
+    private static final List<Part> ROCK = List.of(
+            new Part(Material.COBBLESTONE, 0, 0, 0, 1.3, 1.3, 1.3), new Part(Material.STONE, 0, 0, 0, 1.6, 0.9, 0.9),
+            new Part(Material.ANDESITE, 0, 0, 0, 0.9, 1.6, 0.9), new Part(Material.STONE, 0, 0, 0, 0.9, 0.9, 1.6),
+            new Part(Material.COBBLESTONE, 0, 0, 0, 1.25, 1.25, 1.25, 0.78));
+    /** Bras géant de Gnar, tendu vers l'avant sur {@code len} blocs. */
+    private static List<Part> arm(double len) {
+        double w = 0.9;
+        return List.of(new Part(Material.ORANGE_TERRACOTTA, 0, 0.9, len * 0.4, w, w, len * 0.6),
+                new Part(Material.WHITE_TERRACOTTA, 0, 0.9, len * 0.45, w + 0.1, w + 0.1, 0.35),
+                new Part(Material.BROWN_TERRACOTTA, 0, 0.9, len - 0.95, 1.6, 1.3, 1.2),
+                new Part(Material.BONE_BLOCK, -0.5, 0.8, len - 0.15, 0.25, 0.3, 0.6),
+                new Part(Material.BONE_BLOCK, 0, 0.8, len - 0.15, 0.25, 0.3, 0.6),
+                new Part(Material.BONE_BLOCK, 0.5, 0.8, len - 0.15, 0.25, 0.3, 0.6));
     }
 
     /** Sort de Méga Gnar qui partage la recharge de sa version Mini. */
@@ -298,23 +357,39 @@ public final class Gnar extends BaseChampion {
             transform(c);
             double dmg = dmg(s), slow = Kit.at(getLevel(), 0.30, 0.35, 0.40, 0.45, 0.50), refund = 0.70 * getCurrentCooldown(s);
             Kit.slow(c, 0.95, 10);
+            // Il lève le rocher au-dessus de sa tête, puis le lance
+            Fx.Model lifted = Fx.model(c.getLocation().add(0, 3, 0), c.getLocation().getYaw(), 0.4, 10, ROCK);
+            lifted.pose(c.getLocation().getYaw(), 0, 0.4, 0);
+            Kit.repeat(0, 1, 9, i -> { if (Kit.alive(c)) { lifted.move(c.getLocation().add(0, 3, 0)); if (i == 1) lifted.pose(c.getLocation().getYaw(), 0, 1, 6); } });
             Kit.later(10, () -> {
                 if (!Kit.alive(c)) return;
                 Kit.sound(c, Sound.ENTITY_IRON_GOLEM_ATTACK, 1f, 0.7f);
-                Kit.shot(c, 11.5, 0.9, 21, false, Material.COBBLESTONE, null, (hits, at) -> {
+                Location eye = c.getEyeLocation();
+                Fx.Model rock = roll(eye, eye.getDirection());
+                Kit.shotFrom(c, eye, eye.getDirection(), 11.5, 0.9, 21, false, null, null, null, (hits, at) -> {
+                    rock.remove();
                     if (!hits.isEmpty()) {
-                        Kit.burst(at, Material.COBBLESTONE, 2.5);
+                        Fx.explode(at.clone().subtract(0, 1, 0), 2.5, Material.LIGHT_GRAY_STAINED_GLASS, Material.COBBLESTONE);
                         for (var e : Kit.enemies(c, at, 2.5)) { Kit.phys(c, e, dmg); Kit.slow(e, slow, 40); }
                     }
                     boulder(c, at, refund);
                 });
             });
         }
+        /** Rocher qui roule en l'air à 2100 unités/s. */
+        private Fx.Model roll(Location from, Vector dir) {
+            Location p = from.clone();
+            Vector step = dir.clone().normalize().multiply(1.05);
+            float yaw = from.clone().setDirection(dir).getYaw();
+            Fx.Model m = Fx.model(p, yaw, 1, 14, ROCK);
+            Kit.repeat(0, 1, 12, i -> { m.move(p.add(step)); m.pose(yaw, 40 * (i + 1), 1, 1); });
+            return m;
+        }
         /** Le rocher reste 6 s au sol ; le ramasser rend 70 % de la recharge. */
         private void boulder(Player c, Location at, double refund) {
             Location g = at.clone();
             for (int i = 0; i < 6 && !g.clone().subtract(0, 0.6, 0).getBlock().getType().isSolid(); i++) g.subtract(0, 0.5, 0);
-            var rock = Kit.display(g, Material.COBBLESTONE, 0.8f, 0.8f);
+            var rock = Fx.model(g.clone().add(0, 0.5, 0), at.getYaw(), 0.7, 125, ROCK);
             BukkitTask[] task = new BukkitTask[1];
             task[0] = Kit.repeat(6, 2, 57, i -> {
                 if (Kit.alive(c) && mega && Kit.flatDistance(c.getLocation(), g) <= 1.3) {
@@ -341,11 +416,18 @@ public final class Gnar extends BaseChampion {
             double dmg = dmg(s);
             Location from = c.getLocation();
             Vector dir = Kit.facing(c);
-            Kit.slow(c, 0.95, 12);
-            Kit.beam(from.clone().add(0, 0.2, 0), dir, 5.5, Material.RED_STAINED_GLASS, 12);
+            Kit.slow(c, 0.95, 17); // 0,6 s d'incantation puis 0,25 s de récupération
+            lane(from, dir, 5.5, 2, Material.RED_STAINED_GLASS, 12);
+            // Le bras se dresse, puis s'abat sur la ligne
+            float yaw = from.clone().setDirection(dir).getYaw();
+            Fx.Model arm = Fx.model(from, yaw, 1, 18, arm(5.5));
+            arm.pose(yaw, -60, 0.6, 0);
+            Kit.later(2, () -> arm.pose(yaw, -95, 1, 6));
+            Kit.later(9, () -> arm.pose(yaw, 0, 1, 3));
             Kit.later(12, () -> {
-                if (!Kit.alive(c)) return;
-                Kit.beam(from.clone().add(0, 0.6, 0), dir, 5.5, Material.ORANGE_TERRACOTTA, 6);
+                if (!Kit.alive(c)) { arm.remove(); return; }
+                Fx.crack(from, dir, 5.5, Material.ORANGE_TERRACOTTA, 14);
+                Fx.wave(from.clone().add(dir.clone().multiply(4.5)), 1.4, Material.ORANGE_STAINED_GLASS, 8);
                 for (var e : Kit.inLine(c, from, dir, 5.5, 1)) { Kit.phys(c, e, dmg); Kit.stun(e, 25); }
                 Kit.sound(c, Sound.ITEM_MACE_SMASH_GROUND, 1f, 0.8f);
             });
@@ -366,12 +448,15 @@ public final class Gnar extends BaseChampion {
             transform(c);
             double dmg = dmg(s);
             Set<UUID> hit = new HashSet<>();
+            Fx.trail(c, Material.ORANGE_TERRACOTTA, 10);
             Kit.dash(c, to, 14, () -> {
                 if (!Kit.alive(c)) return;
                 Location at = c.getLocation();
+                Vector out = Kit.facing(c);
+                for (int i = 0; i < 4; i++) Fx.crack(at, out.clone().rotateAroundY(Math.PI / 4 + i * Math.PI / 2), 3.4, Material.BROWN_TERRACOTTA, 12);
                 Kit.sound(c, Sound.ITEM_MACE_SMASH_GROUND_HEAVY, 1f, 0.7f);
                 crush(c, Kit.enemies(c, at, 2), dmg, hit);
-                Kit.blast(c, at, 3.75, 5, Material.ORANGE_TERRACOTTA, l -> crush(c, l, dmg, hit));
+                Kit.blast(c, at, 3.75, 5, Material.ORANGE_STAINED_GLASS, l -> crush(c, l, dmg, hit));
             });
         }
         private void crush(Player c, List<LivingEntity> l, double dmg, Set<UUID> hit) {
@@ -394,10 +479,27 @@ public final class Gnar extends BaseChampion {
             double dmg = dmg(s);
             int cc = (int) Kit.at(getLevel(), 25, 30, 35);
             Kit.sound(c, Sound.ENTITY_RAVAGER_ROAR, 1.5f, 0.6f);
+            Kit.slow(c, 0.95, 9); // 0,25 s d'incantation puis 0,175 s de récupération
+            Kit.ring(c.getLocation(), 4.75, Material.ORANGE_STAINED_GLASS, 6);
+            // Deux bras géants s'arment en arrière, puis ramassent tout vers la direction visée
+            float back = c.getLocation().getYaw();
+            Fx.Model left = Fx.model(c.getLocation(), back, 0.5, 20, arm(4.75)), right = Fx.model(c.getLocation(), back, 0.5, 20, arm(4.75));
+            left.pose(back - 100, 0, 0.5, 0); right.pose(back + 100, 0, 0.5, 0);
+            Kit.later(1, () -> { left.pose(back - 165, 0, 1, 4); right.pose(back + 165, 0, 1, 4); });
             Kit.later(5, () -> {
-                if (!Kit.alive(c)) return;
+                if (!Kit.alive(c)) { left.remove(); right.remove(); return; }
                 Vector dir = Kit.facing(c); // direction visée
-                Kit.burst(c.getLocation(), Material.ORANGE_TERRACOTTA, 4.75);
+                Location at = c.getLocation();
+                float yaw = at.clone().setDirection(dir).getYaw();
+                left.move(at); right.move(at);
+                double[] sweep = {120, 70, 25, 12};
+                for (int i = 0; i < 4; i++) {
+                    double a = sweep[i];
+                    if (i == 0) { left.pose(yaw - a, 0, 1, 2); right.pose(yaw + a, 0, 1, 2); }
+                    else Kit.later(2 * i, () -> { left.pose(yaw - a, 0, 1, 2); right.pose(yaw + a, 0, 1, 2); });
+                }
+                Fx.wave(at, 4.75, Material.ORANGE_STAINED_GLASS, 10);
+                Fx.scatter(at, 4.75, Material.ORANGE_TERRACOTTA, 14);
                 for (var e : Kit.enemies(c, c.getLocation(), 4.75)) {
                     Kit.phys(c, e, dmg);
                     if (!Kit.alive(e)) continue;
@@ -406,7 +508,7 @@ public final class Gnar extends BaseChampion {
                         if (!wall) { Kit.slow(e, 0.45, cc); return; }
                         Kit.phys(c, e, dmg * 0.5); // contre un mur : +50 % et étourdissement
                         Kit.stun(e, cc);
-                        Kit.impact(e, Material.STONE);
+                        Fx.explode(e.getLocation(), 1.4, Material.LIGHT_GRAY_STAINED_GLASS, Material.STONE);
                     });
                 }
             });
@@ -415,5 +517,10 @@ public final class Gnar extends BaseChampion {
             return String.format("Projette les ennemis autour dans la direction visée : %.0f dégâts physiques et ralentissement. Contre un mur : +50%% de dégâts et étourdissement %.2f s.",
                     dmg(s), Kit.at(getLevel(), 1.25, 1.5, 1.75));
         }
+    }
+
+    /** Bande au sol : montre la ligne touchée jusqu'à l'impact. */
+    private static void lane(Location from, Vector dir, double length, double width, Material m, int ticks) {
+        Fx.model(from, from.clone().setDirection(dir).getYaw(), 1, ticks, List.of(new Part(m, 0, 0.06, length / 2, width, 0.04, length)));
     }
 }

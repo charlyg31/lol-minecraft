@@ -3,6 +3,7 @@ package fr.lolmc.champion.impl.jungle;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
 import fr.lolmc.champion.kit.Summon;
 import fr.lolmc.stats.ChampionStats;
@@ -36,6 +37,30 @@ public final class Fiddlesticks extends BaseChampion {
     private long lastCombat = 0, fearReadyUntil = 0, nextEffigy = 0;
     private boolean disguised = false;
     private final Map<UUID, Long> feared = new HashMap<>(); // cible → fin de l'immunité à une nouvelle peur
+
+    /** Corbeau : corps, tête, bec et ailes (ouvertes ou repliées selon l'inclinaison). */
+    private static final List<Fx.Part> CROW = List.of(
+            new Fx.Part(Material.BLACK_CONCRETE, 0, 0, 0, 0.26, 0.24, 0.6), new Fx.Part(Material.BLACK_CONCRETE, 0, 0.12, 0.36, 0.2, 0.2, 0.2),
+            new Fx.Part(Material.ORANGE_CONCRETE, 0, 0.1, 0.52, 0.08, 0.07, 0.18), new Fx.Part(Material.GRAY_CONCRETE, 0, 0.1, -0.02, 1.3, 0.05, 0.32));
+    /** Grande faux : manche et lame courbe. */
+    private static final List<Fx.Part> SCYTHE = List.of(
+            new Fx.Part(Material.STRIPPED_DARK_OAK_WOOD, 0, 0.5, 0.9, 0.12, 0.12, 2.0), new Fx.Part(Material.IRON_BLOCK, 0.3, 0.5, 1.9, 0.7, 0.08, 0.35),
+            new Fx.Part(Material.IRON_BLOCK, 0.85, 0.5, 1.75, 0.6, 0.07, 0.28), new Fx.Part(Material.RED_CONCRETE, 1.25, 0.5, 1.55, 0.35, 0.06, 0.2));
+
+    /** Nuée de corbeaux qui tournoie autour de lui jusqu'à {@code radius} blocs. */
+    private static List<Fx.Model> crows(Player c, int n, double radius, int ticks) {
+        List<Fx.Model> flock = new ArrayList<>();
+        for (int k = 0; k < n; k++) flock.add(Fx.model(c.getLocation().add(0, 1, 0), 0, 1, ticks + 2, CROW));
+        Kit.repeat(0, 1, ticks, i -> {
+            if (!Kit.alive(c)) { for (var m : flock) m.remove(); return; }
+            for (int k = 0; k < flock.size(); k++) {
+                double r = radius * (0.35 + 0.6 * ((k * 0.618) % 1)) * Math.min(1, (i + 2) / 8.0), a = 2 * Math.PI * k / n + i * (k % 3 == 0 ? 0.16 : 0.21);
+                flock.get(k).move(c.getLocation().add(Math.cos(a) * r, 0.8 + 1.6 * ((k * 0.37) % 1) + 0.35 * Math.sin(i * 0.3 + k), Math.sin(a) * r));
+                if (i % 3 == k % 3) flock.get(k).pose(Math.toDegrees(a), (i / 3 + k) % 2 == 0 ? 18 : -18, 1, 3);
+            }
+        });
+        return flock;
+    }
 
     public Fiddlesticks() {
         super("fiddlesticks", "Fiddlesticks", ChampionRole.JUNGLE,
@@ -101,6 +126,7 @@ public final class Fiddlesticks extends BaseChampion {
         feared.values().removeIf(u -> u < System.currentTimeMillis());
         feared.put(t.getUniqueId(), System.currentTimeMillis() + (long) (getAbility(1).getCurrentCooldown(getStats()) * 1000));
         Kit.fear(t, c.getLocation(), fearTicks(c));
+        Fx.itemOn(t, Material.CARVED_PUMPKIN, 2.6, 0.7, fearTicks(c));
     }
 
     class AA extends BasicAttackAbility {
@@ -119,20 +145,30 @@ public final class Fiddlesticks extends BaseChampion {
             LivingEntity e = Kit.aimed(c, 6.4);
             if (e == null) { cancelCast(); Kit.msg(c, "Aucune cible visée", NamedTextColor.GRAY); return; }
             double pct = pct(s), min = Kit.at(getLevel(), MIN);
-            Kit.later(7, () -> {
-                if (!Kit.alive(c) || !Kit.alive(e)) return;
-                Kit.homing(c, e, 22, Material.CARVED_PUMPKIN, () -> {
-                    int mult = recentlyFeared(e) ? 2 : 1; // déjà effrayée : dégâts doublés, pas de nouvelle peur
-                    double dmg = Math.max(min, pct * Kit.hp(e)) * mult;
-                    if (Kit.isMonster(e)) dmg = Math.min(400, dmg);
-                    scare(c, e);
-                    Kit.magic(c, e, dmg);
-                });
-                Kit.sound(c, Sound.ENTITY_WITCH_CELEBRATE, 1f, 0.5f);
+            Kit.slow(c, 0.95, 7);
+            Kit.sound(c, Sound.ENTITY_WITCH_CELEBRATE, 1f, 0.5f);
+            // Effet au bout de 0,35 s, quelle que soit la distance ; le corbeau arrive à cet instant
+            Location from = c.getEyeLocation();
+            Fx.Model crow = Fx.model(from, from.getYaw(), 1.3, 12, CROW);
+            Kit.repeat(0, 1, 8, i -> {
+                if (!Kit.alive(e) || !e.getWorld().equals(from.getWorld())) { crow.remove(); return; }
+                var v = e.getLocation().add(0, 1.2, 0).toVector().subtract(from.toVector());
+                crow.move(from.clone().add(v.clone().multiply(i / 7.0)));
+                if (i % 2 == 0) crow.pose(Math.toDegrees(Math.atan2(-v.getX(), v.getZ())), i % 4 == 0 ? 20 : -20, 1.3, 2);
+                if (i < 7) return;
+                crow.remove();
+                if (!c.isOnline() || !Kit.hasChampion(c) || !Kit.isEnemy(c, e)) return;
+                int mult = recentlyFeared(e) ? 2 : 1; // déjà effrayée : dégâts doublés, pas de nouvelle peur
+                double dmg = Math.max(min, pct * Kit.hp(e)) * mult;
+                if (Kit.isMonster(e)) dmg = Math.min(400, dmg);
+                scare(c, e);
+                Kit.magic(c, e, dmg);
+                Fx.scatter(e.getLocation().add(0, 1, 0), 1.2, Material.BLACK_CONCRETE, 8);
+                e.getWorld().playSound(e.getLocation(), Sound.ENTITY_PARROT_IMITATE_WITCH, 1f, 0.5f);
             });
         }
         @Override public String getDynamicDescription(ChampionStats s) {
-            return String.format("Effraie la cible %.1f s et inflige %.1f%% de ses PV actuels (au moins %.0f) en dégâts magiques, doublés si elle a déjà eu peur. "
+            return String.format("Après 0,35 s, effraie la cible %.1f s et inflige %.1f%% de ses PV actuels (au moins %.0f) en dégâts magiques, doublés si elle a déjà eu peur. "
                     + "Passif : caché ou déguisé hors combat, ton prochain sort effraie.",
                     Kit.at(getLevel(), 1.2, 1.4, 1.6, 1.8, 2.0), pct(s) * 100, Kit.at(getLevel(), MIN));
         }
@@ -153,23 +189,27 @@ public final class Fiddlesticks extends BaseChampion {
             double healPct = Kit.at(getLevel(), 0.25, 0.325, 0.40, 0.475, 0.55);
             if (fearReady()) for (var e : linked) scare(c, e);
             BukkitTask[] task = new BukkitTask[1];
-            task[0] = Kit.channel(c, 40, 5, true, i -> {
+            Kit.ring(c.getLocation(), 6.5, Material.RED_STAINED_GLASS, 14);
+            // 8 coups, de 0,25 s à 2 s ; le dernier ajoute les PV manquants
+            task[0] = Kit.channel(c, 41, 5, true, i -> {
                 linked.removeIf(e -> !Kit.isEnemy(c, e) || !e.getWorld().equals(c.getWorld())
                         || e.getLocation().distance(c.getLocation()) > 7.75);
                 if (linked.isEmpty()) { task[0].cancel(); refund(c); return; } // plus personne à moissonner
+                for (var e : linked) if (i < 8) Fx.link(c, e, Material.RED_STAINED_GLASS, 0.18, 7);
+                if (i == 0) return;
                 double heal = 0;
                 for (var e : new ArrayList<>(linked)) {
                     double d = dmg;
-                    if (i == 7) {
+                    if (i == 8) {
+                        Fx.cut(e, Material.RED_CONCRETE, 2);
                         d += missing * Kit.missingHp(e);
                         if (Kit.isMonster(e)) d = Math.min(400, d);
                     }
                     heal += d * (Kit.isMonster(e) ? 0.45 : Kit.isMinion(e) ? 0.15 : healPct);
-                    Kit.beam(c.getLocation().add(0, 1, 0), e.getLocation().toVector().subtract(c.getLocation().toVector()),
-                            e.getLocation().distance(c.getLocation()), Material.RED_STAINED_GLASS, 4);
                     Kit.magic(c, e, d);
                 }
                 Kit.heal(c, c, heal);
+                if (i % 2 == 0) Fx.rise(c, Material.RED_STAINED_GLASS, 5);
                 Kit.sound(c, Sound.ENTITY_WITCH_DRINK, 0.8f, 0.6f);
             }, done -> { if (done) refund(c); });
         }
@@ -193,7 +233,15 @@ public final class Fiddlesticks extends BaseChampion {
             double dmg = dmg(s), slow = Kit.at(getLevel(), 0.30, 0.35, 0.40, 0.45, 0.50);
             boolean fear = fearReady();
             Location at = Kit.ground(c, 8.5);
+            Kit.slow(c, 0.95, 8);
+            Fx.disc(at, 1.1, Material.RED_STAINED_GLASS, 8); // centre : zone de silence
+            double yaw = c.getLocation().getYaw();
+            Fx.Model scythe = Fx.model(at.clone().add(0, 0.6, 0), yaw - 110, 1, 16, SCYTHE);
+            Kit.later(3, () -> scythe.pose(yaw - 20, 0, 1, 3));
+            Kit.later(6, () -> scythe.pose(yaw + 70, 0, 1, 3));
+            Kit.later(10, () -> scythe.pose(yaw + 130, 0, 0.05, 4));
             Kit.blast(c, at, 2, 8, Material.BLACK_STAINED_GLASS, hit -> {
+                Fx.slash(at.clone().add(0, 0.8, 0), Kit.facing(c), 2, 300, Material.RED_STAINED_GLASS);
                 for (var e : hit) {
                     if (fear) scare(c, e);
                     Kit.magic(c, e, dmg);
@@ -221,10 +269,17 @@ public final class Fiddlesticks extends BaseChampion {
             Location dest = Kit.ground(c, 8);
             double dmg = tick(s);
             boolean fear = fearReady();
-            Kit.channel(c, 30, 10, true, i -> Kit.ring(c.getLocation(), 1.5, Material.BLACK_CONCRETE, 12), done -> {
+            var gathering = crows(c, 6, 1.8, 30);
+            Kit.channel(c, 30, 10, true, i -> {
+                Kit.ring(c.getLocation(), 1.5, Material.BLACK_CONCRETE, 12);
+                Kit.sound(c, Sound.ENTITY_PARROT_FLY, 1.5f, 0.5f);
+            }, done -> {
+                for (var m : gathering) m.remove();
                 if (!done) return;
                 Kit.blinkTo(c, dest);
                 Kit.sound(c, Sound.ENTITY_PHANTOM_SWOOP, 1f, 0.5f);
+                Fx.explode(c.getLocation(), 6, Material.BLACK_STAINED_GLASS, Material.BLACK_CONCRETE);
+                crows(c, 14, 6, 100);
                 Set<UUID> met = new HashSet<>();
                 Kit.aura(c, 6, 100, 5, Material.BLACK_CONCRETE, hit -> {
                     for (var e : hit) {

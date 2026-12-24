@@ -1,5 +1,11 @@
 package fr.lolmc.champion.impl.mid;
 
+import fr.lolmc.champion.kit.Stealth;
+import org.bukkit.scheduler.BukkitRunnable;
+import org.bukkit.entity.Display;
+import fr.lolmc.util.TargetingUtil;
+import fr.lolmc.LolPlugin;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
@@ -12,7 +18,6 @@ import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
-import org.bukkit.entity.BlockDisplay;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.util.Vector;
@@ -41,14 +46,33 @@ public final class Syndra extends BaseChampion {
 
     private final List<Sphere> spheres = new ArrayList<>();
 
+    private static final List<Fx.Part> ORB = List.of(
+            new Fx.Part(Material.CRYING_OBSIDIAN, 0, 0, 0, 0.6, 0.6, 0.6), new Fx.Part(Material.OBSIDIAN, 0, 0, 0, 0.58, 0.6, 0.6, 0.78),
+            new Fx.Part(Material.PURPLE_STAINED_GLASS, 0, 0, 0, 0.88, 0.88, 0.88, 0.39));
+
+    /** Modèle à tête chercheuse, à {@code speed} blocs/s ; s'arrête si la cible ou le lanceur disparaît. */
+    private static void chase(Player c, LivingEntity t, Fx.Model m, Location from, double scale, double speed, Runnable onArrive) {
+        new BukkitRunnable() { Location pos = from.clone(); int n = 0; @Override public void run() {
+            if (!Kit.alive(t) || !c.isOnline() || !pos.getWorld().equals(t.getWorld()) || n++ > 100) { m.remove(); cancel(); return; }
+            Vector to = t.getLocation().add(0, 1, 0).toVector().subtract(pos.toVector());
+            double d = to.length(), st = Math.min(d, speed / 20);
+            Location next = d < 1e-3 ? pos.clone() : pos.clone().add(to.clone().multiply(st / d));
+            if (Yasuo.blocksProjectile(c, pos, next)) { m.remove(); cancel(); return; }
+            pos = next;
+            m.move(pos);
+            if (d > 1e-3) { Location look = pos.clone().setDirection(to); m.pose(look.getYaw(), look.getPitch(), scale, 1); }
+            if (d <= speed / 20) { m.remove(); cancel(); onArrive.run(); }
+        }}.runTaskTimer(LolPlugin.getInstance(), 0L, 1L);
+    }
+
     /** Sphère noire au sol pendant 6 s. */
     private final class Sphere {
         Location at;
-        final BlockDisplay display;
+        final Fx.Model model;
         private BukkitTask expiry;
         Sphere(Location at) {
             this.at = at.clone();
-            display = Kit.display(at.clone().add(0, 0.4, 0), Material.CRYING_OBSIDIAN, 0.8f, 0.8f);
+            model = Fx.model(at.clone().add(0, 0.8, 0), 0, 1, 1200, ORB);
             refresh();
             spheres.add(this);
         }
@@ -57,11 +81,9 @@ public final class Syndra extends BaseChampion {
             expiry = Kit.later(120, this::remove);
         }
         void hold() { spheres.remove(this); if (expiry != null) expiry.cancel(); }
-        void moveTo(Location l) { at = l.clone(); display.teleport(flatLook(l.clone().add(0, 0.4, 0))); }
-        void remove() { hold(); display.remove(); }
+        void moveTo(Location l) { at = l.clone(); model.move(l.clone().add(0, 0.8, 0)); }
+        void remove() { hold(); model.remove(); }
     }
-
-    private static Location flatLook(Location l) { l.setYaw(0); l.setPitch(0); return l; }
 
     public Syndra() {
         super("syndra", "Syndra", ChampionRole.MID,
@@ -99,6 +121,7 @@ public final class Syndra extends BaseChampion {
         strikes.consume(target);
         nextSplinter.put(target.getUniqueId(), now + 8000);
         addSplinters((int) Kit.byStep(self, new int[]{11, 16}, 1, 2, 3));
+        if (!Stealth.is(self)) Fx.rise(self, Material.PURPLE_STAINED_GLASS, 5);
         Kit.msg(self, "🔮 Éclats de courroux : " + splinters + "/120", NamedTextColor.LIGHT_PURPLE);
     }
 
@@ -131,6 +154,9 @@ public final class Syndra extends BaseChampion {
             Location at = Kit.ground(c, 8);
             Kit.blast(c, at, 2.1, 12, Material.PURPLE_STAINED_GLASS, l -> {
                 for (var e : l) Kit.magic(c, e, dmg);
+                Fx.sphere(at.clone().add(0, 0.8, 0), 0.9, Material.MAGENTA_STAINED_GLASS, 10);
+                Fx.crack(at.clone().subtract(1.6, 0, 0), new Vector(1, 0, 0), 3.2, Material.OBSIDIAN, 20);
+                Fx.crack(at.clone().subtract(0, 0, 1.6), new Vector(0, 0, 1), 3.2, Material.OBSIDIAN, 20);
                 new Sphere(at);
                 at.getWorld().playSound(at, Sound.ENTITY_ENDERMAN_TELEPORT, 0.7f, 0.6f);
             });
@@ -145,6 +171,7 @@ public final class Syndra extends BaseChampion {
         private Sphere heldSphere;
         private LivingEntity heldUnit;
         private BukkitTask holding;
+        private List<Display> grip = new ArrayList<>(); // anneau autour de l'unité tenue
         W() {
             super("w_syndra", "Force de la volonté", Material.ENDER_EYE, AbilitySlot.W,
                     new double[]{13, 12, 11, 10, 9}, 9.25, 2.25, DamageType.MAGICAL);
@@ -168,7 +195,14 @@ public final class Syndra extends BaseChampion {
                 return;
             }
             if (heldSphere != null) heldSphere.hold();
-            else Kit.stun(heldUnit, 110);
+            else {
+                Kit.stun(heldUnit, 110);
+                grip = Fx.ringOn(heldUnit, 0.9, Material.PURPLE_STAINED_GLASS, 102);
+            }
+            Location grabbed = heldSphere != null ? heldSphere.at.clone() : heldUnit.getLocation();
+            Vector tie = grabbed.toVector().subtract(c.getLocation().toVector()); // trait de la prise
+            Fx.beam(c.getLocation().add(0, 1, 0), tie, tie.length(), 0.3, Material.MAGENTA_STAINED_GLASS, null, 7);
+            Fx.rise(c, Material.PURPLE_STAINED_GLASS, 8);
             holding = Kit.repeat(0, 1, 102, i -> { if (Kit.alive(c)) carry(c.getLocation().add(0, 2.3, 0)); });
             deferCooldown();
             overrideCost(0);
@@ -185,6 +219,7 @@ public final class Syndra extends BaseChampion {
             else if (Kit.alive(heldUnit)) heldUnit.teleport(l);
         }
         private void land(Location at) {
+            Fx.clear(grip);
             if (heldSphere != null) { heldSphere.moveTo(at); heldSphere.refresh(); spheres.add(heldSphere); }
             else if (Kit.alive(heldUnit)) { heldUnit.teleport(at); Kit.cleanse(heldUnit); }
             heldSphere = null; heldUnit = null;
@@ -197,10 +232,11 @@ public final class Syndra extends BaseChampion {
             Vector step = to.toVector().subtract(from.toVector()).multiply(1.0 / flight);
             Kit.repeat(0, 1, flight - 1, i -> carry(from.clone().add(step.clone().multiply(i + 1))));
             Kit.ring(to, 2.25, Material.PURPLE_STAINED_GLASS, flight);
+            Fx.disc(to, 2.25, Material.PURPLE_STAINED_GLASS, flight);
             Kit.later(flight, () -> {
                 land(to);
                 if (!c.isOnline() || !Kit.hasChampion(c)) return;
-                Kit.burst(to, Material.PURPLE_STAINED_GLASS, 2.25);
+                Fx.explode(to, 2.25, Material.PURPLE_STAINED_GLASS, Material.CRYING_OBSIDIAN);
                 Kit.reveal(c, to, 2.25, 20);
                 for (var e : Kit.enemies(c, to, 2.25)) {
                     Kit.magic(c, e, dmg);
@@ -230,36 +266,44 @@ public final class Syndra extends BaseChampion {
                 if (!Kit.alive(c)) return;
                 Location from = c.getLocation();
                 Vector look = Kit.facing(c);
-                Set<UUID> hurt = new HashSet<>(); // dégâts une seule fois, par la vague ou par une sphère
-                for (int a = -20; a <= 20; a += 20)
-                    Kit.beam(from.clone().add(0, 1, 0), look.clone().rotateAroundY(Math.toRadians(a)), 7, Material.PURPLE_STAINED_GLASS, 6);
-                for (Sphere sp : new ArrayList<>(spheres)) {
-                    if (!sp.at.getWorld().equals(from.getWorld())) continue;
-                    double d = Kit.flatDistance(from, sp.at);
-                    if (d > 7.5 || d > 1.5 && Kit.toward(from, sp.at).dot(look) < minDot) continue;
-                    Vector dir = d < 0.3 ? look : Kit.toward(from, sp.at);
-                    launch(c, sp, dir, Math.min(9.5, 12 - d), dmg, hurt);
-                }
-                for (var e : Kit.enemies(c, from, 7)) {
-                    double d = Kit.flatDistance(from, e.getLocation());
-                    if (d > 1 && Kit.toward(from, e.getLocation()).dot(look) < minDot) continue;
-                    if (hurt.add(e.getUniqueId())) Kit.magic(c, e, dmg);
-                    if (slows) Kit.slow(e, 0.70, 25);
-                    Kit.knockback(e, from, 8 - 4 * Math.min(1, d / 7), 20);
-                }
+                Set<UUID> hurt = new HashSet<>(), waved = new HashSet<>(); // dégâts une seule fois, par la vague ou par une sphère
+                Set<Sphere> pushed = new HashSet<>();
+                Kit.repeat(0, 1, 6, i -> { // la vague avance à 25 blocs/s et frappe à son passage
+                    if (!c.isOnline() || !Kit.hasChampion(c)) return;
+                    double front = Math.min(7, 1.25 * (i + 1));
+                    if (i % 2 == 0) Fx.slash(from.clone().add(0, 0.9, 0), look, Math.min(7, front + 1), splinters >= 80 ? 84 : 56,
+                            i == 2 ? Material.MAGENTA_STAINED_GLASS : Material.PURPLE_STAINED_GLASS);
+                    for (Sphere sp : new ArrayList<>(spheres)) {
+                        if (!sp.at.getWorld().equals(from.getWorld())) continue;
+                        double d = Kit.flatDistance(from, sp.at);
+                        if (d > front + 0.5 || d > 1.5 && Kit.toward(from, sp.at).dot(look) < minDot || !pushed.add(sp)) continue;
+                        Vector dir = d < 0.3 ? look : Kit.toward(from, sp.at);
+                        launch(c, sp, dir, Math.min(9.5, 12 - d), dmg, hurt);
+                    }
+                    for (var e : Kit.enemies(c, from, front)) {
+                        double d = Kit.flatDistance(from, e.getLocation());
+                        if (d > 1 && Kit.toward(from, e.getLocation()).dot(look) < minDot || !waved.add(e.getUniqueId())) continue;
+                        if (hurt.add(e.getUniqueId())) Kit.magic(c, e, dmg);
+                        if (slows) Kit.slow(e, 0.70, 25);
+                        Kit.knockback(e, from, 8 - 4 * Math.min(1, d / 7), 20);
+                    }
+                });
                 Kit.sound(c, Sound.ENTITY_WARDEN_SONIC_BOOM, 0.6f, 1.6f);
             });
         }
         private void launch(Player c, Sphere sp, Vector dir, double dist, double dmg, Set<UUID> hurt) {
             sp.hold();
-            sp.display.setVisibleByDefault(false);
             Location start = sp.at.clone().add(0, 1, 0);
-            Kit.shotFrom(c, start, dir, dist, 1.0, 20, true, Material.CRYING_OBSIDIAN, null, e -> {
+            Fx.thrust(start, dir, 2.5, 0.9, Material.MAGENTA_STAINED_GLASS);
+            TargetingUtil.launchSkillshot(c, start, dir, dist, 1.0, true, done -> {
+                sp.model.move(start.clone().add(dir.clone().multiply(Math.min(dist, done + 1))).subtract(0, 0.2, 0));
+                return 20;
+            }, null, 1f, null, null, e -> {
+                Fx.sphere(e.getLocation().add(0, 1, 0), 0.9, Material.MAGENTA_STAINED_GLASS, 9);
                 if (hurt.add(e.getUniqueId())) Kit.magic(c, e, dmg);
                 Kit.stun(e, 25);
                 Kit.reveal(c, e, 25);
             }, (hit, end) -> {
-                sp.display.setVisibleByDefault(true);
                 sp.moveTo(end.clone().subtract(0, 1, 0));
                 sp.refresh();
                 spheres.add(sp);
@@ -285,11 +329,18 @@ public final class Syndra extends BaseChampion {
             spheres.stream().filter(x -> x.at.getWorld().equals(c.getWorld()) && x.at.distance(c.getLocation()) <= 30)
                     .sorted(Comparator.comparingDouble(x -> x.at.distance(c.getLocation()))).limit(4).toList()
                     .forEach(x -> { from.add(x.at.clone().add(0, 1, 0)); x.remove(); });
-            for (int i = 0; i < 3; i++) from.add(c.getEyeLocation().add(i - 1, 0.6, 0));
+            Vector side = new Vector(-Kit.facing(c).getZ(), 0, Kit.facing(c).getX());
+            for (int i = 0; i < 3; i++) from.add(c.getEyeLocation().add(side.clone().multiply(1.1 * (i - 1))).add(0, i == 1 ? 1.1 : 0.7, 0));
+            List<Fx.Model> orbs = new ArrayList<>(); // toutes en suspension, puis tirées une à une
+            for (Location l : from) orbs.add(Fx.model(l, 0, 1, 140, ORB));
+            Fx.rise(c, Material.PURPLE_STAINED_GLASS, 10);
             Kit.repeat(5, 3, from.size(), i -> {
-                if (!Kit.alive(target)) return;
-                Kit.homingFrom(c, from.get(i), target, 22, Material.CRYING_OBSIDIAN, () -> {
+                if (!Kit.alive(target)) { orbs.get(i).remove(); return; }
+                chase(c, target, orbs.get(i), from.get(i), 1, 22, () -> {
+                    if (!Kit.hasChampion(c)) return;
                     Kit.magic(c, target, dmg);
+                    if (i == from.size() - 1) Fx.explode(target.getLocation(), 2, Material.MAGENTA_STAINED_GLASS, Material.CRYING_OBSIDIAN);
+                    else Kit.impact(target, Material.MAGENTA_STAINED_GLASS);
                     double a = 2 * Math.PI * i / from.size();
                     new Sphere(target.getLocation().add(Math.cos(a) * 1.8, 0, Math.sin(a) * 1.8));
                     if (splinters >= 100 && Kit.alive(target) && Kit.hpRatio(target) < 0.15) // exécution

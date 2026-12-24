@@ -3,6 +3,7 @@ package fr.lolmc.champion.impl.top;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
 import fr.lolmc.stats.ChampionStats;
 import fr.lolmc.stats.ResourceSystem;
@@ -11,11 +12,12 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
-import org.bukkit.entity.BlockDisplay;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
+import org.bukkit.util.Vector;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -39,6 +41,13 @@ public final class Singed extends BaseChampion {
     private Location glue;
     private long glueUntil = 0, potionUntil = 0;
     private double potionValue = 0;
+    private int clouds = 0, bubbles = 0;
+
+    private static final Material TOXIC = Material.LIME_STAINED_GLASS;
+    /** Fiole de colle. */
+    private static final List<Fx.Part> FLASK = List.of(
+            new Fx.Part(Material.HONEY_BLOCK, 0, 0, 0, 0.55, 0.5, 0.55), new Fx.Part(Material.GLASS, 0, 0.05, 0, 0.65, 0.65, 0.65),
+            new Fx.Part(Material.GLASS, 0, 0.5, 0, 0.25, 0.35, 0.25), new Fx.Part(Material.OAK_PLANKS, 0, 0.72, 0, 0.2, 0.15, 0.2));
 
     public Singed() {
         super("singed", "Singed", ChampionRole.TOP,
@@ -80,8 +89,28 @@ public final class Singed extends BaseChampion {
         if (now < potionUntil) { // régénération de la potion, même en combat
             getHPSystem().tickRegenForced(potionValue / 20);
             Kit.resource(self, potionValue / 20);
+            if (++bubbles % 2 == 0 && !fr.lolmc.champion.kit.Stealth.is(self)) Fx.rise(self, TOXIC, 3);
         }
         poisonTick(self);
+    }
+
+    /** Lance un modèle en cloche : il arrive en {@code to} après exactement {@code ticks}, en tournant sur lui-même. */
+    private static void lob(Fx.Model m, Location from, Location to, double height, double scale, int ticks) {
+        Vector v = to.toVector().subtract(from.toVector());
+        double yaw = Math.toDegrees(Math.atan2(-v.getX(), v.getZ()));
+        Kit.repeat(0, 1, ticks, i -> {
+            if (!m.alive()) return;
+            double x = (i + 1) / (double) ticks;
+            m.move(from.clone().add(v.clone().multiply(x)).add(0, 4 * height * x * (1 - x), 0));
+            if (i % 2 == 0) m.pose(yaw, i >= ticks - 2 ? 0 : 30 * i, scale, 2);
+        });
+    }
+    /** Une nappe au sol et deux volutes : le nuage couvre le rayon empoisonné (1,8 bloc). */
+    private static List<Fx.Part> fumes() {
+        var r = java.util.concurrent.ThreadLocalRandom.current();
+        return List.of(new Fx.Part(TOXIC, 0, 0.05, 0, 3.0, 0.08, 3.0),
+                new Fx.Part(Material.GREEN_STAINED_GLASS, r.nextDouble(-1, 1), 0.45, r.nextDouble(-1, 1), 0.9, 0.7, 0.9, 0.3),
+                new Fx.Part(TOXIC, r.nextDouble(-1, 1), 0.7, r.nextDouble(-1, 1), 0.6, 0.6, 0.6, 0.6));
     }
 
     @Override public void onDeath(Player self, Player killer) { trail = false; }
@@ -90,7 +119,12 @@ public final class Singed extends BaseChampion {
     private void cloud(Player c) {
         Location at = c.getLocation();
         lastCloud = at; lastCloudAt = System.currentTimeMillis();
-        BlockDisplay d = Kit.display(at, Material.LIME_STAINED_GLASS, 2.2f, 0.25f);
+        int n = clouds++;
+        double yaw = 37 * n;
+        // Hauteurs décalées : deux nappes voisines ne scintillent pas
+        Fx.Model d = Fx.model(at.clone().add(0, 0.012 * (n % 6), 0), yaw, 0.15, 68, fumes());
+        Kit.later(2, () -> d.pose(yaw, 0, 1, 5));
+        Kit.later(10, () -> d.pose(yaw + 40, 0, 1.05, 45));
         Kit.repeat(0, 5, 14, i -> {
             if (i == 13) { d.remove(); return; }
             if (!c.isOnline() || Kit.champ(c) != this) return;
@@ -126,6 +160,7 @@ public final class Singed extends BaseChampion {
             trail = !trail;
             lastCloud = null;
             Kit.msg(c, trail ? "☠ Piste empoisonnée activée" : "Piste empoisonnée coupée", trail ? NamedTextColor.GREEN : NamedTextColor.GRAY);
+            if (trail) Fx.rise(c, TOXIC, 6);
             Kit.sound(c, Sound.BLOCK_BREWING_STAND_BREW, 1f, trail ? 1f : 0.6f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -145,8 +180,12 @@ public final class Singed extends BaseChampion {
             Location at = Kit.ground(c, 10);
             double slow = slow();
             Kit.ring(at, 2.65, Material.HONEY_BLOCK, 13);
+            Fx.Model flask = Fx.model(c.getEyeLocation(), 0, 1, 14, FLASK);
+            lob(flask, c.getEyeLocation(), at, 1.6, 1, 13);
             Kit.sound(c, Sound.ENTITY_SPLASH_POTION_THROW, 1f, 0.7f);
             Kit.later(13, () -> { // incantation 0,25 s et vol 0,375 s
+                flask.remove();
+                Fx.scatter(at, 2.4, Material.HONEY_BLOCK, 10);
                 if (!c.isOnline() || !Kit.hasChampion(c)) return;
                 glue = at; glueUntil = System.currentTimeMillis() + 3000;
                 Kit.zone(c, at, 2.65, 60, 5, Material.HONEY_BLOCK, l -> l.forEach(e -> Kit.slow(e, slow, 7)));
@@ -174,10 +213,16 @@ public final class Singed extends BaseChampion {
             var over = Kit.toward(e.getLocation(), c.getLocation()); // par-dessus l'épaule
             Kit.magic(c, e, flat(s) + part);
             Kit.sound(c, Sound.ENTITY_IRON_GOLEM_ATTACK, 1f, 0.8f);
+            Fx.slash(c, 2.4, 160, Material.ORANGE_STAINED_GLASS);
             if (!Kit.alive(e)) return;
+            Fx.trail(e, Material.ORANGE_STAINED_GLASS, 14);
             Kit.push(e, over, 5.5, 7.94, _ -> {
+                Fx.wave(e.getLocation(), 1.2, Material.BROWN_STAINED_GLASS, 7);
                 if (glue != null && System.currentTimeMillis() < glueUntil && glue.getWorld().equals(e.getWorld())
-                        && Kit.flatDistance(glue, e.getLocation()) <= 2.65 + 0.5) Kit.root(e, root);
+                        && Kit.flatDistance(glue, e.getLocation()) <= 2.65 + 0.5) {
+                    Kit.root(e, root);
+                    Fx.spikes(e.getLocation(), 0.8, 6, Material.HONEY_BLOCK, root - 4); // englué
+                }
             });
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -199,7 +244,9 @@ public final class Singed extends BaseChampion {
                     () -> { s.addBonusAP(-v); s.addBonusArmor(-v); s.addBonusMR(-v); s.addBonusMoveSpeed(-v); });
             potionValue = v;
             potionUntil = System.currentTimeMillis() + 25000;
-            Kit.burst(c.getLocation(), Material.LIME_STAINED_GLASS, 1.2);
+            Fx.itemOn(c, Material.DRAGON_BREATH, 2.7, 0.9, 20);
+            Fx.explode(c.getLocation(), 2, TOXIC, Material.LIME_CONCRETE);
+            Fx.rise(c, Material.LIME_CONCRETE, 12);
             Kit.sound(c, Sound.ENTITY_GENERIC_DRINK, 1f, 0.6f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {

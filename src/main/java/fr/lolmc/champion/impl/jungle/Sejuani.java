@@ -4,6 +4,7 @@ import fr.lolmc.LolPlugin;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
 import fr.lolmc.champion.kit.Stacks;
 import fr.lolmc.stats.ChampionStats;
@@ -12,10 +13,13 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
+import org.bukkit.entity.Display;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
+import org.bukkit.util.Vector;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -29,6 +33,52 @@ public final class Sejuani extends BaseChampion {
     private final Map<UUID, Long> frozen = new HashMap<>();
     private final Stacks frost = new Stacks(4, 5000);
     private final Map<UUID, Long> frostImmune = new HashMap<>();
+    private final Map<UUID, List<Display>> frostMarks = new HashMap<>(); // 4 cumuls : cible prête pour Permafrost
+
+    /** Tête de sanglier de Crin d'acier, bardée de glace. */
+    private static final List<Fx.Part> BOAR = List.of(
+            new Fx.Part(Material.BROWN_TERRACOTTA, 0, 0.9, 1.0, 1.0, 0.95, 0.9), new Fx.Part(Material.BROWN_CONCRETE, 0, 0.7, 1.65, 0.6, 0.5, 0.5),
+            new Fx.Part(Material.PINK_TERRACOTTA, 0, 0.72, 1.93, 0.45, 0.3, 0.1), new Fx.Part(Material.PACKED_ICE, 0, 1.45, 1.0, 0.8, 0.25, 0.9, 0.25),
+            new Fx.Part(Material.BLUE_ICE, 0.45, 0.8, 1.95, 0.14, 0.16, 0.7, -0.6), new Fx.Part(Material.BLUE_ICE, -0.45, 0.8, 1.95, 0.14, 0.16, 0.7, -0.6),
+            new Fx.Part(Material.BLACK_CONCRETE, 0.51, 1.05, 1.3, 0.04, 0.14, 0.14), new Fx.Part(Material.BLACK_CONCRETE, -0.51, 1.05, 1.3, 0.04, 0.14, 0.14));
+    /** Bola : deux masses de glace reliées par une chaîne. */
+    private static final List<Fx.Part> BOLA = List.of(
+            new Fx.Part(Material.BLUE_ICE, 0.95, 0, 0, 0.75, 0.75, 0.75, 0.6), new Fx.Part(Material.BLUE_ICE, -0.95, 0, 0, 0.75, 0.75, 0.75, 0.6),
+            new Fx.Part(Material.PACKED_ICE, 0.95, 0, 0, 0.3, 1.1, 0.3), new Fx.Part(Material.PACKED_ICE, -0.95, 0, 0, 0.3, 1.1, 0.3),
+            new Fx.Part(Material.PACKED_ICE, 0.95, 0, 0, 0.3, 0.3, 1.1), new Fx.Part(Material.PACKED_ICE, -0.95, 0, 0, 0.3, 0.3, 1.1),
+            new Fx.Part(Material.IRON_BLOCK, 0, 0, 0, 1.3, 0.12, 0.12), new Fx.Part(Material.LIGHT_BLUE_STAINED_GLASS, 0, 0, 0, 0.4, 0.4, 0.4));
+    /** Gangue de glace autour d'une cible gelée. */
+    private static final List<Fx.Part> ICE = List.of(
+            new Fx.Part(Material.ICE, 0, 0.95, 0, 1.15, 1.9, 1.15), new Fx.Part(Material.PACKED_ICE, 0.55, 0.35, 0.3, 0.35, 0.9, 0.35, 0.3),
+            new Fx.Part(Material.PACKED_ICE, -0.5, 0.45, -0.35, 0.35, 1.1, 0.35, -0.3), new Fx.Part(Material.BLUE_ICE, -0.45, 0.25, 0.5, 0.3, 0.7, 0.3, 0.35),
+            new Fx.Part(Material.BLUE_ICE, 0.4, 0.3, -0.55, 0.3, 0.8, 0.3, -0.35));
+
+    /** Modèle collé à une unité ({@code spin} : degrés par tick, 0 = tourné comme elle) ; retiré si elle meurt, devient invisible ou si {@code keep} est faux. */
+    private static void wear(Fx.Model m, LivingEntity e, int ticks, double scale, double spin, java.util.function.BooleanSupplier keep) {
+        Kit.repeat(0, 1, ticks + 1, i -> {
+            if (!m.alive()) return;
+            if (i >= ticks || !Kit.alive(e) || e instanceof Player p && fr.lolmc.champion.kit.Stealth.is(p) || !keep.getAsBoolean()) { m.remove(); return; }
+            m.move(e.getLocation());
+            if (i % 2 == 0) m.pose(spin == 0 ? e.getLocation().getYaw() : i * spin, 0, scale, 2);
+        });
+    }
+
+    /** Modèle qui avance comme un projectile, jusqu'à ce que {@code over[0]} soit vrai. */
+    private static void escort(Fx.Model m, Location from, Vector dir, double speed, double range, double spin, boolean[] over) {
+        Vector d = dir.clone().normalize(); double yaw = Math.toDegrees(Math.atan2(-d.getX(), d.getZ()));
+        int n = (int) Math.ceil(range / speed * 20) + 1;
+        Kit.repeat(0, 1, n, i -> {
+            if (over[0] || i == n - 1) { m.remove(); return; }
+            m.move(from.clone().add(d.clone().multiply(Math.min(range, (i + 1) * speed / 20))));
+            if (i % 2 == 0) m.pose(yaw + i * spin, 0, 1, 2);
+        });
+    }
+
+    /** Bande teintée au sol : annonce exacte d'un coup en ligne. */
+    private static Fx.Model lane(Location from, Vector dir, double length, double width, Material m, int ticks) {
+        return Fx.model(from, yaw(dir), 1, ticks, List.of(new Fx.Part(m, 0, 0.06, length / 2, width, 0.04, length)));
+    }
+    private static double yaw(Vector d) { return Math.toDegrees(Math.atan2(-d.getX(), d.getZ())); }
 
     public Sejuani() {
         super("sejuani", "Sejuani", ChampionRole.JUNGLE,
@@ -51,9 +101,10 @@ public final class Sejuani extends BaseChampion {
             mrGiven = 10 + 0.75 * getStats().getBonusMagicResistValue();
             getStats().addBonusArmor(armorGiven); getStats().addBonusMR(mrGiven);
             Kit.msg(c, "❄ Armure de givre", NamedTextColor.AQUA);
+            if (Kit.alive(c)) Fx.shield(c, Material.LIGHT_BLUE_STAINED_GLASS, 16);
         }
         if (!frostArmor) return;
-        if (breaksAt > 0 && now >= breaksAt) { removeFrostArmor(); return; }
+        if (breaksAt > 0 && now >= breaksAt) { removeFrostArmor(c); return; }
         LolPlugin.getInstance().getCCManager().clearSlows(c.getUniqueId()); // insensible aux ralentissements
     }
 
@@ -63,18 +114,26 @@ public final class Sejuani extends BaseChampion {
         if (frostArmor && breaksAt == 0) breaksAt = lastHit + 3000;
     }
 
-    @Override public void onDeath(Player c, Player killer) { removeFrostArmor(); }
+    @Override public void onDeath(Player c, Player killer) {
+        removeFrostArmor(c);
+        for (var l : frostMarks.values()) Fx.clear(l);
+        frostMarks.clear();
+    }
 
-    private void removeFrostArmor() {
+    private void removeFrostArmor(Player c) {
         if (!frostArmor) return;
         frostArmor = false; breaksAt = 0;
+        if (Kit.alive(c)) Fx.scatter(c.getLocation().add(0, 0.8, 0), 1.4, Material.PACKED_ICE, 10);
         getStats().addBonusArmor(-armorGiven); getStats().addBonusMR(-mrGiven);
     }
 
     private void freeze(LivingEntity t, int ticks) {
         Kit.stun(t, ticks);
         long ms = LolPlugin.getInstance().getCCManager().immobileRemainingMs(t.getUniqueId());
-        if (ms > 0) frozen.put(t.getUniqueId(), System.currentTimeMillis() + Math.min(ms, ticks * 50L));
+        if (ms <= 0) return;
+        frozen.put(t.getUniqueId(), System.currentTimeMillis() + Math.min(ms, ticks * 50L));
+        // Bloc de glace tant que la cible est gelée
+        wear(Fx.model(t.getLocation(), 0, 1, ticks + 2, ICE), t, (int) Math.min(ticks, ms / 50), 1, 0.01, () -> Kit.immobilized(t));
     }
     private boolean isFrozen(LivingEntity t) { return frozen.getOrDefault(t.getUniqueId(), 0L) > System.currentTimeMillis(); }
 
@@ -84,14 +143,17 @@ public final class Sejuani extends BaseChampion {
         if (until == null || until < System.currentTimeMillis()) return;
         double dmg = 0.10 * Kit.maxHp(t);
         Kit.magic(c, t, Kit.isEpic(t) ? Math.min(250, dmg) : dmg);
-        Kit.impact(t, Material.BLUE_ICE);
+        Fx.scatter(t.getLocation().add(0, 0.8, 0), 1.6, Material.BLUE_ICE, 12);
         c.getWorld().playSound(t.getLocation(), Sound.BLOCK_GLASS_BREAK, 1f, 0.7f);
     }
 
     private void addFrost(Player c, LivingEntity t) {
         if (Kit.rank(c, 3) <= 0 || !(Kit.isChampion(t) || Kit.isMonster(t)) || isFrozen(t)
                 || frostImmune.getOrDefault(t.getUniqueId(), 0L) > System.currentTimeMillis()) return;
-        if (frost.add(t) == 4) Kit.ring(t.getLocation(), 0.8, Material.BLUE_ICE, 30);
+        if (frost.add(t) < 4) return;
+        frostMarks.values().removeIf(l -> l.stream().noneMatch(Display::isValid));
+        var old = frostMarks.put(t.getUniqueId(), Fx.itemOn(t, Material.BLUE_ICE, 2.6, 0.6, 100)); // comme les cumuls : 5 s
+        if (old != null) Fx.clear(old);
     }
 
     class AA extends BasicAttackAbility {
@@ -112,12 +174,19 @@ public final class Sejuani extends BaseChampion {
         private double dmg(ChampionStats s) { return Kit.at(getLevel(), 90, 140, 190, 240, 290) + 0.75 * s.getFinalAP(); }
         @Override public void cast(Player c, ChampionStats s, Player t) {
             double dmg = dmg(s);
+            boolean[] over = {false};
+            wear(Fx.model(c.getLocation(), c.getLocation().getYaw(), 1, 16, BOAR), c, 14, 1, 0, () -> !over[0]);
+            Fx.trail(c, Material.PACKED_ICE, 13);
             Kit.dashThrough(c, Kit.facing(c), 6.5, 10, 0.75, e -> {
+                Fx.spikes(e.getLocation(), 0.8, 5, Material.PACKED_ICE, 6);
                 icebreak(c, e);
                 Kit.magic(c, e, dmg);
                 if (!Kit.isEpic(e)) Kit.knockup(e, 10);
                 return Kit.isChampion(e); // s'arrête sur un champion
-            }, null);
+            }, () -> {
+                over[0] = true;
+                Fx.wave(c.getLocation(), 1.5, Material.LIGHT_BLUE_STAINED_GLASS, 7);
+            });
             Kit.sound(c, Sound.ENTITY_RAVAGER_ROAR, 0.8f, 1.2f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -139,6 +208,8 @@ public final class Sejuani extends BaseChampion {
             var dir = Kit.facing(c);
             Kit.later(5, () -> {
                 if (!Kit.alive(c)) return;
+                Fx.slash(c, 6, 70, Material.PACKED_ICE);
+                Fx.slash(c, 3.5, 70, Material.LIGHT_BLUE_STAINED_GLASS);
                 for (var e : Kit.cone(c, 6, 70)) {
                     icebreak(c, e);
                     Kit.phys(c, e, d1);
@@ -147,9 +218,15 @@ public final class Sejuani extends BaseChampion {
                 }
                 Kit.sound(c, Sound.ENTITY_PLAYER_ATTACK_SWEEP, 1f, 0.7f);
             });
+            // Elle peut marcher pendant ses coups : la bande du second coup part toujours d'elle
+            Fx.Model line = lane(c.getLocation(), dir, 6, 1.5, Material.LIGHT_BLUE_STAINED_GLASS, 21);
+            Kit.repeat(0, 1, 20, i -> { if (Kit.alive(c)) line.move(c.getLocation()); else line.remove(); });
             Kit.later(20, () -> {
+                line.remove();
                 if (!Kit.alive(c)) return;
-                Kit.beam(c.getLocation().add(0, 1, 0), dir, 6, Material.PACKED_ICE, 6);
+                Fx.thrust(c.getLocation().add(0, 0.9, 0), dir, 6, 1, Material.BLUE_ICE);
+                Fx.crack(c.getLocation(), dir, 6, Material.PACKED_ICE, 8);
+                Fx.scatter(c.getLocation().add(dir.clone().multiply(5.5)), 1.2, Material.BLUE_ICE, 8);
                 for (var e : Kit.inLine(c, c.getLocation(), dir, 6, 0.75)) {
                     icebreak(c, e);
                     Kit.phys(c, e, d2);
@@ -183,6 +260,9 @@ public final class Sejuani extends BaseChampion {
             LivingEntity e = best;
             double dmg = dmg(s);
             frost.consume(e);
+            var mark = frostMarks.remove(e.getUniqueId());
+            if (mark != null) Fx.clear(mark);
+            Fx.link(c, e, Material.LIGHT_BLUE_STAINED_GLASS, 0.15, 5);
             frostImmune.values().removeIf(u -> u < System.currentTimeMillis());
             frostImmune.put(e.getUniqueId(), System.currentTimeMillis() + 8000);
             LolPlugin.getInstance().getAutoAttackManager().resetAttackTimer(c);
@@ -191,7 +271,7 @@ public final class Sejuani extends BaseChampion {
                 icebreak(c, e);
                 Kit.magic(c, e, dmg);
                 freeze(e, 20);
-                Kit.impact(e, Material.BLUE_ICE);
+                Fx.spikes(e.getLocation(), 1.1, 8, Material.BLUE_ICE, 14);
                 c.getWorld().playSound(e.getLocation(), Sound.BLOCK_GLASS_BREAK, 1f, 0.5f);
             });
         }
@@ -216,23 +296,29 @@ public final class Sejuani extends BaseChampion {
                 Location start = c.getEyeLocation();
                 Kit.sound(c, Sound.ITEM_TRIDENT_THROW, 1f, 0.6f);
                 LivingEntity[] struck = new LivingEntity[1];
-                Kit.shotFrom(c, start, start.getDirection(), 13, 1.2, 16, false, Material.BLUE_ICE, Kit::isChampion, e -> {
+                boolean[] over = {false};
+                escort(Fx.model(start, start.getYaw(), 1, 20, BOLA), start, start.getDirection(), 16, 13, 22, over);
+                Kit.shotFrom(c, start, start.getDirection(), 13, 1.2, 16, false, null, Kit::isChampion, e -> {
                     boolean full = e.getLocation().distance(start) >= 4.25;
                     struck[0] = e;
                     icebreak(c, e);
                     Kit.magic(c, e, full ? far : near);
                     freeze(e, full ? 30 : 20);
                     Kit.reveal(c, e, 40);
-                }, (hit, end) -> { if (end.distance(start) >= 4.25) storm(c, end.clone().subtract(0, 1.2, 0), far, struck[0]); });
+                }, (hit, end) -> { over[0] = true; Fx.scatter(end, 1.5, Material.BLUE_ICE, 10); if (end.distance(start) >= 4.25) storm(c, end.clone().subtract(0, 1.2, 0), far, struck[0]); });
             });
         }
         /** Tempête de givre : ralentit 2 s puis éclate. */
         private void storm(Player c, Location at, double dmg, LivingEntity struck) {
             Kit.reveal(c, at, 4.5, 40);
-            Kit.zone(c, at, 4.5, 40, 5, Material.PACKED_ICE, l -> { for (var e : l) if (e != struck) Kit.slow(e, 0.30, 8); });
+            Fx.spikes(at, 4.3, 12, Material.PACKED_ICE, 36);
+            Fx.tornado(at, 1.8, 4, Material.LIGHT_BLUE_STAINED_GLASS, 38);
+            at.getWorld().playSound(at, Sound.ENTITY_PLAYER_HURT_FREEZE, 1f, 0.6f);
+            Kit.zone(c, at, 4.5, 40, 5, Material.LIGHT_BLUE_STAINED_GLASS, l -> { for (var e : l) if (e != struck) Kit.slow(e, 0.30, 8); });
             Kit.later(40, () -> {
                 if (!Kit.hasChampion(c)) return;
-                Kit.burst(at, Material.BLUE_ICE, 4.5);
+                Fx.explode(at, 4.5, Material.LIGHT_BLUE_STAINED_GLASS, Material.BLUE_ICE);
+                Fx.spikes(at, 3.5, 12, Material.BLUE_ICE, 8);
                 for (var e : Kit.enemies(c, at, 4.5)) {
                     if (e == struck) continue;
                     icebreak(c, e);

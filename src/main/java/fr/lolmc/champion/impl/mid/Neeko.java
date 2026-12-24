@@ -4,6 +4,7 @@ import fr.lolmc.LolPlugin;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
 import fr.lolmc.champion.kit.Recast;
 import fr.lolmc.champion.kit.Stealth;
@@ -22,6 +23,8 @@ import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Mannequin;
 import org.bukkit.entity.Player;
 import org.bukkit.util.Vector;
+
+import java.util.List;
 
 /** Neeko, valeurs du wiki LoL. */
 public final class Neeko extends BaseChampion {
@@ -46,6 +49,30 @@ public final class Neeko extends BaseChampion {
         setAbility(0, new AA()); setAbility(1, new Q());
         setAbility(2, new W()); setAbility(3, new E()); setAbility(4, new R());
         initSystems(7.5, ResourceSystem.ResourceType.MANA, 450, 30, 7, 0.7);
+    }
+
+    /** Modèle qui accompagne un projectile à la même vitesse, jusqu'à ce que {@code over[0]} soit vrai. */
+    private static void fly(Fx.Model m, Location from, Vector dir, double range, double speed, double scale, double spin, boolean[] over) {
+        Vector d = dir.clone().normalize();
+        double yaw = Math.toDegrees(Math.atan2(-d.getX(), d.getZ())), pitch = -Math.toDegrees(Math.asin(d.getY()));
+        m.pose(yaw, pitch, scale, 0);
+        Kit.repeat(0, 1, (int) Math.ceil(range / speed * 20) + 3, i -> {
+            if (over[0] || !m.alive()) { m.remove(); return; }
+            m.move(from.clone().add(d.clone().multiply(Math.min(range, speed / 20 * (i + 1)))));
+            if (spin != 0) m.pose(yaw + spin * (i + 1), pitch, scale, 1);
+        });
+    }
+    /** Grande fleur qui s'ouvre au sol : {@code reach} = longueur des pétales en blocs. */
+    private static void flower(Location at, int petals, double reach, Material inner, Material tip, int hold) {
+        double k = reach / 3.1;
+        List<Fx.Part> petal = List.of(new Fx.Part(inner, 0, 0.45, 1.3, 1.1, 0.12, 2.2, -0.3), new Fx.Part(tip, 0, 0.95, 2.6, 0.7, 0.12, 1.1, -0.5));
+        for (int i = 0; i < petals; i++) {
+            double yaw = 360.0 * i / petals;
+            Fx.Model m = Fx.model(at, yaw, 0.05, hold + 8, petal);
+            m.pose(yaw, -70, 0.1 * k, 0); // bouton fermé
+            Kit.later(1, () -> m.pose(yaw, 0, k, 4));
+            Kit.later(Math.max(6, hold), () -> m.pose(yaw, 20, 0.02, 6));
+        }
     }
 
     // ── Mirage inné : accroupie 2 s près d'un allié, Neeko prend son apparence ──
@@ -102,6 +129,7 @@ public final class Neeko extends BaseChampion {
             stacks = 0;
             Kit.magic(c, t, Kit.at(rank, 30, 65, 100, 135, 170) + 0.30 * s.getBonusAD() + 0.60 * s.getFinalAP() + (Kit.isMonster(t) ? 75 : 0));
             Kit.speed(c, Kit.at(rank, 0.10, 0.175, 0.25, 0.325, 0.40), 20);
+            Fx.cut(t, Material.PINK_STAINED_GLASS, 2);
             Kit.impact(t, Material.PINK_STAINED_GLASS);
         }
     }
@@ -118,12 +146,23 @@ public final class Neeko extends BaseChampion {
         @Override public void cast(Player c, ChampionStats s, Player t) {
             Location at = Kit.ground(c, 8);
             int delay = 5 + (int) (c.getLocation().distance(at)); // graine à 20 blocs/s
+            // La graine vole en cloche et touche le sol au moment de l'explosion
+            Location from = c.getEyeLocation();
+            Fx.Model seed = Fx.model(from, 0, 1, delay + 1, List.of(new Fx.Part(Material.MOSS_BLOCK, 0, 0, 0, 0.5, 0.5, 0.5), new Fx.Part(Material.PINK_CONCRETE, 0, 0.35, 0, 0.3, 0.3, 0.3)));
+            Vector path = at.toVector().subtract(from.toVector());
+            int flight = Math.max(1, delay - 5);
+            Kit.repeat(5, 1, flight, i -> {
+                double k = (i + 1) / (double) flight;
+                seed.move(from.clone().add(path.clone().multiply(k)).add(0, 4 * k * (1 - k) * path.length() * 0.2, 0));
+                seed.pose(40 * i, 0, 1, 1);
+            });
             bloom(c, at, delay, first(s), next(s), Kit.at(getLevel(), 35, 50, 65, 80, 95), 2);
             Kit.sound(c, Sound.BLOCK_AZALEA_LEAVES_PLACE, 1f, 1.2f);
         }
         private void bloom(Player c, Location at, int delay, double dmg, double next, double monster, int left) {
             Kit.blast(c, at, 2.5, delay, Material.PINK_STAINED_GLASS, l -> {
                 boolean again = false;
+                flower(at, 6, 2.5, Material.PINK_CONCRETE, Material.YELLOW_CONCRETE, 10);
                 for (var e : l) {
                     boolean big = Kit.isChampion(e) || Kit.isMonster(e) && Kit.maxHp(e) >= 1000;
                     Kit.magic(c, e, dmg + (Kit.isMonster(e) ? monster : 0));
@@ -159,9 +198,10 @@ public final class Neeko extends BaseChampion {
             Location goal = at.clone().add(Kit.facing(c).multiply(12));
             Stealth.invisible(c, 10);
             Kit.speed(c, Kit.at(getLevel(), 0.20, 0.25, 0.30, 0.35, 0.40), 60);
-            Kit.later(10, () -> { if (Kit.alive(c)) spawnClone(c, at, goal); });
+            Fx.scatter(at, 1.1, Material.LIME_STAINED_GLASS, 10); // le clone et Neeko se séparent ici
+            spawnClone(c, at, goal);
             deferCooldown(); overrideCost(0);
-            recast.open(70, () -> finish(c, s));
+            recast.open(60, () -> finish(c, s));
             Kit.sound(c, Sound.ENTITY_ILLUSIONER_MIRROR_MOVE, 0.8f, 1.4f);
         }
         private void finish(Player c, ChampionStats s) {
@@ -183,8 +223,17 @@ public final class Neeko extends BaseChampion {
                 if (c.getInventory().getItemInMainHand().getType() != Material.AIR)
                     m.getEquipment().setItemInMainHand(c.getInventory().getItemInMainHand().clone());
             });
-            // Un seul coup suffit à dissiper le clone
-            Summon g = Summon.of(c, at, Husk.class, "Clone de Neeko").hp(1).life(60).onEnd(x -> look.remove()).spawn();
+            // Intouchable 0,5 s ; se dissipe 0,5 s après le premier coup reçu
+            boolean[] hurt = {false};
+            Summon g = Summon.of(c, at, Husk.class, "Clone de Neeko").hp(5000).life(60).onTick(x -> {
+                if (hurt[0] || Kit.missingHp(x.mob()) < 0.5) return;
+                hurt[0] = true;
+                Kit.later(8, x::end); // vérifié tous les 5 ticks
+            }).onEnd(x -> {
+                if (look.isValid()) Fx.scatter(look.getLocation(), 1.1, Material.LIME_STAINED_GLASS, 10);
+                look.remove();
+            }).spawn();
+            Kit.untargetable(g.mob(), 10);
             g.mob().setInvisible(true);
             g.mob().setCustomNameVisible(false);
             g.mob().setCollidable(false);
@@ -214,15 +263,36 @@ public final class Neeko extends BaseChampion {
             int root = (int) Kit.at(getLevel(), 18, 22, 26, 30, 34), strong = (int) Kit.at(getLevel(), 40, 45, 50, 55, 60);
             Kit.later(5, () -> {
                 if (!Kit.alive(c)) return;
-                boolean[] grown = {false}; // renforcée dès qu'elle a traversé un ennemi
-                Kit.shot(c, 10, 0.7, 13, true, Material.VINE, e -> {
-                    Kit.magic(c, e, dmg);
-                    Kit.root(e, grown[0] ? strong : root);
-                    Kit.impact(e, Material.GREEN_STAINED_GLASS);
-                    grown[0] = true;
-                }, null);
+                Location from = c.getEyeLocation();
+                Vector dir = from.getDirection();
+                boolean[] over = {false};
+                fly(tangle(from), from, dir, 10, 13, 1, 35, over);
+                Kit.shotFrom(c, from, dir, 10, 0.7, 13, false, null, null, e -> tie(c, e, dmg, root), (l, at) -> {
+                    over[0] = true;
+                    double left = 10 - from.distance(at);
+                    if (l.isEmpty() || left < 0.3) return;
+                    // Elle a traversé un ennemi : plus large, plus rapide et immobilisation plus longue
+                    LivingEntity first = l.getFirst();
+                    boolean[] end = {false};
+                    fly(tangle(at), at, dir, left, 15, 1.5, 35, end);
+                    Kit.shotFrom(c, at, dir, left, 1, 15, true, null, e -> !e.equals(first), e -> tie(c, e, dmg, strong), (l2, at2) -> end[0] = true);
+                });
                 Kit.sound(c, Sound.BLOCK_VINE_BREAK, 1f, 0.8f);
             });
+        }
+        private void tie(Player c, LivingEntity e, double dmg, int ticks) {
+            Kit.magic(c, e, dmg);
+            Kit.root(e, ticks);
+            Kit.impact(e, Material.LIME_STAINED_GLASS);
+            if (!Kit.alive(e)) return;
+            Fx.spikes(e.getLocation(), 0.8, 7, Material.MOSS_BLOCK, ticks); // ronces autour des jambes
+            Fx.ringOn(e, 0.75, Material.PINK_CONCRETE, ticks);
+        }
+        /** Spirale de ronces fleuries. */
+        private Fx.Model tangle(Location at) {
+            Material vine = Material.MOSS_BLOCK, petal = Material.PINK_CONCRETE;
+            return Fx.model(at, 0, 1, 24, List.of(new Fx.Part(petal, 0, 0, 0, 0.4, 0.4, 0.4), new Fx.Part(vine, 0.45, 0, 0.2, 0.2, 0.2, 0.9), new Fx.Part(vine, -0.45, 0, -0.2, 0.2, 0.2, 0.9),
+                    new Fx.Part(vine, 0.2, 0, -0.5, 0.9, 0.2, 0.2), new Fx.Part(vine, -0.2, 0, 0.5, 0.9, 0.2, 0.2), new Fx.Part(petal, 0.65, 0.15, 0.6, 0.22, 0.22, 0.22), new Fx.Part(petal, -0.65, 0.15, -0.6, 0.22, 0.22, 0.22)));
         }
         @Override public String getDynamicDescription(ChampionStats s) {
             return String.format("Spirale perforante : %.0f dégâts magiques et immobilisation de %.1f s, portée à %.2f s après avoir traversé un ennemi.",
@@ -244,18 +314,26 @@ public final class Neeko extends BaseChampion {
             Kit.repeat(0, 5, 5, i -> {
                 if (!Kit.alive(c)) return;
                 if (i == 2) reveal(c, 500);
-                if (!hidden || i >= 2) Kit.ring(c.getLocation(), 5.9, Material.PINK_STAINED_GLASS, 7);
+                if (i == (hidden ? 2 : 0)) { // le cercle la suit jusqu'au bond
+                    Fx.ringOn(c, 5.9, Material.PINK_CONCRETE, 25 - 5 * i);
+                    Fx.orbit(c, Material.PINK_PETALS, 6, 1.3, 25 - 5 * i);
+                }
             });
             Kit.later(25, () -> {
                 if (!Kit.alive(c)) return;
                 c.setVelocity(new Vector(0, 0.75, 0));
+                Kit.later(8, () -> { if (Kit.alive(c)) c.setVelocity(new Vector(0, -0.9, 0)); }); // retombe à temps pour l'impact
+                Kit.ring(c.getLocation(), 5.9, Material.PINK_CONCRETE, 12);
+                Fx.disc(c.getLocation(), 5.9, Material.PINK_STAINED_GLASS, 12);
                 for (var e : Kit.enemies(c, c.getLocation(), 5.9)) Kit.knockup(e, 12);
                 Kit.sound(c, Sound.ENTITY_SLIME_JUMP, 1f, 0.6f);
                 Kit.later(12, () -> {
                     if (!Kit.alive(c)) return;
                     for (var e : Kit.enemies(c, c.getLocation(), 5.9)) { Kit.magic(c, e, dmg); Kit.stun(e, 15); }
-                    Kit.burst(c.getLocation(), Material.PINK_STAINED_GLASS, 5);
-                    Kit.ring(c.getLocation(), 5.9, Material.MAGENTA_STAINED_GLASS, 12);
+                    Location at = c.getLocation();
+                    flower(at, 10, 5.9, Material.PINK_CONCRETE, Material.MAGENTA_CONCRETE, 16);
+                    flower(at.clone().add(0, 0.3, 0), 6, 3, Material.YELLOW_CONCRETE, Material.LIME_CONCRETE, 16);
+                    Fx.wave(at, 5.9, Material.MAGENTA_STAINED_GLASS, 10);
                     Kit.sound(c, Sound.ENTITY_GENERIC_EXPLODE, 1f, 1.4f);
                 });
             });

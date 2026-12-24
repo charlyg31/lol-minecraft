@@ -1,5 +1,8 @@
 package fr.lolmc.champion.impl.jungle;
 
+import org.bukkit.util.Vector;
+import fr.lolmc.champion.kit.Fx.Part;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.LolPlugin;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
@@ -86,11 +89,12 @@ public final class Ivern extends BaseChampion {
         Location at = monster.getLocation();
         planting = true;
         Kit.msg(c, "🌱 Tu plantes un bosquet…", NamedTextColor.GREEN);
-        Kit.channel(c, 50, 10, true, i -> Kit.ring(at, 2, Material.MOSS_BLOCK, 12), done -> {
+        Kit.channel(c, 50, 10, true, i -> { Kit.ring(at, 2, Material.MOSS_BLOCK, 12); Fx.rise(monster, Material.OAK_LEAVES, 5); }, done -> {
             planting = false;
             if (!done || !resourceSystem.consume(manaCost)) return;
             hpSystem.setCurrentHP(Math.max(1, hpSystem.getCurrentHP() - hpCost));
-            groves.add(new Grove(at, System.currentTimeMillis() + (41 - Kit.level(c)) * 1000L));
+            groves.add(new Grove(at, System.currentTimeMillis() + (long) (1000 * Kit.byLevel(c, 40, 1))));
+            Fx.spikes(at, 2, 10, Material.MOSS_BLOCK, 20);
             Kit.sound(c, Sound.ITEM_BONE_MEAL_USE, 1f, 1f);
         });
     }
@@ -98,7 +102,8 @@ public final class Ivern extends BaseChampion {
     /** Libère le camp : or et expérience complets (les Krugs divisés aussi). */
     private void free(Player c, Grove g) {
         groves.remove(g);
-        Kit.burst(g.at(), Material.MOSS_BLOCK, 3);
+        Fx.explode(g.at(), 3, Material.LIME_STAINED_GLASS, Material.FLOWERING_AZALEA_LEAVES);
+        Fx.pillar(g.at(), 1.2, 6, Material.LIME_STAINED_GLASS, 20);
         Kit.repeat(0, 10, 3, i -> {
             if (!Kit.alive(c)) return;
             freeing = true;
@@ -147,8 +152,10 @@ public final class Ivern extends BaseChampion {
         @Override protected void onHit(Player c, ChampionStats s, LivingEntity t, double dmg) {
             if (camp(t)) { tendCamp(c, t); return; }
             int rank = Kit.rank(c, 2);
-            if (rank > 0 && System.currentTimeMillis() < bushUntil)
+            if (rank > 0 && System.currentTimeMillis() < bushUntil) {
+                Kit.impact(t, Material.LIME_CONCRETE);
                 Kit.magic(c, t, Kit.at(rank, 20, 30, 40, 50, 60) + 0.30 * s.getFinalAP());
+            }
         }
     }
 
@@ -172,6 +179,7 @@ public final class Ivern extends BaseChampion {
                 if (Kit.alive(rooted) && rooted.getWorld().equals(c.getWorld())) {
                     // S'arrête à portée d'attaque
                     double d = Kit.flatDistance(c.getLocation(), rooted.getLocation()) - 5.5;
+                    if (d > 0) Fx.trail(c, Material.OAK_LEAVES, (int) Math.ceil(d / 14 * 20) + 1);
                     if (d > 0) Kit.dash(c, c.getLocation().add(Kit.toward(c.getLocation(), rooted.getLocation()).multiply(d)), 14, null);
                 }
                 end(c, s, false);
@@ -182,13 +190,27 @@ public final class Ivern extends BaseChampion {
             castAt = System.currentTimeMillis();
             flying = true;
             deferCooldown(); overrideCost(0);
-            Kit.shot(c, 11.5, 0.8, 13, false, Material.HANGING_ROOTS, e -> {
+            // Racine qui file : tige torsadée, épines et feuilles, large comme le sort
+            Location from = c.getEyeLocation();
+            Vector dir = from.getDirection();
+            var vine = Fx.model(from, c.getLocation().getYaw(), 1, 25, List.of(
+                    new Part(Material.STRIPPED_OAK_WOOD, 0, 0, 0.5, 0.35, 0.35, 0.8), new Part(Material.OAK_WOOD, 0.12, 0.05, -0.3, 0.28, 0.28, 1),
+                    new Part(Material.OAK_WOOD, -0.12, -0.05, -1.1, 0.22, 0.22, 1), new Part(Material.OAK_WOOD, 0.05, 0, -1.9, 0.15, 0.15, 0.9),
+                    new Part(Material.OAK_LEAVES, 0.45, 0, -0.2, 0.6, 0.12, 0.4), new Part(Material.OAK_LEAVES, -0.45, 0, -0.8, 0.6, 0.12, 0.4),
+                    new Part(Material.LIME_CONCRETE, 0, 0, 1, 0.18, 0.18, 0.35)));
+            vine.pose(c.getLocation().getYaw(), c.getLocation().getPitch(), 1, 1);
+            Kit.repeat(0, 1, 18, i -> vine.move(from.clone().add(dir.clone().multiply(0.65 * (i + 1)))));
+            Kit.shot(c, 11.5, 0.8, 13, false, null, e -> {
                 Kit.magic(c, e, dmg);
                 Kit.root(e, root);
+                Fx.spikes(e.getLocation(), 0.9, 9, Material.OAK_WOOD, root);
+                Kit.burst(e.getLocation(), Material.OAK_LEAVES, 1);
+                Fx.link(c, e, Material.OAK_WOOD, 0.12, root); // liane tendue tant que la ruée est possible
                 Kit.reveal(c, e, root);
                 if (daisy != null && daisy.alive() && !camp(e)) daisy.focus(e);
             }, (hits, at) -> {
                 flying = false;
+                vine.remove();
                 if (hits.isEmpty()) { end(c, s, false); return; }
                 rooted = hits.getFirst();
                 boolean half = camp(rooted);
@@ -226,6 +248,8 @@ public final class Ivern extends BaseChampion {
                 Kit.wall(at.clone().add(-w, 0, z), at.clone().add(w, 0, z), 1, Material.TALL_GRASS, 900);
             }
             refresh.run();
+            Fx.spikes(at, 2, 10, Material.OAK_LEAVES, 6);
+            Kit.ring(at, 2.3, Material.LIME_STAINED_GLASS, 14);
             Kit.later(901, refresh);
             Kit.repeat(0, 10, 16, i -> { if (c.isOnline() && Kit.hasChampion(c)) Kit.reveal(c, at, 3, 12); });
             Kit.sound(c, Sound.BLOCK_GRASS_PLACE, 1f, 0.8f);
@@ -249,10 +273,13 @@ public final class Ivern extends BaseChampion {
             Player a = Kit.aimedAllyOrSelf(c, 8.15);
             double dmg = dmg(s), slow = Kit.at(getLevel(), 0.40, 0.45, 0.50, 0.55, 0.60);
             Kit.shield(c, a, shield(s), 40);
-            Kit.repeat(0, 10, 4, i -> Kit.ring(a.getLocation(), 1.2, Material.LIME_STAINED_GLASS, 12));
+            Fx.shield(a, Material.LIME_STAINED_GLASS, 40);
+            Fx.ringOn(a, 5, Material.LIME_STAINED_GLASS, 40); // zone de l'explosion, collée au porteur
+            Fx.itemOn(a, Material.PITCHER_POD, 2.8, 0.7, 40);
             Kit.later(40, () -> {
                 if (!Kit.alive(a) || !Kit.hasChampion(c)) return;
-                Kit.burst(a.getLocation(), Material.LIME_STAINED_GLASS, 5);
+                Fx.explode(a.getLocation(), 5, Material.LIME_STAINED_GLASS, Material.FLOWERING_AZALEA_LEAVES);
+                Kit.sound(a, Sound.ENTITY_GENERIC_EXPLODE, 0.7f, 1.6f);
                 for (var e : Kit.enemies(c, a.getLocation(), 5)) { Kit.magic(c, e, dmg); Kit.slow(e, slow, 40); }
             });
             Kit.sound(c, Sound.BLOCK_AZALEA_LEAVES_PLACE, 1f, 1f);
@@ -264,6 +291,8 @@ public final class Ivern extends BaseChampion {
     }
 
     class R extends BaseAbility {
+        private Fx.Model crown;
+        private long summoning = 0; // fin du lancer en cours
         R() {
             super("r_ivern", "Marguerite !", Material.OXEYE_DAISY, AbilitySlot.R,
                     new double[]{140, 130, 120}, 12, 0, DamageType.PHYSICAL);
@@ -272,6 +301,7 @@ public final class Ivern extends BaseChampion {
         private double ad(ChampionStats s) { return Kit.at(getLevel(), 70, 100, 130) + 0.15 * s.getFinalAP(); }
         private double wave(ChampionStats s) { return Kit.at(getLevel(), 90, 140, 190) + 0.50 * s.getFinalAP(); }
         @Override public void cast(Player c, ChampionStats s, Player t) {
+            if (System.currentTimeMillis() < summoning) { cancelCast(); return; }
             if (daisy != null && daisy.alive()) { // relance : ordre donné à Marguerite
                 deferCooldown();
                 LivingEntity e = Kit.aimed(c, 25);
@@ -280,13 +310,37 @@ public final class Ivern extends BaseChampion {
                 Kit.msg(c, e != null ? "🌼 Marguerite attaque !" : "🌼 Marguerite se déplace", NamedTextColor.YELLOW);
                 return;
             }
-            Location at = c.getLocation().add(Kit.facing(c).multiply(3.5));
-            if (!Kit.free(at)) at = c.getLocation();
+            Location front = c.getLocation().add(Kit.facing(c).multiply(3.5));
+            Location at = Kit.free(front) ? front : c.getLocation();
+            // 0,5 s de lancer : une pâquerette géante s'ouvre là où Marguerite va surgir
+            summoning = System.currentTimeMillis() + 500;
+            deferCooldown(); overrideCost(0);
+            Kit.slow(c, 0.95, 10);
+            Kit.ring(at, 1.6, Material.LIME_STAINED_GLASS, 10);
+            var bloom = Fx.model(at, 0, 0.2, 16, flower(0.15, 1.6));
+            Kit.later(1, () -> bloom.pose(90, 0, 1, 9));
+            Kit.later(10, () -> {
+                if (!Kit.alive(c) || !Kit.hasChampion(c)) { clearCostOverride(); bloom.remove(); return; }
+                Fx.explode(at, 2, Material.LIME_STAINED_GLASS, Material.WHITE_CONCRETE);
+                Fx.crack(at, Kit.facing(c), 2, Material.DIRT, 14);
+                call(c, s, at);
+            });
+            Kit.sound(c, Sound.BLOCK_ROOTED_DIRT_BREAK, 1f, 0.5f);
+        }
+        /** Fleur : cœur jaune et huit pétales blancs, à la hauteur {@code y}. */
+        private List<Part> flower(double y, double size) {
+            List<Part> l = new ArrayList<>(List.of(new Part(Material.YELLOW_CONCRETE, 0, y + 0.06, 0, 0.4 * size, 0.16, 0.4 * size)));
+            for (int i = 0; i < 8; i++) {
+                double a = i * Math.PI / 4, k = 0.42 * size;
+                l.add(new Part(Material.WHITE_CONCRETE, Math.cos(a) * k, y, Math.sin(a) * k, 0.3 * size, 0.08, 0.3 * size));
+            }
+            return l;
+        }
+        private void call(Player c, ChampionStats s, Location at) {
             double wave = wave(s), res = Kit.byLevel(c, 30, 90);
             long castAt = System.currentTimeMillis();
             Stacks smash = new Stacks(3, 4000);
             long[] nextWave = {0};
-            deferCooldown(); overrideCost(0);
             daisy = Summon.of(c, at, IronGolem.class, "Marguerite")
                     .hp(Kit.byLevel(c, 1000, 4400) + 0.50 * s.getFinalAP()).resist(res, res)
                     .attack(ad(s), Kit.at(getLevel(), 0.975, 1.088, 1.2), 2.4, DmgType.PHYSICAL)
@@ -304,14 +358,20 @@ public final class Ivern extends BaseChampion {
                         smash.consume(e);
                         nextWave[0] = System.currentTimeMillis() + 3000;
                         var dir = Kit.toward(d.location(), e.getLocation());
-                        Kit.beam(d.location().add(0, 0.5, 0), dir, 8, Material.DIRT, 8);
+                        // Onde de choc : le sol se fend sur 8 blocs, des mottes et des fleurs jaillissent
+                        Fx.crack(d.location(), dir, 8, Material.ROOTED_DIRT, 12);
+                        for (int k = 1; k <= 4; k++) Fx.spikes(d.location().add(dir.clone().multiply(2 * k - 0.6)), 0.9, 4, k % 2 == 0 ? Material.MOSS_BLOCK : Material.ROOTED_DIRT, 8);
+                        d.location().getWorld().playSound(d.location(), Sound.ITEM_MACE_SMASH_GROUND, 1f, 0.7f);
                         for (var x : Kit.inLine(c, d.location(), dir, 8, 1)) { Kit.magic(c, x, wave); Kit.knockup(x, 20); }
                     })
                     .onEnd(d -> {
+                        if (crown != null) crown.remove();
                         clearCostOverride();
                         triggerCooldown(c, s);
                         reduceCooldown(c, (System.currentTimeMillis() - castAt) / 1000.0);
                     }).spawn();
+            crown = Fx.model(at, 0, 1, 902, flower(2.85, 1.3)); // sa fleur sur la tête
+            crown.ride(daisy.mob(), 1, 900);
             Kit.sound(c, Sound.ENTITY_IRON_GOLEM_REPAIR, 1f, 0.7f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {

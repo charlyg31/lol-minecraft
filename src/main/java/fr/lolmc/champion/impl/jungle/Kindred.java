@@ -4,10 +4,12 @@ import fr.lolmc.LolPlugin;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
+import fr.lolmc.champion.kit.Fx.Part;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
 import fr.lolmc.champion.kit.Summon;
-import fr.lolmc.game.JungleManager;
 import fr.lolmc.game.JungleManager.MonsterType;
+import fr.lolmc.game.JungleManager;
 import fr.lolmc.instance.InstanceHelper;
 import fr.lolmc.stats.ChampionStats;
 import fr.lolmc.stats.ResourceSystem;
@@ -18,12 +20,15 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Sound;
+import org.bukkit.entity.Display;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Wolf;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
+import org.bukkit.scheduler.BukkitTask;
+import org.bukkit.util.Vector;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -56,10 +61,41 @@ public final class Kindred extends BaseChampion {
     private LivingEntity dreaded;
     private long dreadUntil = 0;
     private int dreadHits = 0;
+    private List<Display> dreadMark = new ArrayList<>(); // croc au-dessus de la cible, plus gros à chaque attaque
+    private BukkitTask territory;                        // dessin de la zone de Loup
     // Repos d'Agneau
     private Location respite;
     private long respiteUntil = 0;
     private final Map<UUID, Double> floors = new HashMap<>();
+
+    /** Tête de Loup, gueule vers l'avant. */
+    private static final List<Part> WOLF_HEAD = List.of(
+            new Part(Material.BLACK_CONCRETE, 0, 0.2, 0, 1.3, 1.1, 1.2), new Part(Material.BLACK_CONCRETE, 0, 0.1, 1, 0.7, 0.35, 1.0),
+            new Part(Material.BLACK_CONCRETE, 0, -0.35, 0.8, 0.6, 0.2, 0.9, 0.4), new Part(Material.WHITE_CONCRETE, 0, 0.45, 0.62, 0.9, 0.6, 0.08),
+            new Part(Material.LIGHT_BLUE_CONCRETE, 0.28, 0.5, 0.68, 0.22, 0.14, 0.06), new Part(Material.LIGHT_BLUE_CONCRETE, -0.28, 0.5, 0.68, 0.22, 0.14, 0.06),
+            new Part(Material.BLACK_CONCRETE, 0.45, 1, -0.2, 0.25, 0.7, 0.2, -0.3), new Part(Material.BLACK_CONCRETE, -0.45, 1, -0.2, 0.25, 0.7, 0.2, -0.3),
+            new Part(Material.BONE_BLOCK, 0.25, -0.12, 1.35, 0.1, 0.25, 0.1), new Part(Material.BONE_BLOCK, -0.25, -0.12, 1.35, 0.1, 0.25, 0.1),
+            new Part(Material.BLUE_STAINED_GLASS, 0, 0.2, -1.2, 0.9, 0.8, 1.3), new Part(Material.BLUE_STAINED_GLASS, 0, 0.2, -2.1, 0.5, 0.45, 0.9));
+    /** Repos d'Agneau : masque d'Agnelle en l'air et six cierges sur le bord. */
+    private static final List<Part> SANCTUARY = sanctuary();
+    private static List<Part> sanctuary() {
+        List<Part> l = new ArrayList<>(List.of(
+                new Part(Material.WHITE_CONCRETE, 0, 4.6, 0, 1.1, 1.3, 0.5), new Part(Material.BLACK_CONCRETE, 0, 4.1, 0.05, 0.6, 0.5, 0.55),
+                new Part(Material.LIGHT_BLUE_CONCRETE, 0.28, 4.75, 0, 0.22, 0.14, 0.56), new Part(Material.LIGHT_BLUE_CONCRETE, -0.28, 4.75, 0, 0.22, 0.14, 0.56),
+                new Part(Material.BONE_BLOCK, 0.7, 5.2, 0, 0.5, 0.25, 0.3), new Part(Material.BONE_BLOCK, -0.7, 5.2, 0, 0.5, 0.25, 0.3)));
+        for (int i = 0; i < 6; i++) {
+            double a = Math.PI * i / 3, x = Math.cos(a) * 5.35, z = Math.sin(a) * 5.35;
+            l.add(new Part(Material.QUARTZ_BLOCK, x, 0.9, z, 0.4, 1.8, 0.4));
+            l.add(new Part(Material.SEA_LANTERN, x, 2.0, z, 0.3, 0.4, 0.3));
+        }
+        return l;
+    }
+    /** Orientation Minecraft (degrés) d'une direction. */
+    private static double yaw(Vector d) { return Math.toDegrees(Math.atan2(-d.getX(), d.getZ())); }
+    private void markDread(LivingEntity t) {
+        Fx.clear(dreadMark);
+        dreadMark = Fx.itemOn(t, Material.BONE, 2.7, 0.55 + 0.25 * dreadHits, 80);
+    }
 
     public Kindred() {
         super("kindred", "Kindred", ChampionRole.JUNGLE,
@@ -79,6 +115,7 @@ public final class Kindred extends BaseChampion {
     private void addMark(Player c) {
         marks++;
         Kit.msg(c, "🐺 Marque de Kindred : " + marks, NamedTextColor.AQUA);
+        Fx.rise(c, Material.LIGHT_BLUE_STAINED_GLASS, 10);
         Kit.sound(c, Sound.ENTITY_WOLF_GROWL, 0.8f, 1f);
     }
     private boolean inWolfZone(LivingEntity e) {
@@ -139,6 +176,7 @@ public final class Kindred extends BaseChampion {
     @Override public void onDeath(Player self, Player killer) {
         if (wolf != null) wolf.end();
         vigor = 100; lastPos = null; dreaded = null;
+        Fx.clear(dreadMark);
     }
     @Override public boolean preventDeath(Player self, Player killer) {
         if (System.currentTimeMillis() >= respiteUntil || respite == null || !self.getWorld().equals(respite.getWorld())
@@ -154,13 +192,15 @@ public final class Kindred extends BaseChampion {
             if (Kit.rank(c, 2) > 0) { // passif Vigueur du chasseur
                 if (vigor >= 100 && Kit.hpRatio(c) < 0.999) {
                     vigor = 0;
+                    Fx.rise(c, Material.WHITE_STAINED_GLASS, 6);
                     Kit.heal(c, c, Kit.byLevel(c, 47, 81) * (1 - Kit.hpRatio(c)));
                 } else vigor = Math.min(100, vigor + 5);
             }
             if (!t.equals(dreaded) || System.currentTimeMillis() > dreadUntil) return;
             dreadUntil = System.currentTimeMillis() + 4000;
-            if (++dreadHits < 3) return;
+            if (++dreadHits < 3) { if (Kit.alive(t)) markDread(t); return; }
             dreaded = null;
+            Fx.clear(dreadMark);
             ((E) getAbility(3)).pounce(c, s, t);
         }
     }
@@ -178,13 +218,14 @@ public final class Kindred extends BaseChampion {
             boolean zone = inWolfZone(c);
             Kit.attackSpeed(c, 0.35 + 0.05 * marks, 80);
             LolPlugin.getInstance().getAutoAttackManager().resetAttackTimer(c);
+            Fx.trail(c, Material.WHITE_STAINED_GLASS, 9);
             Kit.dashForward(c, 3, 5 + s.getFinalMovementSpeed() / 100, () -> {
                 if (!Kit.alive(c)) return;
                 List<LivingEntity> l = new ArrayList<>(Kit.enemies(c, c.getLocation(), 5.65 + bonusRange()));
                 l.sort(Comparator.comparing((LivingEntity e) -> !e.equals(lastTarget))
                         .thenComparingDouble(e -> e.getLocation().distanceSquared(c.getLocation())));
                 for (LivingEntity e : l.subList(0, Math.min(3, l.size())))
-                    Kit.homing(c, e, 20, Material.ARROW, () -> Kit.phys(c, e, dmg));
+                    Kit.homing(c, e, 20, Material.SPECTRAL_ARROW, () -> { Kit.phys(c, e, dmg); Fx.cut(e, Material.LIGHT_BLUE_STAINED_GLASS, 1); });
                 Kit.sound(c, Sound.ENTITY_ARROW_SHOOT, 1f, 1.3f);
             });
             if (zone) { // recharge fixe dans le territoire de Loup
@@ -213,14 +254,17 @@ public final class Kindred extends BaseChampion {
             return Kit.at(getLevel(), 25, 30, 35, 40, 45) + 0.20 * s.getBonusAD() + 0.20 * s.getFinalAP();
         }
         @Override public void cast(Player c, ChampionStats s, Player t) {
-            if (wolf != null) wolf.end();
+            if (wolf != null && wolf.alive()) { cancelCast(); return; }
             double flat = flat(s);
             wolfZone = Kit.ground(c, 5);
-            int[] age = {0};
+            deferCooldown(); // la recharge part quand Loup s'en va
+            territory = Kit.zone(c, wolfZone, 8, 170, 10, Material.BLUE_STAINED_GLASS, l -> {});
             // Loup attaque plus vite avec 25 % de la vitesse d'attaque bonus de Kindred
             wolf = Summon.of(c, wolfZone, Wolf.class, "Loup").untargetable().life(170).aggro(0.1).scale(1.4).speed(1.6)
                     .attack(0, 1.0 * (1 + 0.25 * s.getBonusAttackSpeedRatio()), 1.8, DmgType.MAGICAL)
+                    .onEnd(pet -> { territory.cancel(); triggerCooldown(c, s); })
                     .onHit((pet, e) -> {
+                        Fx.cut(e, Material.BLUE_ICE, 2);
                         double pct = (0.015 + 0.01 * marks) * Kit.hp(e);
                         if (Kit.isMonster(e)) {
                             Kit.magic(c, e, 1.65 * flat + Math.min(1.65 * pct, 112.5 + 15 * marks));
@@ -229,7 +273,6 @@ public final class Kindred extends BaseChampion {
                     })
                     .onTick(pet -> {
                         if (!Kit.alive(c) || !inWolfZone(c)) { pet.end(); return; } // Agnelle quitte la zone
-                        if (age[0]++ % 4 == 0) Kit.ring(wolfZone, 8, Material.BLUE_STAINED_GLASS, 22);
                         pet.focus(choose(c, pet));
                     }).spawn();
             ((Q) getAbility(1)).hasten(c);
@@ -247,7 +290,7 @@ public final class Kindred extends BaseChampion {
             return best;
         }
         @Override public String getDynamicDescription(ChampionStats s) {
-            return String.format("Passif : bouger et attaquer charge un soin. Actif : pendant 8,5 s, Loup attaque dans la zone : %.0f dégâts magiques + 1,5%% des PV actuels (+1%% par marque).", flat(s));
+            return String.format("Passif : bouger et attaquer charge un soin. Actif : pendant 8,5 s, Loup attaque dans la zone : %.0f dégâts magiques + 1,5%% des PV actuels (+1%% par marque). La recharge part à la fin.", flat(s));
         }
     }
 
@@ -267,6 +310,7 @@ public final class Kindred extends BaseChampion {
                 dreaded = e; dreadHits = 0;
                 dreadUntil = System.currentTimeMillis() + 4000;
                 lastTarget = e;
+                markDread(e);
             });
             Kit.sound(c, Sound.ENTITY_ARROW_SHOOT, 1f, 0.7f);
         }
@@ -275,7 +319,16 @@ public final class Kindred extends BaseChampion {
             if (Kit.isMonster(t)) missing = Math.min(200, missing);
             double crit = Math.min(1, s.getFinalCritChance()) * (0.50 + 0.5 * s.getBonusCritDamage());
             Kit.phys(c, t, (dmg(s) + missing) * (1 + crit));
-            Kit.impact(t, Material.BLUE_ICE);
+            Vector dir = Kit.toward(c.getLocation(), t.getLocation());
+            Location at = t.getLocation().add(0, 1, 0);
+            Fx.Model head = Fx.model(at.clone().subtract(dir.clone().multiply(3)).add(0, 1.5, 0), yaw(dir), 1.1, 14, WOLF_HEAD);
+            head.pose(yaw(dir), 25, 1.1, 1);
+            Kit.repeat(1, 1, 9, i -> { // bond à travers la cible
+                double k = i / 4.0;
+                head.move(at.clone().add(dir.clone().multiply(-3 + 3 * k)).add(0, 1.5 - 1.3 * Math.min(1, k), 0));
+                if (i == 8) head.remove();
+            });
+            Fx.cut(t, Material.BLUE_ICE, 4);
             Kit.sound(c, Sound.ENTITY_WOLF_GROWL, 1f, 0.5f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -302,8 +355,10 @@ public final class Kindred extends BaseChampion {
                 Kit.champ(p).getHPSystem().setCurrentHP(floors.getOrDefault(p.getUniqueId(), 0.10 * Kit.maxHp(p)));
                 return true;
             });
+            Kit.zone(c, at, 5.35, 80, 10, Material.WHITE_STAINED_GLASS, l -> {});
+            Fx.model(at, c.getLocation().getYaw() + 180, 1, 80, SANCTUARY);
             Kit.repeat(0, 1, 81, i -> {
-                if (i % 10 == 0 && i < 80) Kit.ring(at, 5.35, Material.WHITE_STAINED_GLASS, 12);
+                if (i == 80) { Fx.wave(at, 5.35, Material.WHITE_STAINED_GLASS, 12); Fx.pillar(at, 2, 6, Material.LIGHT_BLUE_STAINED_GLASS, 14); }
                 for (LivingEntity e : at.getWorld().getNearbyLivingEntities(at, 5.35)) {
                     if (!Kit.alive(e) || !(Kit.isChampion(e) || Kit.isMinion(e) || Kit.isMonster(e))
                             || Kit.flatDistance(e.getLocation(), at) > 5.35) continue;
@@ -321,6 +376,7 @@ public final class Kindred extends BaseChampion {
             } else Untargetable.apply(e, 3);
         }
         private void heal(Player c, LivingEntity e, double amount) {
+            if (Kit.isChampion(e)) Fx.rise(e, Material.LIME_STAINED_GLASS, 6);
             if (e instanceof Player p) {
                 if (Kit.isEnemy(c, p)) Kit.champ(p).getHPSystem().heal(amount); else Kit.heal(c, p, amount);
             } else fr.lolmc.util.VirtualHP.heal(e, amount);

@@ -4,17 +4,21 @@ import fr.lolmc.LolPlugin;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
 import fr.lolmc.champion.kit.ProjectileBlock;
 import fr.lolmc.stats.ChampionStats;
 import fr.lolmc.stats.ResourceSystem;
 import fr.lolmc.util.DamageUtil;
 import net.kyori.adventure.text.format.NamedTextColor;
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
+import org.bukkit.entity.Display;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitTask;
+import org.bukkit.util.Vector;
 
 import java.util.HashMap;
 import java.util.List;
@@ -38,6 +42,7 @@ public final class Samira extends BaseChampion {
     private long whirlUntil;           // Tourbillon de lame en cours
     private boolean dashing, bombs;    // Q lancé pendant le E : explosifs sur le trajet
     private boolean firing;            // R en cours
+    private List<Display> gradeS;      // flamme au-dessus d'elle au style S
 
     public Samira() {
         super("samira", "Samira", ChampionRole.ADC,
@@ -52,6 +57,23 @@ public final class Samira extends BaseChampion {
         initSystems(3.25, ResourceSystem.ResourceType.MANA, 349, 38, 8.2, 0.7);
     }
 
+    /** Modèle qui accompagne un projectile à la même vitesse, jusqu'à ce que {@code over[0]} soit vrai. */
+    private static void fly(Fx.Model m, Location from, Vector dir, double range, double speed, double scale, double spin, boolean[] over) {
+        Vector d = dir.clone().normalize();
+        double yaw = Math.toDegrees(Math.atan2(-d.getX(), d.getZ())), pitch = -Math.toDegrees(Math.asin(d.getY()));
+        m.pose(yaw, pitch, scale, 0);
+        Kit.repeat(0, 1, (int) Math.ceil(range / speed * 20) + 3, i -> {
+            if (over[0] || !m.alive()) { m.remove(); return; }
+            m.move(from.clone().add(d.clone().multiply(Math.min(range, speed / 20 * (i + 1)))));
+            if (spin != 0) m.pose(yaw + spin * (i + 1), pitch, scale, 1);
+        });
+    }
+    /** Balle traçante de {@code from} vers {@code to}. */
+    private static void tracer(Location from, Location to, Material m) {
+        Vector v = to.toVector().subtract(from.toVector());
+        if (v.lengthSquared() > 0.25) Fx.beam(from, v, v.length(), 0.16, m, null, 6);
+    }
+
     // ── Style ──
 
     private void style(Player c, LivingEntity t, String move) {
@@ -61,9 +83,15 @@ public final class Samira extends BaseChampion {
         lastMove = move;
         style++;
         Kit.msg(c, "✦ Style : " + GRADES[style], style == 6 ? NamedTextColor.GOLD : NamedTextColor.YELLOW);
-        if (style == 6) Kit.sound(c, Sound.ENTITY_PLAYER_LEVELUP, 0.7f, 1.6f);
+        if (style < 6) return;
+        Kit.sound(c, Sound.ENTITY_PLAYER_LEVELUP, 0.7f, 1.6f);
+        Fx.rise(c, Material.ORANGE_STAINED_GLASS, 12);
+        gradeS = Fx.itemOn(c, Material.BLAZE_POWDER, 2.7, 0.8, 600);
     }
-    private void clearStyle() { style = 0; lastMove = ""; }
+    private void clearStyle() {
+        style = 0; lastMove = "";
+        if (gradeS != null) { Fx.clear(gradeS); gradeS = null; }
+    }
     private void holdSpeed(double v) { getStats().addBonusMoveSpeed(v - heldSpeed); heldSpeed = v; }
 
     @Override public void onTick(Player c) {
@@ -77,6 +105,7 @@ public final class Samira extends BaseChampion {
             if (!aa.isLockedOn(c, e) || !canFlurry(e) || !c.canSee(e)) continue;
             double gap = c.getLocation().distance(e.getLocation()) - getAutoAttackRange();
             if (gap > 0) Kit.dash(c, c.getLocation().add(Kit.toward(c.getLocation(), e.getLocation()).multiply(gap + 0.5)), 20.5, null);
+            if (gap > 0) Fx.trail(c, Material.RED_STAINED_GLASS, 8);
             return;
         }
     }
@@ -119,7 +148,7 @@ public final class Samira extends BaseChampion {
         AA() { super("samira", Material.CROSSBOW, 6.3, DamageType.PHYSICAL); }
         @Override protected void onHit(Player c, ChampionStats s, LivingEntity t, double dmg) {
             style(c, t, "aa");
-            if (c.getLocation().distance(t.getLocation()) <= 3.3) blade(c, t);
+            if (c.getLocation().distance(t.getLocation()) <= 3.3) { blade(c, t); Fx.slash(c, 2.6, 100, Material.RED_STAINED_GLASS); }
             if (!t.getUniqueId().equals(flurryTarget)) return;
             flurryTarget = null;
             flurryReady.put(t.getUniqueId(), System.currentTimeMillis() + 10000);
@@ -129,6 +158,7 @@ public final class Samira extends BaseChampion {
                 double shot = 0.17 * s.getFinalAD() * (crit() ? s.getFinalCritDamage() : 1);
                 DamageUtil.damageEntity(c, t, shot, false, DamageUtil.Type.PHYSICAL);
                 Kit.sound(c, Sound.ENTITY_FIREWORK_ROCKET_BLAST, 0.5f, 1.8f);
+                tracer(c.getEyeLocation().subtract(0, 0.4, 0), t.getLocation().add(0, 0.7 + 0.15 * i, 0), Material.ORANGE_CONCRETE);
             });
         }
     }
@@ -150,12 +180,22 @@ public final class Samira extends BaseChampion {
                 List<LivingEntity> close = Kit.cone(c, 4, 100);
                 if (!close.isEmpty()) { // ennemi au contact : coup de lame en arc
                     for (var e : close) { leech(c, e, dmg, 1); blade(c, e); style(c, e, "q"); }
-                    Kit.beam(c.getEyeLocation().subtract(0, 0.5, 0), Kit.facing(c), 3.5, Material.RED_STAINED_GLASS, 4);
+                    Fx.slash(c, 4, 100, Material.RED_STAINED_GLASS);
+                    for (int i = 0; i < Math.min(4, close.size()); i++) Fx.cut(close.get(i), Material.RED_CONCRETE, 2);
                     Kit.sound(c, Sound.ENTITY_PLAYER_ATTACK_SWEEP, 1f, 1.2f);
                     return;
                 }
                 Kit.sound(c, Sound.ENTITY_FIREWORK_ROCKET_BLAST, 1f, 1.3f);
-                Kit.shot(c, 9.5, 0.6, 26, false, Material.IRON_NUGGET, e -> { leech(c, e, dmg, 1); style(c, e, "q"); }, null);
+                Location from = c.getEyeLocation();
+                Vector dir = from.getDirection();
+                boolean[] over = {false};
+                // Balle de gros calibre et sa traînée de feu
+                fly(Fx.model(from, 0, 1, 20, List.of(new Fx.Part(Material.GOLD_BLOCK, 0, 0, 0, 0.3, 0.3, 0.7), new Fx.Part(Material.RED_CONCRETE, 0, 0, 0.45, 0.2, 0.2, 0.3),
+                        new Fx.Part(Material.ORANGE_STAINED_GLASS, 0, 0, -1.2, 0.4, 0.4, 1.8), new Fx.Part(Material.YELLOW_STAINED_GLASS, 0, 0, -2.4, 0.2, 0.2, 1.4))), from, dir, 9.5, 26, 1.2, 0, over);
+                Kit.shotFrom(c, from, dir, 9.5, 0.6, 26, false, null, null, e -> {
+                    leech(c, e, dmg, 1); style(c, e, "q");
+                    Kit.impact(e, Material.ORANGE_STAINED_GLASS);
+                }, (l, at) -> over[0] = true);
             });
         }
         /** Dégâts du coup, critique compris (125 % + bonus). */
@@ -165,6 +205,7 @@ public final class Samira extends BaseChampion {
             for (var e : passed) if (Kit.alive(e)) {
                 leech(c, e, dmg, 1); blade(c, e); style(c, e, "q");
                 Kit.burst(e.getLocation(), Material.ORANGE_STAINED_GLASS, 0.8);
+                Fx.sphere(e.getLocation().add(0, 0.8, 0), 1.1, Material.RED_STAINED_GLASS, 9);
             }
             Kit.sound(c, Sound.ENTITY_GENERIC_EXPLODE, 0.8f, 1.6f);
         }
@@ -185,12 +226,14 @@ public final class Samira extends BaseChampion {
             double dmg = dmg(s);
             whirlUntil = System.currentTimeMillis() + 750;
             ProjectileBlock.around(c, 3.25, 15);
+            List<Display> circle = Fx.ringOn(c, 3.25, Material.RED_STAINED_GLASS, 16);
+            Fx.orbit(c, Material.NETHERITE_SWORD, 4, 2.6, 15);
             BukkitTask[] task = new BukkitTask[1];
             task[0] = Kit.repeat(0, 1, 16, i -> {
-                if (!Kit.alive(c) || !Kit.hasChampion(c) || firing) { ProjectileBlock.remove(c); task[0].cancel(); return; }
+                if (!Kit.alive(c) || !Kit.hasChampion(c) || firing) { ProjectileBlock.remove(c); Fx.clear(circle); task[0].cancel(); return; }
                 LolPlugin.getInstance().getAutoAttackManager().triggerCooldown(c); // pas d'attaque pendant le tourbillon
-                if (i % 5 == 0) Kit.ring(c.getLocation(), 3.25, Material.RED_STAINED_GLASS, 6);
                 if (i == 0 || i == 15) {
+                    Fx.slash(c, 3.25, 360, i == 0 ? Material.LIGHT_GRAY_STAINED_GLASS : Material.RED_STAINED_GLASS);
                     Kit.sound(c, Sound.ENTITY_PLAYER_ATTACK_SWEEP, 1f, 0.8f);
                     for (var e : Kit.enemies(c, c.getLocation(), 3.25)) { Kit.phys(c, e, dmg); blade(c, e); style(c, e, "w"); }
                 }
@@ -216,9 +259,11 @@ public final class Samira extends BaseChampion {
             dashing = true; bombs = false;
             Kit.attackSpeed(c, Kit.at(getLevel(), 0.20, 0.25, 0.30, 0.35, 0.40), 100);
             Kit.sound(c, Sound.ITEM_TRIDENT_RIPTIDE_1, 0.8f, 1.5f);
+            Fx.trail(c, Material.RED_STAINED_GLASS, 10);
             Kit.dashThrough(c, Kit.toward(c.getLocation(), e.getLocation()), 6.5, 16, 1.25, x -> {
                 passed.add(x);
                 Kit.magic(c, x, dmg); blade(c, x); style(c, x, "e");
+                Fx.cut(x, Material.ORANGE_STAINED_GLASS, 2);
                 return false;
             }, () -> {
                 dashing = false;
@@ -249,29 +294,53 @@ public final class Samira extends BaseChampion {
             deferCooldown();
             firing = true;
             BukkitTask[] task = new BukkitTask[1];
+            List<Display> circle = Fx.ringOn(c, 6, Material.RED_CONCRETE, 46);
+            Fx.disc(c.getLocation(), 6, Material.RED_STAINED_GLASS, 10);
+            Fx.Model guns = guns(c.getLocation());
             Runnable end = () -> {
+                guns.remove(); Fx.clear(circle);
                 if (!firing) return;
                 firing = false;
                 clearStyle();
                 triggerCooldown(c, s);
                 if (c.isOnline() && Kit.hasChampion(c)) refreshSlot(c, 4);
             };
-            task[0] = Kit.channel(c, 40, 1, false, i -> {
+            task[0] = Kit.channel(c, 46, 1, false, i -> { // 2,28 s
                 if (Kit.isDisarmed(c.getUniqueId())) { task[0].cancel(); end.run(); return; }
                 LolPlugin.getInstance().getAutoAttackManager().triggerCooldown(c); // pas d'attaque pendant le tir
-                if (i % 10 == 0) Kit.ring(c.getLocation(), 6, Material.RED_STAINED_GLASS, 11);
-                if (i % 4 != 0) return; // 10 tirs par ennemi en 2 s
+                guns.move(c.getLocation().add(0, 1.1, 0));
+                guns.pose(36 * i, 0, 1, 1);
+                if (i < 5 || i > 41 || (i - 5) % 4 != 0) return; // 10 tirs par ennemi, toutes les 0,2 s
+                Location muzzle = c.getLocation().add(0, 1.1, 0);
+                for (int k = 0; k < 3; k++) { // balles perdues, tout autour
+                    double a = Math.toRadians(36 * i + 120 * k);
+                    tracer(muzzle, muzzle.clone().add(6 * Math.cos(a), 0, 6 * Math.sin(a)), Material.YELLOW_STAINED_GLASS);
+                }
+                int shown = 0;
                 Kit.sound(c, Sound.ENTITY_FIREWORK_ROCKET_BLAST, 0.8f, 1.4f);
                 for (var e : Kit.enemies(c, c.getLocation(), 6)) {
                     if (!c.canSee(e)) continue;
                     double dmg = dmg(s) * (Kit.isMinion(e) ? 0.25 : 1) * (crit() ? s.getFinalCritDamage() : 1);
                     leech(c, e, dmg, 0.5);
+                    if (shown++ >= 8) continue; // au-delà, plus de traçantes
+                    tracer(muzzle, e.getLocation().add(0, 1.1, 0), Material.ORANGE_CONCRETE);
                     Kit.impact(e, Material.ORANGE_STAINED_GLASS);
                 }
             }, done -> end.run());
         }
+        /** Deux pistolets qui tournoient, canons crachant le feu. */
+        private Fx.Model guns(Location at) {
+            List<Fx.Part> l = new java.util.ArrayList<>();
+            for (int d = -1; d <= 1; d += 2) {
+                l.add(new Fx.Part(Material.POLISHED_BLACKSTONE, 0, 0.1, 1.2 * d, 0.22, 0.24, 1.0));
+                l.add(new Fx.Part(Material.GOLD_BLOCK, 0, 0.1, 1.75 * d, 0.28, 0.3, 0.16));
+                l.add(new Fx.Part(Material.RED_CONCRETE, 0, -0.2, 0.8 * d, 0.2, 0.5, 0.22));
+                l.add(new Fx.Part(Material.ORANGE_STAINED_GLASS, 0, 0.1, 2.15 * d, 0.45, 0.45, 0.6));
+            }
+            return Fx.model(at, 0, 1, 48, l);
+        }
         @Override public String getDynamicDescription(ChampionStats s) {
-            return String.format("Style S requis. Tire 2 s sur tous les ennemis autour : 10 tirs de %.0f dégâts physiques chacun. Consomme le style.", dmg(s));
+            return String.format("Style S requis. Tire 2,3 s sur tous les ennemis autour : 10 tirs de %.0f dégâts physiques chacun. Consomme le style.", dmg(s));
         }
     }
 }

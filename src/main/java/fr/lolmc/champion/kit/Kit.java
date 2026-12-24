@@ -406,19 +406,20 @@ public final class Kit {
                                 Consumer<LivingEntity> onHit, BiConsumer<List<LivingEntity>, Location> onEnd) {
         if (dir.lengthSquared() < 1e-6) dir = facing(c);
         TargetingUtil.launchSkillshot(c, from, dir, range, width, pierce, speed,
-                visual == null ? null : new ItemStack(visual), 0.7f, null, canHit, onHit, onEnd);
+                visual == null ? null : new ItemStack(visual), (float) Math.clamp(width * 1.7, 0.9, 2.2), null, canHit, onHit, onEnd);
     }
     /** Projectile qui suit sa cible. */
     public static void homing(Player c, LivingEntity t, double speed, Material visual, Runnable onArrive) {
         homingFrom(c, c.getEyeLocation(), t, speed, visual, onArrive);
     }
     public static void homingFrom(Player c, Location from, LivingEntity t, double speed, Material visual, Runnable onArrive) {
-        TargetingUtil.launchHoming(c, from, t, speed, visual == null ? null : new ItemStack(visual), 0.6f, null, true, onArrive);
+        TargetingUtil.launchHoming(c, from, t, speed, visual == null ? null : new ItemStack(visual), 0.85f, null, true, onArrive);
     }
     /** Zone annoncée au sol qui frappe après {@code delay} ticks. */
     public static void blast(Player c, Location center, double radius, int delay, Material block, Consumer<List<LivingEntity>> onHit) {
         Location at = center.clone();
-        ring(at, radius, block, Math.max(4, delay));
+        ring(at, radius, block, Math.max(6, delay)); // annonce : bordure et sol teinté jusqu'à l'impact
+        if (delay >= 6) Fx.disc(at, radius, block, delay);
         later(delay, () -> {
             if (!c.isOnline() || !hasChampion(c)) return;
             burst(at, block, radius);
@@ -430,36 +431,45 @@ public final class Kit {
         Location at = center.clone();
         return repeat(0, period, Math.max(1, ticks / period), i -> {
             if (!c.isOnline() || !hasChampion(c)) return;
-            if (i % Math.max(1, 10 / period) == 0) ring(at, radius, block, Math.max(period, 10) + 2);
+            if (i % Math.max(1, 20 / period) == 0) { // redessinée chaque seconde, sans clignoter
+                int left = Math.min(ticks - i * period, Math.max(period, 20)) + 2;
+                Fx.edge(at, radius, block, left, i == 0);
+                Fx.disc(at, radius, block, left, i == 0);
+            }
             onTick.accept(enemies(c, at, radius));
         });
     }
     /** Zone qui suit le lanceur. */
     public static BukkitTask aura(Player c, double radius, int ticks, int period, Material block, Consumer<List<LivingEntity>> onTick) {
-        return repeat(0, period, Math.max(1, ticks / period), i -> {
-            if (!alive(c) || !hasChampion(c)) return;
-            if (block != null && i % Math.max(1, 10 / period) == 0) ring(c.getLocation(), radius, block, Math.max(period, 10) + 2);
-            onTick.accept(enemies(c, c.getLocation(), radius));
+        BukkitTask task = repeat(0, period, Math.max(1, ticks / period), i -> {
+            if (alive(c) && hasChampion(c)) onTick.accept(enemies(c, c.getLocation(), radius));
         });
+        if (block != null) { // cercle collé au lanceur, retiré avec l'aura si elle est annulée avant la fin
+            var ring = Fx.ringOn(c, radius, block, ticks);
+            new BukkitRunnable() { int n = 0; @Override public void run() {
+                if (task.isCancelled() || ++n * 2 >= ticks) { Fx.clear(ring); cancel(); }
+            }}.runTaskTimer(LolPlugin.getInstance(), 2L, 2L);
+        }
+        return task;
     }
 
     // ══ Effets visuels (jamais de particules : certains joueurs les coupent) ══
 
     public static void ring(Location at, double radius, Material block, int ticks) {
-        VisualEffectUtil.groundRing(at.getWorld(), at.clone().add(0, 0.1, 0), radius, block,
-                (int) Math.max(8, Math.min(28, radius * 6)), 0.35f, 0.1f, ticks);
+        Fx.edge(at, radius, block, ticks, true);
     }
     public static void burst(Location at, Material block, double radius) {
-        VisualEffectUtil.impactBurst(at.getWorld(), at.clone().add(0, 0.8, 0), block, 0.3f, Math.max(0.5, radius), 10, 6L);
+        Fx.scatter(at, Math.max(0.8, radius), block, (int) Math.clamp(8 + radius * 3, 8, 18));
+        if (radius >= 1.5) Fx.wave(at, radius, block, 8);
     }
     public static void impact(LivingEntity t, Material block) {
-        VisualEffectUtil.impact(t.getWorld(), t.getLocation().add(0, 1, 0), block, 0.35f, 5L);
+        Fx.counted();
+        VisualEffectUtil.impactBurst(t.getWorld(), t.getLocation().add(0, 1.1, 0), block, 0.32f, 0.7, 5, 7L);
     }
     /** Rayon droit de {@code length} blocs. */
     public static void beam(Location from, Vector dir, double length, Material block, int ticks) {
-        Vector d = dir.clone().normalize();
-        for (double x = 0.5; x <= length; x += Math.max(0.6, length / 24))
-            VisualEffectUtil.impact(from.getWorld(), from.clone().add(d.clone().multiply(x)), block, 0.3f, ticks);
+        if (dir.lengthSquared() < 1e-9 || length <= 0) return;
+        Fx.beam(from, dir, length, 0.3, block, null, Math.max(6, ticks));
     }
 
     // ══ Déplacements du lanceur ═══════════════════════════════════
@@ -626,6 +636,7 @@ public final class Kit {
     /** Bloc décoratif (sans collision) à retirer soi-même avec remove(). */
     public static BlockDisplay display(Location at, Material block, float width, float height) {
         Location l = at.clone(); l.setYaw(0); l.setPitch(0);
+        Fx.counted();
         return l.getWorld().spawn(l, BlockDisplay.class, d -> {
             d.setBlock(block.createBlockData());
             d.setPersistent(false);

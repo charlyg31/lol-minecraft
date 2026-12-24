@@ -1,5 +1,8 @@
 package fr.lolmc.champion.impl.adc;
 
+import fr.lolmc.util.TargetingUtil;
+import fr.lolmc.champion.kit.Stealth;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
@@ -10,7 +13,6 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
-import org.bukkit.entity.BlockDisplay;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.util.Vector;
@@ -27,7 +29,16 @@ import java.util.UUID;
 public final class Xayah extends BaseChampion {
 
     /** Plume plantée au sol pendant 6 s. */
-    private record Feather(Location at, BlockDisplay display) {}
+    private record Feather(Location at, Fx.Model model) {}
+    private static final List<Fx.Part> QUILL = List.of( // plume-lame en vol, pointe vers l'avant
+            new Fx.Part(Material.PURPLE_CONCRETE, 0, 0, 0, 0.12, 0.06, 1.0), new Fx.Part(Material.MAGENTA_STAINED_GLASS, 0, 0, -0.1, 0.32, 0.03, 0.65));
+    private static final List<Fx.Part> PLANTED = List.of(
+            new Fx.Part(Material.PURPLE_CONCRETE, 0, 0.42, 0, 0.13, 0.95, 0.06, 0.3), new Fx.Part(Material.MAGENTA_STAINED_GLASS, 0, 0.6, 0.05, 0.34, 0.6, 0.03, 0.3));
+    private static final List<Fx.Part> WINGS = List.of(
+            new Fx.Part(Material.PURPLE_CONCRETE, 0.6, 1.5, -0.3, 0.8, 0.9, 0.08), new Fx.Part(Material.PURPLE_CONCRETE, -0.6, 1.5, -0.3, 0.8, 0.9, 0.08),
+            new Fx.Part(Material.PURPLE_STAINED_GLASS, 1.3, 1.85, -0.4, 0.7, 0.7, 0.07), new Fx.Part(Material.PURPLE_STAINED_GLASS, -1.3, 1.85, -0.4, 0.7, 0.7, 0.07),
+            new Fx.Part(Material.MAGENTA_STAINED_GLASS, 1.9, 2.2, -0.5, 0.6, 0.45, 0.06), new Fx.Part(Material.MAGENTA_STAINED_GLASS, -1.9, 2.2, -0.5, 0.6, 0.45, 0.06),
+            new Fx.Part(Material.MAGENTA_STAINED_GLASS, 0.9, 0.95, -0.35, 0.9, 0.35, 0.06), new Fx.Part(Material.MAGENTA_STAINED_GLASS, -0.9, 0.95, -0.35, 0.9, 0.35, 0.06));
     private final List<Feather> feathers = new ArrayList<>();
 
     // Passif Plumes perçantes : attaques qui lancent une plume
@@ -48,16 +59,40 @@ public final class Xayah extends BaseChampion {
         initSystems(3.25, ResourceSystem.ResourceType.MANA, 340, 40, 8.25, 0.8);
     }
 
-    private void plant(Location end) {
+    // Appel des lames en cours : une plume encore en vol est rappelée dès qu'elle se plante
+    private long recalledAt = 0;
+    private java.util.function.Consumer<Feather> recall;
+
+    private void plant(Location end, long thrown) {
         Location at = end.clone();
         for (int i = 0; i < 4 && !at.clone().subtract(0, 0.6, 0).getBlock().getType().isSolid(); i++) at.subtract(0, 0.5, 0);
-        Feather f = new Feather(at, Kit.display(at, Material.PURPLE_CONCRETE, 0.15f, 0.7f));
+        Feather f = new Feather(at, Fx.model(at, (float) (Math.random() * 360), 1, 125, PLANTED));
+        if (recall != null && thrown <= recalledAt && System.currentTimeMillis() - recalledAt < 1000) {
+            f.model().remove();
+            recall.accept(f);
+            return;
+        }
         feathers.add(f);
-        Kit.later(120, () -> { if (feathers.remove(f)) f.display().remove(); });
+        Kit.later(120, () -> { if (feathers.remove(f)) f.model().remove(); });
     }
     private void clearFeathers() {
-        for (Feather f : feathers) f.display().remove();
+        for (Feather f : feathers) f.model().remove();
         feathers.clear();
+    }
+
+    /** Projectile dont le modèle avance exactement avec la zone de dégâts. */
+    private static void fly(Player c, Location from, Vector dir, double range, double width, double speed, boolean pierce,
+                            double scale, List<Fx.Part> parts, java.util.function.Predicate<LivingEntity> canHit,
+                            java.util.function.Consumer<LivingEntity> onHit,
+                            java.util.function.BiConsumer<List<LivingEntity>, Location> onEnd) {
+        Vector d = dir.lengthSquared() < 1e-6 ? Kit.facing(c) : dir.clone().normalize();
+        Location look = from.clone().setDirection(d);
+        Fx.Model m = Fx.model(from, look.getYaw(), scale, (int) (range / speed * 20) + 10, parts);
+        m.pose(look.getYaw(), look.getPitch(), scale, 0);
+        TargetingUtil.launchSkillshot(c, from, d, range, width, pierce, done -> {
+            m.move(from.clone().add(d.clone().multiply(Math.min(range, done + speed / 20))));
+            return speed;
+        }, null, 1f, null, canHit, onHit, (hits, at) -> { m.remove(); if (onEnd != null) onEnd.accept(hits, at); });
     }
 
     @Override public void onAbilityCast(Player self, int slot) {
@@ -65,7 +100,7 @@ public final class Xayah extends BaseChampion {
         cuts = Math.min(5, (now < cutsUntil ? cuts : 0) + 3);
         cutsUntil = now + 8000;
     }
-    @Override public void onDeath(Player self, Player killer) { clearFeathers(); cuts = 0; plumageUntil = 0; }
+    @Override public void onDeath(Player self, Player killer) { clearFeathers(); recall = null; cuts = 0; plumageUntil = 0; }
 
     class AA extends BasicAttackAbility {
         AA() { super("xayah", Material.FEATHER, 6.55, DamageType.PHYSICAL); }
@@ -73,14 +108,15 @@ public final class Xayah extends BaseChampion {
             long now = System.currentTimeMillis();
             if (now < plumageUntil) { // Plumage mortel : seconde lame
                 Kit.phys(c, t, 0.25 * dmg);
+                Fx.cut(t, Material.MAGENTA_STAINED_GLASS, 1);
                 if (Kit.isChampion(t)) Kit.speed(c, 0.30, 30);
             }
             if (cuts <= 0 || now >= cutsUntil) return;
             cuts--;
             double side = Kit.byStep(c, new int[]{7, 13}, 0.35, 0.45, 0.55) * Math.max(s.getFinalAD(), dmg); // critique compris
             Vector dir = Kit.toward(c.getLocation(), t.getLocation());
-            Kit.shotFrom(c, c.getLocation().add(0, 1.1, 0), dir, 10, 0.6, 40, true, Material.FEATHER,
-                    e -> !e.equals(t), e -> Kit.phys(c, e, side), (hits, at) -> plant(at));
+            fly(c, c.getLocation().add(0, 1.1, 0), dir, 10, 0.6, 40, true, 1, QUILL,
+                    e -> !e.equals(t), e -> Kit.phys(c, e, side), (hits, at) -> plant(at, now));
         }
     }
 
@@ -100,10 +136,12 @@ public final class Xayah extends BaseChampion {
             Kit.repeat(delay, 3, 2, i -> {
                 if (!Kit.alive(c)) return;
                 boolean[] first = {true};
-                Kit.shotFrom(c, c.getLocation().add(0, 1.1, 0), dir, 11, 0.5, 25, true, Material.FEATHER, null, e -> {
+                long now = System.currentTimeMillis();
+                fly(c, c.getLocation().add(0, 1.1, 0), dir, 11, 0.5, 25, true, 1.5, QUILL, null, e -> {
                     Kit.phys(c, e, first[0] ? dmg : 0.50 * dmg);
                     first[0] = false;
-                }, (hits, at) -> plant(at));
+                    Fx.cut(e, Material.MAGENTA_STAINED_GLASS, 1);
+                }, (hits, at) -> plant(at, now));
                 Kit.sound(c, Sound.ENTITY_PLAYER_ATTACK_SWEEP, 1f, 1.5f);
             });
         }
@@ -124,7 +162,8 @@ public final class Xayah extends BaseChampion {
             Kit.attackSpeed(c, haste(), 80);
             for (Player a : Kit.allies(c, c.getLocation(), 10, false))
                 if (Kit.champ(a).getId().equals("rakan")) Kit.attackSpeed(a, haste(), 80);
-            Kit.ring(c.getLocation(), 1.2, Material.PURPLE_STAINED_GLASS, 15);
+            Fx.rise(c, Material.MAGENTA_STAINED_GLASS, 10);
+            Fx.orbit(c, Material.AMETHYST_SHARD, 5, 1.1, 80);
             Kit.sound(c, Sound.ENTITY_PHANTOM_FLAP, 1f, 1.4f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -142,23 +181,30 @@ public final class Xayah extends BaseChampion {
             return (Kit.at(getLevel(), 50, 65, 80, 95, 110) + 0.40 * s.getBonusAD()) * (1 + 0.50 * Math.min(1, s.getFinalCritChance()));
         }
         @Override public void cast(Player c, ChampionStats s, Player t) {
-            feathers.removeIf(f -> { if (f.at().getWorld().equals(c.getWorld())) return false; f.display().remove(); return true; });
+            feathers.removeIf(f -> { if (f.at().getWorld().equals(c.getWorld())) return false; f.model().remove(); return true; });
             if (feathers.isEmpty()) { cancelCast(); Kit.msg(c, "Aucune plume au sol", NamedTextColor.GRAY); return; }
             double dmg = dmg(s);
-            Location to = c.getLocation().add(0, 1, 0);
             Map<UUID, Integer> hits = new HashMap<>();
-            for (Feather f : new ArrayList<>(feathers)) {
+            recalledAt = System.currentTimeMillis();
+            recall = f -> {
+                if (!Kit.alive(c) || !f.at().getWorld().equals(c.getWorld())) return;
+                Location to = c.getLocation().add(0, 1, 0);
                 Location from = f.at().clone().add(0, 0.8, 0);
                 Vector dir = to.toVector().subtract(from.toVector());
                 double dist = Math.max(0.5, dir.length());
-                Kit.shotFrom(c, from, dir, dist, 0.8, 40, true, Material.FEATHER, null, e -> {
+                Fx.beam(from, dir, dist, 0.14, Material.MAGENTA_STAINED_GLASS, null, 7); // trajectoire du retour
+                fly(c, from, dir, dist, 0.8, 40, true, 1.4, QUILL, null, e -> {
                     int n = hits.merge(e.getUniqueId(), 1, Integer::sum);
                     // Chaque plume suivante inflige 5 % de moins, jusqu'à 10 %
                     double d = dmg * Math.max(0.10, 1 - 0.05 * (n - 1));
                     Kit.phys(c, e, Kit.isMinion(e) ? 0.50 * d : d);
-                    if (n == 3) { Kit.root(e, 25); Kit.impact(e, Material.PURPLE_STAINED_GLASS); }
+                    if (n == 3) { // immobilisée par un cercle de plumes plantées
+                        Kit.root(e, 25);
+                        Fx.spikes(e.getLocation(), 0.9, 8, Material.PURPLE_CONCRETE, 20);
+                    }
                 }, null);
-            }
+            };
+            for (Feather f : new ArrayList<>(feathers)) recall.accept(f);
             clearFeathers();
             Kit.sound(c, Sound.ITEM_TRIDENT_RETURN, 1f, 1.3f);
         }
@@ -181,15 +227,30 @@ public final class Xayah extends BaseChampion {
             Kit.disarm(c, 30);
             Kit.silence(c, 30);
             Kit.msg(c, "🪶 Intouchable", NamedTextColor.LIGHT_PURPLE);
-            Kit.ring(c.getLocation(), 1.5, Material.PURPLE_STAINED_GLASS, 30);
+            Fx.wave(c.getLocation(), 1.6, Material.PURPLE_STAINED_GLASS, 8);
+            // Grandes ailes, et cinq lignes au sol qui montrent le cône et suivent le regard jusqu'au tir
+            Fx.Model wings = Fx.model(c.getLocation(), c.getLocation().getYaw(), 0.3, 32, WINGS);
+            List<Fx.Model> lanes = new ArrayList<>();
+            for (int k = 0; k < 5; k++) lanes.add(Fx.model(c.getLocation(), c.getLocation().getYaw() - 15 + 7.5 * k, 1, 22,
+                    List.of(new Fx.Part(Material.MAGENTA_STAINED_GLASS, 0, 0.06, 5.8, 0.35, 0.03, 9.6))));
+            Kit.repeat(0, 1, 30, i -> {
+                if (i == 29 || !Kit.alive(c) || Stealth.is(c)) { wings.remove(); lanes.forEach(Fx.Model::remove); return; }
+                Location at = c.getLocation();
+                wings.move(at);
+                if (i % 5 == 0) wings.pose(at.getYaw(), i % 10 == 0 ? -8 : 14, 1.25, 5); // battement d'ailes
+                for (int k = 0; k < 5; k++) { lanes.get(k).move(at); lanes.get(k).pose(at.getYaw() - 15 + 7.5 * k, 0, 1, 1); }
+            });
             Kit.sound(c, Sound.ENTITY_PHANTOM_FLAP, 1f, 0.7f);
             Kit.later(20, () -> {
                 if (!Kit.alive(c) || !Kit.hasChampion(c)) return;
                 Set<UUID> hit = new HashSet<>(); // la rafale ne blesse chaque ennemi qu'une fois
+                long now = System.currentTimeMillis();
+                lanes.forEach(Fx.Model::remove);
+                Fx.slash(c, 2.5, 30, Material.MAGENTA_STAINED_GLASS);
                 for (int i = -2; i <= 2; i++) {
                     Vector dir = Kit.facing(c).rotateAroundY(Math.toRadians(7.5 * i));
-                    Kit.shotFrom(c, c.getLocation().add(0, 1.1, 0), dir, 10.6, 0.7, 30, true, Material.FEATHER, null,
-                            e -> { if (hit.add(e.getUniqueId())) Kit.phys(c, e, dmg); }, (hits, at) -> plant(at));
+                    fly(c, c.getLocation().add(0, 1.1, 0), dir, 10.6, 0.7, 30, true, 2.2, QUILL, null,
+                            e -> { if (hit.add(e.getUniqueId())) Kit.phys(c, e, dmg); }, (hits, at) -> plant(at, now));
                 }
                 Kit.sound(c, Sound.ENTITY_PLAYER_ATTACK_SWEEP, 1f, 0.7f);
             });

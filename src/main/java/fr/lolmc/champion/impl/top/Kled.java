@@ -1,5 +1,7 @@
 package fr.lolmc.champion.impl.top;
 
+import org.bukkit.entity.Display;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
@@ -41,6 +43,38 @@ public final class Kled extends BaseChampion {
     private LivingEntity marked;
     private final Recast joust = new Recast();
     private boolean charging = false;
+    private final List<Display> joustMark = new ArrayList<>(); // marque affichée sur la cible du E
+
+    /** Skaarl : corps, tête, mâchoire, queue et pattes. */
+    private static final List<Fx.Part> SKAARL = List.of(
+            new Fx.Part(Material.ORANGE_TERRACOTTA, 0, 0.55, 0, 0.8, 0.6, 1.5), new Fx.Part(Material.YELLOW_TERRACOTTA, 0, 0.3, 0, 0.6, 0.2, 1.3),
+            new Fx.Part(Material.ORANGE_TERRACOTTA, 0, 0.85, 1.15, 0.65, 0.4, 0.8, -0.2), new Fx.Part(Material.RED_TERRACOTTA, 0, 0.55, 1.15, 0.55, 0.12, 0.7, 0.25),
+            new Fx.Part(Material.ORANGE_TERRACOTTA, 0, 0.65, -1.2, 0.3, 0.3, 1.1, 0.3),
+            new Fx.Part(Material.BROWN_TERRACOTTA, 0.45, 0.25, 0.45, 0.22, 0.5, 0.3), new Fx.Part(Material.BROWN_TERRACOTTA, -0.45, 0.25, 0.45, 0.22, 0.5, 0.3),
+            new Fx.Part(Material.BROWN_TERRACOTTA, 0.45, 0.25, -0.5, 0.22, 0.5, 0.3), new Fx.Part(Material.BROWN_TERRACOTTA, -0.45, 0.25, -0.5, 0.22, 0.5, 0.3));
+    /** Piège à ours : deux mâchoires dentées ouvertes et leur corde. */
+    private static final List<Fx.Part> BEAR_TRAP = List.of(
+            new Fx.Part(Material.IRON_BLOCK, 0, 0.3, 0.1, 0.9, 0.1, 0.5, -0.6), new Fx.Part(Material.IRON_BLOCK, 0, -0.3, 0.1, 0.9, 0.1, 0.5, 0.6),
+            new Fx.Part(Material.POLISHED_BLACKSTONE, 0, 0, -0.2, 0.5, 0.35, 0.25),
+            new Fx.Part(Material.WHITE_CONCRETE, 0.3, 0.3, 0.4, 0.1, 0.25, 0.1), new Fx.Part(Material.WHITE_CONCRETE, -0.3, 0.3, 0.4, 0.1, 0.25, 0.1),
+            new Fx.Part(Material.WHITE_CONCRETE, 0, -0.3, 0.4, 0.1, 0.25, 0.1), new Fx.Part(Material.BROWN_TERRACOTTA, 0, 0, -0.9, 0.1, 0.1, 1.2));
+    private static final List<Fx.Part> LANCE = List.of(new Fx.Part(Material.STRIPPED_DARK_OAK_LOG, 0.5, 1.1, 1, 0.14, 0.14, 2.2),
+            new Fx.Part(Material.GOLD_BLOCK, 0.5, 1.1, 2.3, 0.24, 0.24, 0.5), new Fx.Part(Material.RED_WOOL, 0.5, 1.1, 1.8, 0.3, 0.3, 0.12));
+
+    /** Modèle qui vole en ligne droite avec son projectile, jusqu'à la portée ou jusqu'à {@code done[0]}. */
+    private static void fly(Location from, Vector dir, double speed, double range, boolean[] done, List<Fx.Part> parts) {
+        if (dir.lengthSquared() < 1e-9) return;
+        Vector d = dir.clone().normalize();
+        Location at = from.clone().setDirection(d);
+        double step = speed / 20;
+        int n = (int) Math.ceil(range / step);
+        Fx.Model m = Fx.model(from, at.getYaw(), 1, n + 5, parts);
+        m.pose(at.getYaw(), at.getPitch(), 1, 1);
+        Kit.repeat(0, 1, n + 1, i -> {
+            if (done[0] || i >= n) { m.remove(); return; }
+            m.move(from.clone().add(d.clone().multiply(Math.min(range, (i + 1) * step))));
+        });
+    }
 
     public Kled() {
         super("kled", "Kled", ChampionRole.TOP,
@@ -85,9 +119,15 @@ public final class Kled extends BaseChampion {
         endFrenzy(c);
         swapQ(c);
         pistol.resetCooldown(c);
-        Kit.cleanse(c);
+        Kit.ccImmune(c, 10);
         Kit.untargetable(c, 10);
-        Kit.dash(c, c.getLocation().subtract(Kit.facing(c).multiply(3)), 12, null);
+        // Skaarl détale devant pendant que Kled saute en arrière (2 blocs en 0,5 s)
+        Location flee = c.getLocation();
+        Vector away = Kit.facing(c);
+        Fx.Model skaarl = Fx.model(flee, flee.getYaw(), 1, 26, SKAARL);
+        Kit.repeat(0, 1, 25, i -> skaarl.move(flee.clone().add(away.clone().multiply(i * 0.4)).add(0, Math.abs(Math.sin(i * 0.8)) * 0.25, 0)));
+        Fx.scatter(flee, 1.5, Material.ORANGE_TERRACOTTA, 10);
+        Kit.dash(c, c.getLocation().subtract(away.clone().multiply(2)), 4, null);
         Kit.sound(c, Sound.ENTITY_RAVAGER_HURT, 1f, 1.5f);
         Kit.msg(c, "🦎 Skaarl s'enfuit ! Combats pour regagner son courage", NamedTextColor.GOLD);
     }
@@ -102,6 +142,8 @@ public final class Kled extends BaseChampion {
         getResourceSystem().setCurrent(0);
         setLolAttackRange(125);
         swapQ(c);
+        Fx.model(c.getLocation(), c.getLocation().getYaw(), 1, 22, SKAARL).ride(c, 1, 20);
+        Fx.rise(c, Material.LIME_STAINED_GLASS, 10);
         Kit.sound(c, Sound.ENTITY_RAVAGER_ROAR, 1f, 1.5f);
         Kit.msg(c, "🦎 Skaarl est de retour !", NamedTextColor.GREEN);
     }
@@ -129,6 +171,7 @@ public final class Kled extends BaseChampion {
     @Override public void onDeath(Player self, Player killer) { // réapparaît en selle
         endFrenzy(self);
         marked = null;
+        Fx.clear(joustMark);
         kledRatio = 1;
         getResourceSystem().setCurrent(0);
         if (!mounted) {
@@ -176,17 +219,20 @@ public final class Kled extends BaseChampion {
             int rank = Kit.rank(c, 2);
             if (rank == 0) return;
             if (frenzy == 0) {
-                if (getAbility(2).isOnCooldown(c)) return;
+                if (getAbility(2).isOnCooldown(c)) { getAbility(2).reduceCooldown(c, Kit.isChampion(t) ? 1.5 : 0.5); return; }
+                Fx.rise(c, Material.RED_STAINED_GLASS, 10);
                 s.addBonusAttackSpeed(1.50);
                 frenzyUntil = System.currentTimeMillis() + 4000;
                 Kit.sound(c, Sound.ENTITY_RAVAGER_ATTACK, 0.7f, 1.6f);
             }
-            if (++frenzy < 4) return;
+            if (++frenzy < 4) { Fx.cut(t, Material.RED_STAINED_GLASS, 1); return; }
             endFrenzy(c);
             double pct = Kit.at(rank, 0.045, 0.05, 0.055, 0.06, 0.065) + 0.0002 * s.getBonusAD() + 0.00004 * s.getBonusHP();
             double part = pct * Kit.maxHp(t);
             Kit.phys(c, t, Kit.at(rank, 20, 30, 40, 50, 60) + (Kit.isMonster(t) ? Math.min(200, part) : part));
-            Kit.impact(t, Material.RED_STAINED_GLASS);
+            Fx.cut(t, Material.RED_CONCRETE, 3);
+            Fx.slash(c, 2.8, 120, Material.RED_STAINED_GLASS);
+            Kit.sound(c, Sound.ENTITY_PLAYER_ATTACK_CRIT, 1f, 0.7f);
         }
     }
 
@@ -200,27 +246,33 @@ public final class Kled extends BaseChampion {
         private double pull(ChampionStats s) { return Kit.at(getLevel(), 60, 110, 160, 210, 260) + 1.20 * s.getBonusAD(); }
         @Override public void cast(Player c, ChampionStats s, Player t) {
             double dmg = dmg(s), pull = pull(s), slow = Kit.at(getLevel(), 0.30, 0.35, 0.40, 0.45, 0.50);
-            boolean[] caught = {false};
+            boolean[] caught = {false}, done = {false};
+            fly(c.getEyeLocation(), c.getEyeLocation().getDirection(), 16, 8, done, BEAR_TRAP);
             Kit.sound(c, Sound.ENTITY_FISHING_BOBBER_THROW, 1f, 0.7f);
-            Kit.shotFrom(c, c.getEyeLocation(), c.getEyeLocation().getDirection(), 8, 0.45, 16, true, Material.IRON_BARS,
+            Kit.shotFrom(c, c.getEyeLocation(), c.getEyeLocation().getDirection(), 8, 0.45, 16, true, null,
                     e -> !caught[0], e -> {
                 boolean big = Kit.isChampion(e) || Kit.isEpic(e);
                 Kit.phys(c, e, big ? dmg : dmg * 1.5);
                 if (!big && !Kit.isMonster(e)) return; // traverse les sbires
                 caught[0] = true;
-                tether(c, e, pull, slow);
-            }, null);
+                done[0] = true; // le piège s'est refermé sur la cible
+                Fx.cut(e, Material.IRON_BLOCK, 2);
+                Kit.reveal(c, e, 50);
+                if (Kit.alive(e)) tether(c, e, pull, slow);
+            }, (l, at) -> done[0] = true);
         }
         /** Laisse de 1,75 s : tirée si la cible n'est pas sortie du rayon, qui rétrécit. */
         private void tether(Player c, LivingEntity e, double pull, double slow) {
             boolean[] broken = {false};
+            List<Display> jaws = Fx.itemOn(e, Material.IRON_TRAPDOOR, 1, 0.9, 36);
+            Fx.link(c, e, Material.BROWN_TERRACOTTA, 0.12, 6);
             Kit.repeat(5, 5, 7, i -> {
                 if (broken[0]) return;
                 if (!Kit.alive(c) || !Kit.alive(e) || !c.getWorld().equals(e.getWorld())
-                        || Kit.flatDistance(c.getLocation(), e.getLocation()) > 8.65 - 0.25 * i) { broken[0] = true; return; }
-                Vector v = e.getLocation().toVector().subtract(c.getLocation().toVector());
-                if (v.lengthSquared() > 0.5) Kit.beam(c.getLocation().add(0, 1, 0), v, v.length(), Material.IRON_BLOCK, 5);
-                if (i < 6) return;
+                        || Kit.flatDistance(c.getLocation(), e.getLocation()) > 8.65 - 0.25 * i) { broken[0] = true; Fx.clear(jaws); return; }
+                if (i < 6) { Fx.link(c, e, Material.BROWN_TERRACOTTA, 0.12, 6); return; } // corde retendue tant qu'elle tient
+                Fx.clear(jaws);
+                Fx.cut(e, Material.IRON_BLOCK, 3);
                 Kit.phys(c, e, pull);
                 if (!Kit.alive(e)) return;
                 Kit.pull(e, c.getLocation(), 1.5, 10);
@@ -252,7 +304,10 @@ public final class Kled extends BaseChampion {
                     Kit.phys(c, e, hit.add(e.getUniqueId()) ? dmg : dmg * 0.20);
                     if (champ) courage(c, 5); else if (epic) courage(c, 2.5);
                 }, null);
-            Kit.dash(c, c.getLocation().subtract(Kit.facing(c).multiply(3)), 12, null);
+            Location muzzle = c.getLocation().add(Kit.facing(c).multiply(0.9)).add(0, 0.9, 0);
+            Fx.scatter(muzzle, 1, Material.ORANGE_CONCRETE, 8);
+            Fx.trail(c, Material.LIGHT_GRAY_STAINED_GLASS, 6);
+            Kit.dash(c, c.getLocation().subtract(Kit.facing(c).multiply(3)), 10.25, null);
             Kit.sound(c, Sound.ENTITY_GENERIC_EXPLODE, 0.7f, 1.7f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -295,7 +350,7 @@ public final class Kled extends BaseChampion {
                 if (!Kit.alive(m) || Kit.flatDistance(c.getLocation(), m.getLocation()) > 7.65) {
                     cancelCast(); Kit.msg(c, "Cible marquée hors de portée", NamedTextColor.GRAY); return;
                 }
-                joust.close(); marked = null;
+                joust.close(); marked = null; Fx.clear(joustMark);
                 double dist = Kit.flatDistance(c.getLocation(), m.getLocation()) + 2;
                 pass(c, Kit.toward(c.getLocation(), m.getLocation()), dist, speed, dmg, null);
                 return;
@@ -304,23 +359,30 @@ public final class Kled extends BaseChampion {
             marked = null;
             triggerCooldown(c, s); // rendue si une cible est marquée
             pass(c, Kit.facing(c), 5.5, speed, dmg, () -> {
-                if (!Kit.alive(marked)) return;
+                if (!Kit.alive(marked)) { triggerCooldown(c, s); return; } // la recharge part à la fin de la ruée
                 resetCooldown(c);
                 readyAt = System.currentTimeMillis() + 500;
-                joust.open(60, () -> { marked = null; triggerCooldown(c, s); });
+                joust.open(60, () -> { marked = null; Fx.clear(joustMark); triggerCooldown(c, s); });
                 Kit.msg(c, "🐎 Relance Joute pour repasser à travers la cible", NamedTextColor.GOLD);
             });
         }
         private void pass(Player c, Vector dir, double dist, double speed, double dmg, Runnable end) {
             Kit.sound(c, Sound.ENTITY_HORSE_GALLOP, 1f, 0.8f);
+            int ticks = (int) Math.ceil(dist / speed * 20) + 1;
+            Fx.trail(c, Material.ORANGE_STAINED_GLASS, ticks);
+            Fx.Model lance = Fx.model(c.getLocation(), c.getLocation().getYaw(), 1, ticks + 4, LANCE);
+            lance.ride(c, 1, ticks);
             Kit.dashThrough(c, dir, dist, speed, 0.9, e -> {
                 Kit.phys(c, e, dmg);
+                Fx.cut(e, Material.YELLOW_CONCRETE, 2);
                 if (end != null && marked == null && Kit.alive(e) && (Kit.isChampion(e) || Kit.isMonster(e))) {
                     marked = e;
                     Kit.reveal(c, e, 60);
+                    Fx.clear(joustMark);
+                    joustMark.addAll(Fx.itemOn(e, Material.GOLDEN_SPEAR, 2.7, 0.8, 80));
                 }
                 return false;
-            }, () -> { Kit.speed(c, 0.50, 20); if (end != null) end.run(); });
+            }, () -> { lance.remove(); Kit.speed(c, 0.50, 20); if (end != null) end.run(); });
         }
         @Override public String getDynamicDescription(ChampionStats s) {
             return String.format("Ruée : %.0f dégâts physiques aux ennemis traversés et +50%% de vitesse (1 s). Si un champion ou un monstre est touché, "
@@ -346,8 +408,11 @@ public final class Kled extends BaseChampion {
             double[] done = {0};
             int[] stuck = {0};
             BukkitTask[] task = new BukkitTask[1];
+            Fx.Model skaarl = Fx.model(c.getLocation(), c.getLocation().getYaw(), 1.15, 305, SKAARL);
+            skaarl.ride(c, 1.15, 300);
             Runnable end = () -> {
                 task[0].cancel();
+                skaarl.remove();
                 charging = false;
                 Kit.later(40, () -> shields.forEach(v -> s.addShield(-v)));
             };
@@ -357,10 +422,13 @@ public final class Kled extends BaseChampion {
                 if (!Kit.alive(c) || !Kit.hasChampion(c) || !mounted || Kit.immobilized(c) || done[0] >= range || stuck[0] > 10 || i == 299) {
                     end.run(); return;
                 }
+                if (i % 5 == 0) Kit.ccImmune(c, 8); // la charge ne peut pas être arrêtée
                 if (i % 5 == 0 && shields.size() < 10) { s.addShield(part); shields.add(part); }
-                if (i % 6 == 0) {
+                if (i % 8 == 0) {
                     trail.add(c.getLocation()); dropped.add(System.currentTimeMillis());
-                    Kit.ring(c.getLocation(), 0.8, Material.ORANGE_STAINED_GLASS, 180);
+                    Fx.model(c.getLocation(), c.getLocation().getYaw(), 1, 180, List.of( // flèche au sol, dans le sens de la charge
+                            new Fx.Part(Material.ORANGE_STAINED_GLASS, 0, 0.05, -0.2, 0.5, 0.05, 1.6), new Fx.Part(Material.YELLOW_STAINED_GLASS, 0, 0.06, 0.6, 1.3, 0.05, 0.4)));
+                    Kit.sound(c, Sound.ENTITY_HORSE_GALLOP, 0.8f, 0.7f);
                 }
                 // Un champion proche attire la charge ; sinon Kled suit son regard
                 Player target = null; double best = 8;
@@ -373,11 +441,12 @@ public final class Kled extends BaseChampion {
                     end.run();
                     Kit.phys(c, target, pct * power * Kit.maxHp(target));
                     if (Kit.alive(target)) Kit.knockback(target, c.getLocation(), 1.5, 10);
-                    Kit.burst(target.getLocation(), Material.ORANGE_CONCRETE, 1.5);
+                    Fx.explode(target.getLocation(), 2, Material.ORANGE_STAINED_GLASS, Material.ORANGE_TERRACOTTA);
+                    Fx.crack(c.getLocation(), dirTo(c, target), 4, Material.BROWN_TERRACOTTA, 12);
                     Kit.sound(c, Sound.ENTITY_RAVAGER_ATTACK, 1.5f, 0.8f);
                     return;
                 }
-                double step = Math.min(9.5, s.getFinalMovementSpeed() / 100 + 6.0 * Math.min(1, i / 60.0)) / 20;
+                double step = Math.min(9.5, s.getFinalMovementSpeed() / 100 + 6.0 * Math.clamp((i - 10) / 50.0, 0, 1)) / 20; // élan de 0,5 à 3 s
                 Vector dir = target != null ? Kit.toward(c.getLocation(), target.getLocation()) : Kit.facing(c);
                 if (advance(c, dir, step)) { done[0] += step; stuck[0] = 0; } else stuck[0]++;
             });
@@ -391,6 +460,7 @@ public final class Kled extends BaseChampion {
                         Kit.speed(a, 0.40, 12);
             });
         }
+        private Vector dirTo(Player c, Player t) { return Kit.toward(c.getLocation(), t.getLocation()); }
         /** Un pas de la charge : monte les marches, suit les descentes, s'arrête aux murs. */
         private boolean advance(Player c, Vector dir, double dist) {
             Location next = c.getLocation().add(dir.clone().multiply(dist));

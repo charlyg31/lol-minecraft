@@ -1,5 +1,11 @@
 package fr.lolmc.champion.impl.support;
 
+import fr.lolmc.champion.kit.Stealth;
+import org.bukkit.entity.Display;
+import org.bukkit.util.Vector;
+import java.util.List;
+import fr.lolmc.champion.kit.Fx.Part;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
@@ -24,6 +30,28 @@ public final class Rakan extends BaseChampion {
     // Passif Plumes enchantées : bouclier qui revient tout seul
     private long shieldAt = 0;
     private boolean shielded = false;
+
+    private static final List<Part> QUILL = List.of(
+            new Part(Material.WHITE_CONCRETE, 0, 0, 0, 0.1, 0.1, 1.7), new Part(Material.GOLD_BLOCK, 0.18, 0, 0.1, 0.32, 0.06, 1.1), new Part(Material.GOLD_BLOCK, -0.18, 0, 0.1, 0.32, 0.06, 1.1),
+            new Part(Material.RED_CONCRETE, 0, 0, 0.85, 0.3, 0.08, 0.5), new Part(Material.YELLOW_STAINED_GLASS, 0, 0, -0.2, 0.9, 0.04, 0.9));
+    private static final List<Part> WINGS = List.of( // cape de plumes déployée
+            new Part(Material.GOLD_BLOCK, 0.5, 1.4, -0.35, 0.4, 1.3, 0.1), new Part(Material.GOLD_BLOCK, -0.5, 1.4, -0.35, 0.4, 1.3, 0.1),
+            new Part(Material.RED_CONCRETE, 0.9, 1.6, -0.42, 0.38, 1.3, 0.1), new Part(Material.RED_CONCRETE, -0.9, 1.6, -0.42, 0.38, 1.3, 0.1),
+            new Part(Material.GOLD_BLOCK, 1.3, 1.85, -0.5, 0.36, 1.2, 0.1), new Part(Material.GOLD_BLOCK, -1.3, 1.85, -0.5, 0.36, 1.2, 0.1),
+            new Part(Material.YELLOW_CONCRETE, 1.65, 2.15, -0.58, 0.32, 1.0, 0.1), new Part(Material.YELLOW_CONCRETE, -1.65, 2.15, -0.58, 0.32, 1.0, 0.1));
+
+    private static double yaw(Vector d) { return Math.toDegrees(Math.atan2(-d.getX(), d.getZ())); }
+    /** Modèle qui avance avec un projectile ; celui-ci le retire en s'arrêtant. */
+    private static Fx.Model fly(Location start, Vector dir, double speed, double range, List<Part> parts) {
+        Location from = start.clone();
+        Vector d = dir.clone().normalize();
+        double yaw = yaw(d), pitch = -Math.toDegrees(Math.asin(Math.clamp(d.getY(), -1, 1)));
+        int life = (int) (range / speed * 20) + 3;
+        Fx.Model m = Fx.model(from, yaw, 1, life, parts);
+        m.pose(yaw, pitch, 1, 1);
+        Kit.repeat(0, 1, life, i -> { if (m.alive()) m.move(from.clone().add(d.clone().multiply(speed / 20 * (i + 1)))); });
+        return m;
+    }
 
     public Rakan() {
         super("rakan", "Rakan", ChampionRole.SUPPORT,
@@ -50,6 +78,7 @@ public final class Rakan extends BaseChampion {
         } else if (now >= shieldAt) {
             shielded = true;
             s.addShield(full);
+            Fx.shield(self, Material.YELLOW_STAINED_GLASS, 20);
             Kit.sound(self, Sound.ITEM_ARMOR_EQUIP_GOLD, 0.7f, 1.5f);
         }
     }
@@ -71,23 +100,27 @@ public final class Rakan extends BaseChampion {
         private double dmg(ChampionStats s) { return Kit.at(getLevel(), 70, 115, 160, 205, 250) + 0.70 * s.getFinalAP(); }
         @Override public void cast(Player c, ChampionStats s, Player t) {
             double dmg = dmg(s);
-            Kit.shot(c, 9, 0.65, 18.5, false, Material.GOLD_NUGGET, e -> {
+            Location from = c.getEyeLocation(); Vector dir = from.getDirection();
+            Fx.Model quill = fly(from, dir, 18.5, 9, QUILL);
+            Kit.shotFrom(c, from, dir, 9, 0.65, 18.5, false, null, null, e -> {
                 Kit.magic(c, e, dmg);
                 feather(e);
                 Kit.impact(e, Material.YELLOW_STAINED_GLASS);
                 if (Kit.isChampion(e) || Kit.isEpic(e)) bloom(c, Kit.byLevel(c, 40, 210) + 0.55 * s.getFinalAP());
-            }, null);
+            }, (hits, end) -> quill.remove());
             Kit.sound(c, Sound.ENTITY_BREEZE_SHOOT, 1f, 1.5f);
         }
         /** Soin de zone autour de Rakan : au contact d'un champion allié, sinon après 3 s. */
         private void bloom(Player c, double heal) {
             boolean[] done = {false};
+            List<Display> ring = Fx.ringOn(c, 2, Material.YELLOW_STAINED_GLASS, 60);
             Kit.repeat(5, 5, 12, i -> {
                 if (done[0] || !Kit.alive(c) || !Kit.hasChampion(c)) return;
-                if (i % 2 == 0) Kit.ring(c.getLocation(), 2, Material.YELLOW_STAINED_GLASS, 11);
                 if (i < 11 && Kit.allies(c, c.getLocation(), 1.8, false).isEmpty()) return;
                 done[0] = true;
-                for (Player a : Kit.allies(c, c.getLocation(), 2, true)) { Kit.heal(c, a, heal); Kit.impact(a, Material.LIME_STAINED_GLASS); }
+                Fx.clear(ring);
+                Fx.wave(c.getLocation(), 2, Material.LIME_STAINED_GLASS, 10);
+                for (Player a : Kit.allies(c, c.getLocation(), 2, true)) { Kit.heal(c, a, heal); Fx.rise(a, Material.LIME_STAINED_GLASS, 10); }
                 Kit.sound(c, Sound.BLOCK_AMETHYST_BLOCK_CHIME, 1f, 1.4f);
             });
         }
@@ -106,8 +139,12 @@ public final class Rakan extends BaseChampion {
         private double dmg(ChampionStats s) { return Kit.at(getLevel(), 70, 120, 170, 220, 270) + 0.80 * s.getFinalAP(); }
         @Override public void cast(Player c, ChampionStats s, Player t) {
             double dmg = dmg(s);
+            Fx.trail(c, Material.GOLD_BLOCK, 9);
+            Kit.sound(c, Sound.ENTITY_BREEZE_JUMP, 1f, 1.3f);
             Kit.dash(c, Kit.ground(c, 6.5), 17, () -> {
-                Kit.ring(c.getLocation(), 2.75, Material.YELLOW_STAINED_GLASS, 8);
+                if (!Kit.alive(c)) return;
+                Kit.ring(c.getLocation(), 2.75, Material.YELLOW_STAINED_GLASS, 7); // 0,35 s avant l'envol
+                Fx.disc(c.getLocation(), 2.75, Material.YELLOW_STAINED_GLASS, 7);
                 Kit.later(7, () -> {
                     if (!Kit.alive(c)) return;
                     for (var e : Kit.enemies(c, c.getLocation(), 2.75)) {
@@ -115,7 +152,8 @@ public final class Rakan extends BaseChampion {
                         feather(e);
                         if (Kit.alive(e)) Kit.knockup(e, 20);
                     }
-                    Kit.burst(c.getLocation(), Material.GOLD_BLOCK, 2.5);
+                    Fx.explode(c.getLocation(), 2.75, Material.YELLOW_STAINED_GLASS, Material.GOLD_BLOCK);
+                    Fx.rise(c, Material.RED_CONCRETE, 10);
                     Kit.sound(c, Sound.ENTITY_BREEZE_WIND_BURST, 1f, 1.2f);
                 });
             });
@@ -142,7 +180,9 @@ public final class Rakan extends BaseChampion {
             if (ally == null) { cancelCast(); Kit.msg(c, "Aucun allié visé", NamedTextColor.GRAY); return; }
             Kit.shield(c, ally, shield(s), 60);
             Kit.dashTo(c, ally, 12.5 + 0.8 * s.getFinalMovementSpeed() / 100, null);
-            Kit.impact(ally, Material.YELLOW_STAINED_GLASS);
+            Fx.trail(c, Material.GOLD_BLOCK, 14);
+            Fx.link(c, ally, Material.YELLOW_STAINED_GLASS, 0.12, 12);
+            Fx.shield(ally, Material.YELLOW_STAINED_GLASS, 60);
             Kit.sound(c, Sound.ITEM_ELYTRA_FLYING, 0.4f, 1.8f);
             Kit.later(8, () -> c.stopSound(Sound.ITEM_ELYTRA_FLYING));
             if (again.active()) { again.close(); clearCostOverride(); return; }
@@ -167,19 +207,29 @@ public final class Rakan extends BaseChampion {
             Set<UUID> hit = new HashSet<>();
             int[] end = {80};              // durée, +0,25 s par champion touché
             boolean[] first = {true};
+            Kit.slow(c, 0.95, 10); // 0,5 s de lancer
+            Fx.rise(c, Material.GOLD_BLOCK, 12);
+            Kit.sound(c, Sound.ITEM_ARMOR_EQUIP_ELYTRA, 1f, 1.2f);
             Kit.later(10, () -> {
                 if (!Kit.alive(c)) return;
+                Fx.Model wings = Fx.model(c.getLocation(), c.getLocation().getYaw(), 0.4, 125, WINGS);
+                List<Display> ring = Fx.ringOn(c, 1.5, Material.GOLD_BLOCK, 125);
                 Kit.speed(c, 0.75, 80);
                 Kit.sound(c, Sound.ENTITY_FIREWORK_ROCKET_TWINKLE, 1f, 1.2f);
                 Kit.repeat(0, 2, 60, i -> {
                     int now = i * 2;
-                    if (now >= end[0] || !Kit.alive(c) || !Kit.hasChampion(c)) return;
+                    if (now >= end[0] || !Kit.alive(c) || !Kit.hasChampion(c)) { wings.remove(); Fx.clear(ring); return; }
                     Location at = c.getLocation();
-                    if (i % 5 == 0) Kit.ring(at, 1.5, Material.GOLD_BLOCK, 10);
+                    if (Stealth.is(c)) wings.remove();
+                    wings.move(at);
+                    wings.pose(at.getYaw(), 0, 1 + 0.12 * Math.sin(i * 0.8), 2); // battement
+                    if (i % 3 == 0 && !Stealth.is(c)) Fx.trail(c, Material.YELLOW_STAINED_GLASS, 2);
                     for (var e : Kit.enemies(c, at, 1.5)) {
                         if (!hit.add(e.getUniqueId())) continue;
                         Kit.magic(c, e, dmg);
                         feather(e);
+                        Fx.itemOn(e, Material.PINK_TULIP, 2.7, 0.8, charm);
+                        Kit.impact(e, Material.PINK_STAINED_GLASS);
                         Kit.slow(e, 0.75, charm);
                         Kit.charm(e, c, charm);
                         if (!Kit.isChampion(e)) continue;

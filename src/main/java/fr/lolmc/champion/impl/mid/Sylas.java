@@ -1,5 +1,9 @@
 package fr.lolmc.champion.impl.mid;
 
+import java.util.List;
+import java.util.ArrayList;
+import fr.lolmc.champion.kit.Fx.Part;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.LolPlugin;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
@@ -59,6 +63,18 @@ public final class Sylas extends BaseChampion {
 
     private double bonusHp() { return Math.max(0, hpSystem.getMaxHP() - (stats.getFinalMaxHP() - stats.getBonusHP())); }
 
+    /** Chaîne de pétricite : maillons croisés de z = {@code from} à {@code to}, terminés par une menotte. */
+    private static List<Part> chain(double from, double to) {
+        List<Part> l = new ArrayList<>();
+        int i = 0;
+        for (double z = from; z < to - 0.3; z += 0.6, i++)
+            l.add(i % 2 == 0 ? new Part(Material.POLISHED_DEEPSLATE, 0, 0, z + 0.3, 0.36, 0.1, 0.62) : new Part(Material.IRON_BLOCK, 0, 0, z + 0.3, 0.1, 0.36, 0.62));
+        l.add(new Part(Material.IRON_BLOCK, 0, 0, to, 0.5, 0.5, 0.4));
+        l.add(new Part(Material.LIGHT_BLUE_STAINED_GLASS, 0, 0, to, 0.65, 0.65, 0.2));
+        return l;
+    }
+    private static double yaw(Vector dir) { return Math.toDegrees(Math.atan2(-dir.getX(), dir.getZ())); }
+
     @Override public void onAbilityCast(Player self, int slot) {
         volleys = Math.min(3, volleys + 1);
         volleysUntil = System.currentTimeMillis() + 4000;
@@ -78,7 +94,8 @@ public final class Sylas extends BaseChampion {
             if (Kit.isMinion(e) && Kit.hp(e) - side < 25) Kit.pure(c, e, Kit.hp(e) + 25);
             else Kit.magic(c, e, Kit.isMonster(e) ? 1.15 * side : side);
         }
-        Kit.ring(c.getLocation(), 3, Material.IRON_CHAIN, 6);
+        Fx.slash(c, 3.65, 345, Material.POLISHED_DEEPSLATE); // les chaînes tournoient tout autour
+        Fx.cut(t, Material.LIGHT_BLUE_STAINED_GLASS, 2);
         Kit.sound(c, Sound.BLOCK_CHAIN_BREAK, 1f, 0.8f);
         if (--volleys <= 0) { endVolleys(); return true; }
         // Cumul suivant : armé quand la prochaine attaque est de toute façon prête
@@ -140,24 +157,34 @@ public final class Sylas extends BaseChampion {
         private double boom(ChampionStats s) { return Kit.at(getLevel(), 60, 115, 170, 225, 280) + 0.80 * s.getFinalAP(); }
         @Override public void cast(Player c, ChampionStats s, Player t) {
             double lash = lash(s), boom = boom(s), slow = Kit.at(getLevel(), 0.15, 0.20, 0.25, 0.30, 0.35);
-            Location at = Kit.ground(c, 7.75);
+            Location at = Kit.ground(c, 7.75), from = c.getLocation();
+            Vector side = Kit.toward(from, at).rotateAroundY(Math.PI / 2).multiply(1.5);
+            Kit.slow(c, 0.95, 8);
+            // Les deux chaînes se déploient pendant le lancer et restent tendues jusqu'à l'explosion
+            for (int sign = -1; sign <= 1; sign += 2) {
+                Location start = from.clone().add(side.clone().multiply(sign)).add(0, 0.4, 0);
+                double a = yaw(Kit.toward(start, at));
+                var m = Fx.model(start, a, 0.05, 20, chain(0, Kit.flatDistance(start, at) + 1));
+                Kit.later(3, () -> m.pose(a, 0, 1, 5));
+            }
+            Kit.ring(at, 1.9, Material.LIGHT_BLUE_STAINED_GLASS, 8);
             Kit.later(8, () -> {
                 if (!Kit.alive(c)) return;
                 Set<UUID> hit = new HashSet<>();
-                Location from = c.getLocation();
-                Vector side = Kit.toward(from, at).rotateAroundY(Math.PI / 2).multiply(1.5);
                 for (int sign = -1; sign <= 1; sign += 2) { // deux chaînes qui se croisent au point visé
                     Location start = from.clone().add(side.clone().multiply(sign));
                     double len = Kit.flatDistance(start, at) + 1;
-                    Kit.beam(start.clone().add(0, 0.6, 0), Kit.toward(start, at), len, Material.IRON_CHAIN, 10);
                     for (var e : Kit.inLine(c, start, Kit.toward(start, at), len, 0.4)) {
                         if (!hit.add(e.getUniqueId())) continue;
                         Kit.magic(c, e, lash);
                         Kit.slow(e, slow, 30);
+                        Kit.impact(e, Material.POLISHED_DEEPSLATE);
                     }
                 }
                 Kit.sound(c, Sound.BLOCK_CHAIN_PLACE, 1f, 0.6f);
-                Kit.blast(c, at, 1.9, 12, Material.LIGHT_BLUE_STAINED_GLASS, l -> {
+                Kit.blast(c, at, 1.9, 12, Material.LIGHT_BLUE_STAINED_GLASS, l -> { // 0,6 s plus tard
+                    Fx.sphere(at.clone().add(0, 0.8, 0), 1.3, Material.MAGENTA_STAINED_GLASS, 9);
+                    at.getWorld().playSound(at, Sound.ENTITY_GENERIC_EXPLODE, 0.8f, 1.4f);
                     for (var e : l) Kit.magic(c, e, Kit.isMinion(e) ? 0.40 * boom : boom);
                 });
             });
@@ -179,12 +206,18 @@ public final class Sylas extends BaseChampion {
             LivingEntity e = Kit.aimed(c, 4.65);
             if (e == null) { cancelCast(); Kit.msg(c, "Aucune cible visée", NamedTextColor.GRAY); return; }
             double dmg = dmg(s), heal = heal(s);
+            Fx.trail(c, Material.RED_STAINED_GLASS, 7);
             Kit.dashTo(c, e, 16, () -> {
                 boolean champion = Kit.isChampion(e);
                 double missing = 1 - Kit.hpRatio(c);
                 Kit.magic(c, e, dmg);
-                Kit.impact(e, Material.REDSTONE_BLOCK);
-                if (champion) Kit.heal(c, c, heal * (1 + missing)); // jusqu'au double selon les PV manquants
+                Fx.cut(e, Material.REDSTONE_BLOCK, 3);
+                Fx.wave(e.getLocation(), 1.2, Material.RED_STAINED_GLASS, 7);
+                if (champion) { // jusqu'au double selon les PV manquants
+                    Kit.heal(c, c, heal * (1 + missing));
+                    Fx.link(e, c, Material.REDSTONE_BLOCK, 0.15, 10);
+                    Fx.rise(c, Material.REDSTONE_BLOCK, missing > 0.5 ? 14 : 8);
+                }
                 Kit.sound(c, Sound.ENTITY_PLAYER_ATTACK_CRIT, 1f, 0.7f);
             });
         }
@@ -206,6 +239,7 @@ public final class Sylas extends BaseChampion {
         @Override public void cast(Player c, ChampionStats s, Player t) {
             if (!recast.active()) { // Évasion
                 Kit.dashForward(c, 4, 14.5, null);
+                Fx.trail(c, Material.LIGHT_BLUE_STAINED_GLASS, 6);
                 Kit.sound(c, Sound.ENTITY_BREEZE_JUMP, 0.8f, 0.8f);
                 readyAt = System.currentTimeMillis() + 200;
                 deferCooldown(); overrideCost(0);
@@ -218,12 +252,28 @@ public final class Sylas extends BaseChampion {
             Kit.later(5, () -> {
                 if (!Kit.alive(c)) return;
                 Kit.sound(c, Sound.ITEM_TRIDENT_THROW, 1f, 0.7f);
-                Kit.shot(c, 9.5, 0.6, 18, false, Material.IRON_CHAIN, e -> {
+                Location from = c.getEyeLocation().subtract(0, 0.4, 0);
+                Vector dir = from.getDirection();
+                Fx.Model[] chains = new Fx.Model[2]; // deux chaînes jumelles, larges comme le sort
+                for (int k = 0; k < 2; k++) {
+                    chains[k] = Fx.model(from, from.getYaw(), 1, 14, chain(-3, 0));
+                    chains[k].pose(from.getYaw(), from.getPitch(), 1, 1);
+                }
+                Vector gap = new Vector(-dir.getZ(), 0, dir.getX()).multiply(0.35);
+                Kit.repeat(0, 1, 11, i -> { for (int k = 0; k < 2; k++) chains[k].move(from.clone().add(dir.clone().multiply(0.9 * (i + 1))).add(gap.clone().multiply(k == 0 ? 1 : -1))); });
+                Kit.shotFrom(c, from, dir, 9.5, 0.6, 18, false, null, null, e -> {
+                    Fx.link(c, e, Material.IRON_BLOCK, 0.16, 12);
+                    Fx.trail(c, Material.LIGHT_BLUE_STAINED_GLASS, 11);
+                    Kit.impact(e, Material.IRON_BLOCK);
                     Kit.magic(c, e, dmg);
                     Kit.stun(e, 10);
                     Kit.reveal(c, e, 20);
-                    Kit.dashTo(c, e, 18, () -> { if (Kit.alive(e)) Kit.knockup(e, 10); });
-                }, null);
+                    Kit.dashTo(c, e, 18, () -> {
+                        if (!Kit.alive(e)) return;
+                        Kit.knockup(e, 10);
+                        Fx.explode(e.getLocation(), 1.3, Material.LIGHT_BLUE_STAINED_GLASS, Material.POLISHED_DEEPSLATE);
+                    });
+                }, (hits, at) -> { for (var m : chains) m.remove(); });
             });
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -248,6 +298,7 @@ public final class Sylas extends BaseChampion {
             deferCooldown(); overrideCost(0);
             flying = true;
             Kit.reveal(c, e, 17);
+            Fx.ringOn(e, 1, Material.PURPLE_STAINED_GLASS, 17);
             Kit.homing(c, e, 22, Material.IRON_CHAIN, () -> steal(c, e));
             Kit.later(40, () -> { // chaînes perdues (cible morte, mur de vent…)
                 if (!flying) return;
@@ -267,7 +318,21 @@ public final class Sylas extends BaseChampion {
             pendingUntil = 0;
             stolenFrom.put(e.getUniqueId(), System.currentTimeMillis() + (long) (2000 * stolen.getCurrentCooldown(null)));
             Kit.msg(c, "⛓ Ultime volé : " + stolen.getName(), NamedTextColor.LIGHT_PURPLE);
-            Kit.impact(e, Material.PURPLE_STAINED_GLASS);
+            // L'essence de l'ultime est arrachée puis ramenée le long des chaînes
+            Fx.link(c, e, Material.IRON_BLOCK, 0.14, 16);
+            Fx.link(c, e, Material.PURPLE_STAINED_GLASS, 0.4, 16);
+            Fx.explode(e.getLocation(), 1.5, Material.PURPLE_STAINED_GLASS, Material.AMETHYST_BLOCK);
+            Kit.repeat(0, 1, 14, new java.util.function.IntConsumer() {
+                final Fx.Model orb = Fx.model(e.getLocation().add(0, 1, 0), 0, 1, 16, List.of(new Part(Material.AMETHYST_BLOCK, 0, 0, 0, 0.45, 0.45, 0.45),
+                        new Part(Material.MAGENTA_STAINED_GLASS, 0, 0, 0, 0.8, 0.8, 0.8), new Part(Material.PURPLE_STAINED_GLASS, 0, 0, 0, 1.1, 0.3, 1.1)));
+                final Location start = e.getLocation().add(0, 1, 0);
+                @Override public void accept(int i) {
+                    if (!Kit.alive(c) || !c.getWorld().equals(start.getWorld())) { orb.remove(); return; }
+                    orb.move(start.clone().add(c.getLocation().add(0, 1, 0).toVector().subtract(start.toVector()).multiply((i + 1) / 14.0)));
+                    if (i % 2 == 0) orb.pose(i * 25, 0, 1, 2);
+                    if (i == 13) { orb.remove(); Fx.rise(c, Material.AMETHYST_BLOCK, 12); }
+                }
+            });
             refreshSlot(c, 4);
         }
         private void castStolen(Player c, ChampionStats s, Player t) {

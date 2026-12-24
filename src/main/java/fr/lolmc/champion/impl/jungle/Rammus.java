@@ -3,6 +3,7 @@ package fr.lolmc.champion.impl.jungle;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
 import fr.lolmc.stats.ChampionStats;
 import fr.lolmc.stats.ResourceSystem;
@@ -14,6 +15,8 @@ import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.util.Vector;
+
+import java.util.List;
 
 /** Rammus, valeurs du wiki LoL. */
 public final class Rammus extends BaseChampion {
@@ -34,6 +37,19 @@ public final class Rammus extends BaseChampion {
         setAbility(0, new AA()); setAbility(1, new Q());
         setAbility(2, new W()); setAbility(3, new E()); setAbility(4, new R());
         initSystems(8, ResourceSystem.ResourceType.MANA, 310, 33, 7.85, 0.5);
+    }
+
+    /** Carapace roulée en boule, hérissée de piques. */
+    private static List<Fx.Part> shell() {
+        Material s = Material.GREEN_TERRACOTTA, p = Material.BONE_BLOCK;
+        return List.of(new Fx.Part(s, 0, 0, 0, 1.5, 1.3, 1.3), new Fx.Part(s, 0, 0, 0, 1.45, 1.3, 1.3, 0.785),
+                new Fx.Part(Material.YELLOW_TERRACOTTA, 0, 0, 0, 0.5, 1.4, 1.4), new Fx.Part(Material.YELLOW_TERRACOTTA, 0, 0, 0, 0.5, 1.4, 1.4, 0.785),
+                new Fx.Part(p, 0.45, 0.85, 0, 0.2, 0.4, 0.2), new Fx.Part(p, -0.45, -0.85, 0, 0.2, 0.4, 0.2),
+                new Fx.Part(p, -0.45, 0, 0.85, 0.2, 0.2, 0.4), new Fx.Part(p, 0.45, 0, -0.85, 0.2, 0.2, 0.4));
+    }
+    /** Fissures en étoile autour d'un impact. */
+    private static void cracks(Location at, double length, int ticks) {
+        for (int a = 0; a < 5; a++) Fx.crack(at, new Vector(0, 0, 1).rotateAroundY(a * Math.PI * 0.4), length, Material.BROWN_TERRACOTTA, ticks);
     }
 
     private Q q() { return (Q) getAbility(1); }
@@ -59,6 +75,7 @@ public final class Rammus extends BaseChampion {
     /** Boule défensive : les attaques de base reçues sont renvoyées en partie. */
     @Override public void onBasicAttacked(Player self, Player attacker) {
         if (!w().active()) return;
+        Fx.cut(attacker, Material.LIME_STAINED_GLASS, 1);
         Kit.magic(self, attacker, 15 + 0.10 * (getStats().getFinalArmor() + getStats().getFinalMagicResist()));
     }
 
@@ -68,6 +85,7 @@ public final class Rammus extends BaseChampion {
 
     class Q extends BaseAbility {
         private BukkitTask roll;
+        private Fx.Model ball;
         private double speed = 0; // vitesse accordée en ce moment
         private long startedAt = 0;
         Q() {
@@ -81,6 +99,7 @@ public final class Rammus extends BaseChampion {
         void stop(Player c) {
             if (roll == null) return;
             roll.cancel(); roll = null;
+            if (ball != null) { ball.remove(); ball = null; }
             setSpeed(0);
             clearCostOverride();
             triggerCooldown(c, getStats());
@@ -98,12 +117,19 @@ public final class Rammus extends BaseChampion {
             double dmg = dmg(s), slow = Kit.at(getLevel(), 0.40, 0.50, 0.60, 0.70, 0.80), ms = s.getFinalMovementSpeed();
             double perSec = Kit.byLevel(c, 0.25, 0.3917), cap = Kit.byLevel(c, 1.50, 2.35);
             Kit.sound(c, Sound.ENTITY_IRON_GOLEM_STEP, 1f, 0.6f);
+            Fx.Model b = ball = Fx.model(c.getLocation().add(0, 0.95, 0), c.getLocation().getYaw(), 1, 124, shell());
+            Kit.repeat(0, 1, 121, i -> { // la boule tourne de plus en plus vite
+                if (!b.alive()) return;
+                if (!Kit.alive(c) || fr.lolmc.champion.kit.Stealth.is(c)) { b.remove(); return; }
+                b.move(c.getLocation().add(0, 0.95, 0));
+                if (i % 2 == 0) b.pose(c.getLocation().getYaw(), (i * 15 + i * i * 0.15) % 360, 1, 2);
+            });
             roll = Kit.repeat(0, 2, 61, i -> {
                 if (!Kit.alive(c) || !Kit.hasChampion(c) || i >= 60) { stop(c); return; }
                 setSpeed(ms * Math.min(cap, perSec * (i / 10.0 + 0.1)));
                 if (i % 5 == 0) {
                     Kit.disarm(c, 11); // pas d'attaque en roulant
-                    Kit.ring(c.getLocation(), 0.9, Material.ORANGE_STAINED_GLASS, 10);
+                    Fx.scatter(c.getLocation(), 0.9, Material.COARSE_DIRT, 5);
                 }
                 if (Kit.enemies(c, c.getLocation(), 1.4).isEmpty()) return;
                 stop(c);
@@ -118,7 +144,7 @@ public final class Rammus extends BaseChampion {
                 Kit.reveal(c, e, 8);
                 Kit.slow(e, slow, 28); // 1 s après l'étourdissement
             }
-            Kit.burst(at, Material.ORANGE_STAINED_GLASS, radius);
+            Fx.explode(at, radius, Material.ORANGE_STAINED_GLASS, Material.COARSE_DIRT);
             Kit.sound(c, Sound.ENTITY_IRON_GOLEM_ATTACK, 1f, 0.7f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -129,6 +155,7 @@ public final class Rammus extends BaseChampion {
 
     class W extends BaseAbility {
         private BukkitTask expiry;
+        private Fx.Model guard;
         private double armor, mr;
         private long startedAt = 0;
         W() {
@@ -141,6 +168,7 @@ public final class Rammus extends BaseChampion {
         void stop(Player c) {
             if (expiry == null) return;
             expiry.cancel(); expiry = null;
+            if (guard != null) { guard.remove(); guard = null; }
             getStats().addBonusArmor(-armor); getStats().addBonusMR(-mr);
             clearCostOverride();
             triggerCooldown(c, getStats());
@@ -159,7 +187,16 @@ public final class Rammus extends BaseChampion {
             mr = Kit.at(getLevel(), 20, 25, 30, 35, 40) + pct() * s.getFinalMagicResist();
             s.addBonusArmor(armor); s.addBonusMR(mr);
             expiry = Kit.later(140, () -> stop(c));
-            Kit.ring(c.getLocation(), 1, Material.GREEN_STAINED_GLASS, 20);
+            // Plaques d'écaille autour du corps, piques vers l'extérieur
+            Material g = Material.GREEN_TERRACOTTA, p = Material.BONE_BLOCK;
+            guard = Fx.model(c.getLocation(), c.getLocation().getYaw(), 1, 142, List.of(
+                    new Fx.Part(g, 0.55, 0.75, 0, 0.15, 1.1, 0.8), new Fx.Part(g, -0.55, 0.75, 0, 0.15, 1.1, 0.8),
+                    new Fx.Part(g, 0, 0.95, -0.5, 1.0, 1.4, 0.2), new Fx.Part(Material.YELLOW_TERRACOTTA, 0, 0.6, 0.55, 0.8, 0.7, 0.12),
+                    new Fx.Part(p, 0.8, 0.9, 0, 0.4, 0.16, 0.16), new Fx.Part(p, -0.8, 0.9, 0, 0.4, 0.16, 0.16),
+                    new Fx.Part(p, 0.25, 1.35, -0.75, 0.16, 0.16, 0.45, -0.5), new Fx.Part(p, -0.25, 1.35, -0.75, 0.16, 0.16, 0.45, -0.5),
+                    new Fx.Part(p, 0, 0.75, -0.8, 0.18, 0.18, 0.5)));
+            guard.ride(c, 1, 140);
+            Fx.rise(c, Material.LIME_STAINED_GLASS, 6);
             Kit.sound(c, Sound.ITEM_ARMOR_EQUIP_TURTLE, 1f, 0.8f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -183,6 +220,10 @@ public final class Rammus extends BaseChampion {
             }
             int ticks = (int) Kit.at(getLevel(), 24, 28, 32, 36, 40);
             Kit.taunt(e, c, ticks);
+            Fx.icon(e, Material.GOAT_HORN, ticks);
+            Fx.link(c, e, Material.RED_STAINED_GLASS, 0.14, 10);
+            Fx.cut(e, Material.RED_STAINED_GLASS, 2);
+            Fx.rise(c, Material.YELLOW_STAINED_GLASS, 8);
             if (Kit.isMonster(e)) Kit.magic(c, e, dmg(s));
             endFrenzy();
             frenzyAS = Kit.at(getLevel(), 0.20, 0.25, 0.30, 0.35, 0.40);
@@ -216,16 +257,22 @@ public final class Rammus extends BaseChampion {
             Vector path = dest.toVector().subtract(from.toVector());
             int n = (int) Math.max(6, Math.ceil(path.length() / 14 * 20));
             Kit.ring(dest, 4.0, Material.ORANGE_STAINED_GLASS, n);
+            Fx.disc(dest, 4.0, Material.ORANGE_STAINED_GLASS, n);
+            if (rolling) Kit.ring(dest, 2.5, Material.RED_STAINED_GLASS, n); // épicentre qui projette
+            Fx.Model ball = Fx.model(from.clone().add(0, 0.95, 0), from.getYaw(), 1, n + 2, shell());
             Kit.repeat(0, 1, n, i -> { // saut en cloche, par-dessus les murs
-                if (!Kit.alive(c) || !Kit.hasChampion(c)) return;
+                if (!Kit.alive(c) || !Kit.hasChampion(c)) { ball.remove(); return; }
                 double k = (i + 1) / (double) n;
                 if (i < n - 1) {
                     Location l = from.clone().add(path.clone().multiply(k)).add(0, Math.sin(Math.PI * k) * 2.5, 0);
                     l.setYaw(c.getLocation().getYaw()); l.setPitch(c.getLocation().getPitch());
                     c.setFallDistance(0);
                     if (Kit.free(l)) c.teleport(l);
+                    ball.move(l.clone().add(0, 0.95, 0));
+                    if (i % 2 == 0) ball.pose(l.getYaw(), i * 40 % 360, 1.15, 2);
                     return;
                 }
+                ball.remove();
                 Kit.blinkTo(c, dest);
                 Location at = c.getLocation().clone();
                 for (var e : Kit.enemies(c, at, 4.0)) {
@@ -237,11 +284,14 @@ public final class Rammus extends BaseChampion {
                         Kit.slow(e, ballSlow, 35);
                     }
                 }
-                Kit.burst(at, Material.BROWN_STAINED_GLASS, 4.0);
+                Fx.explode(at, 4.0, Material.BROWN_STAINED_GLASS, Material.COARSE_DIRT);
+                cracks(at, 4.0, 60);
+                Kit.ring(at, 4.0, Material.BROWN_STAINED_GLASS, 70); // zone des répliques
                 Kit.sound(c, Sound.ENTITY_GENERIC_EXPLODE, 1f, 0.7f);
                 Kit.repeat(23, 23, 3, j -> { // trois répliques en 3,5 s
                     if (!Kit.hasChampion(c)) return;
-                    Kit.ring(at, 4.0, Material.BROWN_STAINED_GLASS, 10);
+                    Fx.wave(at, 4.0, Material.BROWN_STAINED_GLASS, 10);
+                    Fx.spikes(at, 3.6, 8, Material.BROWN_TERRACOTTA, 3);
                     for (var e : Kit.enemies(c, at, 4.0)) Kit.slow(e, slow, 30);
                 });
             });

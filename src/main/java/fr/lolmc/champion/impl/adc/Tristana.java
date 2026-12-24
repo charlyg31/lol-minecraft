@@ -3,18 +3,26 @@ package fr.lolmc.champion.impl.adc;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
 import fr.lolmc.stats.ChampionStats;
 import fr.lolmc.stats.ResourceSystem;
+import fr.lolmc.util.TargetingUtil;
 import net.kyori.adventure.text.format.NamedTextColor;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
+import org.bukkit.entity.Display;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitTask;
+import org.bukkit.util.Vector;
 
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 /** Tristana, valeurs du wiki LoL. */
@@ -27,6 +35,10 @@ public final class Tristana extends BaseChampion {
     private int bombStacks = 0;
     private double bombDamage = 0;
     private BukkitTask bombTimer;
+    private int bombEnd = 0; // tick de l'explosion
+    private final List<Display> bombMark = new ArrayList<>(); // bombe et cercle collés à la cible
+
+    private static final Material FIRE = Material.ORANGE_STAINED_GLASS;
 
     public Tristana() {
         super("tristana", "Tristana", ChampionRole.ADC,
@@ -55,19 +67,29 @@ public final class Tristana extends BaseChampion {
     private void addCharge(Player c, LivingEntity t) {
         if (bombed == null || !bombed.equals(t)) return;
         if (++bombStacks >= 4) detonate(c);
-        else Kit.ring(t.getLocation(), 0.5 + 0.2 * bombStacks, Material.ORANGE_STAINED_GLASS, 20);
+        else { showBomb(); Fx.wave(t.getLocation(), 0.8 + 0.3 * bombStacks, FIRE, 6); }
+    }
+    /** Bombe accrochée à la cible : elle grossit à chaque charge, entourée d'une mèche par charge. */
+    private void showBomb() {
+        Fx.clear(bombMark);
+        int left = bombEnd - Bukkit.getCurrentTick();
+        if (left <= 0 || !Kit.alive(bombed)) return;
+        bombMark.addAll(Fx.itemOn(bombed, Material.TNT, 2.7, 0.7 + 0.25 * bombStacks, left));
+        for (int i = 0; i < bombStacks; i++) bombMark.addAll(Fx.itemOn(bombed, Material.FIRE_CHARGE, 3.35 + 0.3 * i, 0.35, left));
+        if (left <= 20) bombMark.addAll(Fx.ringOn(bombed, 3, Material.RED_STAINED_GLASS, left));
     }
 
     private void detonate(Player c) {
         LivingEntity t = bombed;
         if (t == null) return;
         bombed = null;
+        Fx.clear(bombMark);
         if (bombTimer != null) { bombTimer.cancel(); bombTimer = null; }
         if (!c.isOnline() || !Kit.hasChampion(c)) return;
         double dmg = bombDamage * (1 + 0.25 * bombStacks) * (1 + 0.40 * Math.min(1, getStats().getFinalCritChance()));
         boolean reset = bombStacks >= 4 && Kit.isChampion(t);
         Location at = t.getLocation();
-        Kit.burst(at, Material.TNT, 3);
+        Fx.explode(at, 3, FIRE, Material.TNT);
         at.getWorld().playSound(at, Sound.ENTITY_GENERIC_EXPLODE, 1f, 1.2f);
         Set<LivingEntity> hit = new HashSet<>(Kit.enemies(c, at, 3));
         if (Kit.isEnemy(c, t)) hit.add(t);
@@ -82,7 +104,8 @@ public final class Tristana extends BaseChampion {
             // Passif de Charge explosive : un ennemi tué par une attaque explose
             if (Kit.rank(c, 3) > 0 && !Kit.alive(t) && getAbility(3) instanceof E e) {
                 Location at = t.getLocation();
-                Kit.burst(at, Material.ORANGE_STAINED_GLASS, 3);
+                Fx.wave(at, 3, FIRE, 8);
+                Fx.scatter(at, 3, Material.MAGMA_BLOCK, 8);
                 for (var x : Kit.enemies(c, at, 3)) Kit.magic(c, x, e.passive(s));
             }
         }
@@ -96,6 +119,8 @@ public final class Tristana extends BaseChampion {
         }
         @Override public void cast(Player c, ChampionStats s, Player t) {
             Kit.attackSpeed(c, Kit.at(getLevel(), 0.40, 0.60, 0.80, 1.00, 1.20), 140);
+            Fx.rise(c, FIRE, 10);
+            Fx.orbit(c, Material.FIRE_CHARGE, 3, 0.9, 140); // toute la durée du bonus
             Kit.sound(c, Sound.ITEM_CROSSBOW_QUICK_CHARGE_3, 1f, 1.2f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -114,16 +139,19 @@ public final class Tristana extends BaseChampion {
         @Override public void cast(Player c, ChampionStats s, Player t) {
             Location dest = Kit.ground(c, 9);
             double dmg = dmg(s);
-            Kit.ring(dest, 3.5, Material.ORANGE_STAINED_GLASS, 20);
+            int flight = Math.max(4, (int) Math.round(c.getLocation().distance(dest) / 11 * 20));
+            Kit.ring(dest, 3.5, FIRE, 5 + flight); // annonce jusqu'à l'atterrissage
+            Fx.disc(dest, 3.5, FIRE, 5 + flight);
             fr.lolmc.LolPlugin.getInstance().getRuneManager().onDash(c);
-            Kit.later(5, () -> { if (Kit.alive(c)) jump(c, dest, dmg); });
+            Kit.later(5, () -> { if (Kit.alive(c)) jump(c, dest, dmg, flight); });
         }
         /** Vol en cloche, par-dessus les murs. */
-        private void jump(Player c, Location dest, double dmg) {
+        private void jump(Player c, Location dest, double dmg, int n) {
             Location from = c.getLocation();
             if (!from.getWorld().equals(dest.getWorld())) return;
             double dist = from.distance(dest);
-            int n = Math.max(4, (int) Math.round(dist / 11 * 20));
+            Fx.wave(from, 1.4, Material.LIGHT_GRAY_STAINED_GLASS, 7); // souffle du décollage
+            Fx.trail(c, FIRE, n);
             Kit.sound(c, Sound.ENTITY_FIREWORK_ROCKET_LAUNCH, 1f, 0.8f);
             Kit.repeat(0, 1, n, i -> {
                 if (!Kit.alive(c)) return;
@@ -137,7 +165,7 @@ public final class Tristana extends BaseChampion {
                     return;
                 }
                 if (!Kit.blinkTo(c, dest)) Kit.blinkTo(c, from); // arrivée bouchée : retour au départ
-                Kit.burst(c.getLocation(), Material.ORANGE_STAINED_GLASS, 3.5);
+                Fx.explode(c.getLocation(), 3.5, FIRE, Material.MAGMA_BLOCK);
                 Kit.sound(c, Sound.ENTITY_GENERIC_EXPLODE, 1f, 1.3f);
                 for (var e : Kit.enemies(c, c.getLocation(), 3.5)) {
                     Kit.magic(c, e, dmg);
@@ -169,7 +197,10 @@ public final class Tristana extends BaseChampion {
                     detonate(c); // une charge précédente explose avant d'être remplacée
                     bombed = e; bombStacks = 0; bombDamage = dmg;
                     bombTimer = Kit.later(80, () -> { bombTimer = null; detonate(c); });
-                    Kit.ring(e.getLocation(), 0.5, Material.TNT, 20);
+                    int end = bombEnd = Bukkit.getCurrentTick() + 80;
+                    showBomb();
+                    // Dernière seconde : le rayon de l'explosion apparaît autour de la cible
+                    Kit.later(60, () -> { if (bombed == e && bombEnd == end) showBomb(); });
                 });
                 Kit.sound(c, Sound.ENTITY_TNT_PRIMED, 1f, 1.3f);
             });
@@ -194,8 +225,11 @@ public final class Tristana extends BaseChampion {
             int stun = (int) Kit.at(getLevel(), 8, 11, 14);
             Kit.later(5, () -> {
                 if (!Kit.alive(c) || !Kit.alive(e)) return;
-                Location from = c.getLocation();
-                Kit.homing(c, e, 20, Material.FIRE_CHARGE, () -> {
+                Location from = c.getLocation(), eye = c.getEyeLocation();
+                Vector dir = e.getLocation().add(0, 1, 0).toVector().subtract(eye.toVector());
+                Fx.thrust(eye, dir, 2.2, 1.4, FIRE); // flamme de bouche
+                Fx.scatter(eye.clone().add(Kit.flat(dir)).subtract(0, 1, 0), 1.3, Material.LIGHT_GRAY_STAINED_GLASS, 8);
+                TargetingUtil.launchHoming(c, eye, e, 20, new ItemStack(Material.MAGMA_BLOCK), 1.7f, null, true, () -> { // boulet énorme
                     Set<LivingEntity> hit = new HashSet<>(Kit.enemies(c, e.getLocation(), 2));
                     hit.add(e);
                     Kit.magic(c, e, dmg);
@@ -203,10 +237,11 @@ public final class Tristana extends BaseChampion {
                     for (var x : hit) {
                         if (!Kit.alive(x)) continue;
                         Kit.stun(x, stun);
+                        if (x.equals(e) || Kit.isChampion(x)) Fx.trail(x, FIRE, (int) (push / 15 * 20) + 1);
                         Kit.knockback(x, from, push, 15);
                         Kit.reveal(c, x, stun);
                     }
-                    Kit.impact(e, Material.ORANGE_STAINED_GLASS);
+                    Fx.explode(e.getLocation(), 2, FIRE, Material.BLACK_CONCRETE);
                 });
                 Kit.sound(c, Sound.ENTITY_GENERIC_EXPLODE, 1f, 0.9f);
             });

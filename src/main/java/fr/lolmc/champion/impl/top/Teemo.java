@@ -1,5 +1,10 @@
 package fr.lolmc.champion.impl.top;
 
+import java.util.List;
+import org.bukkit.entity.Display;
+import org.bukkit.entity.BlockDisplay;
+import fr.lolmc.champion.kit.Fx.Part;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.LolPlugin;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
@@ -38,6 +43,7 @@ public final class Teemo extends BaseChampion {
     private double appliedMs = 0;
 
     private final Map<UUID, BukkitTask> poisons = new HashMap<>();
+    private final Map<UUID, List<Display>> toxins = new HashMap<>(); // marque du poison au-dessus des cibles
     private final Deque<Kit.Trap> traps = new ArrayDeque<>();
 
     public Teemo() {
@@ -79,6 +85,7 @@ public final class Teemo extends BaseChampion {
         if (now - stillSince < 1500) return;
         hidden = true;
         Stealth.set(self, 12, 0, true);
+        Kit.burst(self.getLocation(), Material.MOSS_BLOCK, 0.8);
         Kit.msg(self, "🍄 Invisible", NamedTextColor.GREEN);
     }
 
@@ -88,6 +95,7 @@ public final class Teemo extends BaseChampion {
         getStats().addBonusAttackSpeed(as - surpriseAS);
         surpriseAS = as;
         surpriseUntil = now + 5000;
+        Fx.rise(self, Material.YELLOW_STAINED_GLASS, 8);
     }
 
     private void setMs(double pct) {
@@ -101,6 +109,13 @@ public final class Teemo extends BaseChampion {
         if (!hidden) stillSince = now;
         if (attacker != null) lastChampionHit = now;
     }
+    /** Pose un effet au-dessus de la cible, en remplaçant le précédent. */
+    private static void mark(Map<UUID, List<Display>> marks, LivingEntity t, Material m, int ticks) {
+        List<Display> old = marks.remove(t.getUniqueId());
+        if (old != null) Fx.clear(old);
+        marks.values().removeIf(l -> l.stream().noneMatch(Display::isValid));
+        marks.put(t.getUniqueId(), Fx.itemOn(t, m, 2.6, 0.5, ticks));
+    }
     @Override public void onDeath(Player self, Player killer) { hidden = false; stillSince = 0; Stealth.end(self); }
 
     class AA extends BasicAttackAbility {
@@ -112,6 +127,8 @@ public final class Teemo extends BaseChampion {
             double mult = Kit.isMonster(t) ? 1.6 : 1;
             double hit = mult * toxicHit(rank), tick = mult * toxicTick(rank);
             Kit.magic(c, t, hit);
+            Kit.impact(t, Material.LIME_CONCRETE);
+            mark(toxins, t, Material.SLIME_BALL, 80);
             BukkitTask old = poisons.remove(t.getUniqueId());
             if (old != null) old.cancel();
             poisons.put(t.getUniqueId(), Kit.dot(c, t, tick * 4, 4, 20, DmgType.MAGICAL));
@@ -136,16 +153,18 @@ public final class Teemo extends BaseChampion {
             LivingEntity e = Kit.aimed(c, 7.45);
             if (e == null) { cancelCast(); Kit.msg(c, "Aucune cible visée", NamedTextColor.GRAY); return; }
             double dmg = dmg(s);
-            int ticks = (int) (blind() * 20);
+            int ticks = (int) (blind() * 20) * (Kit.isChampion(e) ? 1 : 2); // deux fois plus long sur sbires et monstres
             Kit.homing(c, e, 25, Material.TIPPED_ARROW, () -> {
                 Kit.magic(c, e, dmg);
                 Kit.disarm(e, ticks);
-                Kit.impact(e, Material.PURPLE_STAINED_GLASS);
+                Fx.sphere(e.getLocation().add(0, 1.6, 0), 0.6, Material.GREEN_STAINED_GLASS, 14); // nuage devant les yeux
+                Kit.impact(e, Material.LIME_STAINED_GLASS);
+                Fx.itemOn(e, Material.ENDER_EYE, 2.9, 0.7, ticks);
             });
             Kit.sound(c, Sound.ENTITY_LLAMA_SPIT, 1f, 1.4f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
-            return String.format("%.0f dégâts magiques et aveugle la cible %.2f s : ses attaques de base échouent.", dmg(s), blind());
+            return String.format("%.0f dégâts magiques et aveugle la cible %.2f s (le double sur sbires et monstres) : ses attaques de base échouent.", dmg(s), blind());
         }
     }
 
@@ -158,6 +177,9 @@ public final class Teemo extends BaseChampion {
             quickUntil = System.currentTimeMillis() + 3000;
             setMs(2 * Kit.at(getLevel(), 0.12, 0.16, 0.20, 0.24, 0.28));
             if (hidden) Stealth.set(c, 12, 0, true); // ce sort n'interrompt pas la Guérilla
+            else Fx.rise(c, Material.LIME_STAINED_GLASS, 10);
+            // Feuilles soulevées pendant les 3 s de course, jamais s'il est invisible
+            Kit.repeat(0, 5, 12, i -> { if (Kit.alive(c) && Kit.champ(c) == Teemo.this && !Stealth.is(c)) Fx.trail(c, i % 2 == 0 ? Material.LIME_STAINED_GLASS : Material.MOSS_BLOCK, 5); });
             Kit.sound(c, Sound.ENTITY_RABBIT_JUMP, 1f, 1.3f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -199,16 +221,54 @@ public final class Teemo extends BaseChampion {
                 break;
             }
             Location where = at;
-            traps.add(Kit.trap(c, where, 1.6, 20, 6000, Material.RED_MUSHROOM_BLOCK, false, first -> {
-                Kit.burst(where, Material.LIME_STAINED_GLASS, 4.5);
+            throwMushroom(c, where);
+            var trap = Kit.trap(c, where, 1.6, 20, 6000, Material.RED_MUSHROOM_BLOCK, false, first -> {
+                Fx.explode(where, 4.5, Material.LIME_STAINED_GLASS, Material.RED_MUSHROOM_BLOCK);
+                Fx.disc(where, 4.5, Material.GREEN_STAINED_GLASS, 30);
+                for (int k = 0; k < 4; k++) // nuages de spores
+                    Fx.sphere(where.clone().add(2.4 * Math.cos(k * Math.PI / 2), 0.8, 2.4 * Math.sin(k * Math.PI / 2)), 0.9, Material.LIME_STAINED_GLASS, 26);
                 where.getWorld().playSound(where, Sound.ENTITY_PUFFER_FISH_BLOW_UP, 1f, 0.7f);
                 for (var e : Kit.enemies(c, where, 4.5)) {
                     Kit.slow(e, slow, 80);
                     Kit.reveal(c, e, 80);
                     Kit.dot(c, e, dmg, 4, 20, DmgType.MAGICAL);
+                    mark(toxins, e, Material.RED_MUSHROOM, 80);
                 }
-            }).hidden(c));
+            }).hidden(c);
+            traps.add(trap);
+            showToAllies(c, trap, where);
             Kit.sound(c, Sound.ENTITY_SLIME_SQUISH, 1f, 0.8f);
+        }
+        /** Champignon lancé en cloche, visible de tous pendant la seconde où il s'arme. */
+        private void throwMushroom(Player c, Location to) {
+            Location from = c.getLocation().add(0, 1, 0);
+            var m = Fx.model(from, 0, 0.4, 20, List.of(new Part(Material.MUSHROOM_STEM, 0, 0.25, 0, 0.4, 0.5, 0.4),
+                    new Part(Material.RED_MUSHROOM_BLOCK, 0, 0.65, 0, 1.1, 0.35, 1.1), new Part(Material.RED_MUSHROOM_BLOCK, 0, 0.9, 0, 0.7, 0.2, 0.7),
+                    new Part(Material.WHITE_CONCRETE, 0.3, 0.84, 0.3, 0.2, 0.06, 0.2), new Part(Material.WHITE_CONCRETE, -0.35, 0.84, 0.1, 0.18, 0.06, 0.18),
+                    new Part(Material.WHITE_CONCRETE, 0.05, 1.02, -0.1, 0.22, 0.06, 0.22), new Part(Material.BLACK_CONCRETE, 0.1, 0.3, 0.21, 0.07, 0.12, 0.03),
+                    new Part(Material.BLACK_CONCRETE, -0.1, 0.3, 0.21, 0.07, 0.12, 0.03)));
+            Kit.repeat(0, 1, 6, i -> {
+                double k = (i + 1) / 6.0;
+                m.move(from.clone().add(to.toVector().subtract(from.toVector()).multiply(k)).add(0, 1.6 * Math.sin(Math.PI * k), 0));
+                if (i == 5) m.pose(0, 0, 1, 4);
+            });
+            Kit.later(15, () -> m.pose(0, 0, 0.15, 4)); // il s'enterre
+        }
+        /** Une fois armé, seuls Teemo et ses alliés voient le champignon. */
+        private void showToAllies(Player c, Kit.Trap trap, Location where) {
+            Kit.later(18, () -> {
+                if (!trap.active() || !Kit.hasChampion(c)) return;
+                BlockDisplay stem = Kit.display(where, Material.MUSHROOM_STEM, 0.3f, 0.4f), cap = Kit.display(where.clone().add(0, 0.35, 0), Material.RED_MUSHROOM_BLOCK, 0.8f, 0.3f);
+                for (BlockDisplay d : List.of(stem, cap)) {
+                    d.setVisibleByDefault(false);
+                    for (Player p : Kit.allies(c, c.getLocation(), 1e6, true)) p.showEntity(LolPlugin.getInstance(), d);
+                }
+                BukkitTask[] watch = {null};
+                watch[0] = Kit.repeat(2, 2, 3000, i -> {
+                    if (trap.active() && i < 2999) return;
+                    stem.remove(); cap.remove(); watch[0].cancel();
+                });
+            });
         }
         @Override public String getDynamicDescription(ChampionStats s) {
             return String.format("Champignon (5 min) : explose au contact d'un ennemi, %.0f dégâts magiques sur 4 s et ralentissement de %.0f%%.",

@@ -4,11 +4,13 @@ import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
 import fr.lolmc.champion.base.EmpoweredAttack;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
 import fr.lolmc.champion.kit.Stealth;
 import fr.lolmc.champion.kit.Summon;
 import fr.lolmc.stats.ChampionStats;
 import fr.lolmc.stats.ResourceSystem;
+import fr.lolmc.util.TargetingUtil;
 import fr.lolmc.util.TargetingUtil.DmgType;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Location;
@@ -28,6 +30,28 @@ public final class Shaco extends BaseChampion {
 
     // Fin de l'invisibilité de Tromperie (les boîtes et le double ne la rompent pas)
     private long hiddenUntil = 0;
+
+    private static final Material SMOKE = Material.ORANGE_STAINED_GLASS, MAGIC = Material.PURPLE_STAINED_GLASS;
+    /** Boîte fermée. */
+    private static final List<Fx.Part> BOX = List.of(
+            new Fx.Part(Material.RED_CONCRETE, 0, 0.35, 0, 0.8, 0.7, 0.8), new Fx.Part(Material.YELLOW_CONCRETE, 0, 0.35, 0, 0.84, 0.16, 0.84),
+            new Fx.Part(Material.PURPLE_CONCRETE, 0, 0.74, 0, 0.88, 0.1, 0.88));
+    /** Boîte ouverte : le pantin a jailli sur son ressort. */
+    private static final List<Fx.Part> JACK = List.of(
+            new Fx.Part(Material.RED_CONCRETE, 0, 0.35, 0, 0.8, 0.7, 0.8), new Fx.Part(Material.YELLOW_CONCRETE, 0, 0.35, 0, 0.84, 0.16, 0.84),
+            new Fx.Part(Material.PURPLE_CONCRETE, 0, 1.05, -0.5, 0.88, 0.1, 0.88, -1.3),
+            new Fx.Part(Material.IRON_BLOCK, 0, 0.8, 0, 0.34, 0.07, 0.34), new Fx.Part(Material.IRON_BLOCK, 0, 0.97, 0.03, 0.3, 0.07, 0.3),
+            new Fx.Part(Material.IRON_BLOCK, 0, 1.14, 0, 0.26, 0.07, 0.26), new Fx.Part(Material.WHITE_CONCRETE, 0, 1.45, 0, 0.48, 0.48, 0.48),
+            new Fx.Part(Material.RED_CONCRETE, 0, 1.44, 0.28, 0.13, 0.13, 0.13), new Fx.Part(Material.BLACK_CONCRETE, 0.13, 1.56, 0.24, 0.09, 0.12, 0.05),
+            new Fx.Part(Material.BLACK_CONCRETE, -0.13, 1.56, 0.24, 0.09, 0.12, 0.05), new Fx.Part(Material.BLACK_CONCRETE, 0, 1.3, 0.24, 0.3, 0.05, 0.05),
+            new Fx.Part(Material.RED_CONCRETE, 0.2, 1.78, 0, 0.18, 0.35, 0.18), new Fx.Part(Material.PURPLE_CONCRETE, -0.2, 1.78, 0, 0.18, 0.35, 0.18));
+    /** Fait jaillir une boîte ouverte. */
+    private static Fx.Model pop(Location at, double yaw, double scale, int ticks) {
+        Fx.Model m = Fx.model(at, yaw, 0.2 * scale, ticks, JACK);
+        Kit.later(2, () -> m.pose(yaw, 0, 1.2 * scale, 2));
+        Kit.later(5, () -> m.pose(yaw, 0, scale, 3));
+        return m;
+    }
 
     public Shaco() {
         super("shaco", "Shaco", ChampionRole.JUNGLE,
@@ -72,7 +96,7 @@ public final class Shaco extends BaseChampion {
                 Kit.slow(t, Kit.at(Kit.rank(c, 3), 0.20, 0.225, 0.25, 0.275, 0.30), 40);
             if (!behind(c, t)) return;
             Kit.phys(c, t, lvl(20, 35) + 0.20 * s.getBonusAD()); // Traîtrise
-            Kit.impact(t, Material.RED_STAINED_GLASS);
+            Fx.cut(t, Material.RED_STAINED_GLASS, 2);
         }
     }
 
@@ -88,11 +112,14 @@ public final class Shaco extends BaseChampion {
         @Override public void cast(Player c, ChampionStats s, Player t) {
             int ticks = (int) (20 * seconds());
             double bonus = bonus(s);
-            Kit.burst(c.getLocation(), Material.ORANGE_STAINED_GLASS, 1);
+            // La fumée reste au point de départ : rien ne signale l'arrivée
+            Fx.sphere(c.getLocation().add(0, 1, 0), 1.1, SMOKE, 12);
+            Fx.scatter(c.getLocation(), 1.4, Material.GRAY_STAINED_GLASS, 8);
+            Location dest = TargetingUtil.getAimedGroundLocation(c, 4, false);
             Kit.sound(c, Sound.ENTITY_ENDERMAN_TELEPORT, 0.7f, 1.4f);
             hiddenUntil = System.currentTimeMillis() + ticks * 50L;
             Stealth.invisible(c, ticks);
-            Kit.blink(c, 4);
+            Kit.later(3, () -> { if (Kit.alive(c) && c.getWorld().equals(dest.getWorld())) Kit.blinkTo(c, dest); }); // 0,125 s
             EmpoweredAttack.arm(c, ticks * 50L + 250, (a, e, normal) -> {
                 double extra = bonus;
                 if (behind(a, e)) { // dans le dos : coup critique à 160 %, 200 % si un critique était déjà tiré
@@ -101,6 +128,7 @@ public final class Shaco extends BaseChampion {
                     extra = crit ? bonus * s.getFinalCritDamage() : bonus * mult + (mult - 1) * s.getFinalAD();
                 }
                 Kit.phys(a, e, extra);
+                Fx.cut(e, extra > bonus ? Material.RED_CONCRETE : SMOKE, 3);
                 Kit.sound(a, Sound.ENTITY_PLAYER_ATTACK_CRIT, 1f, 1.2f);
                 return false;
             });
@@ -125,18 +153,27 @@ public final class Shaco extends BaseChampion {
             double area = area(s), single = single(s), monster = Kit.at(getLevel(), 20, 35, 50, 65, 80);
             int fear = (int) Kit.at(getLevel(), 10, 15, 20, 25, 30);
             int life = (int) (20 * (40 + 0.10 * s.getFinalAP()));
+            Fx.model(at, c.getLocation().getYaw(), 0.8, 40, BOX); // visible de tous tant qu'elle n'est pas armée
             Kit.trap(c, at, 3, 40, life, Material.JACK_O_LANTERN, false, _ -> {
                 at.getWorld().playSound(at, Sound.ENTITY_WITCH_CELEBRATE, 1f, 1.3f);
                 scare(at, Kit.enemies(c, at, 3), fear);
                 int[] n = {0};
-                Summon.of(c, at, Vex.class, "Boîte surprise").hp(150).fixed().life(100).onTick(box -> {
+                Fx.wave(at, 3, MAGIC, 8); // rayon de la peur
+                double yaw = c.getWorld().equals(at.getWorld()) ? c.getLocation().getYaw() : 0;
+                Fx.Model jack = pop(at, yaw, 1, 106);
+                Summon puppet = Summon.of(c, at, Vex.class, "Boîte surprise").hp(150).fixed().life(100).onTick(box -> {
                     if (n[0]++ % 2 != 0) return; // un tir toutes les 0,5 s
                     var l = Kit.enemies(c, at, 3.5);
                     for (var e : l) {
                         double dmg = (l.size() == 1 ? single : area) + (Kit.isMonster(e) ? monster : 0);
-                        Kit.homingFrom(c, box.location().add(0, 0.6, 0), e, 18, Material.ARROW, () -> Kit.magic(c, e, dmg));
+                        Kit.homingFrom(c, box.location().add(0, 1.4, 0), e, 18, Material.IRON_SWORD, () -> Kit.magic(c, e, dmg));
                     }
-                }).spawn();
+                    if (!l.isEmpty()) { // le pantin se tourne vers sa cible en se penchant
+                        var d = Kit.toward(at, l.getFirst().getLocation());
+                        jack.pose(Math.toDegrees(Math.atan2(-d.getX(), d.getZ())), n[0] % 4 == 1 ? 10 : -6, 1, 5);
+                    }
+                }).onEnd(_ -> { jack.remove(); Fx.scatter(at, 1.2, Material.RED_CONCRETE, 8); }).spawn();
+                puppet.mob().setInvisible(true); // seul le pantin de la boîte se voit
             }).hidden(c);
             Kit.sound(c, Sound.BLOCK_WOOD_PLACE, 0.8f, 1.4f);
         }
@@ -165,6 +202,7 @@ public final class Shaco extends BaseChampion {
             Kit.homing(c, e, 15, Material.IRON_SWORD, () -> {
                 Kit.magic(c, e, Kit.hpRatio(e) < 0.30 ? 1.5 * dmg : dmg);
                 Kit.slow(e, slow, 60);
+                Fx.cut(e, Material.LIME_STAINED_GLASS, 2); // poison
             });
             Kit.sound(c, Sound.ITEM_TRIDENT_THROW, 0.8f, 1.6f);
         }
@@ -189,7 +227,7 @@ public final class Shaco extends BaseChampion {
             if (pending) { // le double obéit : il attaque l'ennemi visé
                 deferCooldown();
                 LivingEntity e = Kit.aimed(c, 15);
-                if (clone != null && clone.alive() && e != null) { clone.focus(e); Kit.msg(c, "🃏 Le double attaque la cible", NamedTextColor.GOLD); }
+                if (clone != null && clone.alive() && e != null) { clone.focus(e); Fx.itemOn(e, Material.IRON_SWORD, 2.7, 0.7, 20); Kit.msg(c, "🃏 Le double attaque la cible", NamedTextColor.GOLD); }
                 else Kit.msg(c, "Vise un ennemi pour diriger le double", NamedTextColor.GRAY);
                 return;
             }
@@ -199,12 +237,14 @@ public final class Shaco extends BaseChampion {
                     single = Kit.at(getLevel(), 25, 50, 75) + 0.15 * s.getFinalAP();
             Kit.untargetable(c, 10);
             Stealth.invisible(c, 10);
-            Kit.burst(c.getLocation(), Material.ORANGE_STAINED_GLASS, 1.5);
+            Fx.sphere(c.getLocation().add(0, 1, 0), 1.6, SMOKE, 14);
+            Fx.scatter(c.getLocation(), 2, MAGIC, 12);
             Kit.sound(c, Sound.ENTITY_WITCH_CELEBRATE, 1f, 0.8f);
             Kit.later(10, () -> {
                 if (!Kit.alive(c)) { finish(c, s); return; }
                 stayHidden(c);
                 Location at = c.getLocation();
+                Fx.wave(at, 1.8, SMOKE, 7); // même bouffée pour les deux : impossible de deviner le vrai
                 Kit.blinkTo(c, at.clone().add(Kit.facing(c).multiply(1.2)));
                 // Le double subit 50 % de dégâts en plus : PV divisés par 1,5
                 clone = Summon.of(c, at, Zombie.class, c.getName()).hp(s.getFinalMaxHP() / 1.5)
@@ -230,15 +270,19 @@ public final class Shaco extends BaseChampion {
         }
         private void explode(Player c, Location at, double boom, double area, double single) {
             if (!c.isOnline() || !Kit.hasChampion(c) || !c.getWorld().equals(at.getWorld())) return;
-            Kit.burst(at, Material.ORANGE_STAINED_GLASS, 2.5);
+            Fx.explode(at, 2.5, SMOKE, Material.PURPLE_CONCRETE);
             at.getWorld().playSound(at, Sound.ENTITY_GENERIC_EXPLODE, 1f, 1.3f);
             var hits = Kit.enemies(c, at, 2.5);
             for (var e : hits) Kit.magic(c, e, boom);
             scare(at, hits, 20);
-            // Mini-boîtes : tirent pendant 5 s
-            Kit.zone(c, at, 3, 100, 10, Material.JACK_O_LANTERN, l -> {
+            // Trois mini-boîtes, prêtes 0,15 s plus tard : tirent pendant 5 s
+            for (int i = 0; i < 3; i++) {
+                double a = Math.toRadians(120 * i);
+                pop(at.clone().add(-1.3 * Math.sin(a), 0, 1.3 * Math.cos(a)), 120 * i, 0.6, 103);
+            }
+            Kit.later(3, () -> Kit.zone(c, at, 3, 100, 10, SMOKE, l -> {
                 for (var e : l) Kit.magic(c, e, l.size() == 1 ? single : area);
-            });
+            }));
         }
         private void finish(Player c, ChampionStats s) {
             pending = false; clone = null;

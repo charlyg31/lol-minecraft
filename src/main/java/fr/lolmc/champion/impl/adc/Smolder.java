@@ -3,6 +3,7 @@ package fr.lolmc.champion.impl.adc;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
 import fr.lolmc.stats.ChampionStats;
 import fr.lolmc.stats.ResourceSystem;
@@ -17,6 +18,7 @@ import org.bukkit.util.Vector;
 
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -29,6 +31,44 @@ public final class Smolder extends BaseChampion {
     // Vol de Flap, flap, flap !
     private boolean flying = false, couldFly = false;
     private float flySpeed = 0.1f;
+
+    /** Maman : corps, cou, tête cornue, queue et pattes, nez vers l'avant. */
+    private static final List<Fx.Part> MOTHER = List.of(
+            new Fx.Part(Material.RED_TERRACOTTA, 0, 0, 0, 1.6, 1.4, 3.4), new Fx.Part(Material.ORANGE_TERRACOTTA, 0, -0.55, 0.1, 1.2, 0.5, 3.2),
+            new Fx.Part(Material.RED_TERRACOTTA, 0, 0.4, 2.3, 0.9, 0.9, 1.6, -0.35), new Fx.Part(Material.RED_TERRACOTTA, 0, 0.7, 3.5, 1.1, 0.9, 1.3),
+            new Fx.Part(Material.RED_CONCRETE, 0, 0.55, 4.35, 0.8, 0.4, 0.8), new Fx.Part(Material.SHROOMLIGHT, 0, 0.2, 4.3, 0.6, 0.25, 0.8, 0.35),
+            new Fx.Part(Material.BONE_BLOCK, 0.4, 1.35, 3.1, 0.18, 0.18, 0.9, 0.5), new Fx.Part(Material.BONE_BLOCK, -0.4, 1.35, 3.1, 0.18, 0.18, 0.9, 0.5),
+            new Fx.Part(Material.RED_TERRACOTTA, 0, 0.05, -2.4, 0.9, 0.8, 1.6), new Fx.Part(Material.RED_TERRACOTTA, 0, 0.15, -3.9, 0.5, 0.45, 1.7),
+            new Fx.Part(Material.ORANGE_CONCRETE, 0, 0.35, -4.9, 1.0, 0.15, 0.7), new Fx.Part(Material.ORANGE_CONCRETE, 0, 0.95, -0.2, 0.15, 0.5, 2.6));
+    /** Aile étendue vers l'avant : orientée de côté, elle bat en changeant d'inclinaison. */
+    private static final List<Fx.Part> WING = List.of(
+            new Fx.Part(Material.RED_TERRACOTTA, 0, 0.2, 2.4, 0.3, 0.25, 4.8), new Fx.Part(Material.ORANGE_TERRACOTTA, 0, 0.15, 1.6, 2.2, 0.08, 2.4),
+            new Fx.Part(Material.ORANGE_TERRACOTTA, 0, 0.15, 3.5, 1.4, 0.08, 1.8));
+    /** Vague de feu large de 6 blocs, cœur ardent de 2,2 blocs : exactement les deux zones de dégâts. */
+    private static final List<Fx.Part> FIRE_WAVE = List.of(
+            new Fx.Part(Material.ORANGE_STAINED_GLASS, 2.1, 0.6, 0, 1.8, 1.2, 1.4), new Fx.Part(Material.ORANGE_STAINED_GLASS, -2.1, 0.6, 0, 1.8, 1.2, 1.4),
+            new Fx.Part(Material.MAGMA_BLOCK, 2.6, 0.4, 0.5, 0.7, 0.8, 0.7, 0.4), new Fx.Part(Material.MAGMA_BLOCK, -2.6, 0.4, 0.5, 0.7, 0.8, 0.7, 0.4),
+            new Fx.Part(Material.MAGMA_BLOCK, 1.6, 0.5, 0.4, 0.7, 1.0, 0.7, -0.3), new Fx.Part(Material.MAGMA_BLOCK, -1.6, 0.5, 0.4, 0.7, 1.0, 0.7, -0.3),
+            new Fx.Part(Material.RED_STAINED_GLASS, 0, 1.1, 0, 2.2, 2.2, 1.8), new Fx.Part(Material.SHROOMLIGHT, 0, 0.7, 0.3, 1.3, 1.4, 1.1, 0.4),
+            new Fx.Part(Material.YELLOW_STAINED_GLASS, 0, 2.2, -0.2, 0.9, 1.0, 0.9, 0.6));
+    /** Glaire enflammée d'Atchoum. */
+    private static final List<Fx.Part> GLOB = List.of(
+            new Fx.Part(Material.MAGMA_BLOCK, 0, 0, 0, 0.8, 0.8, 0.8, 0.5), new Fx.Part(Material.ORANGE_STAINED_GLASS, 0, 0, 0, 1.15, 1.15, 1.15),
+            new Fx.Part(Material.SLIME_BLOCK, 0, -0.1, -0.7, 0.6, 0.6, 0.7), new Fx.Part(Material.YELLOW_STAINED_GLASS, 0, 0, -1.2, 0.35, 0.35, 0.6));
+    private static double yaw(Vector d) { return Math.toDegrees(Math.atan2(-d.getX(), d.getZ())); }
+
+    /** Petites ailes qui battent dans son dos tant qu'il vole. */
+    private void flap(Player c) {
+        Fx.Model right = Fx.model(c.getLocation(), 0, 0.45, 27, WING), left = Fx.model(c.getLocation(), 0, 0.45, 27, WING);
+        Kit.repeat(0, 1, 26, i -> {
+            if (!flying || !Kit.alive(c)) { right.remove(); left.remove(); return; }
+            Location at = c.getLocation().add(Kit.facing(c).multiply(-0.3)).add(0, 1.2, 0);
+            right.move(at); left.move(at);
+            if (i % 3 != 0) return;
+            double y = c.getLocation().getYaw(), p = i / 3 % 2 == 0 ? -35 : 25;
+            right.pose(y + 100, p, 0.45, 3); left.pose(y - 100, p, 0.45, 3);
+        });
+    }
 
     public Smolder() {
         super("smolder", "Smolder", ChampionRole.ADC,
@@ -90,12 +130,13 @@ public final class Smolder extends BaseChampion {
         }
         private void land(Player c, ChampionStats s, LivingEntity target, Vector dir, double dmg, double bonus, int stacks) {
             Location at = target.getLocation().clone();
+            Fx.cut(target, Material.SHROOMLIGHT, 2);
             hit(c, s, target, dmg, bonus, stacks);
             if (Kit.isChampion(target)) learn(c, 1);
             if (stacks < 25) return;
             // 25 cumuls : l'impact explose
             for (var e : Kit.enemies(c, at, 2.85)) if (!e.equals(target)) hit(c, s, e, dmg, bonus, stacks);
-            Kit.burst(at, Material.ORANGE_STAINED_GLASS, 2.5);
+            Fx.explode(at, 2.85, Material.ORANGE_STAINED_GLASS, Material.MAGMA_BLOCK);
             if (stacks < 125) return;
             // 125 cumuls : éclats en éventail derrière la cible, 50 % des dégâts
             int bolts = (int) Math.ceil(2 + 0.8 * stacks / 100);
@@ -119,14 +160,14 @@ public final class Smolder extends BaseChampion {
         /** 225 cumuls : brûlure de 3 s en dégâts bruts, exécute les champions sous 6,5 % de PV. */
         private void burn(Player c, ChampionStats s, LivingEntity e, int stacks, boolean unit) {
             double total = Kit.maxHp(e) * (0.025 * s.getBonusAD() + 0.005 * stacks) / 100;
-            double tick = (Kit.isMonster(e) ? Math.min(300, total) : total) / 6;
+            double tick = (Kit.isMonster(e) ? Math.min(300, total) : total) / 3; // une fois par seconde
             boolean[] over = {false};
             Kit.repeat(1, 10, 7, i -> {
                 if (over[0] || !Kit.isEnemy(c, e) || !Kit.alive(e)) return;
-                if (i > 0) Kit.pure(c, e, tick);
+                if (i > 0 && i % 2 == 0) Kit.pure(c, e, tick);
                 if (!unit && Kit.hp(e) > 0 && Kit.hpRatio(e) < 0.065) { over[0] = true; Kit.pure(c, e, Kit.hp(e) + Kit.maxHp(e)); }
                 else if (unit && Kit.hp(e) <= 0) { over[0] = true; learn(c, 1); Kit.resource(c, 15); }
-                Kit.impact(e, Material.ORANGE_STAINED_GLASS);
+                if (!(e instanceof Player p && fr.lolmc.champion.kit.Stealth.is(p))) Fx.rise(e, over[0] ? Material.MAGMA_BLOCK : Material.ORANGE_STAINED_GLASS, over[0] ? 12 : 4);
             });
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -146,10 +187,23 @@ public final class Smolder extends BaseChampion {
         private double blast(ChampionStats s) { return Kit.at(getLevel(), 25, 50, 75, 100, 125) + 0.50 * s.getBonusAD() + 0.80 * s.getFinalAP(); }
         @Override public void cast(Player c, ChampionStats s, Player t) {
             double glob = glob(s), blast = blast(s), bonus = 0.55 * practice;
+            Kit.slow(c, 0.95, 7);
             Kit.later(7, () -> {
                 if (!Kit.alive(c)) return;
                 Map<UUID, Integer> blasted = new HashMap<>();
-                Kit.shot(c, 15, 0.58, 20, true, Material.MAGMA_BLOCK, e -> {
+                Location from = c.getEyeLocation();
+                Vector dir = from.getDirection();
+                boolean[] over = {false};
+                Fx.Model globe = Fx.model(from, yaw(dir), 1, 34, GLOB);
+                double[] gone = {0};
+                Kit.repeat(0, 1, 32, i -> {
+                    if (over[0]) { globe.remove(); return; }
+                    gone[0] = Math.min(15, gone[0] + (gone[0] < 12 ? 1 : 0.2));
+                    globe.move(from.clone().add(dir.clone().multiply(gone[0])));
+                    if (i % 4 == 0) globe.pose(yaw(dir), i % 8 == 0 ? 25 : -25, 1, 4);
+                });
+                // 20 blocs/s, puis 4 blocs/s après 12 blocs
+                fr.lolmc.util.TargetingUtil.launchSkillshot(c, from, dir, 15, 0.58, true, travelled -> travelled < 12 - 1e-6 ? 20 : 4, null, 1f, null, null, e -> {
                     Kit.phys(c, e, glob);
                     if (bonus > 0) Kit.magic(c, e, bonus);
                     Kit.slow(e, 0.35, 30);
@@ -158,9 +212,9 @@ public final class Smolder extends BaseChampion {
                     Location at = e.getLocation();
                     for (var o : Kit.enemies(c, at, 3.85)) // chaque explosion suivante sur la même cible : 75 % de la précédente
                         Kit.phys(c, o, blast * Math.pow(0.75, blasted.merge(o.getUniqueId(), 1, Integer::sum) - 1));
-                    Kit.burst(at, Material.ORANGE_STAINED_GLASS, 3.5);
+                    Fx.explode(at, 3.85, Material.ORANGE_STAINED_GLASS, Material.MAGMA_BLOCK);
                     at.getWorld().playSound(at, Sound.ENTITY_GENERIC_EXPLODE, 0.8f, 1.5f);
-                }, null);
+                }, (hits, end) -> { over[0] = true; Fx.scatter(end, 1, Material.MAGMA_BLOCK, 6); });
                 Kit.sound(c, Sound.ENTITY_PANDA_SNEEZE, 1.5f, 0.8f);
             });
         }
@@ -186,6 +240,8 @@ public final class Smolder extends BaseChampion {
             c.setFlying(true);
             c.setFlySpeed((float) Math.min(0.12, 0.07 * s.getFinalMovementSpeed() / 345));
             Kit.speed(c, 0.75, 25);
+            flap(c);
+            Fx.wave(c.getLocation(), 1.6, Material.WHITE_STAINED_GLASS, 8);
             Kit.sound(c, Sound.ENTITY_ENDER_DRAGON_FLAP, 1f, 1.6f);
             boolean[] learned = {false};
             int[] shot = {0};
@@ -236,10 +292,33 @@ public final class Smolder extends BaseChampion {
             Location from = c.getLocation().subtract(dir.clone().multiply(6)); // elle arrive de derrière lui
             Kit.slow(c, 0.95, 8);
             Kit.sound(c, Sound.ENTITY_ENDER_DRAGON_GROWL, 1.5f, 1.2f);
+            double yaw = yaw(dir);
+            boolean[] cancelled = {false};
+            Fx.Model mother = Fx.model(from.clone().add(0, 14, 0), yaw, 1, 80, MOTHER);
+            Fx.Model right = Fx.model(from.clone().add(0, 14, 0), yaw + 90, 1, 80, WING), left = Fx.model(from.clone().add(0, 14, 0), yaw - 90, 1, 80, WING);
+            Fx.model(from, yaw, 1, 16, List.of( // couloir annoncé pendant le lancer
+                    new Fx.Part(Material.ORANGE_STAINED_GLASS, 0, 0.05, 10, 6, 0.04, 20), new Fx.Part(Material.RED_STAINED_GLASS, 0, 0.08, 10, 2.2, 0.04, 20)));
+            Kit.repeat(0, 1, 72, i -> {
+                if (i < 15 && !Kit.alive(c)) cancelled[0] = true;
+                if (cancelled[0] || i >= 71 || !c.isOnline()) { mother.remove(); right.remove(); left.remove(); return; }
+                // Elle plonge pendant 0,75 s, suit la vague, puis reprend de la hauteur
+                double ahead = i < 15 ? -10 * (1 - i / 15.0) : (i - 14) * 0.85, high = i < 15 ? 4.5 + 9 * (1 - i / 15.0) : i < 62 ? 4.5 : 4.5 + 0.7 * (i - 62);
+                Location at = from.clone().add(dir.clone().multiply(ahead - 3)).add(0, high, 0);
+                mother.move(at); right.move(at); left.move(at);
+                if (i == 1) mother.pose(yaw, 22, 1, 4);
+                if (i == 12) mother.pose(yaw, 8, 1, 6);
+                if (i == 62) mother.pose(yaw, -20, 1, 8);
+                if (i % 6 == 0) {
+                    double p = i / 6 % 2 == 0 ? -30 : 18;
+                    right.pose(yaw + 90, p, 1, 6); left.pose(yaw - 90, p, 1, 6);
+                }
+            });
+            Fx.Model[] fire = new Fx.Model[1];
             Set<UUID> hit = new HashSet<>();
             boolean[] healed = {false};
             Kit.repeat(15, 1, 50, i -> { // 17 blocs/s sur 42,5 blocs
-                if (!c.isOnline() || !Kit.hasChampion(c)) return;
+                if (i == 0 && !Kit.alive(c)) cancelled[0] = true; // mort pendant le lancer : sort interrompu
+                if (cancelled[0] || !c.isOnline() || !Kit.hasChampion(c)) { if (fire[0] != null) fire[0].remove(); return; }
                 Location front = from.clone().add(dir.clone().multiply((i + 1) * 0.85));
                 for (var e : Kit.enemies(c, front, 5)) {
                     Vector to = e.getLocation().toVector().subtract(front.toVector()).setY(0);
@@ -249,11 +328,15 @@ public final class Smolder extends BaseChampion {
                     Kit.phys(c, e, dmg * (center ? 1.5 : 1) * (Kit.isChampion(e) ? 1 : 0.5));
                     if (center) Kit.slow(e, 0.40, 40);
                 }
-                if (!healed[0] && Kit.alive(c) && Kit.flatDistance(front, c.getLocation()) <= 3) { healed[0] = true; Kit.heal(c, c, heal); }
-                if (i % 2 == 0) {
-                    Kit.beam(front.clone().add(side.clone().multiply(-3)).add(0, 0.5, 0), side, 6, Material.ORANGE_STAINED_GLASS, 6);
-                    Kit.beam(front.clone().add(side.clone().multiply(-1.1)).add(0, 1, 0), side, 2.2, Material.RED_STAINED_GLASS, 6);
+                if (!healed[0] && Kit.alive(c) && Kit.flatDistance(front, c.getLocation()) <= 3) { healed[0] = true; Kit.heal(c, c, heal); Fx.rise(c, Material.LIME_STAINED_GLASS, 10); }
+                if (i == 0) fire[0] = Fx.model(front, yaw, 1, 52, FIRE_WAVE);
+                fire[0].move(front);
+                if (i % 4 == 0) {
+                    fire[0].pose(yaw, i % 8 == 0 ? 10 : -10, 1, 4);
+                    Fx.model(front, yaw, 1, 16, List.of( // sol brûlé derrière la vague
+                            new Fx.Part(Material.ORANGE_STAINED_GLASS, 0, 0.05, -1.7, 6, 0.04, 3.4), new Fx.Part(Material.MAGMA_BLOCK, 0, 0.07, -1.7, 2.2, 0.05, 3.4)));
                 }
+                if (i == 49) fire[0].remove();
                 if (i % 12 == 0) front.getWorld().playSound(front, Sound.ENTITY_ENDER_DRAGON_FLAP, 1.5f, 0.8f);
             });
         }

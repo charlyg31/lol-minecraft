@@ -4,6 +4,8 @@ import fr.lolmc.LolPlugin;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
+import fr.lolmc.champion.kit.Fx.Part;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
 import fr.lolmc.game.RewardManager;
 import fr.lolmc.instance.InstanceHelper;
@@ -11,6 +13,8 @@ import fr.lolmc.stats.ChampionStats;
 import fr.lolmc.stats.ResourceSystem;
 import fr.lolmc.util.DamageUtil;
 import fr.lolmc.util.MobCombat;
+import java.util.ArrayList;
+import java.util.List;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -72,6 +76,7 @@ public final class Nilah extends BaseChampion {
     private void empower(Player c) {
         empoweredUntil = System.currentTimeMillis() + 4000;
         if (empowered) return;
+        Fx.orbit(c, Material.PRISMARINE_SHARD, 3, 1.1, 40); // lame renforcée
         empowered = true;
         empoweredAS = Kit.byLevel(c, 0.10, 0.60);
         getStats().addBonusAttackSpeed(empoweredAS);
@@ -140,8 +145,21 @@ public final class Nilah extends BaseChampion {
                 strike(c, e, s.getFinalAD() * (Kit.isChampion(e) ? 1 : Kit.isMinion(e) ? 0.33 : 0.10), Source.CONE);
                 if (Kit.isMinion(e) && Kit.alive(e) && Kit.hp(e) < 20) Kit.pure(c, e, 40);
             }
-            Kit.impact(t, Material.LIGHT_BLUE_STAINED_GLASS);
+            Fx.slash(c.getLocation().add(0, 1, 0), dir, getAutoAttackRange(), 70, Material.LIGHT_BLUE_STAINED_GLASS);
         }
+    }
+
+    /** Lame-fouet liquide droit devant, ondulant sur toute la largeur du coup. */
+    private static List<Part> whip(double length, double half) {
+        List<Part> l = new ArrayList<>();
+        int n = (int) Math.max(4, Math.round(length * 1.4));
+        for (int i = 0; i < n; i++) {
+            double z = (i + 0.5) * length / n, x = half * 0.55 * Math.sin(i * 1.2), w = 0.45 - 0.25 * i / n;
+            l.add(new Part(i % 2 == 0 ? Material.LIGHT_BLUE_STAINED_GLASS : Material.BLUE_STAINED_GLASS, x, 0, z, w + 0.2, w, length / n * 1.25));
+            if (i % 2 == 0) l.add(new Part(Material.PRISMARINE_BRICKS, x, 0, z, 0.14, 0.14, length / n));
+        }
+        l.add(new Part(Material.SEA_LANTERN, 0, 0, length - 0.15, 0.25, 0.25, 0.4));
+        return l;
     }
 
     class Q extends BaseAbility {
@@ -160,7 +178,10 @@ public final class Nilah extends BaseChampion {
             double dmg = dmg(s);
             if (System.currentTimeMillis() < dashUntil) { bladeInDash = true; return; } // vague à la fin du Torrent
             Vector dir = Kit.facing(c);
-            Kit.later((int) Math.round(7 - 1.4 * Math.min(1, s.getBonusAttackSpeedRatio())), () -> {
+            int delay = (int) Math.round(7 - 1.4 * Math.min(1, s.getBonusAttackSpeedRatio())); // 0,35 à 0,28 s
+            Kit.slow(c, 0.95, delay);
+            lane(c.getLocation(), dir, 6, 1.5, Material.LIGHT_BLUE_STAINED_GLASS, delay);
+            Kit.later(delay, () -> {
                 if (!Kit.alive(c) || !Kit.hasChampion(c)) return;
                 Location from = c.getLocation().clone();
                 lash(c, from, dir, 6, 0.75, dmg);
@@ -175,7 +196,14 @@ public final class Nilah extends BaseChampion {
                 first = false;
             }
             if (!first) empower(c);
-            Kit.beam(from.clone().add(0, 1, 0), dir, length, Material.LIGHT_BLUE_STAINED_GLASS, 5);
+            // Le fouet d'eau claque en ondulant jusqu'au bout de la ligne
+            float yaw = from.clone().setDirection(dir).getYaw();
+            Fx.Model whip = Fx.model(from.clone().add(0, 1, 0), yaw, 0.15, 10, whip(length, half));
+            Kit.later(1, () -> whip.pose(yaw, 0, 1, 2));
+            Kit.later(6, () -> whip.pose(yaw, 0, 0.6, 3));
+            Location tip = from.clone().add(dir.clone().multiply(length));
+            Fx.scatter(tip, 1, Material.LIGHT_BLUE_STAINED_GLASS, 6);
+            Fx.wave(tip, 0.9, Material.BLUE_STAINED_GLASS, 7);
             Kit.sound(c, Sound.ITEM_TRIDENT_RIPTIDE_1, 0.8f, 1.6f);
         }
         @Override public String getDynamicDescription(ChampionStats s) {
@@ -194,9 +222,10 @@ public final class Nilah extends BaseChampion {
             veilUntil = System.currentTimeMillis() + 2250;
             Kit.speed(c, speed, 45);
             Kit.sound(c, Sound.AMBIENT_UNDERWATER_ENTER, 1f, 1.4f);
+            Fx.shield(c, Material.LIGHT_BLUE_STAINED_GLASS, 45); // voile de brume
+            Fx.wave(c.getLocation(), 1.9, Material.WHITE_STAINED_GLASS, 10);
             Kit.repeat(0, 3, 15, i -> {
                 if (!Kit.alive(c) || !Kit.hasChampion(c)) return;
-                if (i % 3 == 0) Kit.ring(c.getLocation(), 1, Material.LIGHT_BLUE_STAINED_GLASS, 10);
                 long now = System.currentTimeMillis();
                 for (Player p : Kit.allies(c, c.getLocation(), 1.9, false)) {
                     if (veiledAllies.getOrDefault(p.getUniqueId(), 0L) > now) continue;
@@ -204,6 +233,7 @@ public final class Nilah extends BaseChampion {
                     ChampionStats a = Kit.stats(p);
                     Kit.buff(30, () -> a.addAAPercentReduction(1), () -> a.addAAPercentReduction(-1));
                     Kit.speed(p, speed, 30);
+                    Fx.shield(p, Material.LIGHT_BLUE_STAINED_GLASS, 30);
                     Kit.msg(p, "💧 Voile de liesse : attaques esquivées !", NamedTextColor.AQUA);
                 }
             });
@@ -231,7 +261,13 @@ public final class Nilah extends BaseChampion {
             bladeInDash = false;
             dashUntil = System.currentTimeMillis() + 300;
             Kit.sound(c, Sound.ENTITY_DOLPHIN_JUMP, 1f, 1f);
-            Kit.dashThrough(c, dir, 5.5, 22, 1.0, e -> { Kit.phys(c, e, dmg); return false; }, () -> {
+            Fx.trail(c, Material.LIGHT_BLUE_STAINED_GLASS, 6);
+            Fx.wave(from, 1.1, Material.BLUE_STAINED_GLASS, 7);
+            Kit.dashThrough(c, dir, 5.5, 22, 1.0, e -> {
+                Kit.phys(c, e, dmg);
+                Fx.cut(e, Material.LIGHT_BLUE_STAINED_GLASS, 1);
+                return false;
+            }, () -> {
                 dashUntil = 0;
                 LolPlugin.getInstance().getAutoAttackManager().resetAttackTimer(c);
                 if (!bladeInDash) return;
@@ -251,12 +287,27 @@ public final class Nilah extends BaseChampion {
                     new double[]{110, 95, 80}, 0, 4.5, DamageType.PHYSICAL);
             resourceCost = 100;
         }
+        /** Trois lames-fouets de 4,5 blocs qui tournent autour d'elle pendant 1 s. */
+        private void whirl(Player c) {
+            List<Fx.Model> arms = new ArrayList<>();
+            for (int k = 0; k < 3; k++) arms.add(Fx.model(c.getLocation().add(0, 1, 0), 120 * k, 0.2, 22, whip(4.5, 0.9)));
+            Kit.repeat(0, 1, 20, i -> {
+                for (int k = 0; k < 3; k++) {
+                    Fx.Model m = arms.get(k);
+                    if (!Kit.alive(c)) { m.remove(); continue; }
+                    m.move(c.getLocation().add(0, 1, 0));
+                    m.pose(120 * k + 40 * (i + 1), 0, Math.min(1, 0.3 + 0.2 * i), 1);
+                }
+            });
+        }
         private double tick(ChampionStats s) { return Kit.at(getLevel(), 15, 25, 35) + 0.10 * s.getBonusAD(); }
         private double burst(ChampionStats s) { return Kit.at(getLevel(), 125, 225, 325) + s.getBonusAD(); }
         @Override public void cast(Player c, ChampionStats s, Player t) {
             double tick = tick(s), burst = burst(s);
             whirlUntil = System.currentTimeMillis() + 1000;
             Kit.disarm(c, 20);
+            Fx.sphere(c.getLocation().add(0, 1, 0), 1.2, Material.BLUE_STAINED_GLASS, 14);
+            whirl(c);
             Kit.aura(c, 4.5, 20, 5, Material.LIGHT_BLUE_STAINED_GLASS, in -> {
                 for (var e : in) { strike(c, e, tick, Source.WHIRL); Kit.slow(e, 0.10, 60); }
                 Kit.sound(c, Sound.ENTITY_PLAYER_ATTACK_SWEEP, 1f, 1.5f);
@@ -266,9 +317,12 @@ public final class Nilah extends BaseChampion {
                 for (var e : Kit.enemies(c, c.getLocation(), 4.5)) {
                     strike(c, e, burst, Source.WHIRL);
                     Kit.slow(e, 0.10, 60);
-                    if (Kit.alive(e)) Kit.pull(e, c.getLocation(), 2.5, 10);
+                    if (!Kit.alive(e)) continue;
+                    if (Kit.isChampion(e)) Fx.link(c, e, Material.LIGHT_BLUE_STAINED_GLASS, 0.18, 6); // attirée par l'eau
+                    Kit.pull(e, c.getLocation(), 2.5, 10);
                 }
-                Kit.burst(c.getLocation(), Material.LIGHT_BLUE_STAINED_GLASS, 4.5);
+                Fx.explode(c.getLocation(), 4.5, Material.LIGHT_BLUE_STAINED_GLASS, Material.BLUE_STAINED_GLASS);
+                Fx.pillar(c.getLocation(), 1.4, 5, Material.LIGHT_BLUE_STAINED_GLASS, 14);
                 Kit.sound(c, Sound.ITEM_TRIDENT_RIPTIDE_3, 1f, 1f);
             });
         }
@@ -276,5 +330,10 @@ public final class Nilah extends BaseChampion {
             return String.format("Tournoie 1 s (%.0f dégâts physiques toutes les 0,25 s) puis attire tous les ennemis proches : %.0f dégâts. Soigne Nilah et ses alliés de 20 à 50%% des dégâts aux champions ; le surplus devient un bouclier.",
                     tick(s), burst(s));
         }
+    }
+
+    /** Bande au sol : montre la ligne touchée jusqu'à l'impact. */
+    private static void lane(Location from, Vector dir, double length, double width, Material m, int ticks) {
+        Fx.model(from, from.clone().setDirection(dir).getYaw(), 1, ticks, List.of(new Part(m, 0, 0.06, length / 2, width, 0.04, length)));
     }
 }

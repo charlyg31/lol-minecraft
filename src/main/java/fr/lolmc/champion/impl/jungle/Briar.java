@@ -1,5 +1,8 @@
 package fr.lolmc.champion.impl.jungle;
 
+import org.bukkit.entity.Display;
+import java.util.List;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.LolPlugin;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
@@ -40,6 +43,30 @@ public final class Briar extends BaseChampion {
     private Player prey;
     private double frenzyAS, frenzyMS, frenzyResist, frenzySteal;
     private boolean screaming = false;
+    private List<Display> frenzyMark = new ArrayList<>(); // icônes de la frénésie, retirées avec elle
+
+    private static final List<Fx.Part> JAW = List.of( // une mâchoire, dents vers le haut
+            new Fx.Part(Material.RED_NETHER_BRICKS, 0, 0, 0.1, 1.1, 0.22, 0.9), new Fx.Part(Material.QUARTZ_BLOCK, 0.42, 0.25, 0.45, 0.16, 0.4, 0.16),
+            new Fx.Part(Material.QUARTZ_BLOCK, -0.42, 0.25, 0.45, 0.16, 0.4, 0.16), new Fx.Part(Material.QUARTZ_BLOCK, 0.14, 0.2, 0.5, 0.14, 0.24, 0.12),
+            new Fx.Part(Material.QUARTZ_BLOCK, -0.14, 0.2, 0.5, 0.14, 0.24, 0.12), new Fx.Part(Material.QUARTZ_BLOCK, 0.45, 0.2, 0, 0.14, 0.24, 0.3),
+            new Fx.Part(Material.QUARTZ_BLOCK, -0.45, 0.2, 0, 0.14, 0.24, 0.3));
+    private static final List<Fx.Part> JAW_TOP = JAW.stream()
+            .map(p -> new Fx.Part(p.block(), p.x(), -p.y(), p.z(), p.sx(), p.sy(), p.sz())).toList();
+    private static final List<Fx.Part> HEMOLITH = List.of( // gemme de sang lancée par l'ultime
+            new Fx.Part(Material.REDSTONE_BLOCK, 0, 0, 0, 0.9, 0.9, 1.4, 0.78), new Fx.Part(Material.RED_STAINED_GLASS, 0, 0, 0, 1.5, 1.5, 1.5, 0.4),
+            new Fx.Part(Material.RED_NETHER_BRICKS, 0, 0, 1.1, 0.5, 0.5, 1.0), new Fx.Part(Material.REDSTONE_BLOCK, 0, 0, 1.8, 0.22, 0.22, 0.7),
+            new Fx.Part(Material.RED_NETHER_BRICKS, 0.75, 0, -0.5, 0.3, 0.3, 1.1), new Fx.Part(Material.RED_NETHER_BRICKS, -0.75, 0, -0.5, 0.3, 0.3, 1.1),
+            new Fx.Part(Material.RED_NETHER_BRICKS, 0, 0.75, -0.5, 0.3, 0.3, 1.1), new Fx.Part(Material.RED_NETHER_BRICKS, 0, -0.75, -0.5, 0.3, 0.3, 1.1));
+    /** Deux mâchoires qui se referment sur {@code at}. */
+    private static void chomp(Location at, double yaw, double size) {
+        Fx.Model low = Fx.model(at, yaw, size, 14, JAW), top = Fx.model(at.clone().add(0, 2.4 * size, 0), yaw, size, 14, JAW_TOP);
+        Kit.repeat(1, 1, 10, i -> {
+            double k = Math.min(1, (i + 1) / 4.0);
+            low.move(at.clone().add(0, 0.75 * size * k, 0));
+            top.move(at.clone().add(0, size * (2.4 - 1.05 * k), 0));
+            if (i == 6) { low.pose(yaw, 0, 0.02, 3); top.pose(yaw, 0, 0.02, 3); }
+        });
+    }
 
     public Briar() {
         super("briar", "Briar", ChampionRole.JUNGLE,
@@ -122,11 +149,13 @@ public final class Briar extends BaseChampion {
         var aa = LolPlugin.getInstance().getAutoAttackManager();
         aa.resetAttackTimer(c);
         Kit.msg(c, target != null ? "🩸 HÉMOMANIE !" : "🩸 Folie sanguinaire !", NamedTextColor.DARK_RED);
+        frenzyMark.addAll(Fx.itemOn(c, Material.NETHER_WART, 2.65, 0.6, ticks));
+        if (target != null) frenzyMark.addAll(Fx.itemOn(target, Material.REDSTONE_BLOCK, 2.75, 0.6, ticks)); // la proie
         frenzy = Kit.repeat(0, 2, ticks / 2, i -> {
             LivingEntity t = victim(c);
             if (t == null || !Kit.alive(c) || i == ticks / 2 - 1) { endFrenzy(c); return; }
             if (!aa.isLockedOn(c, t)) aa.lockTarget(c, t);
-            if (i % 5 == 0) Kit.ring(c.getLocation(), 0.8, Material.RED_STAINED_GLASS, 10);
+            if (i % 5 == 0) Fx.trail(c, Material.RED_STAINED_GLASS, 10);
             // Attirée vers sa proie jusqu'à être à portée
             if (!Kit.immobilized(c) && Kit.flatDistance(c.getLocation(), t.getLocation()) > 1.8) {
                 Vector v = Kit.toward(c.getLocation(), t.getLocation())
@@ -152,6 +181,7 @@ public final class Briar extends BaseChampion {
     private void endFrenzy(Player c) {
         if (frenzy == null) return;
         frenzy.cancel(); frenzy = null;
+        Fx.clear(frenzyMark);
         ChampionStats s = getStats();
         s.addBonusAttackSpeed(-frenzyAS); s.multiplyMS(1 / frenzyMS);
         s.addBonusArmor(-frenzyResist); s.addBonusMR(-frenzyResist); s.addBonusLifeSteal(-frenzySteal);
@@ -166,6 +196,7 @@ public final class Briar extends BaseChampion {
         @Override protected void onHit(Player c, ChampionStats s, LivingEntity t, double dmg) {
             bleed(t);
             if (frenzy == null) return;
+            Fx.slash(t.getLocation().add(0, 1, 0), Kit.toward(c.getLocation(), t.getLocation()), 2.75, 160, Material.RED_STAINED_GLASS);
             double cleave = Kit.at(Kit.rank(c, 2), 0.60, 0.70, 0.80, 0.90, 1.00) * s.getFinalAD();
             for (LivingEntity e : Kit.enemies(c, t.getLocation(), 2.75)) if (!e.equals(t)) Kit.phys(c, e, cleave);
         }
@@ -184,10 +215,15 @@ public final class Briar extends BaseChampion {
             if (target == null) { cancelCast(); Kit.msg(c, "Aucun ennemi visé", NamedTextColor.GRAY); return; }
             payHP();
             double dmg = dmg(s), shred = Kit.at(getLevel(), 0.10, 0.125, 0.15, 0.175, 0.20);
-            Kit.dashTo(c, target, 9, () -> {
+            // Ruée de 6 à 9 blocs/s selon la distance
+            double speed = Math.clamp(6 + 3 * Kit.flatDistance(c.getLocation(), target.getLocation()) / 4.75, 6, 9);
+            Fx.trail(c, Material.RED_STAINED_GLASS, 12);
+            Kit.dashTo(c, target, speed, () -> {
                 if (!Kit.alive(c) || !Kit.isEnemy(c, target)) return;
                 Kit.phys(c, target, dmg);
                 Kit.stun(target, 17);
+                Fx.explode(target.getLocation(), 1.4, Material.RED_STAINED_GLASS, Material.OAK_PLANKS); // coup de pilori
+                Fx.cut(target, Material.REDSTONE_BLOCK, 2);
                 Kit.shredArmor(target, shred, 100);
                 Kit.shredMR(target, shred, 100);
                 Kit.onHitEffects(c, target); // applique aussi le saignement
@@ -204,6 +240,7 @@ public final class Briar extends BaseChampion {
     class W extends BaseAbility {
         private boolean snacked = false, dashing = false;
         private BukkitTask rangeTask;
+        private List<Display> hungry = new ArrayList<>();
         W() {
             super("w_briar", "Folie sanguinaire", Material.NETHER_WART, AbilitySlot.W,
                     new double[]{14, 13, 12, 11, 10}, 3, 0, DamageType.PHYSICAL);
@@ -211,6 +248,7 @@ public final class Briar extends BaseChampion {
         private void endRange() {
             if (rangeTask == null) return;
             rangeTask.cancel(); rangeTask = null;
+            Fx.clear(hungry);
             setAutoAttackRange(getAutoAttackRange() - 0.5);
         }
         private double bite(ChampionStats s) { return Kit.at(getLevel(), 5, 20, 35, 50, 65) + 0.05 * s.getFinalAD(); }
@@ -220,6 +258,7 @@ public final class Briar extends BaseChampion {
             endRange();
             setAutoAttackRange(getAutoAttackRange() + 0.5);
             rangeTask = Kit.later(100, this::endRange);
+            hungry = Fx.itemOn(c, Material.BEEF, 3.2, 0.7, 100); // morsure prête
             double flat = bite(s), pct = missing(s), heal = Kit.at(getLevel(), 0.24, 0.28, 0.32, 0.36, 0.40);
             EmpoweredAttack.arm(c, 5000, (a, target, normal) -> {
                 endRange();
@@ -228,7 +267,8 @@ public final class Briar extends BaseChampion {
                 Kit.phys(a, target, raw);
                 double dealt = Math.max(0, before - Kit.hp(target));
                 healSelf(a, heal * dealt * (1 + normal / raw)); // l'attaque elle-même compte aussi
-                Kit.impact(target, Material.REDSTONE_BLOCK);
+                chomp(target.getLocation(), a.getLocation().getYaw(), 1);
+                Fx.scatter(target.getLocation().add(0, 0.8, 0), 1.2, Material.REDSTONE_BLOCK, 8);
                 Kit.sound(a, Sound.ENTITY_FOX_BITE, 1f, 0.7f);
                 return false;
             });
@@ -246,6 +286,8 @@ public final class Briar extends BaseChampion {
             deferCooldown();
             payHP();
             dashing = true; snacked = false;
+            Fx.trail(c, Material.REDSTONE_BLOCK, 6);
+            Fx.scatter(c.getLocation(), 1.2, Material.OAK_PLANKS, 8); // le pilori s'ouvre
             Location dest = Kit.ground(c, 3);
             Vector dir = Kit.facing(c);
             double dist = Math.clamp(Kit.flatDistance(c.getLocation(), dest), 0.75, 3);
@@ -297,7 +339,13 @@ public final class Briar extends BaseChampion {
                     c.teleport(back);
                 }
                 if (i > 0 && i % 5 == 0) healSelf(c, heal * getHPSystem().getMaxHP());
-                if (i % 5 == 0) Kit.ring(c.getLocation(), 0.8 + i * 0.05, Material.RED_STAINED_GLASS, 6);
+                if (i % 5 == 0 && i < 20) { // le sang s'accumule et le couloir du cri s'allonge
+                    Fx.sphere(c.getLocation().add(0, 1.2, 0), 0.7 + i * 0.05, Material.RED_STAINED_GLASS, 8);
+                    double reach = 4 + i / 10.0;
+                    Vector dir = Kit.facing(c), side = new Vector(-dir.getZ(), 0, dir.getX()).multiply(1.9);
+                    Fx.crack(c.getLocation().add(side), dir, reach, Material.RED_STAINED_GLASS, 2);
+                    Fx.crack(c.getLocation().subtract(side), dir, reach, Material.RED_STAINED_GLASS, 2);
+                }
                 if (i == 20) { scream(c, s); triggerCooldown(c, s); }
             });
             Kit.sound(c, Sound.ENTITY_WARDEN_SONIC_CHARGE, 0.8f, 1.6f);
@@ -311,7 +359,14 @@ public final class Briar extends BaseChampion {
             stop();
             double dmg = min(s) + (max(s) - min(s)) * k, wall = wall(s);
             Vector dir = Kit.facing(c);
-            Kit.shotFrom(c, c.getEyeLocation(), dir, 4 + 2 * k, 1.9, 19, true, Material.RED_STAINED_GLASS, null, e -> {
+            // Ondes du cri : arcs larges de 3,8 blocs qui avancent avec le projectile
+            Location mouth = c.getLocation().add(0, 1.2, 0);
+            Material wave = k >= 1 ? Material.REDSTONE_BLOCK : Material.RED_STAINED_GLASS;
+            for (double r = 2; r <= 4 + 2 * k + 0.01; r++) {
+                double reach = r;
+                Kit.later((int) Math.round(r / 0.95), () -> Fx.slash(mouth, dir, reach, 2 * Math.toDegrees(Math.asin(1.9 / reach)), wave));
+            }
+            Kit.shotFrom(c, c.getEyeLocation(), dir, 4 + 2 * k, 1.9, 19, true, null, null, e -> {
                 Kit.magic(c, e, dmg);
                 bleed(e);
                 Kit.slow(e, 0.80, 10);
@@ -319,6 +374,7 @@ public final class Briar extends BaseChampion {
                 Kit.push(e, dir, 5.75, 19, blocked -> {
                     if (!blocked || !Kit.isEnemy(c, e)) return;
                     Kit.magic(c, e, wall);
+                    Fx.explode(e.getLocation(), 1.6, Material.RED_STAINED_GLASS, Material.STONE);
                     Kit.knockup(e, 10);
                     Kit.stun(e, 30);
                 });
@@ -343,21 +399,37 @@ public final class Briar extends BaseChampion {
             double dmg = dmg(s);
             Vector dir = c.getEyeLocation().getDirection();
             Kit.slow(c, 0.95, 20);
+            // La gemme de sang grossit devant elle, et sa trajectoire se dessine
+            Location held = c.getEyeLocation().add(dir.clone().multiply(1.8));
+            Fx.Model gem = Fx.model(held, held.getYaw(), 0.1, 21, HEMOLITH);
+            gem.pose(held.getYaw(), held.getPitch(), 1, 18);
+            Kit.repeat(0, 1, 20, i -> { if (!Kit.alive(c)) gem.remove(); });
+            Fx.beam(c.getEyeLocation(), dir, 30, 0.3, Material.RED_STAINED_GLASS, null, 20);
+            Kit.ring(c.getLocation(), 1.5, Material.REDSTONE_BLOCK, 20);
+            Fx.rise(c, Material.REDSTONE_BLOCK, 8);
+            Kit.sound(c, Sound.ENTITY_WARDEN_HEARTBEAT, 1f, 0.8f);
             Kit.later(20, () -> {
+                gem.remove();
                 if (!Kit.alive(c)) return;
                 Kit.sound(c, Sound.ENTITY_WITHER_SHOOT, 1f, 0.6f);
-                Kit.shotFrom(c, c.getEyeLocation(), dir, 120, 1.6, 20, false, Material.REDSTONE_BLOCK, Kit::isChampion, e -> {
+                Fx.Model shot = launch(HEMOLITH, c.getEyeLocation(), dir, 1.4, 20, 124);
+                Kit.shotFrom(c, c.getEyeLocation(), dir, 120, 1.6, 20, false, null, Kit::isChampion, e -> {
                     if (!Kit.alive(c)) return;
                     Player target = (Player) e;
                     Kit.reveal(c, target, 100);
                     Kit.cleanse(c);
                     Kit.msg(target, "🩸 Briar arrive pour toi !", NamedTextColor.DARK_RED);
+                    Fx.explode(target.getLocation(), 1.8, Material.RED_STAINED_GLASS, Material.REDSTONE_BLOCK);
+                    Fx.icon(target, Material.REDSTONE_BLOCK, 20);
+                    Fx.trail(c, Material.REDSTONE_BLOCK, (int) (Kit.flatDistance(c.getLocation(), target.getLocation()) / 1.6) + 2);
                     fly(c, target, () -> land(c, target, dmg));
-                }, null);
+                }, (hit, end) -> shot.remove());
             });
         }
         private void land(Player c, Player target, double dmg) {
-            Kit.burst(target.getLocation(), Material.REDSTONE_BLOCK, 5.75);
+            Fx.explode(target.getLocation(), 5.75, Material.RED_STAINED_GLASS, Material.REDSTONE_BLOCK);
+            Fx.spikes(target.getLocation(), 5, 16, Material.RED_NETHER_BRICKS, 12);
+            chomp(target.getLocation(), c.getLocation().getYaw(), 1.9);
             Kit.sound(c, Sound.ENTITY_GENERIC_EXPLODE, 1f, 0.7f);
             for (LivingEntity e : Kit.enemies(c, target.getLocation(), 5.75)) {
                 Kit.magic(c, e, dmg);
@@ -399,5 +471,15 @@ public final class Briar extends BaseChampion {
         if (Kit.blinkTo(c, at)) return;
         for (int r = 1; r <= 4; r++) for (int a = 0; a < 8; a++)
             if (Kit.blinkTo(c, at.clone().add(Math.cos(a * Math.PI / 4) * r, 0, Math.sin(a * Math.PI / 4) * r))) return;
+    }
+
+    /** Modèle qui avance avec son projectile (mêmes départ, direction et vitesse) ; à retirer à l'impact. */
+    private static Fx.Model launch(List<Fx.Part> parts, Location from, Vector dir, double scale, double speed, int ticks) {
+        Location aim = from.clone().setDirection(dir);
+        Fx.Model m = Fx.model(from, aim.getYaw(), scale, ticks, parts);
+        m.pose(aim.getYaw(), aim.getPitch(), scale, 1);
+        Vector v = dir.clone().normalize().multiply(speed / 20);
+        Kit.repeat(0, 1, ticks, i -> { if (m.alive()) m.move(from.clone().add(v.clone().multiply(i + 1))); });
+        return m;
     }
 }

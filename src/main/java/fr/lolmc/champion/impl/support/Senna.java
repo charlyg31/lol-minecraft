@@ -4,6 +4,7 @@ import fr.lolmc.LolPlugin;
 import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
+import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
 import fr.lolmc.champion.kit.Stacks;
 import fr.lolmc.champion.kit.Stealth;
@@ -15,6 +16,7 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.BlockDisplay;
+import org.bukkit.entity.Display;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitTask;
@@ -36,6 +38,7 @@ public final class Senna extends BaseChampion {
     private double overflow = 0; // vol de vie tiré des critiques au-delà de 100 %
     private final Stacks marks = new Stacks(1, 4000);
     private final Map<UUID, Long> immune = new HashMap<>();
+    private final Map<UUID, List<Display>> icons = new HashMap<>(); // marque visible sur la cible
     private final List<Wraith> wraiths = new ArrayList<>();
     /** Unité ennemie vue près de Senna : combien de spectres sa mort peut donner. */
     private record Seen(LivingEntity entity, Location at, boolean epic, boolean large, boolean monster) {}
@@ -69,11 +72,17 @@ public final class Senna extends BaseChampion {
     /** Attaque ou sort sur un champion : pose la marque, ou la consomme pour récolter la Brume. */
     private void absolve(Player c, LivingEntity t) {
         if (!Kit.isChampion(t) || !Kit.alive(t) || immune.getOrDefault(t.getUniqueId(), 0L) > System.currentTimeMillis()) return;
-        if (marks.consume(t) == 0) { marks.add(t); return; }
+        List<Display> old = icons.remove(t.getUniqueId());
+        if (old != null) Fx.clear(old);
+        if (marks.consume(t) == 0) {
+            marks.add(t);
+            icons.put(t.getUniqueId(), Fx.itemOn(t, Material.ECHO_SHARD, 2.7, 0.6, 80));
+            return;
+        }
         immune.put(t.getUniqueId(), System.currentTimeMillis() + (long) Kit.byStep(c, new int[]{6, 11}, 6000, 5000, 4000));
         addMist(c, 1);
         Kit.phys(c, t, Kit.byLevel(c, 0.01, 0.10) * Kit.hp(t));
-        Kit.impact(t, Material.TINTED_GLASS);
+        Fx.cut(t, Material.BLACK_STAINED_GLASS, 3);
     }
 
     @Override public void onTick(Player self) {
@@ -105,14 +114,15 @@ public final class Senna extends BaseChampion {
     /** Spectre de Brume : 8 s, récolté en le frappant (clic gauche) ou avec Q et R ; 8 or et 1 Brume. */
     private final class Wraith {
         private final Location at;
-        private final BlockDisplay display;
+        private final Fx.Model shape;
         private final BukkitTask task;
         private float lastSwing = 1;
         private int lastSlot = -1;
         private boolean gone = false;
         Wraith(Player c, Location where) {
             at = where.clone();
-            display = Kit.display(at.clone().add(0, 0.6, 0), Material.SEA_LANTERN, 0.45f, 0.45f);
+            shape = Fx.model(at, 0, 1, 162, List.of(new Fx.Part(Material.BLACK_STAINED_GLASS, 0, 1.25, 0, 0.5, 0.5, 0.5), new Fx.Part(Material.SEA_LANTERN, 0, 1.22, 0, 0.22, 0.22, 0.22),
+                    new Fx.Part(Material.TINTED_GLASS, 0, 0.8, 0, 0.6, 0.5, 0.4), new Fx.Part(Material.TINTED_GLASS, 0, 0.45, 0, 0.35, 0.35, 0.25)));
             task = Kit.repeat(1, 1, 160, i -> {
                 if (i >= 159 || !c.isOnline() || Kit.champ(c) != Senna.this) { remove(); return; }
                 float swing = c.getAttackCooldown();
@@ -128,11 +138,12 @@ public final class Senna extends BaseChampion {
         void collect(Player c) {
             if (gone) return;
             remove();
-            Kit.burst(at, Material.TINTED_GLASS, 0.6);
+            Fx.scatter(at, 1, Material.TINTED_GLASS, 8);
+            Fx.rise(c, Material.LIGHT_GRAY_STAINED_GLASS, 5);
             LolPlugin.getInstance().getGoldManager().addGold(c.getUniqueId(), 8);
             addMist(c, 1);
         }
-        void remove() { if (gone) return; gone = true; task.cancel(); display.remove(); wraiths.remove(this); }
+        void remove() { if (gone) return; gone = true; task.cancel(); shape.remove(); wraiths.remove(this); }
     }
     private void wraith(Player c, Location at) { wraiths.add(new Wraith(c, at)); }
 
@@ -182,9 +193,13 @@ public final class Senna extends BaseChampion {
                     if (Kit.isChampion(e)) Kit.onHitEffects(c, e); // marque comprise
                 }
                 for (Player a : Kit.allies(c, from, 14, true))
-                    if (a.equals(c) || inBand(from, dir, 13, 0.5, a.getLocation())) Kit.heal(c, a, heal);
+                    if (a.equals(c) || inBand(from, dir, 13, 1.4, a.getLocation())) { // la lumière est plus large que l'ombre
+                        Kit.heal(c, a, heal);
+                        Fx.rise(a, Material.WHITE_STAINED_GLASS, 6);
+                    }
                 collectInLine(c, from, dir, 13, 0.5);
-                Kit.beam(c.getEyeLocation(), dir, 13, Material.TINTED_GLASS, 6);
+                // Ombre large de 1 bloc au cœur d'une lumière de 2,8
+                Fx.beam(from.clone().add(0, 1, 0).add(dir.clone().multiply(0.8)), dir, 12.2, 2, Material.BLACK_STAINED_GLASS, Material.WHITE_STAINED_GLASS, 10);
                 Kit.sound(c, Sound.ENTITY_WARDEN_SONIC_BOOM, 0.5f, 1.6f);
             });
         }
@@ -210,15 +225,21 @@ public final class Senna extends BaseChampion {
                 Kit.phys(c, e, dmg);
                 absolve(c, e);
                 Location[] at = {e.getLocation()};
+                List<Display> clinging = Fx.itemOn(e, Material.INK_SAC, 1.3, 1.1, 22); // colle à la cible
+                clinging.addAll(Fx.ringOn(e, 2.8, Material.BLACK_STAINED_GLASS, 22));
                 BukkitTask[] task = new BukkitTask[1];
                 task[0] = Kit.repeat(0, 2, 11, i -> { // la Brume s'étend après 1 s, ou dès la mort de la cible
                     boolean alive = Kit.alive(e);
                     if (alive) at[0] = e.getLocation();
                     if (alive && i < 10) return;
                     task[0].cancel();
+                    Fx.clear(clinging);
                     if (!c.isOnline() || !Kit.hasChampion(c)) return;
-                    for (var x : Kit.enemies(c, at[0], 2.8)) Kit.root(x, root);
-                    Kit.burst(at[0], Material.TINTED_GLASS, 2.8);
+                    for (var x : Kit.enemies(c, at[0], 2.8)) {
+                        Kit.root(x, root);
+                        Kit.ring(x.getLocation(), 0.8, Material.BLACK_STAINED_GLASS, root); // liens au sol
+                    }
+                    Fx.explode(at[0], 2.8, Material.BLACK_STAINED_GLASS, Material.TINTED_GLASS);
                 });
             }, null);
         }
@@ -240,11 +261,26 @@ public final class Senna extends BaseChampion {
             Map<UUID, Long> hiddenAgainAt = new HashMap<>(); // joueurs dans la Brume → prochain camouflage
             Set<UUID> hidden = new HashSet<>();
             Kit.sound(c, Sound.ENTITY_ALLAY_AMBIENT_WITHOUT_ITEM, 1f, 0.5f);
+            Kit.ring(c.getLocation(), 4, Material.GRAY_STAINED_GLASS, 20); // la Brume se lève pendant 1 s
+            Fx.disc(c.getLocation(), 4, Material.GRAY_STAINED_GLASS, 20);
+            Fx.rise(c, Material.BLACK_STAINED_GLASS, 10);
+            // Bord de la Brume : montré aux alliés seulement, il trahirait la position des camouflés
+            List<BlockDisplay> fog = new ArrayList<>();
+            Kit.later(21 + ticks, () -> fog.forEach(BlockDisplay::remove));
             Kit.repeat(20, 5, ticks / 5, i -> {
-                if (!Kit.alive(c) || !Kit.hasChampion(c)) return;
+                if (!Kit.alive(c) || !Kit.hasChampion(c)) { fog.forEach(BlockDisplay::remove); return; }
+                for (int k = 0; k < 16; k++) {
+                    Location l = c.getLocation().add(Math.cos(k * Math.PI / 8) * 4, 0.05, Math.sin(k * Math.PI / 8) * 4);
+                    l.setYaw(0); l.setPitch(0);
+                    if (i > 0) { if (fog.get(k).isValid()) fog.get(k).teleport(l); continue; }
+                    BlockDisplay d = Kit.display(l, Material.GRAY_STAINED_GLASS, 0.9f, 0.35f);
+                    d.setVisibleByDefault(false);
+                    d.setTeleportDuration(5);
+                    for (Player p : Kit.allies(c, c.getLocation(), 1e6, true)) p.showEntity(LolPlugin.getInstance(), d);
+                    fog.add(d);
+                }
                 int left = ticks - i * 5;
                 long now = System.currentTimeMillis();
-                if (i % 2 == 0) Kit.ring(c.getLocation(), 4, Material.TINTED_GLASS, 12);
                 for (Player p : Kit.allies(c, c.getLocation(), 4, true)) hiddenAgainAt.putIfAbsent(p.getUniqueId(), 0L);
                 for (var entry : hiddenAgainAt.entrySet()) {
                     Player p = org.bukkit.Bukkit.getPlayer(entry.getKey());
@@ -279,8 +315,17 @@ public final class Senna extends BaseChampion {
             Vector dir = Kit.facing(c);
             double dmg = dmg(s), shield = shield(s);
             Kit.sound(c, Sound.BLOCK_BEACON_POWER_SELECT, 1.5f, 0.6f);
-            Kit.beam(c.getEyeLocation(), dir, 30, Material.TINTED_GLASS, 20);
             Location start = c.getLocation().clone();
+            // Couloir de l'ombre (3,2 blocs) annoncé pendant l'incantation
+            Material b = Material.BLACK_STAINED_GLASS, w = Material.WHITE_CONCRETE;
+            Fx.model(start, start.clone().setDirection(dir).getYaw(), 1, 20, List.of(new Fx.Part(b, 0, 0.05, 30, 3.2, 0.03, 60),
+                    new Fx.Part(w, 1.6, 0.08, 30, 0.1, 0.1, 60), new Fx.Part(w, -1.6, 0.08, 30, 0.1, 0.1, 60)));
+            // Le canon relique s'ouvre et se charge devant elle
+            Material g = Material.GRAY_CONCRETE;
+            Fx.Model cannon = Fx.model(start.clone().add(0, 1.2, 0).add(dir.clone().multiply(0.9)), start.clone().setDirection(dir).getYaw(), 0.4, 26, List.of(
+                    new Fx.Part(g, 0.35, 0, 0, 0.15, 0.5, 1.8), new Fx.Part(g, -0.35, 0, 0, 0.15, 0.5, 1.8), new Fx.Part(g, 0, 0.35, -0.2, 0.6, 0.15, 1.4), new Fx.Part(g, 0, -0.35, -0.2, 0.6, 0.15, 1.4),
+                    new Fx.Part(Material.SEA_LANTERN, 0, 0, 0.6, 0.35, 0.35, 0.35), new Fx.Part(Material.BLACK_STAINED_GLASS, 0, 0, 0.6, 0.6, 0.6, 0.6, 0.6)));
+            Kit.later(1, () -> cannon.pose(start.clone().setDirection(dir).getYaw(), 0, 1.2, 18));
             Kit.slow(c, 0.99, 20);
             Kit.later(20, () -> {
                 if (!Kit.alive(c) || !Kit.hasChampion(c) || !start.getWorld().equals(c.getWorld())) return;
@@ -293,10 +338,14 @@ public final class Senna extends BaseChampion {
                     absolve(c, e);
                 }
                 for (Player a : Kit.allies(c, from, LENGTH, true))
-                    if (a.equals(c) || inBand(from, dir, LENGTH, 12, a.getLocation())) Kit.shield(c, a, shield, 60);
+                    if (a.equals(c) || inBand(from, dir, LENGTH, 12, a.getLocation())) {
+                        Kit.shield(c, a, shield, 60);
+                        Fx.shield(a, Material.WHITE_STAINED_GLASS, 60);
+                    }
                 collectInLine(c, from, dir, LENGTH, 1.6);
-                for (int k = 0; k < 4; k++)
-                    Kit.beam(c.getEyeLocation().add(dir.clone().multiply(20 * k)), dir, 20, Material.WHITE_STAINED_GLASS, 10);
+                // Vague d'ombre (3,2 blocs, comme les dégâts) dans une vague de lumière
+                for (int k = 0; k < 5; k++)
+                    Fx.beam(from.clone().add(0, 1.4, 0).add(dir.clone().multiply(1.5 + 40 * k)), dir, 40, 6.4, Material.BLACK_STAINED_GLASS, Material.WHITE_STAINED_GLASS, 14);
                 Kit.sound(c, Sound.ENTITY_WARDEN_SONIC_BOOM, 2f, 0.8f);
             });
         }
