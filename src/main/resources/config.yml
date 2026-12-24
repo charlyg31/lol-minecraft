@@ -64,10 +64,13 @@ boutique:
   duree-min: 15
   # 1.0 = comme LoL ; 2.0 = deux fois plus de points
   multiplicateur: 1.0
-  prix-skin: 975
-  # Prix particuliers : par défaut, les champions coûtent leur prix en essence bleue dans LoL.
-  # champions: { jinx: 1575, garen: 225 }
-  # skins: { garen_steel_legion: 1350 }
+  # Première victoire du jour (de nouveau disponible après 22 h) ; 0 = pas de bonus
+  bonus-premiere-victoire: 150
+  # Un skin standard de LoL (975 RP) vaut autant qu'un champion à 6300 IP
+  prix-skin: 6300
+  # Prix particuliers : par défaut, les champions coûtent leur prix en IP dans LoL fin 2016.
+  # champions: { jinx: 6300, garen: 450 }
+  # skins: { garen_steel_legion: 8700 }
 
 # LoL MC — Configuration des textures de têtes
 # Laisser PASTE_VALUE_HERE pour utiliser la tête du skin installé par /lola skins import.

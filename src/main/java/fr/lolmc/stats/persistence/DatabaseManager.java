@@ -135,6 +135,7 @@ public class DatabaseManager {
                 )""");
         }
         // Colonnes ajoutées après la première version : ajoutées aux bases existantes.
+        addColumnIfMissing("player_points", "last_win_bonus", "BIGINT NOT NULL DEFAULT 0");
         addColumnIfMissing("player_stats", "ranked_damage_dealt", "BIGINT DEFAULT 0");
         addColumnIfMissing("player_stats", "ranked_damage_taken", "BIGINT DEFAULT 0");
         addColumnIfMissing("player_stats", "ranked_wards_placed", "INT DEFAULT 0");
@@ -753,6 +754,26 @@ public class DatabaseManager {
         } catch (SQLException e) {
             LolPlugin.getInstance().getLogger().warning("addPoints: " + e.getMessage());
             return null;
+        }
+    }
+
+    /**
+     * Première victoire du jour : verse le bonus si le dernier date d'au moins {@code delayMs}.
+     * La condition est dans la requête : jamais deux bonus, même depuis deux serveurs.
+     */
+    public synchronized boolean claimWinBonus(UUID uuid, int bonus, long delayMs) {
+        if (bonus <= 0 || addPoints(uuid, 0) == null) return false; // crée la ligne si besoin
+        long now = System.currentTimeMillis();
+        try (PreparedStatement ps = connection.prepareStatement(
+                "UPDATE player_points SET points = points + ?, last_win_bonus = ? WHERE uuid=? AND last_win_bonus <= ?")) {
+            ps.setInt(1, bonus);
+            ps.setLong(2, now);
+            ps.setString(3, uuid.toString());
+            ps.setLong(4, now - delayMs);
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            LolPlugin.getInstance().getLogger().warning("claimWinBonus: " + e.getMessage());
+            return false;
         }
     }
 

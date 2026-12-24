@@ -18,20 +18,27 @@ import java.util.function.Consumer;
  *
  * Points par partie : barème des points d'influence (IP) que LoL donnait jusqu'en 2017, par minute
  * entière : 18 + 2,312 pour une victoire, 16 + 1,405 pour une défaite (30 min : 87 et 58). Rien sous
- * 15 minutes ({@code boutique.duree-min}).
+ * 15 minutes ({@code boutique.duree-min}). La première victoire du jour ajoute 150 points, bonus
+ * de nouveau disponible 22 h plus tard.
+ *
+ * Skins : LoL les vend en RP. Un skin standard coûte 975 RP, autant qu'un champion à 6300 IP :
+ * c'est le prix par défaut.
  *
  * Un achat donne la permission par LuckPerms ; il est aussi enregistré en base, ce qui empêche de
  * payer deux fois le même article, même depuis deux serveurs.
  */
 public final class StoreManager {
 
-    /** Prix des champions en essence bleue dans LoL (juin 2026). */
+    /** Délai avant une nouvelle « première victoire du jour ». */
+    private static final long WIN_BONUS_DELAY_MS = 22 * 3_600_000L;
+
+    /** Prix des champions en IP dans LoL, fin 2016. */
     private static final Map<String, Integer> CHAMPION_PRICES = Map.ofEntries(
-            Map.entry("garen", 225), Map.entry("darius", 225), Map.entry("malphite", 225), Map.entry("nasus", 675),
-            Map.entry("warwick", 225), Map.entry("amumu", 225), Map.entry("masteryi", 225), Map.entry("leesin", 675),
-            Map.entry("annie", 225), Map.entry("veigar", 675), Map.entry("zed", 675), Map.entry("yasuo", 675),
-            Map.entry("morgana", 675), Map.entry("leona", 225), Map.entry("blitzcrank", 675), Map.entry("janna", 675),
-            Map.entry("ashe", 225), Map.entry("sivir", 225), Map.entry("jinx", 1575), Map.entry("missfortune", 225));
+            Map.entry("garen", 450), Map.entry("darius", 4800), Map.entry("malphite", 1350), Map.entry("nasus", 1350),
+            Map.entry("warwick", 450), Map.entry("amumu", 450), Map.entry("masteryi", 450), Map.entry("leesin", 4800),
+            Map.entry("annie", 450), Map.entry("veigar", 1350), Map.entry("zed", 6300), Map.entry("yasuo", 6300),
+            Map.entry("morgana", 1350), Map.entry("leona", 4800), Map.entry("blitzcrank", 3150), Map.entry("janna", 1350),
+            Map.entry("ashe", 450), Map.entry("sivir", 450), Map.entry("jinx", 6300), Map.entry("missfortune", 3150));
 
     /** Article en vente. {@code key} = permission donnée. */
     public record Offer(String key, String name, int price) {}
@@ -46,13 +53,13 @@ public final class StoreManager {
 
     public Offer champion(fr.lolmc.champion.base.BaseChampion c) {
         int price = plugin.getConfig().getInt("boutique.champions." + c.getId(),
-                CHAMPION_PRICES.getOrDefault(c.getId(), 675));
+                CHAMPION_PRICES.getOrDefault(c.getId(), 4800));
         return new Offer(ChampionAccess.permission(c.getId()), c.getDisplayName(), Math.max(0, price));
     }
 
     public Offer skin(ChampionSkin s) {
         int price = plugin.getConfig().getInt("boutique.skins." + s.championId() + "_" + s.id(),
-                plugin.getConfig().getInt("boutique.prix-skin", 975));
+                plugin.getConfig().getInt("boutique.prix-skin", 6300));
         return new Offer(s.getPermission(), s.displayName(), Math.max(0, price));
     }
 
@@ -68,12 +75,16 @@ public final class StoreManager {
     public void reward(UUID uuid, boolean won, int seconds, boolean afk) {
         int minMinutes = plugin.getConfig().getInt("boutique.duree-min", 15);
         int points = afk ? 0 : pointsFor(won, seconds, minMinutes, plugin.getConfig().getDouble("boutique.multiplicateur", 1.0));
-        Integer total = points > 0 ? plugin.getDatabaseManager().addPoints(uuid, points) : null;
+        var db = plugin.getDatabaseManager();
+        int bonus = plugin.getConfig().getInt("boutique.bonus-premiere-victoire", 150);
+        boolean firstWin = points > 0 && won && db.claimWinBonus(uuid, bonus, WIN_BONUS_DELAY_MS);
+        Integer total = points > 0 ? db.addPoints(uuid, points) : null;
         if (!plugin.isEnabled()) return;
         String message = afk ? "§7Aucun point : tu as été signalé absent."
                 : points <= 0 ? "§7Aucun point : la partie a duré moins de " + minMinutes + " minutes."
                 : total == null ? "§cPoints non enregistrés : base de données indisponible."
-                : "§6✦ +" + points + " points §7(" + (won ? "victoire" : "défaite") + ") — solde : §e" + total + " §7— §f/lol boutique";
+                : "§6✦ +" + points + " points §7(" + (won ? "victoire" : "défaite") + ")"
+                        + (firstWin ? " §6+" + bonus + " §7(première victoire du jour)" : "") + " §7— solde : §e" + total + " §7— §f/lol boutique";
         Bukkit.getScheduler().runTask(plugin, () -> {
             Player p = Bukkit.getPlayer(uuid);
             if (p != null) p.sendMessage(message);
