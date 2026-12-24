@@ -2,7 +2,6 @@ package fr.lolmc.manager;
 
 import fr.lolmc.LolPlugin;
 import org.bukkit.Material;
-import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.SkullMeta;
 import org.bukkit.profile.PlayerProfile;
@@ -27,11 +26,10 @@ public class HeadManager {
      */
     @SuppressWarnings("deprecation")
     public ItemStack getChampionHead(String championId) {
-        FileConfiguration config = plugin.getConfig();
-        String texture = config.getString("heads." + championId, "");
+        String texture = texture(championId);
 
         ItemStack head = new ItemStack(Material.PLAYER_HEAD);
-        if (texture.isEmpty() || texture.equals("PASTE_VALUE_HERE")) {
+        if (texture.isEmpty()) {
             return head; // tête par défaut
         }
 
@@ -68,8 +66,14 @@ public class HeadManager {
         return json.substring(start, end);
     }
 
-    public boolean hasTexture(String championId) {
-        String val = plugin.getConfig().getString("heads." + championId, "PASTE_VALUE_HERE");
-        return !val.equals("PASTE_VALUE_HERE") && !val.isEmpty();
+    /** Tête choisie dans config.yml ({@code heads.<id>}), sinon celle du skin du champion (skins.yml). */
+    private String texture(String championId) {
+        String own = plugin.getConfig().getString("heads." + championId, "");
+        if (!own.isEmpty() && !own.equals("PASTE_VALUE_HERE")) return own;
+        var skins = plugin.getSkinManager();
+        String skin = skins == null ? null : skins.textureOf(championId);
+        return skin == null ? "" : skin;
     }
+
+    public boolean hasTexture(String championId) { return !texture(championId).isEmpty(); }
 }

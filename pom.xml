@@ -63,6 +63,14 @@
             <scope>provided</scope>
         </dependency>
 
+        <!-- LuckPerms (optionnel, softdepend) : permissions données par la boutique -->
+        <dependency>
+            <groupId>net.luckperms</groupId>
+            <artifactId>api</artifactId>
+            <version>5.4</version>
+            <scope>provided</scope>
+        </dependency>
+
         <!-- Base de données (au choix via config : sqlite ou mysql) -->
         <dependency>
             <groupId>com.mysql</groupId>

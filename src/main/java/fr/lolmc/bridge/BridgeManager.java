@@ -49,6 +49,8 @@ public final class BridgeManager implements PluginMessageListener {
     // Données reçues du lobby en attente de connexion du joueur
     // uuid → données JSON brutes
     private final Map<UUID, Map<String, String>> pendingPlayerData = new java.util.concurrent.ConcurrentHashMap<>();
+    // Boutique demandée depuis un autre serveur, en attente d'arrivée du joueur
+    private final Map<UUID, Boolean> pendingStore = new java.util.concurrent.ConcurrentHashMap<>();
     // Serveur BungeeCord d'origine de chaque joueur (pour le retour après partie)
     private final Map<UUID, String> originServers = new java.util.concurrent.ConcurrentHashMap<>();
 
@@ -91,6 +93,7 @@ public final class BridgeManager implements PluginMessageListener {
             case "QUEUE_LEAVE" -> handleQueueLeave(data);
             case "PLAYER_DATA" -> handlePlayerData(data);
             case "GAME_READY"  -> handleGameReady(data);
+            case "OPEN_STORE"  -> handleOpenStore(data);
             default -> log.warning("[Bridge] Message inconnu: " + type);
         }
     }
@@ -116,6 +119,32 @@ public final class BridgeManager implements PluginMessageListener {
             Bukkit.getScheduler().runTask(plugin, () -> applyPlayerData(player, data));
         }
         log.info("[Bridge] Queue join reçu pour " + data.getOrDefault("name", uuid.toString()));
+    }
+
+    /** /lol boutique tapé sur le proxy. Le joueur peut arriver juste après le message. */
+    private void handleOpenStore(Map<String, String> data) {
+        UUID uuid = uuidOf(data);
+        if (uuid == null) return;
+        boolean visitor = "true".equals(data.get("visitor"));
+        Player player = Bukkit.getPlayer(uuid);
+        if (player != null) plugin.getStoreGUI().open(player, visitor);
+        else pendingStore.put(uuid, visitor);
+    }
+
+    /** Arrivée d'un joueur : ouvrir la boutique qu'il a demandée depuis un autre serveur. */
+    public void openPendingStore(Player player) {
+        Boolean visitor = pendingStore.remove(player.getUniqueId());
+        if (visitor == null) return;
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            if (player.isOnline()) plugin.getStoreGUI().open(player, visitor);
+        }, 20L);
+    }
+
+    /** Boutique fermée par un joueur venu d'un autre serveur : le proxy l'y renvoie. */
+    public void notifyStoreClosed(Player player) {
+        if (!enabled) return;
+        player.sendPluginMessage(plugin, CHANNEL_IN, ("{\"type\":\"STORE_CLOSED\",\"uuid\":\"" + player.getUniqueId() + "\"}")
+                .getBytes(java.nio.charset.StandardCharsets.UTF_8));
     }
 
     private void handleQueueLeave(Map<String, String> data) {

@@ -8,6 +8,10 @@ commands:
   l:
     description: Commandes joueur LoL (en partie)
     usage: /l <runes|ping|ff|stats|shop|recap|honor|grimoire>
+  lol:
+    description: Boutique de champions et de skins (avec le proxy, /lol y gère aussi la file)
+    usage: /lol boutique
+    permission: lolmc.player.boutique
   lola:
     description: Commandes admin LoL
     usage: /lola <start|stop|select|join|instance|reload|permcheck|set|position|center|schem|road|jungle|plant|baronpit|shopnpc|mode|template|solo|testgame|give|level|gold|hp|resetcd|buff|spawn|wave|team|debug|help>
@@ -102,6 +106,8 @@ permissions:
       lolmc.admin.shopnpc: true
       lolmc.admin.mode: true
       lolmc.admin.template: true
+      lolmc.admin.skins: true
+      lolmc.admin.points: true
   lolmc.admin.test:
     description: Commandes de test
     default: op
@@ -140,6 +146,8 @@ permissions:
   lolmc.admin.shopnpc:   {description: "/lola shopnpc — PNJ boutique", default: op}
   lolmc.admin.mode:      {description: "/lola mode — Mode de partie", default: op}
   lolmc.admin.template:  {description: "/lola template — Monde template", default: op}
+  lolmc.admin.skins:     {description: "/lola skins — Installer les skins et les têtes", default: op}
+  lolmc.admin.points:    {description: "/lola points — Points de boutique des joueurs", default: op}
   lolmc.admin.solo:      {description: "/lola solo — Mode test solo", default: op}
   lolmc.admin.testgame:  {description: "/lola testgame — Partie test", default: op}
   lolmc.admin.give:      {description: "/lola give — Assigner un champion (et en changer en partie)", default: op}
@@ -166,6 +174,7 @@ permissions:
     default: true
     children:
       lolmc.player.shop: true
+      lolmc.player.boutique: true
       lolmc.player.team: true
       lolmc.player.party: true
       lolmc.player.queue: true
@@ -187,6 +196,7 @@ permissions:
     children:
       lolmc.player.*: true
   lolmc.player.shop:     {description: "Ouvrir la boutique", default: true}
+  lolmc.player.boutique: {description: "/lol boutique — Acheter des champions et des skins", default: true}
   lolmc.player.team:     {description: "Rejoindre une équipe", default: true}
   lolmc.player.party:    {description: "Gérer son groupe", default: true}
   lolmc.player.queue:    {description: "Rejoindre la file", default: true}
@@ -298,38 +308,38 @@ permissions:
       lolmc.skin.missfortune.pool_party: true
       lolmc.skin.missfortune.bullet_angel: true
   # Permissions individuelles (attribuables via LuckPerms etc.)
-  lolmc.skin.garen.steel_legion:    {description: "Garen - Légion d'Acier",          default: false}
-  lolmc.skin.garen.demacia_vice:    {description: "Garen - Démacie Vice",             default: false}
-  lolmc.skin.darius.god_king:       {description: "Darius - God-King",                default: false}
-  lolmc.skin.malphite.obsidian:     {description: "Malphite - Obsidian",              default: false}
-  lolmc.skin.malphite.mecha:        {description: "Malphite - Mecha",                 default: false}
-  lolmc.skin.nasus.infernal:        {description: "Nasus - Infernal",                 default: false}
-  lolmc.skin.nasus.dreadknight:     {description: "Nasus - Chevalier Sinistre",       default: false}
-  lolmc.skin.warwick.firefang:      {description: "Warwick - Crocfeu",                default: false}
-  lolmc.skin.warwick.blood_moon:    {description: "Warwick - Lune de Sang",           default: false}
-  lolmc.skin.amumu.infernal:        {description: "Amumu - Infernal",                 default: false}
-  lolmc.skin.masteryi.project:      {description: "Master Yi - PROJECT",              default: false}
-  lolmc.skin.masteryi.blood_moon:   {description: "Master Yi - Lune de Sang",         default: false}
-  lolmc.skin.leesin.god_fist:       {description: "Lee Sin - Poing de Dieu",          default: false}
-  lolmc.skin.annie.hextech:         {description: "Annie - Hextech",                  default: false}
-  lolmc.skin.annie.frostfire:       {description: "Annie - Givrefeu",                 default: false}
-  lolmc.skin.veigar.omega_squad:    {description: "Veigar - Escouade Oméga",          default: false}
-  lolmc.skin.zed.project:           {description: "Zed - PROJECT",                    default: false}
-  lolmc.skin.zed.death_sworn:       {description: "Zed - Serment de Mort",            default: false}
-  lolmc.skin.yasuo.true_damage:     {description: "Yasuo - True Damage",              default: false}
-  lolmc.skin.yasuo.blood_moon:      {description: "Yasuo - Lune de Sang",             default: false}
-  lolmc.skin.morgana.lunar_goddess: {description: "Morgana - Déesse Lunaire",         default: false}
-  lolmc.skin.leona.solar_eclipse:   {description: "Leona - Éclipse Solaire",          default: false}
-  lolmc.skin.blitzcrank.witch_craft: {description: "Blitzcrank - Sorcellerie",         default: false}
-  lolmc.skin.janna.hextech:         {description: "Janna - Hextech",                  default: false}
-  lolmc.skin.ashe.project:          {description: "Ashe - PROJECT",                   default: false}
-  lolmc.skin.ashe.cosmic:           {description: "Ashe - Cosmique",                  default: false}
-  lolmc.skin.sivir.snow_day:        {description: "Sivir - Jour de Neige",            default: false}
-  lolmc.skin.jinx.star_guardian:    {description: "Jinx - Gardienne des Étoiles",     default: false}
-  lolmc.skin.jinx.arcane:           {description: "Jinx - Arcane",                    default: false}
-  lolmc.skin.jinx.crime_city:       {description: "Jinx - Cité du Crime",             default: false}
-  lolmc.skin.missfortune.pool_party: {description: "Miss Fortune - Pool Party",        default: false}
-  lolmc.skin.missfortune.bullet_angel: {description: "Miss Fortune - Ange Armée",     default: false}
+  lolmc.skin.garen.steel_legion:    {description: "Garen - Gardien d'hiver",          default: false}
+  lolmc.skin.garen.demacia_vice:    {description: "Garen - Gardien des coraux",             default: false}
+  lolmc.skin.darius.god_king:       {description: "Darius - Forgeron royal",                default: false}
+  lolmc.skin.malphite.obsidian:     {description: "Malphite - Scaphandrier de la nuit étoilée",              default: false}
+  lolmc.skin.malphite.mecha:        {description: "Malphite - Scaphandrier des coraux",                 default: false}
+  lolmc.skin.nasus.infernal:        {description: "Nasus - Horloger de braise",                 default: false}
+  lolmc.skin.nasus.dreadknight:     {description: "Nasus - Horloger de cristal",       default: false}
+  lolmc.skin.warwick.firefang:      {description: "Warwick - Chasseur de braise",                default: false}
+  lolmc.skin.warwick.blood_moon:    {description: "Warwick - Chasseur de la nuit étoilée",           default: false}
+  lolmc.skin.amumu.infernal:        {description: "Amumu - Enfant des coraux",                 default: false}
+  lolmc.skin.masteryi.project:      {description: "Master Yi - Danseur de cristal",              default: false}
+  lolmc.skin.masteryi.blood_moon:   {description: "Master Yi - Danseur du printemps",         default: false}
+  lolmc.skin.leesin.god_fist:       {description: "Lee Sin - Boxeur royal",          default: false}
+  lolmc.skin.annie.hextech:         {description: "Annie - Dompteuse de cristal",                  default: false}
+  lolmc.skin.annie.frostfire:       {description: "Annie - Dompteuse d'hiver",                 default: false}
+  lolmc.skin.veigar.omega_squad:    {description: "Veigar - Bibliothécaire de la nuit étoilée",          default: false}
+  lolmc.skin.zed.project:           {description: "Zed - Marionnettiste de cristal",                    default: false}
+  lolmc.skin.zed.death_sworn:       {description: "Zed - Marionnettiste de braise",            default: false}
+  lolmc.skin.yasuo.true_damage:     {description: "Yasuo - Cerf-voliste de la tempête",              default: false}
+  lolmc.skin.yasuo.blood_moon:      {description: "Yasuo - Cerf-voliste de la nuit étoilée",             default: false}
+  lolmc.skin.morgana.lunar_goddess: {description: "Morgana - Jardinière de la nuit étoilée",         default: false}
+  lolmc.skin.leona.solar_eclipse:   {description: "Leona - Gardienne de la nuit étoilée",          default: false}
+  lolmc.skin.blitzcrank.witch_craft: {description: "Blitzcrank - Pêcheur de braise",         default: false}
+  lolmc.skin.janna.hextech:         {description: "Janna - Aéronaute de cristal",                  default: false}
+  lolmc.skin.ashe.project:          {description: "Ashe - Éclaireuse des coraux",                   default: false}
+  lolmc.skin.ashe.cosmic:           {description: "Ashe - Éclaireuse de la nuit étoilée",                  default: false}
+  lolmc.skin.sivir.snow_day:        {description: "Sivir - Lanceuse d'hiver",            default: false}
+  lolmc.skin.jinx.star_guardian:    {description: "Jinx - Artificière de la nuit étoilée",     default: false}
+  lolmc.skin.jinx.arcane:           {description: "Jinx - Artificière du printemps",                    default: false}
+  lolmc.skin.jinx.crime_city:       {description: "Jinx - Artificière royale",             default: false}
+  lolmc.skin.missfortune.pool_party: {description: "Miss Fortune - Postière des coraux",        default: false}
+  lolmc.skin.missfortune.bullet_angel: {description: "Miss Fortune - Postière d'hiver",     default: false}
 
 bungeecord: true
-soft-depend: [Multiverse-Core, BungeeTabListPlus]
+softdepend: [Multiverse-Core, BungeeTabListPlus, LuckPerms]

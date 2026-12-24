@@ -34,6 +34,8 @@ public class LolBungeePlugin extends Plugin {
     private BungeeRoleManager   roleManager;
     private OriginTracker       originTracker;
     private GameServerGuard     gameServerGuard;
+    /** Serveur où renvoyer un joueur quand il ferme la boutique. */
+    private final java.util.Map<java.util.UUID, String> storeOrigins = new java.util.concurrent.ConcurrentHashMap<>();
 
     @Override
     public void onEnable() {
@@ -73,6 +75,8 @@ public class LolBungeePlugin extends Plugin {
     }
 
     public GameServerGuard getGameServerGuard() { return gameServerGuard; }
+    public void rememberStoreOrigin(java.util.UUID id, String server) { storeOrigins.put(id, server); }
+    public String takeStoreOrigin(java.util.UUID id) { return storeOrigins.remove(id); }
     public static LolBungeePlugin getInstance() { return instance; }
 
     private void loadConfig() {

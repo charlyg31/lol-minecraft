@@ -303,6 +303,7 @@ public class MatchScoreboard {
                 var ps = db.getStats(mr.uuid, names.get(mr.uuid));
                 ps.recordMatch(mr);
                 db.saveStats(ps);
+                plugin.getStoreManager().reward(mr.uuid, mr.won, mr.durationSeconds, mr.afk);
             }
             db.saveEvents(matchId, events);
             if (eloUpdate) ranked.updateEloAfterRanked(winners, losers, leavers, leaverPenalty);

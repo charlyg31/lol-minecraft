@@ -791,7 +791,10 @@ public class AbilityListener implements Listener {
     @EventHandler
     public void onJoinBridge(PlayerJoinEvent e) {
         var bridge = LolPlugin.getInstance().getBridgeManager();
-        if (bridge != null && bridge.isEnabled()) bridge.onPlayerJoin(e.getPlayer());
+        if (bridge != null && bridge.isEnabled()) {
+            bridge.onPlayerJoin(e.getPlayer());
+            bridge.openPendingStore(e.getPlayer());
+        }
         // La restauration de l'état en cas de reconnexion est faite par HealthListener.onJoin
     }
 

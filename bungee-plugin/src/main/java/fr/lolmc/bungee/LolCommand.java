@@ -68,9 +68,41 @@ public class LolCommand extends Command implements TabExecutor {
             case "leave", "quitter", "stop" -> handleLeave(player);
             case "accepte", "accept", "oui", "yes" -> plugin.getQueueManager().acceptFill(player);
             case "refuse", "refuser", "non", "no"  -> plugin.getQueueManager().refuseFill(player);
+            case "boutique"          -> handleStore(player);
             case "all"               -> handleQueue(player, List.of("TOP","JUNGLE","MID","ADC","SUPPORT"));
             default                  -> handleQueueArgs(player, args);
         }
+    }
+
+    // ── /lol boutique ────────────────────────────────────────────────────
+
+    /** La boutique est sur le serveur de jeu : y amener le joueur au besoin, il en repart en la fermant. */
+    private void handleStore(ProxiedPlayer player) {
+        String name = plugin.getConfig().getString("game-server", "lolmc-01");
+        var game = plugin.getProxy().getServerInfo(name);
+        if (game == null || player.getServer() == null) {
+            player.sendMessage(new TextComponent("§cBoutique indisponible : serveur de jeu introuvable."));
+            return;
+        }
+        if (player.getServer().getInfo().equals(game)) { openStore(player, game, false); return; }
+        if (plugin.getQueueManager().isInQueue(player.getUniqueId())) {
+            player.sendMessage(new TextComponent("§cQuitte d'abord la file (§e/lol leave§c) pour ouvrir la boutique."));
+            return;
+        }
+        String from = player.getServer().getInfo().getName();
+        player.connect(game, (ok, error) -> {
+            if (!ok) {
+                player.sendMessage(new TextComponent("§cBoutique indisponible : le serveur de jeu ne répond pas."));
+                return;
+            }
+            plugin.rememberStoreOrigin(player.getUniqueId(), from);
+            openStore(player, game, true);
+        });
+    }
+
+    private void openStore(ProxiedPlayer player, net.md_5.bungee.api.config.ServerInfo game, boolean visitor) {
+        game.sendData("lolmc:bridge", ("{\"type\":\"OPEN_STORE\",\"uuid\":\"" + player.getUniqueId()
+                + "\",\"visitor\":\"" + visitor + "\"}").getBytes(java.nio.charset.StandardCharsets.UTF_8), true);
     }
 
     // ── /lol leave ───────────────────────────────────────────────────────
@@ -194,6 +226,7 @@ public class LolCommand extends Command implements TabExecutor {
         p.sendMessage(new TextComponent("§e/lol accepte §8— §7Accepter une proposition de fill"));
         p.sendMessage(new TextComponent("§e/lol refuse  §8— §7Refuser une proposition de fill"));
         p.sendMessage(new TextComponent("§e/lol party §8— §7Gestion du groupe"));
+        p.sendMessage(new TextComponent("§e/lol boutique §8— §7Acheter des champions et des skins avec tes points"));
     }
 
     private void sendPartyHelp(ProxiedPlayer p) {
@@ -220,7 +253,7 @@ public class LolCommand extends Command implements TabExecutor {
 
         if (args.length == 1) {
             return filter(List.of("top","jungle","mid","adc","support","all",
-                "leave","stop","party","accepte","refuse"), cur);
+                "leave","stop","party","accepte","refuse","boutique"), cur);
         }
 
         String sub = args[0].toLowerCase();

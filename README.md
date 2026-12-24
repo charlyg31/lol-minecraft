@@ -475,6 +475,7 @@ Avec `use-instances: true`, chaque match copie le monde template dans un monde i
 | `/lol <rôle1> <rôle2> …` | Rejoindre la file normale (min. 2 rôles, ou 1 en groupe de 5) |
 | `/lol all` | Accepter tous les rôles |
 | `/lol leave` · `/lol stop` · `/lol quitter` | Quitter la file |
+| `/lol boutique` | Boutique de champions et de skins (depuis un autre serveur, amène sur le serveur de jeu puis ramène à la fermeture) |
 | `/lol accept` · `/lol refuse` | Répondre à une partie trouvée |
 | `/lol party invite\|accept\|decline\|leave\|kick\|promote\|disband\|liste` | Gérer le groupe |
 | `/lol start` | Chef de groupe : lancer la recherche |
@@ -496,10 +497,12 @@ Déclarées dans `plugin.yml`, compatibles **LuckPerms**. Chaque famille a un jo
 | Groupe | Commandes (`lolmc.admin.<commande>`) |
 |--------|--------------------------------------|
 | `lolmc.admin.game` | `start`, `stop`, `select`, `join` (aussi `/lola rejoindre`), `instance`, `reload`, `permcheck` |
-| `lolmc.admin.config` | `set`, `position`, `center`, `schem`, `road`, `jungle`, `plant`, `baronpit`, `shopnpc`, `mode`, `template` |
+| `lolmc.admin.config` | `set`, `position`, `center`, `schem`, `road`, `jungle`, `plant`, `baronpit`, `shopnpc`, `mode`, `template`, `skins`, `points` |
 | `lolmc.admin.test` | `solo`, `testgame`, `give`, `level`, `gold`, `hp`, `resetcd`, `buff`, `spawn`, `wave`, `team`, `debug` |
 
 `lolmc.admin.give` permet aussi de changer de champion pendant une partie ou une sélection.
+
+**Boutique** : `/lol boutique` (`lolmc.player.boutique`), deux catégories. *Champions* : ceux que le joueur ne possède pas ; un champion de la rotation gratuite reste en vente, car il n'est pas possédé. *Skins* : ceux des champions possédés. Un achat donne la permission par **LuckPerms**, obligatoire pour acheter ; un article possédé ne peut pas être racheté. Les points suivent le barème des points d'influence (IP) de LoL avant 2017 : 18 + 2,312 par minute pour une victoire, 16 + 1,405 pour une défaite (30 min : 87 et 58), rien sous 15 minutes ou si le joueur est signalé absent. Prix, durée minimale et multiplicateur : `boutique` dans `config.yml`. `/lola points <joueur> [±nombre]` affiche ou modifie un solde.
 
 **Joueur** : `lolmc.player.<commande>`, toutes : `lolmc.player.*` (défaut : tout le monde ; `lolmc.player` = ancien nom). Commandes : `shop`, `team`, `party`, `queue`, `recall`, `ping`, `pick` (aussi `/champion`), `runes`, `spell`, `lock`, `roles`, `lobby`, et pour `/l` : `ff`, `stats`, `grimoire`, `honor` (`/l recap` et `/l honor` ; `/l runes`, `/l ping` et `/l shop` utilisent `runes`, `ping` et `shop`).
 
@@ -508,6 +511,8 @@ Déclarées dans `plugin.yml`, compatibles **LuckPerms**. Chaque famille a un jo
 - Les champions non possédés apparaissent verrouillés (🔒) dans les menus et barrés dans `/champion list` ; la sélection automatique (fin du temps) ne choisit qu'un champion possédé.
 - Un joueur qui ne possède aucun champion ne peut pas entrer en file locale (`/queue`, `/roles`). Via le proxy, le contrôle n'a lieu qu'en sélection : s'il ne possède rien, il reçoit le premier champion de la rotation gratuite (ou, si elle est vide, Garen : la partie ne peut pas démarrer avec une place vide).
 - `/lola join` exige aussi de posséder le champion choisi.
+
+**Installer les skins et les têtes** : `/lola skins import` envoie les images de `plugins/LolMC/skins` (`<champion>.png` ou `<champion>_<skin>.png`, 64×64) à mineskin.org pour les faire signer, puis remplit `skins.yml` ; la tête du champion dans les menus vient du même skin. 65 skins originaux (20 personnages et 45 variantes) sont fournis. Pour changer un skin, remplacer son image et relancer la commande. Le serveur doit avoir accès à Internet ; une clé gratuite (`skins.mineskin-api-key`) accélère l'installation.
 
 **Skins** : `lolmc.skin.<champion>.<skin>` (ex. `lolmc.skin.jinx.arcane`), tous : `lolmc.skin.*` (défaut : personne ; `lolmc.skin` = ancien nom). `/lola permcheck` vérifie que chaque skin du code a sa permission déclarée.
 

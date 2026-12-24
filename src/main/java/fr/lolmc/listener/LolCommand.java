@@ -185,6 +185,8 @@ public class LolCommand implements CommandExecutor, TabCompleter, Listener {
             case "wave"    -> handleWave(player);
             case "instance", "instances" -> handleInstance(player, args);
             case "template" -> handleTemplate(player, args);
+            case "skins"   -> handleSkins(player, args);
+            case "points"  -> handlePoints(player, args);
             case "help"    -> handleAdminHelp(player);
             case "reload" -> {
                 LolPlugin.getInstance().reloadConfig();
@@ -880,7 +882,7 @@ private void handleSolo(Player player, String[] args) {
     static final Map<String, String> ADMIN_GROUPS = new java.util.LinkedHashMap<>();
     static {
         for (String s : List.of("set", "position", "center", "schem", "road", "jungle", "plant", "baronpit",
-                "shopnpc", "mode", "template")) ADMIN_GROUPS.put(s, "config");
+                "shopnpc", "mode", "template", "skins", "points")) ADMIN_GROUPS.put(s, "config");
         for (String s : List.of("solo", "testgame", "give", "level", "gold", "hp", "structhp", "resetcd", "buff", "spawn",
                 "wave", "team", "debug")) ADMIN_GROUPS.put(s, "test");
         for (String s : List.of("start", "stop", "select", "join", "instance", "reload", "permcheck"))
@@ -965,6 +967,7 @@ private void handleSolo(Player player, String[] args) {
         if (args.length == 2) {
             return switch (args[0].toLowerCase()) {
                 case "template" -> List.of("save", "info");
+                case "skins" -> List.of("import");
                 case "instance", "instances" -> {
                     List<String> ids = new java.util.ArrayList<>();
                     for (var gi : LolPlugin.getInstance().getInstanceManager().getAllInstances()) ids.add(String.valueOf(gi.getId()));
@@ -1268,11 +1271,51 @@ private void handleSolo(Player player, String[] args) {
     }
 
     // ── /lola help ────────────────────────────────────────────────────────
+    /** /lola skins : état ; /lola skins import [skin] : installer les images de plugins/LolMC/skins. */
+    private void handleSkins(Player player, String[] args) {
+        var importer = LolPlugin.getInstance().getSkinImporter();
+        if (args.length < 2 || !args[1].equalsIgnoreCase("import")) {
+            importer.extractDefaults();
+            player.sendMessage(Component.text("Skins installés : " + LolPlugin.getInstance().getSkinManager().count()
+                    + "/" + importer.knownKeys().size() + (importer.isRunning() ? " (installation en cours)" : ""), NamedTextColor.GOLD));
+            player.sendMessage(Component.text("Images : plugins/LolMC/skins — /lola skins import pour les installer.", NamedTextColor.GRAY));
+            return;
+        }
+        String filter = args.length > 2 ? args[2].toLowerCase(java.util.Locale.ROOT) : null;
+        if (filter != null && !importer.knownKeys().contains(filter)) {
+            player.sendMessage(Component.text("❌ Skin inconnu : " + filter + " (exemples : garen, garen_commando).", NamedTextColor.RED));
+            return;
+        }
+        importer.importAll(filter, m -> { if (player.isOnline()) player.sendMessage(m); });
+    }
+
+    /** /lola points <joueur> [±nombre] */
+    private void handlePoints(Player player, String[] args) {
+        Player target = args.length > 1 ? org.bukkit.Bukkit.getPlayerExact(args[1]) : player;
+        if (target == null) { player.sendMessage(Component.text("❌ Joueur introuvable (il doit être connecté).", NamedTextColor.RED)); return; }
+        Integer amount = 0;
+        if (args.length > 2) {
+            try { amount = Integer.parseInt(args[2]); }
+            catch (NumberFormatException e) { player.sendMessage(Component.text("❌ Nombre invalide : " + args[2], NamedTextColor.RED)); return; }
+        }
+        final int change = amount;
+        var plugin = LolPlugin.getInstance();
+        org.bukkit.Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
+            var db = plugin.getDatabaseManager();
+            Integer total = change == 0 ? db.getPoints(target.getUniqueId()) : db.addPoints(target.getUniqueId(), change);
+            org.bukkit.Bukkit.getScheduler().runTask(plugin, () -> player.sendMessage(total == null
+                    ? Component.text("❌ Base de données indisponible.", NamedTextColor.RED)
+                    : Component.text(target.getName() + " : " + total + " points", NamedTextColor.GOLD)));
+        });
+    }
+
     private void handleAdminHelp(Player player) {
         player.sendMessage(Component.text("═══ /lola — Commandes admin ═══", NamedTextColor.GOLD));
         String[][] cmds = {
                 {"/lola instance [n|template]", "Lister / rejoindre une instance de partie"},
                 {"/lola template [save|info]",   "Enregistrer / voir le template (plugins/LolMC/template)"},
+                {"/lola skins [import [skin]]",  "Installer les skins et têtes de plugins/LolMC/skins"},
+                {"/lola points <joueur> [±nombre]", "Voir ou modifier les points de boutique"},
                 {"/lola solo [champion]",        "Mode test solo (niveau 18, 20k or)"},
                 {"/lola give <champion>",         "Assigner un champion"},
                 {"/lola level <1-18>",            "Changer de niveau"},

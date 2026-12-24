@@ -74,6 +74,11 @@ public class BungeeMessageListener implements Listener {
                     case "PARTY_INVITE" -> handlePartyInvite(p, data);
                     case "PARTY_ACCEPT" -> plugin.getPartyManager().accept(p);
                     case "PARTY_LEAVE"  -> plugin.getPartyManager().leave(p);
+                    case "STORE_CLOSED" -> {
+                        String origin = plugin.takeStoreOrigin(p.getUniqueId());
+                        var server = origin == null ? null : ProxyServer.getInstance().getServerInfo(origin);
+                        if (server != null) p.connect(server);
+                    }
                     default -> { }
                 }
             }

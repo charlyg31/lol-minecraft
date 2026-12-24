@@ -17,7 +17,7 @@ import java.util.UUID;
 /**
  * Change le skin d'un joueur pour celui de son champion/skin, SANS NMS ni LibsDisguises.
  *
- * Principe (100%% API Paper) :
+ * Principe (100 % API Paper) :
  *  1. On édite la property "textures" du PlayerProfile (value + signature).
  *  2. On ré-applique le profil au joueur.
  *  3. On force les autres clients à recharger l'apparence via hidePlayer/showPlayer.
@@ -31,14 +31,9 @@ import java.util.UUID;
  *       value: "..."
  *       signature: "..."
  *
- * Les couples value/signature se génèrent sur <a href="https://mineskin.org">mineskin.org</a>
- * à partir d'un PNG 64×64 de skin Minecraft du champion.
- *
- * Ajout d'un skin :
- *   1. Prendre une capture du skin LoL en PNG 64×64 format Steve
- *   2. Uploader sur <a href="https://mineskin.org/generate">mineskin.org/generate</a>
- *   3. Copier value et signature dans skins.yml
- *   4. /lola reload pour recharger sans redémarrer
+ * Installation : {@code /lola skins import} envoie les images de plugins/LolMC/skins à mineskin.org
+ * et remplit ce fichier (voir {@link SkinImporter}). Remplissage à la main : value et signature
+ * depuis mineskin.org, puis /lola reload.
  */
 public final class SkinManager {
 
@@ -49,12 +44,36 @@ public final class SkinManager {
     // Profil d'origine pour réinitialiser à la fin de partie
     private final Map<UUID, PlayerProfile> originalProfiles = new HashMap<>();
 
+    // Empreinte des images dont la signature est fournie avec le plugin
+    private final Map<String, String> bundledImages = new HashMap<>();
+
     public SkinManager() { reload(); }
+
+    /** Signatures fournies dans le jar (skins/signatures.yml) : ces skins marchent sans rien installer. */
+    private void loadBundled() {
+        var in = LolPlugin.getInstance().getResource("skins/signatures.yml");
+        if (in == null) return;
+        FileConfiguration cfg = YamlConfiguration.loadConfiguration(
+                new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8));
+        var section = cfg.getConfigurationSection("skins");
+        if (section == null) return;
+        for (String key : section.getKeys(false)) {
+            String value = section.getString(key + ".value", ""), sig = section.getString(key + ".signature", "");
+            if (value.isEmpty() || sig.isEmpty()) continue;
+            skins.put(key, new Skin(value, sig));
+            bundledImages.put(key, section.getString(key + ".image", ""));
+        }
+    }
+
+    /** Empreinte de l'image fournie et déjà signée pour ce skin, ou null. */
+    public String bundledImage(String key) { return bundledImages.get(key); }
 
     // ── Chargement ────────────────────────────────────────────────
 
     public void reload() {
         skins.clear();
+        bundledImages.clear();
+        loadBundled();
         File f = new File(LolPlugin.getInstance().getDataFolder(), "skins.yml");
         if (!f.exists()) createDefaultFile(f);
 
@@ -72,8 +91,16 @@ public final class SkinManager {
             }
         }
         LolPlugin.getInstance().getLogger().info(
-            "[SkinManager] " + skins.size() + " skin(s) chargé(s) depuis skins.yml");
+            "[SkinManager] " + skins.size() + " skin(s) chargé(s)");
     }
+
+    /** Texture du skin de base d'un champion (pour sa tête dans les menus), ou null. */
+    public String textureOf(String champId) {
+        Skin skin = skins.get(champId.toLowerCase(java.util.Locale.ROOT));
+        return skin == null ? null : skin.value();
+    }
+
+    public int count() { return skins.size(); }
 
     // ── Application ───────────────────────────────────────────────
 

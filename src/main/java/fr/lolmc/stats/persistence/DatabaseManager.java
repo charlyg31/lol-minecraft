@@ -123,6 +123,17 @@ public class DatabaseManager {
                     PRIMARY KEY (uuid, champion)
                 )""");
         }
+        try (Statement st = connection.createStatement()) {
+            st.execute("CREATE TABLE IF NOT EXISTS player_points (uuid VARCHAR(36) PRIMARY KEY, points INT NOT NULL DEFAULT 0)");
+            st.execute("""
+                CREATE TABLE IF NOT EXISTS purchases (
+                    uuid VARCHAR(36) NOT NULL,
+                    item VARCHAR(96) NOT NULL,
+                    price INT NOT NULL,
+                    bought_at BIGINT NOT NULL,
+                    PRIMARY KEY (uuid, item)
+                )""");
+        }
         // Colonnes ajoutées après la première version : ajoutées aux bases existantes.
         addColumnIfMissing("player_stats", "ranked_damage_dealt", "BIGINT DEFAULT 0");
         addColumnIfMissing("player_stats", "ranked_damage_taken", "BIGINT DEFAULT 0");
@@ -703,6 +714,102 @@ public class DatabaseManager {
         s.honors            = rs.getInt("honors");
         s.afkGames          = rs.getInt("afk_games");
         return s;
+    }
+
+    // ── Boutique : points et achats ──
+
+    public enum Purchase { BOUGHT, ALREADY_BOUGHT, NOT_ENOUGH, UNAVAILABLE }
+
+    /** Solde du joueur, ou null si la base est indisponible. */
+    public synchronized Integer getPoints(UUID uuid) {
+        if (!available || connection == null) return null;
+        try (PreparedStatement ps = connection.prepareStatement("SELECT points FROM player_points WHERE uuid=?")) {
+            ps.setString(1, uuid.toString());
+            try (ResultSet rs = ps.executeQuery()) { return rs.next() ? rs.getInt(1) : 0; }
+        } catch (SQLException e) {
+            LolPlugin.getInstance().getLogger().warning("getPoints: " + e.getMessage());
+            return null;
+        }
+    }
+
+    /** Ajoute (ou retire, sans passer sous 0) des points. Retourne le nouveau solde, ou null en cas d'échec. */
+    public synchronized Integer addPoints(UUID uuid, int amount) {
+        if (!available || connection == null) return null;
+        try {
+            try (PreparedStatement ps = connection.prepareStatement(isSqlite()
+                    ? "INSERT OR IGNORE INTO player_points (uuid, points) VALUES (?, 0)"
+                    : "INSERT IGNORE INTO player_points (uuid, points) VALUES (?, 0)")) {
+                ps.setString(1, uuid.toString());
+                ps.executeUpdate();
+            }
+            try (PreparedStatement ps = connection.prepareStatement(
+                    "UPDATE player_points SET points = CASE WHEN points + ? < 0 THEN 0 ELSE points + ? END WHERE uuid=?")) {
+                ps.setInt(1, amount);
+                ps.setInt(2, amount);
+                ps.setString(3, uuid.toString());
+                ps.executeUpdate();
+            }
+            return getPoints(uuid);
+        } catch (SQLException e) {
+            LolPlugin.getInstance().getLogger().warning("addPoints: " + e.getMessage());
+            return null;
+        }
+    }
+
+    /**
+     * Débite et enregistre un achat, en une transaction. La clé (joueur, article) et la condition sur
+     * le solde empêchent un double achat ou un solde négatif, même depuis deux serveurs.
+     */
+    public synchronized Purchase purchase(UUID uuid, String item, int price) {
+        if (!available || connection == null) return Purchase.UNAVAILABLE;
+        try {
+            try (PreparedStatement ps = connection.prepareStatement("SELECT 1 FROM purchases WHERE uuid=? AND item=?")) {
+                ps.setString(1, uuid.toString());
+                ps.setString(2, item);
+                try (ResultSet rs = ps.executeQuery()) { if (rs.next()) return Purchase.ALREADY_BOUGHT; }
+            }
+            if (addPoints(uuid, 0) == null) return Purchase.UNAVAILABLE; // crée la ligne si besoin
+            connection.setAutoCommit(false);
+            try {
+                try (PreparedStatement ps = connection.prepareStatement(
+                        "UPDATE player_points SET points = points - ? WHERE uuid=? AND points >= ?")) {
+                    ps.setInt(1, price);
+                    ps.setString(2, uuid.toString());
+                    ps.setInt(3, price);
+                    if (ps.executeUpdate() == 0) { connection.rollback(); return Purchase.NOT_ENOUGH; }
+                }
+                try (PreparedStatement ps = connection.prepareStatement(
+                        "INSERT INTO purchases (uuid, item, price, bought_at) VALUES (?,?,?,?)")) {
+                    ps.setString(1, uuid.toString());
+                    ps.setString(2, item);
+                    ps.setInt(3, price);
+                    ps.setLong(4, System.currentTimeMillis());
+                    ps.executeUpdate();
+                }
+                connection.commit();
+                return Purchase.BOUGHT;
+            } catch (SQLException e) {
+                connection.rollback();
+                throw e;
+            } finally {
+                connection.setAutoCommit(true);
+            }
+        } catch (SQLException e) {
+            LolPlugin.getInstance().getLogger().warning("purchase: " + e.getMessage());
+            return Purchase.UNAVAILABLE;
+        }
+    }
+
+    /** Annule un achat dont la permission n'a pas pu être donnée. */
+    public synchronized void refund(UUID uuid, String item, int price) {
+        if (!available || connection == null) return;
+        try (PreparedStatement ps = connection.prepareStatement("DELETE FROM purchases WHERE uuid=? AND item=?")) {
+            ps.setString(1, uuid.toString());
+            ps.setString(2, item);
+            if (ps.executeUpdate() > 0) addPoints(uuid, price);
+        } catch (SQLException e) {
+            LolPlugin.getInstance().getLogger().warning("refund: " + e.getMessage());
+        }
     }
 
     public synchronized void close() {

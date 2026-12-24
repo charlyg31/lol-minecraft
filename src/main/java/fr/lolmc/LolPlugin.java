@@ -113,6 +113,10 @@ public class LolPlugin extends JavaPlugin {
     private fr.lolmc.game.PlantManager plantManager;
     private fr.lolmc.game.MinimapManager minimapManager;
     private fr.lolmc.manager.SkinManager skinManager;
+    private fr.lolmc.manager.SkinImporter skinImporter;
+    private HeadManager headManager;
+    private fr.lolmc.store.StoreManager storeManager;
+    private fr.lolmc.store.StoreGUI storeGUI;
     private EntityDeathListener entityDeathListener;
 
     @Override
@@ -140,6 +144,7 @@ public class LolPlugin extends JavaPlugin {
         this.plantManager     = new fr.lolmc.game.PlantManager();
         this.minimapManager   = new fr.lolmc.game.MinimapManager();
         this.skinManager      = new fr.lolmc.manager.SkinManager();
+        this.skinImporter     = new fr.lolmc.manager.SkinImporter(this);
         // Bridge cross-serveur (BungeeCord)
         this.bridgeManager = new fr.lolmc.bridge.BridgeManager(this);
 
@@ -225,7 +230,10 @@ public class LolPlugin extends JavaPlugin {
         consumableManager = new ConsumableManager(championManager, hudManager);
 
         ItemRegistry.ensureLoaded();
-        HeadManager headManager = new HeadManager(this);
+        this.headManager = new HeadManager(this);
+        this.storeManager = new fr.lolmc.store.StoreManager(this);
+        this.storeGUI = new fr.lolmc.store.StoreGUI(this, storeManager);
+        getServer().getPluginManager().registerEvents(storeGUI, this);
         this.championGUI = new ChampionGUI(championManager, headManager);
         GUIListener guiListener = new GUIListener(championGUI, championManager, headManager, hudManager);
 
@@ -257,6 +265,7 @@ public class LolPlugin extends JavaPlugin {
             cmdL.setExecutor(lolCmd);
             cmdL.setTabCompleter(lolCmd);
         }
+        bindCommand("lol", new fr.lolmc.listener.StoreCommand(this));
         var cmdLola = getCommand("lola");
         if (cmdLola != null) {
             cmdLola.setExecutor(lolCmd);
@@ -417,4 +426,8 @@ public class LolPlugin extends JavaPlugin {
     public fr.lolmc.game.PlantManager getPlantManager()           { return plantManager; }
     public fr.lolmc.game.MinimapManager getMinimapManager()       { return minimapManager; }
     public fr.lolmc.manager.SkinManager getSkinManager()          { return skinManager; }
+    public fr.lolmc.manager.SkinImporter getSkinImporter()        { return skinImporter; }
+    public HeadManager getHeadManager()                           { return headManager; }
+    public fr.lolmc.store.StoreManager getStoreManager()          { return storeManager; }
+    public fr.lolmc.store.StoreGUI getStoreGUI()                  { return storeGUI; }
 }

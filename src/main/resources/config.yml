@@ -42,7 +42,35 @@ world:
   # leurs groupes avant d'être envoyés dans le monde de jeu.
   lobby: "lobby"
 
+# ═══════════════════════════════════════════════════════
+# SKINS
+# ═══════════════════════════════════════════════════════
+# /lola skins import installe les images de plugins/LolMC/skins (<champion>.png ou
+# <champion>_<skin>.png, 64×64) en les faisant signer par mineskin.org : Internet requis.
+# Remplacer une image puis relancer la commande suffit pour changer un skin.
+skins:
+  # Facultatif : clé gratuite de https://account.mineskin.org/keys pour aller plus vite
+  mineskin-api-key: ""
+
+# ═══════════════════════════════════════════════════════
+# BOUTIQUE (/lol boutique)
+# ═══════════════════════════════════════════════════════
+# Points gagnés à chaque partie, avec le barème des points d'influence (IP) de LoL avant 2017 :
+# victoire 18 + 2,312 par minute ; défaite 16 + 1,405 par minute (30 min : 87 et 58).
+# Aucun point si la partie est trop courte ou si le joueur est signalé absent.
+# Un achat donne la permission par LuckPerms (obligatoire pour acheter).
+boutique:
+  # Durée minimale d'une partie pour gagner des points, en minutes
+  duree-min: 15
+  # 1.0 = comme LoL ; 2.0 = deux fois plus de points
+  multiplicateur: 1.0
+  prix-skin: 975
+  # Prix particuliers : par défaut, les champions coûtent leur prix en essence bleue dans LoL.
+  # champions: { jinx: 1575, garen: 225 }
+  # skins: { garen_steel_legion: 1350 }
+
 # LoL MC — Configuration des textures de têtes
+# Laisser PASTE_VALUE_HERE pour utiliser la tête du skin installé par /lola skins import.
 # Pour chaque champion, colle la valeur "Value" depuis :
 # https://minecraft-heads.com/custom-heads/tag/League-of-Legends
 # Cherche le nom du champion, clique dessus, copie le champ "Value" (base64)
