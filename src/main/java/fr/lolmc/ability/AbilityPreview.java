@@ -301,6 +301,8 @@ public class AbilityPreview {
     // ── Détection du type de sort ─────────────────────────────────────────────
 
     private PreviewType detectType(BaseChampion champ, int slot) {
+        var ability = champ.getAbility(slot);
+        if (ability.getPreviewRange() > 0) return ability.isPreviewGround() ? PreviewType.GROUND : PreviewType.SKILLSHOT;
         String id = champ.getId() + "_" + slotLetter(slot);
         return switch (id) {
             // Skillshots (ligne)
@@ -327,6 +329,7 @@ public class AbilityPreview {
     }
 
     private double getRange(BaseChampion champ, int slot) {
+        if (champ.getAbility(slot).getPreviewRange() > 0) return champ.getAbility(slot).getPreviewRange();
         String id = champ.getId() + "_" + slotLetter(slot);
         return switch (id) {
             case "zed_q", "amumu_q" -> 12.0;
@@ -342,6 +345,7 @@ public class AbilityPreview {
     }
 
     private double getWidth(BaseChampion champ, int slot) {
+        if (champ.getAbility(slot).getPreviewRange() > 0) return champ.getAbility(slot).getPreviewWidth();
         String id = champ.getId() + "_" + slotLetter(slot);
         return switch (id) {
             case "janna_q", "ashe_r" -> 1.2;
@@ -354,6 +358,8 @@ public class AbilityPreview {
         if (!cm.hasChampion(player)) return 3.0;
         String id = cm.getChampion(player).getId();
         int slot = player.getInventory().getHeldItemSlot();
+        var held = cm.getChampion(player).getAbility(slot);
+        if (held != null && held.getPreviewRange() > 0) return held.getPreviewWidth();
         String key = id + "_" + slotLetter(slot);
         return switch (key) {
             case "veigar_w", "leona_r", "yasuo_r" -> 4.0;

@@ -152,6 +152,12 @@ public class FogOfWarManager {
                     continue;
                 }
 
+                // Révélé par le sort d'un champion : visible partout
+                if (fr.lolmc.champion.kit.Kit.isRevealedTo(viewer, target)) {
+                    viewer.showPlayer(LolPlugin.getInstance(), target);
+                    continue;
+                }
+
                 // Bush : caché sauf si l'équipe du viewer y a un champion ou une ward, ou si la
                 // cible vient d'attaquer (avant, le BushManager et ce test se contredisaient)
                 if (bushMgr != null && bushMgr.hidesFrom(viewer, target)) {

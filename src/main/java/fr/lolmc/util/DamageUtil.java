@@ -35,7 +35,7 @@ public class DamageUtil {
             fr.lolmc.util.VisualEffectUtil.impact(victim.getWorld(),
                     victim.getLocation().add(0, 1, 0), Material.WHITE_STAINED_GLASS, 0.26f, 4L);
             // Mort attribuée à l'attaquant (or/XP gérés par EntityDeathListener)
-            MobCombat.damage(attacker, victim, rawAmount, type);
+            MobCombat.damage(attacker, victim, rawAmount, type, isAbility);
         }
     }
 
@@ -118,6 +118,7 @@ public class DamageUtil {
             if (rm != null) rawAmount *= rm.getDamageMultiplier(attacker, victim, !itemDmg);
         }
 
+        if (as != null) rawAmount *= cm.getChampion(attacker).outgoingMultiplier(attacker, victim, type, isAbility);
         if (attacker != null && !itemDmg) fr.lolmc.item.ItemEffects.notePreMitigation(attacker, rawAmount); // Échos d'Helia
         // 1. Résistance (armure/MR avec pénétration de l'attaquant)
         double afterResist;
@@ -156,6 +157,7 @@ public class DamageUtil {
             finalDmg *= fr.lolmc.game.JungleBuffs.outgoingMultiplier(attacker); // âme Chimtech
         }
         finalDmg *= fr.lolmc.game.JungleBuffs.incomingMultiplier(victim); // âme Chimtech
+        if (type != Type.TRUE) finalDmg *= vc.incomingMultiplier(victim, attacker, type, isAbility);
         // Objets de la victime : Masque abyssal, Mailles du gardien, Randuin, Opposition céleste, Vœu du chevalier
         finalDmg = fr.lolmc.item.ItemEffects.incoming(victim, attacker, finalDmg, type, !isAbility,
                 fr.lolmc.item.ItemEffects.currentAttackCrit);
@@ -170,6 +172,7 @@ public class DamageUtil {
 
         // 3. HP
         vc.getHPSystem().takeDamage(afterShield);
+        fr.lolmc.champion.kit.Kit.wake(victim); // un dégât réveille une cible endormie
         // Enregistrer la contribution pour les assists
         if (attacker != null) {
             var rw = fr.lolmc.instance.InstanceHelper.rewardManager(attacker);
@@ -237,6 +240,9 @@ public class DamageUtil {
             }
         }
 
+        championReactions(attacker, victim, afterShield, isAbility);
+        if (victim.getGameMode() == org.bukkit.GameMode.SPECTATOR) return; // tuée par une de ces réactions
+
         // 6. Affichage
         var hud = LolPlugin.getInstance().getHUDManager();
         if (hud != null) {
@@ -248,8 +254,21 @@ public class DamageUtil {
         // 7. Vérifier la mort
         if (vc.getHPSystem().isDead() && hud != null) {
             // Ange gardien : renaissance au lieu de la mort
-            if (!fr.lolmc.item.ItemEffects.tryRevive(victim)) hud.triggerDeath(victim, attacker);
+            if (!fr.lolmc.champion.kit.Kit.survives(victim, attacker)) hud.triggerDeath(victim, attacker);
         }
+    }
+
+    // Les dégâts causés par une réaction n'en déclenchent pas d'autres (sinon boucle sans fin)
+    private static boolean reacting = false;
+    /** Passifs des champions sur dégâts infligés et subis. */
+    static void championReactions(Player attacker, org.bukkit.entity.LivingEntity target, double dealt, boolean ability) {
+        if (reacting || dealt <= 0 || fr.lolmc.item.ItemEffects.inItemDamage()) return;
+        var cm = LolPlugin.getInstance().getChampionManager();
+        reacting = true;
+        try {
+            if (attacker != null && cm.hasChampion(attacker)) cm.getChampion(attacker).onDamageDealt(attacker, target, dealt, ability);
+            if (target instanceof Player v && cm.hasChampion(v)) cm.getChampion(v).onDamageTaken(v, attacker, dealt, ability);
+        } finally { reacting = false; }
     }
 
     // ── Aspect du Dragon (Dragon Ancien, wiki LoL) ──

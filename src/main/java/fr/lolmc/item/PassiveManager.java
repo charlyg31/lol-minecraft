@@ -67,6 +67,12 @@ public class PassiveManager {
 
         ItemTicker.start();
         if (!tasks.isEmpty()) return;
+        // ── Passifs des champions (toutes les 5 ticks) ──
+        tasks.add(new BukkitRunnable() { @Override public void run() {
+            for (Player p : org.bukkit.Bukkit.getOnlinePlayers())
+                if (championManager.hasChampion(p) && p.getGameMode() != org.bukkit.GameMode.SPECTATOR)
+                    championManager.getChampion(p).onTick(p);
+        }}.runTaskTimer(LolPlugin.getInstance(), 5L, 5L));
         // ── Quête de support et runes (chaque seconde) ──
         tasks.add(new BukkitRunnable() {
             @Override public void run() {

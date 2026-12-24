@@ -412,6 +412,11 @@ public class HotbarManager {
         if (ability == null) return;
         org.bukkit.inventory.ItemStack stack = player.getInventory().getItem(slot);
         if (stack == null || stack.getType() == org.bukkit.Material.AIR) return;
+        // Transformation : le sort de la nouvelle forme a sa propre icône
+        if ("ability".equals(getType(stack)) && stack.getType() != ability.getIcon()) {
+            player.getInventory().setItem(slot, stack.withType(ability.getIcon()));
+            stack = player.getInventory().getItem(slot);
+        }
         org.bukkit.inventory.meta.ItemMeta meta = stack.getItemMeta();
         if (meta == null) return;
         double remaining = ability.getRemainingCooldown(player);

@@ -110,6 +110,12 @@ public class SkinRegistry {
         register("bullet_angel", "missfortune","Postière d'hiver",   3, Material.FEATHER,              "lolmc.skin.missfortune.bullet_angel");
     }
 
+    static {
+        // Skin de base des champions sans variante
+        for (var c : fr.lolmc.champion.ChampionCatalog.all())
+            if (!registry.containsKey(c.id())) base(c.id(), c.create().get().getDisplayName(), c.icon());
+    }
+
     // ── API ───────────────────────────────────────────────────────
 
     private static void base(String champId, String champName, Material icon) {

@@ -66,6 +66,12 @@ public class HeadManager {
         return json.substring(start, end);
     }
 
+    /** Image d'un champion dans les menus : sa tête, ou son icône tant qu'il n'a pas de skin. */
+    public ItemStack getMenuIcon(String championId) {
+        var entry = fr.lolmc.champion.ChampionCatalog.get(championId);
+        return hasTexture(championId) || entry == null ? getChampionHead(championId) : new ItemStack(entry.icon());
+    }
+
     /** Tête choisie dans config.yml ({@code heads.<id>}), sinon celle du skin du champion (skins.yml). */
     private String texture(String championId) {
         String own = plugin.getConfig().getString("heads." + championId, "");

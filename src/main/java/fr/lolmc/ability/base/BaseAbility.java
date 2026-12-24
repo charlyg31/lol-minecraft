@@ -70,6 +70,19 @@ public abstract class BaseAbility {
      */
     public abstract String getDynamicDescription(ChampionStats stats);
 
+    // ─── Aperçu de visée (ligne ou cercle affiché quand le sort est en main) ───
+
+    private double previewRange, previewWidth;
+    private boolean previewGround;
+    /** Sort en ligne : portée et largeur totale, en blocs. À appeler dans le constructeur. */
+    protected void previewLine(double range, double width) { previewRange = range; previewWidth = width; previewGround = false; }
+    /** Zone au sol : portée et rayon, en blocs. À appeler dans le constructeur. */
+    protected void previewCircle(double range, double radius) { previewRange = range; previewWidth = radius; previewGround = true; }
+    public double getPreviewRange() { return previewRange; }
+    /** Largeur de la ligne, ou rayon du cercle. */
+    public double getPreviewWidth() { return previewWidth; }
+    public boolean isPreviewGround() { return previewGround; }
+
     // ─── Annulation / recharge différée ──────────────────────────
 
     /**

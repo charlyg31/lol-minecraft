@@ -22,6 +22,8 @@ public final class ChampionStateReset {
 
     /** Réinitialise l'état d'un seul joueur (déconnexion, changement de champion). */
     public static void resetPlayer(UUID id) {
+        fr.lolmc.champion.kit.Summon.removeAll(id);
+        fr.lolmc.champion.kit.Stealth.clear(id);
         for (BaseChampion champ : LolPlugin.getInstance().getChampionManager().getAllChampions()) {
             if (champ instanceof StatefulChampion sc) sc.resetState(id);
         }
@@ -29,6 +31,7 @@ public final class ChampionStateReset {
 
     /** Réinitialise tout (fin de partie). */
     public static void resetAll() {
+        fr.lolmc.champion.kit.Kit.clearAll();
         for (BaseChampion champ : LolPlugin.getInstance().getChampionManager().getAllChampions()) {
             if (champ instanceof StatefulChampion sc) sc.resetAllState();
         }

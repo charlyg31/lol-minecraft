@@ -150,6 +150,8 @@ public class BushManager implements Listener {
      */
     public boolean hidesFrom(Player viewer, Player target) {
         if (!teamManager.areEnemies(viewer, target)) return false;
+        if (fr.lolmc.champion.kit.Kit.isRevealedTo(viewer, target)) return false;
+        if (fr.lolmc.champion.kit.Stealth.hides(viewer, target)) return true; // invisible ou camouflé
         return hidesFromTeam(teamManager.getTeam(viewer), target);
     }
 

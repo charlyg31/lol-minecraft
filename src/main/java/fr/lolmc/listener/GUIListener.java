@@ -47,7 +47,7 @@ public class GUIListener implements Listener {
         event.setCancelled(true);
 
         int slot = event.getRawSlot();
-        String champId = gui.getChampionIdFromSlot(slot);
+        String champId = gui.handleClick(player, event.getView().getTopInventory(), slot);
         if (champId == null) return;
 
         // En partie ou en sélection, le champion est verrouillé : sinon on contournait bans et

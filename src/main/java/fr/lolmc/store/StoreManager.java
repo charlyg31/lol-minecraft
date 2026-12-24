@@ -2,6 +2,7 @@ package fr.lolmc.store;
 
 import fr.lolmc.LolPlugin;
 import fr.lolmc.champion.ChampionAccess;
+import fr.lolmc.champion.ChampionCatalog;
 import fr.lolmc.champion.skin.ChampionSkin;
 import fr.lolmc.stats.persistence.DatabaseManager.Purchase;
 import org.bukkit.Bukkit;
@@ -32,14 +33,6 @@ public final class StoreManager {
     /** Délai avant une nouvelle « première victoire du jour ». */
     private static final long WIN_BONUS_DELAY_MS = 22 * 3_600_000L;
 
-    /** Prix des champions en IP dans LoL, fin 2016. */
-    private static final Map<String, Integer> CHAMPION_PRICES = Map.ofEntries(
-            Map.entry("garen", 450), Map.entry("darius", 4800), Map.entry("malphite", 1350), Map.entry("nasus", 1350),
-            Map.entry("warwick", 450), Map.entry("amumu", 450), Map.entry("masteryi", 450), Map.entry("leesin", 4800),
-            Map.entry("annie", 450), Map.entry("veigar", 1350), Map.entry("zed", 6300), Map.entry("yasuo", 6300),
-            Map.entry("morgana", 1350), Map.entry("leona", 4800), Map.entry("blitzcrank", 3150), Map.entry("janna", 1350),
-            Map.entry("ashe", 450), Map.entry("sivir", 450), Map.entry("jinx", 6300), Map.entry("missfortune", 3150));
-
     /** Article en vente. {@code key} = permission donnée. */
     public record Offer(String key, String name, int price) {}
 
@@ -53,7 +46,7 @@ public final class StoreManager {
 
     public Offer champion(fr.lolmc.champion.base.BaseChampion c) {
         int price = plugin.getConfig().getInt("boutique.champions." + c.getId(),
-                CHAMPION_PRICES.getOrDefault(c.getId(), 4800));
+                ChampionCatalog.get(c.getId()).price());
         return new Offer(ChampionAccess.permission(c.getId()), c.getDisplayName(), Math.max(0, price));
     }
 

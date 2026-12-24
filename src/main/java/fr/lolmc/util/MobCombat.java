@@ -77,6 +77,11 @@ public final class MobCombat {
      * @return true si la cible est morte
      */
     public static boolean damage(Player attacker, LivingEntity target, double raw, DamageUtil.Type type) {
+        return damage(attacker, target, raw, type, false);
+    }
+
+    /** @param ability dégâts d'un sort (et non d'une attaque de base) */
+    public static boolean damage(Player attacker, LivingEntity target, double raw, DamageUtil.Type type, boolean ability) {
         if (target == null || target.isDead()) return false;
         double amount = raw;
         var cm = LolPlugin.getInstance().getChampionManager();
@@ -84,6 +89,7 @@ public final class MobCombat {
         // Attaquer un sbire/monstre depuis un bush révèle aussi l'attaquant 2 s (LoL)
         var bush = LolPlugin.getInstance().getBushManager();
         if (bush != null && stats != null) bush.revealOnAttack(attacker);
+        if (stats != null) amount *= cm.getChampion(attacker).outgoingMultiplier(attacker, target, type, ability);
         if (stats != null && fr.lolmc.game.MinionManager.isMinion(target))
             amount *= 1.0 + stats.getMinionDamageBonus();
         // Rancune ancestrale des dragons, sbires renforcés par le Baron, Regard du Baron
@@ -106,6 +112,9 @@ public final class MobCombat {
             VirtualHP.init(target, max);
             amount += missing;
         }
-        return VirtualHP.damage(target, amount, attacker) <= 0;
+        fr.lolmc.champion.kit.Kit.wake(target);
+        boolean dead = VirtualHP.damage(target, amount, attacker) <= 0;
+        DamageUtil.championReactions(attacker, target, amount, ability);
+        return dead;
     }
 }

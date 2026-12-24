@@ -157,6 +157,7 @@ public abstract class BaseChampion {
             }
         }
 
+        if (slot >= 1) fr.lolmc.champion.kit.Stealth.onAction(caster); // avant le sort : il peut rendre invisible
         ability.setLevel(levelSystem.getAbilityRank(slot));
         ability.consumeCancelled(); ability.consumeDeferred(); // état d'un cast précédent
         ability.cast(caster, stats, target);
@@ -188,6 +189,7 @@ public abstract class BaseChampion {
 // Déclencher passifs post-sort (Spellblade, Shojin, etc.)
         var pm = LolPlugin.getInstance().getPassiveManager();
         if (pm != null) pm.onAbilityCast(caster, slot);
+        if (slot >= 1) onAbilityCast(caster, slot);
         // Effets d'objets au lancer (Lame enchantée, Catalyseur, Hexplaque, Zeke…), hors attaque de base
         if (slot >= 1) {
             double manaCost = resourceSystem != null && resourceSystem.getType() == ResourceSystem.ResourceType.MANA
@@ -255,6 +257,31 @@ public abstract class BaseChampion {
 
     /** Le champion subit une attaque de base d'un champion ennemi (ex. Caprice d'Amumu). */
     public void onBasicAttacked(Player self, Player attacker) { }
+
+    // ─── Réactions du champion (une instance par joueur : l'état peut être dans des champs) ───
+
+    /** Toutes les 5 ticks, tant que le champion est vivant. */
+    public void onTick(Player self) { }
+    /** Vient de lancer un sort (1=Q … 4=R). */
+    public void onAbilityCast(Player self, int slot) { }
+    /** Multiplie les dégâts infligés, avant résistances. */
+    public double outgoingMultiplier(Player self, org.bukkit.entity.LivingEntity target,
+                                     fr.lolmc.util.DamageUtil.Type type, boolean ability) { return 1; }
+    /** Multiplie les dégâts subis, après résistances et avant boucliers ({@code attacker} peut être null). */
+    public double incomingMultiplier(Player self, Player attacker,
+                                     fr.lolmc.util.DamageUtil.Type type, boolean ability) { return 1; }
+    /** A infligé des dégâts à un champion, un sbire ou un monstre (pas rappelé pour les dégâts causés ici). */
+    public void onDamageDealt(Player self, org.bukkit.entity.LivingEntity target, double dealt, boolean ability) { }
+    /** A subi des dégâts ({@code attacker} peut être null). */
+    public void onDamageTaken(Player self, Player attacker, double taken, boolean ability) { }
+    /** Élimination d'un champion ennemi ({@code kill}) ou assistance. */
+    public void onTakedown(Player self, Player victim, boolean kill) { }
+    /** A tué un sbire ou un monstre. */
+    public void onUnitKill(Player self, org.bukkit.entity.LivingEntity victim) { }
+    /** Vient de mourir. */
+    public void onDeath(Player self, Player killer) { }
+    /** PV à 0 : renvoyer vrai pour empêcher la mort (après avoir remis des PV, ex. renaissance d'Anivia). */
+    public boolean preventDeath(Player self, Player killer) { return false; }
 
     public BaseAbility[]     getAbilities()   { return abilities; }
     public BaseAbility       getAbility(int i){ return (i>=0&&i<5)?abilities[i]:null; }

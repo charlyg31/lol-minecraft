@@ -33,7 +33,8 @@ public class HUDManager {
                     updateHUD(p, champ);
                     // Filet de sécurité : toute source de dégâts qui met le HPSystem à 0 sans
                     // passer par DamageUtil (feu, passifs, runes...) doit quand même tuer le joueur.
-                    if (champ.getHPSystem().isDead() && p.getGameMode() != org.bukkit.GameMode.SPECTATOR) {
+                    if (champ.getHPSystem().isDead() && p.getGameMode() != org.bukkit.GameMode.SPECTATOR
+                            && !fr.lolmc.champion.kit.Kit.survives(p, null)) {
                         triggerDeath(p, null);
                     }
                 }

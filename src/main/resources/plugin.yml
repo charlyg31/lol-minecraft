@@ -2,7 +2,7 @@ name: LolMC
 version: 1.0.0
 main: fr.lolmc.LolPlugin
 api-version: '26.3'
-description: League of Legends en Minecraft — 20 champions
+description: League of Legends en Minecraft — 173 champions
 
 commands:
   l:
@@ -219,51 +219,357 @@ permissions:
     description: Posséder tous les champions
     default: op
     children:
-      lolmc.champion.garen: true
+      lolmc.champion.aatrox: true
+      lolmc.champion.ambessa: true
+      lolmc.champion.camille: true
+      lolmc.champion.chogath: true
       lolmc.champion.darius: true
+      lolmc.champion.drmundo: true
+      lolmc.champion.fiora: true
+      lolmc.champion.gangplank: true
+      lolmc.champion.garen: true
+      lolmc.champion.gnar: true
+      lolmc.champion.gwen: true
+      lolmc.champion.illaoi: true
+      lolmc.champion.irelia: true
+      lolmc.champion.jax: true
+      lolmc.champion.jayce: true
+      lolmc.champion.ksante: true
+      lolmc.champion.kayle: true
+      lolmc.champion.kennen: true
+      lolmc.champion.kled: true
       lolmc.champion.malphite: true
+      lolmc.champion.mordekaiser: true
       lolmc.champion.nasus: true
-      lolmc.champion.warwick: true
+      lolmc.champion.olaf: true
+      lolmc.champion.ornn: true
+      lolmc.champion.poppy: true
+      lolmc.champion.quinn: true
+      lolmc.champion.renekton: true
+      lolmc.champion.riven: true
+      lolmc.champion.rumble: true
+      lolmc.champion.sett: true
+      lolmc.champion.shen: true
+      lolmc.champion.singed: true
+      lolmc.champion.sion: true
+      lolmc.champion.tahmkench: true
+      lolmc.champion.teemo: true
+      lolmc.champion.trundle: true
+      lolmc.champion.tryndamere: true
+      lolmc.champion.urgot: true
+      lolmc.champion.volibear: true
+      lolmc.champion.yorick: true
+      lolmc.champion.zaahen: true
       lolmc.champion.amumu: true
-      lolmc.champion.masteryi: true
+      lolmc.champion.belveth: true
+      lolmc.champion.briar: true
+      lolmc.champion.diana: true
+      lolmc.champion.ekko: true
+      lolmc.champion.elise: true
+      lolmc.champion.evelynn: true
+      lolmc.champion.fiddlesticks: true
+      lolmc.champion.gragas: true
+      lolmc.champion.graves: true
+      lolmc.champion.hecarim: true
+      lolmc.champion.ivern: true
+      lolmc.champion.jarvaniv: true
+      lolmc.champion.kayn: true
+      lolmc.champion.khazix: true
+      lolmc.champion.kindred: true
       lolmc.champion.leesin: true
+      lolmc.champion.lillia: true
+      lolmc.champion.masteryi: true
+      lolmc.champion.naafiri: true
+      lolmc.champion.nidalee: true
+      lolmc.champion.nocturne: true
+      lolmc.champion.nunu: true
+      lolmc.champion.rammus: true
+      lolmc.champion.reksai: true
+      lolmc.champion.rengar: true
+      lolmc.champion.sejuani: true
+      lolmc.champion.shaco: true
+      lolmc.champion.shyvana: true
+      lolmc.champion.skarner: true
+      lolmc.champion.udyr: true
+      lolmc.champion.vi: true
+      lolmc.champion.viego: true
+      lolmc.champion.warwick: true
+      lolmc.champion.wukong: true
+      lolmc.champion.xinzhao: true
+      lolmc.champion.zac: true
+      lolmc.champion.ahri: true
+      lolmc.champion.akali: true
+      lolmc.champion.akshan: true
+      lolmc.champion.anivia: true
       lolmc.champion.annie: true
+      lolmc.champion.aurelionsol: true
+      lolmc.champion.aurora: true
+      lolmc.champion.azir: true
+      lolmc.champion.brand: true
+      lolmc.champion.cassiopeia: true
+      lolmc.champion.corki: true
+      lolmc.champion.fizz: true
+      lolmc.champion.galio: true
+      lolmc.champion.heimerdinger: true
+      lolmc.champion.hwei: true
+      lolmc.champion.karthus: true
+      lolmc.champion.kassadin: true
+      lolmc.champion.katarina: true
+      lolmc.champion.leblanc: true
+      lolmc.champion.lissandra: true
+      lolmc.champion.locke: true
+      lolmc.champion.lux: true
+      lolmc.champion.malzahar: true
+      lolmc.champion.mel: true
+      lolmc.champion.neeko: true
+      lolmc.champion.orianna: true
+      lolmc.champion.qiyana: true
+      lolmc.champion.ryze: true
+      lolmc.champion.swain: true
+      lolmc.champion.sylas: true
+      lolmc.champion.syndra: true
+      lolmc.champion.taliyah: true
+      lolmc.champion.talon: true
+      lolmc.champion.twistedfate: true
       lolmc.champion.veigar: true
-      lolmc.champion.zed: true
+      lolmc.champion.velkoz: true
+      lolmc.champion.vex: true
+      lolmc.champion.viktor: true
+      lolmc.champion.vladimir: true
+      lolmc.champion.xerath: true
       lolmc.champion.yasuo: true
-      lolmc.champion.morgana: true
-      lolmc.champion.leona: true
+      lolmc.champion.yone: true
+      lolmc.champion.zed: true
+      lolmc.champion.ziggs: true
+      lolmc.champion.zoe: true
+      lolmc.champion.alistar: true
+      lolmc.champion.bard: true
       lolmc.champion.blitzcrank: true
+      lolmc.champion.braum: true
       lolmc.champion.janna: true
+      lolmc.champion.karma: true
+      lolmc.champion.leona: true
+      lolmc.champion.lulu: true
+      lolmc.champion.maokai: true
+      lolmc.champion.milio: true
+      lolmc.champion.morgana: true
+      lolmc.champion.nami: true
+      lolmc.champion.nautilus: true
+      lolmc.champion.pantheon: true
+      lolmc.champion.pyke: true
+      lolmc.champion.rakan: true
+      lolmc.champion.rell: true
+      lolmc.champion.renata: true
+      lolmc.champion.senna: true
+      lolmc.champion.seraphine: true
+      lolmc.champion.sona: true
+      lolmc.champion.soraka: true
+      lolmc.champion.taric: true
+      lolmc.champion.thresh: true
+      lolmc.champion.yuumi: true
+      lolmc.champion.zilean: true
+      lolmc.champion.zyra: true
+      lolmc.champion.aphelios: true
       lolmc.champion.ashe: true
-      lolmc.champion.sivir: true
+      lolmc.champion.caitlyn: true
+      lolmc.champion.draven: true
+      lolmc.champion.ezreal: true
+      lolmc.champion.jhin: true
       lolmc.champion.jinx: true
+      lolmc.champion.kaisa: true
+      lolmc.champion.kalista: true
+      lolmc.champion.kogmaw: true
+      lolmc.champion.lucian: true
       lolmc.champion.missfortune: true
+      lolmc.champion.nilah: true
+      lolmc.champion.samira: true
+      lolmc.champion.sivir: true
+      lolmc.champion.smolder: true
+      lolmc.champion.tristana: true
+      lolmc.champion.twitch: true
+      lolmc.champion.varus: true
+      lolmc.champion.vayne: true
+      lolmc.champion.xayah: true
+      lolmc.champion.yunara: true
+      lolmc.champion.zeri: true
   lolmc.champion.use:
     description: Ancien nom de lolmc.champion.*
     default: op
     children:
       lolmc.champion.*: true
-  lolmc.champion.garen:       {description: "Posséder Garen", default: op}
-  lolmc.champion.darius:      {description: "Posséder Darius", default: op}
-  lolmc.champion.malphite:    {description: "Posséder Malphite", default: op}
-  lolmc.champion.nasus:       {description: "Posséder Nasus", default: op}
-  lolmc.champion.warwick:     {description: "Posséder Warwick", default: op}
-  lolmc.champion.amumu:       {description: "Posséder Amumu", default: op}
-  lolmc.champion.masteryi:    {description: "Posséder Master Yi", default: op}
-  lolmc.champion.leesin:      {description: "Posséder Lee Sin", default: op}
-  lolmc.champion.annie:       {description: "Posséder Annie", default: op}
-  lolmc.champion.veigar:      {description: "Posséder Veigar", default: op}
-  lolmc.champion.zed:         {description: "Posséder Zed", default: op}
-  lolmc.champion.yasuo:       {description: "Posséder Yasuo", default: op}
-  lolmc.champion.morgana:     {description: "Posséder Morgana", default: op}
-  lolmc.champion.leona:       {description: "Posséder Leona", default: op}
-  lolmc.champion.blitzcrank:  {description: "Posséder Blitzcrank", default: op}
-  lolmc.champion.janna:       {description: "Posséder Janna", default: op}
-  lolmc.champion.ashe:        {description: "Posséder Ashe", default: op}
-  lolmc.champion.sivir:       {description: "Posséder Sivir", default: op}
-  lolmc.champion.jinx:        {description: "Posséder Jinx", default: op}
-  lolmc.champion.missfortune: {description: "Posséder Miss Fortune", default: op}
+  lolmc.champion.aatrox:       {description: "Posséder Aatrox", default: op}
+  lolmc.champion.ambessa:      {description: "Posséder Ambessa", default: op}
+  lolmc.champion.camille:      {description: "Posséder Camille", default: op}
+  lolmc.champion.chogath:      {description: "Posséder Cho'Gath", default: op}
+  lolmc.champion.darius:       {description: "Posséder Darius", default: op}
+  lolmc.champion.drmundo:      {description: "Posséder Dr. Mundo", default: op}
+  lolmc.champion.fiora:        {description: "Posséder Fiora", default: op}
+  lolmc.champion.gangplank:    {description: "Posséder Gangplank", default: op}
+  lolmc.champion.garen:        {description: "Posséder Garen", default: op}
+  lolmc.champion.gnar:         {description: "Posséder Gnar", default: op}
+  lolmc.champion.gwen:         {description: "Posséder Gwen", default: op}
+  lolmc.champion.illaoi:       {description: "Posséder Illaoi", default: op}
+  lolmc.champion.irelia:       {description: "Posséder Irelia", default: op}
+  lolmc.champion.jax:          {description: "Posséder Jax", default: op}
+  lolmc.champion.jayce:        {description: "Posséder Jayce", default: op}
+  lolmc.champion.ksante:       {description: "Posséder K'Sante", default: op}
+  lolmc.champion.kayle:        {description: "Posséder Kayle", default: op}
+  lolmc.champion.kennen:       {description: "Posséder Kennen", default: op}
+  lolmc.champion.kled:         {description: "Posséder Kled", default: op}
+  lolmc.champion.malphite:     {description: "Posséder Malphite", default: op}
+  lolmc.champion.mordekaiser:  {description: "Posséder Mordekaiser", default: op}
+  lolmc.champion.nasus:        {description: "Posséder Nasus", default: op}
+  lolmc.champion.olaf:         {description: "Posséder Olaf", default: op}
+  lolmc.champion.ornn:         {description: "Posséder Ornn", default: op}
+  lolmc.champion.poppy:        {description: "Posséder Poppy", default: op}
+  lolmc.champion.quinn:        {description: "Posséder Quinn", default: op}
+  lolmc.champion.renekton:     {description: "Posséder Renekton", default: op}
+  lolmc.champion.riven:        {description: "Posséder Riven", default: op}
+  lolmc.champion.rumble:       {description: "Posséder Rumble", default: op}
+  lolmc.champion.sett:         {description: "Posséder Sett", default: op}
+  lolmc.champion.shen:         {description: "Posséder Shen", default: op}
+  lolmc.champion.singed:       {description: "Posséder Singed", default: op}
+  lolmc.champion.sion:         {description: "Posséder Sion", default: op}
+  lolmc.champion.tahmkench:    {description: "Posséder Tahm Kench", default: op}
+  lolmc.champion.teemo:        {description: "Posséder Teemo", default: op}
+  lolmc.champion.trundle:      {description: "Posséder Trundle", default: op}
+  lolmc.champion.tryndamere:   {description: "Posséder Tryndamere", default: op}
+  lolmc.champion.urgot:        {description: "Posséder Urgot", default: op}
+  lolmc.champion.volibear:     {description: "Posséder Volibear", default: op}
+  lolmc.champion.yorick:       {description: "Posséder Yorick", default: op}
+  lolmc.champion.zaahen:       {description: "Posséder Zaahen", default: op}
+  lolmc.champion.amumu:        {description: "Posséder Amumu", default: op}
+  lolmc.champion.belveth:      {description: "Posséder Bel'Veth", default: op}
+  lolmc.champion.briar:        {description: "Posséder Briar", default: op}
+  lolmc.champion.diana:        {description: "Posséder Diana", default: op}
+  lolmc.champion.ekko:         {description: "Posséder Ekko", default: op}
+  lolmc.champion.elise:        {description: "Posséder Elise", default: op}
+  lolmc.champion.evelynn:      {description: "Posséder Evelynn", default: op}
+  lolmc.champion.fiddlesticks: {description: "Posséder Fiddlesticks", default: op}
+  lolmc.champion.gragas:       {description: "Posséder Gragas", default: op}
+  lolmc.champion.graves:       {description: "Posséder Graves", default: op}
+  lolmc.champion.hecarim:      {description: "Posséder Hecarim", default: op}
+  lolmc.champion.ivern:        {description: "Posséder Ivern", default: op}
+  lolmc.champion.jarvaniv:     {description: "Posséder Jarvan IV", default: op}
+  lolmc.champion.kayn:         {description: "Posséder Kayn", default: op}
+  lolmc.champion.khazix:       {description: "Posséder Kha'Zix", default: op}
+  lolmc.champion.kindred:      {description: "Posséder Kindred", default: op}
+  lolmc.champion.leesin:       {description: "Posséder Lee Sin", default: op}
+  lolmc.champion.lillia:       {description: "Posséder Lillia", default: op}
+  lolmc.champion.masteryi:     {description: "Posséder Master Yi", default: op}
+  lolmc.champion.naafiri:      {description: "Posséder Naafiri", default: op}
+  lolmc.champion.nidalee:      {description: "Posséder Nidalee", default: op}
+  lolmc.champion.nocturne:     {description: "Posséder Nocturne", default: op}
+  lolmc.champion.nunu:         {description: "Posséder Nunu & Willump", default: op}
+  lolmc.champion.rammus:       {description: "Posséder Rammus", default: op}
+  lolmc.champion.reksai:       {description: "Posséder Rek'Sai", default: op}
+  lolmc.champion.rengar:       {description: "Posséder Rengar", default: op}
+  lolmc.champion.sejuani:      {description: "Posséder Sejuani", default: op}
+  lolmc.champion.shaco:        {description: "Posséder Shaco", default: op}
+  lolmc.champion.shyvana:      {description: "Posséder Shyvana", default: op}
+  lolmc.champion.skarner:      {description: "Posséder Skarner", default: op}
+  lolmc.champion.udyr:         {description: "Posséder Udyr", default: op}
+  lolmc.champion.vi:           {description: "Posséder Vi", default: op}
+  lolmc.champion.viego:        {description: "Posséder Viego", default: op}
+  lolmc.champion.warwick:      {description: "Posséder Warwick", default: op}
+  lolmc.champion.wukong:       {description: "Posséder Wukong", default: op}
+  lolmc.champion.xinzhao:      {description: "Posséder Xin Zhao", default: op}
+  lolmc.champion.zac:          {description: "Posséder Zac", default: op}
+  lolmc.champion.ahri:         {description: "Posséder Ahri", default: op}
+  lolmc.champion.akali:        {description: "Posséder Akali", default: op}
+  lolmc.champion.akshan:       {description: "Posséder Akshan", default: op}
+  lolmc.champion.anivia:       {description: "Posséder Anivia", default: op}
+  lolmc.champion.annie:        {description: "Posséder Annie", default: op}
+  lolmc.champion.aurelionsol:  {description: "Posséder Aurelion Sol", default: op}
+  lolmc.champion.aurora:       {description: "Posséder Aurora", default: op}
+  lolmc.champion.azir:         {description: "Posséder Azir", default: op}
+  lolmc.champion.brand:        {description: "Posséder Brand", default: op}
+  lolmc.champion.cassiopeia:   {description: "Posséder Cassiopeia", default: op}
+  lolmc.champion.corki:        {description: "Posséder Corki", default: op}
+  lolmc.champion.fizz:         {description: "Posséder Fizz", default: op}
+  lolmc.champion.galio:        {description: "Posséder Galio", default: op}
+  lolmc.champion.heimerdinger: {description: "Posséder Heimerdinger", default: op}
+  lolmc.champion.hwei:         {description: "Posséder Hwei", default: op}
+  lolmc.champion.karthus:      {description: "Posséder Karthus", default: op}
+  lolmc.champion.kassadin:     {description: "Posséder Kassadin", default: op}
+  lolmc.champion.katarina:     {description: "Posséder Katarina", default: op}
+  lolmc.champion.leblanc:      {description: "Posséder LeBlanc", default: op}
+  lolmc.champion.lissandra:    {description: "Posséder Lissandra", default: op}
+  lolmc.champion.locke:        {description: "Posséder Locke", default: op}
+  lolmc.champion.lux:          {description: "Posséder Lux", default: op}
+  lolmc.champion.malzahar:     {description: "Posséder Malzahar", default: op}
+  lolmc.champion.mel:          {description: "Posséder Mel", default: op}
+  lolmc.champion.neeko:        {description: "Posséder Neeko", default: op}
+  lolmc.champion.orianna:      {description: "Posséder Orianna", default: op}
+  lolmc.champion.qiyana:       {description: "Posséder Qiyana", default: op}
+  lolmc.champion.ryze:         {description: "Posséder Ryze", default: op}
+  lolmc.champion.swain:        {description: "Posséder Swain", default: op}
+  lolmc.champion.sylas:        {description: "Posséder Sylas", default: op}
+  lolmc.champion.syndra:       {description: "Posséder Syndra", default: op}
+  lolmc.champion.taliyah:      {description: "Posséder Taliyah", default: op}
+  lolmc.champion.talon:        {description: "Posséder Talon", default: op}
+  lolmc.champion.twistedfate:  {description: "Posséder Twisted Fate", default: op}
+  lolmc.champion.veigar:       {description: "Posséder Veigar", default: op}
+  lolmc.champion.velkoz:       {description: "Posséder Vel'Koz", default: op}
+  lolmc.champion.vex:          {description: "Posséder Vex", default: op}
+  lolmc.champion.viktor:       {description: "Posséder Viktor", default: op}
+  lolmc.champion.vladimir:     {description: "Posséder Vladimir", default: op}
+  lolmc.champion.xerath:       {description: "Posséder Xerath", default: op}
+  lolmc.champion.yasuo:        {description: "Posséder Yasuo", default: op}
+  lolmc.champion.yone:         {description: "Posséder Yone", default: op}
+  lolmc.champion.zed:          {description: "Posséder Zed", default: op}
+  lolmc.champion.ziggs:        {description: "Posséder Ziggs", default: op}
+  lolmc.champion.zoe:          {description: "Posséder Zoe", default: op}
+  lolmc.champion.alistar:      {description: "Posséder Alistar", default: op}
+  lolmc.champion.bard:         {description: "Posséder Bard", default: op}
+  lolmc.champion.blitzcrank:   {description: "Posséder Blitzcrank", default: op}
+  lolmc.champion.braum:        {description: "Posséder Braum", default: op}
+  lolmc.champion.janna:        {description: "Posséder Janna", default: op}
+  lolmc.champion.karma:        {description: "Posséder Karma", default: op}
+  lolmc.champion.leona:        {description: "Posséder Leona", default: op}
+  lolmc.champion.lulu:         {description: "Posséder Lulu", default: op}
+  lolmc.champion.maokai:       {description: "Posséder Maokai", default: op}
+  lolmc.champion.milio:        {description: "Posséder Milio", default: op}
+  lolmc.champion.morgana:      {description: "Posséder Morgana", default: op}
+  lolmc.champion.nami:         {description: "Posséder Nami", default: op}
+  lolmc.champion.nautilus:     {description: "Posséder Nautilus", default: op}
+  lolmc.champion.pantheon:     {description: "Posséder Pantheon", default: op}
+  lolmc.champion.pyke:         {description: "Posséder Pyke", default: op}
+  lolmc.champion.rakan:        {description: "Posséder Rakan", default: op}
+  lolmc.champion.rell:         {description: "Posséder Rell", default: op}
+  lolmc.champion.renata:       {description: "Posséder Renata Glasc", default: op}
+  lolmc.champion.senna:        {description: "Posséder Senna", default: op}
+  lolmc.champion.seraphine:    {description: "Posséder Seraphine", default: op}
+  lolmc.champion.sona:         {description: "Posséder Sona", default: op}
+  lolmc.champion.soraka:       {description: "Posséder Soraka", default: op}
+  lolmc.champion.taric:        {description: "Posséder Taric", default: op}
+  lolmc.champion.thresh:       {description: "Posséder Thresh", default: op}
+  lolmc.champion.yuumi:        {description: "Posséder Yuumi", default: op}
+  lolmc.champion.zilean:       {description: "Posséder Zilean", default: op}
+  lolmc.champion.zyra:         {description: "Posséder Zyra", default: op}
+  lolmc.champion.aphelios:     {description: "Posséder Aphelios", default: op}
+  lolmc.champion.ashe:         {description: "Posséder Ashe", default: op}
+  lolmc.champion.caitlyn:      {description: "Posséder Caitlyn", default: op}
+  lolmc.champion.draven:       {description: "Posséder Draven", default: op}
+  lolmc.champion.ezreal:       {description: "Posséder Ezreal", default: op}
+  lolmc.champion.jhin:         {description: "Posséder Jhin", default: op}
+  lolmc.champion.jinx:         {description: "Posséder Jinx", default: op}
+  lolmc.champion.kaisa:        {description: "Posséder Kai'Sa", default: op}
+  lolmc.champion.kalista:      {description: "Posséder Kalista", default: op}
+  lolmc.champion.kogmaw:       {description: "Posséder Kog'Maw", default: op}
+  lolmc.champion.lucian:       {description: "Posséder Lucian", default: op}
+  lolmc.champion.missfortune:  {description: "Posséder Miss Fortune", default: op}
+  lolmc.champion.nilah:        {description: "Posséder Nilah", default: op}
+  lolmc.champion.samira:       {description: "Posséder Samira", default: op}
+  lolmc.champion.sivir:        {description: "Posséder Sivir", default: op}
+  lolmc.champion.smolder:      {description: "Posséder Smolder", default: op}
+  lolmc.champion.tristana:     {description: "Posséder Tristana", default: op}
+  lolmc.champion.twitch:       {description: "Posséder Twitch", default: op}
+  lolmc.champion.varus:        {description: "Posséder Varus", default: op}
+  lolmc.champion.vayne:        {description: "Posséder Vayne", default: op}
+  lolmc.champion.xayah:        {description: "Posséder Xayah", default: op}
+  lolmc.champion.yunara:       {description: "Posséder Yunara", default: op}
+  lolmc.champion.zeri:         {description: "Posséder Zeri", default: op}
 
   # ── Skins de champions ─────────────────────────────────────────────
   lolmc.skin:

@@ -466,6 +466,7 @@ public class AutoAttackManager {
      */
     private void fireBasicAttack(Player attacker, BaseChampion champ, LivingEntity target, AAType type,
                                  boolean crit, Runnable hit) {
+        fr.lolmc.champion.kit.Stealth.onAction(attacker);
         // Attaquer révèle l'attaquant dès le coup lancé (même depuis un bush, ennemi proche)
         var bush = LolPlugin.getInstance().getBushManager();
         if (bush != null) bush.revealOnAttack(attacker);
@@ -741,6 +742,7 @@ public class AutoAttackManager {
     private boolean checkRangeAndCooldown(Player attacker, BaseChampion champ) {
         var ccAa = LolPlugin.getInstance().getCCManager();
         if (ccAa != null && !ccAa.canAutoAttack(attacker.getUniqueId())) return false; // étourdi
+        if (fr.lolmc.champion.kit.Kit.isDisarmed(attacker.getUniqueId())) return false; // aveuglé ou désarmé
         long now = System.currentTimeMillis();
         double attackSpeed = Math.min(2.5, champ.getStats().getFinalAttackSpeed()
                 * fr.lolmc.util.PotionCombat.attackSpeedMultiplier(attacker));
@@ -758,6 +760,7 @@ public class AutoAttackManager {
         var champ = LolPlugin.getInstance().getChampionManager().getChampion(attacker);
         var ccAa = LolPlugin.getInstance().getCCManager();
         if (ccAa != null && !ccAa.canAutoAttack(attacker.getUniqueId())) return false; // étourdi
+        if (fr.lolmc.champion.kit.Kit.isDisarmed(attacker.getUniqueId())) return false; // aveuglé ou désarmé
         long now = System.currentTimeMillis();
         double attackSpeed = Math.min(2.5, champ.getStats().getFinalAttackSpeed()
                 * fr.lolmc.util.PotionCombat.attackSpeedMultiplier(attacker));

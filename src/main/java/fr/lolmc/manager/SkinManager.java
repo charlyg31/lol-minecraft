@@ -190,12 +190,8 @@ public final class SkinManager {
             def.set("# Format : skins.<champId>.<value/signature>", null);
             def.set("# Pour un skin spécifique : skins.<champId>_<skinId>.<value/signature>", null);
             // Champions de base
-            for (String id : new String[]{
-                    "garen","darius","malphite","nasus",
-                    "warwick","amumu","masteryi","leesin",
-                    "annie","veigar","zed","yasuo",
-                    "morgana","leona","blitzcrank","janna",
-                    "ashe","sivir","jinx","missfortune"}) {
+            for (var entry : fr.lolmc.champion.ChampionCatalog.all()) {
+                String id = entry.id();
                 def.set("skins." + id + ".value", "");
                 def.set("skins." + id + ".signature", "");
             }

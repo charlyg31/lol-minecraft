@@ -148,7 +148,7 @@ public class LolPlugin extends JavaPlugin {
         // Bridge cross-serveur (BungeeCord)
         this.bridgeManager = new fr.lolmc.bridge.BridgeManager(this);
 
-        getLogger().info("LoL MC activé — 20 champions + boutique chargés.");
+        getLogger().info("LoL MC activé — " + championManager.getAllChampions().size() + " champions + boutique chargés.");
     }
 
     /**

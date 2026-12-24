@@ -385,7 +385,12 @@ public final class ChampionStats {
         return remaining;
     }
 
-    public void clearShields() { shields.clear(); magicShields.clear(); }
+    /** Vide les boucliers en gardant leur trace : leur expiration n'entamera pas un bouclier reçu depuis. */
+    public void clearShields() { clear(shields); clear(magicShields); }
+    private static void clear(java.util.List<ShieldPart> parts) {
+        for (var p : parts) p.left = 0;
+        while (parts.size() > 40) parts.removeFirst();
+    }
 
     public void reduceShield(double percent) {
         for (var p : shields) p.left = Math.max(0, p.left * (1 - percent));

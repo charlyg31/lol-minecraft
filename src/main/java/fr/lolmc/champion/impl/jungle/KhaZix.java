@@ -1,0 +1,234 @@
+package fr.lolmc.champion.impl.jungle;
+
+import fr.lolmc.ability.base.BaseAbility;
+import fr.lolmc.ability.base.BasicAttackAbility;
+import fr.lolmc.champion.base.BaseChampion;
+import fr.lolmc.champion.kit.Kit;
+import fr.lolmc.champion.kit.Recast;
+import fr.lolmc.champion.kit.Stealth;
+import fr.lolmc.stats.ChampionStats;
+import fr.lolmc.stats.ResourceSystem;
+import net.kyori.adventure.text.format.NamedTextColor;
+import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.Sound;
+import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Player;
+import org.bukkit.util.Vector;
+
+import java.util.HashSet;
+import java.util.Set;
+import java.util.UUID;
+
+/** Kha'Zix, valeurs du wiki LoL. */
+public final class KhaZix extends BaseChampion {
+
+    private static final String[] EVOLUTIONS = {"", "Griffes de faucheur", "Batterie de piques", "Ailes", "Occultation adaptative"};
+
+    // Passif Menace invisible : prête dès qu'aucun champion ennemi ne le voit
+    private boolean threat = true;
+    // Évolutions choisies (1=Q … 4=R) : une par rang d'ultime
+    private final boolean[] evolved = new boolean[5];
+    private int holding = 0, hint = 0;
+
+    public KhaZix() {
+        super("khazix", "Kha'Zix", ChampionRole.JUNGLE,
+                new ChampionStats(643, 60, 0, 32, 32, 0.668, 0, 345, 1.25, 7.5));
+        getStats().setGrowthStats(99, 3.1, 4.2, 2.05, 0.027, 0.75);
+        setLolAttackRange(125);
+    }
+
+    @Override protected void registerAbilities() {
+        setAbility(0, new AA()); setAbility(1, new Q());
+        setAbility(2, new W()); setAbility(3, new E()); setAbility(4, new R());
+        initSystems(7.5, ResourceSystem.ResourceType.MANA, 327, 40, 7.59, 0.5);
+    }
+
+    /** Isolée : aucun allié de la cible à proximité. */
+    private boolean isolated(Player c, LivingEntity t) {
+        for (var e : Kit.enemies(c, t.getLocation(), 3.75))
+            if (!e.equals(t) && Kit.isMonster(e) == Kit.isMonster(t)) return false;
+        return true;
+    }
+
+    @Override public void onTick(Player self) {
+        if (!threat && Kit.allEnemies(self).stream().noneMatch(p -> p.canSee(self))) threat = true;
+        evolve(self);
+    }
+
+    /** S'accroupir 1 s en tenant un sort le fait évoluer, s'il reste une évolution. */
+    private void evolve(Player c) {
+        int used = 0;
+        for (boolean b : evolved) if (b) used++;
+        if (Kit.rank(c, 4) <= used) { holding = 0; return; }
+        int slot = c.getInventory().getHeldItemSlot();
+        if (!c.isSneaking() || slot < 1 || slot > 4 || evolved[slot] || Kit.rank(c, slot) == 0) {
+            holding = 0;
+            if (hint++ % 16 == 0) Kit.msg(c, "🧬 Évolution disponible : tiens un sort et reste accroupi 1 s", NamedTextColor.LIGHT_PURPLE);
+            return;
+        }
+        if (++holding < 4) return;
+        holding = 0; hint = 1;
+        evolved[slot] = true;
+        if (slot == 1) setAutoAttackRange(getAutoAttackRange() + 0.5);
+        refreshSlot(c, slot);
+        Kit.burst(c.getLocation(), Material.PURPLE_STAINED_GLASS, 1.5);
+        Kit.sound(c, Sound.ENTITY_WARDEN_EMERGE, 1f, 1.6f);
+        Kit.msg(c, "🧬 " + EVOLUTIONS[slot] + " !", NamedTextColor.LIGHT_PURPLE);
+    }
+
+    @Override public void onTakedown(Player self, Player victim, boolean kill) {
+        if (evolved[3]) getAbility(3).resetCooldown(self);
+    }
+
+    class AA extends BasicAttackAbility {
+        AA() { super("khazix", Material.NETHERITE_HOE, 2.55, DamageType.PHYSICAL); }
+        @Override protected void onHit(Player c, ChampionStats s, LivingEntity t, double dmg) {
+            if (!threat || !Kit.isChampion(t)) return;
+            threat = false;
+            Kit.magic(c, t, Kit.byLevel(c, 22, 141) + 0.50 * s.getBonusAD());
+            Kit.slow(t, 0.25, 40);
+            Kit.impact(t, Material.PURPLE_STAINED_GLASS);
+        }
+    }
+
+    class Q extends BaseAbility {
+        Q() {
+            super("q_khazix", "Goût de la peur", Material.AMETHYST_SHARD, AbilitySlot.Q,
+                    new double[]{4, 4, 4, 4, 4}, 3.25, 0, DamageType.PHYSICAL);
+            resourceCost = 20;
+        }
+        private double dmg(ChampionStats s) { return Kit.at(getLevel(), 80, 105, 130, 155, 180) + 1.05 * s.getBonusAD(); }
+        @Override public void cast(Player c, ChampionStats s, Player t) {
+            LivingEntity target = Kit.aimed(c, evolved[1] ? 4.4 : 3.9);
+            if (target == null) { cancelCast(); Kit.msg(c, "Aucune cible à portée", NamedTextColor.GRAY); return; }
+            boolean alone = isolated(c, target);
+            Kit.phys(c, target, alone ? dmg(s) * 2.1 : dmg(s));
+            Kit.impact(target, alone ? Material.MAGENTA_CONCRETE : Material.PURPLE_STAINED_GLASS);
+            Kit.sound(c, Sound.ENTITY_PLAYER_ATTACK_SWEEP, 1f, alone ? 0.6f : 1f);
+            if (alone && evolved[1]) Kit.later(1, () -> reduceCooldown(c, getRemainingCooldown(c) * 0.45));
+        }
+        @Override public String getDynamicDescription(ChampionStats s) {
+            return String.format("%.0f dégâts physiques, %.0f si la cible est isolée.%s", dmg(s), dmg(s) * 2.1,
+                    evolved[1] ? " Évolué : +0,5 bloc de portée (attaques aussi), recharge réduite de 45% sur une cible isolée." : "");
+        }
+    }
+
+    class W extends BaseAbility {
+        W() {
+            super("w_khazix", "Pique du Néant", Material.PRISMARINE_SHARD, AbilitySlot.W,
+                    new double[]{9, 9, 9, 9, 9}, 10.25, 0, DamageType.PHYSICAL);
+            resourceCosts = new double[]{55, 60, 65, 70, 75};
+            previewLine(10.25, 1.4);
+        }
+        private double dmg(ChampionStats s) { return Kit.at(getLevel(), 75, 105, 135, 165, 195) + s.getBonusAD(); }
+        private double heal(ChampionStats s) { return Kit.at(getLevel(), 55, 75, 95, 115, 135) + 0.50 * s.getFinalAP(); }
+        @Override public void cast(Player c, ChampionStats s, Player t) {
+            double dmg = dmg(s), heal = heal(s);
+            boolean evo = evolved[2];
+            Set<UUID> hit = new HashSet<>();
+            boolean[] healed = {false};
+            for (int a : evo ? new int[]{-22, 0, 22} : new int[]{0})
+                Kit.shotFrom(c, c.getEyeLocation(), c.getEyeLocation().getDirection().rotateAroundY(Math.toRadians(a)), 10.25, 0.7, 17, false,
+                        Material.PRISMARINE_SHARD, null, null, (l, at) -> {
+                    if (!Kit.hasChampion(c)) return;
+                    Kit.burst(at, Material.PURPLE_STAINED_GLASS, 2);
+                    for (var e : Kit.enemies(c, at, 2.75)) {
+                        if (!hit.add(e.getUniqueId())) continue;
+                        double slow = isolated(c, e) ? 0.60 : 0.40;
+                        Kit.phys(c, e, dmg);
+                        if (evo) { Kit.slow(e, slow, 40); Kit.reveal(c, e, 45); }
+                    }
+                    if (!healed[0] && c.getWorld().equals(at.getWorld()) && c.getLocation().add(0, 1, 0).distance(at) <= 2.75) {
+                        healed[0] = true;
+                        Kit.heal(c, c, heal);
+                    }
+                });
+            Kit.sound(c, Sound.ENTITY_SHULKER_SHOOT, 1f, 0.7f);
+        }
+        @Override public String getDynamicDescription(ChampionStats s) {
+            return String.format("Pique explosive : %.0f dégâts physiques ; soigne Kha'Zix de %.0f s'il est dans l'explosion.%s", dmg(s), heal(s),
+                    evolved[2] ? " Évolué : trois piques, ralentissement de 40% (60% si isolé) et cible révélée." : "");
+        }
+    }
+
+    class E extends BaseAbility {
+        E() {
+            super("e_khazix", "Bond", Material.PHANTOM_MEMBRANE, AbilitySlot.E,
+                    new double[]{20, 18, 16, 14, 12}, 7, 3, DamageType.PHYSICAL);
+            resourceCost = 50;
+            previewCircle(7, 3);
+        }
+        private double dmg(ChampionStats s) { return Kit.at(getLevel(), 65, 100, 135, 170, 205) + 0.40 * s.getBonusAD(); }
+        @Override public void cast(Player c, ChampionStats s, Player t) {
+            double range = evolved[3] ? 10 : 7, dmg = dmg(s);
+            Location from = c.getLocation(), dest = Kit.ground(c, range);
+            if (Kit.wallAhead(dest, Kit.facing(c), 1.2)) { // vise un mur : bondit par-dessus s'il y a la place
+                Location over = behindWall(from, Kit.facing(c), range);
+                if (over != null) dest = over;
+            }
+            for (int i = 0; i < 4 && !Kit.free(dest); i++) dest.add(0, 1, 0);
+            if (Kit.immobilized(c) || !Kit.free(dest)) { cancelCast(); Kit.msg(c, "Bond impossible", NamedTextColor.GRAY); return; }
+            Location end = dest;
+            Vector path = end.toVector().subtract(from.toVector());
+            int n = Math.max(6, (int) (path.length() * 1.2));
+            Kit.sound(c, Sound.ENTITY_ENDER_DRAGON_FLAP, 1f, 1.4f);
+            Kit.repeat(0, 1, n, i -> {
+                if (!Kit.alive(c)) return;
+                if (i == n - 1) {
+                    Kit.blinkTo(c, end);
+                    c.setFallDistance(0);
+                    Kit.burst(end, Material.PURPLE_CONCRETE, 3);
+                    Kit.enemies(c, end, 3).forEach(e -> Kit.phys(c, e, dmg));
+                    return;
+                }
+                double p = (i + 1) / (double) n;
+                Location l = from.clone().add(path.clone().multiply(p)).add(0, Math.sin(Math.PI * p) * 3, 0);
+                l.setYaw(c.getLocation().getYaw()); l.setPitch(c.getLocation().getPitch());
+                c.teleport(l);
+            });
+        }
+        private Location behindWall(Location from, Vector dir, double max) {
+            boolean wall = false;
+            for (double x = 0.5; x <= max; x += 0.5) {
+                Location l = from.clone().add(dir.clone().multiply(x));
+                if (!Kit.free(l.clone().add(0, 1, 0))) { wall = true; continue; }
+                if (wall && Kit.free(l) && l.clone().subtract(0, 1, 0).getBlock().getType().isSolid()) return l;
+            }
+            return null;
+        }
+        @Override public String getDynamicDescription(ChampionStats s) {
+            return String.format("Bondit au point visé : %.0f dégâts physiques autour de l'arrivée.%s", dmg(s),
+                    evolved[3] ? " Évolué : portée de 10 blocs, recharge remise à zéro sur une élimination." : "");
+        }
+    }
+
+    class R extends BaseAbility {
+        private final Recast recast = new Recast();
+        private long hiddenUntil;
+        R() {
+            super("r_khazix", "Assaut du Néant", Material.ENDER_EYE, AbilitySlot.R,
+                    new double[]{100, 85, 70}, 0, 0, DamageType.PHYSICAL);
+            resourceCost = 100;
+        }
+        @Override public void cast(Player c, ChampionStats s, Player t) {
+            long left = (hiddenUntil - System.currentTimeMillis()) / 50;
+            if (recast.active() && left > 0) { cancelCast(); Stealth.invisible(c, (int) left); return; } // déjà invisible
+            int ticks = evolved[4] ? 40 : 25, max = evolved[4] ? 3 : 2;
+            hiddenUntil = System.currentTimeMillis() + ticks * 50L;
+            Stealth.invisible(c, ticks);
+            Kit.speed(c, 0.40, ticks);
+            threat = true;
+            Kit.sound(c, Sound.ENTITY_ILLUSIONER_MIRROR_MOVE, 0.8f, 0.7f);
+            if (recast.step() + 1 >= max) { recast.close(); clearCostOverride(); return; } // la recharge part ici
+            deferCooldown(); overrideCost(0);
+            recast.open(ticks + 240, () -> { clearCostOverride(); triggerCooldown(c, s); });
+        }
+        @Override public String getDynamicDescription(ChampionStats s) {
+            return String.format("Invisible %s s avec +40%% de vitesse ; relançable %d fois dans les 12 s. Chaque rang fait évoluer un sort : "
+                    + "tiens-le et reste accroupi 1 s.", evolved[4] ? "2" : "1,25", evolved[4] ? 2 : 1);
+        }
+    }
+
+    @Override public void onDeath(Player self, Player killer) { Stealth.end(self); threat = true; }
+}

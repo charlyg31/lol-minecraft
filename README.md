@@ -1,6 +1,6 @@
 # LolMC — League of Legends dans Minecraft
 
-Plugin Paper qui recrée la Faille de l'invocateur dans Minecraft, **sans mod client** : 20 champions jouables, sbires, jungle, tourelles, brouillard de guerre, boutique, runes, sorts d'invocateur, file d'attente avec groupes et API web de statistiques.
+Plugin Paper qui recrée la Faille de l'invocateur dans Minecraft, **sans mod client** : 173 champions jouables, sbires, jungle, tourelles, brouillard de guerre, boutique, runes, sorts d'invocateur, file d'attente avec groupes et API web de statistiques.
 
 Les valeurs de jeu (stats, dégâts, délais, coûts, portées, vitesses de projectiles, règles de ciblage) sont alignées sur les données du jeu du **patch 26.20** : Data Dragon 16.20.1, fichiers de CommunityDragon et wiki officiel de League of Legends. Les portées et vitesses de projectiles viennent des missiles du jeu (CommunityDragon) ; 100 unités LoL = 1 bloc.
 
@@ -50,15 +50,15 @@ Deux `pom.xml` indépendants (pas de module Maven parent), à compiler séparém
 
 ## Gameplay
 
-### 20 champions
+### 173 champions
 
 | Rôle | Champions |
 |------|-----------|
-| Top | Garen, Darius, Malphite, Nasus |
-| Jungle | Warwick, Amumu, Master Yi, Lee Sin |
-| Mid | Annie, Veigar, Zed, Yasuo |
-| Support | Morgana, Leona, Blitzcrank, Janna |
-| ADC | Ashe, Sivir, Jinx, Miss Fortune |
+| Top | Aatrox, Ambessa, Camille, Cho'Gath, Darius, Dr. Mundo, Fiora, Gangplank, Garen, Gnar, Gwen, Illaoi, Irelia, Jax, Jayce, K'Sante, Kayle, Kennen, Kled, Malphite, Mordekaiser, Nasus, Olaf, Ornn, Poppy, Quinn, Renekton, Riven, Rumble, Sett, Shen, Singed, Sion, Tahm Kench, Teemo, Trundle, Tryndamere, Urgot, Volibear, Yorick, Zaahen |
+| Jungle | Amumu, Bel'Veth, Briar, Diana, Ekko, Elise, Evelynn, Fiddlesticks, Gragas, Graves, Hecarim, Ivern, Jarvan IV, Kayn, Kha'Zix, Kindred, Lee Sin, Lillia, Master Yi, Naafiri, Nidalee, Nocturne, Nunu & Willump, Rammus, Rek'Sai, Rengar, Sejuani, Shaco, Shyvana, Skarner, Udyr, Vi, Viego, Warwick, Wukong, Xin Zhao, Zac |
+| Mid | Ahri, Akali, Akshan, Anivia, Annie, Aurelion Sol, Aurora, Azir, Brand, Cassiopeia, Corki, Fizz, Galio, Heimerdinger, Hwei, Karthus, Kassadin, Katarina, LeBlanc, Lissandra, Locke, Lux, Malzahar, Mel, Neeko, Orianna, Qiyana, Ryze, Swain, Sylas, Syndra, Taliyah, Talon, Twisted Fate, Veigar, Vel'Koz, Vex, Viktor, Vladimir, Xerath, Yasuo, Yone, Zed, Ziggs, Zoe |
+| Support | Alistar, Bard, Blitzcrank, Braum, Janna, Karma, Leona, Lulu, Maokai, Milio, Morgana, Nami, Nautilus, Pantheon, Pyke, Rakan, Rell, Renata Glasc, Senna, Seraphine, Sona, Soraka, Taric, Thresh, Yuumi, Zilean, Zyra |
+| ADC | Aphelios, Ashe, Caitlyn, Draven, Ezreal, Jhin, Jinx, Kai'Sa, Kalista, Kog'Maw, Lucian, Miss Fortune, Nilah, Samira, Sivir, Smolder, Tristana, Twitch, Varus, Vayne, Xayah, Yunara, Zeri |
 
 Chaque champion a son passif et ses 4 sorts (Q/W/E/R) avec scaling AD/AP, une prévisualisation des sorts visible du seul lanceur et des recharges affichées dans la hotbar.
 
@@ -181,7 +181,7 @@ api:
 
 Facultatif. Les valeurs du jeu (délais, coûts par rang, dégâts, ratios) sont dans le code de chaque champion ; ce fichier ne sert qu'à les **surcharger** (une clé absente = valeur du code), rechargé par `/lola reload`. Il est livré vide (version 3) : au démarrage, une ancienne version qui dupliquait toutes les valeurs est sauvegardée en `champions.yml.v<ancienne version>.bak` puis remplacée.
 
-Le bloc `heads:` liste les 20 champions avec un champ `PASTE_VALUE_HERE` à remplacer par la valeur base64 d'une tête personnalisée (par exemple depuis minecraft-heads.com).
+Le bloc `heads:` liste les 173 champions avec un champ `PASTE_VALUE_HERE` à remplacer par la valeur base64 d'une tête personnalisée (par exemple depuis minecraft-heads.com).
 
 ### Proxy — `plugins/LolMC-Bungee/config.yml`
 

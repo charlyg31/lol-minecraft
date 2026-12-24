@@ -85,17 +85,34 @@ public final class StoreGUI implements Listener {
         return list;
     }
 
-    private void champions(Player p) {
+    private static final int PER_PAGE = 45;
+
+    /** Flèches de page de la dernière ligne ; renvoie les éléments de la page demandée. */
+    private <T> List<T> page(Menu m, List<T> all, int page, java.util.function.IntConsumer open) {
+        int pages = Math.max(1, (all.size() + PER_PAGE - 1) / PER_PAGE), current = Math.clamp(page, 0, pages - 1);
+        int size = m.inventory.getSize();
+        if (current > 0) put(m, size - 6, icon(Material.SPECTRAL_ARROW, "◀ Page " + current, NamedTextColor.YELLOW), () -> open.accept(current - 1));
+        if (current < pages - 1) put(m, size - 4, icon(Material.SPECTRAL_ARROW, "Page " + (current + 2) + " ▶", NamedTextColor.YELLOW), () -> open.accept(current + 1));
+        return all.subList(current * PER_PAGE, Math.min(all.size(), (current + 1) * PER_PAGE));
+    }
+
+    private void champions(Player p) { champions(p, 0); }
+
+    private void champions(Player p, int page) {
         withPoints(p, points -> {
-            Menu m = menu("Boutique — Champions", 5, points);
+            Menu m = menu("Boutique — Champions", 6, points);
             int slot = 0;
-            for (var c : missing(p)) {
+            List<BaseChampion> sorted = missing(p);
+            // Les moins chers d'abord
+            sorted.sort(java.util.Comparator.comparingInt((BaseChampion c) -> store.champion(c).price())
+                    .thenComparing(BaseChampion::getDisplayName));
+            for (var c : page(m, sorted, page, n -> champions(p, n))) {
                 var offer = store.champion(c);
                 List<String> lore = new ArrayList<>(List.of("Rôle : " + c.getRole().name(), "Prix : " + offer.price() + " points"));
                 if (ChampionAccess.isFreeRotation(c.getId())) lore.add("Gratuit en ce moment, à acheter pour le garder.");
                 lore.add(points >= offer.price() ? "▶ Clic pour acheter" : "Il te manque " + (offer.price() - points) + " points");
                 put(m, slot++, head(c.getId(), c.getDisplayName(), points >= offer.price() ? NamedTextColor.GREEN : NamedTextColor.RED, lore),
-                        () -> confirm(p, offer, head(c.getId(), c.getDisplayName(), NamedTextColor.GOLD, List.of()), () -> champions(p)));
+                        () -> confirm(p, offer, head(c.getId(), c.getDisplayName(), NamedTextColor.GOLD, List.of()), () -> champions(p, page)));
             }
             if (slot == 0) put(m, 22, icon(Material.LIME_DYE, "Tu possèdes tous les champions !", NamedTextColor.GREEN), null);
             back(m, () -> home(p));
@@ -103,19 +120,23 @@ public final class StoreGUI implements Listener {
         });
     }
 
-    private void skinChampions(Player p) {
+    private void skinChampions(Player p) { skinChampions(p, 0); }
+
+    private void skinChampions(Player p, int page) {
         withPoints(p, points -> {
-            Menu m = menu("Boutique — Skins", 5, points);
+            Menu m = menu("Boutique — Skins", 6, points);
             int slot = 0;
-            for (var c : plugin.getChampionManager().getAllChampions()) {
-                if (!ChampionAccess.owns(p, c.getId()) || !SkinRegistry.hasSkins(c.getId())) continue;
+            List<BaseChampion> owned = new ArrayList<>();
+            for (var c : plugin.getChampionManager().getAllChampions())
+                if (ChampionAccess.owns(p, c.getId()) && SkinRegistry.hasSkins(c.getId())) owned.add(c);
+            for (var c : page(m, owned, page, n -> skinChampions(p, n))) {
                 long left = SkinRegistry.getAll(c.getId()).stream().filter(s -> !s.hasAccess(p)).count();
                 put(m, slot++, head(c.getId(), c.getDisplayName(), left > 0 ? NamedTextColor.GOLD : NamedTextColor.GRAY,
                         List.of(left > 0 ? left + " skin(s) à acheter" : "Tous les skins possédés", "▶ Clic pour voir")),
                         () -> skins(p, c));
             }
-            if (slot == 0) put(m, 22, icon(Material.BARRIER, "Aucun champion possédé", NamedTextColor.RED,
-                    "Achète d'abord un champion.", "La rotation gratuite ne compte pas."), () -> champions(p));
+            if (slot == 0) put(m, 22, icon(Material.BARRIER, "Aucun skin à acheter", NamedTextColor.RED,
+                    "Il te faut d'abord un champion qui a des skins.", "La rotation gratuite ne compte pas."), () -> champions(p));
             back(m, () -> home(p));
             p.openInventory(m.inventory);
         });
@@ -198,7 +219,7 @@ public final class StoreGUI implements Listener {
     }
 
     private ItemStack head(String championId, String name, NamedTextColor color, List<String> lore) {
-        return describe(plugin.getHeadManager().getChampionHead(championId), name, color, lore);
+        return describe(plugin.getHeadManager().getMenuIcon(championId), name, color, lore);
     }
 
     private ItemStack describe(ItemStack item, String name, NamedTextColor color, List<String> lore) {

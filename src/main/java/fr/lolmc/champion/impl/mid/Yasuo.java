@@ -68,6 +68,7 @@ public final class Yasuo extends BaseChampion implements fr.lolmc.champion.base.
      * ennemi ? (intersection de segments sur le plan horizontal, hauteur du mur ~4 blocs)
      */
     public static boolean blocksProjectile(Player caster, Location from, Location to) {
+        if (fr.lolmc.champion.kit.ProjectileBlock.blocks(caster, to)) return true;
         if (walls.isEmpty()) return false;
         long now = System.currentTimeMillis();
         walls.removeIf(w -> w.until() < now);

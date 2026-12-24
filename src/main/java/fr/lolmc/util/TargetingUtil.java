@@ -53,6 +53,8 @@ public final class TargetingUtil {
             Team minionTeam = MinionManager.getMinionTeam(entity);
             return minionTeam == null || minionTeam != myTeam;
         }
+        // Créature invoquée par un champion adverse
+        if (fr.lolmc.champion.kit.Summon.attackable(caster, entity)) return true;
         // Monstre de jungle = toujours attaquable
         return JungleManager.isJungleMonster(entity);
     }
@@ -451,7 +453,7 @@ public final class TargetingUtil {
                 case MAGICAL -> DamageUtil.Type.MAGICAL;
                 case TRUE -> DamageUtil.Type.TRUE;
             };
-            boolean killed = MobCombat.damage(caster, target, amount, dt);
+            boolean killed = MobCombat.damage(caster, target, amount, dt, true);
             // Effets d'objets des sorts sur les sbires et monstres (Rylai, Tourment de Liandry, Flux de mana…)
             if (!fr.lolmc.item.ItemEffects.inItemDamage())
                 fr.lolmc.item.ItemEffects.afterDamage(caster, target, amount, dt, true);
