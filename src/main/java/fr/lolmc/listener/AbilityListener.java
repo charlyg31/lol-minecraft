@@ -795,6 +795,14 @@ public class AbilityListener implements Listener {
         // La restauration de l'état en cas de reconnexion est faite par HealthListener.onJoin
     }
 
+    /** Arrêt du serveur : le signaler au proxy avant que les joueurs soient expulsés. */
+    @EventHandler
+    public void onServerStop(org.bukkit.event.server.PluginDisableEvent e) {
+        if (!e.getPlugin().equals(LolPlugin.getInstance()) || !org.bukkit.Bukkit.isStopping()) return;
+        var bridge = LolPlugin.getInstance().getBridgeManager();
+        if (bridge != null) bridge.notifyServerStop();
+    }
+
     /**
      * Démarre la prévisualisation quand le joueur tient un sort (slot 1-4).
      * Arrête quand il change de slot.

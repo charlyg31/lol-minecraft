@@ -193,6 +193,8 @@ players-per-game: 10
 max-party-size: 5
 ```
 
+Si le serveur de jeu s'arrête ou plante pendant une partie, le proxy ramène les joueurs sur `lobby-server`. La partie est annulée et n'est pas enregistrée dans l'historique.
+
 ### Persistance
 
 `database.type` : `sqlite` (par défaut, fichier local) ou `mysql`. Les colonnes ajoutées par les mises à jour sont créées automatiquement dans une base existante.

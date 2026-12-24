@@ -33,6 +33,7 @@ public class LolBungeePlugin extends Plugin {
     private BungeePartyManager  partyManager;
     private BungeeRoleManager   roleManager;
     private OriginTracker       originTracker;
+    private GameServerGuard     gameServerGuard;
 
     @Override
     public void onEnable() {
@@ -47,6 +48,7 @@ public class LolBungeePlugin extends Plugin {
         this.partyManager  = new BungeePartyManager(this);
         this.queueManager  = new BungeeQueueManager(this, partyManager, roleManager);
         this.originTracker = new OriginTracker(this);
+        this.gameServerGuard = new GameServerGuard(this);
 
         // Commandes
         getProxy().getPluginManager().registerCommand(this, new LolCommand(this));
@@ -56,6 +58,7 @@ public class LolBungeePlugin extends Plugin {
         // Listeners
         getProxy().getPluginManager().registerListener(this, new ServerSwitchListener(this, originTracker));
         getProxy().getPluginManager().registerListener(this, new BungeeMessageListener(this));
+        getProxy().getPluginManager().registerListener(this, gameServerGuard);
 
         // Canaux PluginMessage
         getProxy().registerChannel("lolmc:bridge");
@@ -69,6 +72,7 @@ public class LolBungeePlugin extends Plugin {
         getLogger().info("LolMC-Bungee désactivé.");
     }
 
+    public GameServerGuard getGameServerGuard() { return gameServerGuard; }
     public static LolBungeePlugin getInstance() { return instance; }
 
     private void loadConfig() {

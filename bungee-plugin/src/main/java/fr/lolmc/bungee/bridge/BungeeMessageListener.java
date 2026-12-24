@@ -21,6 +21,7 @@ import java.util.*;
  *
  * Types reçus depuis le serveur de jeu :
  *   GAME_END — partie terminée, renvoyer les joueurs à leur origine
+ *   SERVER_STOP — le serveur de jeu s'arrête, ramener les joueurs au lobby
  *
  * Types reçus depuis les serveurs Spigot (menu /lol) :
  *   QUEUE_JOIN   — joueur veut rejoindre la file
@@ -55,6 +56,10 @@ public class BungeeMessageListener implements Listener {
                 // Seul le serveur de jeu peut renvoyer des joueurs vers leur origine
                 String gameServer = plugin.getConfig().getString("game-server", "lolmc-01");
                 if (gameServer.equals(sourceName)) handleGameEnd(data, source);
+            }
+            case "SERVER_STOP" -> {
+                String gameServer = plugin.getConfig().getString("game-server", "lolmc-01");
+                if (gameServer.equals(sourceName)) plugin.getGameServerGuard().stopping();
             }
             default -> {
                 // Actions joueur (menu /lol des serveurs Spigot) : le joueur visé doit être

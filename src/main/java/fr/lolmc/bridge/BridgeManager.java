@@ -421,6 +421,21 @@ public final class BridgeManager implements PluginMessageListener {
     }
 
     /**
+     * Prévient le proxy que ce serveur s'arrête : il ramène les joueurs au lobby au lieu de les laisser
+     * éjectés du réseau. Un message par joueur, sur sa propre connexion, pour qu'il arrive avant son
+     * expulsion. À appeler tant que le plugin est actif (PluginDisableEvent, pas onDisable).
+     */
+    public void notifyServerStop() {
+        if (!enabled) return;
+        byte[] json = ("{\"type\":\"SERVER_STOP\",\"server\":\"" + gameServer + "\"}")
+                .getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        for (Player p : Bukkit.getOnlinePlayers()) {
+            try { p.sendPluginMessage(plugin, CHANNEL_IN, json); }
+            catch (Exception e) { log.warning("[Bridge] Arrêt non signalé pour " + p.getName() + " : " + e.getMessage()); }
+        }
+    }
+
+    /**
      * Envoie un joueur vers le serveur lobby.
      * Utilisé après la fin de partie.
      */
