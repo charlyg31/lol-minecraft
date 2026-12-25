@@ -144,7 +144,7 @@ public abstract class BaseAbility {
         if (total < 1e-3) { if (onArrive != null) onArrive.run(); return; }
         org.bukkit.util.Vector unit = path.multiply(1.0 / total);
         double perTick = unitsPerSec / 100.0 / 20.0;
-        new org.bukkit.scheduler.BukkitRunnable() {
+        new fr.lolmc.champion.kit.EffectTask() {
             double done = 0;
             Location pos = from.clone();
             @Override public void run() {

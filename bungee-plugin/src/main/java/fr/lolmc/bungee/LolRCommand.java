@@ -117,7 +117,8 @@ public class LolRCommand extends Command implements TabExecutor {
 
     private void handleQueue(ProxiedPlayer player, List<String> roles) {
         if (plugin.getQueueManager().isInGame(player.getUniqueId())) {
-            player.sendMessage(new TextComponent("§cTu es déjà en partie."));
+            if (plugin.getQueueManager().isAway(player.getUniqueId())) plugin.getQueueManager().sendRejoinHint(player);
+            else player.sendMessage(new TextComponent("§cTu es déjà en partie."));
             return;
         }
         BungeePartyManager pm = plugin.getPartyManager();

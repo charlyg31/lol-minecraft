@@ -17,7 +17,7 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
-import org.bukkit.scheduler.BukkitRunnable;
+import fr.lolmc.champion.kit.EffectTask;
 import org.bukkit.util.Vector;
 import java.util.*;
 
@@ -298,7 +298,7 @@ public final class Zed extends BaseChampion implements fr.lolmc.champion.base.St
                 c.getWorld().playSound(shadowLoc, Sound.ENTITY_ENDERMAN_TELEPORT, 0.8f, 1.5f);
                 c.sendActionBar(Component.text("👤 Ombre créée ! Re-cast pour échanger de place.", NamedTextColor.DARK_GRAY));
 
-                new BukkitRunnable(){
+                new EffectTask(){
                     @Override public void run(){
                         if (shadows.get(uuid) == shadowLoc) {
                             shadows.remove(uuid);
@@ -429,7 +429,7 @@ public final class Zed extends BaseChampion implements fr.lolmc.champion.base.St
                 as.getScoreboardTags().add("zed_shadow");
             });
             rShadowEntities.put(uuid, stand.getUniqueId());
-            new BukkitRunnable(){@Override public void run(){
+            new EffectTask(){@Override public void run(){
                 if(start.equals(rShadows.get(uuid))){ smoke(start); removeRShadow(uuid); startCooldownSinceCast(c, s); }
             }}.runTaskLater(LolPlugin.getInstance(), 180L);
 

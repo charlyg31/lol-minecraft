@@ -682,6 +682,8 @@ public class ChampSelectSession {
 
     public void cancel() {
         phase = Phase.IDLE;
+        var bridge = LolPlugin.getInstance().getBridgeManager();
+        if (bridge != null) bridge.notifyGameOver(participants);
         LolPlugin.getInstance().getChampSelectManager().sessionEnded(this, participants);
         if (timerTask != null) timerTask.cancel();
         if (banTask != null) { banTask.cancel(); banTask = null; }

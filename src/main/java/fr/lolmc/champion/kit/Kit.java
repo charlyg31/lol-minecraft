@@ -19,12 +19,13 @@ import org.bukkit.entity.BlockDisplay;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.scheduler.BukkitRunnable;
+
 import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.util.Vector;
 
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -300,7 +301,7 @@ public final class Kit {
         if (cc().isCcImmune(t) || isEpic(t)) return;
         cc().stun(t, ticks); // aucune action ; la ténacité raccourcit l'étourdissement, donc la marche aussi
         if (t instanceof Player p) msg(p, text, NamedTextColor.LIGHT_PURPLE);
-        new BukkitRunnable() { int n = 0; @Override public void run() {
+        new EffectTask() { int n = 0; @Override public void run() {
             if (n++ >= ticks || !alive(t) || !cc().isStunned(t.getUniqueId())) { cancel(); return; }
             if (!hold.getAsBoolean()) step(t, dir.get(), 0.11);
         }}.runTaskTimer(LolPlugin.getInstance(), 0L, 1L);
@@ -446,7 +447,7 @@ public final class Kit {
         });
         if (block != null) { // cercle collé au lanceur, retiré avec l'aura si elle est annulée avant la fin
             var ring = Fx.ringOn(c, radius, block, ticks);
-            new BukkitRunnable() { int n = 0; @Override public void run() {
+            new EffectTask() { int n = 0; @Override public void run() {
                 if (task.isCancelled() || ++n * 2 >= ticks) { Fx.clear(ring); cancel(); }
             }}.runTaskTimer(LolPlugin.getInstance(), 2L, 2L);
         }
@@ -489,7 +490,7 @@ public final class Kit {
     /** Ruée jusqu'au contact de la cible, même si elle bouge. */
     public static void dashTo(Player c, LivingEntity t, double speed, Runnable onArrive) {
         LolPlugin.getInstance().getRuneManager().onDash(c);
-        new BukkitRunnable() { int n = 0; @Override public void run() {
+        new EffectTask() { int n = 0; @Override public void run() {
             if (!alive(c) || !alive(t) || !c.getWorld().equals(t.getWorld()) || n++ > 40) { cancel(); return; }
             double d = flatDistance(c.getLocation(), t.getLocation());
             if (d <= 1.6 || !step(c, toward(c.getLocation(), t.getLocation()), Math.min(speed / 20, d - 1.4))) {
@@ -507,7 +508,7 @@ public final class Kit {
         LolPlugin.getInstance().getRuneManager().onDash(c);
         Vector d = flat(dir);
         Set<UUID> hit = new HashSet<>();
-        new BukkitRunnable() { double done = 0; @Override public void run() {
+        new EffectTask() { double done = 0; @Override public void run() {
             if (!alive(c) || !hasChampion(c)) { cancel(); return; }
             double st = Math.min(speed / 20, dist - done);
             boolean moved = st > 1e-6 && step(c, d, st);
@@ -551,7 +552,7 @@ public final class Kit {
         return e.teleport(next);
     }
     private static void glide(LivingEntity e, java.util.function.Supplier<Vector> dir, double dist, double speed, int maxTicks, Consumer<Boolean> onEnd) {
-        new BukkitRunnable() { double done = 0; int n = 0; @Override public void run() {
+        new EffectTask() { double done = 0; int n = 0; @Override public void run() {
             if (!alive(e)) { cancel(); return; }
             double st = Math.min(speed / 20, dist - done);
             boolean blocked = st > 1e-6 && !step(e, dir.get(), st);
@@ -563,11 +564,11 @@ public final class Kit {
     // ══ Temps ═════════════════════════════════════════════════════
 
     public static BukkitTask later(int ticks, Runnable r) {
-        return new BukkitRunnable() { @Override public void run() { r.run(); } }.runTaskLater(LolPlugin.getInstance(), Math.max(1, ticks));
+        return new EffectTask() { @Override public void run() { r.run(); } }.runTaskLater(LolPlugin.getInstance(), Math.max(1, ticks));
     }
     /** Répète {@code times} fois ; {@code body} reçoit 0, 1, 2… La tâche renvoyée peut être annulée. */
     public static BukkitTask repeat(int delay, int period, int times, IntConsumer body) {
-        return new BukkitRunnable() { int i = 0; @Override public void run() {
+        return new EffectTask() { int i = 0; @Override public void run() {
             if (i >= times) { cancel(); return; }
             body.accept(i++);
             if (i >= times) cancel();
@@ -579,7 +580,7 @@ public final class Kit {
      */
     public static BukkitTask channel(Player c, int ticks, int period, boolean rooted, IntConsumer onTick, Consumer<Boolean> onEnd) {
         Location start = c.getLocation().clone();
-        return new BukkitRunnable() { int age = 0, n = 0; @Override public void run() {
+        return new EffectTask() { int age = 0, n = 0; @Override public void run() {
             if (!alive(c) || !hasChampion(c) || !cc().canCastAbility(c.getUniqueId())) { cancel(); if (onEnd != null) onEnd.accept(false); return; }
             if (rooted && flatDistance(start, c.getLocation()) > 0.2) {
                 Location back = start.clone(); back.setY(c.getLocation().getY());
@@ -620,7 +621,7 @@ public final class Kit {
         Location at = where.clone();
         BlockDisplay d = display(at, block, 0.7f, 0.12f);
         Trap[] self = new Trap[1];
-        BukkitTask task = new BukkitRunnable() { int age = 0; @Override public void run() {
+        BukkitTask task = new EffectTask() { int age = 0; @Override public void run() {
             if (!c.isOnline() || !hasChampion(c) || age >= life) { self[0].remove(); return; }
             age += 2;
             if (age < armTicks) return;
@@ -638,17 +639,23 @@ public final class Kit {
         Location l = at.clone(); l.setYaw(0); l.setPitch(0);
         Fx.counted();
         return l.getWorld().spawn(l, BlockDisplay.class, d -> {
-            d.setBlock(block.createBlockData());
+            d.setBlock(SkinFx.block(block).createBlockData());
             d.setPersistent(false);
             d.setTransformation(new org.bukkit.util.Transformation(new org.joml.Vector3f(-width / 2, 0, -width / 2),
                     new org.joml.Quaternionf(), new org.joml.Vector3f(width, height, width), new org.joml.Quaternionf()));
         });
     }
 
-    private static final Map<Block, org.bukkit.block.data.BlockData> WALLS = new ConcurrentHashMap<>();
+    /** Blocs posés par des sorts : ce qu'il y avait avant, et combien de murs s'appuient dessus (deux murs peuvent se croiser). */
+    private static final Map<Block, WallBlock> WALLS = new ConcurrentHashMap<>();
+    private static final class WallBlock {
+        final org.bukkit.block.data.BlockData before;
+        int owners = 1;
+        WallBlock(org.bukkit.block.data.BlockData before) { this.before = before; }
+    }
     /** Mur de vrais blocs entre deux points, haut de {@code height}, retiré après {@code ticks} ; seuls les blocs vides sont remplacés. */
     public static BukkitTask wall(Location a, Location b, int height, Material block, int ticks) {
-        List<Block> placed = new ArrayList<>();
+        Set<Block> placed = new LinkedHashSet<>();
         Vector v = b.toVector().subtract(a.toVector()).setY(0);
         int n = (int) Math.ceil(v.length() * 2) + 1;
         for (int i = 0; i < n; i++) {
@@ -659,7 +666,7 @@ public final class Kit {
     }
     /** Mur circulaire (arène). */
     public static BukkitTask circleWall(Location center, double radius, int height, Material block, int ticks) {
-        List<Block> placed = new ArrayList<>();
+        Set<Block> placed = new LinkedHashSet<>();
         int n = (int) Math.ceil(2 * Math.PI * radius * 2);
         for (int i = 0; i < n; i++) {
             double ang = 2 * Math.PI * i / n;
@@ -668,18 +675,22 @@ public final class Kit {
         }
         return removeLater(placed, ticks);
     }
-    private static void placeWall(Block b, Material m, List<Block> placed) {
-        if (WALLS.containsKey(b) || !b.getType().isAir()) return;
+    private static void placeWall(Block b, Material m, Set<Block> placed) {
+        if (placed.contains(b)) return;
+        WallBlock shared = WALLS.get(b);
+        if (shared != null) { shared.owners++; placed.add(b); return; }
+        if (!b.getType().isAir()) return;
         for (var e : b.getWorld().getNearbyLivingEntities(b.getLocation().add(0.5, 0.5, 0.5), 0.8))
             if (e instanceof Player) return; // ne jamais enfermer un joueur dans un bloc
-        WALLS.put(b, b.getBlockData());
-        b.setType(m, false);
+        WALLS.put(b, new WallBlock(b.getBlockData()));
+        b.setType(SkinFx.wall(m), false);
         placed.add(b);
     }
-    private static BukkitTask removeLater(List<Block> placed, int ticks) {
-        return later(ticks, () -> { for (Block b : placed) restore(b); });
+    private static BukkitTask removeLater(Set<Block> placed, int ticks) {
+        return later(ticks, () -> { for (Block b : placed) release(b); });
     }
-    private static void restore(Block b) { var old = WALLS.remove(b); if (old != null) b.setBlockData(old, false); }
+    private static void release(Block b) { var w = WALLS.get(b); if (w != null && --w.owners <= 0) restore(b); }
+    private static void restore(Block b) { var old = WALLS.remove(b); if (old != null) b.setBlockData(old.before, false); }
     /** Les murs posés par un sort ne se cassent pas à la main. */
     public static boolean isSpellWall(Block b) { return WALLS.containsKey(b); }
 

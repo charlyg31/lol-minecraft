@@ -10,7 +10,7 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.*;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
-import org.bukkit.scheduler.BukkitRunnable;
+import fr.lolmc.champion.kit.EffectTask;
 import org.bukkit.util.Vector;
 
 import java.util.HashMap;
@@ -227,7 +227,7 @@ public class AutoAttackManager {
 
     public void startVisuals() {
         if (visualsTask != null && !visualsTask.isCancelled()) return;
-        visualsTask = new BukkitRunnable() {
+        visualsTask = new EffectTask() {
             int phase = 0;
             @Override public void run() {
                 phase++;
@@ -363,7 +363,7 @@ public class AutoAttackManager {
 
     private void startAutoFire() {
         if (autoFireTask != null && !autoFireTask.isCancelled()) return;
-        autoFireTask = new BukkitRunnable() {
+        autoFireTask = new EffectTask() {
             @Override public void run() {
                 tickStructureLocks();
                 if (lockedTargets.isEmpty()) return;
@@ -448,14 +448,14 @@ public class AutoAttackManager {
             if (champ.getAbility(0) instanceof fr.lolmc.ability.base.BasicAttackAbility baa)
                 baa.applyOnHit(attacker, champ.getStats(), target, dmg);
             // La cible réagit à l'attaque subie (Caprice d'Amumu, Bouclier en Fusion d'Annie)
-            cm.getChampion(target).onBasicAttacked(target, attacker);
+            fr.lolmc.champion.kit.SkinFx.as(target, () -> cm.getChampion(target).onBasicAttacked(target, attacker));
             fr.lolmc.champion.impl.mid.Annie.onShieldedAttacked(target, attacker);
             var pm = LolPlugin.getInstance().getPassiveManager();
             if (pm != null) pm.onAutoAttack(attacker, target);
             fr.lolmc.item.ItemEffects.onAttackHit(attacker, target, dmg, crit); // effets à l'impact des objets
             JungleBuffs.onBasicAttack(attacker, target); // Crête de braises
         };
-        fireBasicAttack(attacker, champ, target, type, crit, hit);
+        fr.lolmc.champion.kit.SkinFx.as(attacker, () -> fireBasicAttack(attacker, champ, target, type, crit, hit));
         return true;
     }
 
@@ -525,7 +525,7 @@ public class AutoAttackManager {
             MonsterAbilities.onChampionBasicAttack(attacker, target); // œil du Héraut
             JungleBuffs.onBasicAttack(attacker, target); // Crête de braises
         };
-        fireBasicAttack(attacker, champ, target, type, crit, hit);
+        fr.lolmc.champion.kit.SkinFx.as(attacker, () -> fireBasicAttack(attacker, champ, target, type, crit, hit));
         return true;
     }
 
@@ -607,7 +607,7 @@ public class AutoAttackManager {
     /**
      * MAGE : orbe magique animée qui voyage de l'attaquant vers la cible.
      * Traînée WITCH_MAGIC_PARTICLE + explosion ENCHANT à l'impact.
-     * L'orbe est simulée en ticks (BukkitRunnable) pour un effet fluide.
+     * L'orbe est simulée en ticks (EffectTask) pour un effet fluide.
      */
     // Surcharges Location (pour tir dans le vide ou vers une structure)
     private void playMageAnimation(Player attacker, Location end) {
@@ -629,7 +629,7 @@ public class AutoAttackManager {
         // Orbe magique : petite sphère (bloc violet) qui voyage réellement
         // vers la cible via ItemDisplay, au lieu d'une traînée de particules.
         var orb = world.spawn(start, org.bukkit.entity.ItemDisplay.class, disp -> {
-            disp.setItemStack(new org.bukkit.inventory.ItemStack(Material.PURPLE_STAINED_GLASS));
+            disp.setItemStack(new org.bukkit.inventory.ItemStack(fr.lolmc.champion.kit.SkinFx.item(Material.PURPLE_STAINED_GLASS)));
             disp.setBrightness(new org.bukkit.entity.Display.Brightness(15, 15));
             disp.setPersistent(false);
             disp.setInterpolationDuration(2);
@@ -642,7 +642,7 @@ public class AutoAttackManager {
                     new org.joml.Quaternionf()));
         });
 
-        new BukkitRunnable() {
+        new EffectTask() {
             int step_ = 0;
             final Location current = start.clone();
             @Override public void run() {
@@ -689,7 +689,7 @@ public class AutoAttackManager {
 
         // Tête du projectile : petit bloc clair qui voyage réellement
         var head = world.spawn(start, org.bukkit.entity.ItemDisplay.class, disp -> {
-            disp.setItemStack(new org.bukkit.inventory.ItemStack(Material.WHITE_STAINED_GLASS));
+            disp.setItemStack(new org.bukkit.inventory.ItemStack(fr.lolmc.champion.kit.SkinFx.item(Material.WHITE_STAINED_GLASS)));
             disp.setBrightness(new org.bukkit.entity.Display.Brightness(15, 15));
             disp.setPersistent(false);
             disp.setInterpolationDuration(1);
@@ -702,7 +702,7 @@ public class AutoAttackManager {
                     new org.joml.Quaternionf()));
         });
 
-        new BukkitRunnable() {
+        new EffectTask() {
             int step_ = 0;
             final Location current = start.clone();
             @Override public void run() {
@@ -790,7 +790,7 @@ public class AutoAttackManager {
      */
     private void spawnBrief(World world, Location loc, Material block, float size, long lifetimeTicks) {
         var d = world.spawn(loc, org.bukkit.entity.BlockDisplay.class, disp -> {
-            disp.setBlock(block.createBlockData());
+            disp.setBlock(fr.lolmc.champion.kit.SkinFx.block(block).createBlockData());
             disp.setBrightness(new org.bukkit.entity.Display.Brightness(15, 15));
             disp.setPersistent(false);
             disp.setInterpolationDuration(2);
@@ -801,7 +801,7 @@ public class AutoAttackManager {
                     new org.joml.Vector3f(size, size, size),
                     new org.joml.Quaternionf()));
         });
-        new BukkitRunnable() {
+        new EffectTask() {
             @Override public void run() {
                 if (!d.isDead()) d.remove();
             }

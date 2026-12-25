@@ -14,7 +14,7 @@ import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.scheduler.BukkitRunnable;
+
 
 import java.util.ArrayList;
 import java.util.List;
@@ -105,7 +105,7 @@ public final class Summon {
         VirtualHP.init(mob, hp);
         MobCombat.setStats(mob, damage, attacksPerSec, armor, mr, 0, 0);
         ACTIVE.put(mob.getUniqueId(), this);
-        new BukkitRunnable() { @Override public void run() {
+        new EffectTask() { @Override public void run() {
             if (ended) { cancel(); return; }
             if (!mob.isValid() || mob.isDead() || !owner.isOnline() || !Kit.hasChampion(owner)
                     || !owner.getWorld().equals(mob.getWorld()) || age >= life) { end(); cancel(); return; }

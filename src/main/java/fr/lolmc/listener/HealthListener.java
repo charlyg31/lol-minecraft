@@ -189,6 +189,8 @@ public class HealthListener implements Listener {
                     tm.removePlayer(id);
                     var world = plugin.getServer().getWorlds().getFirst();
                     p.teleport(world.getSpawnLocation());
+                    if (plugin.getBridgeManager() != null && !plugin.getChampSelectManager().isFrozen(id))
+                        plugin.getBridgeManager().notifyNoGame(p);
                     if (gm.isRunning()) {
                         p.sendMessage(net.kyori.adventure.text.Component.text(
                                 "Une partie est en cours mais tu n'en fais pas partie.", net.kyori.adventure.text.format.NamedTextColor.YELLOW));

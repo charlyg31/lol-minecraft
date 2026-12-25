@@ -194,7 +194,7 @@ public final class Malphite extends BaseChampion implements fr.lolmc.champion.ba
                 if(__t instanceof Player __p && cmE.hasChampion(__p)){
                     var st=cmE.getChampion(__p).getStats();
                     st.multiplyAS(asMult);
-                    new org.bukkit.scheduler.BukkitRunnable(){@Override public void run(){ st.multiplyAS(1.0/asMult); }}
+                    new fr.lolmc.champion.kit.EffectTask(){@Override public void run(){ st.multiplyAS(1.0/asMult); }}
                             .runTaskLater(LolPlugin.getInstance(), 60L);
                 }
             }
@@ -234,7 +234,7 @@ public final class Malphite extends BaseChampion implements fr.lolmc.champion.ba
             final Fx.Model ram=Fx.model(from, yaw, 1, flight+6, RAM);
             Fx.trail(c, Material.COBBLESTONE, flight);
             Kit.sound(c, Sound.ENTITY_RAVAGER_ROAR, 1f, 0.6f);
-            new org.bukkit.scheduler.BukkitRunnable(){ double done=0;
+            new fr.lolmc.champion.kit.EffectTask(){ double done=0;
                 @Override public void run(){
                     if(!c.isOnline() || c.getGameMode()==org.bukkit.GameMode.SPECTATOR){ cancel(); ram.remove(); return; }
                     done=Math.min(total, done+perTick);

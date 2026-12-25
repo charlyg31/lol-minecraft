@@ -1,7 +1,7 @@
 package fr.lolmc.champion.impl.mid;
 
 import fr.lolmc.LolPlugin;
-import org.bukkit.scheduler.BukkitRunnable;
+import fr.lolmc.champion.kit.EffectTask;
 import org.bukkit.entity.BlockDisplay;
 import org.bukkit.entity.Display;
 import java.util.ArrayList;
@@ -90,7 +90,7 @@ public final class Akali extends BaseChampion {
             for (Player p : friends) p.showEntity(LolPlugin.getInstance(), d);
             dots.add(d);
         }
-        new BukkitRunnable() { @Override public void run() {
+        new EffectTask() { @Override public void run() {
             if (ring == at && self.isOnline() && Kit.hasChampion(self) && System.currentTimeMillis() <= ringUntil) return;
             for (BlockDisplay d : dots) d.remove();
             cancel();

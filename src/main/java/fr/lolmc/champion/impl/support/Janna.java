@@ -18,7 +18,7 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.*;
 import org.bukkit.entity.Player;
-import org.bukkit.scheduler.BukkitRunnable;
+import fr.lolmc.champion.kit.EffectTask;
 import org.bukkit.util.Vector;
 
 public final class Janna extends BaseChampion {
@@ -67,7 +67,7 @@ public final class Janna extends BaseChampion {
 
     /** Modèle à tête chercheuse, à {@code speed} blocs/s ; s'arrête si la cible ou le lanceur disparaît. */
     private static void chase(Player c, LivingEntity t, Fx.Model m, Location from, double scale, double speed, Runnable onArrive) {
-        new BukkitRunnable() { Location pos = from.clone(); int n = 0; @Override public void run() {
+        new EffectTask() { Location pos = from.clone(); int n = 0; @Override public void run() {
             if (!Kit.alive(t) || !c.isOnline() || !pos.getWorld().equals(t.getWorld()) || n++ > 100) { m.remove(); cancel(); return; }
             Vector to = t.getLocation().add(0, 1, 0).toVector().subtract(pos.toVector());
             double d = to.length(), st = Math.min(d, speed / 20);
@@ -245,7 +245,7 @@ public final class Janna extends BaseChampion {
                 // Wiki : bouclier 4 s, +10-30 (+10 % AP) AD tant qu'il tient
                 double bonusAD=new double[]{10,15,20,25,30}[getLevel()-1]+s.getFinalAP()*0.10;
                 destStats.addBonusAD(bonusAD);
-                new org.bukkit.scheduler.BukkitRunnable(){@Override public void run(){ destStats.addShield(-shield); destStats.addBonusAD(-bonusAD); }}
+                new fr.lolmc.champion.kit.EffectTask(){@Override public void run(){ destStats.addShield(-shield); destStats.addBonusAD(-bonusAD); }}
                         .runTaskLater(LolPlugin.getInstance(), 80L);
             }
             Fx.shield(dest, Material.LIGHT_BLUE_STAINED_GLASS, 80);

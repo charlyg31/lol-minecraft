@@ -1,7 +1,7 @@
 package fr.lolmc.champion.impl.mid;
 
 import fr.lolmc.champion.kit.Stealth;
-import org.bukkit.scheduler.BukkitRunnable;
+import fr.lolmc.champion.kit.EffectTask;
 import org.bukkit.entity.Display;
 import fr.lolmc.util.TargetingUtil;
 import fr.lolmc.LolPlugin;
@@ -52,7 +52,7 @@ public final class Syndra extends BaseChampion {
 
     /** Modèle à tête chercheuse, à {@code speed} blocs/s ; s'arrête si la cible ou le lanceur disparaît. */
     private static void chase(Player c, LivingEntity t, Fx.Model m, Location from, double scale, double speed, Runnable onArrive) {
-        new BukkitRunnable() { Location pos = from.clone(); int n = 0; @Override public void run() {
+        new EffectTask() { Location pos = from.clone(); int n = 0; @Override public void run() {
             if (!Kit.alive(t) || !c.isOnline() || !pos.getWorld().equals(t.getWorld()) || n++ > 100) { m.remove(); cancel(); return; }
             Vector to = t.getLocation().add(0, 1, 0).toVector().subtract(pos.toVector());
             double d = to.length(), st = Math.min(d, speed / 20);

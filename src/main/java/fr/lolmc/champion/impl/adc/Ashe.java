@@ -23,7 +23,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
-import org.bukkit.scheduler.BukkitRunnable;
+import fr.lolmc.champion.kit.EffectTask;
 import org.bukkit.util.Vector;
 
 import java.util.ArrayList;
@@ -211,7 +211,7 @@ public final class Ashe extends BaseChampion {
             Location facing = start.clone().setDirection(dir);
             Fx.Model hawk = Fx.model(start, facing.getYaw(), 1, steps + 4, HAWK);
             hawk.pose(facing.getYaw(), facing.getPitch(), 1, 1);
-            new BukkitRunnable() {
+            new EffectTask() {
                 int step = 0;
                 final Location pos = start.clone();
                 @Override public void run() {

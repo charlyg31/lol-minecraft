@@ -13,7 +13,7 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.*;
 import org.bukkit.entity.Player;
-import org.bukkit.scheduler.BukkitRunnable;
+import fr.lolmc.champion.kit.EffectTask;
 import org.bukkit.util.Vector;
 import java.util.*;
 
@@ -139,7 +139,7 @@ public final class Veigar extends BaseChampion implements fr.lolmc.champion.base
             int stacks=apStacks.getOrDefault(c.getUniqueId(),0);
             double keep=Math.pow(0.9, stacks/50);
             final BaseAbility w=this;
-            if(keep<1) new BukkitRunnable(){@Override public void run(){
+            if(keep<1) new EffectTask(){@Override public void run(){
                 w.reduceCooldown(c, w.getRemainingCooldown(c)*(1-keep));
             }}.runTaskLater(LolPlugin.getInstance(),1L);
             Location loc=TargetingUtil.getAimedGroundLocation(c, 9.5);
@@ -154,7 +154,7 @@ public final class Veigar extends BaseChampion implements fr.lolmc.champion.base
                 rock.pose(12*i, 0, 0.5+0.6*k, 1);
             });
             loc.getWorld().playSound(loc, Sound.ENTITY_ENDER_DRAGON_GROWL, 0.6f, 1.5f);
-            new BukkitRunnable(){
+            new EffectTask(){
                 @Override public void run(){
                     rock.remove();
                     if(!c.isOnline() || !Kit.hasChampion(c)) return;
@@ -191,7 +191,7 @@ public final class Veigar extends BaseChampion implements fr.lolmc.champion.base
             final int r=4;
             // Délai 0.5s (10 ticks) avant apparition de la cage — LoL
             Kit.ring(fcenter, r, Material.PURPLE_STAINED_GLASS, 10);
-            new BukkitRunnable(){@Override public void run(){
+            new EffectTask(){@Override public void run(){
                 // Barreaux affichés (entités) : avant, de vrais blocs de fer étaient posés dans la
                 // map, bloquaient le passage dans les deux sens et restaient si le serveur s'arrêtait
                 if(!c.isOnline() || !Kit.hasChampion(c)) return;
@@ -205,7 +205,7 @@ public final class Veigar extends BaseChampion implements fr.lolmc.champion.base
                 // Surveiller les ennemis qui touchent le périmètre pendant 3s (60 ticks)
                 var cc=LolPlugin.getInstance().getCCManager();
                 final java.util.Set<UUID> stunned=new java.util.HashSet<>();
-                new BukkitRunnable(){
+                new EffectTask(){
                     int t=0;
                     @Override public void run(){
                         if(t>=60){cancel();return;}

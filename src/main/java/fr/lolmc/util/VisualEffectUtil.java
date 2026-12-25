@@ -9,7 +9,7 @@ import org.bukkit.entity.Display;
 import org.bukkit.entity.ItemDisplay;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.scheduler.BukkitRunnable;
+import fr.lolmc.champion.kit.EffectTask;
 import org.bukkit.util.Transformation;
 import org.bukkit.util.Vector;
 import org.joml.Quaternionf;
@@ -83,7 +83,7 @@ public final class VisualEffectUtil {
         // tournant, puis se rétracte avant de disparaître
         Quaternionf spin = randomRotation();
         var d = world.spawn(loc, BlockDisplay.class, disp -> {
-            disp.setBlock(block.createBlockData());
+            disp.setBlock(fr.lolmc.champion.kit.SkinFx.block(block).createBlockData());
             disp.setBrightness(new Display.Brightness(15, 15));
             disp.setPersistent(false);
             disp.setTransformation(cube(size * 0.15f, new Vector3f(), new Quaternionf()));
@@ -109,7 +109,7 @@ public final class VisualEffectUtil {
                     (float) ((Math.random() - 0.5) * 2 * spread));
             Quaternionf spin = randomRotation();
             var d = world.spawn(center, BlockDisplay.class, disp -> {
-                disp.setBlock(block.createBlockData());
+                disp.setBlock(fr.lolmc.champion.kit.SkinFx.block(block).createBlockData());
                 disp.setBrightness(new Display.Brightness(15, 15));
                 disp.setPersistent(false);
                 disp.setTransformation(cube(size * 0.3f, new Vector3f(), new Quaternionf()));
@@ -139,7 +139,7 @@ public final class VisualEffectUtil {
             Vector3f startOff = new Vector3f((float) (x - center.getX()) * 0.2f, 0f, (float) (z - center.getZ()) * 0.2f);
             Vector3f endOff = new Vector3f((float) (x - center.getX()), 0f, (float) (z - center.getZ()));
             var d = world.spawn(center, BlockDisplay.class, disp -> {
-                disp.setBlock(block.createBlockData());
+                disp.setBlock(fr.lolmc.champion.kit.SkinFx.block(block).createBlockData());
                 disp.setBrightness(new Display.Brightness(15, 15));
                 disp.setPersistent(false);
                 disp.setTransformation(segment(startOff, rot, segLen * 0.3f, thickness));
@@ -154,7 +154,7 @@ public final class VisualEffectUtil {
      * Crée un projectile mobile (ItemDisplay) qui voyage de [start] à [end]
      * en ligne droite, à raison de [blocksPerTick] par tick, puis appelle
      * [onImpact] à l'arrivée. Remplace une traînée de particules animée
-     * par BukkitRunnable.
+     * par EffectTask.
      */
     public static void travelingProjectile(World world, Location start, Location end,
                                             Material block, float size, double blocksPerTick,
@@ -173,7 +173,7 @@ public final class VisualEffectUtil {
             disp.setTransformation(centeredCube(size));
         });
 
-        new BukkitRunnable() {
+        new EffectTask() {
             int step_ = 0;
             final Location current = start.clone();
             @Override public void run() {
@@ -197,7 +197,7 @@ public final class VisualEffectUtil {
      */
     public static BlockDisplay privateMarker(Player viewer, Location loc, Material block, float size) {
         var d = loc.getWorld().spawn(loc, BlockDisplay.class, disp -> {
-            disp.setBlock(block.createBlockData());
+            disp.setBlock(fr.lolmc.champion.kit.SkinFx.block(block).createBlockData());
             disp.setBrightness(new Display.Brightness(15, 15));
             disp.setPersistent(false);
             disp.setInterpolationDuration(2);
@@ -223,7 +223,7 @@ public final class VisualEffectUtil {
         Quaternionf rot = new Quaternionf().rotateY(yaw);
         Vector3f translation = new Vector3f(-thickness / 2f, -thickness / 2f, 0f);
         var d = origin.getWorld().spawn(origin, BlockDisplay.class, disp -> {
-            disp.setBlock(block.createBlockData());
+            disp.setBlock(fr.lolmc.champion.kit.SkinFx.block(block).createBlockData());
             disp.setBrightness(new Display.Brightness(15, 15));
             disp.setPersistent(false);
             disp.setTransformation(new Transformation(translation, rot,
@@ -276,7 +276,7 @@ public final class VisualEffectUtil {
         fr.lolmc.champion.kit.Fx.counted();
         Location at = start.clone().setDirection(dir);
         return start.getWorld().spawn(at, ItemDisplay.class, disp -> {
-            disp.setItemStack(item);
+            disp.setItemStack(themed(item));
             disp.setBrightness(new Display.Brightness(15, 15));
             disp.setPersistent(false);
             disp.setTeleportDuration(1);
@@ -296,7 +296,7 @@ public final class VisualEffectUtil {
                 disp.setPersistent(false);
                 disp.setTransformation(itemTf(s, new Quaternionf().rotateZ(age * 0.6f)));
             });
-            new BukkitRunnable() { int n = 0; @Override public void run() {
+            new EffectTask() { int n = 0; @Override public void run() {
                 if (n++ > 0 || !ghost.isValid()) { ghost.remove(); cancel(); return; }
                 ghost.setInterpolationDelay(0);
                 ghost.setInterpolationDuration(6);
@@ -316,9 +316,15 @@ public final class VisualEffectUtil {
         proj.setInterpolationDelay(0);
         proj.setInterpolationDuration(3);
         proj.setTransformation(itemTf(0f, new Quaternionf().rotateZ(3f)));
-        new BukkitRunnable() { @Override public void run() { if (!proj.isDead()) proj.remove(); } }
+        new EffectTask() { @Override public void run() { if (!proj.isDead()) proj.remove(); } }
                 .runTaskLater(LolPlugin.getInstance(), 3L);
         if (burst != null) impactBurst(pos.getWorld(), pos, burst, 0.18f, 0.4, 5, 7L);
+    }
+
+    /** Projectile habillé par le skin du lanceur ; les objets personnalisés restent intacts. */
+    private static ItemStack themed(ItemStack item) {
+        var m = fr.lolmc.champion.kit.SkinFx.item(item.getType());
+        return m == item.getType() ? item : new ItemStack(m);
     }
 
     // ── Helpers internes ────────────────────────────────────────────────────
@@ -331,15 +337,15 @@ public final class VisualEffectUtil {
         long life = Math.max(3, lifetimeTicks);
         int grow = (int) Math.max(1, Math.min(4, life / 3));
         int fade = (int) Math.max(1, Math.min(4, life / 3));
-        new BukkitRunnable() { @Override public void run() {
+        new EffectTask() { @Override public void run() {
             if (d.isDead()) return;
             d.setInterpolationDelay(0); d.setInterpolationDuration(grow); d.setTransformation(full);
         }}.runTaskLater(LolPlugin.getInstance(), 1L);
-        new BukkitRunnable() { @Override public void run() {
+        new EffectTask() { @Override public void run() {
             if (d.isDead()) return;
             d.setInterpolationDelay(0); d.setInterpolationDuration(fade); d.setTransformation(gone);
         }}.runTaskLater(LolPlugin.getInstance(), Math.max(2, life - fade));
-        new BukkitRunnable() { @Override public void run() { if (!d.isDead()) d.remove(); } }
+        new EffectTask() { @Override public void run() { if (!d.isDead()) d.remove(); } }
                 .runTaskLater(LolPlugin.getInstance(), life + 1);
     }
 
@@ -377,7 +383,7 @@ public final class VisualEffectUtil {
     }
 
     private static void despawnAfter(BlockDisplay d, long lifetimeTicks) {
-        new BukkitRunnable() {
+        new EffectTask() {
             @Override public void run() {
                 if (!d.isDead()) d.remove();
             }

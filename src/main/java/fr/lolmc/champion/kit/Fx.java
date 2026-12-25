@@ -9,7 +9,7 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.ItemDisplay;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.scheduler.BukkitRunnable;
+
 import org.bukkit.util.Transformation;
 import org.bukkit.util.Vector;
 import org.joml.Quaternionf;
@@ -52,7 +52,7 @@ public final class Fx {
     private static BlockDisplay block(Location at, Material m, Transformation start) {
         shown++;
         return at.getWorld().spawn(flat(at), BlockDisplay.class, d -> {
-            d.setBlock((m.isBlock() ? m : Material.WHITE_STAINED_GLASS).createBlockData());
+            d.setBlock(SkinFx.block(m.isBlock() ? m : Material.WHITE_STAINED_GLASS).createBlockData());
             d.setBrightness(new Display.Brightness(15, 15));
             d.setPersistent(false);
             d.setTransformation(start);
@@ -125,7 +125,7 @@ public final class Fx {
     public static void link(Entity a, Entity b, Material m, double width, int ticks) {
         BlockDisplay d = block(a.getLocation().add(0, 1, 0), m, box(new Vector3f(), new Quaternionf(), 0f, 0f, 0f));
         d.setTeleportDuration(1);
-        new BukkitRunnable() { int n = 0; @Override public void run() {
+        new EffectTask() { int n = 0; @Override public void run() {
             if (!d.isValid() || !a.isValid() || !b.isValid() || a.getWorld() != b.getWorld() || n++ >= ticks) { d.remove(); cancel(); return; }
             Location p = a.getLocation().add(0, 1, 0); Vector v = b.getLocation().add(0, 1, 0).toVector().subtract(p.toVector());
             float l = (float) v.length(); Quaternionf rot = along(v);
@@ -211,7 +211,7 @@ public final class Fx {
             double a = 2 * Math.PI * i / n + rnd(-0.2, 0.2); float r = (float) radius * rnd(0.55, 1), s = rnd(0.16, 0.38), up = rnd(0.8, 1.8);
             Vector3f mid = new Vector3f((float) Math.cos(a) * r * 0.6f, up, (float) Math.sin(a) * r * 0.6f), end = new Vector3f((float) Math.cos(a) * r, 0.1f, (float) Math.sin(a) * r);
             Quaternionf q = new Quaternionf().rotateXYZ(rnd(0, 3), rnd(0, 3), rnd(0, 3));
-            life(at, m, box(new Vector3f(0, 0.3f, 0), new Quaternionf(), s * 0.4f, s * 0.4f, s * 0.4f), box(mid, q, s, s, s), box(end, new Quaternionf(q).rotateX(2), 0.03f, 0.03f, 0.03f), 0, 4, 0, 6);
+            life(at, SkinFx.debris(m, i), box(new Vector3f(0, 0.3f, 0), new Quaternionf(), s * 0.4f, s * 0.4f, s * 0.4f), box(mid, q, s, s, s), box(end, new Quaternionf(q).rotateX(2), 0.03f, 0.03f, 0.03f), 0, 4, 0, 6);
         }
     }
     /** Piques qui jaillissent du sol. */
@@ -289,7 +289,7 @@ public final class Fx {
     public static List<Display> itemOn(Entity e, Material m, double height, double size, int ticks) {
         shown++;
         ItemDisplay d = e.getWorld().spawn(flat(e.getLocation()), ItemDisplay.class, x -> {
-            x.setItemStack(new ItemStack(m.isItem() ? m : Material.WHITE_STAINED_GLASS)); x.setPersistent(false);
+            x.setItemStack(new ItemStack(SkinFx.item(m.isItem() ? m : Material.WHITE_STAINED_GLASS))); x.setPersistent(false);
             x.setBrightness(new Display.Brightness(15, 15)); x.setBillboard(Display.Billboard.VERTICAL);
             x.setTransformation(new Transformation(new Vector3f(0, (float) height, 0), new Quaternionf(), new Vector3f((float) size), new Quaternionf()));
         });
@@ -305,11 +305,11 @@ public final class Fx {
             shown++;
             double a0 = 2 * Math.PI * i / n;
             ItemDisplay d = e.getWorld().spawn(flat(e.getLocation().add(0, 1, 0)), ItemDisplay.class, x -> {
-                x.setItemStack(new ItemStack(m.isItem() ? m : Material.WHITE_STAINED_GLASS)); x.setPersistent(false);
+                x.setItemStack(new ItemStack(SkinFx.item(m.isItem() ? m : Material.WHITE_STAINED_GLASS))); x.setPersistent(false);
                 x.setBrightness(new Display.Brightness(15, 15)); x.setTeleportDuration(2);
                 x.setTransformation(new Transformation(new Vector3f(), new Quaternionf(), new Vector3f(0.55f), new Quaternionf()));
             });
-            new BukkitRunnable() { int t = 0; @Override public void run() {
+            new EffectTask() { int t = 0; @Override public void run() {
                 if (!d.isValid() || lost(e, d) || t >= ticks) { d.remove(); cancel(); return; }
                 double a = a0 + t * 0.16;
                 Location p = flat(e.getLocation().add(Math.cos(a) * radius, 1 + 0.15 * Math.sin(t * 0.2 + a0), Math.sin(a) * radius));
@@ -321,20 +321,20 @@ public final class Fx {
     public static void icon(Entity e, Material m, int ticks) {
         shown++;
         ItemDisplay d = e.getWorld().spawn(flat(e.getLocation().add(0, 2.75, 0)), ItemDisplay.class, x -> {
-            x.setItemStack(new ItemStack(m.isItem() ? m : Material.WHITE_STAINED_GLASS)); x.setPersistent(false);
+            x.setItemStack(new ItemStack(SkinFx.item(m.isItem() ? m : Material.WHITE_STAINED_GLASS))); x.setPersistent(false);
             x.setBrightness(new Display.Brightness(15, 15)); x.setTeleportDuration(1); x.setBillboard(Display.Billboard.CENTER);
             x.setTransformation(new Transformation(new Vector3f(), new Quaternionf(), new Vector3f(0.1f), new Quaternionf()));
         });
         tween(d, 1, 3, new Transformation(new Vector3f(), new Quaternionf(), new Vector3f(0.75f), new Quaternionf()));
         tween(d, Math.max(5, ticks - 3), 3, new Transformation(new Vector3f(), new Quaternionf(), new Vector3f(0f), new Quaternionf()));
-        new BukkitRunnable() { int t = 0; @Override public void run() {
+        new EffectTask() { int t = 0; @Override public void run() {
             if (!d.isValid() || lost(e, d) || t++ >= ticks) { d.remove(); cancel(); return; }
             d.teleport(flat(e.getLocation().add(0, 2.75, 0)));
         }}.runTaskTimer(LolPlugin.getInstance(), 1L, 1L);
     }
     /** Traînée laissée par une unité en mouvement (ruée, course). */
     public static void trail(Entity e, Material m, int ticks) {
-        new BukkitRunnable() { int t = 0; Location last = null; @Override public void run() {
+        new EffectTask() { int t = 0; Location last = null; @Override public void run() {
             if (lost(e, e) || t++ >= ticks) { cancel(); return; }
             Location at = e.getLocation();
             if (last != null && last.getWorld() == at.getWorld() && last.distanceSquared(at) < 0.09) return;
@@ -351,11 +351,22 @@ public final class Fx {
         return !e.isValid() || e.getWorld() != d.getWorld() || e instanceof LivingEntity le && !Kit.alive(le)
                 || e instanceof org.bukkit.entity.Player p && Stealth.is(p);
     }
+    /** Un effet porté se cache avec son porteur (buisson, brouillard) : seul celui qui voit l'un voit l'autre. */
+    private static void sameSight(List<? extends Entity> l, Entity e) {
+        for (var v : e.getWorld().getPlayers()) {
+            boolean sees = v.equals(e) || v.canSee(e);
+            for (Entity d : l) {
+                if (!d.isValid() || v.canSee(d) == sees) continue;
+                if (sees) v.showEntity(LolPlugin.getInstance(), d); else v.hideEntity(LolPlugin.getInstance(), d);
+            }
+        }
+    }
     private static void follow(Display d, Entity e, int ticks) {
         d.setTeleportDuration(1);
-        new BukkitRunnable() { int t = 0; @Override public void run() {
+        new EffectTask() { int t = 0; @Override public void run() {
             if (!d.isValid() || lost(e, d) || t++ >= ticks) { d.remove(); cancel(); return; }
             d.teleport(flat(e.getLocation()));
+            if (t % 5 == 1) sameSight(List.of(d), e);
         }}.runTaskTimer(LolPlugin.getInstance(), 0L, 1L);
     }
 
@@ -396,12 +407,15 @@ public final class Fx {
         }
         /** Suit une unité pendant {@code ticks}, tourné comme elle. */
         public void ride(Entity e, double scale, int ticks) {
-            new BukkitRunnable() { int t = 0; @Override public void run() {
+            new EffectTask() { int t = 0; @Override public void run() {
                 if (!alive() || lost(e, parts.getFirst()) || t++ >= ticks) { remove(); cancel(); return; }
                 move(e.getLocation());
+                if (t % 5 == 1) sameSight(parts, e);
                 if (t % 2 == 0) pose(e.getLocation().getYaw(), 0, scale, 2);
             }}.runTaskTimer(LolPlugin.getInstance(), 0L, 1L);
         }
+        /** Montre le modèle aux seuls joueurs qui voient {@code e}. */
+        public void sightOf(Entity e) { sameSight(parts, e); }
         public boolean alive() { return !parts.isEmpty() && parts.getFirst().isValid(); }
         public void remove() { for (var d : parts) if (d.isValid()) d.remove(); }
     }
@@ -420,7 +434,7 @@ public final class Fx {
                 new Part(k, 0.46, 0.3, 0.9, 0.05, 0.16, 0.16), new Part(k, -0.46, 0.3, 0.9, 0.05, 0.16, 0.16),
                 new Part(w, 0.25, 0.12, 1.6, 0.1, 0.2, 0.1), new Part(w, -0.25, 0.12, 1.6, 0.1, 0.2, 0.1), new Part(w, 0, 0.12, 1.75, 0.1, 0.2, 0.1)));
         m.pose(0, -90, size, 1);
-        new BukkitRunnable() { int t = 0; @Override public void run() {
+        new EffectTask() { int t = 0; @Override public void run() {
             t++;
             double h = t <= 7 ? -3 + 4.2 * t / 7.0 : t <= 13 ? 1.2 : 1.2 - 4.5 * (t - 13) / 9.0;
             m.move(at.clone().add(0, h * size, 0));

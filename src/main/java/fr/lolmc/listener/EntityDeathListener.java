@@ -99,7 +99,7 @@ public class EntityDeathListener implements Listener {
                     || type == JungleManager.MonsterType.HERALD || type == JungleManager.MonsterType.BARON);
             LolPlugin.getInstance().getRuneManager().onUnitDeath(dead, killer, true, epic);
             if (killer != null) fr.lolmc.champion.impl.top.Garen.onKill(killer); // Courage
-            if (killer != null && championManager.hasChampion(killer)) championManager.getChampion(killer).onUnitKill(killer, dead);
+            if (killer != null && championManager.hasChampion(killer)) fr.lolmc.champion.kit.SkinFx.as(killer, () -> championManager.getChampion(killer).onUnitKill(killer, dead));
             fr.lolmc.instance.InstanceHelper.jungleManager(dead).onMonsterDeath(dead.getUniqueId(), killer);
             return;
         }
@@ -112,7 +112,7 @@ public class EntityDeathListener implements Listener {
             // Runes : Légende, Absorption vitale, Surcroissance
             LolPlugin.getInstance().getRuneManager().onUnitDeath(dead, killer, false, false);
             if (killer != null) fr.lolmc.champion.impl.top.Garen.onKill(killer); // Courage
-            if (killer != null && championManager.hasChampion(killer)) championManager.getChampion(killer).onUnitKill(killer, dead);
+            if (killer != null && championManager.hasChampion(killer)) fr.lolmc.champion.kit.SkinFx.as(killer, () -> championManager.getChampion(killer).onUnitKill(killer, dead));
             // XP de proximité des autres champions : gérée par onMinionDeath
             if (killer != null && championManager.hasChampion(killer)) {
                 // Or/XP (et CS) selon le type de sbire
@@ -201,7 +201,7 @@ public class EntityDeathListener implements Listener {
             plugin.getMatchScoreboard().addAssist(assistant);
             plugin.getRuneManager().onTakedown(assistant, victim);
             fr.lolmc.champion.impl.adc.Sivir.onTakedown(assistant); // En chasse
-            championManager.getChampion(assistant).onTakedown(assistant, victim, false);
+            fr.lolmc.champion.kit.SkinFx.as(assistant, () -> championManager.getChampion(assistant).onTakedown(assistant, victim, false));
             if ("masteryi".equals(championManager.getChampion(assistant).getId()))
                 fr.lolmc.champion.impl.jungle.MasterYi.onKillDuringHighlander(assistant); // assistance aussi
         }
@@ -214,10 +214,11 @@ public class EntityDeathListener implements Listener {
         // Consommables : annule les potions de soin en cours à la mort
         var cm = plugin.getConsumableManager();
         if (cm != null) cm.onPlayerDeath(victim);
-        championManager.getChampion(victim).onDeath(victim, killer);
+        final Player by = killer;
+        fr.lolmc.champion.kit.SkinFx.as(victim, () -> championManager.getChampion(victim).onDeath(victim, by));
         // Annie meurt → Tibbers s'enrage
         if ("annie".equals(championManager.getChampion(victim).getId()))
-            fr.lolmc.champion.impl.mid.Annie.onAnnieDeath(victim);
+            fr.lolmc.champion.kit.SkinFx.as(victim, () -> fr.lolmc.champion.impl.mid.Annie.onAnnieDeath(victim));
 
         // Frise de la partie
         var victimTeam = plugin.getTeamManager().getTeam(victim);
@@ -242,7 +243,7 @@ public class EntityDeathListener implements Listener {
             fr.lolmc.champion.impl.mid.Veigar.onTakedown(killer.getUniqueId());
         fr.lolmc.champion.impl.top.Garen.onKill(killer); // Courage
         fr.lolmc.champion.impl.adc.Sivir.onTakedown(killer); // En chasse
-        killerChamp.onTakedown(killer, victim, true);
+        fr.lolmc.champion.kit.SkinFx.as(by, () -> killerChamp.onTakedown(by, victim, true));
         // Jinx passif Get Excited
         if ("jinx".equals(killerChamp.getId()))
             fr.lolmc.champion.impl.adc.Jinx.getExcited(killer);

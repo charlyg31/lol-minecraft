@@ -21,7 +21,7 @@ import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.entity.Display;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
-import org.bukkit.scheduler.BukkitRunnable;
+import fr.lolmc.champion.kit.EffectTask;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -59,7 +59,7 @@ public final class Nasus extends BaseChampion implements fr.lolmc.champion.base.
         if (blocks < 0 && cur <= 0) return; // déjà retiré
         ch.setAutoAttackRange(ch.getAutoAttackRange() + blocks);
         rangeApplied.put(p.getUniqueId(), cur + blocks);
-        if (ticks > 0) new org.bukkit.scheduler.BukkitRunnable() { @Override public void run() {
+        if (ticks > 0) new fr.lolmc.champion.kit.EffectTask() { @Override public void run() {
             if (rangeApplied.getOrDefault(p.getUniqueId(), 0.0) >= blocks - 1e-9 && cm.getChampion(p) == ch) {
                 ch.setAutoAttackRange(ch.getAutoAttackRange() - blocks);
                 rangeApplied.merge(p.getUniqueId(), -blocks, Double::sum);
@@ -137,7 +137,7 @@ public final class Nasus extends BaseChampion implements fr.lolmc.champion.base.
             // Approximation : lenteur progressive (amplifier croît) sur 5s
             Fx.ringOn(tgt, 0.9, Material.GRAY_STAINED_GLASS, 100);
             Fx.itemOn(tgt, Material.WITHER_ROSE, 2.6, 0.8, 100);
-            new BukkitRunnable(){
+            new EffectTask(){
                 int sec=0;
                 @Override public void run(){
                     if(sec>=5 || !Kit.alive(tgt)){cancel();return;}
@@ -151,7 +151,7 @@ public final class Nasus extends BaseChampion implements fr.lolmc.champion.base.
                     if(tgt instanceof Player wp && cmW.hasChampion(wp)){
                         var st=cmW.getChampion(wp).getStats(); double asMult=1.0-slow*0.75;
                         st.multiplyAS(asMult);
-                        new BukkitRunnable(){@Override public void run(){ st.multiplyAS(1.0/asMult); }}.runTaskLater(LolPlugin.getInstance(),20L);
+                        new EffectTask(){@Override public void run(){ st.multiplyAS(1.0/asMult); }}.runTaskLater(LolPlugin.getInstance(),20L);
                     }
                     Fx.rise(tgt, sec % 2 == 0 ? Material.GRAY_CONCRETE : Material.PURPLE_STAINED_GLASS, 4 + 2 * sec); // de plus en plus dense
                     sec++;
@@ -246,7 +246,7 @@ public final class Nasus extends BaseChampion implements fr.lolmc.champion.base.
             obelisks(c.getLocation());
             Fx.tornado(c.getLocation(), 2.2, 4, Material.SAND, 30);
             List<Display> aura=Fx.ringOn(c, radius, Material.YELLOW_STAINED_GLASS, 300);
-            new BukkitRunnable(){
+            new EffectTask(){
                 int tick=0;
                 @Override public void run(){
                     tick+=10;

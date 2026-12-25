@@ -56,7 +56,7 @@ public class SkinRegistry {
 
         // ── MID ──────────────────────────────────────────────────
         base("annie",       "Annie",        Material.BLAZE_POWDER);
-        register("panda",        "annie",  "Dompteuse du printemps",            1, Material.BAMBOO,               null);
+        register("panda",        "annie",  "Annie Panda",            1, Material.BAMBOO,               null);
         register("hextech",      "annie",  "Dompteuse de cristal",          2, Material.CYAN_STAINED_GLASS,   "lolmc.skin.annie.hextech");
         register("frostfire",    "annie",  "Dompteuse d'hiver",         3, Material.PACKED_ICE,           "lolmc.skin.annie.frostfire");
 

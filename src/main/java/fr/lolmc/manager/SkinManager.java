@@ -116,6 +116,7 @@ public final class SkinManager {
             ? champId.toLowerCase()
             : champId.toLowerCase() + "_" + skinId.toLowerCase();
 
+        fr.lolmc.champion.kit.SkinFx.wear(player.getUniqueId(), champId.toLowerCase(), skinId);
         Skin skin = skins.getOrDefault(key, skins.get(champId.toLowerCase()));
         if (skin == null) {
             LolPlugin.getInstance().getLogger().fine(
@@ -143,6 +144,7 @@ public final class SkinManager {
 
     /** Restaure le skin d'origine (fin de partie). */
     public void resetSkin(Player player) {
+        fr.lolmc.champion.kit.SkinFx.remove(player.getUniqueId());
         PlayerProfile original = originalProfiles.remove(player.getUniqueId());
         if (original != null) {
             player.setPlayerProfile(original);

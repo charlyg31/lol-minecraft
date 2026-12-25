@@ -54,7 +54,7 @@ public final class Jinx extends BaseChampion implements fr.lolmc.champion.base.S
         if (cm.hasChampion(jinx)) {
             var st = cm.getChampion(jinx).getStats();
             st.addBonusAttackSpeed(0.25);
-            new org.bukkit.scheduler.BukkitRunnable(){@Override public void run(){ st.addBonusAttackSpeed(-0.25); }}
+            new fr.lolmc.champion.kit.EffectTask(){@Override public void run(){ st.addBonusAttackSpeed(-0.25); }}
                     .runTaskLater(LolPlugin.getInstance(), 120L);
         }
         Fx.rise(jinx, Material.PINK_CONCRETE, 12);
@@ -84,7 +84,7 @@ public final class Jinx extends BaseChampion implements fr.lolmc.champion.base.S
         s.addBonusAttackSpeed(bonus - (old != null ? old.applied() : 0));
         long until = now + 2500L;
         powStacks.put(c.getUniqueId(), new Pow(stacks, bonus, until));
-        new org.bukkit.scheduler.BukkitRunnable(){@Override public void run(){
+        new fr.lolmc.champion.kit.EffectTask(){@Override public void run(){
             Pow cur = powStacks.get(c.getUniqueId());
             if (cur != null && cur.until() == until) { s.addBonusAttackSpeed(-cur.applied()); powStacks.remove(c.getUniqueId()); }
         }}.runTaskLater(LolPlugin.getInstance(), 50L);
@@ -228,7 +228,7 @@ public final class Jinx extends BaseChampion implements fr.lolmc.champion.base.S
             var models=new java.util.HashMap<Location, Fx.Model>();
             for(var tr : traps) models.put(tr, Fx.model(hand, yaw, 0.9, 114, CHOMPER));
             var hurt=new java.util.HashSet<java.util.UUID>(); // un ennemi n'est blessé que par une des trois explosions
-            new org.bukkit.scheduler.BukkitRunnable(){
+            new fr.lolmc.champion.kit.EffectTask(){
                 int ticks=0;
                 @Override public void run(){
                     if(traps.isEmpty() || !c.isOnline() || !Kit.hasChampion(c)){ models.values().forEach(Fx.Model::remove); cancel(); return; }

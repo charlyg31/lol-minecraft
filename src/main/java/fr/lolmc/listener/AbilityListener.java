@@ -235,7 +235,7 @@ public class AbilityListener implements Listener {
         var tibbersEnt = fr.lolmc.champion.impl.mid.Annie.getActiveTibbers(caster);
         if (tibbersEnt instanceof org.bukkit.entity.PolarBear tib
                 && "r_annie".equals(HotbarManager.getId(held))) {
-            fr.lolmc.champion.impl.mid.Annie.onTibbersControl(caster, tib);
+            fr.lolmc.champion.kit.SkinFx.as(caster, () -> fr.lolmc.champion.impl.mid.Annie.onTibbersControl(caster, tib));
             return;
         }
 

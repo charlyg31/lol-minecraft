@@ -18,7 +18,7 @@ import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
-import org.bukkit.scheduler.BukkitRunnable;
+import fr.lolmc.champion.kit.EffectTask;
 import org.bukkit.util.Vector;
 
 import java.util.ArrayList;
@@ -297,7 +297,7 @@ public final class Nocturne extends BaseChampion {
 
     /** Vol au-dessus des murs jusqu'à la cible, à {@code speed} blocs/s. */
     private static void fly(Player c, LivingEntity t, double speed, Fx.Model shade, Runnable onArrive) {
-        new BukkitRunnable() { int n = 0; @Override public void run() {
+        new EffectTask() { int n = 0; @Override public void run() {
             if (!Kit.alive(c) || !Kit.hasChampion(c) || !c.getWorld().equals(t.getWorld()) || n++ > 200) { cancel(); shade.remove(); return; }
             c.setFallDistance(0);
             if (Kit.immobilized(c) || !Kit.alive(t)) { cancel(); shade.remove(); land(c, c.getLocation()); return; }

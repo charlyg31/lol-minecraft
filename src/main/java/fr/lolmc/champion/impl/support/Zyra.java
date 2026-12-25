@@ -1,6 +1,6 @@
 package fr.lolmc.champion.impl.support;
 
-import org.bukkit.scheduler.BukkitRunnable;
+import fr.lolmc.champion.kit.EffectTask;
 import fr.lolmc.util.TargetingUtil;
 import fr.lolmc.LolPlugin;
 import fr.lolmc.champion.kit.Fx;
@@ -64,7 +64,7 @@ public final class Zyra extends BaseChampion {
         Location at = pet.location();
         Fx.Model m = Fx.model(at, at.getYaw(), 0.15, 400, parts);
         Fx.scatter(at, 1, Material.AZALEA_LEAVES, 6);
-        new BukkitRunnable() { @Override public void run() {
+        new EffectTask() { @Override public void run() {
             if (!pet.alive()) { m.remove(); cancel(); return; }
             m.pose(pet.location().getYaw(), 0, scale, 4);
         }}.runTaskTimer(LolPlugin.getInstance(), 1L, 4L);

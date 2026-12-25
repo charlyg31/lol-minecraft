@@ -16,7 +16,7 @@ import org.bukkit.entity.BlockDisplay;
 import org.bukkit.entity.Display;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
-import org.bukkit.scheduler.BukkitRunnable;
+import fr.lolmc.champion.kit.EffectTask;
 import org.bukkit.util.Vector;
 
 import java.util.ArrayList;
@@ -163,7 +163,7 @@ public final class Amumu extends BaseChampion implements fr.lolmc.champion.base.
             c.sendActionBar(Component.text("😢 Désespoir activé (8 mana/s)",NamedTextColor.DARK_BLUE));
             double[] pctHP={0.005,0.00625,0.0075,0.00875,0.01};
             final W self=this; final var owner = Kit.champ(c);
-            despair.put(c.getUniqueId(), new BukkitRunnable(){
+            despair.put(c.getUniqueId(), new EffectTask(){
                 int ticks=0;
                 @Override public void run(){
                     var cm=LolPlugin.getInstance().getChampionManager();

@@ -6,6 +6,7 @@ import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.kit.Fx.Part;
 import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
+import fr.lolmc.champion.kit.SkinFx;
 import fr.lolmc.stats.ResourceSystem;
 import fr.lolmc.champion.base.BaseChampion;
 import fr.lolmc.stats.ChampionStats;
@@ -17,7 +18,7 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
-import org.bukkit.scheduler.BukkitRunnable;
+import fr.lolmc.champion.kit.EffectTask;
 import java.util.*;
 
 public final class Annie extends BaseChampion implements fr.lolmc.champion.base.StatefulChampion {
@@ -91,7 +92,7 @@ public final class Annie extends BaseChampion implements fr.lolmc.champion.base.
 
     /** Rage de l'invocation (wiki) : +100 % de vitesse de déplacement qui décroît sur 3 s. */
     private static void summonEnrage(org.bukkit.entity.PolarBear t) {
-        new BukkitRunnable() {
+        new EffectTask() {
             int ticks = 0;
             @Override public void run() {
                 var sp = t.getAttribute(fr.lolmc.util.Compat.movementSpeed());
@@ -123,7 +124,7 @@ public final class Annie extends BaseChampion implements fr.lolmc.champion.base.
         if (stacks < 4) return;
         pyroStacks.put(id, 0);
         Player p = Bukkit.getPlayer(id);
-        if (p != null) Fx.orbit(p, Material.FIRE_CHARGE, 3, 1.1, 50); // étourdissement prêt
+        if (p != null) SkinFx.as(p, () -> Fx.orbit(p, Material.FIRE_CHARGE, 3, 1.1, 50)); // étourdissement prêt
     }
     public static boolean hasPyromancyStun(UUID id) {
         return pyroStacks.getOrDefault(id, 0) == 0 && pyroStacks.containsKey(id);
@@ -176,7 +177,7 @@ public final class Annie extends BaseChampion implements fr.lolmc.champion.base.
         if (ms == null || ms.until() < System.currentTimeMillis()) return;
         Player annie = org.bukkit.Bukkit.getPlayer(ms.annie());
         if (annie == null || !ms.burned().add(attacker.getUniqueId())) return; // une fois par ennemi et par lancer
-        Fx.rise(attacker, Material.ORANGE_STAINED_GLASS, 6);
+        SkinFx.as(annie, () -> Fx.rise(attacker, Material.ORANGE_STAINED_GLASS, 6));
         fr.lolmc.util.DamageUtil.damage(annie, attacker, ms.damage(), true, fr.lolmc.util.DamageUtil.Type.MAGICAL);
     }
 
@@ -202,8 +203,8 @@ public final class Annie extends BaseChampion implements fr.lolmc.champion.base.
         if (best != null) t.setTarget(best);
         Fx.explode(t.getLocation(), 3, Material.RED_STAINED_GLASS, Material.MAGMA_BLOCK);
         Fx.itemOn(t, Material.BLAZE_POWDER, 4, 1.4, 200); // enragé
-        t.getWorld().playSound(t.getLocation(), Sound.ENTITY_POLAR_BEAR_WARNING, 2f, 0.5f);
-        new BukkitRunnable() { @Override public void run() {
+        t.getWorld().playSound(t.getLocation(), (SkinFx.is("panda") ? Sound.ENTITY_PANDA_AGGRESSIVE_AMBIENT : Sound.ENTITY_POLAR_BEAR_WARNING), 2f, 0.5f);
+        new EffectTask() { @Override public void run() {
             enrageUntil.remove(t.getUniqueId());
             enragedAttacks.remove(t.getUniqueId());
         }}.runTaskLater(LolPlugin.getInstance(), 200L);
@@ -211,7 +212,7 @@ public final class Annie extends BaseChampion implements fr.lolmc.champion.base.
         // de 1200 unités de son corps. Le rythme n'est publié nulle part (wiki, données du jeu) :
         // 5 % des PV max par seconde est une estimation (« décroît rapidement »).
         final Location body = annie.getLocation().clone();
-        new BukkitRunnable() { @Override public void run() {
+        new EffectTask() { @Override public void run() {
             if (!t.isValid() || t.isDead() || !annie.isOnline() || !isAnnieDead(annie)) { cancel(); return; }
             if (fr.lolmc.util.VirtualHP.has(t))
                 fr.lolmc.util.VirtualHP.damage(t, fr.lolmc.util.VirtualHP.getMax(t) * TIBBERS_DECAY_PER_SEC / 2, null);
@@ -223,8 +224,15 @@ public final class Annie extends BaseChampion implements fr.lolmc.champion.base.
         // Notifier les alliés
         for (Player p : annie.getWorld().getPlayers()) {
             if (!LolPlugin.getInstance().getTeamManager().areEnemies(annie, p))
-                p.sendActionBar(Component.text("🔥 TIBBERS ENRAGÉ!", NamedTextColor.RED));
+                p.sendActionBar(Component.text(SkinFx.is("panda") ? "🐼 PANDA ENRAGÉ!" : "🔥 TIBBERS ENRAGÉ!", NamedTextColor.RED));
         }
+    }
+
+    private static String bear() { return SkinFx.is("panda") ? "🐼 Panda" : "🐻 Tibbers"; }
+    /** La brûlure garde ses effets, mais les flammes ne s'affichent pas (skins sans feu). */
+    private static void coolFlames(org.bukkit.entity.LivingEntity e, int ticks) {
+        e.setVisualFire(net.kyori.adventure.util.TriState.FALSE);
+        Kit.later(ticks + 1, () -> { if (e.isValid()) e.setVisualFire(net.kyori.adventure.util.TriState.NOT_SET); });
     }
 
     // ── Contrôle Tibbers (clic gauche avec R en main) ─────────────
@@ -244,10 +252,10 @@ public final class Annie extends BaseChampion implements fr.lolmc.champion.base.
         }
         if (nearEnemy != null) {
             tibbers.setTarget(nearEnemy);
-            annie.sendActionBar(Component.text("🐻 Tibbers → attaque " + nearEnemy.getName() + "!", NamedTextColor.RED));
+            annie.sendActionBar(Component.text(bear() + " → attaque " + nearEnemy.getName() + "!", NamedTextColor.RED));
         } else {
             tibbers.getPathfinder().moveTo(dest, 1.4);
-            annie.sendActionBar(Component.text("🐻 Tibbers → déplacement!", NamedTextColor.GOLD));
+            annie.sendActionBar(Component.text(bear() + " → déplacement!", NamedTextColor.GOLD));
         }
         Fx.wave(dest, 0.9, Material.ORANGE_STAINED_GLASS, 8);
     }
@@ -301,7 +309,7 @@ public final class Annie extends BaseChampion implements fr.lolmc.champion.base.
                     if(cm.hasChampion(c)&&cm.getChampion(c).getResourceSystem()!=null)cm.getChampion(c).getResourceSystem().addCurrent(cost);
                 }
             });
-            c.getWorld().playSound(c.getLocation(), Sound.ENTITY_BLAZE_SHOOT, 1f, 1.3f);
+            c.getWorld().playSound(c.getLocation(), SkinFx.fire(Sound.ENTITY_BLAZE_SHOOT), 1f, 1.3f);
         }
         @Override public String getDynamicDescription(ChampionStats s){
             double[] base=fr.lolmc.util.Balance.base("q_annie",new double[]{80,125,170,215,260});
@@ -334,7 +342,7 @@ public final class Annie extends BaseChampion implements fr.lolmc.champion.base.
                     Kit.later(8, () -> m.pose(turn,0,1.05,3));
                 });
             }
-            c.getWorld().playSound(c.getLocation(), Sound.ITEM_FIRECHARGE_USE, 1f, 0.8f);
+            c.getWorld().playSound(c.getLocation(), SkinFx.fire(Sound.ITEM_FIRECHARGE_USE), 1f, 0.8f);
         }
         @Override public String getDynamicDescription(ChampionStats s){
             double[] base=fr.lolmc.util.Balance.base("w_annie",new double[]{70,110,150,190,230});
@@ -360,12 +368,12 @@ public final class Annie extends BaseChampion implements fr.lolmc.champion.base.
             Fx.shield(dest, Material.ORANGE_STAINED_GLASS, 60);
             Fx.orbit(dest, Material.BLAZE_POWDER, 4, 1.2, 60);
             Fx.wave(dest.getLocation(), 1.3, Material.ORANGE_STAINED_GLASS, 8);
-            dest.getWorld().playSound(dest.getLocation(), Sound.ITEM_FIRECHARGE_USE, 0.8f, 1.4f);
-            dest.sendActionBar(Component.text(String.format("🔥 Bouclier Ardent %.0f!",shield),NamedTextColor.GOLD));
+            dest.getWorld().playSound(dest.getLocation(), SkinFx.fire(Sound.ITEM_FIRECHARGE_USE), 0.8f, 1.4f);
+            dest.sendActionBar(Component.text(String.format(SkinFx.is("panda") ? "🎋 Bouclier de bambou %.0f!" : "🔥 Bouclier Ardent %.0f!",shield),NamedTextColor.GOLD));
             double reflect=new double[]{25,35,45,55,65}[getLevel()-1]+s.getFinalAP()*0.40;
             moltenShield.put(dest.getUniqueId(), new MoltenShield(c.getUniqueId(), reflect, System.currentTimeMillis()+3000L, new HashSet<>()));
             final Player fd=dest; final double fsh=shield;
-            new BukkitRunnable(){@Override public void run(){
+            new EffectTask(){@Override public void run(){
                 if(cm.hasChampion(fd)) cm.getChampion(fd).getStats().addShield(-fsh);
             }}.runTaskLater(LolPlugin.getInstance(),60L);
         }
@@ -415,6 +423,7 @@ public final class Annie extends BaseChampion implements fr.lolmc.champion.base.
 
             for (var e : TargetingUtil.entitiesInRadius(c, ground, 3.15)) { // rayon 250 + collision (65)
                 TargetingUtil.dealDamage(c, e, dmg, TargetingUtil.DmgType.MAGICAL);
+                if (SkinFx.themed() && !SkinFx.is("braise")) coolFlames(e, 60);
                 e.setFireTicks(60);
                 // Stun Pyromanie sur tous les ennemis de la zone d'invocation
                 if (pyroActive) {
@@ -427,16 +436,19 @@ public final class Annie extends BaseChampion implements fr.lolmc.champion.base.
             Fx.pillar(ground, 2.2, 7, Material.RED_STAINED_GLASS, 16);
             for (int i = 0; i < 4; i++)
                 Fx.crack(ground, new org.bukkit.util.Vector(1, 0, 0).rotateAroundY(Math.PI / 4 + i * Math.PI / 2), 3, Material.MAGMA_BLOCK, 24);
-            ground.getWorld().playSound(ground, Sound.ENTITY_BLAZE_SHOOT, 1.5f, 0.6f);
-            if (pyroActive) ground.getWorld().playSound(ground, Sound.ENTITY_POLAR_BEAR_WARNING, 2f, 0.5f);
+            ground.getWorld().playSound(ground, SkinFx.fire(Sound.ENTITY_BLAZE_SHOOT), 1.5f, 0.6f);
+            if (pyroActive) ground.getWorld().playSound(ground, (SkinFx.is("panda") ? Sound.ENTITY_PANDA_AGGRESSIVE_AMBIENT : Sound.ENTITY_POLAR_BEAR_WARNING), 2f, 0.5f);
 
             // ── Spawn Tibbers : PolarBear en feu, taille ×2 ──
             final Location spawnLoc = ground.clone();
             final double finalAP = s.getFinalAP();
+            // Apparence seulement : sans feu avec un skin d'un autre thème
+            final boolean panda = SkinFx.is("panda"), fire = !SkinFx.themed() || SkinFx.is("braise");
             org.bukkit.entity.PolarBear tibbers = spawnLoc.getWorld().spawn(spawnLoc, org.bukkit.entity.PolarBear.class, bear -> {
-                bear.customName(Component.text("🔥 Tibbers", NamedTextColor.RED));
+                bear.customName(panda ? Component.text("🐼 Panda géant", NamedTextColor.GREEN) : Component.text("🔥 Tibbers", NamedTextColor.RED));
+                bear.setInvisible(panda); // le panda de blocs prend sa place : même taille, mêmes règles
                 bear.setCustomNameVisible(true);
-                bear.setVisualFire(net.kyori.adventure.util.TriState.TRUE);
+                if (fire) bear.setVisualFire(net.kyori.adventure.util.TriState.TRUE);
                 bear.setRemoveWhenFarAway(false);
                 bear.setInvulnerable(false);
                 // (PV LoL appliqués juste après l'apparition : 1150-4100 selon le niveau +50 % AP)
@@ -452,7 +464,8 @@ public final class Annie extends BaseChampion implements fr.lolmc.champion.base.
                 bear.getScoreboardTags().add("tibbers_"+c.getUniqueId().toString().substring(0,8));
             });
 
-            Fx.model(spawnLoc, spawnLoc.getYaw(), 1, 910, MANE).ride(tibbers, 1, 905); // disparaît avec lui
+            if (panda) fr.lolmc.champion.kit.PandaModel.on(tibbers, 905);
+            else Fx.model(spawnLoc, spawnLoc.getYaw(), 1, 910, MANE).ride(tibbers, 1, 905); // disparaît avec lui
 
             // PV de Tibbers (données du jeu) : 1150, +50/niveau dès 7, +250 dès 11, +300 dès 16 (+50 % AP)
             fr.lolmc.util.VirtualHP.init(tibbers, tibbersBaseHP(lvl) + finalAP * 0.5);
@@ -469,13 +482,13 @@ public final class Annie extends BaseChampion implements fr.lolmc.champion.base.
             if (first != null) tibbers.setTarget(first);
             summonEnrage(tibbers);
 
-            c.sendActionBar(Component.text(pyroActive
+            c.sendActionBar(Component.text(panda ? "🐼 PANDA INVOQUÉ! R ou clic gauche pour contrôler." : pyroActive
                             ? "🔥 TIBBERS + STUN DE PYROMANIE!"
                             : "🔥 TIBBERS INVOQUÉ! R ou clic gauche pour contrôler.",
                     NamedTextColor.RED));
 
             // ── Boucle de vie (toutes les 5 ticks = 0,25 s, le rythme de l'aura) ──
-            new BukkitRunnable() {
+            new EffectTask() {
                 int ticks = 0; // un pas = 0,25 s, 180 pas = 45 s
                 @Override public void run() {
                     // ── Mort ou expiration ──
@@ -488,7 +501,7 @@ public final class Annie extends BaseChampion implements fr.lolmc.champion.base.
                         tibbersSpeed.remove(tibbers.getUniqueId());
                         thisAbility.clearCostOverride();
                         thisAbility.triggerCooldown(c, s);
-                        if (c.isOnline()) c.sendActionBar(Component.text("🐻 Tibbers s'est dissipé.",NamedTextColor.GRAY));
+                        if (c.isOnline()) c.sendActionBar(Component.text(panda ? "🐼 Le panda s'en va." : "🐻 Tibbers s'est dissipé.",NamedTextColor.GRAY));
                         enrageUntil.remove(tibbers.getUniqueId());
                         cancel();
                         return;
@@ -508,7 +521,7 @@ public final class Annie extends BaseChampion implements fr.lolmc.champion.base.
                                     c.getLocation().getDirection().normalize().multiply(1.5));
                             returnLoc.setY(c.getLocation().getY());
                             tibbers.teleportAsync(returnLoc);
-                            c.sendActionBar(Component.text("🐻 Tibbers revient!",NamedTextColor.GOLD));
+                            c.sendActionBar(Component.text(panda ? "🐼 Le panda revient!" : "🐻 Tibbers revient!",NamedTextColor.GOLD));
                         } else if (tibbers.getTarget() == null && dist > 8.0) {
                             // Pas de cible + trop loin d'Annie → la suivre
                             tibbers.getPathfinder().moveTo(c.getLocation(), 1.3);
@@ -531,8 +544,9 @@ public final class Annie extends BaseChampion implements fr.lolmc.champion.base.
                             if (!TargetingUtil.isEnemy(c, target)) continue; // jamais les alliés ni les neutres
                             TargetingUtil.dealDamage(c, target, auraDmg, TargetingUtil.DmgType.MAGICAL);
                             if (ticks % 4 != 0) continue;
+                            if (!fire) { Fx.rise(target, Material.ORANGE_STAINED_GLASS, 3); continue; }
                             target.setVisualFire(net.kyori.adventure.util.TriState.TRUE);
-                            new BukkitRunnable(){@Override public void run(){target.setVisualFire(net.kyori.adventure.util.TriState.FALSE);}}.runTaskLater(LolPlugin.getInstance(),60L);
+                            new EffectTask(){@Override public void run(){target.setVisualFire(net.kyori.adventure.util.TriState.FALSE);}}.runTaskLater(LolPlugin.getInstance(),60L);
                         }
                     }
 

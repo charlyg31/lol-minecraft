@@ -1,6 +1,6 @@
 package fr.lolmc.champion.impl.mid;
 
-import org.bukkit.scheduler.BukkitRunnable;
+import fr.lolmc.champion.kit.EffectTask;
 import org.bukkit.entity.Display;
 import fr.lolmc.util.TargetingUtil;
 import fr.lolmc.champion.kit.Fx;
@@ -111,7 +111,7 @@ public final class Heimerdinger extends BaseChampion {
         Location at = pet.location();
         Fx.Model m = Fx.model(at, at.getYaw(), 0.2, 1_000_000, parts);
         Fx.scatter(at, 1, Material.CUT_COPPER, 6);
-        new BukkitRunnable() { float last = Float.NaN; @Override public void run() {
+        new EffectTask() { float last = Float.NaN; @Override public void run() {
             if (!pet.alive()) { m.remove(); cancel(); return; }
             float yaw = pet.location().getYaw();
             if (yaw != last) m.pose(yaw, 0, scale, 4);

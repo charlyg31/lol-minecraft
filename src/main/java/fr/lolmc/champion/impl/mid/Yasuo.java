@@ -15,7 +15,7 @@ import org.bukkit.*;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
-import org.bukkit.scheduler.BukkitRunnable;
+import fr.lolmc.champion.kit.EffectTask;
 import org.bukkit.util.Vector;
 import java.util.*;
 
@@ -275,7 +275,7 @@ public final class Yasuo extends BaseChampion implements fr.lolmc.champion.base.
             veil.add(new Fx.Part(Material.QUARTZ_BLOCK, 0, 0.06, 0, 2*half, 0.1, 0.22));
             final double yaw=base.getYaw();
             final Fx.Model curtain=Fx.model(origin, yaw, 0.15, 80, veil);
-            new BukkitRunnable(){ int n=0; double dist=0; WindWall cur=null;
+            new EffectTask(){ int n=0; double dist=0; WindWall cur=null;
                 @Override public void run(){
                     if(cur!=null) walls.remove(cur);
                     if(n++>=80){cancel();return;}
@@ -327,7 +327,7 @@ public final class Yasuo extends BaseChampion implements fr.lolmc.champion.base.
             // Reset des stacks 5 s après le DERNIER E (avant : le reset du 1er E effaçait les suivants)
             final long castAt=System.currentTimeMillis();
             eLastCast.put(c.getUniqueId(), castAt);
-            new BukkitRunnable(){@Override public void run(){
+            new EffectTask(){@Override public void run(){
                 if(eLastCast.getOrDefault(c.getUniqueId(),0L)==castAt) eStacks.put(c.getUniqueId(),0);
             }}.runTaskLater(LolPlugin.getInstance(),100L); // 5 s (wiki)
             int dashTicks=(int)Math.ceil(475/dashSpeed*20);

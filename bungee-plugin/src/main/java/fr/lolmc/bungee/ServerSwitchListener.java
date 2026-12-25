@@ -30,10 +30,17 @@ public class ServerSwitchListener implements Listener {
         if (e.getPlayer().getServer() == null) return;
         String toServer = e.getPlayer().getServer().getInfo().getName();
 
-        // Départ du serveur de jeu : le joueur n'est plus en partie
-        if (fromServer != null && fromServer.equals(plugin.getConfig().getString("game-server", "lolmc-01"))
-                && !fromServer.equals(toServer))
-            plugin.getQueueManager().leftGame(e.getPlayer().getUniqueId());
+        var queue = plugin.getQueueManager();
+        java.util.UUID id = e.getPlayer().getUniqueId();
+        String game = plugin.getConfig().getString("game-server", "lolmc-01");
+        if (game.equals(toServer)) queue.arrivedInGame(id);
+        else {
+            if (game.equals(fromServer)) queue.leftGame(id);
+            // Partie toujours en cours : le rappeler à chaque arrivée ailleurs (reconnexion comprise)
+            if (queue.isAway(id)) plugin.getProxy().getScheduler().schedule(plugin, () -> {
+                if (e.getPlayer().isConnected() && queue.isAway(id)) queue.sendRejoinHint(e.getPlayer());
+            }, 1, java.util.concurrent.TimeUnit.SECONDS);
+        }
 
         tracker.onServerSwitch(e.getPlayer(), fromServer, toServer);
     }
@@ -42,9 +49,11 @@ public class ServerSwitchListener implements Listener {
     public void onDisconnect(PlayerDisconnectEvent e) {
         // Nettoyer si le joueur se déconnecte complètement : origine, file et groupe
         // (avant : un chef déconnecté gardait son groupe et les joueurs restaient en file)
-        tracker.cleanup(e.getPlayer().getUniqueId());
         plugin.getQueueManager().leave(e.getPlayer());
         plugin.getQueueManager().leftGame(e.getPlayer().getUniqueId());
+        // Partie en cours : garder l'origine, il peut revenir avec /lol rejoin
+        if (!plugin.getQueueManager().isAway(e.getPlayer().getUniqueId()))
+            tracker.cleanup(e.getPlayer().getUniqueId());
         plugin.getPartyManager().cleanup(e.getPlayer().getUniqueId());
     }
 }

@@ -33,6 +33,8 @@ world:
   # Mode instances (EXPERIMENTAL) : chaque match du matchmaking local joue dans une copie du monde template.
   # false (défaut) = une seule partie à la fois dans le monde "name" ci-dessous, mode stable.
   use-instances: false
+  # Partie en cours dont tous les joueurs sont déconnectés : minutes avant de l'abandonner (mode instances)
+  empty-game-minutes: 10
   # Nombre maximum de parties simultanées (mode instances) ; 0 = illimité
   max-instances: 4
   # Nom exact du monde de jeu (dossier dans le répertoire serveur)

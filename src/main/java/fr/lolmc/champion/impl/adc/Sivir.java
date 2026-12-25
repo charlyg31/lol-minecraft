@@ -21,7 +21,7 @@ import org.bukkit.*;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
-import org.bukkit.scheduler.BukkitRunnable;
+import fr.lolmc.champion.kit.EffectTask;
 
 public final class Sivir extends BaseChampion implements fr.lolmc.champion.base.StatefulChampion {
     /** Lame-croix de Sivir : moyeu doré et quatre branches, à plat. */
@@ -87,7 +87,7 @@ public final class Sivir extends BaseChampion implements fr.lolmc.champion.base.
         boolean active = fleetUntil.getOrDefault(c.getUniqueId(), 0L) > System.currentTimeMillis();
         fleetUntil.put(c.getUniqueId(), until);
         if (active) return; // rafraîchi, pas cumulé
-        new BukkitRunnable() { double applied = 0; @Override public void run() {
+        new EffectTask() { double applied = 0; @Override public void run() {
             // Décroît jusqu'à 0 en 1,5 s ; chaque attaque la remet au maximum
             long left = fleetUntil.getOrDefault(c.getUniqueId(), 0L) - System.currentTimeMillis();
             double want = ms * Math.clamp(left / 1500.0, 0, 1);
@@ -238,7 +238,7 @@ public final class Sivir extends BaseChampion implements fr.lolmc.champion.base.
             Fx.rise(c, Material.YELLOW_STAINED_GLASS, 8);
             Kit.sound(c, Sound.ITEM_ARMOR_EQUIP_GOLD, 1f, 1.4f);
             c.sendActionBar(Component.text("🎯 Ricochets 4s!",NamedTextColor.YELLOW));
-            new BukkitRunnable(){@Override public void run(){ setRicochet(c.getUniqueId(), false); s.addBonusAttackSpeed(-asBonus); }}.runTaskLater(LolPlugin.getInstance(),80L);
+            new EffectTask(){@Override public void run(){ setRicochet(c.getUniqueId(), false); s.addBonusAttackSpeed(-asBonus); }}.runTaskLater(LolPlugin.getInstance(),80L);
                 }
         @Override public String getDynamicDescription(ChampionStats s){return "4s: +vitesse d'attaque, les attaques rebondissent jusqu'à 8 fois (40-50% AD).";}
     }

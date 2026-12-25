@@ -21,6 +21,8 @@ import java.util.*;
  *
  * Types reçus depuis le serveur de jeu :
  *   GAME_END — partie terminée, renvoyer les joueurs à leur origine
+ *   GAME_OVER — partie finie ou annulée (joueurs absents compris) : plus de /lol rejoin
+ *   NO_GAME — le joueur revenu n'a plus de partie, le renvoyer d'où il vient
  *   SERVER_STOP — le serveur de jeu s'arrête, ramener les joueurs au lobby
  *
  * Types reçus depuis les serveurs Spigot (menu /lol) :
@@ -59,7 +61,14 @@ public class BungeeMessageListener implements Listener {
             }
             case "SERVER_STOP" -> {
                 String gameServer = plugin.getConfig().getString("game-server", "lolmc-01");
-                if (gameServer.equals(sourceName)) plugin.getGameServerGuard().stopping();
+                if (gameServer.equals(sourceName)) {
+                    plugin.getGameServerGuard().stopping();
+                    plugin.getQueueManager().allGamesOver();
+                }
+            }
+            case "GAME_OVER" -> {
+                if (plugin.getConfig().getString("game-server", "lolmc-01").equals(sourceName))
+                    plugin.getQueueManager().gameOver(uuids(data));
             }
             default -> {
                 // Actions joueur (menu /lol des serveurs Spigot) : le joueur visé doit être
@@ -74,6 +83,13 @@ public class BungeeMessageListener implements Listener {
                     case "PARTY_INVITE" -> handlePartyInvite(p, data);
                     case "PARTY_ACCEPT" -> plugin.getPartyManager().accept(p);
                     case "PARTY_LEAVE"  -> plugin.getPartyManager().leave(p);
+                    case "NO_GAME" -> {
+                        if (plugin.getConfig().getString("game-server", "lolmc-01").equals(sourceName)
+                                && plugin.getQueueManager().gameGone(p.getUniqueId())) {
+                            p.sendMessage(new TextComponent("§7Ta partie LolMC est terminée."));
+                            sendBack(p);
+                        }
+                    }
                     case "STORE_CLOSED" -> {
                         String origin = plugin.takeStoreOrigin(p.getUniqueId());
                         var server = origin == null ? null : ProxyServer.getInstance().getServerInfo(origin);
@@ -90,6 +106,7 @@ public class BungeeMessageListener implements Listener {
         // Renvoyer chaque joueur vers son serveur d'origine
         String playersStr = d.getOrDefault("players", "");
         if (playersStr.isEmpty()) return;
+        plugin.getQueueManager().gameOver(uuids(d));
         for (String uuidStr : playersStr.split(",")) {
             try {
                 UUID uuid = UUID.fromString(uuidStr.trim());
@@ -97,17 +114,26 @@ public class BungeeMessageListener implements Listener {
                 // Uniquement les joueurs encore sur le serveur de jeu
                 if (p == null || p.getServer() == null
                         || !p.getServer().getInfo().equals(source.getInfo())) continue;
-                String origin = plugin.getOriginTracker().getPreviousServer(uuid);
-                if (origin != null) {
-                    var srv = ProxyServer.getInstance().getServerInfo(origin);
-                    if (srv != null) { p.connect(srv); continue; }
-                }
-                // Fallback : serveur par défaut
-                String fallback = plugin.getConfig().getString("fallback-server", "survie");
-                var fallbackSrv = ProxyServer.getInstance().getServerInfo(fallback);
-                if (fallbackSrv != null) p.connect(fallbackSrv);
+                sendBack(p);
             } catch (Exception ignored) {}
         }
+    }
+
+    /** Renvoie le joueur vers son serveur d'origine, sinon vers le serveur de repli. */
+    private void sendBack(ProxiedPlayer p) {
+        String origin = plugin.getOriginTracker().getPreviousServer(p.getUniqueId());
+        var server = origin == null ? null : ProxyServer.getInstance().getServerInfo(origin);
+        if (server == null) server = ProxyServer.getInstance()
+                .getServerInfo(plugin.getConfig().getString("fallback-server", "survie"));
+        if (server != null) p.connect(server);
+    }
+
+    private static List<UUID> uuids(Map<String, String> d) {
+        List<UUID> list = new ArrayList<>();
+        for (String s : d.getOrDefault("players", "").split(",")) {
+            try { list.add(UUID.fromString(s.trim())); } catch (IllegalArgumentException ignored) {}
+        }
+        return list;
     }
 
     private void handleQueueJoin(ProxiedPlayer p, Map<String, String> d) {

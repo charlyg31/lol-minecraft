@@ -16,7 +16,7 @@ import org.bukkit.entity.Display;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
-import org.bukkit.scheduler.BukkitRunnable;
+import fr.lolmc.champion.kit.EffectTask;
 import org.bukkit.util.Vector;
 import java.util.*;
 
@@ -163,7 +163,7 @@ public final class LeeSin extends BaseChampion implements fr.lolmc.champion.base
             sonicTarget.put(c.getUniqueId(), tgt.getUniqueId());
             overrideCost(25); // Coup Résonnant : 25 d'énergie (wiki)
             final UUID markedId = tgt.getUniqueId();
-            new BukkitRunnable(){@Override public void run(){
+            new EffectTask(){@Override public void run(){
                 if(markedId.equals(sonicTarget.get(c.getUniqueId()))){
                     sonicTarget.remove(c.getUniqueId());
                     Fx.clear(mark);
@@ -210,7 +210,7 @@ public final class LeeSin extends BaseChampion implements fr.lolmc.champion.base
                 if(cm.hasChampion(c)){
                     final var fstats=cm.getChampion(c).getStats();
                     fstats.addBonusOmnivamp(o);
-                    new BukkitRunnable(){@Override public void run(){ fstats.addBonusOmnivamp(-o); }}.runTaskLater(LolPlugin.getInstance(), 80L);
+                    new EffectTask(){@Override public void run(){ fstats.addBonusOmnivamp(-o); }}.runTaskLater(LolPlugin.getInstance(), 80L);
                 }
                 startCooldown(c, s);
                 Fx.rise(c, Material.RED_STAINED_GLASS, 10);
@@ -232,7 +232,7 @@ public final class LeeSin extends BaseChampion implements fr.lolmc.champion.base
                 Fx.wave(fc.getLocation(), 1.3, Material.YELLOW_STAINED_GLASS, 8);
                 if(cm.hasChampion(fc)) cm.getChampion(fc).getStats().addShield(shield);
                 if(!fdest.equals(fc) && cm.hasChampion(fdest)) { cm.getChampion(fdest).getStats().addShield(shield); fr.lolmc.item.ItemEffects.onAllyHealShield(fc, fdest, 0, shield); }
-                new BukkitRunnable(){@Override public void run(){
+                new EffectTask(){@Override public void run(){
                     if(cm.hasChampion(fc)) cm.getChampion(fc).getStats().addShield(-shield);
                     if(!fdest.equals(fc) && cm.hasChampion(fdest)) cm.getChampion(fdest).getStats().addShield(-shield);
                 }}.runTaskLater(LolPlugin.getInstance(), 40L);
@@ -247,7 +247,7 @@ public final class LeeSin extends BaseChampion implements fr.lolmc.champion.base
             overrideCost(25);
             final long until=System.currentTimeMillis()+3000L;
             ironWillUntil.put(id, until);
-            new BukkitRunnable(){@Override public void run(){
+            new EffectTask(){@Override public void run(){
                 if(ironWillUntil.getOrDefault(id,0L)==until){ ironWillUntil.remove(id); clearCostOverride(); startCooldown(c, s); }
             }}.runTaskLater(LolPlugin.getInstance(), 60L);
             c.sendActionBar(Component.text(String.format("🛡 Protection %.0f ! (relancer : Volonté de Fer)",shield),NamedTextColor.GREEN));
@@ -308,7 +308,7 @@ public final class LeeSin extends BaseChampion implements fr.lolmc.champion.base
             final long until=System.currentTimeMillis()+3000L;
             crippleUntil.put(id, until);
             final BaseAbility e=this;
-            new BukkitRunnable(){@Override public void run(){
+            new EffectTask(){@Override public void run(){
                 if(crippleUntil.getOrDefault(id,0L)==until){ crippleUntil.remove(id); tempestMarked.remove(id); clearCostOverride(); e.triggerCooldown(c, s); }
             }}.runTaskLater(LolPlugin.getInstance(), 60L);
         }
@@ -347,7 +347,7 @@ public final class LeeSin extends BaseChampion implements fr.lolmc.champion.base
             final Fx.Model dragon=dragon(kicked.getLocation(), fdir);
             final java.util.Set<UUID> struck=new java.util.HashSet<>();
             struck.add(kicked.getUniqueId());
-            new BukkitRunnable(){ int n=0;
+            new EffectTask(){ int n=0;
                 @Override public void run(){
                     if(n++>=16 || kicked.isDead() || !kicked.isValid()){ dragon.remove(); cancel(); return; }
                     Location next=kicked.getLocation().clone().add(fdir.clone().multiply(0.5)); // 8 blocs en 0.8 s

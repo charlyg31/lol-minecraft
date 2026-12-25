@@ -4,6 +4,7 @@ import fr.lolmc.bungee.LolBungeePlugin;
 import fr.lolmc.bungee.party.BungeePartyManager;
 import fr.lolmc.bungee.role.BungeeRoleManager;
 import net.md_5.bungee.api.ProxyServer;
+import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.TextComponent;
 import net.md_5.bungee.api.config.ServerInfo;
 import net.md_5.bungee.api.connection.ProxiedPlayer;
@@ -50,6 +51,12 @@ public class BungeeQueueManager {
 
     // Joueurs envoyés en partie, jusqu'à leur départ du serveur de jeu : pas de nouvelle recherche
     private final Set<UUID> inGame = ConcurrentHashMap.newKeySet();
+    // Joueurs dont la partie n'est pas terminée, qu'ils soient connectés ou non
+    private final Set<UUID> playing = ConcurrentHashMap.newKeySet();
+    // Parmi eux, ceux qui ont quitté le serveur de jeu : ils peuvent revenir avec /lol rejoin
+    private final Set<UUID> away = ConcurrentHashMap.newKeySet();
+    // Revenus sur le serveur de jeu, tant qu'il n'a pas dit que leur partie n'existe plus
+    private final Set<UUID> returning = ConcurrentHashMap.newKeySet();
 
     private final int    playersNeeded;
     private final String gameServer;
@@ -95,6 +102,7 @@ public class BungeeQueueManager {
         List<UUID> group = partyManager.getPartyMembers(player.getUniqueId());
         for (UUID uid : group) {
             if (!inGame.contains(uid)) continue;
+            if (uid.equals(player.getUniqueId()) && away.contains(uid)) { sendRejoinHint(player); return; }
             player.sendMessage(new TextComponent(uid.equals(player.getUniqueId())
                     ? "§cTu es déjà en partie."
                     : "§cUn membre de ton groupe est encore en partie."));
@@ -135,8 +143,76 @@ public class BungeeQueueManager {
         launchGame(new ArrayList<>(List.of(player.getUniqueId())), null, null, false);
     }
 
-    /** Le joueur a quitté le serveur de jeu (retour, déconnexion) : il peut de nouveau chercher une partie. */
-    public void leftGame(UUID uid) { inGame.remove(uid); }
+    /**
+     * Le joueur a quitté le serveur de jeu (changement de serveur, déconnexion). Partie terminée : il
+     * peut de nouveau chercher une partie. Partie en cours : sa place l'attend (/lol rejoin).
+     */
+    public void leftGame(UUID uid) {
+        returning.remove(uid);
+        if (playing.contains(uid)) away.add(uid);
+        else inGame.remove(uid);
+    }
+
+    /** Le joueur est de nouveau sur le serveur de jeu. */
+    public void arrivedInGame(UUID uid) { if (away.remove(uid)) returning.add(uid); }
+
+    /** Sa partie continue sans lui. */
+    public boolean isAway(UUID uid) { return away.contains(uid); }
+
+    /** Partie terminée ou annulée : plus personne à y ramener. */
+    public void gameOver(Collection<UUID> players) {
+        for (UUID uid : players) {
+            playing.remove(uid);
+            returning.remove(uid);
+            if (!away.remove(uid)) continue;
+            inGame.remove(uid);
+            ProxiedPlayer p = ProxyServer.getInstance().getPlayer(uid);
+            if (p != null) p.sendMessage(new TextComponent("§7Ta partie LolMC est terminée."));
+            else plugin.getOriginTracker().cleanup(uid);
+        }
+    }
+
+    /** Le serveur de jeu s'arrête : toutes les parties sont perdues. */
+    public void allGamesOver() { gameOver(new ArrayList<>(playing)); }
+
+    /** Revenu sur le serveur de jeu, mais sa partie n'existe plus. @return false s'il n'en cherchait pas */
+    public boolean gameGone(UUID uid) {
+        if (!returning.contains(uid) && !away.contains(uid)) return false;
+        playing.remove(uid);
+        returning.remove(uid);
+        away.remove(uid);
+        inGame.remove(uid);
+        return true;
+    }
+
+    /** /lol rejoin : ramène le joueur dans sa partie en cours. */
+    public void rejoin(ProxiedPlayer player) {
+        UUID uid = player.getUniqueId();
+        if (!away.contains(uid)) {
+            player.sendMessage(new TextComponent(playing.contains(uid)
+                    ? "§7Tu es déjà dans ta partie." : "§7Tu n'as aucune partie en cours."));
+            return;
+        }
+        ServerInfo server = ProxyServer.getInstance().getServerInfo(gameServer);
+        if (server == null) {
+            player.sendMessage(new TextComponent("§cServeur de jeu introuvable."));
+            return;
+        }
+        player.sendMessage(new TextComponent("§a⚔ Retour dans ta partie..."));
+        player.connect(server, (ok, error) -> {
+            if (!Boolean.TRUE.equals(ok)) player.sendMessage(new TextComponent(
+                    "§cLe serveur de jeu ne répond pas. Réessaie dans un instant avec §e/lol rejoin§c."));
+        });
+    }
+
+    /** Rappel dans le chat, cliquable. */
+    public void sendRejoinHint(ProxiedPlayer player) {
+        TextComponent text = new TextComponent("§c⚠ Vous avez été déconnecté de LolMC, faites ");
+        TextComponent link = new TextComponent("§e§l/lol rejoin");
+        link.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/lol rejoin"));
+        player.sendMessage(text, link, new TextComponent("§c pour revenir dans votre partie."));
+    }
+
     public boolean isInGame(UUID uid) { return inGame.contains(uid); }
 
     public boolean isInQueue(UUID uuid) { return queue.contains(uuid); }
@@ -354,6 +430,8 @@ public class BungeeQueueManager {
         }
 
         inGame.addAll(allPlayers);
+        playing.addAll(allPlayers);
+        allPlayers.forEach(away::remove);
 
         // Données de chaque joueur, figées maintenant (rôles et groupe peuvent changer ensuite)
         Map<UUID, String> playerData = new HashMap<>();
@@ -368,7 +446,7 @@ public class BungeeQueueManager {
         ProxyServer.getInstance().getScheduler().schedule(plugin, () -> {
             for (UUID uid : allPlayers) {
                 ProxiedPlayer p = ProxyServer.getInstance().getPlayer(uid);
-                if (p == null) { inGame.remove(uid); continue; }
+                if (p == null) { inGame.remove(uid); playing.remove(uid); away.remove(uid); continue; }
                 if (p.getServer() != null && p.getServer().getInfo().equals(gameServerInfo)) {
                     sendPluginMessage(gameServer, playerData.get(uid)); // déjà sur place
                     continue;
@@ -379,6 +457,7 @@ public class BungeeQueueManager {
                         return;
                     }
                     inGame.remove(uid);
+                    playing.remove(uid);
                     plugin.getLogger().warning("[Queue] " + p.getName() + " n'a pas pu rejoindre " + gameServer
                             + (error != null ? " : " + error.getMessage() : ""));
                     p.sendMessage(new TextComponent(

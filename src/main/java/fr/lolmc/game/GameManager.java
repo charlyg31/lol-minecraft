@@ -218,6 +218,8 @@ public class GameManager {
             for (Player p : players()) p.hideBossBar(bar);
         }
         respawnBars.clear();
+        var bridge = LolPlugin.getInstance().getBridgeManager();
+        if (bridge != null) bridge.notifyGameOver(participants);
         participants.clear();
         participantTeam.clear();
         goldAccumulator.clear();

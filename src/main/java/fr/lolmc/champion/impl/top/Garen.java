@@ -18,7 +18,7 @@ import org.bukkit.*;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
-import org.bukkit.scheduler.BukkitRunnable;
+import fr.lolmc.champion.kit.EffectTask;
 
 public final class Garen extends BaseChampion {
     public Garen() {
@@ -123,9 +123,9 @@ public final class Garen extends BaseChampion {
             double shield=shieldBase[getLevel()-1]+s.getBonusHP()*0.18;
             s.addShield(shield);
             s.addTenacity(0.60);
-            new org.bukkit.scheduler.BukkitRunnable(){@Override public void run(){ s.addShield(-shield); s.addTenacity(-0.60); }}
+            new fr.lolmc.champion.kit.EffectTask(){@Override public void run(){ s.addShield(-shield); s.addTenacity(-0.60); }}
                     .runTaskLater(LolPlugin.getInstance(), 15L);
-            new org.bukkit.scheduler.BukkitRunnable(){@Override public void run(){ s.addPercentDamageReduction(-red); }}
+            new fr.lolmc.champion.kit.EffectTask(){@Override public void run(){ s.addPercentDamageReduction(-red); }}
                     .runTaskLater(LolPlugin.getInstance(), 80L);
             Fx.shield(c, Material.YELLOW_STAINED_GLASS, 15);
             Fx.orbit(c, Material.SHIELD, 3, 1, 80); // réduction de dégâts pendant 4 s
@@ -166,7 +166,7 @@ public final class Garen extends BaseChampion {
             final java.util.Map<java.util.UUID,Integer> hitCount=new java.util.HashMap<>();
             final Fx.Model sword=Fx.model(c.getLocation(), c.getLocation().getYaw(), 1, 64, SPIN);
             final float yaw0=c.getLocation().getYaw();
-            new BukkitRunnable(){
+            new EffectTask(){
                 int age=0;
                 @Override public void run(){
                     if(stop || age>=60 || !Kit.alive(c) || !Kit.hasChampion(c)){
@@ -209,7 +209,7 @@ public final class Garen extends BaseChampion {
             st.addBonusArmor(-amount);
             double[] state={amount, until};
             shred.put(p.getUniqueId(), state);
-            new BukkitRunnable(){@Override public void run(){
+            new EffectTask(){@Override public void run(){
                 if(System.currentTimeMillis()<state[1]) return;
                 st.addBonusArmor(state[0]); shred.remove(p.getUniqueId()); cancel();
             }}.runTaskTimer(LolPlugin.getInstance(), 20L, 10L);

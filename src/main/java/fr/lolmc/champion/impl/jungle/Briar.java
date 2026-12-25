@@ -18,7 +18,7 @@ import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
-import org.bukkit.scheduler.BukkitRunnable;
+import fr.lolmc.champion.kit.EffectTask;
 import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.util.Vector;
 
@@ -448,7 +448,7 @@ public final class Briar extends BaseChampion {
 
     /** Vol au-dessus des murs jusqu'à la cible, de plus en plus vite (25 à 50 blocs/s). */
     private static void fly(Player c, Player t, Runnable onArrive) {
-        new BukkitRunnable() { int n = 0; @Override public void run() {
+        new EffectTask() { int n = 0; @Override public void run() {
             if (!Kit.alive(c) || !Kit.hasChampion(c) || !c.getWorld().equals(t.getWorld()) || n++ > 200) { cancel(); return; }
             c.setFallDistance(0);
             Location at = c.getLocation();

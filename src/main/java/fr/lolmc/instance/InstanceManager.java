@@ -74,7 +74,8 @@ public final class InstanceManager {
     /**
      * Supprime tout monde d'instance existant sans joueur dedans :
      * au démarrage (restes d'un crash), puis toutes les 30 s.
-     * Un monde d'une instance en cours n'est supprimé qu'après 60 s sans joueur.
+     * Un monde d'instance n'est supprimé qu'après 60 s sans joueur, ou {@code world.empty-game-minutes}
+     * si sa partie est en cours (tout le monde a pu être déconnecté : la place de chacun l'attend).
      */
     private void startCleanupTask() {
         Bukkit.getScheduler().runTaskTimer(plugin, this::cleanupEmptyWorlds, 20L, CLEANUP_PERIOD_TICKS);
@@ -88,7 +89,9 @@ public final class InstanceManager {
             if (inst.getState() == GameInstance.State.CREATING) continue;
             if (inst.getWorld() != null && inst.getWorld().getPlayers().isEmpty()) {
                 long since = emptySince.computeIfAbsent(inst.getId(), _ -> now);
-                if (now - since >= EMPTY_GRACE_MS) {
+                long grace = inst.getGameManager() != null && inst.getGameManager().isRunning()
+                        ? Math.max(1, plugin.getConfig().getInt("world.empty-game-minutes", 10)) * 60_000L : EMPTY_GRACE_MS;
+                if (now - since >= grace) {
                     emptySince.remove(inst.getId());
                     log.info("[InstanceManager] Instance #" + inst.getId() + " vide : suppression.");
                     closeInstance(inst, 0L);

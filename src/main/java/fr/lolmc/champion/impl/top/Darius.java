@@ -15,7 +15,7 @@ import org.bukkit.*;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
-import org.bukkit.scheduler.BukkitRunnable;
+import fr.lolmc.champion.kit.EffectTask;
 import org.bukkit.util.Vector;
 
 public final class Darius extends BaseChampion implements fr.lolmc.champion.base.StatefulChampion {
@@ -88,7 +88,7 @@ public final class Darius extends BaseChampion implements fr.lolmc.champion.base
 
         // Saignement : une seule tâche par cible, 4 ticks de 1.25 s (données du jeu), ×2.5 contre les monstres
         if (!bleedTasks.containsKey(vid)) {
-            bleedTasks.put(vid, new org.bukkit.scheduler.BukkitRunnable() {
+            bleedTasks.put(vid, new fr.lolmc.champion.kit.EffectTask() {
                 @Override public void run() {
                     int st = getBleedStacks(vid);
                     if (st <= 0 || victim.isDead() || !darius.isOnline()) {
@@ -114,7 +114,7 @@ public final class Darius extends BaseChampion implements fr.lolmc.champion.base
             Fx.ringOn(darius, 0.9, Material.RED_CONCRETE, 100);
             Fx.itemOn(darius, Material.NETHERITE_AXE, 2.75, 0.85, 100);
             noxianMightUntil.put(darius.getUniqueId(), now + 5000L);
-            new org.bukkit.scheduler.BukkitRunnable() {
+            new fr.lolmc.champion.kit.EffectTask() {
                 @Override public void run() { stats.addBonusAD(-bonus); }
             }.runTaskLater(LolPlugin.getInstance(), 100L);
             darius.sendActionBar(net.kyori.adventure.text.Component.text(
@@ -153,7 +153,7 @@ public final class Darius extends BaseChampion implements fr.lolmc.champion.base
                 axe.move(c.getLocation().add(0,1.1,0));
                 axe.pose(start+(i<12?60+i*3:96-(i-11)*48), i<12?-25:0, i<12?1.3:1.9, 1);
             });
-            new BukkitRunnable(){@Override public void run(){
+            new EffectTask(){@Override public void run(){
                 if(!Kit.alive(c) || !Kit.hasChampion(c)) return;
                 int hitChamps=0;
                 for(var __t : TargetingUtil.enemiesAround(c, 5.25)){ // rayon 460 + collision (65)
@@ -202,7 +202,7 @@ public final class Darius extends BaseChampion implements fr.lolmc.champion.base
                 fr.lolmc.LolPlugin.getInstance().getCCManager().slowPct(tgt, 0.90, 20); // 90 % 1 s (wiki)
                 if(tgt instanceof Player __p) __p.sendActionBar(Component.text("🪓 Estropié! (ralenti 90%%)",NamedTextColor.DARK_RED));
                 // Wiki : un kill rend le mana et la moitié de la recharge
-                new BukkitRunnable(){@Override public void run(){
+                new EffectTask(){@Override public void run(){
                     boolean killed=tgt.isDead()||TargetingUtil.getRealHealth(tgt)<=0;
                     if(!killed) return;
                     wThis.reduceCooldown(att, wThis.getRemainingCooldown(att)*0.5);
@@ -287,7 +287,7 @@ public final class Darius extends BaseChampion implements fr.lolmc.champion.base
                 if (i == 0) axe.pose(yaw, -110, 1.7, 3);
                 if (i == 3) axe.pose(yaw, 25, 1.7, 3);
             });
-            new org.bukkit.scheduler.BukkitRunnable() { @Override public void run() {
+            new fr.lolmc.champion.kit.EffectTask() { @Override public void run() {
             if (!Kit.alive(c) || !Kit.hasChampion(c) || !Kit.alive(finalTgt)) return;
             var tgt = finalTgt;
             double dmg = rawDmg * (1.0 + 0.20 * getBleedStacks(tgt.getUniqueId())); // 5 effets = +100 %
@@ -299,7 +299,7 @@ public final class Darius extends BaseChampion implements fr.lolmc.champion.base
             if(tgt instanceof Player _tp)_tp.sendMessage(Component.text("☠ GUILLOTINE NOXIENNE!",NamedTextColor.DARK_RED));
             c.getWorld().playSound(c.getLocation(), Sound.ENTITY_PLAYER_ATTACK_CRIT, 1.5f, 0.5f);
             // Recharge rendue si la cible meurt dans les 0,15 s (wiki)
-            new org.bukkit.scheduler.BukkitRunnable() {
+            new fr.lolmc.champion.kit.EffectTask() {
                 int n = 0;
                 @Override public void run() {
                     if (++n > 3) { cancel(); return; }

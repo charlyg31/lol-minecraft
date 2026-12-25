@@ -15,7 +15,7 @@ import org.bukkit.*;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
-import org.bukkit.scheduler.BukkitRunnable;
+import fr.lolmc.champion.kit.EffectTask;
 
 public final class MissFortune extends BaseChampion implements fr.lolmc.champion.base.StatefulChampion {
     public MissFortune() {
@@ -148,7 +148,7 @@ public final class MissFortune extends BaseChampion implements fr.lolmc.champion
             // Wiki : +40-100 % de vitesse d'attaque pendant 4 s (+ vitesse de déplacement)
             double asBonus=new double[]{0.40,0.55,0.70,0.85,1.00}[getLevel()-1];
             s.addBonusAttackSpeed(asBonus);
-            new BukkitRunnable(){@Override public void run(){ s.addBonusAttackSpeed(-asBonus); }}.runTaskLater(LolPlugin.getInstance(), 80L);
+            new EffectTask(){@Override public void run(){ s.addBonusAttackSpeed(-asBonus); }}.runTaskLater(LolPlugin.getInstance(), 80L);
             // L'actif donne tout de suite le bonus maximal de Fanfaronne (jusqu'aux prochains dégâts)
             var cmS=LolPlugin.getInstance().getChampionManager();
             if(cmS.hasChampion(c) && cmS.getChampion(c) instanceof MissFortune mf){
@@ -180,7 +180,7 @@ public final class MissFortune extends BaseChampion implements fr.lolmc.champion
             Fx.disc(loc, 3.5, Material.PINK_STAINED_GLASS, 42);
             muzzle(c, new org.bukkit.util.Vector(0,1,0).add(Kit.facing(c).multiply(0.4)).normalize());
             Fx.rain(loc, 3.2, 5, Material.GOLD_BLOCK, 3);
-            new BukkitRunnable(){
+            new EffectTask(){
                 int ticks=0;
                 @Override public void run(){
                     if(ticks>=8){cancel();return;} // 8 ticks sur 2s
@@ -225,7 +225,7 @@ public final class MissFortune extends BaseChampion implements fr.lolmc.champion
                     Fx.model(origin, yaw-17, 1, 64, EDGE), Fx.model(origin, yaw+17, 1, 64, EDGE));
             // Wiki : première vague à 0,066 s, dernière à 2,904 s, à intervalles réguliers
             final double gap=(2.904-0.066)*20/(totalWaves-1);
-            new BukkitRunnable(){
+            new EffectTask(){
                 int waves=0, tick=0;
                 @Override public void run(){
                     if(waves>=totalWaves || !Kit.alive(c) || !Kit.hasChampion(c) || !c.isOnline() || c.getGameMode()==GameMode.SPECTATOR

@@ -200,6 +200,7 @@ public final class BridgeManager implements PluginMessageListener {
                         // une sélection par-dessus la partie (ou la sélection) en cours
                         if (!plugin.getConfig().getBoolean("world.use-instances", false)
                                 && (plugin.getGameManager().isGameRunning() || csm.isSelecting())) {
+                            notifyGameOver(expected);
                             log.warning("[Bridge] GAME_READY refusé : une partie est déjà en cours (world.use-instances=false)");
                             for (UUID id : connected) {
                                 Player pl = Bukkit.getPlayer(id);
@@ -232,6 +233,7 @@ public final class BridgeManager implements PluginMessageListener {
                         plugin.getInstanceManager().createInstance(blue, red, instance -> {
                             if (instance == null) {
                                 csm.unfreeze(connected);
+                                notifyGameOver(expected);
                                 for (UUID id : connected) {
                                     Player pl = Bukkit.getPlayer(id);
                                     if (pl == null) continue;
@@ -447,6 +449,30 @@ public final class BridgeManager implements PluginMessageListener {
         String json = "{\"type\":\"GAME_END\",\"server\":\"" + gameServer + "\",\"players\":\"" + ids + "\"}";
         carrier.sendPluginMessage(plugin, CHANNEL_IN, json.getBytes(java.nio.charset.StandardCharsets.UTF_8));
         return true;
+    }
+
+    /**
+     * Partie finie ou annulée : le proxy arrête de proposer {@code /lol rejoin} à ces joueurs, absents
+     * compris. Sans joueur en ligne pour porter le message, le proxy l'apprend au premier retour
+     * ({@link #notifyNoGame}).
+     */
+    public void notifyGameOver(java.util.Collection<UUID> players) {
+        if (!enabled || !plugin.isEnabled() || players.isEmpty()) return;
+        Player carrier = Bukkit.getOnlinePlayers().stream().findFirst().orElse(null);
+        if (carrier == null) return;
+        String ids = String.join(",", players.stream().map(UUID::toString).toList());
+        carrier.sendPluginMessage(plugin, CHANNEL_IN, ("{\"type\":\"GAME_OVER\",\"players\":\"" + ids + "\"}")
+                .getBytes(java.nio.charset.StandardCharsets.UTF_8));
+    }
+
+    /** Joueur arrivé sans partie en cours : s'il venait d'un {@code /lol rejoin}, le proxy le renvoie. */
+    public void notifyNoGame(Player player) {
+        if (!enabled) return;
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            if (player.isOnline()) player.sendPluginMessage(plugin, CHANNEL_IN,
+                    ("{\"type\":\"NO_GAME\",\"uuid\":\"" + player.getUniqueId() + "\"}")
+                            .getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        }, 20L);
     }
 
     /**

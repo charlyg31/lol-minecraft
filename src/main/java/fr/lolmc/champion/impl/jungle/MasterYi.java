@@ -136,7 +136,7 @@ public final class MasterYi extends BaseChampion implements fr.lolmc.champion.ba
             final double monsterBonus=new double[]{60,85,110,135,160}[rank];
             final org.bukkit.entity.LivingEntity primary=tgt;
             final java.util.List<org.bukkit.entity.LivingEntity> marked=new java.util.ArrayList<>();
-            new org.bukkit.scheduler.BukkitRunnable(){
+            new fr.lolmc.champion.kit.EffectTask(){
                 int n=0, t=0; org.bukkit.entity.LivingEntity last=primary; Location from=start;
                 @Override public void run(){
                     t++;
@@ -213,7 +213,7 @@ public final class MasterYi extends BaseChampion implements fr.lolmc.champion.ba
             Fx.shield(c, Material.YELLOW_STAINED_GLASS, 10); // les 0,5 s à 70 %
             s.addPercentDamageReduction(0.70);
             meditate.put(c.getUniqueId(), 0.70);
-            new org.bukkit.scheduler.BukkitRunnable(){
+            new fr.lolmc.champion.kit.EffectTask(){
                 int t=0; double applied=0.70;
                 void end(){
                     cancel(); channeling.remove(id); Fx.clear(halo);
@@ -282,7 +282,7 @@ public final class MasterYi extends BaseChampion implements fr.lolmc.champion.ba
             if(active) return; // déjà lancé : la durée seule repart
             s.addBonusAttackSpeed(asBonus);
             var cc=fr.lolmc.LolPlugin.getInstance().getCCManager();
-            new org.bukkit.scheduler.BukkitRunnable(){
+            new fr.lolmc.champion.kit.EffectTask(){
                 Location last=c.getLocation();
                 @Override public void run(){
                     if(!c.isOnline() || !Kit.alive(c) || System.currentTimeMillis()>=highlanderUntil.getOrDefault(id,0L)){

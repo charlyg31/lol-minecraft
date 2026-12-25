@@ -68,6 +68,7 @@ public class LolCommand extends Command implements TabExecutor {
             case "leave", "quitter", "stop" -> handleLeave(player);
             case "accepte", "accept", "oui", "yes" -> plugin.getQueueManager().acceptFill(player);
             case "refuse", "refuser", "non", "no"  -> plugin.getQueueManager().refuseFill(player);
+            case "rejoin", "rejoindre", "reconnect" -> plugin.getQueueManager().rejoin(player);
             case "boutique"          -> handleStore(player);
             case "all"               -> handleQueue(player, List.of("TOP","JUNGLE","MID","ADC","SUPPORT"));
             default                  -> handleQueueArgs(player, args);
@@ -85,6 +86,10 @@ public class LolCommand extends Command implements TabExecutor {
             return;
         }
         if (player.getServer().getInfo().equals(game)) { openStore(player, game, false); return; }
+        if (plugin.getQueueManager().isAway(player.getUniqueId())) {
+            plugin.getQueueManager().sendRejoinHint(player);
+            return;
+        }
         if (plugin.getQueueManager().isInQueue(player.getUniqueId())) {
             player.sendMessage(new TextComponent("§cQuitte d'abord la file (§e/lol leave§c) pour ouvrir la boutique."));
             return;
@@ -153,7 +158,8 @@ public class LolCommand extends Command implements TabExecutor {
      */
     private void handleQueue(ProxiedPlayer player, List<String> roles) {
         if (plugin.getQueueManager().isInGame(player.getUniqueId())) {
-            player.sendMessage(new TextComponent("§cTu es déjà en partie."));
+            if (plugin.getQueueManager().isAway(player.getUniqueId())) plugin.getQueueManager().sendRejoinHint(player);
+            else player.sendMessage(new TextComponent("§cTu es déjà en partie."));
             return;
         }
         BungeePartyManager pm = plugin.getPartyManager();
@@ -225,6 +231,7 @@ public class LolCommand extends Command implements TabExecutor {
         p.sendMessage(new TextComponent("§e/lol stop    §8— §7Arrêter la recherche (alias : leave)"));
         p.sendMessage(new TextComponent("§e/lol accepte §8— §7Accepter une proposition de fill"));
         p.sendMessage(new TextComponent("§e/lol refuse  §8— §7Refuser une proposition de fill"));
+        p.sendMessage(new TextComponent("§e/lol rejoin  §8— §7Revenir dans ta partie en cours"));
         p.sendMessage(new TextComponent("§e/lol party §8— §7Gestion du groupe"));
         p.sendMessage(new TextComponent("§e/lol boutique §8— §7Acheter des champions et des skins avec tes points"));
     }
@@ -253,7 +260,7 @@ public class LolCommand extends Command implements TabExecutor {
 
         if (args.length == 1) {
             return filter(List.of("top","jungle","mid","adc","support","all",
-                "leave","stop","party","accepte","refuse","boutique"), cur);
+                "leave","stop","party","accepte","refuse","boutique","rejoin"), cur);
         }
 
         String sub = args[0].toLowerCase();

@@ -212,7 +212,7 @@ public final class TargetingUtil {
         Vector dir = direction.clone().normalize();
         List<LivingEntity> hit = new ArrayList<>();
         var proj = visual != null ? VisualEffectUtil.spawnProjectile(start, dir, visual, size) : null;
-        new org.bukkit.scheduler.BukkitRunnable() {
+        new fr.lolmc.champion.kit.EffectTask() {
             double travelled = 0;
             int age = 0;
             Location pos = start.clone();
@@ -255,7 +255,7 @@ public final class TargetingUtil {
      * et s'arrête contre un mur. Avant, une simple poussée la laissait souvent à mi-chemin.
      */
     public static void pullTo(LivingEntity target, Player puller, double stopDist, double speed) {
-        new org.bukkit.scheduler.BukkitRunnable() {
+        new fr.lolmc.champion.kit.EffectTask() {
             int t = 0;
             @Override public void run() {
                 if (target.isDead() || !target.isValid() || !puller.isOnline()
@@ -289,7 +289,7 @@ public final class TargetingUtil {
         Location start = origin.clone();
         var proj = visual != null ? VisualEffectUtil.spawnProjectile(start,
                 target.getLocation().add(0, 1, 0).toVector().subtract(start.toVector()), visual, size) : null;
-        new org.bukkit.scheduler.BukkitRunnable() {
+        new fr.lolmc.champion.kit.EffectTask() {
             Location pos = start.clone();
             int age = 0;
             @Override public void run() {
