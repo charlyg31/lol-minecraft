@@ -9,6 +9,7 @@ commando:
     objets: [STICK, OAK_SAPLING]
     arme: WOODEN
     son: "block.leaf_litter.break 0.8"
+  attaque: {modele: rateau, style: balaye, eclat: feuille}
   modeles:
     sifflet:
       - "YELLOW_CONCRETE 0 0.4 0 0.36 0.56 0.6"
@@ -100,6 +101,7 @@ steel_legion:
     objets: [SNOWBALL, ICE]
     arme: IRON
     son: "block.glass.break 1.4"
+  attaque: {modele: crosse, style: balaye, eclat: palet}
   modeles:
     palet:
       - "BLACK_CONCRETE 0 0.12 0 0.9 0.24 0.5"
@@ -188,6 +190,7 @@ demacia_vice:
     objets: [NAUTILUS_SHELL, HEART_OF_THE_SEA]
     arme: DIAMOND
     son: "block.bubble_column.upwards_inside 1.2"
+  attaque: {modele: ancre, style: balaye, eclat: crabe}
   modeles:
     mouette:
       - "WHITE_CONCRETE 0 0.4 0 0.36 0.36 0.8"

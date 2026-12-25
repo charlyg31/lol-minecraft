@@ -9,6 +9,7 @@ printemps:
     objets: [PINK_TULIP, DANDELION]
     arme: GOLDEN
     son: "block.note_block.trumpet 1"
+  attaque: {modele: mat_rubans, style: pique, eclat: tulipe}
   modeles:
     tulipe:
       - "GREEN_CONCRETE 0 0.5 -0.5 0.14 0.14 2.4"
@@ -104,6 +105,7 @@ tempete:
     objets: [HEART_OF_THE_SEA, NAUTILUS_SHELL]
     arme: IRON
     son: "item.goat_horn.sound.2 1.2"
+  attaque: {modele: rame, style: pique, eclat: mouette}
   modeles:
     manche_a_air:
       - "IRON_BLOCK 0 1.5 0 0.12 3 0.12"

@@ -9,6 +9,7 @@ queen:
     objets: [PAPER, GOLD_INGOT]
     arme: GOLDEN
     son: "block.note_block.trumpet 1.2"
+  attaque: {modele: parchemin, style: vole, eclat: trompettes}
   modeles:
     trompettes:   # quatre trompettes à fanion autour d'elle
       - "GOLD_BLOCK 0.65 0 0 0.7 0.09 0.09"
@@ -112,6 +113,7 @@ project:
     objets: [TROPICAL_FISH, NAUTILUS_SHELL]
     arme: COPPER
     son: "entity.dolphin.splash 1.2"
+  attaque: {modele: poisson_raye, style: vole, eclat: corail}
   modeles:
     banc:   # quatre poissons qui nagent en rond
       - "YELLOW_CONCRETE 1 0 0 0.14 0.32 0.5"
@@ -207,7 +209,7 @@ project:
   r:
     remplace: {PACKED_ICEx11-940c: sous_marin, LIGHT_BLUE_STAINED_GLASSx5-53be: scaphandre}
     effets:
-      - {quand: impact, anim: couronne, modele: corail, n: 7, taille: 1.1, duree: 40}
+      - {quand: impact, anim: couronne, modele: corail, n: 7, taille: 0.6, duree: 40}
 
 cosmic:
   idee: "Éclaireuse de la nuit étoilée : veillée au camp, guimauves grillées, chouette et comète"
@@ -219,6 +221,7 @@ cosmic:
     objets: [GLOWSTONE_DUST, FIREWORK_STAR]
     arme: GOLDEN
     son: "block.campfire.crackle 1.3"
+  attaque: {modele: etoile_filante, style: vole, eclat: comete}
   modeles:
     guimauves:   # quatre brochettes qui grillent autour d'elle
       - "BROWN_CONCRETE 0.55 0 0 0.7 0.07 0.07"

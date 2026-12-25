@@ -9,6 +9,7 @@ true_damage:
     objets: [WIND_CHARGE, STRING]
     arme: IRON
     son: "entity.breeze.shoot 1.3"
+  attaque: {modele: losange, style: balaye, eclat: spirale}
   modeles:
     losange:
       - "RED_CONCRETE 0 0.95 0 0.9 0.24 0.07"
@@ -111,6 +112,7 @@ blood_moon:
     objets: [NETHER_STAR, GLOWSTONE_DUST]
     arme: GOLDEN
     son: "block.note_block.chime 0.9"
+  attaque: {modele: etoile_filante, style: balaye, eclat: lampion}
   modeles:
     lampion:
       - "BLACK_CONCRETE 0 0.14 0 0.4 0.1 0.4"

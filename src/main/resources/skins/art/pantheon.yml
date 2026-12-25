@@ -9,6 +9,7 @@ printemps:
     objets: [SWEET_BERRIES, SUGAR]
     arme: IRON
     son: "block.cake.add_candle 0.8"
+  attaque: {modele: fouet, style: pique, eclat: cupcake}
   modeles:
     fouet:
       - "SPRUCE_PLANKS 0 0 -1 0.16 0.16 1.1"
@@ -115,6 +116,7 @@ tempete:
     objets: [EGG, SUGAR]
     arme: WOODEN
     son: "item.trident.thunder 1.8"
+  attaque: {modele: rouleau, style: pique, eclat: eclair_chocolat}
   modeles:
     eclair_chocolat:
       - "ORANGE_TERRACOTTA 0 0 0 0.44 0.3 2.86"

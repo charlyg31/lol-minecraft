@@ -9,6 +9,7 @@ corail:
     objets: [STRING, NAUTILUS_SHELL]
     arme: COPPER
     son: "entity.sheep.shear 1.3"
+  attaque: {modele: poisson_aiguille, style: vole, eclat: etoile_boutons}
   modeles:
     oursin_epingles:
       - "PURPLE_CONCRETE 0 0.5 0 0.6 0.4 0.4"
@@ -105,6 +106,7 @@ cristal:
     objets: [AMETHYST_SHARD, STRING]
     arme: DIAMOND
     son: "block.amethyst_block.chime 1.5"
+  attaque: {modele: aiguille, style: vole, eclat: flocon_dentelle}
   modeles:
     aiguille:
       - "AMETHYST_BLOCK 0 0 0.2 0.12 0.12 1.2"

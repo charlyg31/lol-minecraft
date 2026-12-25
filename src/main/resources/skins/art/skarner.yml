@@ -9,6 +9,7 @@ corail:
     objets: [HEART_OF_THE_SEA, NAUTILUS_SHELL]
     arme: GOLDEN
     son: "block.coral_block.place 0.8"
+  attaque: {modele: tentacule_bague, style: pique, eclat: bague}
   modeles:
     huitre_a_perle:
       - "CYAN_TERRACOTTA 0 0.2 0 1.4 0.3 1"
@@ -110,6 +111,7 @@ tempete:
     objets: [DIAMOND, CLOCK]
     arme: DIAMOND
     son: "block.anvil.place 1.7"
+  attaque: {modele: tenailles, style: pique, eclat: diamant}
   modeles:
     nuage_a_diamant:   # nuage d'orage avec un énorme diamant pris dedans
       - "GRAY_CONCRETE 0 0.4 -0.1 1.4 0.5 1"

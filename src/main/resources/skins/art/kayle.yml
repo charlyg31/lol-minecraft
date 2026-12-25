@@ -9,6 +9,7 @@ hiver:
     objets: [SNOWBALL, LIGHT_BLUE_STAINED_GLASS_PANE]
     arme: IRON
     son: "block.glass.place 1.4"
+  attaque: {modele: fer_a_souder, style: balaye, eclat: flocon}
   modeles:
     flocon:
       - "LIGHT_BLUE_STAINED_GLASS 0 0.7 0 0.34 0.34 0.14"
@@ -114,6 +115,7 @@ corail:
     objets: [PINK_STAINED_GLASS_PANE, TROPICAL_FISH]
     arme: GOLDEN
     son: "block.amethyst_block.chime 1.2"
+  attaque: {modele: kaleidoscope, style: balaye, eclat: poisson}
   modeles:
     poisson:
       - "ORANGE_CONCRETE 0 0.4 0.1 0.2 0.5 0.6"

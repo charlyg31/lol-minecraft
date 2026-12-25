@@ -9,6 +9,7 @@ huntress:
     objets: [WHEAT, APPLE]
     arme: COPPER
     son: "block.leaf_litter.break 1.3"
+  attaque: {modele: feuille_boomerang, style: roule, eclat: marron}
   modeles:
     feuille_boomerang:
       - "ORANGE_CONCRETE 0 0 0 0.8 0.1 0.8"
@@ -103,6 +104,7 @@ snow_day:
     objets: [SNOWBALL, ICE]
     arme: DIAMOND
     son: "block.snow.break 1.2"
+  attaque: {modele: flocon, style: roule, eclat: moufle}
   modeles:
     flocon:
       - "SNOW_BLOCK 0 0 0 0.4 0.16 0.4"

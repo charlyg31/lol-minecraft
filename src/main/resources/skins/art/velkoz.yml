@@ -9,6 +9,7 @@ braise:
     objets: [BLAZE_POWDER, SPYGLASS]
     arme: COPPER
     son: "block.lava.extinguish 1.4"
+  attaque: {modele: verre_en_fusion, style: vole, eclat: loupe}
   modeles:
     verre_en_fusion:          # boule de verre brûlante encore collée à la canne
       - "ORANGE_STAINED_GLASS 0 0.5 0.3 0.8 0.8 0.8"
@@ -87,10 +88,11 @@ braise:
     effets:
       - {quand: zone, anim: couronne, modele: loupe, n: 5, taille: 0.7}
   r:
+    voir: true
     remplace: {WHITE_CONCRETEx8-835a: rayon_phare}
     effets:
       - {quand: lancer, anim: porte, modele: lunettes_soleil, taille: 1.2, duree: 50}
-      - {quand: touche, anim: jaillit, modele: phare, taille: 0.9, duree: 24}
+      - {quand: touche, anim: jaillit, modele: phare, taille: 0.5, duree: 24}
 
 royal:
   idee: "Opticien royal : examen de la vue du roi, monocle à chaînette, tableau de lettres et kaléidoscope"
@@ -102,6 +104,7 @@ royal:
     objets: [SPYGLASS, GOLD_NUGGET]
     arme: GOLDEN
     son: "item.spyglass.use 0.9"
+  attaque: {modele: monocle, style: vole, eclat: coffret_verres}
   modeles:
     monocle:                  # il vole le verre en avant, sa chaînette derrière
       - "GOLD_BLOCK 0 0.92 0.4 0.5 0.12 0.16"

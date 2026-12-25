@@ -9,6 +9,7 @@ nuit:
     objets: [CLOCK, COAL]
     arme: GOLDEN
     son: "block.bell.use 0.8"
+  attaque: {modele: essieu, style: abat, eclat: billet}
   modeles:
     locomotive:
       - BLUE_CONCRETE 0 0.75 -0.1 0.86 0.7 1.4
@@ -117,6 +118,7 @@ corail:
     objets: [TURTLE_SCUTE, NAUTILUS_SHELL]
     arme: COPPER
     son: "block.conduit.activate 1.4"
+  attaque: {modele: cone, style: abat, eclat: arret_etoile}
   modeles:
     tortue_bus:
       - ORANGE_CONCRETE 0 0.7 -0.2 1.1 0.6 1.3

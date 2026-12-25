@@ -9,6 +9,7 @@ printemps:
     objets: [PINK_TULIP, FEATHER]
     arme: WOODEN
     son: "block.note_block.flute 1.4"
+  attaque: {modele: muguet, style: vole, eclat: oiseau_chanteur}
   modeles:
     tulipe_trompette:
       - "GREEN_CONCRETE 0 0.4 0 0.12 0.8 0.12"
@@ -116,6 +117,7 @@ tempete:
     objets: [LIGHTNING_ROD, PAPER]
     arme: IRON
     son: "block.note_block.basedrum 0.6"
+  attaque: {modele: note_orage, style: vole, eclat: cymbale}
   modeles:
     timbale:
       - "COPPER_BLOCK 0 0.55 0 1.1 0.5 0.8"

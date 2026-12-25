@@ -9,6 +9,7 @@ printemps:
     objets: [DANDELION, COD]
     arme: STONE
     son: "block.barrel.open 0.8"
+  attaque: {modele: arete, style: vole, eclat: trognon}
   modeles:
     poubelle_fleurie:
       - "GREEN_CONCRETE 0 0.4 0 0.7 0.8 0.7"
@@ -98,6 +99,7 @@ automne:
     objets: [ORANGE_DYE, STICK]
     arme: IRON
     son: "block.azalea_leaves.place 0.7"
+  attaque: {modele: ver_de_terre, style: vole, eclat: feuille_erable}
   modeles:
     sac_feuilles:
       - "BLACK_CONCRETE 0 0.4 0 0.8 0.7 0.7"

@@ -9,6 +9,7 @@ corail:
     objets: [NAUTILUS_SHELL, HEART_OF_THE_SEA]
     arme: DIAMOND
     son: "block.bubble_column.bubble_pop 1.2"
+  attaque: {modele: rapiere_corail, style: pique, eclat: castagnettes}
   modeles:
     hippocampe:                   # de profil, tête vers l'avant
       - "ORANGE_CONCRETE 0 1.2 0.1 0.24 0.3 0.34"
@@ -104,6 +105,7 @@ cristal:
     objets: [AMETHYST_SHARD, QUARTZ]
     arme: DIAMOND
     son: "block.note_block.chime 1.6"
+  attaque: {modele: aiguille_verre, style: pique, eclat: ballerine}
   modeles:
     chausson:                     # chausson de danse sur sa pointe, rubans
       - "PINK_CONCRETE 0 0.12 0.06 0.18 0.26 0.18"

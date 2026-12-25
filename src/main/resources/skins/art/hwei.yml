@@ -10,6 +10,7 @@ nuit:
     objets: [GLOW_INK_SAC, GLOWSTONE_DUST]
     arme: GOLDEN
     son: "item.book.page_turn 0.7"
+  attaque: {modele: plume, style: vole, eclat: comete}
   modeles:
     comete:
       - "YELLOW_CONCRETE 0 0.4 0.45 0.62 0.62 0.62"
@@ -109,6 +110,7 @@ automne:
     objets: [WRITABLE_BOOK, INK_SAC]
     arme: WOODEN
     son: "block.azalea_leaves.break 0.9"
+  attaque: {modele: pinceau_feu, style: vole, eclat: encrier_gland}
   modeles:
     herisson:
       - "BROWN_CONCRETE 0 0.34 -0.12 0.7 0.56 0.8"

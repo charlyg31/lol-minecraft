@@ -8,6 +8,7 @@ import fr.lolmc.champion.base.EmpoweredAttack;
 import fr.lolmc.champion.kit.Fx.Part;
 import fr.lolmc.champion.kit.Fx;
 import fr.lolmc.champion.kit.Kit;
+import fr.lolmc.champion.kit.SkinFx;
 import fr.lolmc.champion.kit.Recast;
 import fr.lolmc.champion.kit.Stealth;
 import fr.lolmc.stats.ChampionStats;
@@ -96,6 +97,7 @@ public final class TwistedFate extends BaseChampion {
             if (deck < 3) { deck++; return; }
             deck = 0;
             Kit.magic(c, t, ((E) getAbility(3)).dmg(s));
+            SkinFx.proc(c, 3, t);
             Fx.cut(t, Material.PURPLE_STAINED_GLASS, 3);
         }
     }

@@ -9,6 +9,7 @@ hiver:
     objets: [SNOWBALL, PAPER]
     arme: DIAMOND
     son: "block.snow.break 1.3"
+  attaque: {modele: carte_flocon, style: roule, eclat: de_givre}
   modeles:
     carte_flocon:
       - "WHITE_CONCRETE 0 0 0 0.9 0.06 1.3"
@@ -117,6 +118,7 @@ printemps:
     objets: [OXEYE_DAISY, PAPER]
     arme: GOLDEN
     son: "item.bundle.drop_contents 1.2"
+  attaque: {modele: carte_trefle, style: roule, eclat: coccinelle_de}
   modeles:
     carte_trefle:
       - "WHITE_CONCRETE 0 0 0 0.9 0.06 1.3"

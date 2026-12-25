@@ -9,6 +9,7 @@ printemps:
     objets: [MILK_BUCKET, OXEYE_DAISY]
     arme: IRON
     son: "entity.cow.milk 0.9"
+  attaque: {modele: bouteille, style: abat, eclat: cloche}
   modeles:
     bidon:
       - "IRON_BLOCK 0 0.4 0 0.7 0.8 0.7"
@@ -111,6 +112,7 @@ automne:
     objets: [HONEYCOMB, BREAD]
     arme: WOODEN
     son: "block.barrel.close 0.7"
+  attaque: {modele: pointe, style: abat, eclat: crottin}
   modeles:
     meule:
       - "ORANGE_TERRACOTTA -0.32 0.24 0.32 0.62 0.46 0.62"

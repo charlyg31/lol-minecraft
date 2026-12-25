@@ -9,6 +9,7 @@ hiver:
     objets: [SWEET_BERRIES, SNOWBALL]
     arme: IRON
     son: "block.snow.break 1.2"
+  attaque: {modele: flechette_de_houx, style: vole, eclat: boule_de_gui}
   modeles:
     flechette_de_houx:
       - "SPRUCE_PLANKS 0 0 0.1 0.08 0.08 1.2"
@@ -107,6 +108,7 @@ printemps:
     objets: [SWEET_BERRIES, LILY_OF_THE_VALLEY]
     arme: WOODEN
     son: "block.sweet_berry_bush.pick_berries 1.3"
+  attaque: {modele: asperge_lancee, style: vole, eclat: fraise_effrontee}
   modeles:
     asperge_lancee:
       - "LIME_CONCRETE 0 0 -0.1 0.16 0.16 1.2"

@@ -9,6 +9,7 @@ nuit:
     objets: [POTION, GLOWSTONE_DUST]
     arme: GOLDEN
     son: "item.bottle.empty 0.8"
+  attaque: {modele: magnum_etoile, style: abat, eclat: bouchon_comete}
   modeles:
     fut_de_lune:
       - "BLUE_CONCRETE 0 0.5 0 0.8 0.8 1.2"
@@ -98,6 +99,7 @@ cristal:
     objets: [GLASS_BOTTLE, DIAMOND]
     arme: DIAMOND
     son: "block.glass.break 1.4"
+  attaque: {modele: carafe_taillee, style: abat, eclat: grappe_de_givre}
   modeles:
     carafe_taillee:
       - "RED_CONCRETE 0 0.3 0 0.9 0.42 0.9"

@@ -9,6 +9,7 @@ braise:
     objets: [RABBIT_STEW, BOWL]
     arme: COPPER
     son: "block.campfire.crackle 0.8"
+  attaque: {modele: renard_piment, style: croise, eclat: gong}
   modeles:
     renard_piment:
       - ORANGE_CONCRETE 0 0.5 0 0.84 0.6 0.6
@@ -115,6 +116,7 @@ tempete:
     objets: [WIND_CHARGE, LIGHTNING_ROD]
     arme: IRON
     son: "entity.breeze.shoot 0.9"
+  attaque: {modele: tambour_tonnerre, style: croise, eclat: girouette}
   modeles:
     tambour_tonnerre:
       - RED_CONCRETE 0 0.5 0 1 0.7 0.7

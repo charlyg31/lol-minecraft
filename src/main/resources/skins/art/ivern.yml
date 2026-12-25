@@ -9,6 +9,7 @@ royal:
     objets: [ROSE_BUSH, GOLDEN_CARROT]
     arme: GOLDEN
     son: "block.flowering_azalea.place 1.1"
+  attaque: {modele: rose_longue, style: vole, eclat: bouquet}
   modeles:
     rose_longue:                  # rose lancée comme une flèche
       - "GREEN_CONCRETE 0 0 -0.4 0.12 0.12 2.8"
@@ -100,6 +101,7 @@ cristal:
     objets: [AMETHYST_SHARD, DIAMOND]
     arme: DIAMOND
     son: "block.amethyst_cluster.place 1.3"
+  attaque: {modele: tulipe_facettes, style: vole, eclat: goutte_rosee}
   modeles:
     tige_prisme:                  # liane articulée en prismes, bourgeon taillé
       - "OXIDIZED_COPPER 0 0 0.6 0.24 0.24 0.8"

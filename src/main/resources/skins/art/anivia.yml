@@ -9,6 +9,7 @@ braise:
     objets: [BLAZE_POWDER, POPPY]
     arme: GOLDEN
     son: "block.note_block.guitar 0.9"
+  attaque: {modele: castagnettes, style: vole, eclat: tambourin}
   modeles:
     tambourin:
       - "SMOOTH_SANDSTONE 0 0.7 0 1 1 0.12"
@@ -106,6 +107,7 @@ royal:
     objets: [PINK_TULIP, GOLD_NUGGET]
     arme: GOLDEN
     son: "block.note_block.chime 1.4"
+  attaque: {modele: chausson, style: vole, eclat: bouquet}
   modeles:
     boite_musique:
       - "PURPLE_CONCRETE 0 0.28 0 1.2 0.5 0.9"

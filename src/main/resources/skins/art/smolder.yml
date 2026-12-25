@@ -9,6 +9,7 @@ nuit:
     objets: [FIREWORK_STAR, GLOWSTONE_DUST]
     arme: GOLDEN
     son: "item.firecharge.use 1.3"
+  attaque: {modele: torche_jonglee, style: roule, eclat: comete}
   modeles:
     torche_jonglee:
       - "SPRUCE_PLANKS 0 0.3 0 0.14 0.7 0.14"
@@ -116,6 +117,7 @@ corail:
     objets: [PUFFERFISH, PRISMARINE_CRYSTALS]
     arme: DIAMOND
     son: "entity.generic.splash 1.5"
+  attaque: {modele: poisson_globe, style: vole, eclat: bulle}
   modeles:
     poisson_globe:                 # bouche vers l'avant
       - "YELLOW_CONCRETE 0 0.5 0 0.9 0.66 0.66"

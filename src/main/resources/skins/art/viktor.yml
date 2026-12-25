@@ -9,6 +9,7 @@ printemps:
     objets: [PINK_TULIP, HONEYCOMB]
     arme: COPPER
     son: "item.bone_meal.use 1.2"
+  attaque: {modele: abeille, style: vole, eclat: papillon}
   modeles:
     pot_semis:
       - "ORANGE_TERRACOTTA 0 0.25 0 0.5 0.5 0.5"
@@ -114,6 +115,7 @@ automne:
     objets: [CARROT, WHEAT]
     arme: WOODEN
     son: "item.hoe.till 0.8"
+  attaque: {modele: carotte, style: vole, eclat: citrouille}
   modeles:
     carotte:
       - "ORANGE_CONCRETE 0 0 -0.2 0.4 0.4 0.4"
@@ -201,6 +203,7 @@ automne:
     effets:
       - {quand: touche, anim: eclate, modele: brouette, taille: 0.8}
   r:
+    voir: true
     remplace: {PURPLE_CONCRETEx11-7c1a: champignon_volant}
     effets:
       - {quand: zone, anim: pluie, modele: citrouille, n: 8, taille: 0.6, duree: 60}

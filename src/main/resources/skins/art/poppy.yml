@@ -9,6 +9,7 @@ nuit:
     objets: [GLOWSTONE_DUST, STICK]
     arme: GOLDEN
     son: "block.wood.place 0.7"
+  attaque: {modele: maillet_lune, style: abat, eclat: etoile_clouee}
   modeles:
     maillet_lune:
       - "DARK_OAK_PLANKS 0 0 1.15 0.14 0.14 2.1"
@@ -111,6 +112,7 @@ tempete:
     objets: [FEATHER, IRON_NUGGET]
     arme: IRON
     son: "entity.breeze.wind_burst 0.8"
+  attaque: {modele: marteau_poutre, style: abat, eclat: planche_clous}
   modeles:
     marteau_poutre:
       - "OAK_PLANKS 0 0 1.1 0.16 0.16 2"

@@ -9,6 +9,7 @@ corail:
     objets: [TROPICAL_FISH, NAUTILUS_SHELL]
     arme: COPPER
     son: "entity.dolphin.splash 0.9"
+  attaque: {modele: ballon, style: pique, eclat: bouee}
   modeles:
     planche:
       - "RED_CONCRETE 0 0 0 0.9 0.14 1.7"
@@ -97,6 +98,7 @@ cristal:
     objets: [SNOWBALL, LEAD]
     arme: IRON
     son: "block.powder_snow.break 0.8"
+  attaque: {modele: moufle, style: pique, eclat: tonnelet}
   modeles:
     luge:
       - "SPRUCE_PLANKS 0.38 0 0 0.12 0.14 2"

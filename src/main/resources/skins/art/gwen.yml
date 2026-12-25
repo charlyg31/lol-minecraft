@@ -9,6 +9,7 @@ nuit:
     objets: [GLOWSTONE_DUST, CLOCK]
     arme: GOLDEN
     son: "block.amethyst_block.chime 0.8"
+  attaque: {modele: lame_etoilee, style: croise, eclat: epingle_comete}
   modeles:
     lame_etoilee:   # une branche des ciseaux, pointe vers l'avant
       - "BLUE_CONCRETE 0 0 0.35 0.2 0.06 1.9"
@@ -97,6 +98,7 @@ cristal:
     objets: [DIAMOND, AMETHYST_SHARD]
     arme: DIAMOND
     son: "block.glass.hit 1.6"
+  attaque: {modele: lame_cristal, style: croise, eclat: bouton}
   modeles:
     lame_cristal:
       - "DIAMOND_BLOCK 0 0 0.2 0.18 0.08 1.5"

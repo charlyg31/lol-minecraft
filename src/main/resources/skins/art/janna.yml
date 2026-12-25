@@ -9,6 +9,7 @@ hextech:
     objets: [AMETHYST_SHARD, PRISMARINE_CRYSTALS]
     arme: DIAMOND
     son: "block.amethyst_block.chime 1.2"
+  attaque: {modele: helice, style: roule, eclat: libellule}
   modeles:
     toupie:
       - "GOLD_BLOCK 0 0.12 0 0.14 0.24 0.14"
@@ -69,6 +70,7 @@ hextech:
       - "AMETHYST_BLOCK 0 1.52 -0.36 0.26 0.08 0.6"
       - "GOLD_BLOCK 0 1.6 0 0.22 0.2 0.22"
   q:
+    voir: true
     remplace: {WHITE_STAINED_GLASSx8-396f: toupie}
     effets:
       - {quand: touche, anim: envole, modele: helice, n: 3, taille: 0.6}
@@ -96,6 +98,7 @@ medieval:
     objets: [GOLDEN_HELMET, FEATHER]
     arme: GOLDEN
     son: "item.goat_horn.sound.0 1.4"
+  attaque: {modele: pigeon, style: vole, eclat: couronne}
   modeles:
     montgolfiere:
       - "SPRUCE_PLANKS 0 0.2 0 0.5 0.36 0.5"
@@ -165,6 +168,7 @@ medieval:
       - "WHITE_CONCRETE 0.4 1.4 -2.6 0.66 1.1 0.08"
       - "GOLD_BLOCK 0 2.08 -2.6 0.24 0.2 0.24"
   q:
+    voir: true
     remplace: {WHITE_STAINED_GLASSx8-396f: montgolfiere}
     effets:
       - {quand: impact, anim: fonce, modele: couronne, n: 3, taille: 0.6}

@@ -21,7 +21,7 @@ LolMC est un plugin Paper qui recrée une vraie partie de MOBA : trois voies, un
 
 - **173 champions**, chacun avec son passif et ses 4 sorts. Dégâts, délais, coûts et portées suivent le patch 26.20 de LoL.
 - **Des sorts animés** en vrais modèles de blocs : haches géantes, requin, tornades, cages…
-- **524 skins originaux**, dont 351 avec leurs propres sorts dessinés sur mesure. Annie Panda se bat avec un panda géant, Cho'Gath boulanger lance des tartes.
+- **524 skins originaux**, dont 351 avec leurs propres sorts et 350 avec leur propre attaque de base. Annie Panda se bat avec un panda géant, Cho'Gath boulanger lance des tartes.
 - **Une partie complète** : sbires, 22 tourelles, inhibiteurs, dragons, Héraut, Baron, plantes, buissons et balises.
 - **Objets, runes et sorts d'invocateur**, avec boutique à la fontaine.
 - **File d'attente avec rôles et groupes**, sélection des champions, parties normales et classées.

@@ -9,6 +9,7 @@ hiver:
     objets: [PRISMARINE_CRYSTALS, COMPASS]
     arme: IRON
     son: "block.glass.break 0.6"
+  attaque: {modele: carotte_glace, style: pique, eclat: foreuse}
   modeles:
     carotte_glace:            # échantillon foré : des couches bien rangées, tourné vers l'avant
       - "WHITE_CONCRETE 0 0.4 0.6 0.44 0.44 0.3"
@@ -96,6 +97,7 @@ royal:
     objets: [EMERALD, GOLD_NUGGET]
     arme: GOLDEN
     son: "block.amethyst_block.break 0.8"
+  attaque: {modele: diamant, style: croise, eclat: couronne_joyaux}
   modeles:
     diamant:                  # pierre taillée, la pointe vers l'avant
       - "DIAMOND_BLOCK 0 0.5 -0.34 0.72 0.72 0.16"

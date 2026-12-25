@@ -9,6 +9,7 @@ printemps:
     objets: [SNOWBALL, LILY_OF_THE_VALLEY]
     arme: DIAMOND
     son: "block.glass.hit 1.5"
+  attaque: {modele: patin, style: balaye, eclat: nenuphar}
   modeles:
     patin:
       - "WHITE_CONCRETE 0 0.44 0.12 0.32 0.3 0.8"
@@ -96,6 +97,7 @@ automne:
     objets: [LEATHER_BOOTS, WHEAT]
     arme: COPPER
     son: "block.leaf_litter.break 0.9"
+  attaque: {modele: parapluie_canne, style: balaye, eclat: gland}
   modeles:
     roller:
       - "ORANGE_CONCRETE 0 0.44 0.1 0.36 0.28 0.86"

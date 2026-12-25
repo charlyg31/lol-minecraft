@@ -9,6 +9,7 @@ god_king:
     objets: [GOLD_INGOT, GOLD_NUGGET]
     arme: GOLDEN
     son: "block.anvil.use 1.3"
+  attaque: {modele: marteau_monnaie, style: balaye, eclat: piece}
   modeles:
     marteau_monnaie:
       - "DARK_OAK_PLANKS 0 0 0.75 0.16 0.16 2"
@@ -99,6 +100,7 @@ academy:
     objets: [LIGHTNING_ROD, COPPER_INGOT]
     arme: COPPER
     son: "block.copper.hit 0.7"
+  attaque: {modele: hache_foudre, style: balaye, eclat: eclair_forge}
   modeles:
     hache_foudre:
       - "OXIDIZED_COPPER 0 0 0.75 0.15 0.15 2"

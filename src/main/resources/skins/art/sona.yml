@@ -9,6 +9,7 @@ braise:
     objets: [BLAZE_POWDER, FIRE_CHARGE]
     arme: NETHERITE
     son: "block.note_block.guitar 0.7"
+  attaque: {modele: diapason, style: vole, eclat: metronome}
   modeles:
     diapason:
       - "BLACK_CONCRETE 0 0 -0.8 0.14 0.14 0.7"
@@ -113,6 +114,7 @@ automne:
     objets: [STICK, HONEYCOMB]
     arme: COPPER
     son: "block.note_block.banjo 1.1"
+  attaque: {modele: note_glands, style: vole, eclat: violon}
   modeles:
     violon:
       - "ORANGE_TERRACOTTA 0 0 -0.7 0.76 0.2 0.5"

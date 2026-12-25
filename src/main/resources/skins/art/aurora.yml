@@ -9,6 +9,7 @@ printemps:
     objets: [BOOK, PINK_TULIP]
     arme: GOLDEN
     son: "item.book.page_turn 1.3"
+  attaque: {modele: marque_page, style: vole, eclat: livre_papillon}
   modeles:
     livre_papillon:
       - "MAGENTA_CONCRETE 0 0 0 0.12 0.14 1"
@@ -115,6 +116,7 @@ automne:
     objets: [WRITTEN_BOOK, FEATHER]
     arme: WOODEN
     son: "item.book.page_turn 0.7"
+  attaque: {modele: chandelier, style: vole, eclat: fantome_des_pages}
   modeles:
     fantome_des_pages:
       - "WHITE_CONCRETE 0 0.1 0.35 0.74 0.8 0.6"

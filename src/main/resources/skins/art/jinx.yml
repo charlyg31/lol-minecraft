@@ -9,6 +9,7 @@ star_guardian:
     objets: [NETHER_STAR, CLOCK]
     arme: DIAMOND
     son: "block.amethyst_block.chime 1.3"
+  attaque: {modele: etoile_filante, style: vole, eclat: lune}
   modeles:
     planete:
       - "ORANGE_CONCRETE 0 0.5 0 0.7 0.44 0.7"
@@ -100,6 +101,7 @@ arcane:
     objets: [PINK_TULIP, HONEYCOMB]
     arme: COPPER
     son: "entity.bee.loop_aggressive 1.2"
+  attaque: {modele: bourdon, style: vole, eclat: marguerite}
   modeles:
     tulipe:
       - "GREEN_CONCRETE 0 0.4 -0.35 0.1 0.1 1"
@@ -201,6 +203,7 @@ crime_city:
     objets: [FIREWORK_ROCKET, CAKE]
     arme: GOLDEN
     son: "entity.firework_rocket.launch 0.9"
+  attaque: {modele: champagne, style: vole, eclat: gerbe}
   modeles:
     trompette:
       - "GOLD_BLOCK 0 0.7 0 0.12 0.12 1.2"

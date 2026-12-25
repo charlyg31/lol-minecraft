@@ -9,6 +9,7 @@ hiver:
     objets: [SNOWBALL, GLASS_BOTTLE]
     arme: IRON
     son: "block.glass.hit 1.2"
+  attaque: {modele: canne_a_souffler, style: balaye, eclat: flocon}
   modeles:
     canne_a_souffler:              # tube de fer, verre brûlant au bout
       - "SPRUCE_PLANKS 0 0 -2.4 0.3 0.3 1.1"
@@ -105,6 +106,7 @@ printemps:
     objets: [PINK_TULIP, GLASS_BOTTLE]
     arme: COPPER
     son: "block.glass.place 1.6"
+  attaque: {modele: tulipe_geante, style: balaye, eclat: papillon}
   modeles:
     tulipe_geante:                 # tige vers l'arrière, fleur vers l'avant
       - "GREEN_CONCRETE 0 0 -1.4 0.18 0.18 2.8"

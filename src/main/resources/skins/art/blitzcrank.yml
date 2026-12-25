@@ -9,6 +9,7 @@ goalkeeper:
     objets: [COD, SALMON]
     arme: IRON
     son: "entity.fishing_bobber.splash 0.7"
+  attaque: {modele: hamecon, style: abat, eclat: thon}
   modeles:
     hamecon:
       - "LIGHT_GRAY_CONCRETE 0 0.75 -0.35 0.16 0.16 0.8"
@@ -98,6 +99,7 @@ witch_craft:
     objets: [COOKED_SALMON, COOKED_COD]
     arme: IRON
     son: "block.campfire.crackle 0.7"
+  attaque: {modele: pince_barbecue, style: pique, eclat: sardine}
   modeles:
     pince_barbecue:
       - "LIGHT_GRAY_CONCRETE 0 0.78 0 0.18 0.1 1.2 14"

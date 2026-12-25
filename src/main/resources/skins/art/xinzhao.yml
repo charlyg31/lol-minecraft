@@ -9,6 +9,7 @@ nuit:
     objets: [FIREWORK_STAR, GLOWSTONE_DUST]
     arme: GOLDEN
     son: "block.note_block.pling 1.4"
+  attaque: {modele: canne_comete, style: pique, eclat: lampion_etoile}
   modeles:
     canne_comete:                 # canne de bal, comète au bout, rubans derrière
       - "BLUE_CONCRETE 0 0 1.1 0.13 0.13 2.6"
@@ -113,6 +114,7 @@ corail:
     objets: [NAUTILUS_SHELL, TROPICAL_FISH]
     arme: COPPER
     son: "block.note_block.xylophone 1.3"
+  attaque: {modele: perche_narval, style: pique, eclat: maracas}
   modeles:
     perche_narval:                # perche de danse au bout en corne torsadée
       - "SMOOTH_SANDSTONE 0 0 0.6 0.14 0.14 2.2"

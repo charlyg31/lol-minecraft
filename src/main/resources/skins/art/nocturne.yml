@@ -9,6 +9,7 @@ braise:
     objets: [CHARCOAL, FIRE_CHARGE]
     arme: NETHERITE
     son: "block.blastfurnace.fire_crackle 0.7"
+  attaque: {modele: allumette, style: balaye, eclat: chat_cendre}
   modeles:
     allumette:
       - "SMOOTH_SANDSTONE 0 0.2 -0.2 0.14 0.14 1.1"
@@ -91,6 +92,7 @@ braise:
       - {quand: impact, anim: eclate, modele: reveil_alarme, taille: 1.3}
       - {quand: impact, anim: fonce, modele: chat_cendre, n: 4, taille: 0.7}
   r:
+    voir: true
     remplace: {BLACK_CONCRETEx11-5162: poele_vivant}
     effets:
       - {quand: impact, anim: pluie, modele: seau_charbon, n: 8, taille: 0.8, duree: 60}
@@ -106,6 +108,7 @@ automne:
     objets: [WHEAT, FEATHER]
     arme: WOODEN
     son: "block.leaf_litter.step 0.6"
+  attaque: {modele: epi_mais, style: balaye, eclat: champignon}
   modeles:
     corbeau:
       - "BLACK_CONCRETE 0 0.45 0 0.34 0.34 0.7"

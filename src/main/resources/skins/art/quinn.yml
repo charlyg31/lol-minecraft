@@ -9,6 +9,7 @@ printemps:
     objets: [SPYGLASS, BLUE_EGG]
     arme: WOODEN
     son: "entity.parrot.ambient 1.5"
+  attaque: {modele: hirondelle, style: vole, eclat: nid}
   modeles:
     hirondelle:                   # ailes en faucille, queue fourchue, gorge rouge
       - "BLUE_CONCRETE 0 0 0 0.36 0.3 1"
@@ -96,6 +97,7 @@ cristal:
     objets: [AMETHYST_SHARD, DIAMOND]
     arme: DIAMOND
     son: "block.amethyst_cluster.break 1.5"
+  attaque: {modele: plume_quartz, style: vole, eclat: oeuf_facettes}
   modeles:
     colibri:                      # colibri au long bec, gorge rose
       - "EMERALD_BLOCK 0 0 0 0.4 0.44 0.8"

@@ -9,6 +9,7 @@ god_fist:
     objets: [GOLD_INGOT, GOLDEN_HELMET]
     arme: GOLDEN
     son: "block.bell.use 1.4"
+  attaque: {modele: gant_velours, style: croise, eclat: gong}
   modeles:
     gant_velours:
       - "RED_WOOL 0 0.5 0.25 0.66 0.6 0.6"
@@ -106,6 +107,7 @@ muay_thai:
     objets: [MAGMA_CREAM, BLAZE_POWDER]
     arme: NETHERITE
     son: "item.firecharge.use 0.9"
+  attaque: {modele: poing_lave, style: croise, eclat: volcan}
   modeles:
     poing_lave:
       - "BLACK_CONCRETE 0 0.5 0 0.7 0.6 0.56"

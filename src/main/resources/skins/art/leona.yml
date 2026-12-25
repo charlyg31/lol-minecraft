@@ -9,6 +9,7 @@ solar_eclipse:
     objets: [SPYGLASS, CLOCK]
     arme: IRON
     son: "block.amethyst_block.chime 0.8"
+  attaque: {modele: lampe_torche, style: balaye, eclat: croissant_de_lune}
   modeles:
     hibou:
       - "BROWN_CONCRETE 0 0.45 0 0.6 0.7 0.5"
@@ -100,6 +101,7 @@ pool_party:
     objets: [NAUTILUS_SHELL, TROPICAL_FISH]
     arme: GOLDEN
     son: "entity.generic.splash 1.2"
+  attaque: {modele: planche_de_sauvetage, style: balaye, eclat: oursin}
   modeles:
     sifflet:
       - "RED_CONCRETE 0 0.4 0 0.56 0.56 0.3"

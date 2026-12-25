@@ -9,6 +9,7 @@ hiver:
     objets: [STRING, SNOWBALL]
     arme: IRON
     son: "block.note_block.flute 0.9"
+  attaque: {modele: aiguilles, style: vole, eclat: pelote}
   modeles:
     pelote:
       - "RED_WOOL 0 0.42 0 0.62 0.62 0.62"
@@ -110,6 +111,7 @@ automne:
     objets: [PUMPKIN_SEEDS, WHEAT]
     arme: WOODEN
     son: "block.note_block.didgeridoo 1.4"
+  attaque: {modele: bogue, style: roule, eclat: grappe}
   modeles:
     coloquinte:
       - "ORANGE_CONCRETE 0 0.32 0 0.8 0.6 0.8"

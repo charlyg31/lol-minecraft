@@ -9,6 +9,7 @@ braise:
     objets: [BLAZE_POWDER, FIRE_CHARGE]
     arme: COPPER
     son: "block.campfire.crackle 1.5"
+  attaque: {modele: piment, style: vole, eclat: flamme}
   modeles:
     pizza:
       - "ORANGE_TERRACOTTA 0 0.6 0 1.2 0.7 0.12"
@@ -109,6 +110,7 @@ automne:
     objets: [PAPER, WRITTEN_BOOK]
     arme: WOODEN
     son: "item.book.page_turn 1.4"
+  attaque: {modele: lettre, style: roule, eclat: tampon}
   modeles:
     lettre:
       - "WHITE_CONCRETE 0 0.4 0 1 0.7 0.08"

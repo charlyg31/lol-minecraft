@@ -9,6 +9,7 @@ nuit:
     objets: [GOLD_NUGGET, CLOCK]
     arme: GOLDEN
     son: "block.vault.open_shutter 1.1"
+  attaque: {modele: stylo_fusee, style: vole, eclat: tirelire_de_lune}
   modeles:
     cle_du_ciel:
       - "GOLD_BLOCK 0 0 -0.4 0.14 0.14 2"
@@ -113,6 +114,7 @@ tempete:
     objets: [PAPER, LIGHTNING_ROD]
     arme: IRON
     son: "entity.lightning_bolt.thunder 1.8"
+  attaque: {modele: billet_en_avion, style: vole, eclat: bouee_de_sauvetage}
   modeles:
     parapluie_crochet:
       - "IRON_BLOCK 0 0 -0.3 0.1 0.1 2.2"

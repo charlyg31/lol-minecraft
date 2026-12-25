@@ -9,6 +9,7 @@ hiver:
     objets: [SNOWBALL, SPRUCE_SAPLING]
     arme: IRON
     son: "block.snow.break 0.7"
+  attaque: {modele: moufle, style: pique, eclat: flocon}
   modeles:
     flocon:
       - "SNOW_BLOCK 0 0.9 0 0.14 1.6 0.12"
@@ -108,6 +109,7 @@ royal:
     objets: [GOLD_INGOT, SHIELD]
     arme: GOLDEN
     son: "block.chain.place 0.6"
+  attaque: {modele: belier, style: pique, eclat: ecu}
   modeles:
     trousseau:
       - "GOLD_BLOCK 0 1.3 0 0.8 0.12 0.12"

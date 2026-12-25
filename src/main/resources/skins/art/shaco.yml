@@ -9,6 +9,7 @@ printemps:
     objets: [CARROT, PINK_TULIP]
     arme: GOLDEN
     son: "entity.firework_rocket.twinkle 1.4"
+  attaque: {modele: baguette_fleurie, style: pique, eclat: carte}
   modeles:
     chapeau:
       - "BLACK_CONCRETE 0 0.05 0 1.1 0.1 1.1"
@@ -98,6 +99,7 @@ tempete:
     objets: [WIND_CHARGE, LIGHTNING_ROD]
     arme: COPPER
     son: "entity.breeze.shoot 0.8"
+  attaque: {modele: eclair, style: pique, eclat: anneaux}
   modeles:
     malle:
       - "BLUE_CONCRETE 0 0.38 0 1.1 0.72 0.8"

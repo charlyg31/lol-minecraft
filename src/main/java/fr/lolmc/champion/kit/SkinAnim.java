@@ -22,10 +22,12 @@ final class SkinAnim {
     /** Une copie du modèle : sa place, son orientation et sa taille à chaque instant (null : pas encore ou plus visible). */
     private interface Path { double[] at(int copy, int t); } // x, y, z, lacet, tangage, taille
     /** Joue {@code life} ticks ; {@code on} (peut être null) : le décor suit cette unité. */
-    private static void play(List<Fx.Part> model, int n, Location where, Entity on, int life, Path path) {
+    private static void play(List<Fx.Part> model, int n, Location where, Entity on, int life, Path path) { play(model, n, where, on, life, 2, on, path); }
+    /** {@code step} : ticks entre deux images ; {@code seen} : seuls ceux qui voient cette unité voient le décor. */
+    private static void play(List<Fx.Part> model, int n, Location where, Entity on, int life, int step, Entity seen, Path path) {
         List<Fx.Model> copies = new ArrayList<>();
         SkinFx.raw(() -> { for (int i = 0; i < n; i++) copies.add(Fx.model(where, 0, 0.01, life + 4, model)); return null; });
-        if (on != null) copies.forEach(m -> m.sightOf(on));
+        if (seen != null) copies.forEach(m -> m.sightOf(seen));
         new EffectTask() { int t = 0; @Override public void run() {
             boolean gone = on != null && (!on.isValid() || on.getWorld() != where.getWorld() || on instanceof LivingEntity l && !Kit.alive(l)
                     || on instanceof org.bukkit.entity.Player p && Stealth.is(p));
@@ -35,16 +37,26 @@ final class SkinAnim {
                 double[] a = path.at(i, t);
                 if (a == null) continue;
                 copies.get(i).move(base.clone().add(a[0], a[1], a[2]));
-                copies.get(i).pose(a[3], a[4], Math.max(0.01, a[5]), 2);
+                copies.get(i).pose(a[3], a[4], Math.max(0.01, a[5]), step);
             }
             if (on != null && t % 6 == 4) copies.forEach(m -> m.sightOf(on));
-            t += 2;
-        }}.runTaskTimer(LolPlugin.getInstance(), 1L, 2L);
+            t += step;
+        }}.runTaskTimer(LolPlugin.getInstance(), 1L, step);
     }
 
     /** Taille d'un modèle qui naît, tient puis s'efface. */
     private static double life(double size, int t, int in, int total, int out) {
         return t < in ? size * ease((t + 1) / (double) in) : t > total - out ? size * Math.max(0, (total - t) / (double) out) : size;
+    }
+
+    /**
+     * Un décor qui dure ne doit cacher personne : en grand pendant une demi-seconde, il rapetisse ensuite
+     * jusqu'à {@code most} blocs de haut. Les objets minces restent entiers.
+     */
+    private static double calm(double[] box, double size, double most, int t) {
+        double high = box[4] * size, wide = Math.min(1, Math.max(box[3], box[5]) * size);
+        if (t <= 9 || wide < 0.5 || high <= most) return 1;
+        return 1 - (1 - most / high) * ease((t - 9) / 6.0);
     }
 
     static void run(SkinArt.Effect e, Location where, double radius, int ticks, Entity on) {
@@ -53,19 +65,20 @@ final class SkinAnim {
         int n = Math.clamp(e.n(), 1, Math.max(1, MAX_BLOCKS / e.model().size()));
         int hold = Math.clamp(e.ticks() > 0 ? e.ticks() : ticks, 12, 240);
         double turn = rnd(0, 360);
+        double[] box = SkinArt.bounds(e.model());
         switch (e.anim()) {
             case TOMBE -> play(e.model(), n, at, null, Math.min(hold, 60) + 8, (i, t) -> {
                 double a = Math.toRadians(turn + 360.0 * i / n), d = n == 1 ? 0 : r * 0.55, k = Math.min(1, t / 6.0);
-                return new double[]{Math.cos(a) * d, 7 * (1 - k * k), Math.sin(a) * d, yaw + 360.0 * i / n, 0, life(s, t, 2, Math.min(hold, 60) + 8, 5)};
+                return new double[]{Math.cos(a) * d, 7 * (1 - k * k), Math.sin(a) * d, yaw + 360.0 * i / n, 0, life(s, t, 2, Math.min(hold, 60) + 8, 5) * calm(box, s, 0.8, t)};
             });
             case JAILLIT -> play(e.model(), n, at, null, Math.min(hold, 100) + 6, (i, t) -> {
                 double a = Math.toRadians(turn + 360.0 * i / n), d = n == 1 ? 0 : r * 0.55; int total = Math.min(hold, 100) + 6;
                 double up = t < 6 ? ease(t / 5.0) : t > total - 6 ? (total - t) / 6.0 : 1;
-                return new double[]{Math.cos(a) * d, -1.6 * s * (1 - up), Math.sin(a) * d, yaw + 360.0 * i / n, 0, s * (0.4 + 0.6 * up)};
+                return new double[]{Math.cos(a) * d, -1.6 * s * (1 - up), Math.sin(a) * d, yaw + 360.0 * i / n, 0, s * (0.4 + 0.6 * up) * calm(box, s, 0.8, t)};
             });
             case TOURNE -> play(e.model(), n, at, on, hold, (i, t) -> {
                 double a = Math.toRadians(turn + 360.0 * i / n), d = n == 1 ? 0 : r * 0.5;
-                return new double[]{Math.cos(a) * d, 0.05, Math.sin(a) * d, yaw + t * 9, 0, life(s, t, 5, hold, 6)};
+                return new double[]{Math.cos(a) * d, 0.05, Math.sin(a) * d, yaw + t * 9, 0, life(s, t, 5, hold, 6) * calm(box, s, 0.8, t)};
             });
             case ECLATE -> play(e.model(), n, at, null, 14, (i, t) -> {
                 double a = Math.toRadians(turn + 360.0 * i / n), d = n == 1 ? 0 : r * 0.5;
@@ -75,11 +88,11 @@ final class SkinAnim {
                 int late = t - i; // les copies sortent l'une après l'autre
                 if (late < 0) return null;
                 double a = Math.toRadians(turn + 360.0 * i / n), d = r * 0.88;
-                return new double[]{Math.cos(a) * d, 0, Math.sin(a) * d, Math.toDegrees(a) - 90, 0, life(s, late, 5, hold - i, 5)};
+                return new double[]{Math.cos(a) * d, 0, Math.sin(a) * d, Math.toDegrees(a) - 90, 0, life(s, late, 5, hold - i, 5) * (r < 4 ? calm(box, s, 0.8, late) : 1)};
             });
             case RONDE -> play(e.model(), n, at, on, hold, (i, t) -> {
                 double a = Math.toRadians(turn + 360.0 * i / n) + t * 0.11, d = Math.clamp(r * 0.7, 0.9, 4);
-                return new double[]{Math.cos(a) * d, 0.7 + 0.15 * Math.sin(t * 0.2 + i), Math.sin(a) * d, Math.toDegrees(a), 0, life(s, t, 5, hold, 5)};
+                return new double[]{Math.cos(a) * d, 0.7 + 0.15 * Math.sin(t * 0.2 + i), Math.sin(a) * d, Math.toDegrees(a), 0, life(s, t, 5, hold, 5) * calm(box, s, 0.55, t)};
             });
             case PLUIE -> {
                 double[][] spot = new double[n][];
@@ -116,6 +129,44 @@ final class SkinAnim {
                 });
             }
         }
+    }
+
+    /** Un coup sur deux part de l'autre côté. */
+    private static final java.util.Set<java.util.UUID> LEFT = new java.util.HashSet<>();
+
+    /** Coup de mêlée : l'objet du skin balaie, s'abat, pique ou frappe des deux côtés, en un tiers de seconde. */
+    static void swing(SkinArt.Attack a, org.bukkit.entity.Player p, Location target, boolean crit) {
+        Location chest = p.getLocation().add(0, 1.05, 0);
+        var to = target.toVector().subtract(chest.toVector()); to.setY(0);
+        if (to.lengthSquared() < 0.01) to = p.getLocation().getDirection().setY(0);
+        if (to.lengthSquared() < 1e-6) to = new org.bukkit.util.Vector(0, 0, 1);
+        double reach = Math.clamp(to.length() - 0.55, 0.9, 1.9), yaw = Math.toDegrees(Math.atan2(-to.getX(), to.getZ())), size = crit ? 1.25 : 0.95;
+        int side = LEFT.remove(p.getUniqueId()) || !LEFT.add(p.getUniqueId()) ? -1 : 1;
+        double drop = Math.clamp(target.getY() - chest.getY(), -1.2, 1.5);
+        int life = 8;
+        play(a.model(), a.style() == SkinArt.Style.CROISE ? 2 : 1, chest, null, life, 1, p, (i, t) -> {
+            double k = ease(t / 5.0), turn = 0, pitch = 0, far = reach, up = drop * k, s = t > 5 ? size * (life - t) / 3.0 : size;
+            switch (a.style()) {
+                case ABAT -> { pitch = -85 + 110 * k; up += 1.15 * (1 - k); far = reach * (0.45 + 0.55 * k); }
+                case PIQUE -> far = reach * (0.35 + 0.65 * k);
+                case CROISE -> { turn = (i == 0 ? 1 : -1) * 70 * (1 - k) + (i == 0 ? 9 : -9); s *= 0.8; }
+                default -> turn = side * (75 - 150 * k);
+            }
+            double w = Math.toRadians(yaw + turn);
+            return new double[]{-Math.sin(w) * far, up, Math.cos(w) * far, yaw + turn, pitch, s};
+        });
+    }
+    /** Petit éclat devant la cible, côté attaquant ; trois éclats qui s'envolent pour un coup critique. */
+    static void burst(SkinArt.Attack a, org.bukkit.entity.Player p, LivingEntity target, boolean crit) {
+        Location at = target.getLocation().add(0, 1.15, 0);
+        var back = p.getLocation().toVector().subtract(target.getLocation().toVector()).setY(0);
+        if (back.lengthSquared() > 1e-4) at.add(back.normalize().multiply(0.5));
+        double yaw = Math.toDegrees(Math.atan2(-back.getX(), back.getZ())), size = crit ? 0.5 : 0.42;
+        int n = crit ? 3 : 1, life = crit ? 12 : 9;
+        play(a.burst(), n, at, null, life, 1, target, (i, t) -> {
+            double d = n == 1 ? 0 : (i - 1) * 0.09 * t, s = t < 3 ? size * (t + 1) / 3.0 : size * (life - t) / (life - 3.0);
+            return new double[]{Math.cos(Math.toRadians(yaw)) * d, 0.05 * t + (i == 1 ? 0.04 * t : 0), Math.sin(Math.toRadians(yaw)) * d, yaw, 0, s};
+        });
     }
 
     /** Modèle qui voyage à la place d'un projectile ; {@code carrier} est l'objet d'origine, rendu invisible. */

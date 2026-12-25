@@ -9,6 +9,7 @@ braise:
     objets: [MAGMA_CREAM, BLAZE_POWDER]
     arme: NETHERITE
     son: "block.lava.pop 0.8"
+  attaque: {modele: poisson_braise, style: vole, eclat: bulle_magma}
   modeles:
     poisson_braise:
       - "ORANGE_CONCRETE 0 0.4 0 0.36 0.5 0.8"
@@ -95,6 +96,7 @@ royal:
     objets: [NAUTILUS_SHELL, GOLD_NUGGET]
     arme: GOLDEN
     son: "block.bubble_column.upwards_inside 1.4"
+  attaque: {modele: espadon, style: vole, eclat: huitre_perle}
   modeles:
     huitre_perle:
       - "PURPLE_CONCRETE 0 0.1 0 1 0.2 0.7"

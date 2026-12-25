@@ -9,6 +9,7 @@ cowgirl:
     objets: [PAPER, SPRUCE_SAPLING]
     arme: COPPER
     son: "item.book.put 0.9"
+  attaque: {modele: gland, style: vole, eclat: tampons}
   modeles:
     gland:
       - "ORANGE_TERRACOTTA 0 0.4 0.15 0.5 0.5 0.6"
@@ -96,6 +97,7 @@ pool_party:
     objets: [NAUTILUS_SHELL, TROPICAL_FISH]
     arme: DIAMOND
     son: "block.bubble_column.bubble_pop 1"
+  attaque: {modele: poisson_lettre, style: vole, eclat: timbre_etoile}
   modeles:
     bouteille_mer:
       - "CYAN_STAINED_GLASS 0 0.4 -0.1 0.46 0.46 0.8"
@@ -196,6 +198,7 @@ bullet_angel:
     objets: [SNOWBALL, SWEET_BERRIES]
     arme: IRON
     son: "block.note_block.chime 1.5"
+  attaque: {modele: cadeau, style: roule, eclat: boule_sapin}
   modeles:
     cadeau:
       - "RED_CONCRETE 0 0.3 0 0.7 0.56 0.7"

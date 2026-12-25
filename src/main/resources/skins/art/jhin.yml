@@ -9,6 +9,7 @@ hiver:
     objets: [SNOWBALL, GOLD_NUGGET]
     arme: GOLDEN
     son: "block.note_block.bell 1.2"
+  attaque: {modele: sucre_d_orge, style: vole, eclat: boule_de_verre}
   modeles:
     boule_de_verre:
       - "RED_CONCRETE 0 0.45 0 0.6 0.6 0.6"
@@ -111,6 +112,7 @@ printemps:
     objets: [BRUSH, YELLOW_DYE]
     arme: COPPER
     son: "block.slime_block.place 1.3"
+  attaque: {modele: pinceau_canon, style: vole, eclat: pot_de_peinture}
   modeles:
     pot_de_peinture:
       - "IRON_BLOCK 0 0.35 0 0.6 0.7 0.6"

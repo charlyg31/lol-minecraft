@@ -9,6 +9,7 @@ printemps:
     objets: [RED_TULIP, WHEAT_SEEDS]
     arme: COPPER
     son: "block.rooted_dirt.break 0.7"
+  attaque: {modele: bulbe, style: roule, eclat: tulipe}
   modeles:
     arrosoir:
       - "CYAN_CONCRETE 0.7 1.15 0.2 0.44 0.5 0.6"
@@ -113,6 +114,7 @@ automne:
     objets: [PUMPKIN_PIE, APPLE]
     arme: IRON
     son: "block.barrel.open 0.6"
+  attaque: {modele: marron, style: roule, eclat: tonneau}
   modeles:
     lance_marrons:
       - "GRAY_CONCRETE 0.7 1.15 0.95 0.26 0.26 1.1"

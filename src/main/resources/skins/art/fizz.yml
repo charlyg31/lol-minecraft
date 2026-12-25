@@ -9,6 +9,7 @@ nuit:
     objets: [GLOW_INK_SAC, NETHER_STAR]
     arme: GOLDEN
     son: "block.bubble_column.upwards_inside 1.3"
+  attaque: {modele: lampe_plongee, style: pique, eclat: etoile}
   modeles:
     planche:
       - "BLUE_CONCRETE 0 0.12 0 0.6 0.12 1.5"
@@ -99,6 +100,7 @@ cristal:
     objets: [PRISMARINE_CRYSTALS, DIAMOND]
     arme: DIAMOND
     son: "block.amethyst_block.step 1.4"
+  attaque: {modele: palmes, style: abat, eclat: diamant}
   modeles:
     palmes:
       - "LIME_CONCRETE 0.28 0.1 0.35 0.44 0.08 0.7"

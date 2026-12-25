@@ -9,6 +9,7 @@ braise:
     objets: [TORCH, FIRE_CHARGE]
     arme: COPPER
     son: "item.firecharge.use 1.3"
+  attaque: {modele: torche, style: croise, eclat: cerceau}
   modeles:
     torche:
       - "SPRUCE_PLANKS 0 0.7 0 0.16 1.4 0.14"
@@ -123,6 +124,7 @@ corail:
     objets: [TROPICAL_FISH, NAUTILUS_SHELL]
     arme: DIAMOND
     son: "entity.dolphin.play 1.1"
+  attaque: {modele: espadon, style: croise, eclat: etoile_de_mer}
   modeles:
     espadon:
       - "LIGHT_GRAY_CONCRETE 0 0.4 0 0.09 0.8 0.08"

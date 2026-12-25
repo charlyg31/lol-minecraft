@@ -9,6 +9,7 @@ printemps:
     objets: [HONEY_BOTTLE, SUGAR]
     arme: GOLDEN
     son: "block.bubble_column.bubble_pop 1.2"
+  attaque: {modele: rondelle_de_citron, style: roule, eclat: glacons_menthe}
   modeles:
     citron_presse:
       - "YELLOW_CONCRETE 0 0 0.3 0.8 0.8 0.8"
@@ -107,6 +108,7 @@ automne:
     objets: [APPLE, HONEY_BOTTLE]
     arme: COPPER
     son: "item.bottle.fill 0.7"
+  attaque: {modele: pomme_d_amour, style: vole, eclat: baton_de_cannelle}
   modeles:
     pomme_d_amour:
       - "RED_CONCRETE 0 0 0.4 0.8 0.7 0.8"

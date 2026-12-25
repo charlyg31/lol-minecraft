@@ -6,6 +6,15 @@ Chaque variante de skin a ses propres sorts : matières, projectiles, modèles d
 
 Un fichier par champion : `src/main/resources/skins/art/<champion>.yml`. Les emplacements sont `p` (passif et attaques), `q`, `w`, `e` et `r`. Un skin sans dessin garde les couleurs de sa saison.
 
+## Attaques de base
+Chaque skin a aussi sa propre attaque de base, avec la ligne `attaque` : `{modele: crosse, style: balaye, eclat: palet}`.
+- `modele` : l'objet du skin tenu ou lancé ; `eclat` : le petit objet qui saute sur le champion touché (trois sur un coup critique).
+- `style`, en mêlée : `balaye` (un coup sur deux de l'autre côté), `abat`, `pique` ou `croise` (deux objets) ; à distance : `vole` ou `roule`.
+
+## Rien ne cache un joueur
+- Un gros décor posé sur un joueur reste en grand une demi-seconde, puis rapetisse à ses pieds.
+- `voir: true` dans un sort met en verre teinté les grandes pièces de ses modèles remplacés (fumée, mur, tour, transformation).
+
 ## Format
 ```yaml
 automne:                        # identifiant du skin
@@ -18,6 +27,7 @@ automne:                        # identifiant du skin
     objets: [BREAD, PUMPKIN_PIE]   # objets affichés à la place des objets magiques
     arme: COPPER                # matière des armes : WOODEN STONE COPPER IRON GOLDEN DIAMOND NETHERITE
     son: "block.azalea_leaves.break 0.8"      # son Minecraft puis hauteur (0.5 à 2)
+  attaque: {modele: croissant, style: abat, eclat: tarte}
   modeles:                      # MATIERE x y z largeur hauteur profondeur [inclinaison en degrés]
     croissant:
       - "ORANGE_TERRACOTTA 0 0.25 0 0.5 0.5 0.5"

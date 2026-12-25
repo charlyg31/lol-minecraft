@@ -9,6 +9,7 @@ braise:
     objets: [CHARCOAL, CANDLE]
     arme: WOODEN
     son: "block.bell.resonate 1.7"
+  attaque: {modele: lotus_feu, style: roule, eclat: galets_chauds}
   modeles:
     lotus_feu:
       - "YELLOW_CONCRETE 0 0.24 0 0.34 0.3 0.34"
@@ -110,6 +111,7 @@ tempete:
     objets: [BAMBOO, WIND_CHARGE]
     arme: COPPER
     son: "block.bamboo_wood.hit 1.2"
+  attaque: {modele: ombrelle, style: roule, eclat: carillon}
   modeles:
     ombrelle:
       - "CYAN_CONCRETE 0 0.12 0 1.3 0.08 0.7"

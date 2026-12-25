@@ -9,6 +9,7 @@ braise:
     objets: [WRITTEN_BOOK, FEATHER]
     arme: GOLDEN
     son: "item.book.page_turn 0.8"
+  attaque: {modele: plume_braise, style: vole, eclat: encrier}
   modeles:
     plume_braise:             # la pointe vers l'avant
       - "BLACK_CONCRETE 0 0.4 0.62 0.07 0.07 0.3"
@@ -108,6 +109,7 @@ automne:
     objets: [BROWN_MUSHROOM, WHEAT]
     arme: WOODEN
     son: "block.azalea_leaves.break 0.8"
+  attaque: {modele: gland, style: vole, eclat: champignon_conteur}
   modeles:
     herisson:
       - "BROWN_CONCRETE 0 0.36 -0.1 0.66 0.56 0.7"

@@ -9,6 +9,7 @@ nuit:
     objets: [CLOCK, GLOWSTONE_DUST]
     arme: GOLDEN
     son: "block.note_block.bell 1.7"
+  attaque: {modele: pizza_pleine_lune, style: roule, eclat: piment}
   modeles:
     parts_en_rafale:               # trois parts à la file, pointes vers l'avant
       - "ORANGE_TERRACOTTA 0 0 0.72 0.36 0.12 0.1"
@@ -103,6 +104,7 @@ cristal:
     objets: [AMETHYST_SHARD, PAPER]
     arme: DIAMOND
     son: "block.amethyst_cluster.hit 1.5"
+  attaque: {modele: drone, style: vole, eclat: colis_fragile}
   modeles:
     lettres_en_rafale:             # trois enveloppes à la file
       - "WHITE_CONCRETE 0 0 0.95 0.3 0.05 0.5"

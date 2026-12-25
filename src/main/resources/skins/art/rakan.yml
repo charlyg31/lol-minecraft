@@ -9,6 +9,7 @@ hiver:
     objets: [SNOWBALL, DIAMOND]
     arme: DIAMOND
     son: "block.amethyst_block.step 1.7"
+  attaque: {modele: patin, style: vole, eclat: noeud}
   modeles:
     patin:
       - "WHITE_CONCRETE 0 0.8 -0.16 0.4 0.7 0.42"
@@ -96,6 +97,7 @@ corail:
     objets: [NAUTILUS_SHELL, HEART_OF_THE_SEA]
     arme: GOLDEN
     son: "block.note_block.guitar 1.3"
+  attaque: {modele: rose_corail, style: vole, eclat: castagnettes}
   modeles:
     castagnettes:
       - "ORANGE_CONCRETE 0 0.5 0.3 0.8 0.5 0.14 -18"

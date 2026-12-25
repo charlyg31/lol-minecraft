@@ -9,6 +9,7 @@ hiver:
     objets: [CARROT, SNOWBALL]
     arme: IRON
     son: "block.barrel.open 0.9"
+  attaque: {modele: poireau, style: balaye, eclat: clementine}
   modeles:
     clementine:
       - "ORANGE_CONCRETE 0 0.4 0 0.66 0.6 0.66"
@@ -95,6 +96,7 @@ automne:
     objets: [APPLE, PUMPKIN_SEEDS]
     arme: COPPER
     son: "block.wood.break 0.8"
+  attaque: {modele: bouteille_jus, style: balaye, eclat: pomme}
   modeles:
     pomme:
       - "RED_CONCRETE 0 0.4 0 0.72 0.6 0.72"

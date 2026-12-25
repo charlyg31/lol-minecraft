@@ -9,6 +9,7 @@ hiver:
     objets: [SNOWBALL, LEATHER]
     arme: IRON
     son: "block.note_block.bell 1.6"
+  attaque: {modele: ski_rouge, style: balaye, eclat: sonnette}
   modeles:
     cle_chambre:
       - "GOLD_BLOCK 0 0.5 0.3 0.12 0.12 1.5"
@@ -102,6 +103,7 @@ printemps:
     objets: [WATER_BUCKET, BAMBOO]
     arme: WOODEN
     son: "block.bamboo.hit 1"
+  attaque: {modele: branche_cerisier, style: balaye, eclat: pousse}
   modeles:
     palanche:
       - "LIME_CONCRETE 0 1.2 0 2 0.12 0.12"

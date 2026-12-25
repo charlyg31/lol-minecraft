@@ -9,6 +9,7 @@ braise:
     objets: [BRICK, FIRE_CHARGE]
     arme: NETHERITE
     son: "block.anvil.land 0.6"
+  attaque: {modele: masse_rougie, style: abat, eclat: pile_briques}
   modeles:
     masse_rougie:
       - "SPRUCE_PLANKS 0 0 0.75 0.16 0.16 1.9"
@@ -100,6 +101,7 @@ tempete:
     objets: [LIGHTNING_ROD, IRON_NUGGET]
     arme: COPPER
     son: "item.mace.smash_ground 0.7"
+  attaque: {modele: marteau_piqueur, style: pique, eclat: boule_demolition}
   modeles:
     marteau_piqueur:
       - "YELLOW_CONCRETE 0 0 0.65 0.46 0.56 1"

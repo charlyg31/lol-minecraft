@@ -9,6 +9,7 @@ nuit:
     objets: [NETHER_STAR, FEATHER]
     arme: GOLDEN
     son: "block.amethyst_block.chime 0.8"
+  attaque: {modele: filet_etoiles, style: vole, eclat: mouton}
   modeles:
     filet_etoiles:
       - "BIRCH_PLANKS 0 0 0.75 0.1 0.1 1.7"
@@ -110,6 +111,7 @@ tempete:
     objets: [PAPER, WIND_CHARGE]
     arme: IRON
     son: "weather.rain 1.4"
+  attaque: {modele: goutte_bonnet, style: vole, eclat: bateau_papier}
   modeles:
     parapluie:
       - "SPRUCE_PLANKS 0 0 1 0.09 0.09 1.9"

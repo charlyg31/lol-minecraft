@@ -9,6 +9,7 @@ royal:
     objets: [GOLDEN_SHOVEL, BUCKET]
     arme: GOLDEN
     son: "block.sand.place 0.8"
+  attaque: {modele: pelle, style: vole, eclat: seau}
   modeles:
     tour_sable:
       - "SMOOTH_SANDSTONE 0 0.15 0 1.1 0.3 1.1"
@@ -90,6 +91,7 @@ royal:
       - {quand: bouclier, anim: porte, modele: parasol, taille: 1}
       - {quand: touche, anim: eclate, modele: pelle, taille: 0.8}
   r:
+    voir: true
     remplace: {CHISELED_SANDSTONEx30-afc7: rempart, CHISELED_SANDSTONEx35-37e9: rempart, CHISELED_SANDSTONEx40-7507: rempart}
     effets:
       - {quand: lancer, anim: ronde, modele: pelle, n: 4, taille: 0.6}
@@ -105,6 +107,7 @@ tempete:
     objets: [WIND_CHARGE, DEAD_BUSH]
     arme: COPPER
     son: "entity.breeze.idle_air 0.7"
+  attaque: {modele: virevoltant, style: roule, eclat: girouette}
   modeles:
     sablier:
       - "DARK_OAK_PLANKS 0 0.08 0 0.9 0.16 0.9"
@@ -184,6 +187,7 @@ tempete:
       - {quand: bouclier, anim: dos, modele: lunettes_sable, taille: 1}
       - {quand: ruee, anim: traine, modele: virevoltant, n: 4, taille: 0.7}
   r:
+    voir: true
     remplace: {CHISELED_SANDSTONEx30-afc7: ventilateurs, CHISELED_SANDSTONEx35-37e9: ventilateurs, CHISELED_SANDSTONEx40-7507: ventilateurs}
     effets:
       - {quand: lancer, anim: porte, modele: girouette, taille: 0.9}

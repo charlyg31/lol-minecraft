@@ -9,6 +9,7 @@ nuit:
     objets: [INK_SAC, WRITTEN_BOOK]
     arme: GOLDEN
     son: "item.book.page_turn 0.7"
+  attaque: {modele: encrier, style: roule, eclat: plume}
   modeles:
     livre_volant:
       - "BLUE_CONCRETE 0 0.17 0.42 0.9 0.07 0.84 -25"
@@ -101,6 +102,7 @@ automne:
     objets: [PAPER, WHEAT_SEEDS]
     arme: WOODEN
     son: "ui.cartography_table.take_result 0.9"
+  attaque: {modele: parchemin, style: vole, eclat: tampon}
   modeles:
     parchemin:
       - "BIRCH_PLANKS 0 0 0.8 1 0.34 0.24"

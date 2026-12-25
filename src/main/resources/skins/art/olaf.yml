@@ -9,6 +9,7 @@ hiver:
     objets: [SNOWBALL, STICK]
     arme: IRON
     son: "item.axe.strip 0.7"
+  attaque: {modele: hache_givre, style: balaye, eclat: buche}
   modeles:
     hache_givre:
       - "SPRUCE_PLANKS 0 0 -0.05 0.12 0.12 1.5"
@@ -102,6 +103,7 @@ corail:
     objets: [NAUTILUS_SHELL, KELP]
     arme: COPPER
     son: "block.coral_block.break 0.7"
+  attaque: {modele: poisson_scie, style: balaye, eclat: crabe_casque}
   modeles:
     poisson_scie:
       - "CYAN_CONCRETE 0 0 -0.35 0.22 0.42 1"

@@ -9,6 +9,7 @@ braise:
     objets: [MAGMA_CREAM, FIREWORK_ROCKET]
     arme: COPPER
     son: "entity.firework_rocket.launch 0.9"
+  attaque: {modele: sifflet, style: vole, eclat: bouee}
   modeles:
     bouee:
       - ORANGE_CONCRETE 0 0 0.6 0.7 0.3 0.32
@@ -102,6 +103,7 @@ corail:
     objets: [NAUTILUS_SHELL, SEA_PICKLE]
     arme: DIAMOND
     son: "entity.dolphin.play 1"
+  attaque: {modele: hippocampe, style: vole, eclat: palourde}
   modeles:
     meduse:
       - PINK_STAINED_GLASS 0 1.16 0 1.04 0.56 1.04

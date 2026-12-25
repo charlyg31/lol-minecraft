@@ -9,6 +9,7 @@ braise:
     objets: [BRUSH, BONE]
     arme: COPPER
     son: "item.brush.brushing.gravel.complete 0.7"
+  attaque: {modele: pioche, style: balaye, eclat: vase_fendu}
   modeles:
     pioche:
       - "BROWN_CONCRETE 0 0.6 0 0.13 1.2 0.13"
@@ -106,6 +107,7 @@ corail:
     objets: [BRUSH, GOLD_NUGGET]
     arme: IRON
     son: "item.brush.brushing.sand.complete 0.9"
+  attaque: {modele: pinceau, style: balaye, eclat: pieuvre_amphore}
   modeles:
     pinceau:
       - "RED_CONCRETE 0 1.05 0 0.14 0.7 0.12"

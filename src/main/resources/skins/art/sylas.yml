@@ -10,6 +10,7 @@ royal:
     objets: [GOLD_INGOT, EMERALD]
     arme: GOLDEN
     son: "item.armor.equip_gold 0.9"
+  attaque: {modele: chaine_or, style: balaye, eclat: medaillon}
   modeles:
     chaine_or:
       - "GOLD_BLOCK 0.2 0 -1.35 0.12 0.14 1.1"
@@ -126,6 +127,7 @@ cristal:
     objets: [AMETHYST_SHARD, PRISMARINE_CRYSTALS]
     arme: DIAMOND
     son: "block.amethyst_block.hit 1.3"
+  attaque: {modele: chaine_perles, style: balaye, eclat: pampille}
   modeles:
     chaine_perles:
       - "LIGHT_GRAY_CONCRETE 0 0 -0.4 0.08 0.08 2.9"

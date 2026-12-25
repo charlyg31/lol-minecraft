@@ -148,6 +148,26 @@ public final class SkinFx {
         var art = w.art() == null ? null : w.art().slot(slot);
         return new Look(p, slot, art == null ? w.theme() : keepColors(w.champion(), art.theme()), art);
     }
+    /** Exécute {@code r}, l'attaque de base de {@code p} : un tir prend l'objet du skin. */
+    public static void attack(Player p, Runnable r) {
+        Look l = look(p, 0); var a = attackOf(p);
+        if (a != null && l.art != null) l = new Look(p, 0, l.theme, new SkinArt.Slot(l.art.theme(),
+                new SkinArt.Shot(a.model(), 1.35, a.style() == SkinArt.Style.ROULE), l.art.swaps(), l.art.effects(), l.art.clear()));
+        in(l, r);
+    }
+    private static SkinArt.Attack attackOf(Player p) { Worn w = worn(p); return w == null || w.art() == null ? null : w.art().attack(); }
+    /** Coup de mêlée de ce skin vers {@code at}. Faux si le skin n'en a pas : l'effet d'origine est alors joué. */
+    public static boolean swing(Player p, Location at, boolean crit) {
+        var a = attackOf(p);
+        if (a == null) return false;
+        SkinAnim.swing(a, p, at, crit);
+        return true;
+    }
+    /** Éclat du skin sur le champion touché par une attaque de base. */
+    public static void attackHit(Player p, org.bukkit.entity.LivingEntity target, boolean crit) {
+        var a = attackOf(p);
+        if (a != null && target instanceof Player && target.isValid()) SkinAnim.burst(a, p, target, crit);
+    }
     /** Exécute {@code s} sans changer les matières (modèle dessiné exprès pour un skin). */
     static <T> T raw(Supplier<T> s) {
         Look before = current; current = null;
@@ -175,13 +195,15 @@ public final class SkinFx {
         }
         if (current.art == null) return null;
         var m = current.art.swaps().get(SkinArt.key(parts));
-        return m == null ? null : SkinArt.fit(m, parts);
+        if (m != null) note("dessin modele");
+        return m == null ? null : SkinArt.fit(m, parts, current.art.clear());
     }
     /** Donne au projectile le modèle prévu pour ce sort. */
     public static void dress(org.bukkit.entity.ItemDisplay d, double size) {
         note("projectile taille=" + num(size));
         if (current == null || current.art == null || current.art.shot() == null) return;
         d.setItemStack(null);
+        note("dessin projectile");
         SkinAnim.ride(d, current.art.shot(), Math.max(0.45, size));
     }
     /** Joue les animations prévues pour ce moment du sort, sans en empiler deux au même endroit. */
@@ -196,7 +218,13 @@ public final class SkinFx {
         if (seen.size() >= 6) return;
         for (Played p : seen) if (now - p.tick() < 16 && (id != null ? id.equals(p.on()) : p.at().getWorld() == at.getWorld() && p.at().distanceSquared(at) < 6.25)) return;
         seen.add(new Played(at.clone(), now, id));
-        for (var e : l.art.effects()) if (e.when() == when) SkinAnim.run(e, at, radius, ticks, on);
+        for (var e : l.art.effects()) if (e.when() == when) { note("dessin " + e.anim()); SkinAnim.run(e, at, radius, ticks, on); }
+    }
+    /** Le sort passif {@code slot} de {@code p} se déclenche sur {@code target} : ses décors se jouent sur la cible. */
+    public static void proc(Player p, int slot, org.bukkit.entity.LivingEntity target) {
+        in(look(p, slot), () -> {
+            for (var w : new SkinArt.When[]{SkinArt.When.TOUCHE, SkinArt.When.COUP, SkinArt.When.IMPACT}) moment(w, target.getLocation(), 1.2, 16, null);
+        });
     }
     /** Un sort de ce skin vient de blesser {@code target}. */
     public static void hit(org.bukkit.entity.LivingEntity target) {

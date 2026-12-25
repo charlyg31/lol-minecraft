@@ -9,6 +9,7 @@ royal:
     objets: [GOLDEN_CARROT, SUGAR]
     arme: GOLDEN
     son: "block.note_block.bell 0.9"
+  attaque: {modele: cuillere_or, style: balaye, eclat: tasse_porcelaine}
   modeles:
     cuillere_or:              # plantée le manche en haut, le cuilleron en bas
       - "GOLD_BLOCK 0 0.36 0 0.5 0.6 0.1"
@@ -102,6 +103,7 @@ cristal:
     objets: [SUGAR, AMETHYST_SHARD]
     arme: DIAMOND
     son: "block.glass.place 1.4"
+  attaque: {modele: baton_candi, style: balaye, eclat: citron}
   modeles:
     baton_candi:              # bâton de sucre candi planté : gros cristaux en bas, manche en haut
       - "BIRCH_PLANKS 0 1.6 0 0.1 1.6 0.09"

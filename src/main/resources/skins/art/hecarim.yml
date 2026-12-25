@@ -9,6 +9,7 @@ braise:
     objets: [BLAZE_POWDER, SADDLE]
     arme: COPPER
     son: "block.fire.extinguish 1.4"
+  attaque: {modele: coupe_ardente, style: balaye, eclat: fer_rougi}
   modeles:
     fer_rougi:                     # fer à cheval debout, ouverture en bas
       - "ORANGE_CONCRETE 0 0.95 0 0.6 0.2 0.14"
@@ -102,6 +103,7 @@ corail:
     objets: [NAUTILUS_SHELL, SADDLE]
     arme: GOLDEN
     son: "entity.dolphin.jump 1.1"
+  attaque: {modele: hippocampe, style: balaye, eclat: etoile_de_mer}
   modeles:
     etoile_de_mer:
       - "ORANGE_CONCRETE 0 0.5 0 0.4 0.4 0.18"

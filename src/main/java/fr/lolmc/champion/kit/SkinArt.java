@@ -30,12 +30,19 @@ public final class SkinArt {
     record Effect(When when, Anim anim, List<Fx.Part> model, int n, double size, int ticks) {}
     record Shot(List<Fx.Part> model, double size, boolean spin) {}
     /** Un sort : 0 = passif et attaques, 1 à 4 = Q, W, E, R. */
-    record Slot(SkinFx.Theme theme, Shot shot, Map<String, List<Fx.Part>> swaps, List<Effect> effects) {}
+    record Slot(SkinFx.Theme theme, Shot shot, Map<String, List<Fx.Part>> swaps, List<Effect> effects, boolean clear) {}
+
+    enum Style { BALAYE, ABAT, PIQUE, CROISE, VOLE, ROULE }
+    /** Attaque de base : l'objet tenu ou lancé, son mouvement et l'éclat à l'impact. Les deux modèles sont centrés, plus grande dimension = 1. */
+    record Attack(List<Fx.Part> model, Style style, List<Fx.Part> burst) {}
 
     private static final String[] KEYS = {"p", "q", "w", "e", "r"};
     private static final Map<String, java.util.Optional<SkinArt>> CACHE = new HashMap<>();
 
     private final Slot[] slots = new Slot[KEYS.length];
+    private final Attack attack;
+    /** Attaque de base de ce skin, ou null. */
+    Attack attack() { return attack; }
     Slot slot(int i) { return slots[Math.clamp(i, 0, slots.length - 1)]; }
 
     /** Dessins de ce skin, ou null s'il n'en a pas (il garde alors le thème de sa saison). */
@@ -59,9 +66,12 @@ public final class SkinArt {
         var ms = s.getConfigurationSection("modeles");
         if (ms != null) for (String k : ms.getKeys(false)) models.put(k, parts(ms.getStringList(k)));
         SkinFx.Theme base = theme(s.getConfigurationSection("base"), fallback);
+        var hit = s.getConfigurationSection("attaque");
+        attack = hit == null ? null : new Attack(unit(forward(model(models, hit.getString("modele")))),
+                Style.valueOf(hit.getString("style", "balaye").toUpperCase(java.util.Locale.ROOT)), unit(model(models, hit.getString("eclat"))));
         for (int i = 0; i < KEYS.length; i++) {
             var c = s.getConfigurationSection(KEYS[i]);
-            if (c == null) { slots[i] = new Slot(theme(null, base), null, Map.of(), List.of()); continue; }
+            if (c == null) { slots[i] = new Slot(theme(null, base), null, Map.of(), List.of(), false); continue; }
             var p = c.getConfigurationSection("projectile");
             Shot shot = p == null ? null : new Shot(model(models, p.getString("modele")), p.getDouble("taille", 1), p.getBoolean("roule"));
             Map<String, List<Fx.Part>> swaps = new HashMap<>();
@@ -70,7 +80,7 @@ public final class SkinArt {
             List<Effect> effects = new ArrayList<>();
             for (Map<?, ?> e : c.getMapList("effets")) effects.add(new Effect(When.valueOf(text(e, "quand", "")), Anim.valueOf(text(e, "anim", "")),
                     model(models, text(e, "modele", "")), (int) number(e, "n", 1), number(e, "taille", 1), (int) number(e, "duree", 0)));
-            slots[i] = new Slot(theme(c, base), shot, swaps, effects);
+            slots[i] = new Slot(theme(c, base), shot, swaps, effects, c.getBoolean("voir"));
         }
     }
 
@@ -148,14 +158,15 @@ public final class SkinArt {
     /**
      * Met {@code model} à la place et à la taille de {@code original} : même centre, même plus grande dimension.
      * Un mur ne dépasse pas la hauteur d'origine et reste transparent s'il l'était : un skin ne cache jamais un adversaire de plus.
+     * {@code see} : grandes pièces en verre teinté, pour un modèle qui reste longtemps sur un joueur.
      */
-    static List<Fx.Part> fit(List<Fx.Part> model, List<Fx.Part> original) {
+    static List<Fx.Part> fit(List<Fx.Part> model, List<Fx.Part> original, boolean see) {
         double[] m = bounds(model), o = bounds(original);
         double k = Math.max(o[3], Math.max(o[4], o[5])) / Math.max(0.05, Math.max(m[3], Math.max(m[4], m[5])));
         boolean wall = o[3] >= 4 && o[4] >= 1.7 && o[5] < o[3] * 0.6;
         double ky = wall ? Math.min(k, o[4] / Math.max(0.05, m[4])) : k;
-        boolean clear = wall && front(original, true) > front(original, false);
-        return model.stream().map(p -> new Fx.Part(clear && p.sx() * k * p.sy() * ky > 0.35 ? glass(p.block()) : p.block(),
+        boolean clear = see || wall && front(original, true) > front(original, false);
+        return model.stream().map(p -> new Fx.Part(clear && Math.max(p.sx(), p.sz()) * k * p.sy() * ky > (see ? 0.2 : 0.35) ? glass(p.block()) : p.block(),
                 (p.x() - m[0]) * k + o[0], (p.y() - m[1]) * ky + o[1], (p.z() - m[2]) * k + o[2], p.sx() * k, p.sy() * ky, p.sz() * k, p.tilt())).toList();
     }
     /** Surface vue de face des pièces transparentes, ou des autres. */
@@ -175,6 +186,16 @@ public final class SkinArt {
             if (gap < near) { near = gap; best = g; }
         }
         return best;
+    }
+    /** Couche vers l'avant un modèle dessiné debout (plume, carotte, marteau) : son sommet part le premier. */
+    private static List<Fx.Part> forward(List<Fx.Part> model) {
+        double[] b = bounds(model);
+        if (b[4] < 1.7 * Math.max(b[3], b[5])) return model;
+        return model.stream().map(p -> new Fx.Part(p.block(), p.x(), -p.z(), p.y(), p.sx(), p.sy(), p.sz(), p.tilt() + Math.PI / 2)).toList();
+    }
+    private static List<Fx.Part> unit(List<Fx.Part> model) {
+        double[] b = bounds(model); double k = 1 / Math.max(0.05, Math.max(b[3], Math.max(b[4], b[5])));
+        return centered(model).stream().map(p -> new Fx.Part(p.block(), p.x() * k, p.y() * k, p.z() * k, p.sx() * k, p.sy() * k, p.sz() * k, p.tilt())).toList();
     }
     /** Recentre un modèle sur son milieu (projectile). */
     static List<Fx.Part> centered(List<Fx.Part> model) {

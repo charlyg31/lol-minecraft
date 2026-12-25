@@ -9,6 +9,7 @@ corail:
     objets: [TROPICAL_FISH, PINK_DYE]
     arme: GOLDEN
     son: "block.note_block.xylophone 1.2"
+  attaque: {modele: maracas, style: balaye, eclat: coco}
   modeles:
     maracas:
       - "RED_CONCRETE 0.3 0.95 0 0.44 0.5 0.44"
@@ -122,6 +123,7 @@ cristal:
     objets: [AMETHYST_SHARD, FIREWORK_ROCKET]
     arme: DIAMOND
     son: "block.amethyst_block.chime 1.4"
+  attaque: {modele: fusee, style: balaye, eclat: diademe}
   modeles:
     loup:
       - "PURPLE_CONCRETE 0 1.1 0 0.3 0.24 0.1"

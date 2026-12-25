@@ -9,6 +9,7 @@ project:
     objets: [AMETHYST_SHARD, STRING]
     arme: DIAMOND
     son: "block.amethyst_block.chime 1.5"
+  attaque: {modele: pantin_de_verre, style: croise, eclat: gant_blanc}
   modeles:
     attelle_de_cristal:   # l'attelle à fils, lancée à plat
       - "DIAMOND_BLOCK 0 0 0 0.18 0.13 1.3"
@@ -107,6 +108,7 @@ death_sworn:
     objets: [BLAZE_POWDER, STRING]
     arme: COPPER
     son: "block.fire.ambient 1.2"
+  attaque: {modele: loup_de_bois, style: croise, eclat: cerceau_de_feu}
   modeles:
     cerceau_de_feu:
       - "RED_CONCRETE 0 0 0.52 0.76 0.13 0.13"

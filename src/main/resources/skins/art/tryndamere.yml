@@ -9,6 +9,7 @@ nuit:
     objets: [LEATHER_BOOTS, WHITE_BANNER]
     arme: IRON
     son: "item.goat_horn.sound.0 1.4"
+  attaque: {modele: porte_voix, style: balaye, eclat: ballon_comete}
   modeles:
     gourde:
       - "LIGHT_BLUE_CONCRETE 0 0.4 0 0.46 0.74 0.46"
@@ -97,6 +98,7 @@ corail:
     objets: [SPONGE, TROPICAL_FISH]
     arme: STONE
     son: "entity.dolphin.splash 0.8"
+  attaque: {modele: conque, style: balaye, eclat: ballon_poisson}
   modeles:
     eponge_et_seau:
       - "BLUE_CONCRETE 0 0.35 0 0.7 0.7 0.7"

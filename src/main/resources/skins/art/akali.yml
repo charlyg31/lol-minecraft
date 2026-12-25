@@ -9,6 +9,7 @@ corail:
     objets: [PINK_DYE, TROPICAL_FISH]
     arme: COPPER
     son: "block.bubble_column.bubble_pop 0.8"
+  attaque: {modele: branche_corail, style: balaye, eclat: etoile_pochoir}
   modeles:
     etoile_pochoir:
       - "ORANGE_CONCRETE 0 0.6 0 0.46 0.42 0.18"
@@ -112,6 +113,7 @@ cristal:
     objets: [AMETHYST_SHARD, DIAMOND]
     arme: DIAMOND
     son: "block.amethyst_block.chime 0.9"
+  attaque: {modele: marqueur, style: pique, eclat: eclair_tag}
   modeles:
     marqueur:
       - "PURPLE_CONCRETE 0 0.2 -0.1 0.24 0.24 0.8"

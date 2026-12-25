@@ -9,6 +9,7 @@ printemps:
     objets: [WHEAT, STRING]
     arme: WOODEN
     son: "entity.sheep.shear 0.9"
+  attaque: {modele: ciseaux, style: pique, eclat: coquelicots}
   modeles:
     tulipes:
       - "GREEN_CONCRETE 0 0.1 -0.25 0.08 0.08 1"
@@ -113,6 +114,7 @@ cristal:
     objets: [PRISMARINE_CRYSTALS, DIAMOND]
     arme: DIAMOND
     son: "block.amethyst_cluster.place 0.9"
+  attaque: {modele: aiguilles, style: pique, eclat: rubis}
   modeles:
     aiguilles:
       - "DIAMOND_BLOCK 0 0.1 0.1 0.2 0.12 0.7"

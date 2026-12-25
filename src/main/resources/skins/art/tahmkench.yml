@@ -9,6 +9,7 @@ nuit:
     objets: [COOKIE, NETHER_STAR]
     arme: GOLDEN
     son: "block.note_block.bell 1.2"
+  attaque: {modele: cuillere, style: pique, eclat: assiette}
   modeles:
     cuillere:
       - "IRON_BLOCK 0 0 0.6 0.44 0.12 0.6"
@@ -96,6 +97,7 @@ cristal:
     objets: [GLASS_BOTTLE, DIAMOND]
     arme: DIAMOND
     son: "block.amethyst_block.hit 1.6"
+  attaque: {modele: plateau_flute, style: abat, eclat: coupe}
   modeles:
     plateau_flute:
       - "IRON_BLOCK 0 0 0 0.8 0.08 0.6"

@@ -9,6 +9,7 @@ nuit:
     objets: [REDSTONE, IRON_NUGGET]
     arme: IRON
     son: "block.copper.hit 1.4"
+  attaque: {modele: cle_plate, style: balaye, eclat: boulon}
   modeles:
     reacteurs_dorsaux:             # deux bouteilles et leurs flammes
       - "LIGHT_GRAY_CONCRETE 0.24 1.2 -0.45 0.34 0.8 0.34"
@@ -94,6 +95,7 @@ automne:
     objets: [WHEAT, PUMPKIN_SEEDS]
     arme: WOODEN
     son: "block.wood.hit 1.2"
+  attaque: {modele: fourche, style: balaye, eclat: popcorn}
   modeles:
     souffleur_a_feuilles:          # moteur dans le dos, tuyau sur le côté
       - "ORANGE_CONCRETE 0 1.2 -0.5 0.7 0.7 0.4"

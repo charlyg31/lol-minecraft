@@ -9,6 +9,7 @@ corail:
     objets: [NAUTILUS_SHELL, PRISMARINE_CRYSTALS]
     arme: GOLDEN
     son: "block.coral_block.place 1.2"
+  attaque: {modele: vis, style: vole, eclat: gorgone}
   modeles:
     bouture:
       - "WHITE_TERRACOTTA 0 0.12 0 0.5 0.24 0.5"
@@ -104,6 +105,7 @@ cristal:
     objets: [BRUSH, AMETHYST_SHARD]
     arme: DIAMOND
     son: "item.brush.brushing.generic 1.3"
+  attaque: {modele: burin, style: vole, eclat: vase}
   modeles:
     plumeau:
       - "BROWN_CONCRETE 0 0.35 0 0.1 0.7 0.1"

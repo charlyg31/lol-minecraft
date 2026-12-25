@@ -141,10 +141,10 @@ public class AutoAttackManager {
         if (bush != null) bush.revealOnAttack(attacker);
         if (type == AAType.MELEE) {
             attacker.swingMainHand();
-            attacker.getWorld().spawnParticle(Particle.SWEEP_ATTACK, point, 1);
+            if (!fr.lolmc.champion.kit.SkinFx.swing(attacker, point, false)) attacker.getWorld().spawnParticle(Particle.SWEEP_ATTACK, point, 1);
             attacker.getWorld().playSound(attacker.getLocation(), Sound.ENTITY_PLAYER_ATTACK_SWEEP, 0.7f, 1f);
         } else {
-            playAnimationToLocation(attacker, point, type, false);
+            fr.lolmc.champion.kit.SkinFx.attack(attacker, () -> playAnimationToLocation(attacker, point, type, false));
             attacker.getWorld().playSound(attacker.getLocation(),
                     type == AAType.MAGE ? Sound.ENTITY_BLAZE_SHOOT : Sound.ENTITY_ARROW_SHOOT, 0.6f, 1.2f);
         }
@@ -455,7 +455,10 @@ public class AutoAttackManager {
             fr.lolmc.item.ItemEffects.onAttackHit(attacker, target, dmg, crit); // effets à l'impact des objets
             JungleBuffs.onBasicAttack(attacker, target); // Crête de braises
         };
-        fr.lolmc.champion.kit.SkinFx.as(attacker, () -> fireBasicAttack(attacker, champ, target, type, crit, hit));
+        fr.lolmc.champion.kit.SkinFx.attack(attacker, () -> fireBasicAttack(attacker, champ, target, type, crit, () -> {
+            hit.run();
+            fr.lolmc.champion.kit.SkinFx.attackHit(attacker, target, crit);
+        }));
         return true;
     }
 
@@ -471,7 +474,9 @@ public class AutoAttackManager {
         var bush = LolPlugin.getInstance().getBushManager();
         if (bush != null) bush.revealOnAttack(attacker);
         if (type == AAType.MELEE) {
-            playAnimation(attacker, target, type, crit);
+            if (fr.lolmc.champion.kit.SkinFx.swing(attacker, target.getLocation().add(0, 1, 0), crit))
+                attacker.getWorld().playSound(attacker.getLocation(), crit ? Sound.ENTITY_PLAYER_ATTACK_CRIT : Sound.ENTITY_PLAYER_ATTACK_STRONG, 0.8f, 1f);
+            else playAnimation(attacker, target, type, crit);
             hit.run();
             return;
         }
@@ -525,7 +530,10 @@ public class AutoAttackManager {
             MonsterAbilities.onChampionBasicAttack(attacker, target); // œil du Héraut
             JungleBuffs.onBasicAttack(attacker, target); // Crête de braises
         };
-        fr.lolmc.champion.kit.SkinFx.as(attacker, () -> fireBasicAttack(attacker, champ, target, type, crit, hit));
+        fr.lolmc.champion.kit.SkinFx.attack(attacker, () -> fireBasicAttack(attacker, champ, target, type, crit, () -> {
+            hit.run();
+            fr.lolmc.champion.kit.SkinFx.attackHit(attacker, target, crit);
+        }));
         return true;
     }
 

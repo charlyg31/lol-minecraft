@@ -9,6 +9,7 @@ hiver:
     objets: [CARROT, SNOWBALL]
     arme: STONE
     son: "block.snow.break 0.7"
+  attaque: {modele: boule_neige, style: roule, eclat: carotte}
   modeles:
     boule_neige:
       - "SNOW_BLOCK 0 0.3 0 0.6 0.36 0.36"
@@ -96,6 +97,7 @@ hiver:
       - {quand: impact, anim: jaillit, modele: indice, taille: 1, duree: 24}
       - {quand: touche, anim: eclate, modele: loupe_givree, taille: 0.9}
   w:
+    voir: true
     remplace: {GRAY_CONCRETEx2-ec19: boule_neige, GRAY_WOOLx8-d79e: congere}
     effets:
       - {quand: zone, anim: couronne, modele: indice, n: 5, taille: 0.5}
@@ -119,6 +121,7 @@ royal:
     objets: [PAPER, GOLD_INGOT]
     arme: GOLDEN
     son: "item.book.page_turn 0.8"
+  attaque: {modele: perle, style: roule, eclat: poudrier}
   modeles:
     perle:
       - "WHITE_CONCRETE 0 0.3 0 0.5 0.32 0.32"
@@ -218,6 +221,7 @@ royal:
       - {quand: impact, anim: envole, modele: monocle, n: 3, taille: 0.7}
       - {quand: touche, anim: eclate, modele: menottes, taille: 1}
   w:
+    voir: true
     remplace: {GRAY_CONCRETEx2-ec19: poudrier, GRAY_WOOLx8-d79e: perruque}
     effets:
       - {quand: impact, anim: fonce, modele: poudrier, n: 6, taille: 0.6}

@@ -9,6 +9,7 @@ nuit:
     objets: [PAPER, GLOWSTONE_DUST]
     arme: GOLDEN
     son: "item.book.put 0.8"
+  attaque: {modele: avion_papier, style: vole, eclat: tampon}
   modeles:
     colis_etoile:
       - "BLUE_CONCRETE 0 0.4 0 0.8 0.7 0.8"
@@ -103,6 +104,7 @@ automne:
     objets: [PAPER, MAP]
     arme: COPPER
     son: "block.bell.use 1.2"
+  attaque: {modele: lettre_feuille, style: vole, eclat: pigeon}
   modeles:
     colis_ficele:
       - "OAK_PLANKS 0 0.35 0 0.9 0.64 0.8"

@@ -9,6 +9,7 @@ braise:
     objets: [BLAZE_ROD, TORCH]
     arme: COPPER
     son: "item.firecharge.use 1.1"
+  attaque: {modele: double_torche, style: balaye, eclat: balle_feu}
   modeles:
     torche_geante:
       - "SPRUCE_PLANKS 0 0.3 1 0.2 0.2 2"
@@ -117,6 +118,7 @@ royal:
     objets: [GOLD_NUGGET, PAPER]
     arme: GOLDEN
     son: "block.note_block.bell 1.1"
+  attaque: {modele: sceptre_double, style: balaye, eclat: grelot_or}
   modeles:
     marotte:
       - "GOLD_BLOCK 0 0.4 0.9 0.16 0.16 1.9"

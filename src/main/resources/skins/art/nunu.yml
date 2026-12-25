@@ -9,6 +9,7 @@ braise:
     objets: [BLAZE_POWDER, COPPER_INGOT]
     arme: COPPER
     son: "block.lava.extinguish 0.9"
+  attaque: {modele: marteau_et_burin, style: abat, eclat: goutte_de_bronze}
   modeles:
     pince_de_forge:
       - "POLISHED_BLACKSTONE 0 0 0 1.5 0.2 1.1"
@@ -110,6 +111,7 @@ automne:
     objets: [STICK, PUMPKIN]
     arme: WOODEN
     son: "block.wood.break 0.8"
+  attaque: {modele: maillet_de_bois, style: abat, eclat: gland_lance}
   modeles:
     courge_a_dents:
       - "ORANGE_CONCRETE 0 0 0 1.5 0.24 1.2"

@@ -9,6 +9,7 @@ nuit:
     objets: [GLOWSTONE_DUST, IRON_CHAIN]
     arme: GOLDEN
     son: "block.bell.use 0.7"
+  attaque: {modele: croc_lune, style: abat, eclat: caisse_etoiles}
   modeles:
     croc_lune:                    # crochet en croissant, pointes tournées vers le docker
       - "IRON_BLOCK 0 0 -0.7 0.22 0.22 1.5"
@@ -105,6 +106,7 @@ automne:
     objets: [APPLE, PUMPKIN_PIE]
     arme: COPPER
     son: "block.barrel.open 0.8"
+  attaque: {modele: rateau_grappin, style: abat, eclat: bogue}
   modeles:
     rateau_grappin:               # râteau à feuilles lancé au bout de sa chaîne
       - "SPRUCE_PLANKS 0 0 -0.6 0.2 0.2 2"

@@ -9,6 +9,7 @@ project:
     objets: [MUSIC_DISC_CAT, AMETHYST_SHARD]
     arme: DIAMOND
     son: "block.note_block.bit 1.2"
+  attaque: {modele: pied_de_micro, style: balaye, eclat: vinyle}
   modeles:
     boule_a_facettes:
       - "DIAMOND_BLOCK 0 0.5 0 0.6 0.6 0.6"
@@ -110,6 +111,7 @@ blood_moon:
     objets: [POPPY, OXEYE_DAISY]
     arme: WOODEN
     son: "block.note_block.flute 1.3"
+  attaque: {modele: eventail, style: balaye, eclat: couronne_de_fleurs}
   modeles:
     eventail:
       - "BIRCH_PLANKS 0 0.3 0 0.2 0.2 0.1"

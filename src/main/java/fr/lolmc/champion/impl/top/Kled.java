@@ -6,6 +6,7 @@ import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
 import fr.lolmc.champion.kit.Kit;
+import fr.lolmc.champion.kit.SkinFx;
 import fr.lolmc.champion.kit.Recast;
 import fr.lolmc.stats.ChampionStats;
 import fr.lolmc.stats.ResourceSystem;
@@ -227,6 +228,7 @@ public final class Kled extends BaseChampion {
             }
             if (++frenzy < 4) { Fx.cut(t, Material.RED_STAINED_GLASS, 1); return; }
             endFrenzy(c);
+            SkinFx.proc(c, 2, t);
             double pct = Kit.at(rank, 0.045, 0.05, 0.055, 0.06, 0.065) + 0.0002 * s.getBonusAD() + 0.00004 * s.getBonusHP();
             double part = pct * Kit.maxHp(t);
             Kit.phys(c, t, Kit.at(rank, 20, 30, 40, 50, 60) + (Kit.isMonster(t) ? Math.min(200, part) : part));

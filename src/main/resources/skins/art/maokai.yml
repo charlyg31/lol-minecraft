@@ -9,6 +9,7 @@ nuit:
     objets: [STRIPPED_OAK_LOG, CANDLE]
     arme: WOODEN
     son: "block.wood.step 0.7"
+  attaque: {modele: sabot_nuit, style: croise, eclat: copeau}
   modeles:
     sabot_nuit:
       - "BLUE_CONCRETE 0 0.2 0.05 0.44 0.32 1"
@@ -100,6 +101,7 @@ cristal:
     objets: [AMETHYST_SHARD, PRISMARINE_CRYSTALS]
     arme: DIAMOND
     son: "block.amethyst_block.resonate 1.1"
+  attaque: {modele: ciseau_verre, style: pique, eclat: geode_eclose}
   modeles:
     sabot_cristal:
       - "LIGHT_BLUE_STAINED_GLASS 0 0.22 0.05 0.46 0.36 1"

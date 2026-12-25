@@ -9,6 +9,7 @@ nuit:
     objets: [CLOCK, GLOWSTONE_DUST]
     arme: IRON
     son: "block.beacon.ambient 1.6"
+  attaque: {modele: etoile, style: roule, eclat: satellite}
   modeles:
     satellite:
       - "GOLD_BLOCK 0 0.6 0 0.4 0.6 0.4"
@@ -103,11 +104,13 @@ nuit:
       - {quand: lancer, anim: porte, modele: casque, taille: 0.7, duree: 24}
       - {quand: impact, anim: jaillit, modele: drapeau, taille: 1, duree: 30}
   e:
+    voir: true
     verre: [BLACK_STAINED_GLASS, BLUE_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS]
     remplace: {BLACK_CONCRETEx15-1697: lune_maree}
     effets:
       - {quand: zone, anim: couronne, modele: satellite, n: 5, taille: 0.5, duree: 40}
   r:
+    voir: true
     verre: [ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS, WHITE_STAINED_GLASS]
     remplace: {SHROOMLIGHTx10-2927: fusee}
     effets:
@@ -124,6 +127,7 @@ corail:
     objets: [NAUTILUS_SHELL, TROPICAL_FISH]
     arme: DIAMOND
     son: "block.conduit.ambient 1.4"
+  attaque: {modele: etoile_de_mer, style: roule, eclat: palourde}
   modeles:
     poisson_bocal:
       - "LIGHT_BLUE_STAINED_GLASS 0 0.6 0 0.95 0.95 0.95"
@@ -204,10 +208,12 @@ corail:
     effets:
       - {quand: impact, anim: jaillit, modele: corail_plante, n: 4, taille: 0.8}
   e:
+    voir: true
     remplace: {BLACK_CONCRETEx15-1697: palourde}
     effets:
       - {quand: zone, anim: couronne, modele: corail_plante, n: 7, taille: 0.6, duree: 50}
   r:
+    voir: true
     verre: [BLUE_STAINED_GLASS, CYAN_STAINED_GLASS, WHITE_STAINED_GLASS]
     remplace: {SHROOMLIGHTx10-2927: capsule_parachute}
     effets:

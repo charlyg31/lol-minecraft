@@ -9,6 +9,7 @@ royal:
     objets: [JUKEBOX, GOLDEN_HELMET]
     arme: GOLDEN
     son: "block.note_block.pling 1.5"
+  attaque: {modele: disque, style: croise, eclat: cassette}
   modeles:
     disque:                        # disque noir à étiquette dorée
       - "BLACK_CONCRETE 0 0 0 1 0.08 0.6"
@@ -96,6 +97,7 @@ tempete:
     objets: [COMPASS, SPYGLASS]
     arme: IRON
     son: "block.note_block.bit 0.7"
+  attaque: {modele: talkie, style: abat, eclat: rose_des_vents}
   modeles:
     balise:                        # bouée de mer avec feu et antenne
       - "RED_CONCRETE 0 0.18 0 1 0.3 0.7"

@@ -9,6 +9,7 @@ hiver:
     objets: [SNOWBALL, LEATHER_BOOTS]
     arme: IRON
     son: "block.snow.break 0.7"
+  attaque: {modele: boule_neige, style: roule, eclat: bonnet}
   modeles:
     paire_skis:
       - "RED_CONCRETE 0.16 0.1 0 0.2 0.08 2.6"
@@ -95,6 +96,7 @@ printemps:
     objets: [WHEAT_SEEDS, DANDELION]
     arme: COPPER
     son: "block.grass.break 0.8"
+  attaque: {modele: carotte_fusee, style: vole, eclat: marguerite}
   modeles:
     carotte_fusee:
       - "ORANGE_CONCRETE 0 0.4 -0.3 0.5 0.5 0.8"

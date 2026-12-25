@@ -9,6 +9,7 @@ royal:
     objets: [MAGMA_CREAM, GOLD_NUGGET]
     arme: GOLDEN
     son: "block.lava.pop 0.8"
+  attaque: {modele: marteau_geologue, style: croise, eclat: fiole_magma}
   modeles:
     marteau_geologue:
       - "SPRUCE_PLANKS 0 0.55 0 0.14 1.1 0.14"
@@ -108,6 +109,7 @@ tempete:
     objets: [WIND_CHARGE, GUNPOWDER]
     arme: IRON
     son: "entity.breeze.idle_ground 0.7"
+  attaque: {modele: anemometre, style: croise, eclat: nuage_volcanique}
   modeles:
     anemometre:
       - "GRAY_CONCRETE 0 0.08 0 0.5 0.16 0.5"

@@ -9,6 +9,7 @@ printemps:
     objets: [SHEARS, DANDELION]
     arme: WOODEN
     son: "block.azalea_leaves.break 0.7"
+  attaque: {modele: pion_buis, style: roule, eclat: reine_abeille}
   modeles:
     pion_buis:
       - ORANGE_TERRACOTTA 0 0.16 0 0.6 0.32 0.6
@@ -119,6 +120,7 @@ tempete:
     objets: [CLOCK, LIGHTNING_ROD]
     arme: NETHERITE
     son: "entity.lightning_bolt.impact 1.4"
+  attaque: {modele: fou_foudroye, style: roule, eclat: eclair}
   modeles:
     fou_foudroye:
       - BLACK_CONCRETE 0 0.1 0 0.7 0.2 0.7

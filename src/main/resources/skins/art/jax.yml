@@ -9,6 +9,7 @@ nuit:
     objets: [GLOWSTONE_DUST, NETHER_STAR]
     arme: IRON
     son: "block.note_block.chime 1.2"
+  attaque: {modele: perche_lune, style: balaye, eclat: etoile}
   modeles:
     etoile:
       - "YELLOW_CONCRETE 0 0.6 0 0.4 0.4 0.24"
@@ -96,6 +97,7 @@ automne:
     objets: [ORANGE_CANDLE, JACK_O_LANTERN]
     arme: WOODEN
     son: "item.flintandsteel.use 0.8"
+  attaque: {modele: perche_citrouille, style: balaye, eclat: bougie}
   modeles:
     perche_citrouille:        # citrouille sculptée au bout de la perche
       - "SPRUCE_PLANKS 0 0.5 -0.5 0.13 0.13 2.1"

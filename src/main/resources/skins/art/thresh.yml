@@ -9,6 +9,7 @@ hiver:
     objets: [SNOWBALL, GLOWSTONE_DUST]
     arme: IRON
     son: "block.snow.step 0.8"
+  attaque: {modele: moufle, style: vole, eclat: boule_a_neige}
   modeles:
     moufle:
       - "RED_WOOL 0 0.4 0.3 0.7 0.36 0.8"
@@ -95,6 +96,7 @@ royal:
     objets: [GOLD_NUGGET, CANDLE]
     arme: GOLDEN
     son: "block.candle.place 0.7"
+  attaque: {modele: papillon_nuit, style: vole, eclat: lampe_couronnee}
   modeles:
     perche_crochet:
       - "PURPLE_CONCRETE 0 0 -0.25 0.16 0.16 1.1"

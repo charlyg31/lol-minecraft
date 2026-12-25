@@ -9,6 +9,7 @@ braise:
     objets: [RESIN_CLUMP, BLAZE_POWDER]
     arme: GOLDEN
     son: "block.amethyst_cluster.place 0.7"
+  attaque: {modele: pioche, style: abat, eclat: opale_feu}
   modeles:
     opale_feu:
       - "ORANGE_CONCRETE 0 0.45 0 0.44 0.5 0.44"
@@ -105,6 +106,7 @@ automne:
     objets: [RESIN_BRICK, HONEYCOMB]
     arme: COPPER
     son: "block.resin.break 0.9"
+  attaque: {modele: gland, style: abat, eclat: feuille_agate}
   modeles:
     ambre_moucheron:
       - "ORANGE_STAINED_GLASS 0 0.45 0 0.7 0.7 0.6"

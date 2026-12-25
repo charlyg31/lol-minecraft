@@ -9,6 +9,7 @@ royal:
     objets: [GOLD_INGOT, MUSIC_DISC_13]
     arme: GOLDEN
     son: "block.note_block.trumpet 1.2"
+  attaque: {modele: note_doree, style: vole, eclat: couronne}
   modeles:
     trompette:
       - "GOLD_BLOCK 0 1.5 0.45 0.12 0.12 0.2"
@@ -98,6 +99,7 @@ tempete:
     objets: [MUSIC_DISC_CAT, WATER_BUCKET]
     arme: IRON
     son: "block.note_block.trumpet_weathered 0.7"
+  attaque: {modele: eclair, style: vole, eclat: vinyle}
   modeles:
     gramophone:
       - "DARK_OAK_PLANKS 0 0.2 0 0.8 0.36 0.8"

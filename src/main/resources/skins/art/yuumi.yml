@@ -9,6 +9,7 @@ braise:
     objets: [BLAZE_POWDER, WRITABLE_BOOK]
     arme: GOLDEN
     son: "item.firecharge.use 1.5"
+  attaque: {modele: plume_ardente, style: vole, eclat: cachet_de_cire}
   modeles:
     plume_ardente:
       - "SMOOTH_SANDSTONE 0 0 0.1 0.08 0.08 1.5"
@@ -120,6 +121,7 @@ corail:
     objets: [NAUTILUS_SHELL, INK_SAC]
     arme: DIAMOND
     son: "block.coral_block.break 1.2"
+  attaque: {modele: poisson_carnet, style: vole, eclat: bobine_d_algue}
   modeles:
     poisson_carnet:
       - "BLUE_CONCRETE 0.13 0 0 0.08 0.7 1"

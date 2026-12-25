@@ -9,6 +9,7 @@ nuit:
     objets: [CLOCK, GLOWSTONE_DUST]
     arme: GOLDEN
     son: "block.bell.use 1.5"
+  attaque: {modele: gant_fusee, style: croise, eclat: etoile_sonnee}
   modeles:
     gant_fusee:
       - "MAGENTA_CONCRETE 0 0.04 0.4 0.72 0.66 0.56"
@@ -106,6 +107,7 @@ cristal:
     objets: [AMETHYST_SHARD, DIAMOND]
     arme: DIAMOND
     son: "block.amethyst_block.break 0.7"
+  attaque: {modele: poing_de_geode, style: croise, eclat: haltere_de_quartz}
   modeles:
     poing_de_geode:
       - "SMOOTH_BASALT 0 0 0 0.7 0.6 0.66"

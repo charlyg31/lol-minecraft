@@ -9,6 +9,7 @@ printemps:
     objets: [PINK_TULIP, MINECART]
     arme: COPPER
     son: "block.note_block.flute 1.4"
+  attaque: {modele: sifflet, style: vole, eclat: valise}
   modeles:
     locomotive:
       - "GREEN_CONCRETE 0 0.55 0.25 0.6 0.56 1.1"
@@ -101,6 +102,7 @@ cristal:
     objets: [SNOWBALL, FLINT]
     arme: IRON
     son: "block.snow.break 0.6"
+  attaque: {modele: cone, style: vole, eclat: volant}
   modeles:
     chasse_neige:
       - "ORANGE_CONCRETE 0 0.8 -0.1 0.8 0.7 0.6"

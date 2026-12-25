@@ -9,6 +9,7 @@ braise:
     objets: [FIRE_CHARGE, BLAZE_POWDER]
     arme: WOODEN
     son: "block.note_block.basedrum 0.8"
+  attaque: {modele: maracas, style: roule, eclat: castagnettes}
   modeles:
     djembe:
       - "BROWN_CONCRETE 0 0.08 0 0.6 0.16 0.6"
@@ -104,6 +105,7 @@ royal:
     objets: [GOLD_NUGGET, GOLD_INGOT]
     arme: GOLDEN
     son: "block.bell.use 1.5"
+  attaque: {modele: grelot, style: roule, eclat: triangle}
   modeles:
     grelot:
       - "GOLD_BLOCK 0 0.42 0 0.86 0.6 0.6"

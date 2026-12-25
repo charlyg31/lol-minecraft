@@ -9,6 +9,7 @@ nuit:
     objets: [SPYGLASS, LANTERN]
     arme: WOODEN
     son: "entity.fox.screech 1.3"
+  attaque: {modele: epuisette, style: balaye, eclat: luciole}
   modeles:
     epuisette:
       - "SPRUCE_PLANKS 0 0 -0.9 0.1 0.1 1.5"
@@ -106,6 +107,7 @@ tempete:
     objets: [OAK_BOAT, WATER_BUCKET]
     arme: STONE
     son: "entity.generic.splash 1.3"
+  attaque: {modele: pagaie, style: balaye, eclat: nenuphar}
   modeles:
     bouee_laisse:
       - "RED_CONCRETE 0 0.32 0.1 0.44 0.24 0.24"

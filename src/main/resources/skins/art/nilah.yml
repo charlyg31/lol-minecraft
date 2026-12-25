@@ -9,6 +9,7 @@ corail:
     objets: [NAUTILUS_SHELL, TROPICAL_FISH]
     arme: COPPER
     son: "block.bubble_column.upwards_ambient 1.2"
+  attaque: {modele: anguille, style: balaye, eclat: coquillage}
   modeles:
     tentacule:                # du départ (z = 0) vers la pointe, il ondule
       - "RED_CONCRETE 0 0.3 0.3 0.34 0.34 0.7"
@@ -105,6 +106,7 @@ cristal:
     objets: [AMETHYST_SHARD, GLASS_BOTTLE]
     arme: GOLDEN
     son: "item.bottle.fill 1.3"
+  attaque: {modele: carafe, style: balaye, eclat: goutte}
   modeles:
     robinet:                  # robinet au départ, collier de perles vers la pointe
       - "GOLD_BLOCK 0 0.3 0.24 0.3 0.3 0.5"

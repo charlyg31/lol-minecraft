@@ -9,6 +9,7 @@ braise:
     objets: [BAKED_POTATO, HAY_BLOCK]
     arme: COPPER
     son: "entity.chicken.ambient 0.6"
+  attaque: {modele: epi, style: vole, eclat: popcorn}
   modeles:
     coq:
       - "RED_CONCRETE 0 0 0 0.36 0.36 0.6"
@@ -94,6 +95,7 @@ tempete:
     objets: [WHEAT, WATER_BUCKET]
     arme: IRON
     son: "item.trident.thunder 1.4"
+  attaque: {modele: botte, style: roule, eclat: girouette}
   modeles:
     oie:
       - "WHITE_CONCRETE 0 0 0 0.36 0.32 0.66"

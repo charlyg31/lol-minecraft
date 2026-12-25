@@ -9,6 +9,7 @@ hiver:
     objets: [SNOWBALL, GLASS_BOTTLE]
     arme: DIAMOND
     son: "block.glass.place 1.5"
+  attaque: {modele: boule_neige, style: roule, eclat: pingouin_verre}
   modeles:
     boule_neige:                  # boule à neige, petite maison à l'intérieur
       - "SPRUCE_PLANKS 0 -0.42 0 0.72 0.2 0.72"
@@ -91,6 +92,7 @@ automne:
     objets: [HONEY_BOTTLE, PUMPKIN_PIE]
     arme: COPPER
     son: "block.glass.break 0.8"
+  attaque: {modele: champignons_verre, style: vole, eclat: vitrail_feuille}
   modeles:
     citrouille_verre:             # citrouille en verre, bougie dedans
       - "ORANGE_STAINED_GLASS 0 0 0 0.9 0.6 0.9"

@@ -9,6 +9,7 @@ braise:
     objets: [CAMPFIRE, BAKED_POTATO]
     arme: WOODEN
     son: "block.campfire.crackle 1.2"
+  attaque: {modele: brochette, style: vole, eclat: saucisse}
   modeles:
     poele:
       - "GRAY_CONCRETE 0 0.06 0.35 0.9 0.1 0.66"
@@ -98,6 +99,7 @@ tempete:
     objets: [LANTERN, WATER_BUCKET]
     arme: STONE
     son: "block.wet_grass.step 0.8"
+  attaque: {modele: botte, style: roule, eclat: gourde}
   modeles:
     parapluie_plie:
       - "RED_CONCRETE 0 0.12 0.3 0.24 0.24 0.8"

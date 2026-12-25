@@ -9,6 +9,7 @@ braise:
     objets: [CLAY_BALL, FLOWER_POT]
     arme: COPPER
     son: "block.decorated_pot.break 0.7"
+  attaque: {modele: pelle_a_enfourner, style: abat, eclat: bol_raku}
   modeles:
     amphore_craquelee:
       - "BLACK_CONCRETE 0 0.08 0 0.5 0.16 0.5"
@@ -98,6 +99,7 @@ automne:
     objets: [BRICK, BROWN_MUSHROOM]
     arme: WOODEN
     son: "block.decorated_pot.hit 0.8"
+  attaque: {modele: cruche_de_jus, style: abat, eclat: gland}
   modeles:
     jarre_a_champignons:
       - "ORANGE_TERRACOTTA 0 0.4 0 0.9 0.8 0.9"

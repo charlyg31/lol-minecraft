@@ -10,6 +10,7 @@ import fr.lolmc.ability.base.BaseAbility;
 import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
 import fr.lolmc.champion.kit.Kit;
+import fr.lolmc.champion.kit.SkinFx;
 import fr.lolmc.champion.kit.Stealth;
 import fr.lolmc.stats.ChampionStats;
 import fr.lolmc.stats.ResourceSystem;
@@ -127,6 +128,7 @@ public final class Teemo extends BaseChampion {
             double mult = Kit.isMonster(t) ? 1.6 : 1;
             double hit = mult * toxicHit(rank), tick = mult * toxicTick(rank);
             Kit.magic(c, t, hit);
+            SkinFx.proc(c, 3, t);
             Kit.impact(t, Material.LIME_CONCRETE);
             mark(toxins, t, Material.SLIME_BALL, 80);
             BukkitTask old = poisons.remove(t.getUniqueId());

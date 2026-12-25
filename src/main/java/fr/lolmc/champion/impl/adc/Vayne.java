@@ -12,6 +12,7 @@ import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
 import fr.lolmc.champion.base.EmpoweredAttack;
 import fr.lolmc.champion.kit.Kit;
+import fr.lolmc.champion.kit.SkinFx;
 import fr.lolmc.champion.kit.Stacks;
 import fr.lolmc.champion.kit.Stealth;
 import fr.lolmc.stats.ChampionStats;
@@ -116,6 +117,7 @@ public final class Vayne extends BaseChampion {
             return;
         }
         silver.consume(t);
+        SkinFx.proc(c, 2, t);
         Kit.pure(c, t, Kit.isMonster(t) ? Kit.at(rank, 140, 155, 170, 185, 200)
                 : Math.max(Kit.at(rank, 40, 55, 70, 85, 100), Kit.at(rank, 0.04, 0.055, 0.07, 0.085, 0.10) * Kit.maxHp(t)));
         Fx.explode(t.getLocation(), 1.3, Material.WHITE_STAINED_GLASS, Material.IRON_BLOCK); // les anneaux éclatent

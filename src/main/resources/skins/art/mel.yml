@@ -9,6 +9,7 @@ braise:
     objets: [GOLD_INGOT, BLAZE_POWDER]
     arme: GOLDEN
     son: "block.anvil.land 1.8"
+  attaque: {modele: poincon, style: vole, eclat: bague}
   modeles:
     poincon:
       - "SPRUCE_PLANKS 0 0 -0.6 0.24 0.24 0.5"
@@ -107,6 +108,7 @@ corail:
     objets: [NAUTILUS_SHELL, GOLD_NUGGET]
     arme: DIAMOND
     son: "block.coral_block.break 1.4"
+  attaque: {modele: broche_etoile, style: roule, eclat: perle_corail}
   modeles:
     epingle:
       - "GOLD_BLOCK 0 0 0.3 0.07 0.07 1.5"

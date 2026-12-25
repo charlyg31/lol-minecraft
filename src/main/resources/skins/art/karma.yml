@@ -9,6 +9,7 @@ hiver:
     objets: [SNOWBALL, WRITABLE_BOOK]
     arme: IRON
     son: "block.snow.break 0.8"
+  attaque: {modele: boule_de_neige, style: roule, eclat: moufle}
   modeles:
     boule_de_neige:                # boule lancée, traînée de poudreuse derrière
       - "SNOW_BLOCK 0 0 0.4 0.8 0.56 0.56"
@@ -94,6 +95,7 @@ automne:
     objets: [APPLE, BOOK]
     arme: WOODEN
     son: "item.book.page_turn 0.9"
+  attaque: {modele: marron, style: roule, eclat: herbier}
   modeles:
     crayon:                        # mine vers l'avant
       - "YELLOW_CONCRETE 0 0 0 0.36 0.24 1.6"

@@ -9,6 +9,7 @@ printemps:
     objets: [LILY_OF_THE_VALLEY, MILK_BUCKET]
     arme: COPPER
     son: "block.note_block.cow_bell 0.7"
+  attaque: {modele: clarine_a_manche, style: abat, eclat: muguet}
   modeles:
     clarine_a_manche:              # cloche de vache au bout d'un manche, vers l'avant
       - "SPRUCE_PLANKS 0 0 -1.4 0.16 0.16 2.6"
@@ -100,6 +101,7 @@ cristal:
     objets: [AMETHYST_SHARD, BELL]
     arme: DIAMOND
     son: "block.bell.resonate 1.4"
+  attaque: {modele: maillet, style: abat, eclat: clochette}
   modeles:
     maillet:                       # grand marteau à carillon
       - "CALCITE 0 0 -1.6 0.18 0.18 2.6"

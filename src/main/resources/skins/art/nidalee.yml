@@ -9,6 +9,7 @@ hiver:
     objets: [COMPASS, MAP]
     arme: IRON
     son: "block.snow.hit 0.8"
+  attaque: {modele: ski, style: vole, eclat: raquette}
   modeles:
     ski:
       - "RED_CONCRETE 0 0.1 0 0.3 0.08 2.4"
@@ -99,6 +100,7 @@ corail:
     objets: [TROPICAL_FISH, SEA_PICKLE]
     arme: DIAMOND
     son: "entity.dolphin.splash 1.2"
+  attaque: {modele: espadon, style: vole, eclat: hippocampe}
   modeles:
     espadon:
       - "BLUE_CONCRETE 0 0.5 -0.1 0.3 0.4 1.1"

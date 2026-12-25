@@ -9,6 +9,7 @@ royal:
     objets: [GOLDEN_HELMET, NOTE_BLOCK]
     arme: GOLDEN
     son: "block.note_block.harp 1.2"
+  attaque: {modele: note_doree, style: vole, eclat: diapason}
   modeles:
     diapason:                      # fourche vers l'avant
       - "GOLD_BLOCK 0.26 0 0.4 0.16 0.16 1.3"
@@ -105,6 +106,7 @@ tempete:
     objets: [GOAT_HORN, LIGHTNING_ROD]
     arme: COPPER
     son: "item.goat_horn.sound.2 1.3"
+  attaque: {modele: nuage_orageux, style: vole, eclat: parapluie}
   modeles:
     corne_de_brume:                # pavillon vers l'avant
       - "COPPER_BLOCK 0 0 -0.6 0.16 0.16 1"

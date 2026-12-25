@@ -9,6 +9,7 @@ braise:
     objets: [BLAZE_POWDER, CAMPFIRE]
     arme: GOLDEN
     son: "item.firecharge.use 1.4"
+  attaque: {modele: petite_flamme, style: vole, eclat: de_presages}
   modeles:
     soleil:
       - YELLOW_CONCRETE 0 0 0 0.62 0.62 0.62
@@ -106,6 +107,7 @@ tempete:
     objets: [WIND_CHARGE, SPYGLASS]
     arme: IRON
     son: "entity.breeze.wind_burst 1.3"
+  attaque: {modele: goutte, style: vole, eclat: planete}
   modeles:
     planete:
       - LIGHT_BLUE_CONCRETE 0 0 0 0.8 0.56 0.56

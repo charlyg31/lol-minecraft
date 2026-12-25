@@ -9,6 +9,7 @@ import fr.lolmc.ability.base.BasicAttackAbility;
 import fr.lolmc.champion.base.BaseChampion;
 import fr.lolmc.champion.base.EmpoweredAttack;
 import fr.lolmc.champion.kit.Kit;
+import fr.lolmc.champion.kit.SkinFx;
 import fr.lolmc.stats.ChampionStats;
 import fr.lolmc.stats.ResourceSystem;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -90,6 +91,7 @@ public final class Vi extends BaseChampion {
         int rank = Kit.rank(c, 2);
         if (rank <= 0 || dents.add(t) < 3) return;
         dents.consume(t);
+        SkinFx.proc(c, 2, t);
         ChampionStats s = getStats();
         double dmg = dentPct(rank, s) * Kit.maxHp(t);
         Kit.phys(c, t, Kit.isChampion(t) ? dmg : Math.min(300, dmg));

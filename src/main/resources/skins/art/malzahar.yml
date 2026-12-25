@@ -9,6 +9,7 @@ braise:
     objets: [BLAZE_POWDER, FIRE_CHARGE]
     arme: GOLDEN
     son: "block.campfire.crackle 0.8"
+  attaque: {modele: boule_cristal, style: roule, eclat: chaudron}
   modeles:
     cheminee_ligne:           # cheminée et la bande de braises devant elle
       - "RED_TERRACOTTA 0.33 0.36 0 0.18 0.7 0.18"
@@ -101,6 +102,7 @@ automne:
     objets: [FLOWER_POT, PAPER]
     arme: COPPER
     son: "block.brewing_stand.brew 1.2"
+  attaque: {modele: tasse, style: roule, eclat: theiere}
   modeles:
     roulotte_ligne:           # la porte de la roulotte et son tapis de feuilles
       - "RED_CONCRETE 0.36 0.38 0 0.14 0.76 0.16"

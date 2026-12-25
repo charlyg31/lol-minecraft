@@ -9,6 +9,7 @@ hiver:
     objets: [SNOWBALL, GOLD_NUGGET]
     arme: IRON
     son: "block.note_block.chime 1.4"
+  attaque: {modele: boule_a_neige, style: roule, eclat: grelot}
   modeles:
     boule_a_neige:
       - "RED_CONCRETE 0 0.1 0 0.84 0.2 0.84"
@@ -105,6 +106,7 @@ royal:
     objets: [MUSIC_DISC_CAT, GOLD_NUGGET]
     arme: GOLDEN
     son: "block.note_block.harp 1.2"
+  attaque: {modele: notes, style: vole, eclat: masque_de_bal}
   modeles:
     boite_a_musique:   # une petite ballerine tourne sur la boîte
       - "PURPLE_CONCRETE 0 0.2 0 0.9 0.38 0.7"

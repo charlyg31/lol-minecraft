@@ -9,6 +9,7 @@ hiver:
     objets: [STRING, WHITE_WOOL]
     arme: WOODEN
     son: "block.wool.place 1.2"
+  attaque: {modele: aiguille_tricot, style: vole, eclat: pelote}
   modeles:
     aiguille_tricot:
       - BIRCH_PLANKS 0 0 0 0.09 0.09 1.5 45
@@ -101,6 +102,7 @@ automne:
     objets: [SHEARS, STRING]
     arme: IRON
     son: "entity.sheep.shear 1.1"
+  attaque: {modele: epingle, style: vole, eclat: bouton}
   modeles:
     epingle:
       - IRON_BLOCK 0 0 0 0.07 0.07 1.4 45

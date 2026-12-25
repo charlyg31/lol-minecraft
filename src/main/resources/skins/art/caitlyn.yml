@@ -9,6 +9,7 @@ hiver:
     objets: [SNOWBALL, SPYGLASS]
     arme: IRON
     son: "block.snow.place 1.2"
+  attaque: {modele: jalon, style: vole, eclat: flocon}
   modeles:
     jalon:
       - "IRON_BLOCK 0 0 1.2 0.1 0.1 0.3"
@@ -104,6 +105,7 @@ automne:
     objets: [MAP, COMPASS]
     arme: COPPER
     son: "ui.cartography_table.take_result 1.1"
+  attaque: {modele: crayon, style: vole, eclat: feuille}
   modeles:
     crayon:
       - "ORANGE_CONCRETE 0 0 -0.1 0.34 0.34 1.8"

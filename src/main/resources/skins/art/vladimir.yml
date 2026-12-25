@@ -9,6 +9,7 @@ royal:
     objets: [CHORUS_FRUIT, GLOW_BERRIES]
     arme: GOLDEN
     son: "item.bottle.empty 0.8"
+  attaque: {modele: bouchon, style: vole, eclat: grain_roi}
   modeles:
     grappe_noire:
       - "PURPLE_CONCRETE 0 0.14 0 0.26 0.26 0.26"
@@ -106,6 +107,7 @@ tempete:
     objets: [SLIME_BALL, VINE]
     arme: IRON
     son: "entity.generic.splash 0.8"
+  attaque: {modele: bouteille_a_la_mer, style: vole, eclat: nuage_de_raisin}
   modeles:
     bouteille_a_la_mer:   # bouteille avec un message roulé dedans
       - "LIME_STAINED_GLASS 0 0 -0.15 0.46 0.46 0.8"

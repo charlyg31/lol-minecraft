@@ -9,6 +9,7 @@ nuit:
     objets: [GLOWSTONE_DUST, FIREWORK_STAR]
     arme: GOLDEN
     son: "block.note_block.snare 1"
+  attaque: {modele: baguettes_cometes, style: roule, eclat: etoile}
   modeles:
     baguettes_cometes:
       - "OAK_PLANKS 0.18 0.55 0 0.09 1 0.09 30"
@@ -98,6 +99,7 @@ corail:
     objets: [PUFFERFISH, NAUTILUS_SHELL]
     arme: COPPER
     son: "block.note_block.xylophone 1.2"
+  attaque: {modele: conque, style: vole, eclat: castagnette}
   modeles:
     crabe_maracas:
       - "FIRE_CORAL_BLOCK 0 0.42 0 0.8 0.34 0.5"

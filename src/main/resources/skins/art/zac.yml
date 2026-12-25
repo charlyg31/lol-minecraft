@@ -9,6 +9,7 @@ printemps:
     objets: [PINK_DYE, YELLOW_DYE]
     arme: WOODEN
     son: "item.dye.use 1.2"
+  attaque: {modele: tache, style: croise, eclat: palette}
   modeles:
     pinceau:
       - "YELLOW_CONCRETE 0 0 -0.35 0.2 0.2 1.1"
@@ -98,6 +99,7 @@ printemps:
     effets:
       - {quand: impact, anim: envole, modele: palette, n: 3, taille: 0.6}
   r:
+    voir: true
     remplace: {LIME_STAINED_GLASSx7-c9a9: grenouille_peinture}
     effets:
       - {quand: impact, anim: jaillit, modele: chevalet, n: 3, taille: 1.1, duree: 24}
@@ -113,6 +115,7 @@ automne:
     objets: [ORANGE_DYE, BUCKET]
     arme: IRON
     son: "item.bucket.empty 0.8"
+  attaque: {modele: rouleau, style: abat, eclat: feuille_repeinte}
   modeles:
     rouleau:
       - "BLUE_CONCRETE 0 0 -0.75 0.24 0.24 0.6"
@@ -203,6 +206,7 @@ automne:
     effets:
       - {quand: zone, anim: couronne, modele: brosse_plate, n: 6, taille: 0.5}
   r:
+    voir: true
     remplace: {LIME_STAINED_GLASSx7-c9a9: pot_ressort}
     effets:
       - {quand: impact, anim: pluie, modele: feuille_repeinte, n: 8, taille: 0.7, duree: 30}

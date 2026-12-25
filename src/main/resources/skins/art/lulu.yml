@@ -9,6 +9,7 @@ braise:
     objets: [BLAZE_POWDER, STICK]
     arme: WOODEN
     son: "item.flintandsteel.use 1.2"
+  attaque: {modele: allumette, style: vole, eclat: pantin_allumette}
   modeles:
     pantin_allumette:             # il remplace le petit compagnon : bras écartés, tête rouge
       - "BIRCH_PLANKS 0 0.36 0 0.14 0.34 0.12"
@@ -111,6 +112,7 @@ tempete:
     objets: [WATER_BUCKET, LEAD]
     arme: COPPER
     son: "entity.lightning_bolt.impact 1.8"
+  attaque: {modele: eclair_bois, style: vole, eclat: grenouille}
   modeles:
     nuage_ficelle:                # il remplace le petit compagnon : nuage souriant, gouttes au bout de fils
       - "WHITE_WOOL 0 0.43 0 0.74 0.24 0.18"

@@ -9,6 +9,7 @@ nuit:
     objets: [WHITE_DYE, GLOWSTONE_DUST]
     arme: WOODEN
     son: "block.wool.place 0.8"
+  attaque: {modele: pince_a_linge, style: vole, eclat: chaussette}
   modeles:
     perche_a_linge:   # perche fourchue en croissant de lune, une chaussette pend au milieu
       - "BIRCH_PLANKS 0 0 -0.35 0.11 0.11 2.3"
@@ -100,6 +101,7 @@ corail:
     objets: [NAUTILUS_SHELL, SPONGE]
     arme: COPPER
     son: "block.bubble_column.upwards_inside 1.3"
+  attaque: {modele: espadon, style: vole, eclat: bulle_poisson}
   modeles:
     espadon:
       - "BLUE_CONCRETE 0 0 0 0.28 0.42 1.1"

@@ -9,6 +9,7 @@ royal:
     objets: [COD, GOLDEN_HELMET]
     arme: GOLDEN
     son: "item.armor.equip_gold 0.8"
+  attaque: {modele: fourchette_royale, style: pique, eclat: caviar}
   modeles:
     fourchette_royale:
       - GOLD_BLOCK 0 0 -0.6 0.12 0.1 1.2
@@ -108,6 +109,7 @@ cristal:
     objets: [SALMON, PRISMARINE_CRYSTALS]
     arme: DIAMOND
     son: "block.glass.break 1.3"
+  attaque: {modele: scie_a_glace, style: pique, eclat: crevette}
   modeles:
     thon_surgele:
       - BLUE_CONCRETE 0 0.05 0.1 0.36 0.4 0.9

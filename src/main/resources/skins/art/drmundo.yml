@@ -9,6 +9,7 @@ royal:
     objets: [HONEY_BOTTLE, GOLDEN_CARROT]
     arme: GOLDEN
     son: "item.bottle.fill 0.8"
+  attaque: {modele: cuillere, style: abat, eclat: gelule}
   modeles:
     cuillere:
       - "GOLD_BLOCK 0 0 -0.35 0.12 0.09 1.1"
@@ -97,6 +98,7 @@ tempete:
     objets: [GLASS_BOTTLE, PRISMARINE_CRYSTALS]
     arme: IRON
     son: "entity.lightning_bolt.impact 1.6"
+  attaque: {modele: thermometre, style: abat, eclat: cachet}
   modeles:
     thermometre:
       - "WHITE_CONCRETE 0 0 -0.1 0.36 0.14 1.5"

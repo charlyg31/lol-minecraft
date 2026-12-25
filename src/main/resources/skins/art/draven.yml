@@ -9,6 +9,7 @@ braise:
     objets: [COOKED_BEEF, COOKED_PORKCHOP]
     arme: IRON
     son: "block.campfire.crackle 1.2"
+  attaque: {modele: spatule, style: roule, eclat: flamme}
   modeles:
     spatule:
       - "RED_CONCRETE 0.85 0 -0.45 0.12 0.14 0.55"
@@ -124,6 +125,7 @@ tempete:
     objets: [LIGHTNING_ROD, WATER_BUCKET]
     arme: COPPER
     son: "entity.breeze.charge 1.1"
+  attaque: {modele: parapluie, style: roule, eclat: soleil_carte}
   modeles:
     parapluie:
       - "BROWN_TERRACOTTA 0.85 0 -0.1 0.07 0.07 1.1"

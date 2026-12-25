@@ -9,6 +9,7 @@ braise:
     objets: [BLAZE_POWDER, STRING]
     arme: COPPER
     son: "block.wool.break 0.7"
+  attaque: {modele: bouton, style: roule, eclat: pelote}
   modeles:
     pelote:
       - "RED_WOOL 0 0.6 0 1 0.8 0.8"
@@ -106,6 +107,7 @@ tempete:
     objets: [FEATHER, WIND_CHARGE]
     arme: IRON
     son: "entity.breeze.idle_air 1.2"
+  attaque: {modele: mouton_nuage, style: roule, eclat: aiguilles}
   modeles:
     aiguilles:
       - "SMOOTH_SANDSTONE 0.16 0.5 0.2 0.1 0.1 1.5"

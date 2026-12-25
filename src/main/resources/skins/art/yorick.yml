@@ -9,6 +9,7 @@ corail:
     objets: [HEART_OF_THE_SEA, KELP]
     arme: COPPER
     son: "block.coral_block.break 0.8"
+  attaque: {modele: poisson_lune, style: abat, eclat: crabe}
   modeles:
     coffre_englouti:          # coffre entrouvert, à moitié dans le sable
       - "SAND 0 0.05 0 1.1 0.1 1.2"
@@ -115,6 +116,7 @@ cristal:
     objets: [AMETHYST_SHARD, STRING]
     arme: IRON
     son: "block.amethyst_block.hit 0.7"
+  attaque: {modele: pioche, style: abat, eclat: geode}
   modeles:
     geode:                    # demi-boule de pierre, cristaux à l'intérieur
       - "GRAY_CONCRETE 0 0.14 0 1 0.28 1.1"

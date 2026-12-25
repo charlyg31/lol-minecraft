@@ -9,6 +9,7 @@ braise:
     objets: [BLAZE_ROD, MAGMA_CREAM]
     arme: COPPER
     son: "item.firecharge.use 1.3"
+  attaque: {modele: esquimau_de_lave, style: abat, eclat: piment}
   modeles:
     cornet_flambe:
       - "ORANGE_TERRACOTTA 0 0.12 0 0.18 0.24 0.18"
@@ -87,6 +88,7 @@ braise:
       - {quand: impact, anim: jaillit, modele: omelette_norvegienne, taille: 1.6, duree: 60}
       - {quand: impact, anim: envole, modele: piment, n: 4, taille: 0.6}
   r:
+    voir: true
     remplace: {PACKED_ICEx9-69fe: couronne_de_brulot, BLUE_ICEx5-175f: gaufrier}
     projectile: {modele: piment, taille: 1}
     effets:
@@ -102,6 +104,7 @@ royal:
     objets: [SWEET_BERRIES, COOKIE]
     arme: GOLDEN
     son: "block.note_block.bell 1.3"
+  attaque: {modele: esquimau_dore, style: abat, eclat: cerise}
   modeles:
     coupe_trois_boules:
       - "LIGHT_GRAY_CONCRETE 0 0.05 0 0.56 0.1 0.56"
@@ -193,6 +196,7 @@ royal:
     effets:
       - {quand: impact, anim: jaillit, modele: tour_de_sorbets, taille: 1.4, duree: 60}
   r:
+    voir: true
     remplace: {PACKED_ICEx9-69fe: couronne_gaufrettes, BLUE_ICEx5-175f: banane_split}
     projectile: {modele: cerise, taille: 1}
     effets:

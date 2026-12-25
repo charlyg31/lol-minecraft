@@ -9,6 +9,7 @@ nuit:
     objets: [SUGAR, COOKIE]
     arme: GOLDEN
     son: "block.amethyst_block.chime 1.4"
+  attaque: {modele: sucette_lune, style: abat, eclat: etoile_sucre}
   modeles:
     sucette_lune:                 # croissant de sucre sur un bâton
       - "WHITE_CONCRETE 0 0.4 0 0.09 0.8 0.09"
@@ -102,6 +103,7 @@ corail:
     objets: [TROPICAL_FISH, SUGAR]
     arme: DIAMOND
     son: "block.slime_block.hit 1.4"
+  attaque: {modele: dentier_bonbon, style: pique, eclat: guimauve_etoile}
   modeles:
     poisson_gelifie:
       - "ORANGE_CONCRETE 0 0.4 0 0.3 0.44 0.6"

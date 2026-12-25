@@ -10,6 +10,7 @@ royal:
     objets: [WHEAT, BREAD]
     arme: GOLDEN
     son: "block.wood.hit 0.6"
+  attaque: {modele: aile_moulin, style: balaye, eclat: gerbe}
   modeles:
     aile_moulin:                  # longue aile à voile rouge qui s'abat
       - "DARK_OAK_PLANKS 0 0.4 -1.3 0.2 0.2 2.8"
@@ -106,6 +107,7 @@ cristal:
     objets: [DIAMOND, AMETHYST_SHARD]
     arme: DIAMOND
     son: "block.amethyst_block.hit 0.8"
+  attaque: {modele: epi_geant, style: balaye, eclat: grappe_gemmes}
   modeles:
     epi_geant:                    # épi de blé en gemmes, tige longue, grains au bout
       - "OXIDIZED_COPPER 0 0.2 -1.3 0.16 0.16 2.8"

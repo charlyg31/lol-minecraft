@@ -9,6 +9,7 @@ nuit:
     objets: [FEATHER, MAP]
     arme: GOLDEN
     son: "item.book.page_turn 1.2"
+  attaque: {modele: plume, style: vole, eclat: etoile_filante}
   modeles:
     plume:
       - WHITE_CONCRETE 0 0 -0.1 0.07 0.07 1.7
@@ -105,6 +106,7 @@ cristal:
     objets: [AMETHYST_SHARD, COMPASS]
     arme: DIAMOND
     son: "block.amethyst_block.chime 1.1"
+  attaque: {modele: punaise, style: vole, eclat: compas}
   modeles:
     compas:
       - IRON_BLOCK 0 0.2 0 0.13 0.11 1.7 -10

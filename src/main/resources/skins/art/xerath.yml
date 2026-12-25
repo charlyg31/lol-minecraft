@@ -9,6 +9,7 @@ corail:
     objets: [NAUTILUS_SHELL, PRISMARINE_CRYSTALS]
     arme: COPPER
     son: "entity.breeze.shoot 0.8"
+  attaque: {modele: goutte, style: vole, eclat: grenouille}
   modeles:
     manches_a_air:
       - "WHITE_CONCRETE 1.7 0.95 1.7 0.12 1.9 0.12"
@@ -115,6 +116,7 @@ cristal:
     objets: [SNOWBALL, AMETHYST_SHARD]
     arme: IRON
     son: "block.powder_snow.step 0.6"
+  attaque: {modele: grelon, style: roule, eclat: thermometre}
   modeles:
     balises:
       - "RED_CONCRETE 1.7 0.3 1.7 0.24 0.6 0.24"

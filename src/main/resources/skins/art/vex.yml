@@ -9,6 +9,7 @@ nuit:
     objets: [GLOWSTONE_DUST, WATER_BUCKET]
     arme: IRON
     son: "block.wet_sponge.break 0.6"
+  attaque: {modele: goutte_etoile, style: vole, eclat: chat_nuage}
   modeles:
     front_nuageux:
       - "BLUE_WOOL 0 0.7 0 1 0.7 0.7"
@@ -83,7 +84,7 @@ nuit:
       - {quand: touche, anim: envole, modele: goutte_etoile, n: 3, taille: 0.6}
   w:
     effets:
-      - {quand: bouclier, anim: dos, modele: parapluie_nuit, taille: 1.35, duree: 50}
+      - {quand: bouclier, anim: porte, modele: parapluie_nuit, taille: 1, duree: 50}
       - {quand: impact, anim: fonce, modele: goutte_etoile, n: 8, taille: 0.6}
   e:
     remplace: {BLACK_CONCRETEx8-db63: arrosoir}
@@ -105,6 +106,7 @@ corail:
     objets: [NAUTILUS_SHELL, HEART_OF_THE_SEA]
     arme: DIAMOND
     son: "entity.dolphin.splash 0.8"
+  attaque: {modele: poisson_pluie, style: vole, eclat: coquille}
   modeles:
     vague:
       - "BLUE_CONCRETE 0 0.25 -0.2 3 0.5 1.2"

@@ -9,6 +9,7 @@ firefang:
     objets: [CHARCOAL, BLAZE_POWDER]
     arme: STONE
     son: "block.campfire.crackle 1"
+  attaque: {modele: empreinte, style: croise, eclat: feu_de_camp}
   modeles:
     piege_haut:
       - "GRAY_CONCRETE 0.45 0.4 0 0.12 0.14 1.1"
@@ -114,6 +115,7 @@ blood_moon:
     objets: [NETHER_STAR, FEATHER]
     arme: IRON
     son: "entity.wolf.ambient 0.7"
+  attaque: {modele: lanterne, style: balaye, eclat: hibou}
   modeles:
     lune_haut:
       - "WHITE_CONCRETE 0 0.3 0 0.9 0.2 1.1"

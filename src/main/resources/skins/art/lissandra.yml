@@ -9,6 +9,7 @@ braise:
     objets: [CHARCOAL, BLAZE_POWDER]
     arme: COPPER
     son: "block.furnace.fire_crackle 0.8"
+  attaque: {modele: marrons, style: roule, eclat: piment}
   modeles:
     piment:
       - "RED_CONCRETE 0 0.4 -0.3 0.5 0.46 0.6"
@@ -89,6 +90,7 @@ braise:
     effets:
       - {quand: impact, anim: envole, modele: cornet, taille: 0.7}
   r:
+    voir: true
     remplace: {ICEx8-8282: poele_fonte}
     effets:
       - {quand: zone, anim: couronne, modele: brasero, n: 6, taille: 0.6}
@@ -104,6 +106,7 @@ corail:
     objets: [TROPICAL_FISH, NAUTILUS_SHELL]
     arme: COPPER
     son: "block.bubble_column.upwards_ambient 1.1"
+  attaque: {modele: sardines, style: vole, eclat: huitre}
   modeles:
     espadon:
       - "BLUE_CONCRETE 0 0.4 -0.2 0.34 0.34 1.1"
@@ -185,6 +188,7 @@ corail:
     effets:
       - {quand: impact, anim: jaillit, modele: corail_eventail, taille: 1}
   r:
+    voir: true
     remplace: {ICEx8-8282: huitre}
     effets:
       - {quand: zone, anim: couronne, modele: balance, n: 5, taille: 0.6}

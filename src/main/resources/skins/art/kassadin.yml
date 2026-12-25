@@ -9,6 +9,7 @@ royal:
     objets: [GOLD_NUGGET, WATER_BUCKET]
     arme: GOLDEN
     son: "item.bucket.empty 0.8"
+  attaque: {modele: brosse, style: balaye, eclat: canard_roi}
   modeles:
     ventouse:
       - "RED_CONCRETE 0 0.3 0.5 0.7 0.6 0.2"
@@ -99,6 +100,7 @@ cristal:
     objets: [PRISMARINE_CRYSTALS, AMETHYST_SHARD]
     arme: DIAMOND
     son: "block.copper.place 0.8"
+  attaque: {modele: cle_diamant, style: balaye, eclat: goutte}
   modeles:
     goutte:
       - "DIAMOND_BLOCK 0 0.4 0.2 0.7 0.5 0.5"

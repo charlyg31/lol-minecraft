@@ -9,6 +9,7 @@ hiver:
     objets: [SNOWBALL, PAPER]
     arme: IRON
     son: "block.amethyst_block.chime 1.5"
+  attaque: {modele: epingle, style: pique, eclat: flocon_mouche}
   modeles:
     loupe:
       - "LIGHT_BLUE_STAINED_GLASS 0 1.1 0 0.76 0.76 0.06"
@@ -101,6 +102,7 @@ corail:
     objets: [NAUTILUS_SHELL, TROPICAL_FISH]
     arme: DIAMOND
     son: "block.bubble_column.bubble_pop 0.9"
+  attaque: {modele: pince, style: croise, eclat: bulle}
   modeles:
     pince:
       - "RED_CONCRETE 0 0.6 -0.5 0.24 0.24 0.6"

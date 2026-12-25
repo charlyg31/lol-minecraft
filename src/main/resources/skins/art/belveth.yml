@@ -9,6 +9,7 @@ braise:
     objets: [MAGMA_CREAM, SPYGLASS]
     arme: IRON
     son: "block.bubble_column.upwards_inside 0.7"
+  attaque: {modele: bras_robot, style: pique, eclat: crabe_lave}
   modeles:
     fumeur_noir:
       - "SMOOTH_BASALT 0 0.2 0 0.9 0.4 0.9"
@@ -106,6 +107,7 @@ royal:
     objets: [NAUTILUS_SHELL, GOLD_NUGGET]
     arme: GOLDEN
     son: "entity.dolphin.splash 0.9"
+  attaque: {modele: hippocampe, style: pique, eclat: huitre}
   modeles:
     nautile:
       - "WHITE_CONCRETE 0 0.62 -0.1 0.36 0.56 1.04"

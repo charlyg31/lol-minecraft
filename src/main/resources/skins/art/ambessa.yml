@@ -9,6 +9,7 @@ braise:
     objets: [BLAZE_POWDER, FEATHER]
     arme: COPPER
     son: "item.firecharge.use 1.3"
+  attaque: {modele: serre_geante, style: balaye, eclat: plume_ardente}
   modeles:
     faucon_tison:
       - "RED_TERRACOTTA 0 0.4 0 0.36 0.36 0.9"
@@ -100,6 +101,7 @@ royal:
     objets: [GOLDEN_HELMET, FEATHER]
     arme: GOLDEN
     son: "item.goat_horn.sound.0 1.6"
+  attaque: {modele: sceptre_aile, style: balaye, eclat: grelot}
   modeles:
     leurre:                       # fausse proie qu'on fait tourner au bout d'une corde
       - "BROWN_TERRACOTTA 0 0.3 0 0.3 0.4 0.24"

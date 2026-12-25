@@ -9,6 +9,7 @@ hiver:
     objets: [COAL, SNOWBALL]
     arme: IRON
     son: "block.powder_snow.break 0.7"
+  attaque: {modele: herisson_de_ramoneur, style: balaye, eclat: cadeau_noirci}
   modeles:
     nappe_de_suie:
       - "GRAY_STAINED_GLASS 0 0.05 0 3 0.08 3"
@@ -98,6 +99,7 @@ automne:
     objets: [CHARCOAL, FEATHER]
     arme: COPPER
     son: "block.campfire.crackle 0.8"
+  attaque: {modele: echelle_de_toit, style: abat, eclat: corneille}
   modeles:
     fumee_de_feuilles:
       - "ORANGE_STAINED_GLASS 0 0.05 0 3 0.08 3"

@@ -9,6 +9,7 @@ hiver:
     objets: [HONEY_BOTTLE, SWEET_BERRIES]
     arme: WOODEN
     son: "item.honey_bottle.drink 1.1"
+  attaque: {modele: sachet, style: vole, eclat: tasse}
   modeles:
     theiere:
       - "WHITE_CONCRETE 0 0.55 0 1.1 0.8 1"
@@ -103,6 +104,7 @@ automne:
     objets: [PUMPKIN_SEEDS, BROWN_MUSHROOM]
     arme: COPPER
     son: "block.sweet_berry_bush.pick_berries 0.8"
+  attaque: {modele: bolet, style: roule, eclat: fiole}
   modeles:
     mortier:
       - "STONE 0 0.1 0 0.9 0.2 0.9"

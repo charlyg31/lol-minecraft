@@ -9,6 +9,7 @@ printemps:
     objets: [CAKE, SWEET_BERRIES]
     arme: COPPER
     son: "block.cake.add_candle 1.1"
+  attaque: {modele: fourchettes, style: pique, eclat: macaron}
   modeles:
     fraisier:
       - "YELLOW_TERRACOTTA 0 0.15 0 1.1 0.3 1.1"
@@ -78,6 +79,7 @@ automne:
     objets: [BREAD, PUMPKIN_PIE]
     arme: WOODEN
     son: "block.wood.hit 0.7"
+  attaque: {modele: baguettes, style: abat, eclat: bretzel}
   modeles:
     tarte:
       - "BROWN_TERRACOTTA 0 0.1 0 1 0.2 1"

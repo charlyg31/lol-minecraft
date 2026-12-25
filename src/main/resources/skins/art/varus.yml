@@ -10,6 +10,7 @@ royal:
     objets: [GOLDEN_HELMET, STRING]
     arme: GOLDEN
     son: "block.note_block.harp 1.2"
+  attaque: {modele: archet, style: vole, eclat: couronne_cordes}
   modeles:
     archet:                       # archet de violon : baguette, mèche blanche, hausse d'or
       - "RED_TERRACOTTA 0 0.14 0 0.13 0.13 3"
@@ -102,6 +103,7 @@ tempete:
     objets: [LIGHTNING_ROD, STRING]
     arme: COPPER
     son: "entity.lightning_bolt.thunder 1.8"
+  attaque: {modele: archet_eclair, style: vole, eclat: diapason}
   modeles:
     archet_eclair:                # archet cassé en zigzag comme la foudre
       - "YELLOW_CONCRETE 0 -0.22 -1.05 0.15 0.14 0.9"

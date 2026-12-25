@@ -9,6 +9,7 @@ hiver:
     objets: [SNOWBALL, SPYGLASS]
     arme: IRON
     son: "item.spyglass.use 1.5"
+  attaque: {modele: ampoule, style: vole, eclat: photo}
   modeles:
     boule_neige:
       - "RED_CONCRETE 0 0.14 0 0.9 0.28 0.9"
@@ -96,6 +97,7 @@ corail:
     objets: [TROPICAL_FISH, NAUTILUS_SHELL]
     arme: COPPER
     son: "block.bubble_column.bubble_pop 0.9"
+  attaque: {modele: poisson_papillon, style: vole, eclat: anemone}
   modeles:
     caisson:
       - "YELLOW_CONCRETE 0 0.5 0 1 0.7 0.5"

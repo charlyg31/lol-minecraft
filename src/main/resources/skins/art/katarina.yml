@@ -9,6 +9,7 @@ hiver:
     objets: [SNOWBALL, IRON_BOOTS]
     arme: IRON
     son: "block.glass.hit 1.4"
+  attaque: {modele: patin, style: croise, eclat: sucre_orge}
   modeles:
     patin:
       - WHITE_CONCRETE 0 0.72 -0.28 0.34 0.64 0.42
@@ -88,6 +89,7 @@ hiver:
     effets:
       - {quand: impact, anim: tombe, modele: pierre_curling, taille: 1.1, duree: 14}
   r:
+    voir: true
     projectile: {modele: glacon, taille: 0.9}
     remplace: {IRON_BLOCKx16-fef: flocon_geant}
     effets:
@@ -104,6 +106,7 @@ corail:
     objets: [TROPICAL_FISH, NAUTILUS_SHELL]
     arme: DIAMOND
     son: "entity.dolphin.splash 1.2"
+  attaque: {modele: espadon, style: croise, eclat: etoile_de_mer}
   modeles:
     espadon:
       - BLUE_CONCRETE 0 0.05 0 0.36 0.4 0.9
@@ -196,6 +199,7 @@ corail:
       - {quand: impact, anim: jaillit, modele: bernard_ermite, taille: 1, duree: 16}
       - {quand: coup, anim: envole, modele: espadon, taille: 0.6}
   r:
+    voir: true
     projectile: {modele: poisson_raye, taille: 0.8}
     remplace: {IRON_BLOCKx16-fef: etoile_de_mer}
     effets:

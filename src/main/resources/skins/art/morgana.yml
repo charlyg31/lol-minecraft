@@ -9,6 +9,7 @@ bewitching:
     objets: [WHEAT, BROWN_MUSHROOM]
     arme: COPPER
     son: "block.azalea_leaves.break 0.7"
+  attaque: {modele: champignons, style: vole, eclat: feuille_erable}
   modeles:
     brouette:
       - "GREEN_CONCRETE 0 0.55 0.1 0.9 0.3 1.2"
@@ -127,6 +128,7 @@ lunar_goddess:
     objets: [GLOW_BERRIES, NETHER_STAR]
     arme: IRON
     son: "item.bottle.fill 0.8"
+  attaque: {modele: luciole, style: vole, eclat: belle_de_nuit}
   modeles:
     arrosoir:
       - "LIGHT_BLUE_CONCRETE 0 0.45 -0.2 0.76 0.8 0.6"
