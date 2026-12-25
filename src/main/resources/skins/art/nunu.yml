@@ -1,0 +1,203 @@
+# Nunu et Willump : deux sculpteurs, deux ateliers
+braise:
+  idee: "Sculpteur de braise : fonderie de bronze, coulée brûlante et statue d'ours toute chaude"
+  base:
+    verre: [RED_STAINED_GLASS, ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [POLISHED_BLACKSTONE, ORANGE_CONCRETE, YELLOW_CONCRETE]
+    lumiere: SHROOMLIGHT
+    debris: [MAGMA_BLOCK, COAL_BLOCK]
+    objets: [BLAZE_POWDER, COPPER_INGOT]
+    arme: COPPER
+    son: "block.lava.extinguish 0.9"
+  modeles:
+    pince_de_forge:
+      - "POLISHED_BLACKSTONE 0 0 0 1.5 0.2 1.1"
+      - "ORANGE_CONCRETE 0 0 0 1.3 0.24 0.8"
+      - "POLISHED_BLACKSTONE 0.55 0 0.45 0.2 0.6 0.2"
+      - "POLISHED_BLACKSTONE -0.55 0 0.45 0.2 0.6 0.2"
+      - "POLISHED_BLACKSTONE 0.55 0 -0.45 0.2 0.6 0.2"
+      - "POLISHED_BLACKSTONE -0.55 0 -0.45 0.2 0.6 0.2"
+      - "IRON_BLOCK 0 0 -0.62 0.24 0.3 0.24"
+    bloc_en_fusion:
+      - "ORANGE_CONCRETE 0 0 0 1.45 1.45 1.45"
+      - "COAL_BLOCK 0 0 0 1.95 0.9 0.9"
+      - "COAL_BLOCK 0 0 0 0.9 1.95 0.9"
+      - "COAL_BLOCK 0 0 0 0.9 0.9 1.95"
+      - "YELLOW_CONCRETE 0.5 0.5 0.5 0.55 0.55 0.55"
+      - "YELLOW_CONCRETE -0.5 -0.5 0.5 0.55 0.55 0.55"
+      - "YELLOW_CONCRETE 0.5 -0.5 -0.5 0.55 0.55 0.55"
+      - "YELLOW_CONCRETE -0.5 0.5 -0.5 0.55 0.55 0.55"
+      - "IRON_BLOCK 0.2 0.3 1.05 0.12 0.12 0.4"
+      - "SPRUCE_PLANKS 0.2 0.3 1.32 0.2 0.2 0.24"
+    goutte_de_bronze:
+      - "YELLOW_CONCRETE 0 0 0.3 0.4 0.4 0.4"
+      - "ORANGE_CONCRETE 0 0 0.24 0.54 0.54 0.4"
+      - "ORANGE_CONCRETE 0 0 -0.1 0.4 0.4 0.4"
+      - "RED_CONCRETE 0 0 -0.42 0.26 0.26 0.36"
+      - "RED_CONCRETE 0 0 -0.72 0.13 0.13 0.34"
+    marteau_et_burin:
+      - "SPRUCE_PLANKS 0.18 0.5 0 0.12 1 0.12"
+      - "IRON_BLOCK 0.18 1.05 0 0.3 0.28 0.64"
+      - "GRAY_CONCRETE 0.18 1.05 0.34 0.34 0.32 0.1"
+      - "RED_CONCRETE 0.18 0.14 0 0.15 0.28 0.15"
+      - "SPRUCE_PLANKS -0.24 0.78 0 0.16 0.36 0.16"
+      - "GOLD_BLOCK -0.24 0.58 0 0.18 0.06 0.18"
+      - "IRON_BLOCK -0.24 0.34 0 0.1 0.46 0.1"
+      - "IRON_BLOCK -0.24 0.1 0 0.2 0.14 0.06"
+    creuset:
+      - "POLISHED_BLACKSTONE 0 0.3 0 0.6 0.5 0.6"
+      - "POLISHED_BLACKSTONE 0 0.52 0 0.8 0.3 0.8"
+      - "YELLOW_CONCRETE 0 0.67 0 0.62 0.05 0.62"
+      - "ORANGE_CONCRETE 0 0.62 0.4 0.24 0.14 0.1"
+      - "ORANGE_CONCRETE 0 0.42 0.44 0.16 0.36 0.08"
+      - "IRON_BLOCK 0.46 0.52 0 0.14 0.14 0.3"
+      - "IRON_BLOCK -0.46 0.52 0 0.14 0.14 0.3"
+      - "RED_CONCRETE 0 0.05 0 0.5 0.1 0.5"
+    ours_de_bronze:
+      - "SMOOTH_STONE 0 0.12 0 1.2 0.24 1"
+      - "COPPER_BLOCK 0 0.75 -0.05 0.8 1 0.64"
+      - "ORANGE_CONCRETE 0 0.72 0.26 0.5 0.66 0.08"
+      - "COPPER_BLOCK 0 1.5 0.02 0.66 0.56 0.56"
+      - "COPPER_BLOCK 0.27 1.84 0 0.2 0.2 0.14"
+      - "COPPER_BLOCK -0.27 1.84 0 0.2 0.2 0.14"
+      - "ORANGE_CONCRETE 0 1.4 0.34 0.32 0.24 0.18"
+      - "BLACK_CONCRETE 0 1.48 0.44 0.12 0.1 0.06"
+      - "YELLOW_CONCRETE 0.18 1.62 0.31 0.1 0.1 0.05"
+      - "YELLOW_CONCRETE -0.18 1.62 0.31 0.1 0.1 0.05"
+      - "COPPER_BLOCK 0.5 1.25 0.15 0.24 0.6 0.24 -30"
+      - "COPPER_BLOCK -0.5 1.25 0.15 0.24 0.6 0.24 -30"
+      - "COPPER_BLOCK 0.26 0.32 0.3 0.28 0.2 0.36"
+      - "COPPER_BLOCK -0.26 0.32 0.3 0.28 0.2 0.36"
+    haut_fourneau:
+      - "BRICKS 0 0.5 0 1.2 1 1.1"
+      - "BRICKS 0 1.15 0 0.9 0.36 0.84"
+      - "BRICKS 0 1.7 0 0.5 0.8 0.5"
+      - "POLISHED_BLACKSTONE 0 2.12 0 0.62 0.12 0.62"
+      - "BLACK_CONCRETE 0 0.46 0.54 0.66 0.6 0.06"
+      - "ORANGE_CONCRETE 0 0.36 0.58 0.5 0.36 0.06"
+      - "YELLOW_CONCRETE 0 0.3 0.62 0.26 0.22 0.05"
+      - "GRAY_CONCRETE 0 0.12 0.66 0.9 0.1 0.36"
+      - "RED_CONCRETE 0 2.28 0 0.3 0.24 0.3"
+      - "ORANGE_CONCRETE 0 2.48 0 0.18 0.24 0.18"
+  p:
+    effets:
+      - {quand: touche, anim: eclate, modele: marteau_et_burin, taille: 0.6}
+  q:
+    remplace: {LIGHT_BLUE_WOOLx6-b531: pince_de_forge}
+    effets:
+      - {quand: touche, anim: envole, modele: marteau_et_burin, taille: 0.9}
+  w:
+    remplace: {SNOW_BLOCKx7-1cc7: bloc_en_fusion}
+    effets:
+      - {quand: impact, anim: jaillit, modele: ours_de_bronze, taille: 1.1, duree: 22}
+  e:
+    projectile: {modele: goutte_de_bronze, taille: 0.8}
+    effets:
+      - {quand: impact, anim: eclate, modele: creuset, taille: 0.9}
+  r:
+    effets:
+      - {quand: lancer, anim: couronne, modele: creuset, n: 6, taille: 0.6, duree: 58}
+      - {quand: impact, anim: jaillit, modele: haut_fourneau, taille: 1.3, duree: 26}
+      - {quand: impact, anim: fonce, modele: goutte_de_bronze, n: 10, taille: 0.9}
+
+automne:
+  idee: "Sculpteur d'automne : bois tourné, courge à dents, boule de feuilles et hibou taillé dans une souche"
+  base:
+    verre: [BROWN_STAINED_GLASS, ORANGE_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [SPRUCE_PLANKS, ORANGE_TERRACOTTA, BIRCH_PLANKS]
+    lumiere: JACK_O_LANTERN
+    debris: [ORANGE_TERRACOTTA, BIRCH_PLANKS]
+    objets: [STICK, PUMPKIN]
+    arme: WOODEN
+    son: "block.wood.break 0.8"
+  modeles:
+    courge_a_dents:
+      - "ORANGE_CONCRETE 0 0 0 1.5 0.24 1.2"
+      - "ORANGE_TERRACOTTA 0 0 0 1.2 0.28 1.3"
+      - "YELLOW_CONCRETE 0.5 0 0.5 0.24 0.56 0.14"
+      - "YELLOW_CONCRETE 0 0 0.58 0.24 0.56 0.14"
+      - "YELLOW_CONCRETE -0.5 0 0.5 0.24 0.56 0.14"
+      - "YELLOW_CONCRETE 0.66 0 -0.1 0.14 0.5 0.24"
+      - "YELLOW_CONCRETE -0.66 0 -0.1 0.14 0.5 0.24"
+      - "GREEN_CONCRETE 0 0 -0.7 0.2 0.2 0.24"
+    boule_de_feuilles:
+      - "ORANGE_TERRACOTTA 0 0 0 1.45 1.45 1.45"
+      - "ORANGE_CONCRETE 0 0 0 1.95 1 1"
+      - "RED_TERRACOTTA 0 0 0 1 1.95 1"
+      - "YELLOW_TERRACOTTA 0 0 0 1 1 1.95"
+      - "YELLOW_CONCRETE 0.55 0.6 0.55 0.5 0.4 0.5"
+      - "RED_CONCRETE -0.6 0.5 0.55 0.4 0.5 0.5"
+      - "BROWN_CONCRETE 0.55 -0.6 0.5 0.5 0.4 0.5"
+      - "RED_CONCRETE 0.5 0.55 -0.6 0.5 0.5 0.4"
+      - "SPRUCE_PLANKS -0.25 0.3 1.1 0.1 0.1 0.6"
+      - "SPRUCE_PLANKS -0.25 0.42 1.28 0.08 0.3 0.08"
+    gland_lance:
+      - "ORANGE_TERRACOTTA 0 0 0.22 0.46 0.46 0.5"
+      - "ORANGE_TERRACOTTA 0 0 0.5 0.28 0.28 0.2"
+      - "SMOOTH_SANDSTONE 0 0 0.64 0.1 0.1 0.14"
+      - "BROWN_CONCRETE 0 0 -0.12 0.62 0.62 0.26"
+      - "BROWN_CONCRETE 0 0 -0.28 0.44 0.44 0.14"
+      - "SPRUCE_PLANKS 0 0 -0.46 0.12 0.12 0.28"
+    maillet_de_bois:
+      - "BIRCH_PLANKS 0 0.45 0 0.15 0.9 0.15"
+      - "SPRUCE_PLANKS 0 1.1 0 0.5 0.5 0.8"
+      - "SPRUCE_PLANKS 0 1.1 0 0.58 0.34 0.7"
+      - "RED_CONCRETE 0 1.1 0.24 0.6 0.52 0.08"
+      - "RED_CONCRETE 0 1.1 -0.24 0.6 0.52 0.08"
+      - "RED_CONCRETE 0 0.12 0 0.19 0.2 0.19"
+    herisson_sculpte:
+      - "BROWN_CONCRETE 0 0.36 -0.12 0.7 0.52 0.7"
+      - "SMOOTH_SANDSTONE 0 0.26 0.34 0.46 0.34 0.32"
+      - "SMOOTH_SANDSTONE 0 0.2 0.56 0.2 0.18 0.2"
+      - "BLACK_CONCRETE 0 0.23 0.68 0.1 0.1 0.08"
+      - "BLACK_CONCRETE 0.15 0.36 0.51 0.08 0.1 0.04"
+      - "BLACK_CONCRETE -0.15 0.36 0.51 0.08 0.1 0.04"
+      - "SPRUCE_PLANKS 0.2 0.7 0 0.08 0.3 0.08 -25"
+      - "SPRUCE_PLANKS -0.2 0.7 0 0.08 0.3 0.08 -25"
+      - "SPRUCE_PLANKS 0 0.72 -0.2 0.08 0.34 0.08 -25"
+      - "SPRUCE_PLANKS 0.24 0.66 -0.36 0.08 0.3 0.08 -40"
+      - "SPRUCE_PLANKS -0.24 0.66 -0.36 0.08 0.3 0.08 -40"
+      - "RED_CONCRETE 0.02 0.78 0.02 0.2 0.18 0.2"
+    hibou_de_souche:
+      - "SPRUCE_LOG 0 0.3 0 1.1 0.6 1.1"
+      - "BIRCH_PLANKS 0 0.62 0 1 0.06 1"
+      - "STRIPPED_OAK_WOOD 0 1.15 0 0.76 1 0.6"
+      - "SMOOTH_SANDSTONE 0 1.05 0.29 0.5 0.7 0.08"
+      - "STRIPPED_OAK_WOOD 0 1.85 0.02 0.86 0.56 0.64"
+      - "YELLOW_CONCRETE 0.21 1.88 0.34 0.32 0.32 0.06"
+      - "YELLOW_CONCRETE -0.21 1.88 0.34 0.32 0.32 0.06"
+      - "BLACK_CONCRETE 0.2 1.88 0.38 0.14 0.14 0.05"
+      - "BLACK_CONCRETE -0.2 1.88 0.38 0.14 0.14 0.05"
+      - "ORANGE_CONCRETE 0 1.72 0.4 0.12 0.18 0.14"
+      - "SPRUCE_PLANKS 0.34 2.2 0 0.18 0.24 0.18"
+      - "SPRUCE_PLANKS -0.34 2.2 0 0.18 0.24 0.18"
+      - "SPRUCE_PLANKS 0.44 1.15 0 0.16 0.8 0.5"
+      - "SPRUCE_PLANKS -0.44 1.15 0 0.16 0.8 0.5"
+    champignon_tourne:
+      - "BIRCH_PLANKS 0 0.05 0 0.5 0.1 0.5"
+      - "BIRCH_PLANKS 0 0.34 0 0.26 0.5 0.26"
+      - "SMOOTH_SANDSTONE 0 0.6 0 0.6 0.08 0.6"
+      - "STRIPPED_SPRUCE_WOOD 0 0.74 0 0.9 0.22 0.9"
+      - "STRIPPED_SPRUCE_WOOD 0 0.92 0 0.6 0.18 0.6"
+      - "SMOOTH_SANDSTONE 0.2 0.8 0.44 0.18 0.1 0.06"
+      - "SMOOTH_SANDSTONE -0.22 0.93 0.29 0.14 0.1 0.06"
+  p:
+    effets:
+      - {quand: touche, anim: eclate, modele: champignon_tourne, taille: 0.6}
+  q:
+    remplace: {LIGHT_BLUE_WOOLx6-b531: courge_a_dents}
+    effets:
+      - {quand: touche, anim: tombe, modele: maillet_de_bois, taille: 1, duree: 12}
+  w:
+    remplace: {SNOW_BLOCKx7-1cc7: boule_de_feuilles}
+    effets:
+      - {quand: impact, anim: fonce, modele: herisson_sculpte, n: 5, taille: 0.7}
+  e:
+    projectile: {modele: gland_lance, taille: 0.8, roule: true}
+    effets:
+      - {quand: impact, anim: jaillit, modele: champignon_tourne, n: 3, taille: 0.6, duree: 20}
+  r:
+    effets:
+      - {quand: lancer, anim: couronne, modele: champignon_tourne, n: 7, taille: 0.7, duree: 58}
+      - {quand: impact, anim: jaillit, modele: hibou_de_souche, taille: 1.4, duree: 28}
+      - {quand: impact, anim: fonce, modele: gland_lance, n: 10, taille: 0.8}

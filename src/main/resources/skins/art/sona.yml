@@ -1,0 +1,209 @@
+# Sona : deux luthières, deux établis
+braise:
+  idee: "Luthière de braise : instruments forgés au feu, diapason chauffé à blanc et guitare volcanique"
+  base:
+    verre: [RED_STAINED_GLASS, ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [BLACK_CONCRETE, ORANGE_CONCRETE, YELLOW_CONCRETE]
+    lumiere: SHROOMLIGHT
+    debris: [MAGMA_BLOCK, ORANGE_CONCRETE]
+    objets: [BLAZE_POWDER, FIRE_CHARGE]
+    arme: NETHERITE
+    son: "block.note_block.guitar 0.7"
+  modeles:
+    diapason:
+      - "BLACK_CONCRETE 0 0 -0.8 0.14 0.14 0.7"
+      - "BLACK_CONCRETE 0 0 -1.2 0.24 0.24 0.16"
+      - "RED_CONCRETE 0 0 -0.4 0.62 0.14 0.16"
+      - "RED_CONCRETE 0.24 0 0 0.14 0.14 0.66"
+      - "RED_CONCRETE -0.24 0 0 0.14 0.14 0.66"
+      - "ORANGE_CONCRETE 0.24 0 0.5 0.14 0.14 0.4"
+      - "ORANGE_CONCRETE -0.24 0 0.5 0.14 0.14 0.4"
+      - "YELLOW_CONCRETE 0.24 0 0.8 0.15 0.15 0.24"
+      - "YELLOW_CONCRETE -0.24 0 0.8 0.15 0.15 0.24"
+    accordeon:
+      - "RED_CONCRETE 0.62 0.5 0 0.3 0.9 0.5"
+      - "RED_CONCRETE -0.62 0.5 0 0.3 0.9 0.5"
+      - "BLACK_CONCRETE 0.36 0.5 0 0.1 0.8 0.44"
+      - "ORANGE_CONCRETE 0.24 0.5 0 0.14 0.7 0.36"
+      - "BLACK_CONCRETE 0.12 0.5 0 0.1 0.8 0.44"
+      - "ORANGE_CONCRETE 0 0.5 0 0.14 0.7 0.36"
+      - "BLACK_CONCRETE -0.12 0.5 0 0.1 0.8 0.44"
+      - "ORANGE_CONCRETE -0.24 0.5 0 0.14 0.7 0.36"
+      - "BLACK_CONCRETE -0.36 0.5 0 0.1 0.8 0.44"
+      - "WHITE_CONCRETE 0.66 0.5 0.27 0.14 0.7 0.08"
+      - "BLACK_CONCRETE 0.7 0.62 0.3 0.08 0.06 0.06"
+      - "BLACK_CONCRETE 0.7 0.38 0.3 0.08 0.06 0.06"
+      - "YELLOW_CONCRETE -0.62 0.66 0.27 0.12 0.12 0.06"
+      - "YELLOW_CONCRETE -0.62 0.36 0.27 0.12 0.12 0.06"
+    metronome:
+      - "BLACK_CONCRETE 0 0.1 0 0.8 0.2 0.6"
+      - "SPRUCE_PLANKS 0 0.35 -0.02 0.66 0.34 0.46"
+      - "SPRUCE_PLANKS 0 0.65 -0.04 0.5 0.34 0.38"
+      - "SPRUCE_PLANKS 0 0.95 -0.06 0.34 0.34 0.3"
+      - "GOLD_BLOCK 0 1.14 -0.06 0.24 0.08 0.24"
+      - "WHITE_CONCRETE 0 0.55 0.2 0.2 0.7 0.06"
+      - "ORANGE_CONCRETE 0 0.72 0.28 0.05 0.96 0.05"
+      - "YELLOW_CONCRETE 0 0.96 0.29 0.2 0.16 0.09"
+      - "SHROOMLIGHT 0 0.26 0.26 0.18 0.16 0.06"
+    guitare_volcan:
+      - "RED_CONCRETE 0 0 -1.1 1.4 0.36 0.7"
+      - "RED_CONCRETE 0 0 -0.7 0.9 0.35 0.5"
+      - "RED_CONCRETE 0 0 -0.3 1.1 0.36 0.5"
+      - "ORANGE_CONCRETE 0 0.17 -1.1 1.2 0.06 0.5"
+      - "BLACK_CONCRETE 0 0.19 -0.5 0.44 0.06 0.44"
+      - "SHROOMLIGHT 0 0.2 -0.5 0.28 0.07 0.28"
+      - "BLACK_CONCRETE 0 0.14 0.75 0.26 0.16 1.7"
+      - "RED_CONCRETE 0 0.12 1.75 0.44 0.16 0.44"
+      - "YELLOW_CONCRETE 0.28 0.12 1.85 0.14 0.1 0.1"
+      - "YELLOW_CONCRETE -0.28 0.12 1.85 0.14 0.1 0.1"
+      - "YELLOW_CONCRETE 0.28 0.12 1.65 0.14 0.1 0.1"
+      - "YELLOW_CONCRETE -0.28 0.12 1.65 0.14 0.1 0.1"
+      - "WHITE_CONCRETE 0.07 0.26 0.3 0.03 0.03 2.7"
+      - "WHITE_CONCRETE -0.07 0.26 0.3 0.03 0.03 2.7"
+      - "BLACK_CONCRETE 0 0.23 -1.1 0.5 0.08 0.1"
+      - "ORANGE_CONCRETE 0 0.05 -1.55 0.8 0.24 0.24"
+    etui_violon:
+      - "BLACK_CONCRETE 0 0.45 0 0.8 0.7 0.24"
+      - "BLACK_CONCRETE 0 0.95 0 0.6 0.5 0.24"
+      - "BLACK_CONCRETE 0 1.4 0 0.34 0.6 0.24"
+      - "RED_WOOL 0 0.45 0.1 0.66 0.56 0.08"
+      - "RED_WOOL 0 0.95 0.1 0.46 0.46 0.08"
+      - "RED_WOOL 0 1.4 0.1 0.22 0.5 0.08"
+      - "ORANGE_CONCRETE 0 0.42 0.16 0.46 0.34 0.08"
+      - "ORANGE_CONCRETE 0 0.64 0.16 0.28 0.2 0.08"
+      - "ORANGE_CONCRETE 0 0.84 0.16 0.38 0.26 0.08"
+      - "BROWN_CONCRETE 0 1.16 0.2 0.08 0.74 0.06"
+      - "GOLD_BLOCK 0.42 0.5 0 0.06 0.24 0.12"
+    banjo:
+      - "BLACK_CONCRETE 0 0.4 0 0.8 0.5 0.18"
+      - "BLACK_CONCRETE 0 0.4 0 0.5 0.8 0.181"
+      - "WHITE_CONCRETE 0 0.4 0.08 0.66 0.4 0.06"
+      - "WHITE_CONCRETE 0 0.4 0.08 0.4 0.66 0.061"
+      - "ORANGE_CONCRETE 0 0.4 0.12 0.2 0.2 0.04"
+      - "SPRUCE_PLANKS 0 1.15 0.03 0.13 0.8 0.12"
+      - "RED_CONCRETE 0 1.62 0.03 0.24 0.24 0.13"
+      - "YELLOW_CONCRETE 0 0.95 0.13 0.04 1.2 0.03"
+  q:
+    matieres: {BLUE_STAINED_GLASS: ORANGE_STAINED_GLASS}
+    projectile: {modele: diapason, taille: 1.3}
+    effets:
+      - {quand: zone, anim: couronne, modele: banjo, n: 6, taille: 0.6, duree: 40}
+  w:
+    matieres: {LIME_STAINED_GLASS: YELLOW_STAINED_GLASS}
+    effets:
+      - {quand: lancer, anim: porte, modele: accordeon, taille: 0.7, duree: 30}
+      - {quand: bouclier, anim: eclate, modele: etui_violon, taille: 1}
+  e:
+    matieres: {PURPLE_STAINED_GLASS: RED_STAINED_GLASS}
+    effets:
+      - {quand: lancer, anim: ronde, modele: metronome, n: 3, taille: 0.5, duree: 40}
+  r:
+    remplace: {GOLD_BLOCKx18-3ecf: guitare_volcan}
+    effets:
+      - {quand: touche, anim: eclate, modele: accordeon, taille: 1}
+      - {quand: coup, anim: envole, modele: diapason, n: 4, taille: 0.6}
+
+automne:
+  idee: "Luthière d'automne : violon de noisetier, mandoline-courge, copeaux de rabot et harpe de feuilles mortes"
+  base:
+    verre: [BROWN_STAINED_GLASS, ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [SPRUCE_PLANKS, ORANGE_TERRACOTTA, BIRCH_PLANKS]
+    lumiere: SHROOMLIGHT
+    debris: [BIRCH_PLANKS, ORANGE_CONCRETE]
+    objets: [STICK, HONEYCOMB]
+    arme: COPPER
+    son: "block.note_block.banjo 1.1"
+  modeles:
+    violon:
+      - "ORANGE_TERRACOTTA 0 0 -0.7 0.76 0.2 0.5"
+      - "ORANGE_TERRACOTTA 0 0 -0.4 0.46 0.19 0.3"
+      - "ORANGE_TERRACOTTA 0 0 -0.12 0.64 0.2 0.4"
+      - "BLACK_CONCRETE 0.18 0.1 -0.42 0.05 0.03 0.3"
+      - "BLACK_CONCRETE -0.18 0.1 -0.42 0.05 0.03 0.3"
+      - "BLACK_CONCRETE 0 0.1 0.35 0.13 0.1 0.9"
+      - "BROWN_CONCRETE 0 0.1 0.88 0.16 0.24 0.2"
+      - "BLACK_CONCRETE 0 0.12 0.78 0.4 0.06 0.06"
+      - "WHITE_CONCRETE 0 0.16 0.05 0.03 0.03 1.4"
+      - "BIRCH_PLANKS 0 0.14 -0.42 0.3 0.08 0.06"
+      - "BLACK_CONCRETE 0 0.12 -0.78 0.14 0.06 0.24"
+    note_glands:
+      - "ORANGE_TERRACOTTA -0.2 0.24 0 0.34 0.36 0.3"
+      - "BROWN_CONCRETE -0.2 0.46 0 0.42 0.14 0.38"
+      - "ORANGE_TERRACOTTA 0.4 0.16 0 0.34 0.36 0.3"
+      - "BROWN_CONCRETE 0.4 0.38 0 0.42 0.14 0.38"
+      - "SPRUCE_PLANKS -0.36 0.92 0 0.08 0.8 0.08"
+      - "SPRUCE_PLANKS 0.24 0.84 0 0.08 0.8 0.08"
+      - "SPRUCE_PLANKS -0.06 1.3 0 0.72 0.14 0.1"
+      - "ORANGE_CONCRETE -0.1 1.44 0 0.3 0.18 0.06"
+    mandoline_courge:
+      - "ORANGE_CONCRETE 0 0.4 0 0.9 0.6 0.44"
+      - "ORANGE_CONCRETE 0 0.42 0 0.66 0.8 0.42"
+      - "ORANGE_TERRACOTTA 0.24 0.4 0.02 0.08 0.7 0.44"
+      - "ORANGE_TERRACOTTA -0.24 0.4 0.02 0.08 0.7 0.44"
+      - "BLACK_CONCRETE 0 0.46 0.22 0.26 0.26 0.04"
+      - "GREEN_CONCRETE 0 0.86 0 0.3 0.12 0.3"
+      - "GREEN_CONCRETE 0 1.2 0.04 0.14 0.7 0.12"
+      - "SPRUCE_PLANKS 0 1.62 0.04 0.26 0.26 0.14"
+      - "LIME_CONCRETE 0.26 0.96 0 0.3 0.06 0.2"
+      - "WHITE_CONCRETE 0.04 0.86 0.25 0.03 1.3 0.03"
+      - "WHITE_CONCRETE -0.04 0.86 0.25 0.03 1.3 0.03"
+    rabot:
+      - "SPRUCE_PLANKS 0 0.22 0 0.36 0.26 1.2"
+      - "ORANGE_TERRACOTTA 0 0.48 0.4 0.18 0.28 0.18"
+      - "ORANGE_TERRACOTTA 0 0.5 -0.42 0.14 0.4 0.24"
+      - "IRON_BLOCK 0 0.5 -0.05 0.24 0.6 0.06 -35"
+      - "GOLD_BLOCK 0 0.42 0.08 0.4 0.08 0.08"
+      - "BIRCH_PLANKS 0.05 0.44 0.18 0.26 0.05 0.24 -30"
+      - "BIRCH_PLANKS 0.05 0.6 0.24 0.26 0.24 0.05"
+      - "BIRCH_PLANKS 0.05 0.72 0.13 0.26 0.05 0.24"
+      - "BIRCH_PLANKS 0.4 0.08 -0.3 0.2 0.16 0.05"
+      - "BIRCH_PLANKS -0.38 0.08 0.1 0.05 0.16 0.24"
+    grillon_violoniste:
+      - "GREEN_CONCRETE 0 0.55 0 0.34 0.7 0.34"
+      - "BROWN_CONCRETE 0 0.55 -0.2 0.28 0.66 0.1"
+      - "GREEN_CONCRETE 0 1.06 0.04 0.4 0.34 0.36"
+      - "BLACK_CONCRETE 0.13 1.12 0.23 0.12 0.16 0.05"
+      - "BLACK_CONCRETE -0.13 1.12 0.23 0.12 0.16 0.05"
+      - "BLACK_CONCRETE 0.1 1.42 0.1 0.04 0.44 0.04 20"
+      - "BLACK_CONCRETE -0.1 1.42 0.1 0.04 0.44 0.04 20"
+      - "GREEN_CONCRETE 0.24 0.3 -0.24 0.1 0.8 0.1 -30"
+      - "GREEN_CONCRETE -0.24 0.3 -0.24 0.1 0.8 0.1 -30"
+      - "ORANGE_CONCRETE 0.1 0.68 0.34 0.3 0.4 0.12"
+      - "BROWN_CONCRETE 0.1 1 0.36 0.08 0.34 0.08"
+      - "WHITE_CONCRETE -0.05 0.72 0.45 0.9 0.05 0.05"
+      - "GREEN_CONCRETE -0.36 0.72 0.28 0.12 0.12 0.4"
+    harpe_feuilles:
+      - "SPRUCE_PLANKS 0 0.12 0 1.5 0.24 0.6"
+      - "SPRUCE_PLANKS 0.68 1.35 0 0.2 2.3 0.24"
+      - "GOLD_BLOCK 0.68 2.58 0 0.32 0.2 0.34"
+      - "SPRUCE_PLANKS 0.36 2.4 0 0.5 0.2 0.22"
+      - "SPRUCE_PLANKS -0.02 2.24 0 0.4 0.2 0.22"
+      - "SPRUCE_PLANKS -0.42 2.1 0 0.5 0.2 0.22"
+      - "ORANGE_TERRACOTTA -0.62 1.15 0 0.26 1.9 0.34"
+      - "YELLOW_CONCRETE 0.42 1.28 0 0.04 2.1 0.04"
+      - "YELLOW_CONCRETE 0.18 1.24 0 0.04 1.96 0.04"
+      - "YELLOW_CONCRETE -0.06 1.2 0 0.04 1.9 0.04"
+      - "YELLOW_CONCRETE -0.3 1.16 0 0.04 1.8 0.04"
+      - "ORANGE_CONCRETE 0.74 1.7 0.16 0.36 0.3 0.08"
+      - "RED_CONCRETE 0.6 0.9 0.16 0.34 0.3 0.08"
+      - "RED_CONCRETE -0.66 1.75 0.2 0.32 0.3 0.08"
+      - "ORANGE_CONCRETE -0.6 0.6 0.2 0.34 0.3 0.08"
+      - "YELLOW_CONCRETE 0.1 2.42 0.12 0.34 0.24 0.08"
+  q:
+    projectile: {modele: violon, taille: 1.3}
+    effets:
+      - {quand: zone, anim: couronne, modele: note_glands, n: 6, taille: 0.6, duree: 40}
+  w:
+    matieres: {LIME_STAINED_GLASS: YELLOW_STAINED_GLASS}
+    effets:
+      - {quand: lancer, anim: porte, modele: mandoline_courge, taille: 0.7, duree: 30}
+      - {quand: bouclier, anim: ronde, modele: note_glands, n: 3, taille: 0.4, duree: 26}
+  e:
+    matieres: {PURPLE_STAINED_GLASS: ORANGE_STAINED_GLASS}
+    effets:
+      - {quand: ruee, anim: traine, modele: rabot, n: 4, taille: 0.7}
+      - {quand: lancer, anim: porte, modele: grillon_violoniste, taille: 0.7, duree: 30}
+  r:
+    remplace: {GOLD_BLOCKx18-3ecf: harpe_feuilles}
+    effets:
+      - {quand: touche, anim: envole, modele: violon, n: 2, taille: 0.7}

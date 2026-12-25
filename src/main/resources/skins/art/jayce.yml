@@ -1,0 +1,185 @@
+# Jayce : l'électricien branche le jardin au printemps et répare le réseau sous l'orage
+printemps:
+  idee: "Électricien du printemps : il branche les fleurs, prise géante, ampoule-tulipe et tournesols solaires"
+  base:
+    verre: [GREEN_STAINED_GLASS, LIME_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [GREEN_CONCRETE, LIME_CONCRETE, WHITE_CONCRETE]
+    lumiere: VERDANT_FROGLIGHT
+    debris: [PINK_CONCRETE, CHERRY_LEAVES]
+    objets: [SUNFLOWER, REDSTONE_TORCH]
+    arme: COPPER
+    son: "block.copper_bulb.place 1.4"
+  modeles:
+    prise_geante:
+      - "LIME_CONCRETE 0 0 0.45 0.14 0.14 1.7"
+      - "GREEN_CONCRETE 0 0.15 0.5 0.4 0.06 0.24 -20"
+      - "GREEN_CONCRETE 0 0 1.35 0.3 0.4 0.3"
+      - "WHITE_CONCRETE 0 0 1.75 0.7 1.1 0.55"
+      - "PINK_CONCRETE 0 0 1.72 0.76 0.24 0.4"
+      - "PINK_CONCRETE 0 0.6 1.75 0.5 0.16 0.42"
+      - "PINK_CONCRETE 0 -0.6 1.75 0.5 0.16 0.42"
+      - "GOLD_BLOCK 0 0.3 2.2 0.16 0.16 0.45"
+      - "GOLD_BLOCK 0 -0.3 2.2 0.16 0.16 0.45"
+    ampoule_tulipe:
+      - "IRON_BLOCK 0 0.16 0 0.36 0.3 0.36"
+      - "GRAY_CONCRETE 0 0.12 0 0.4 0.06 0.4"
+      - "YELLOW_STAINED_GLASS 0 0.65 0 0.66 0.7 0.66"
+      - "PINK_CONCRETE 0 0.6 0 0.16 0.5 0.16"
+      - "PINK_CONCRETE 0.13 0.78 0 0.13 0.3 0.16"
+      - "PINK_CONCRETE -0.13 0.78 0 0.13 0.3 0.16"
+      - "LIME_CONCRETE 0 0.36 0 0.08 0.2 0.08"
+      - "PEARLESCENT_FROGLIGHT 0 1.03 0 0.3 0.1 0.3"
+    tournesol_solaire:
+      - "GREEN_CONCRETE 0 0.45 0 0.1 0.9 0.1"
+      - "LIME_CONCRETE 0.2 0.35 0 0.36 0.06 0.2"
+      - "LIME_CONCRETE -0.2 0.5 0 0.36 0.06 0.2"
+      - "YELLOW_CONCRETE 0 1.05 0.05 0.95 0.5 0.1"
+      - "YELLOW_CONCRETE 0 1.05 0.05 0.5 0.95 0.101"
+      - "YELLOW_CONCRETE 0 1.05 0.04 0.74 0.74 0.1"
+      - "BLUE_CONCRETE 0 1.05 0.12 0.46 0.46 0.08"
+      - "LIGHT_BLUE_CONCRETE 0 1.05 0.15 0.05 0.47 0.05"
+      - "LIGHT_BLUE_CONCRETE 0 1.05 0.15 0.47 0.05 0.051"
+    papillon_fil:
+      - "GRAY_CONCRETE 0 0.4 0 0.1 0.14 0.6"
+      - "MAGENTA_CONCRETE 0.32 0.46 0.12 0.5 0.06 0.4"
+      - "MAGENTA_CONCRETE -0.32 0.46 0.12 0.5 0.06 0.4"
+      - "ORANGE_CONCRETE 0.26 0.46 -0.22 0.36 0.05 0.28"
+      - "ORANGE_CONCRETE -0.26 0.46 -0.22 0.36 0.05 0.28"
+      - "YELLOW_CONCRETE 0.36 0.5 0.12 0.16 0.04 0.16"
+      - "YELLOW_CONCRETE -0.36 0.5 0.12 0.16 0.04 0.16"
+      - "GOLD_BLOCK 0.08 0.5 0.4 0.04 0.04 0.24 -25"
+      - "GOLD_BLOCK -0.08 0.5 0.4 0.04 0.04 0.24 -25"
+    arche_guirlande:
+      - "GREEN_CONCRETE 1.45 0.5 0 0.16 1 0.16"
+      - "GREEN_CONCRETE -1.45 0.5 0 0.16 1 0.16"
+      - "GREEN_CONCRETE 1.1 1.05 0 0.7 0.12 0.12"
+      - "GREEN_CONCRETE -1.1 1.05 0 0.7 0.12 0.12"
+      - "GREEN_CONCRETE 0 0.93 0 1.6 0.1 0.1"
+      - "RED_CONCRETE 1.1 0.9 0 0.16 0.2 0.16"
+      - "YELLOW_CONCRETE 0.55 0.78 0 0.16 0.2 0.16"
+      - "LIGHT_BLUE_CONCRETE 0 0.78 0 0.16 0.2 0.16"
+      - "YELLOW_CONCRETE -0.55 0.78 0 0.16 0.2 0.16"
+      - "RED_CONCRETE -1.1 0.9 0 0.16 0.2 0.16"
+      - "PINK_CONCRETE 1.45 1.08 0 0.3 0.24 0.3"
+      - "PINK_CONCRETE -1.45 1.08 0 0.3 0.24 0.3"
+      - "LIME_STAINED_GLASS 0 0.42 0 2.7 0.6 0.05"
+      - "LIME_CONCRETE 0 0.04 0 2.7 0.07 0.14"
+    interrupteur:
+      - "WHITE_CONCRETE 0 0.55 0 0.8 1 0.14"
+      - "LIGHT_GRAY_CONCRETE 0 0.55 0.06 0.4 0.62 0.08"
+      - "LIME_CONCRETE 0 0.7 0.14 0.3 0.3 0.16 20"
+      - "WHITE_CONCRETE 0 0.4 0.1 0.3 0.28 0.1"
+      - "GREEN_CONCRETE 0.36 1.05 0.06 0.24 0.06 0.2"
+      - "PINK_CONCRETE 0.3 1.12 0.1 0.24 0.24 0.16"
+      - "YELLOW_CONCRETE 0.3 1.12 0.18 0.1 0.1 0.06"
+  q:
+    remplace: {POLISHED_BLACKSTONEx6-d220: prise_geante, SEA_LANTERNx4-6996: ampoule_tulipe}
+    effets:
+      - {quand: impact, anim: fonce, modele: papillon_fil, n: 6, taille: 0.8}
+  w:
+    effets:
+      - {quand: zone, anim: couronne, modele: tournesol_solaire, n: 7, taille: 0.75, duree: 80}
+      - {quand: touche, anim: eclate, modele: ampoule_tulipe, taille: 0.6}
+  e:
+    remplace: {POLISHED_BLACKSTONEx6-d220: prise_geante, GOLD_BLOCKx6-c9de: arche_guirlande}
+    effets:
+      - {quand: ruee, anim: traine, modele: tournesol_solaire, n: 5, taille: 0.6}
+  r:
+    effets:
+      - {quand: lancer, anim: porte, modele: interrupteur, taille: 0.9, duree: 30}
+      - {quand: lancer, anim: envole, modele: papillon_fil, n: 5, taille: 0.7}
+
+tempete:
+  idee: "Électricien de la tempête : poteau arraché, nuage en laisse et cerf-volant paratonnerre"
+  base:
+    verre: [BLACK_STAINED_GLASS, BLUE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [GRAY_CONCRETE, COPPER_BLOCK, YELLOW_CONCRETE]
+    lumiere: SEA_LANTERN
+    debris: [COPPER_BLOCK, SPRUCE_PLANKS]
+    objets: [COPPER_INGOT, LIGHTNING_ROD]
+    arme: IRON
+    son: "block.trial_spawner.ambient 1.5"
+  modeles:
+    poteau_electrique:
+      - "SPRUCE_LOG 0 0 0.9 0.2 0.2 2.6"
+      - "SPRUCE_PLANKS 0 0 1.5 0.18 1.5 0.18"
+      - "SPRUCE_PLANKS 0 0 1.95 0.18 1.1 0.18"
+      - "WHITE_CONCRETE 0 0.65 1.68 0.17 0.17 0.24"
+      - "WHITE_CONCRETE 0 -0.65 1.68 0.17 0.17 0.24"
+      - "WHITE_CONCRETE 0 0.46 2.12 0.17 0.17 0.22"
+      - "WHITE_CONCRETE 0 -0.46 2.12 0.17 0.17 0.22"
+      - "BLACK_CONCRETE 0 0.65 1.1 0.06 0.06 1.2"
+      - "BLACK_CONCRETE 0 -0.65 1.1 0.06 0.06 1.2"
+      - "YELLOW_CONCRETE 0 0 0.6 0.24 0.24 0.3"
+    nuage_en_boule:
+      - "GRAY_WOOL 0 0.5 0 1 0.5 0.6"
+      - "GRAY_WOOL 0 0.5 0 0.6 0.5 1"
+      - "LIGHT_GRAY_WOOL 0 0.72 0 0.6 0.5 0.6"
+      - "YELLOW_CONCRETE 0.12 0.2 0.3 0.16 0.3 0.1"
+      - "YELLOW_CONCRETE 0 0.02 0.3 0.3 0.1 0.1"
+      - "YELLOW_CONCRETE -0.08 -0.16 0.3 0.12 0.3 0.1"
+      - "BLACK_CONCRETE 0.2 0.58 0.49 0.12 0.1 0.06"
+      - "BLACK_CONCRETE -0.2 0.58 0.49 0.12 0.1 0.06"
+    portail_pylones:
+      - "RED_CONCRETE 1.4 0.6 0 0.14 1.2 0.14"
+      - "RED_CONCRETE -1.4 0.6 0 0.14 1.2 0.14"
+      - "WHITE_CONCRETE 1.4 0.5 0 0.17 0.24 0.17"
+      - "WHITE_CONCRETE -1.4 0.5 0 0.17 0.24 0.17"
+      - "RED_CONCRETE 1.4 0.95 0 0.6 0.1 0.12"
+      - "RED_CONCRETE -1.4 0.95 0 0.6 0.1 0.12"
+      - "BLACK_CONCRETE 0 0.84 0 2.3 0.05 0.05"
+      - "BLACK_CONCRETE 0 0.6 0 2.7 0.05 0.05"
+      - "YELLOW_CONCRETE 0.6 0.5 0 0.4 0.12 0.08"
+      - "YELLOW_CONCRETE 0.25 0.38 0 0.45 0.12 0.081"
+      - "YELLOW_CONCRETE -0.15 0.5 0 0.45 0.12 0.08"
+      - "YELLOW_CONCRETE -0.55 0.38 0 0.45 0.12 0.081"
+      - "BLUE_STAINED_GLASS 0 0.42 0 2.6 0.75 0.04"
+      - "COPPER_BLOCK 1.4 1.25 0 0.22 0.14 0.22"
+      - "COPPER_BLOCK -1.4 1.25 0 0.22 0.14 0.22"
+    bobine:
+      - "GRAY_CONCRETE 0 0.12 0 0.8 0.24 0.8"
+      - "COPPER_BLOCK 0 0.4 0 0.42 0.12 0.42"
+      - "COPPER_BLOCK 0 0.58 0 0.42 0.12 0.42"
+      - "COPPER_BLOCK 0 0.76 0 0.42 0.12 0.42"
+      - "BLACK_CONCRETE 0 0.6 0 0.32 0.7 0.32"
+      - "IRON_BLOCK 0 1.05 0 0.8 0.2 0.5"
+      - "IRON_BLOCK 0 1.05 0 0.5 0.201 0.8"
+      - "LIGHT_BLUE_CONCRETE 0.5 1.25 0 0.3 0.07 0.07"
+      - "LIGHT_BLUE_CONCRETE 0.62 1.4 0 0.07 0.3 0.07"
+      - "LIGHT_BLUE_CONCRETE -0.35 1.35 0 0.07 0.4 0.07"
+      - "LIGHT_BLUE_CONCRETE -0.5 1.5 0 0.3 0.07 0.07"
+    cerf_volant:
+      - "RED_CONCRETE 0 1.1 0 0.3 1.2 0.06"
+      - "RED_CONCRETE 0 1.2 0 0.6 0.75 0.061"
+      - "RED_CONCRETE 0 1.25 0 0.95 0.35 0.062"
+      - "YELLOW_CONCRETE 0 1.1 0.04 0.07 1.26 0.05"
+      - "YELLOW_CONCRETE 0 1.25 0.04 1 0.07 0.05"
+      - "WHITE_CONCRETE 0.06 0.38 0 0.05 0.3 0.05"
+      - "LIGHT_BLUE_CONCRETE 0.06 0.3 0 0.3 0.1 0.08"
+      - "WHITE_CONCRETE -0.04 0.1 0 0.05 0.3 0.05"
+      - "LIGHT_BLUE_CONCRETE -0.04 0.06 0 0.3 0.1 0.08"
+      - "COPPER_BLOCK 0 1.85 0 0.08 0.35 0.08"
+    pile:
+      - "BLACK_CONCRETE 0 0.4 0 0.55 0.7 0.55"
+      - "COPPER_BLOCK 0 0.9 0 0.57 0.36 0.57"
+      - "IRON_BLOCK 0 1.14 0 0.24 0.14 0.24"
+      - "IRON_BLOCK 0 0.03 0 0.5 0.06 0.5"
+      - "WHITE_CONCRETE 0 0.9 0.28 0.28 0.08 0.06"
+      - "WHITE_CONCRETE 0 0.9 0.28 0.08 0.26 0.061"
+      - "WHITE_CONCRETE 0 0.4 0.27 0.28 0.08 0.06"
+  q:
+    remplace: {POLISHED_BLACKSTONEx6-d220: poteau_electrique, SEA_LANTERNx4-6996: nuage_en_boule}
+    effets:
+      - {quand: impact, anim: tombe, modele: cerf_volant, taille: 1.3, duree: 18}
+  w:
+    effets:
+      - {quand: lancer, anim: porte, modele: nuage_en_boule, taille: 0.8, duree: 60}
+      - {quand: impact, anim: jaillit, modele: bobine, n: 4, taille: 0.7}
+  e:
+    remplace: {POLISHED_BLACKSTONEx6-d220: poteau_electrique, GOLD_BLOCKx6-c9de: portail_pylones}
+    effets:
+      - {quand: touche, anim: envole, modele: cerf_volant, taille: 0.7}
+  r:
+    effets:
+      - {quand: lancer, anim: ronde, modele: pile, n: 4, taille: 0.6, duree: 36}
+      - {quand: lancer, anim: eclate, modele: bobine, taille: 1.3}

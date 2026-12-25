@@ -18,6 +18,8 @@ Acheter des champions et des skins avec des points gagnés en jouant, et install
 
 ### Sorts habillés par le skin
 
-chaque variante donne aussi son thème aux sorts (blocs, projectiles, armes affichées, sons, petite animation d'ultime) : hiver, braise, nuit étoilée, printemps, royal, coraux, automne, tempête, cristal. *Annie Panda* a son propre thème (nature et bambou) et un panda géant à la place de l'ours. C'est uniquement visuel : dégâts, portées, tailles et délais ne changent pas. Twisted Fate, Qiyana, Aphelios, Udyr, Hwei et Kayn gardent leurs couleurs, car elles informent les joueurs (carte, élément, arme, forme). Les thèmes se règlent dans `champion/kit/SkinFx.java`.
+Le skin porté change aussi l'apparence des sorts, seulement pour les yeux : dégâts, portées et délais restent les mêmes. Chacune des 351 variantes a ses propres modèles, projectiles et animations, tirés de son métier et de sa saison : Annie Panda appelle un panda géant à la place de l'ours, Cho'Gath boulanger d'automne fait tomber une tarte à la citrouille.
+
+Pour modifier ou créer un skin : [Skins sur mesure](skins-sur-mesure.md).
 
 Permissions des skins et des champions : [Commandes et permissions](commandes.md#permissions).

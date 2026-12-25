@@ -1,0 +1,185 @@
+# Lux : une photographe de banquise, une photographe sous-marine
+hiver:
+  idee: "Photographe d'hiver : safari photo sur la banquise, flash, boule à neige et pingouins qui posent"
+  base:
+    verre: [BLUE_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [BLACK_CONCRETE, LIGHT_BLUE_CONCRETE, SNOW_BLOCK]
+    lumiere: PEARLESCENT_FROGLIGHT
+    debris: [SNOW_BLOCK, WHITE_CONCRETE]
+    objets: [SNOWBALL, SPYGLASS]
+    arme: IRON
+    son: "item.spyglass.use 1.5"
+  modeles:
+    boule_neige:
+      - "RED_CONCRETE 0 0.14 0 0.9 0.28 0.9"
+      - "GOLD_BLOCK 0 0.31 0 0.8 0.08 0.8"
+      - "SNOW_BLOCK 0 0.42 0 0.74 0.16 0.74"
+      - "GREEN_CONCRETE 0 0.62 0 0.4 0.24 0.4"
+      - "GREEN_CONCRETE 0 0.8 0 0.26 0.2 0.26"
+      - "SNOW_BLOCK 0 0.94 0 0.12 0.12 0.12"
+      - "LIGHT_BLUE_STAINED_GLASS 0 0.74 0 1 0.74 1"
+      - "LIGHT_BLUE_STAINED_GLASS 0 1.16 0 0.7 0.12 0.7"
+    photo:
+      - "WHITE_CONCRETE 0 0.8 0 1.1 1.4 0.07"
+      - "LIGHT_BLUE_CONCRETE 0 1.08 0.03 0.9 0.6 0.05"
+      - "SNOW_BLOCK 0 0.7 0.035 0.9 0.26 0.05"
+      - "GRAY_CONCRETE 0.16 0.92 0.045 0.36 0.24 0.05"
+      - "GRAY_CONCRETE 0.16 1.1 0.045 0.18 0.16 0.05"
+      - "YELLOW_CONCRETE -0.28 1.2 0.045 0.18 0.18 0.05"
+    trepied:
+      - "BLACK_CONCRETE 0 0 1 0.5 0.36 0.3"
+      - "GRAY_CONCRETE 0 0 1.24 0.26 0.26 0.24"
+      - "LIGHT_BLUE_CONCRETE 0 0 1.38 0.16 0.16 0.06"
+      - "RED_CONCRETE 0.16 0.22 1 0.1 0.08 0.1"
+      - "GRAY_CONCRETE 0 0 0.7 0.4 0.2 0.32"
+      - "IRON_BLOCK 0 0.1 -0.3 0.09 0.09 1.8"
+      - "IRON_BLOCK 0.28 -0.05 -0.3 0.09 0.09 1.8"
+      - "IRON_BLOCK -0.28 -0.05 -0.3 0.09 0.09 1.8"
+      - "BLACK_CONCRETE 0 0.1 -1.24 0.14 0.14 0.14"
+      - "BLACK_CONCRETE 0.28 -0.05 -1.24 0.14 0.14 0.14"
+      - "BLACK_CONCRETE -0.28 -0.05 -1.24 0.14 0.14 0.14"
+    ampoule:
+      - "GRAY_CONCRETE 0 0.12 0 0.34 0.24 0.34"
+      - "IRON_BLOCK 0 0.3 0 0.42 0.14 0.42"
+      - "YELLOW_CONCRETE 0 0.62 0 0.4 0.5 0.4"
+      - "WHITE_STAINED_GLASS 0 0.68 0 0.9 0.6 0.9"
+      - "WHITE_STAINED_GLASS 0 1.05 0 0.6 0.16 0.6"
+    pingouin:
+      - "BLACK_CONCRETE 0 0.5 0 0.6 0.8 0.5"
+      - "WHITE_CONCRETE 0 0.46 0.22 0.42 0.66 0.12"
+      - "BLACK_CONCRETE 0 1.08 0 0.46 0.38 0.44"
+      - "WHITE_CONCRETE 0.12 1.1 0.2 0.14 0.18 0.08"
+      - "WHITE_CONCRETE -0.12 1.1 0.2 0.14 0.18 0.08"
+      - "ORANGE_CONCRETE 0 1 0.3 0.16 0.1 0.2"
+      - "BLACK_CONCRETE 0.42 0.86 0 0.3 0.12 0.24"
+      - "BLACK_CONCRETE 0.54 1.06 0 0.1 0.34 0.22"
+      - "BLACK_CONCRETE -0.35 0.5 0 0.1 0.56 0.26"
+      - "ORANGE_CONCRETE 0.15 0.06 0.12 0.2 0.12 0.4"
+      - "ORANGE_CONCRETE -0.15 0.06 0.12 0.2 0.12 0.4"
+      - "RED_CONCRETE 0 0.88 0 0.54 0.12 0.52"
+    appareil_photo:
+      - "BLACK_CONCRETE 0 0.45 0 1.3 0.7 0.44"
+      - "LIGHT_GRAY_CONCRETE 0 0.86 0 1.32 0.14 0.46"
+      - "LIGHT_GRAY_CONCRETE 0 1 0 0.44 0.18 0.42"
+      - "GRAY_CONCRETE 0 0.45 0.34 0.6 0.6 0.3"
+      - "BLACK_CONCRETE 0 0.45 0.54 0.5 0.5 0.14"
+      - "LIGHT_BLUE_CONCRETE 0 0.45 0.6 0.32 0.32 0.08"
+      - "YELLOW_CONCRETE 0.46 0.68 0.22 0.24 0.18 0.08"
+      - "RED_CONCRETE -0.45 0.98 0 0.18 0.1 0.18"
+  q:
+    remplace: {SEA_LANTERNx5-8697: boule_neige}
+    effets:
+      - {quand: touche, anim: jaillit, modele: photo, taille: 1.1, duree: 24}
+  w:
+    remplace: {WHITE_CONCRETEx6-267c: trepied}
+    effets:
+      - {quand: bouclier, anim: porte, modele: photo, taille: 0.5, duree: 30}
+  e:
+    son: "block.snow.place 1.4"
+    remplace: {SEA_LANTERNx5-8697: ampoule}
+    effets:
+      - {quand: impact, anim: jaillit, modele: pingouin, n: 4, taille: 0.8, duree: 26}
+      - {quand: zone, anim: couronne, modele: ampoule, n: 6, taille: 0.35}
+  r:
+    son: "entity.firework_rocket.blast 1.6"
+    effets:
+      - {quand: lancer, anim: dos, modele: appareil_photo, taille: 1.6, duree: 24}
+      - {quand: impact, anim: fonce, modele: pingouin, n: 5, taille: 0.8}
+
+corail:
+  idee: "Photographe des coraux : plongée photo avec raie, méduses et petit sous-marin"
+  base:
+    verre: [CYAN_STAINED_GLASS, PINK_STAINED_GLASS, ORANGE_STAINED_GLASS]
+    blocs: [CYAN_CONCRETE, PINK_CONCRETE, ORANGE_CONCRETE]
+    lumiere: SEA_LANTERN
+    debris: [TUBE_CORAL_BLOCK, BRAIN_CORAL_BLOCK]
+    objets: [TROPICAL_FISH, NAUTILUS_SHELL]
+    arme: COPPER
+    son: "block.bubble_column.bubble_pop 0.9"
+  modeles:
+    caisson:
+      - "YELLOW_CONCRETE 0 0.5 0 1 0.7 0.5"
+      - "BLACK_CONCRETE 0 0.5 0.3 0.62 0.62 0.16"
+      - "LIGHT_BLUE_CONCRETE 0 0.5 0.4 0.46 0.46 0.14"
+      - "LIGHT_BLUE_STAINED_GLASS 0 0.5 0.5 0.56 0.56 0.3"
+      - "BLACK_CONCRETE 0.6 0.5 0 0.16 0.6 0.24"
+      - "BLACK_CONCRETE -0.6 0.5 0 0.16 0.6 0.24"
+      - "GRAY_CONCRETE 0.62 0.98 0.05 0.07 0.4 0.07"
+      - "GRAY_CONCRETE -0.62 0.98 0.05 0.07 0.4 0.07"
+      - "WHITE_CONCRETE 0.62 1.24 0.14 0.28 0.24 0.26"
+      - "WHITE_CONCRETE -0.62 1.24 0.14 0.28 0.24 0.26"
+      - "RED_CONCRETE 0.3 0.9 0 0.16 0.1 0.16"
+    poisson_papillon:
+      - "YELLOW_CONCRETE 0 0.5 0 0.18 0.6 0.6"
+      - "WHITE_CONCRETE 0 0.5 0.12 0.2 0.62 0.14"
+      - "PURPLE_CONCRETE 0 0.5 -0.14 0.2 0.62 0.12"
+      - "YELLOW_CONCRETE 0 0.46 0.4 0.14 0.26 0.24"
+      - "PURPLE_CONCRETE 0 0.5 -0.44 0.1 0.44 0.22"
+      - "YELLOW_CONCRETE 0 0.86 -0.1 0.09 0.2 0.44"
+      - "YELLOW_CONCRETE 0 0.14 -0.1 0.09 0.2 0.4"
+      - "BLACK_CONCRETE 0 0.56 0.36 0.2 0.1 0.1"
+    raie:
+      - "BLUE_CONCRETE 0 0 0.1 0.8 0.24 1.4"
+      - "BLUE_CONCRETE 0.6 0.02 0.1 0.44 0.16 1"
+      - "BLUE_CONCRETE -0.6 0.02 0.1 0.44 0.16 1"
+      - "BLUE_CONCRETE 0.96 0.05 0 0.34 0.1 0.6"
+      - "BLUE_CONCRETE -0.96 0.05 0 0.34 0.1 0.6"
+      - "BLUE_CONCRETE 0.26 0 0.95 0.14 0.12 0.36"
+      - "BLUE_CONCRETE -0.26 0 0.95 0.14 0.12 0.36"
+      - "LIGHT_BLUE_CONCRETE 0 0 -1 0.09 0.09 0.9"
+      - "WHITE_CONCRETE 0.24 0.13 0.2 0.16 0.05 0.24"
+      - "WHITE_CONCRETE -0.24 0.13 0.2 0.16 0.05 0.24"
+      - "WHITE_CONCRETE 0 0.13 -0.25 0.16 0.05 0.16"
+      - "BLACK_CONCRETE 0.41 0.05 0.66 0.06 0.1 0.12"
+      - "BLACK_CONCRETE -0.41 0.05 0.66 0.06 0.1 0.12"
+    meduse:
+      - "PINK_CONCRETE 0 1 0 0.9 0.3 0.9"
+      - "PINK_CONCRETE 0 1.2 0 0.66 0.16 0.66"
+      - "MAGENTA_CONCRETE 0 0.84 0 0.96 0.08 0.96"
+      - "MAGENTA_CONCRETE 0.3 0.5 0.3 0.09 0.64 0.09"
+      - "MAGENTA_CONCRETE -0.3 0.45 0.3 0.09 0.74 0.09"
+      - "MAGENTA_CONCRETE 0.3 0.45 -0.3 0.09 0.74 0.09"
+      - "MAGENTA_CONCRETE -0.3 0.5 -0.3 0.09 0.64 0.09"
+      - "WHITE_CONCRETE 0 0.55 0 0.2 0.54 0.2"
+      - "WHITE_CONCRETE 0.2 1.24 0.2 0.14 0.12 0.14"
+    anemone:
+      - "ORANGE_CONCRETE 0 0.12 0 0.6 0.24 0.6"
+      - "PINK_CONCRETE 0.2 0.44 0.2 0.12 0.5 0.12 -14"
+      - "PINK_CONCRETE -0.2 0.44 0.2 0.12 0.5 0.12 -14"
+      - "PINK_CONCRETE 0.2 0.44 -0.2 0.12 0.5 0.12 14"
+      - "PINK_CONCRETE -0.2 0.44 -0.2 0.12 0.5 0.12 14"
+      - "PINK_CONCRETE 0 0.5 0 0.12 0.6 0.12"
+      - "WHITE_CONCRETE 0 0.82 0 0.16 0.1 0.16"
+    sous_marin:
+      - "ORANGE_CONCRETE 0 0.6 0 0.8 0.8 1.6"
+      - "ORANGE_CONCRETE 0 0.6 0.9 0.6 0.6 0.24"
+      - "ORANGE_CONCRETE 0 0.6 -0.9 0.5 0.5 0.24"
+      - "WHITE_CONCRETE 0 0.6 0 0.84 0.12 1.62"
+      - "ORANGE_CONCRETE 0 1.14 0.05 0.4 0.34 0.6"
+      - "GRAY_CONCRETE 0 1.5 0.1 0.09 0.44 0.09"
+      - "GRAY_CONCRETE 0 1.7 0.2 0.09 0.09 0.24"
+      - "LIGHT_BLUE_CONCRETE 0.41 0.78 0.4 0.06 0.24 0.24"
+      - "LIGHT_BLUE_CONCRETE 0.41 0.78 -0.2 0.06 0.24 0.24"
+      - "LIGHT_BLUE_CONCRETE -0.41 0.78 0.4 0.06 0.24 0.24"
+      - "LIGHT_BLUE_CONCRETE -0.41 0.78 -0.2 0.06 0.24 0.24"
+      - "LIGHT_BLUE_CONCRETE 0 0.66 1.02 0.34 0.3 0.06"
+      - "GOLD_BLOCK 0 0.6 -1.06 0.12 0.7 0.07"
+      - "GOLD_BLOCK 0 0.6 -1.065 0.7 0.12 0.07"
+  q:
+    remplace: {SEA_LANTERNx5-8697: caisson}
+    effets:
+      - {quand: zone, anim: ronde, modele: poisson_papillon, n: 3, taille: 0.6}
+  w:
+    remplace: {WHITE_CONCRETEx6-267c: raie}
+    effets:
+      - {quand: bouclier, anim: ronde, modele: anemone, n: 4, taille: 0.5, duree: 40}
+  e:
+    remplace: {SEA_LANTERNx5-8697: meduse}
+    effets:
+      - {quand: zone, anim: couronne, modele: anemone, n: 7, taille: 0.6}
+      - {quand: impact, anim: envole, modele: meduse, n: 3, taille: 0.7}
+  r:
+    son: "block.bubble_column.whirlpool_inside 1.5"
+    effets:
+      - {quand: lancer, anim: porte, modele: sous_marin, taille: 1.1}
+      - {quand: impact, anim: fonce, modele: poisson_papillon, n: 7, taille: 0.8}

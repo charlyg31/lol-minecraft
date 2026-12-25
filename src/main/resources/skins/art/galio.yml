@@ -1,0 +1,200 @@
+# Galio : gardien de refuge en montagne, gardien de château fort
+hiver:
+  idee: "Gardien d'hiver : gardien d'un refuge de montagne, volets, moufle géante et bonhomme de neige colossal"
+  base:
+    verre: [BLUE_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [SPRUCE_PLANKS, LIGHT_BLUE_WOOL, SNOW_BLOCK]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [SNOW_BLOCK, SPRUCE_PLANKS]
+    objets: [SNOWBALL, SPRUCE_SAPLING]
+    arme: IRON
+    son: "block.snow.break 0.7"
+  modeles:
+    flocon:
+      - "SNOW_BLOCK 0 0.9 0 0.14 1.6 0.12"
+      - "SNOW_BLOCK 0 0.9 0 1.6 0.14 0.12"
+      - "PACKED_ICE 0 0.9 0 0.6 0.6 0.1"
+      - "SNOW_BLOCK 0 1.45 0 0.5 0.1 0.11"
+      - "SNOW_BLOCK 0 0.35 0 0.5 0.1 0.11"
+      - "SNOW_BLOCK 0.55 0.9 0 0.1 0.5 0.11"
+      - "SNOW_BLOCK -0.55 0.9 0 0.1 0.5 0.11"
+      - "LIGHT_BLUE_CONCRETE 0 0.9 0 0.26 0.26 0.16"
+    volets:
+      - "SPRUCE_PLANKS 0.54 1.1 0 1 2 0.12"
+      - "SPRUCE_PLANKS -0.54 1.1 0 1 2 0.12"
+      - "RED_CONCRETE 0.54 1.7 0.04 1.04 0.16 0.12"
+      - "RED_CONCRETE -0.54 1.7 0.04 1.04 0.16 0.12"
+      - "RED_CONCRETE 0.54 0.5 0.04 1.04 0.16 0.12"
+      - "RED_CONCRETE -0.54 0.5 0.04 1.04 0.16 0.12"
+      - "WHITE_CONCRETE 0.54 1.18 0.04 0.36 0.24 0.12"
+      - "WHITE_CONCRETE -0.54 1.18 0.04 0.36 0.24 0.12"
+      - "WHITE_CONCRETE 0.54 1.03 0.04 0.18 0.14 0.13"
+      - "WHITE_CONCRETE -0.54 1.03 0.04 0.18 0.14 0.13"
+      - "BLACK_CONCRETE 0 1 0.1 0.3 0.12 0.1"
+      - "SNOW_BLOCK 0 2.16 0 2.2 0.16 0.3"
+    moufle:
+      - "RED_WOOL 0 1.2 0.6 1 0.9 1"
+      - "RED_WOOL 0 1.2 1.2 0.84 0.74 0.3"
+      - "RED_WOOL 0.62 1.3 0.4 0.34 0.4 0.6"
+      - "SNOW_BLOCK 0 1.2 0 1.16 1.06 0.36"
+      - "WHITE_CONCRETE 0 1.65 0.5 1.02 0.06 0.16"
+      - "WHITE_CONCRETE 0 1.65 0.84 1.02 0.06 0.16"
+    bonhomme:
+      - "SNOW_BLOCK 0 0.6 0 1.5 1.2 1.5"
+      - "SNOW_BLOCK 0 1.55 0 1.1 0.9 1.1"
+      - "SNOW_BLOCK 0 2.3 0 0.8 0.7 0.8"
+      - "ORANGE_CONCRETE 0 2.3 0.6 0.14 0.14 0.5"
+      - "BLACK_CONCRETE 0.2 2.46 0.4 0.12 0.12 0.06"
+      - "BLACK_CONCRETE -0.2 2.46 0.4 0.12 0.12 0.06"
+      - "RED_WOOL 0 1.98 0 0.96 0.2 0.96"
+      - "RED_WOOL 0.26 1.7 0.56 0.2 0.5 0.08"
+      - "BLACK_CONCRETE 0 1.4 0.55 0.12 0.12 0.06"
+      - "BLACK_CONCRETE 0 0.9 0.75 0.14 0.14 0.06"
+      - "GREEN_CONCRETE 0 2.72 0 0.9 0.18 0.9"
+      - "GREEN_CONCRETE 0 2.9 0 0.6 0.26 0.6"
+      - "SPRUCE_PLANKS 1 1.75 0 1 0.12 0.12"
+      - "SPRUCE_PLANKS -1 1.75 0 1 0.12 0.12"
+    chien_secours:
+      - "WHITE_CONCRETE 0 0.56 0 0.5 0.44 0.9"
+      - "ORANGE_TERRACOTTA 0 0.72 -0.1 0.54 0.2 0.5"
+      - "WHITE_CONCRETE 0 0.92 0.52 0.44 0.42 0.4"
+      - "WHITE_CONCRETE 0 0.82 0.78 0.26 0.22 0.2"
+      - "BLACK_CONCRETE 0 0.9 0.89 0.12 0.08 0.06"
+      - "ORANGE_TERRACOTTA 0.26 0.9 0.5 0.1 0.36 0.24"
+      - "ORANGE_TERRACOTTA -0.26 0.9 0.5 0.1 0.36 0.24"
+      - "BROWN_CONCRETE 0 0.56 0.62 0.36 0.24 0.24"
+      - "WHITE_CONCRETE 0 0.18 0.3 0.48 0.36 0.16"
+      - "WHITE_CONCRETE 0 0.18 -0.34 0.48 0.36 0.16"
+      - "ORANGE_TERRACOTTA 0 0.8 -0.56 0.14 0.4 0.14 -30"
+    chalet:
+      - "SPRUCE_PLANKS 0 0.4 0 1.2 0.8 1"
+      - "SNOW_BLOCK 0 0.88 0 1.5 0.2 1.3"
+      - "SNOW_BLOCK 0 1.06 0 1.1 0.2 1.3"
+      - "SNOW_BLOCK 0 1.24 0 0.6 0.2 1.3"
+      - "RED_CONCRETE 0 0.3 0.49 0.3 0.6 0.06"
+      - "YELLOW_CONCRETE 0.4 0.46 0.49 0.22 0.24 0.06"
+      - "YELLOW_CONCRETE -0.4 0.46 0.49 0.22 0.24 0.06"
+      - "BRICKS 0.4 1.35 -0.2 0.2 0.5 0.2"
+  p:
+    effets:
+      - {quand: impact, anim: jaillit, modele: moufle, taille: 0.8, duree: 14}
+  q:
+    remplace: {WHITE_STAINED_GLASSx4-99bb: flocon}
+    effets:
+      - {quand: zone, anim: couronne, modele: flocon, n: 5, taille: 0.5}
+  w:
+    remplace: {LIGHT_BLUE_TERRACOTTAx5-d547: volets}
+    effets:
+      - {quand: impact, anim: jaillit, modele: chalet, taille: 1.3, duree: 22}
+      - {quand: touche, anim: eclate, modele: chalet, taille: 0.6}
+  e:
+    remplace: {CHISELED_STONE_BRICKSx6-71f: moufle}
+    effets:
+      - {quand: ruee, anim: traine, modele: chien_secours, n: 4, taille: 0.7}
+  r:
+    remplace: {CHISELED_STONE_BRICKSx14-6569: bonhomme}
+    effets:
+      - {quand: lancer, anim: porte, modele: bonhomme, taille: 0.45, duree: 40}
+      - {quand: impact, anim: tombe, modele: bonhomme, taille: 1.6, duree: 30}
+      - {quand: impact, anim: fonce, modele: chien_secours, n: 6, taille: 0.8}
+
+royal:
+  idee: "Gardien royal : château fort, herse, bélier, trousseau de clés et donjon qui tombe du ciel"
+  base:
+    verre: [BLUE_STAINED_GLASS, YELLOW_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [BLUE_CONCRETE, STONE_BRICKS, GOLD_BLOCK]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [STONE_BRICKS, GOLD_BLOCK]
+    objets: [GOLD_INGOT, SHIELD]
+    arme: GOLDEN
+    son: "block.chain.place 0.6"
+  modeles:
+    trousseau:
+      - "GOLD_BLOCK 0 1.3 0 0.8 0.12 0.12"
+      - "GOLD_BLOCK 0 0.82 0 0.8 0.12 0.12"
+      - "GOLD_BLOCK 0.4 1.06 0 0.12 0.5 0.12"
+      - "GOLD_BLOCK -0.4 1.06 0 0.12 0.5 0.12"
+      - "IRON_BLOCK -0.24 0.42 0.04 0.14 0.76 0.1"
+      - "IRON_BLOCK -0.1 0.12 0.04 0.2 0.1 0.1"
+      - "IRON_BLOCK -0.1 0.3 0.04 0.16 0.1 0.1"
+      - "GOLD_BLOCK 0.2 0.46 -0.04 0.14 0.7 0.1"
+      - "GOLD_BLOCK 0.36 0.18 -0.04 0.22 0.1 0.1"
+      - "GOLD_BLOCK 0.36 0.36 -0.04 0.16 0.1 0.1"
+    herse:
+      - "STONE_BRICKS 0 2.2 0 2.2 0.3 0.4"
+      - "STONE_BRICKS 1.02 1.05 0 0.22 2.1 0.4"
+      - "STONE_BRICKS -1.02 1.05 0 0.22 2.1 0.4"
+      - "BLACK_CONCRETE 0.6 1.1 0 0.12 2 0.12"
+      - "BLACK_CONCRETE 0.2 1.1 0 0.12 2 0.12"
+      - "BLACK_CONCRETE -0.2 1.1 0 0.12 2 0.12"
+      - "BLACK_CONCRETE -0.6 1.1 0 0.12 2 0.12"
+      - "BLACK_CONCRETE 0 1.6 0.02 1.8 0.12 0.12"
+      - "BLACK_CONCRETE 0 1 0.02 1.8 0.12 0.12"
+      - "BLACK_CONCRETE 0 0.4 0.02 1.8 0.12 0.12"
+      - "BLUE_WOOL 0 2 0.22 0.5 0.6 0.06"
+      - "GOLD_BLOCK 0 2.04 0.26 0.2 0.24 0.05"
+    belier:
+      - "SPRUCE_PLANKS 0 1.2 0 0.5 0.5 2"
+      - "GOLD_BLOCK 0 1.2 1.1 0.7 0.66 0.5"
+      - "GOLD_BLOCK 0 1.12 1.44 0.4 0.4 0.3"
+      - "SMOOTH_SANDSTONE 0.46 1.36 1 0.24 0.4 0.4"
+      - "SMOOTH_SANDSTONE -0.46 1.36 1 0.24 0.4 0.4"
+      - "SMOOTH_SANDSTONE 0.54 1.08 1.2 0.18 0.24 0.3"
+      - "SMOOTH_SANDSTONE -0.54 1.08 1.2 0.18 0.24 0.3"
+      - "IRON_BLOCK 0 1.2 0.3 0.58 0.58 0.14"
+      - "IRON_BLOCK 0 1.2 -0.6 0.58 0.58 0.14"
+      - "BLACK_CONCRETE 0.2 1.3 1.36 0.1 0.1 0.06"
+      - "BLACK_CONCRETE -0.2 1.3 1.36 0.1 0.1 0.06"
+    donjon:
+      - "STONE_BRICKS 0 1 0 1.5 2 1.5"
+      - "STONE_BRICKS 0 2.1 0 1.8 0.3 1.8"
+      - "STONE_BRICKS 0.7 2.4 0.7 0.36 0.36 0.36"
+      - "STONE_BRICKS -0.7 2.4 0.7 0.36 0.36 0.36"
+      - "STONE_BRICKS 0.7 2.4 -0.7 0.36 0.36 0.36"
+      - "STONE_BRICKS -0.7 2.4 -0.7 0.36 0.36 0.36"
+      - "STONE_BRICKS 0 2.4 0.7 0.36 0.36 0.35"
+      - "SPRUCE_PLANKS 0 0.45 0.74 0.6 0.9 0.08"
+      - "BLACK_CONCRETE 0.4 1.5 0.74 0.14 0.4 0.08"
+      - "BLACK_CONCRETE -0.4 1.5 0.74 0.14 0.4 0.08"
+      - "GOLD_BLOCK 0 2.6 0 0.08 1 0.08"
+      - "BLUE_WOOL 0.36 2.92 0 0.66 0.36 0.06"
+    ecu:
+      - "BLUE_CONCRETE 0 0.85 0 0.9 0.7 0.1"
+      - "BLUE_CONCRETE 0 0.4 0 0.66 0.3 0.1"
+      - "BLUE_CONCRETE 0 0.18 0 0.34 0.22 0.1"
+      - "GOLD_BLOCK 0 1.2 0.01 1 0.1 0.14"
+      - "GOLD_BLOCK 0.46 0.86 0.01 0.1 0.72 0.14"
+      - "GOLD_BLOCK -0.46 0.86 0.01 0.1 0.72 0.14"
+      - "GOLD_BLOCK 0 0.62 0.05 0.5 0.14 0.1"
+      - "GOLD_BLOCK 0 0.82 0.05 0.12 0.28 0.1"
+      - "GOLD_BLOCK 0.19 0.78 0.05 0.12 0.2 0.1"
+      - "GOLD_BLOCK -0.19 0.78 0.05 0.12 0.2 0.1"
+    heaume:
+      - "IRON_BLOCK 0 0.45 0 0.7 0.8 0.7"
+      - "IRON_BLOCK 0 0.9 0 0.5 0.12 0.5"
+      - "BLACK_CONCRETE 0 0.56 0.33 0.56 0.09 0.08"
+      - "GOLD_BLOCK 0 0.28 0.34 0.1 0.36 0.1"
+      - "GOLD_BLOCK 0 0.08 0 0.76 0.12 0.76"
+      - "BLUE_WOOL 0 1.12 -0.08 0.16 0.36 0.6"
+      - "BLUE_WOOL 0 0.95 -0.46 0.16 0.5 0.2"
+  p:
+    effets:
+      - {quand: impact, anim: eclate, modele: ecu, taille: 1}
+  q:
+    remplace: {WHITE_STAINED_GLASSx4-99bb: trousseau}
+    effets:
+      - {quand: touche, anim: envole, modele: trousseau, taille: 0.7}
+  w:
+    remplace: {LIGHT_BLUE_TERRACOTTAx5-d547: herse}
+    effets:
+      - {quand: bouclier, anim: ronde, modele: ecu, n: 4, taille: 0.6, duree: 40}
+      - {quand: impact, anim: fonce, modele: heaume, n: 6, taille: 0.7}
+  e:
+    remplace: {CHISELED_STONE_BRICKSx6-71f: belier}
+    effets:
+      - {quand: touche, anim: eclate, modele: heaume, taille: 0.9}
+  r:
+    remplace: {CHISELED_STONE_BRICKSx14-6569: donjon}
+    effets:
+      - {quand: impact, anim: tombe, modele: donjon, taille: 1.5, duree: 30}
+      - {quand: impact, anim: couronne, modele: ecu, n: 7, taille: 1, duree: 30}

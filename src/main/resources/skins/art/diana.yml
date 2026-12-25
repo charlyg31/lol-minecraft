@@ -1,0 +1,192 @@
+# Diana : deux astronomes, deux ciels
+printemps:
+  idee: "Astronome du printemps : lune-lapin, planètes en bourgeon et cerf-volant comète"
+  base:
+    verre: [LIME_STAINED_GLASS, PINK_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [LIME_CONCRETE, PINK_CONCRETE, WHITE_CONCRETE]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [CHERRY_LEAVES, YELLOW_WOOL]
+    objets: [SPYGLASS, OXEYE_DAISY]
+    arme: GOLDEN
+    son: "block.amethyst_block.chime 1.4"
+  modeles:
+    cerf_volant_comete:
+      - "PINK_CONCRETE 0 0 0.2 1.3 0.06 0.3"
+      - "YELLOW_CONCRETE 0 0 0.5 0.9 0.07 0.3"
+      - "PINK_CONCRETE 0 0 0.78 0.46 0.06 0.28"
+      - "YELLOW_CONCRETE 0 0 -0.1 0.9 0.07 0.3"
+      - "PINK_CONCRETE 0 0 -0.38 0.46 0.06 0.28"
+      - "WHITE_CONCRETE 0 0.05 0.2 0.12 0.08 1.4"
+      - "WHITE_CONCRETE 0 0.05 0.2 1.2 0.08 0.09"
+      - "LIME_CONCRETE 0 0 -0.8 0.06 0.05 0.6"
+      - "LIGHT_BLUE_CONCRETE 0 0 -0.72 0.36 0.07 0.14"
+      - "MAGENTA_CONCRETE 0 0 -0.94 0.3 0.07 0.14"
+      - "LIGHT_BLUE_CONCRETE 0 0 -1.14 0.24 0.07 0.12"
+    planete_bourgeon:
+      - "LIME_CONCRETE 0 0.4 0 0.5 0.5 0.5"
+      - "GREEN_CONCRETE 0 0.4 0 0.56 0.2 0.4"
+      - "PINK_CONCRETE 0 0.4 0 1 0.06 0.24"
+      - "PINK_CONCRETE 0 0.4 0 0.24 0.06 1"
+      - "PINK_CONCRETE 0 0.4 0 0.76 0.05 0.76"
+      - "GREEN_CONCRETE 0 0.72 0 0.06 0.2 0.06"
+      - "WHITE_CONCRETE 0 0.86 0 0.3 0.08 0.3"
+      - "YELLOW_CONCRETE 0 0.91 0 0.12 0.08 0.12"
+    ombrelle_etoilee:
+      - "SPRUCE_PLANKS 0 0.65 0 0.07 1.3 0.07"
+      - "PINK_CONCRETE 0 1.2 0 1.3 0.1 0.8"
+      - "PINK_CONCRETE 0 1.2 0 0.8 0.11 1.3"
+      - "WHITE_CONCRETE 0 1.32 0 0.9 0.14 0.9"
+      - "PINK_CONCRETE 0 1.45 0 0.5 0.12 0.5"
+      - "YELLOW_CONCRETE 0.45 1.29 0.42 0.16 0.05 0.16"
+      - "YELLOW_CONCRETE -0.45 1.29 0.42 0.16 0.05 0.16"
+      - "YELLOW_CONCRETE 0 1.29 -0.55 0.16 0.05 0.16"
+      - "YELLOW_CONCRETE 0 1.58 0 0.12 0.16 0.12"
+    lunette_fleurie:
+      - "COPPER_BLOCK 0 1 0 0.3 0.3 1 -30"
+      - "COPPER_BLOCK 0 1.3 0.5 0.4 0.4 0.24 -30"
+      - "LIGHT_BLUE_CONCRETE 0 1.36 0.62 0.28 0.28 0.05 -30"
+      - "BLACK_CONCRETE 0 0.72 -0.5 0.16 0.16 0.24 -30"
+      - "SPRUCE_PLANKS 0.24 0.42 0 0.09 0.86 0.09"
+      - "SPRUCE_PLANKS -0.24 0.42 0 0.09 0.86 0.09"
+      - "SPRUCE_PLANKS 0 0.42 -0.2 0.09 0.9 0.09 25"
+      - "PINK_CONCRETE 0.18 1.18 0.08 0.18 0.18 0.18"
+      - "YELLOW_CONCRETE 0.24 1.2 0.12 0.1 0.1 0.1"
+      - "LIME_CONCRETE 0.18 0.98 -0.18 0.12 0.12 0.24"
+    etoile_paquerette:
+      - "YELLOW_CONCRETE 0 0.5 0 0.26 0.26 0.16"
+      - "WHITE_CONCRETE 0 0.8 0 0.2 0.4 0.08"
+      - "WHITE_CONCRETE 0.3 0.58 0 0.38 0.18 0.08"
+      - "WHITE_CONCRETE -0.3 0.58 0 0.38 0.18 0.08"
+      - "WHITE_CONCRETE 0.18 0.26 0 0.18 0.34 0.08"
+      - "WHITE_CONCRETE -0.18 0.26 0 0.18 0.34 0.08"
+    lune_lapin:
+      - "WHITE_CONCRETE 0 0 0 1.5 1.5 1.5"
+      - "QUARTZ_BLOCK 0 0 0 1.8 1.1 1.1"
+      - "QUARTZ_BLOCK 0 0 0 1.1 1.8 1.1"
+      - "QUARTZ_BLOCK 0 0 0 1.1 1.1 1.8"
+      - "WHITE_CONCRETE 0.36 1.3 0 0.34 1 0.24"
+      - "WHITE_CONCRETE -0.36 1.3 0 0.34 1 0.24"
+      - "PINK_CONCRETE 0.36 1.3 0.1 0.18 0.76 0.1"
+      - "PINK_CONCRETE -0.36 1.3 0.1 0.18 0.76 0.1"
+      - "BLACK_CONCRETE 0.34 0.2 0.92 0.16 0.24 0.06"
+      - "BLACK_CONCRETE -0.34 0.2 0.92 0.16 0.24 0.06"
+      - "PINK_CONCRETE 0 -0.06 0.94 0.22 0.14 0.1"
+      - "WHITE_CONCRETE 0 -0.36 0.93 0.24 0.24 0.06"
+      - "PINK_CONCRETE 0.6 -0.2 0.76 0.22 0.14 0.05"
+      - "PINK_CONCRETE -0.6 -0.2 0.76 0.22 0.14 0.05"
+  p:
+    effets:
+      - {quand: touche, anim: eclate, modele: etoile_paquerette, taille: 0.6}
+  q:
+    remplace: {SEA_LANTERNx8-9d76: cerf_volant_comete}
+    effets:
+      - {quand: impact, anim: fonce, modele: etoile_paquerette, n: 6, taille: 0.6}
+  w:
+    remplace: {SEA_LANTERNx2-ffdc: planete_bourgeon}
+    effets:
+      - {quand: bouclier, anim: porte, modele: ombrelle_etoilee, taille: 0.8, duree: 50}
+  e:
+    effets:
+      - {quand: ruee, anim: traine, modele: etoile_paquerette, n: 5, taille: 0.7}
+      - {quand: touche, anim: envole, modele: planete_bourgeon, taille: 0.7}
+  r:
+    remplace: {SEA_LANTERNx9-3651: lune_lapin}
+    effets:
+      - {quand: zone, anim: couronne, modele: lunette_fleurie, n: 6, taille: 0.9, duree: 26}
+      - {quand: lancer, anim: ronde, modele: ombrelle_etoilee, n: 4, taille: 0.5, duree: 30}
+
+cristal:
+  idee: "Astronome de cristal : comète taillée, lune-géode et observatoire en verre"
+  base:
+    verre: [PURPLE_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [AMETHYST_BLOCK, LIGHT_BLUE_CONCRETE, QUARTZ_BLOCK]
+    lumiere: PEARLESCENT_FROGLIGHT
+    debris: [AMETHYST_BLOCK, PACKED_ICE]
+    objets: [AMETHYST_SHARD, PRISMARINE_CRYSTALS]
+    arme: DIAMOND
+    son: "block.amethyst_cluster.break 1.2"
+  modeles:
+    comete_taillee:
+      - "DIAMOND_BLOCK 0 0 0.5 0.5 0.34 0.5"
+      - "WHITE_CONCRETE 0 0 0.62 0.3 0.42 0.5"
+      - "DIAMOND_BLOCK 0 0 0.9 0.24 0.18 0.24"
+      - "PACKED_ICE 0.34 0 0.1 0.24 0.2 0.8"
+      - "PACKED_ICE -0.34 0 0.1 0.24 0.2 0.8"
+      - "AMETHYST_BLOCK 0 0.06 -0.2 0.3 0.2 1"
+      - "PURPLE_CONCRETE 0.6 0 -0.4 0.12 0.1 0.8"
+      - "PURPLE_CONCRETE -0.6 0 -0.4 0.12 0.1 0.8"
+      - "WHITE_CONCRETE 0 0.06 -0.85 0.12 0.1 0.4"
+      - "LIGHT_BLUE_CONCRETE 0.3 0 -0.6 0.1 0.08 0.7"
+      - "LIGHT_BLUE_CONCRETE -0.3 0 -0.6 0.1 0.08 0.7"
+    planete_a_anneaux:
+      - "AMETHYST_BLOCK 0 0.4 0 0.5 0.5 0.5"
+      - "PURPLE_CONCRETE 0 0.4 0 0.56 0.36 0.36"
+      - "PURPLE_CONCRETE 0 0.4 0 0.36 0.36 0.56"
+      - "WHITE_CONCRETE 0 0.4 0.42 0.96 0.05 0.14"
+      - "WHITE_CONCRETE 0 0.4 -0.42 0.96 0.05 0.14"
+      - "WHITE_CONCRETE 0.42 0.4 0 0.14 0.05 0.74"
+      - "WHITE_CONCRETE -0.42 0.4 0 0.14 0.05 0.74"
+    prisme_arc_en_ciel:
+      - "WHITE_CONCRETE 0 0.1 0 0.9 0.2 0.4"
+      - "PACKED_ICE 0 0.3 0 0.68 0.2 0.4"
+      - "WHITE_CONCRETE 0 0.5 0 0.46 0.2 0.4"
+      - "PACKED_ICE 0 0.7 0 0.24 0.2 0.4"
+      - "RED_CONCRETE 0.72 0.52 0 0.7 0.07 0.12"
+      - "ORANGE_CONCRETE 0.74 0.45 0 0.7 0.07 0.12"
+      - "YELLOW_CONCRETE 0.76 0.38 0 0.7 0.07 0.12"
+      - "LIME_CONCRETE 0.78 0.31 0 0.7 0.07 0.12"
+      - "BLUE_CONCRETE 0.8 0.24 0 0.66 0.07 0.12"
+      - "WHITE_CONCRETE -0.65 0.38 0 0.6 0.06 0.08"
+    sextant:
+      - "GOLD_BLOCK 0 0.1 0 0.5 0.12 0.1"
+      - "GOLD_BLOCK 0.36 0.18 0 0.3 0.12 0.1"
+      - "GOLD_BLOCK -0.36 0.18 0 0.3 0.12 0.1"
+      - "GOLD_BLOCK 0.54 0.32 0 0.14 0.22 0.1"
+      - "GOLD_BLOCK -0.54 0.32 0 0.14 0.22 0.1"
+      - "GOLD_BLOCK 0 0.42 0 1.1 0.07 0.08"
+      - "IRON_BLOCK 0 0.55 0.06 0.08 0.95 0.06"
+      - "GOLD_BLOCK 0 1 0 0.2 0.2 0.14"
+      - "IRON_BLOCK 0.05 0.72 0.14 0.6 0.16 0.16"
+      - "LIGHT_BLUE_CONCRETE 0.38 0.72 0.14 0.08 0.2 0.2"
+      - "AMETHYST_BLOCK 0 0.12 0.12 0.16 0.16 0.12"
+    lune_geode:
+      - "SMOOTH_BASALT 0 0 -0.25 1.6 1.6 1"
+      - "DEEPSLATE 0 0 -0.35 2 1.1 0.9"
+      - "DEEPSLATE 0 0 -0.35 1.1 2 0.9"
+      - "CALCITE 0 0 0.26 1.4 1.4 0.12"
+      - "PURPLE_CONCRETE 0 0 0.34 1.15 1.15 0.1"
+      - "AMETHYST_BLOCK 0.3 0.25 0.5 0.24 0.24 0.5"
+      - "AMETHYST_BLOCK -0.3 -0.2 0.55 0.24 0.24 0.6"
+      - "AMETHYST_BLOCK 0.25 -0.32 0.45 0.2 0.2 0.4"
+      - "MAGENTA_CONCRETE -0.28 0.3 0.48 0.18 0.18 0.44"
+      - "WHITE_CONCRETE 0.02 0 0.62 0.2 0.2 0.7"
+    observatoire:
+      - "QUARTZ_BLOCK 0 0.35 0 1.3 0.7 1.3"
+      - "LIGHT_BLUE_CONCRETE 0 0.74 0 1.44 0.1 1.44"
+      - "PACKED_ICE 0 0.95 0 1.2 0.36 1.2"
+      - "PACKED_ICE 0 1.2 0 0.9 0.26 0.9"
+      - "WHITE_CONCRETE 0 1.36 0 0.5 0.14 0.5"
+      - "BLACK_CONCRETE 0 1.12 0.4 0.26 0.56 0.5"
+      - "GOLD_BLOCK 0 1.3 0.62 0.2 0.2 0.9 -30"
+      - "WHITE_CONCRETE 0 1.52 1.02 0.3 0.3 0.12 -30"
+      - "DARK_OAK_PLANKS 0 0.28 0.66 0.3 0.5 0.06"
+  p:
+    effets:
+      - {quand: touche, anim: eclate, modele: planete_a_anneaux, taille: 0.6}
+  q:
+    remplace: {SEA_LANTERNx8-9d76: comete_taillee}
+    effets:
+      - {quand: impact, anim: eclate, modele: sextant, taille: 1.2}
+  w:
+    remplace: {SEA_LANTERNx2-ffdc: planete_a_anneaux}
+    effets:
+      - {quand: impact, anim: fonce, modele: planete_a_anneaux, n: 5, taille: 0.6}
+  e:
+    effets:
+      - {quand: ruee, anim: traine, modele: prisme_arc_en_ciel, n: 4, taille: 0.8}
+      - {quand: touche, anim: envole, modele: prisme_arc_en_ciel, taille: 0.7}
+  r:
+    remplace: {SEA_LANTERNx9-3651: lune_geode}
+    effets:
+      - {quand: impact, anim: jaillit, modele: observatoire, taille: 1.4, duree: 26}
+      - {quand: zone, anim: couronne, modele: sextant, n: 6, taille: 0.8, duree: 26}

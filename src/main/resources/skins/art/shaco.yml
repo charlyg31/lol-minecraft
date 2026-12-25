@@ -1,0 +1,182 @@
+# Shaco : un magicien de jardin, un magicien qui commande l'orage
+printemps:
+  idee: "Magicien du printemps : lapin dans le chapeau, carotte volante, colombe, cartes et bouquet surprise"
+  base:
+    verre: [PURPLE_STAINED_GLASS, PINK_STAINED_GLASS, LIME_STAINED_GLASS]
+    blocs: [BLACK_CONCRETE, PINK_CONCRETE, LIME_CONCRETE]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [PINK_WOOL, LIME_WOOL]
+    objets: [CARROT, PINK_TULIP]
+    arme: GOLDEN
+    son: "entity.firework_rocket.twinkle 1.4"
+  modeles:
+    chapeau:
+      - "BLACK_CONCRETE 0 0.05 0 1.1 0.1 1.1"
+      - "BLACK_CONCRETE 0 0.44 0 0.7 0.7 0.7"
+      - "RED_CONCRETE 0 0.2 0 0.74 0.18 0.74"
+      - "BLACK_CONCRETE 0 0.78 0 0.78 0.08 0.78"
+      - "PINK_CONCRETE 0.24 0.3 0.4 0.18 0.18 0.1"
+      - "YELLOW_CONCRETE 0.24 0.3 0.45 0.08 0.08 0.06"
+    lapin_chapeau:
+      - "BLACK_CONCRETE 0 0.76 0 1.1 0.1 1.1"
+      - "BLACK_CONCRETE 0 0.36 0 0.74 0.72 0.74"
+      - "RED_CONCRETE 0 0.6 0 0.78 0.16 0.78"
+      - "SNOW_BLOCK 0 0.96 0 0.44 0.34 0.36"
+      - "SNOW_BLOCK 0 1.32 0.02 0.5 0.42 0.44"
+      - "SNOW_BLOCK 0.14 1.74 0 0.14 0.5 0.1"
+      - "SNOW_BLOCK -0.14 1.74 0 0.14 0.5 0.1"
+      - "PINK_CONCRETE 0.14 1.72 0.05 0.07 0.36 0.05"
+      - "PINK_CONCRETE -0.14 1.72 0.05 0.07 0.36 0.05"
+      - "BLACK_CONCRETE 0.13 1.38 0.23 0.08 0.12 0.05"
+      - "BLACK_CONCRETE -0.13 1.38 0.23 0.08 0.12 0.05"
+      - "PINK_CONCRETE 0 1.27 0.24 0.1 0.08 0.06"
+      - "SNOW_BLOCK 0.32 0.86 0.36 0.18 0.14 0.24"
+      - "SNOW_BLOCK -0.32 0.86 0.36 0.18 0.14 0.24"
+    carotte:
+      - "ORANGE_CONCRETE 0 0.5 -0.2 0.44 0.44 0.4"
+      - "ORANGE_CONCRETE 0 0.5 0.14 0.34 0.34 0.36"
+      - "ORANGE_CONCRETE 0 0.5 0.44 0.22 0.22 0.3"
+      - "ORANGE_CONCRETE 0 0.5 0.68 0.1 0.1 0.24"
+      - "LIME_CONCRETE 0 0.5 -0.6 0.12 0.12 0.5"
+      - "LIME_CONCRETE 0.14 0.56 -0.6 0.1 0.1 0.44"
+      - "LIME_CONCRETE -0.14 0.56 -0.6 0.1 0.1 0.44"
+      - "LIME_CONCRETE 0 0.7 -0.58 0.1 0.1 0.4 20"
+    colombe:
+      - "SNOW_BLOCK 0 0.5 0 0.34 0.34 0.7"
+      - "SNOW_BLOCK 0 0.72 0.36 0.26 0.28 0.28"
+      - "ORANGE_CONCRETE 0 0.7 0.56 0.09 0.08 0.14"
+      - "BLACK_CONCRETE 0 0.77 0.4 0.28 0.07 0.07"
+      - "SNOW_BLOCK 0.42 0.7 -0.02 0.56 0.08 0.5"
+      - "SNOW_BLOCK -0.42 0.7 -0.02 0.56 0.08 0.5"
+      - "SNOW_BLOCK 0.78 0.82 -0.08 0.3 0.08 0.34"
+      - "SNOW_BLOCK -0.78 0.82 -0.08 0.3 0.08 0.34"
+      - "SNOW_BLOCK 0 0.52 -0.5 0.5 0.07 0.36"
+      - "LIME_CONCRETE 0 0.62 0.62 0.36 0.07 0.07"
+    carte:
+      - "SNOW_BLOCK 0 0.6 0 0.8 1.15 0.06"
+      - "RED_CONCRETE 0 0.56 0.02 0.34 0.2 0.08"
+      - "RED_CONCRETE 0.12 0.7 0.02 0.18 0.16 0.08"
+      - "RED_CONCRETE -0.12 0.7 0.02 0.18 0.16 0.08"
+      - "RED_CONCRETE 0 0.42 0.02 0.18 0.12 0.08"
+      - "RED_CONCRETE -0.3 1.04 0.02 0.1 0.14 0.08"
+      - "RED_CONCRETE 0.3 0.16 0.02 0.1 0.14 0.08"
+      - "PINK_CONCRETE 0 0.6 -0.03 0.66 1 0.04"
+    baguette_fleurie:
+      - "BLACK_CONCRETE 0 0.5 0 0.1 0.8 0.1"
+      - "SNOW_BLOCK 0 0.12 0 0.11 0.18 0.11"
+      - "LIME_CONCRETE 0 0.94 0 0.5 0.1 0.5"
+      - "YELLOW_CONCRETE 0 1.16 0 0.28 0.32 0.28"
+      - "PINK_CONCRETE 0.26 1.08 0.1 0.24 0.24 0.24"
+      - "RED_CONCRETE -0.26 1.08 0.06 0.24 0.24 0.24"
+      - "LIGHT_BLUE_CONCRETE 0.06 1.08 -0.26 0.24 0.24 0.24"
+      - "MAGENTA_CONCRETE 0 1.06 0.28 0.2 0.2 0.2"
+  q:
+    effets:
+      - {quand: lancer, anim: envole, modele: colombe, n: 3, taille: 0.6}
+  w:
+    remplace: {RED_CONCRETEx3-824: chapeau, RED_CONCRETEx13-ca70: lapin_chapeau}
+    projectile: {modele: carotte, taille: 1}
+    effets:
+      - {quand: impact, anim: couronne, modele: carotte, n: 6, taille: 0.5, duree: 24}
+  e:
+    projectile: {modele: carte, taille: 0.9, roule: true}
+    effets:
+      - {quand: touche, anim: eclate, modele: carte, n: 3, taille: 0.6}
+  r:
+    effets:
+      - {quand: impact, anim: jaillit, modele: baguette_fleurie, taille: 1.8, duree: 24}
+      - {quand: impact, anim: fonce, modele: colombe, n: 7, taille: 0.8}
+      - {quand: lancer, anim: porte, modele: chapeau, taille: 0.8, duree: 30}
+
+tempete:
+  idee: "Magicien de la tempête : malle à orage, parapluies qui s'envolent, éclair en laiton et bobine électrique"
+  base:
+    verre: [BLACK_STAINED_GLASS, BLUE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [GRAY_CONCRETE, BLUE_CONCRETE, YELLOW_CONCRETE]
+    lumiere: SEA_LANTERN
+    debris: [GRAY_WOOL, YELLOW_CONCRETE]
+    objets: [WIND_CHARGE, LIGHTNING_ROD]
+    arme: COPPER
+    son: "entity.breeze.shoot 0.8"
+  modeles:
+    malle:
+      - "BLUE_CONCRETE 0 0.38 0 1.1 0.72 0.8"
+      - "GOLD_BLOCK 0 0.66 0 1.14 0.1 0.84"
+      - "GOLD_BLOCK 0.5 0.38 0.36 0.16 0.74 0.14"
+      - "GOLD_BLOCK -0.5 0.38 0.36 0.16 0.74 0.14"
+      - "YELLOW_CONCRETE 0.06 0.44 0.41 0.16 0.16 0.06"
+      - "YELLOW_CONCRETE -0.02 0.32 0.41 0.24 0.1 0.06"
+      - "YELLOW_CONCRETE -0.06 0.2 0.41 0.12 0.16 0.06"
+      - "BLUE_CONCRETE 0 0.8 0 1.06 0.16 0.76"
+    malle_orage:
+      - "BLUE_CONCRETE 0 0.34 0 1.1 0.66 0.8"
+      - "GOLD_BLOCK 0 0.64 0 1.14 0.1 0.84"
+      - "GOLD_BLOCK 0.5 0.34 0.36 0.16 0.68 0.14"
+      - "GOLD_BLOCK -0.5 0.34 0.36 0.16 0.68 0.14"
+      - "BLUE_CONCRETE 0 0.95 -0.5 1.1 0.14 0.8 -70"
+      - "YELLOW_CONCRETE 0.12 1.22 0.05 0.18 0.24 0.1"
+      - "YELLOW_CONCRETE 0 1.05 0.05 0.36 0.12 0.1"
+      - "YELLOW_CONCRETE -0.12 0.86 0.05 0.18 0.28 0.1"
+      - "GRAY_CONCRETE 0 1.6 0 1.1 0.4 0.6"
+      - "LIGHT_GRAY_CONCRETE 0.2 1.84 0 0.6 0.34 0.5"
+      - "LIGHT_GRAY_CONCRETE -0.36 1.76 0.06 0.4 0.26 0.56"
+      - "SNOW_BLOCK 0.2 1.62 0.31 0.16 0.12 0.05"
+      - "SNOW_BLOCK -0.2 1.62 0.31 0.16 0.12 0.05"
+      - "BLACK_CONCRETE 0 1.48 0.31 0.3 0.06 0.05"
+    eclair:
+      - "YELLOW_CONCRETE 0.12 0.62 -0.55 0.2 0.2 0.6"
+      - "YELLOW_CONCRETE 0 0.62 -0.24 0.44 0.21 0.16"
+      - "YELLOW_CONCRETE -0.12 0.62 0.08 0.2 0.2 0.56"
+      - "YELLOW_CONCRETE 0 0.62 0.34 0.44 0.21 0.16"
+      - "YELLOW_CONCRETE 0.12 0.62 0.6 0.16 0.16 0.44"
+      - "SNOW_BLOCK 0.12 0.62 0.86 0.08 0.08 0.16"
+    parapluie:
+      - "BLUE_CONCRETE 0 1 0 1.4 0.14 1"
+      - "BLUE_CONCRETE 0 1 0 1 0.13 1.4"
+      - "YELLOW_CONCRETE 0 1.13 0 0.9 0.14 0.9"
+      - "BLUE_CONCRETE 0 1.25 0 0.44 0.14 0.44"
+      - "GOLD_BLOCK 0 1.42 0 0.08 0.2 0.08"
+      - "SPRUCE_PLANKS 0 0.6 0 0.08 0.8 0.08"
+      - "SPRUCE_PLANKS 0 0.16 0.1 0.09 0.09 0.28"
+      - "SPRUCE_PLANKS 0 0.24 0.22 0.08 0.18 0.08"
+    anneaux:
+      - "GOLD_BLOCK 0 1 0 0.7 0.1 0.1"
+      - "GOLD_BLOCK 0 0.4 0 0.7 0.1 0.1"
+      - "GOLD_BLOCK 0.34 0.7 0 0.1 0.6 0.1"
+      - "GOLD_BLOCK -0.34 0.7 0 0.1 0.6 0.1"
+      - "IRON_BLOCK 0.3 0.7 0.3 0.1 0.1 0.6"
+      - "IRON_BLOCK 0.3 0.16 0.3 0.1 0.1 0.6"
+      - "IRON_BLOCK 0.3 0.43 0.6 0.1 0.6 0.1"
+      - "IRON_BLOCK 0.3 0.43 0.02 0.1 0.6 0.1"
+    bobine:
+      - "SPRUCE_PLANKS 0 0.12 0 1.1 0.24 1.1"
+      - "COPPER_BLOCK 0 0.4 0 0.6 0.18 0.6"
+      - "GRAY_CONCRETE 0 0.54 0 0.44 0.12 0.44"
+      - "COPPER_BLOCK 0 0.7 0 0.54 0.18 0.54"
+      - "GRAY_CONCRETE 0 0.84 0 0.4 0.12 0.4"
+      - "COPPER_BLOCK 0 0.98 0 0.48 0.16 0.48"
+      - "IRON_BLOCK 0 1.32 0 0.9 0.24 0.6"
+      - "IRON_BLOCK 0 1.32 0 0.6 0.23 0.9"
+      - "IRON_BLOCK 0 1.32 0 0.4 0.4 0.4"
+      - "YELLOW_CONCRETE 0.6 1.5 0 0.4 0.08 0.08"
+      - "YELLOW_CONCRETE 0.8 1.66 0 0.08 0.36 0.08"
+      - "YELLOW_CONCRETE -0.6 1.2 0 0.4 0.08 0.08"
+      - "YELLOW_CONCRETE -0.8 1.04 0 0.08 0.36 0.08"
+      - "YELLOW_CONCRETE 0 1.7 0.06 0.08 0.4 0.08"
+  q:
+    effets:
+      - {quand: lancer, anim: envole, modele: parapluie, taille: 1}
+  w:
+    remplace: {RED_CONCRETEx3-824: malle, RED_CONCRETEx13-ca70: malle_orage}
+    projectile: {modele: eclair, taille: 1.1}
+    effets:
+      - {quand: touche, anim: eclate, modele: eclair, taille: 0.6}
+  e:
+    projectile: {modele: anneaux, taille: 0.9, roule: true}
+    effets:
+      - {quand: touche, anim: envole, modele: anneaux, n: 2, taille: 0.6}
+  r:
+    effets:
+      - {quand: impact, anim: jaillit, modele: bobine, taille: 1.4, duree: 26}
+      - {quand: impact, anim: fonce, modele: parapluie, n: 6, taille: 0.7}
+      - {quand: touche, anim: eclate, modele: bobine, taille: 0.7}

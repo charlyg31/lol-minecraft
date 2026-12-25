@@ -1,0 +1,207 @@
+# Udyr : la cuisine du monastère, puis le temple des quatre vents
+braise:
+  idee: "Moine cuisinier : renard piment, tortue marmite, buffle au gong brûlant et grue en lanterne de papier"
+  base:
+    verre: [RED_STAINED_GLASS, ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [RED_CONCRETE, ORANGE_CONCRETE, YELLOW_CONCRETE]
+    lumiere: SHROOMLIGHT
+    debris: [MAGMA_BLOCK, RED_WOOL]
+    objets: [RABBIT_STEW, BOWL]
+    arme: COPPER
+    son: "block.campfire.crackle 0.8"
+  modeles:
+    renard_piment:
+      - ORANGE_CONCRETE 0 0.5 0 0.84 0.6 0.6
+      - WHITE_CONCRETE 0 0.36 0.24 0.88 0.26 0.24
+      - ORANGE_CONCRETE 0 0.42 0.5 0.36 0.28 0.5
+      - WHITE_CONCRETE 0 0.28 0.5 0.34 0.1 0.48
+      - BLACK_CONCRETE 0 0.55 0.76 0.14 0.12 0.08
+      - RED_CONCRETE 0.29 1 -0.08 0.24 0.44 0.18
+      - RED_CONCRETE -0.29 1 -0.08 0.24 0.44 0.18
+      - LIME_CONCRETE 0.29 1.26 -0.08 0.1 0.16 0.1
+      - LIME_CONCRETE -0.29 1.26 -0.08 0.1 0.16 0.1
+      - BLACK_CONCRETE 0.24 0.6 0.31 0.14 0.09 0.05
+      - BLACK_CONCRETE -0.24 0.6 0.31 0.14 0.09 0.05
+      - YELLOW_CONCRETE 0 0.72 0.31 0.13 0.2 0.05
+    tortue_marmite:
+      - BLACK_CONCRETE 0 0.4 0 0.94 0.4 0.94
+      - BLACK_CONCRETE 0 0.4 0 1.1 0.26 0.7
+      - GRAY_CONCRETE 0 0.64 0 1.02 0.1 1.02
+      - ORANGE_CONCRETE 0 0.68 0 0.84 0.08 0.84
+      - WHITE_CONCRETE 0.2 0.74 0.12 0.24 0.1 0.24
+      - YELLOW_CONCRETE 0.2 0.78 0.12 0.1 0.08 0.1
+      - LIME_CONCRETE -0.2 0.76 -0.1 0.1 0.12 0.4
+      - LIME_CONCRETE 0 0.46 0.7 0.34 0.34 0.44
+      - BLACK_CONCRETE 0.18 0.54 0.8 0.05 0.1 0.1
+      - BLACK_CONCRETE -0.18 0.54 0.8 0.05 0.1 0.1
+      - LIME_CONCRETE 0.42 0.14 0.36 0.24 0.24 0.24
+      - LIME_CONCRETE -0.42 0.14 0.36 0.24 0.24 0.24
+      - LIME_CONCRETE 0.42 0.14 -0.36 0.24 0.24 0.24
+      - LIME_CONCRETE -0.42 0.14 -0.36 0.24 0.24 0.24
+    buffle_gong:
+      - RED_TERRACOTTA 0 0.6 0 0.76 0.7 0.6
+      - RED_TERRACOTTA 0 0.42 0.42 0.5 0.44 0.4
+      - PINK_CONCRETE 0 0.34 0.64 0.46 0.26 0.08
+      - BLACK_CONCRETE 0.12 0.36 0.68 0.09 0.09 0.05
+      - BLACK_CONCRETE -0.12 0.36 0.68 0.09 0.09 0.05
+      - BLACK_CONCRETE 0.24 0.68 0.31 0.12 0.12 0.05
+      - BLACK_CONCRETE -0.24 0.68 0.31 0.12 0.12 0.05
+      - SHROOMLIGHT 0.56 0.86 0 0.44 0.18 0.2
+      - SHROOMLIGHT -0.56 0.86 0 0.44 0.18 0.2
+      - YELLOW_CONCRETE 0.74 1.06 0 0.14 0.36 0.16
+      - YELLOW_CONCRETE -0.74 1.06 0 0.14 0.36 0.16
+      - GOLD_BLOCK 0 0.82 0.32 0.24 0.24 0.07
+      - GOLD_BLOCK 0 0.18 0.66 0.24 0.07 0.07
+    grue_lanterne:
+      - RED_CONCRETE 0 0.6 -0.05 0.56 0.66 0.56
+      - YELLOW_CONCRETE 0 0.6 -0.05 0.6 0.1 0.6
+      - YELLOW_CONCRETE 0 0.95 -0.05 0.4 0.08 0.4
+      - YELLOW_CONCRETE 0 0.25 -0.05 0.4 0.08 0.4
+      - WHITE_CONCRETE 0 1.05 0.26 0.14 0.6 0.14 25
+      - WHITE_CONCRETE 0 1.36 0.42 0.22 0.2 0.28
+      - RED_CONCRETE 0 1.48 0.4 0.14 0.07 0.2
+      - BLACK_CONCRETE 0 1.35 0.66 0.07 0.07 0.3
+      - WHITE_CONCRETE 0.75 0.8 -0.1 1 0.09 0.6
+      - WHITE_CONCRETE -0.75 0.8 -0.1 1 0.09 0.6
+      - ORANGE_CONCRETE 1.55 0.86 -0.16 0.7 0.09 0.44
+      - ORANGE_CONCRETE -1.55 0.86 -0.16 0.7 0.09 0.44
+      - RED_CONCRETE 2.05 0.92 -0.2 0.4 0.09 0.28
+      - RED_CONCRETE -2.05 0.92 -0.2 0.4 0.09 0.28
+      - ORANGE_CONCRETE 0 0.6 -0.6 0.4 0.08 0.6 -15
+    gong:
+      - RED_CONCRETE 0.62 0.6 0 0.12 1.2 0.12
+      - RED_CONCRETE -0.62 0.6 0 0.12 1.2 0.12
+      - RED_CONCRETE 0 1.24 0 1.6 0.12 0.14
+      - GOLD_BLOCK 0 0.66 0 0.84 0.6 0.1
+      - GOLD_BLOCK 0 0.66 0 0.6 0.84 0.11
+      - ORANGE_CONCRETE 0 0.66 0.05 0.3 0.3 0.08
+      - RED_CONCRETE 0 1.13 0 0.3 0.12 0.05
+    bol_nouilles:
+      - RED_CONCRETE 0 0.06 0 0.4 0.12 0.4
+      - RED_CONCRETE 0 0.24 0 0.7 0.26 0.7
+      - RED_CONCRETE 0 0.42 0 0.96 0.14 0.96
+      - YELLOW_CONCRETE 0 0.49 0 0.8 0.08 0.8
+      - WHITE_CONCRETE 0.18 0.55 0.14 0.28 0.09 0.28
+      - ORANGE_CONCRETE 0.18 0.59 0.14 0.13 0.08 0.13
+      - LIME_CONCRETE -0.22 0.55 0.2 0.2 0.09 0.12
+      - BIRCH_PLANKS -0.12 0.72 -0.2 0.05 0.05 1.1 28
+      - BIRCH_PLANKS -0.26 0.72 -0.2 0.05 0.05 1.1 28
+  q:
+    remplace: {ORANGE_TERRACOTTAx8-a631: renard_piment, ORANGE_TERRACOTTAx8-cd87: renard_piment}
+    effets:
+      - {quand: zone, anim: ronde, modele: renard_piment, n: 3, taille: 0.35, duree: 60}
+  w:
+    remplace: {GREEN_TERRACOTTAx8-6865: tortue_marmite, GREEN_TERRACOTTAx8-23c5: tortue_marmite}
+    effets:
+      - {quand: bouclier, anim: ronde, modele: bol_nouilles, n: 4, taille: 0.5, duree: 60}
+  e:
+    remplace: {RED_TERRACOTTAx10-bc7: buffle_gong, RED_TERRACOTTAx10-6f27: buffle_gong}
+    effets:
+      - {quand: lancer, anim: jaillit, modele: gong, taille: 1, duree: 16}
+      - {quand: ruee, anim: traine, modele: bol_nouilles, n: 6, taille: 0.5}
+  r:
+    remplace: {LIGHT_BLUE_CONCRETEx8-5d85: grue_lanterne, LIGHT_BLUE_CONCRETEx8-18e5: grue_lanterne}
+    effets:
+      - {quand: zone, anim: couronne, modele: gong, n: 5, taille: 0.6, duree: 60}
+      - {quand: lancer, anim: envole, modele: grue_lanterne, n: 3, taille: 0.5}
+
+tempete:
+  idee: "Moine des quatre vents : tambour de tonnerre, parapluie bouclier, girouette au galop et dragon cerf-volant"
+  base:
+    verre: [GRAY_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [GRAY_CONCRETE, LIGHT_BLUE_CONCRETE, WHITE_CONCRETE]
+    lumiere: SEA_LANTERN
+    debris: [LIGHT_GRAY_WOOL, WHITE_WOOL]
+    objets: [WIND_CHARGE, LIGHTNING_ROD]
+    arme: IRON
+    son: "entity.breeze.shoot 0.9"
+  modeles:
+    tambour_tonnerre:
+      - RED_CONCRETE 0 0.5 0 1 0.7 0.7
+      - RED_CONCRETE 0 0.5 0 0.7 1 0.7
+      - WHITE_CONCRETE 0 0.5 0.36 0.86 0.6 0.1
+      - WHITE_CONCRETE 0 0.5 0.355 0.6 0.86 0.1
+      - YELLOW_CONCRETE 0.1 0.66 0.42 0.14 0.3 0.05
+      - YELLOW_CONCRETE 0 0.5 0.42 0.34 0.09 0.05
+      - YELLOW_CONCRETE -0.1 0.34 0.42 0.14 0.3 0.05
+      - SPRUCE_PLANKS 0.66 0.95 0.3 0.09 0.09 0.8 -30
+      - SPRUCE_PLANKS -0.66 0.95 0.3 0.09 0.09 0.8 -30
+      - WHITE_WOOL 0.66 1.17 0.68 0.24 0.24 0.24
+      - WHITE_WOOL -0.66 1.17 0.68 0.24 0.24 0.24
+    parapluie:
+      - LIGHT_BLUE_CONCRETE 0 1.02 0 1.5 0.12 1.1
+      - LIGHT_BLUE_CONCRETE 0 1.02 0 1.1 0.121 1.5
+      - WHITE_CONCRETE 0 1.14 0 1 0.14 1
+      - LIGHT_BLUE_CONCRETE 0 1.26 0 0.6 0.14 0.6
+      - IRON_BLOCK 0 1.42 0 0.07 0.26 0.07
+      - IRON_BLOCK 0 0.58 0 0.07 0.9 0.07
+      - ORANGE_CONCRETE 0 0.12 0 0.12 0.24 0.12
+      - ORANGE_CONCRETE 0 0.03 0.13 0.12 0.11 0.32
+      - ORANGE_CONCRETE 0 0.14 0.25 0.12 0.18 0.1
+    girouette:
+      - IRON_BLOCK 0 0.4 0 0.09 0.8 0.09
+      - IRON_BLOCK 0 0.62 0 1.2 0.07 0.07
+      - RED_CONCRETE 0.62 0.62 0 0.1 0.22 0.2
+      - WHITE_CONCRETE -0.62 0.62 0 0.1 0.22 0.2
+      - GOLD_BLOCK 0 1.12 0 0.14 0.4 0.8
+      - GOLD_BLOCK 0 1.44 0.36 0.14 0.5 0.26
+      - GOLD_BLOCK 0 1.56 0.6 0.13 0.18 0.3
+      - RED_CONCRETE 0 1.76 0.36 0.12 0.18 0.2
+      - GOLD_BLOCK 0 1.5 -0.44 0.13 0.6 0.18 -20
+      - GOLD_BLOCK 0 0.88 0.26 0.1 0.24 0.1
+      - GOLD_BLOCK 0 0.88 -0.26 0.1 0.24 0.1
+      - GOLD_BLOCK 0 0.78 0.02 0.11 0.08 1.3
+    dragon_cerf_volant:
+      - CYAN_CONCRETE 0 0.6 0.35 0.6 0.5 0.5
+      - CYAN_CONCRETE 0 0.5 0.7 0.44 0.26 0.4
+      - WHITE_CONCRETE 0.18 0.84 0.6 0.18 0.18 0.1
+      - WHITE_CONCRETE -0.18 0.84 0.6 0.18 0.18 0.1
+      - BLACK_CONCRETE 0.18 0.84 0.66 0.09 0.09 0.05
+      - BLACK_CONCRETE -0.18 0.84 0.66 0.09 0.09 0.05
+      - YELLOW_CONCRETE 0.2 1.05 0.2 0.09 0.36 0.09 -25
+      - YELLOW_CONCRETE -0.2 1.05 0.2 0.09 0.36 0.09 -25
+      - RED_CONCRETE 0.95 0.66 0 1.3 0.08 0.7
+      - RED_CONCRETE -0.95 0.66 0 1.3 0.08 0.7
+      - YELLOW_CONCRETE 1.9 0.68 -0.1 0.7 0.08 0.44
+      - YELLOW_CONCRETE -1.9 0.68 -0.1 0.7 0.08 0.44
+      - CYAN_CONCRETE 0 0.6 -0.2 0.4 0.3 0.7
+      - YELLOW_CONCRETE 0 0.6 -0.75 0.28 0.2 0.5
+      - RED_CONCRETE 0 0.6 -1.2 0.5 0.08 0.44
+    nuage_grognon:
+      - GRAY_WOOL 0 0.4 0 1.2 0.4 0.7
+      - LIGHT_GRAY_WOOL 0.2 0.68 0 0.6 0.36 0.56
+      - LIGHT_GRAY_WOOL -0.28 0.62 0.02 0.5 0.3 0.5
+      - BLACK_CONCRETE 0.2 0.46 0.36 0.14 0.14 0.05
+      - BLACK_CONCRETE -0.2 0.46 0.36 0.14 0.14 0.05
+      - BLACK_CONCRETE 0 0.3 0.36 0.26 0.06 0.05
+      - YELLOW_CONCRETE 0.06 0.08 0 0.14 0.3 0.12
+      - YELLOW_CONCRETE -0.04 -0.12 0 0.1 0.26 0.11
+      - LIGHT_BLUE_CONCRETE 0.4 0.04 0.1 0.08 0.2 0.08
+      - LIGHT_BLUE_CONCRETE -0.4 0 -0.1 0.08 0.2 0.08
+    moulinet:
+      - WHITE_CONCRETE 0 0.45 0 0.08 0.9 0.08
+      - LIGHT_BLUE_CONCRETE 0.18 1.22 0.08 0.3 0.4 0.06
+      - RED_CONCRETE 0.24 0.86 0.08 0.4 0.3 0.06
+      - LIGHT_BLUE_CONCRETE -0.18 0.76 0.08 0.3 0.4 0.06
+      - RED_CONCRETE -0.24 1.12 0.08 0.4 0.3 0.06
+      - LIGHT_BLUE_CONCRETE 0.1 1.48 0.08 0.14 0.14 0.05
+      - RED_CONCRETE -0.5 1.05 0.08 0.14 0.14 0.05
+      - YELLOW_CONCRETE 0 0.99 0.12 0.16 0.16 0.1
+  q:
+    remplace: {ORANGE_TERRACOTTAx8-a631: tambour_tonnerre, ORANGE_TERRACOTTAx8-cd87: tambour_tonnerre}
+    effets:
+      - {quand: zone, anim: ronde, modele: nuage_grognon, n: 3, taille: 0.45, duree: 60}
+  w:
+    remplace: {GREEN_TERRACOTTAx8-6865: parapluie, GREEN_TERRACOTTAx8-23c5: parapluie}
+    effets:
+      - {quand: bouclier, anim: porte, modele: parapluie, taille: 0.8, duree: 60}
+  e:
+    remplace: {RED_TERRACOTTAx10-bc7: girouette, RED_TERRACOTTAx10-6f27: girouette}
+    effets:
+      - {quand: ruee, anim: traine, modele: moulinet, n: 7, taille: 0.6}
+      - {quand: lancer, anim: envole, modele: moulinet, n: 3, taille: 0.6}
+  r:
+    remplace: {LIGHT_BLUE_CONCRETEx8-5d85: dragon_cerf_volant, LIGHT_BLUE_CONCRETEx8-18e5: dragon_cerf_volant}
+    effets:
+      - {quand: zone, anim: couronne, modele: nuage_grognon, n: 6, taille: 0.7, duree: 60}
+      - {quand: lancer, anim: ronde, modele: dragon_cerf_volant, n: 3, taille: 0.45, duree: 40}

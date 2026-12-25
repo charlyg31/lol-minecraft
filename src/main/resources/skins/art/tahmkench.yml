@@ -1,0 +1,176 @@
+# Tahm Kench : un maître d'hôtel de dîner aux étoiles, un maître d'hôtel de palace de cristal
+nuit:
+  idee: "Maître d'hôtel de la nuit étoilée : dîner aux chandelles sur le toit, soupe de lune et dessert céleste"
+  base:
+    verre: [BLUE_STAINED_GLASS, PURPLE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [BLUE_CONCRETE, PURPLE_CONCRETE, YELLOW_CONCRETE]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [PURPLE_CONCRETE, YELLOW_CONCRETE]
+    objets: [COOKIE, NETHER_STAR]
+    arme: GOLDEN
+    son: "block.note_block.bell 1.2"
+  modeles:
+    cuillere:
+      - "IRON_BLOCK 0 0 0.6 0.44 0.12 0.6"
+      - "IRON_BLOCK 0 0 0.6 0.32 0.115 0.8"
+      - "PURPLE_CONCRETE 0 0.09 0.6 0.28 0.1 0.48"
+      - "YELLOW_CONCRETE 0.04 0.16 0.62 0.12 0.08 0.12"
+      - "IRON_BLOCK 0 0.02 -0.2 0.12 0.08 0.9"
+      - "GOLD_BLOCK 0 0.03 -0.66 0.2 0.09 0.24"
+    croissant_lune:
+      - "YELLOW_CONCRETE -0.24 0.6 0 0.3 0.6 0.24"
+      - "YELLOW_CONCRETE -0.08 0.24 0 0.36 0.24 0.23"
+      - "YELLOW_CONCRETE 0.18 0.1 0 0.32 0.2 0.22"
+      - "YELLOW_CONCRETE -0.08 0.96 0 0.36 0.24 0.23"
+      - "YELLOW_CONCRETE 0.18 1.1 0 0.32 0.2 0.22"
+      - "ORANGE_CONCRETE -0.26 0.7 0.1 0.12 0.14 0.06"
+      - "ORANGE_CONCRETE -0.14 0.34 0.1 0.12 0.12 0.06"
+    soupiere:
+      - "BLUE_CONCRETE 0 0.12 0 0.6 0.24 0.6"
+      - "BLUE_CONCRETE 0 0.42 0 1.2 0.4 1"
+      - "GOLD_BLOCK 0 0.65 0 1.26 0.08 1.06"
+      - "PURPLE_CONCRETE 0 0.7 0 1.1 0.06 0.9"
+      - "YELLOW_CONCRETE 0.28 0.75 0.16 0.24 0.08 0.24"
+      - "YELLOW_CONCRETE -0.26 0.75 -0.16 0.16 0.08 0.16"
+      - "GOLD_BLOCK 0.7 0.45 0 0.2 0.1 0.36"
+      - "GOLD_BLOCK -0.7 0.45 0 0.2 0.1 0.36"
+      - "IRON_BLOCK -0.4 1.05 0 0.09 0.8 0.09"
+    chandelier:
+      - "GOLD_BLOCK 0 0.07 0 0.5 0.14 0.5"
+      - "GOLD_BLOCK 0 0.5 0 0.12 0.8 0.12"
+      - "GOLD_BLOCK 0 0.72 0 1 0.1 0.1"
+      - "WHITE_CONCRETE 0 1.1 0 0.14 0.4 0.14"
+      - "WHITE_CONCRETE 0.44 0.95 0 0.14 0.4 0.14"
+      - "WHITE_CONCRETE -0.44 0.95 0 0.14 0.4 0.14"
+      - "ORANGE_CONCRETE 0 1.4 0 0.12 0.22 0.12"
+      - "ORANGE_CONCRETE 0.44 1.25 0 0.12 0.22 0.12"
+      - "ORANGE_CONCRETE -0.44 1.25 0 0.12 0.22 0.12"
+    serviette:
+      - "WHITE_CONCRETE 0 1.15 0.4 0.8 0.5 0.08"
+      - "WHITE_CONCRETE 0 0.85 0.4 0.56 0.2 0.075"
+      - "WHITE_CONCRETE 0 0.68 0.4 0.3 0.2 0.07"
+      - "PURPLE_CONCRETE 0 1.37 0.41 0.84 0.09 0.1"
+      - "WHITE_CONCRETE 0 1.46 -0.36 0.5 0.2 0.16"
+      - "WHITE_CONCRETE 0.36 1.42 0 0.09 0.12 0.76"
+      - "WHITE_CONCRETE -0.36 1.42 0 0.09 0.12 0.76"
+      - "BLACK_CONCRETE 0.14 1.5 0.44 0.2 0.18 0.1"
+      - "BLACK_CONCRETE -0.14 1.5 0.44 0.2 0.18 0.1"
+      - "YELLOW_CONCRETE 0 1.5 0.46 0.1 0.12 0.1"
+    assiette:
+      - "WHITE_CONCRETE 0 0 1.2 2.4 0.2 1.6"
+      - "WHITE_CONCRETE 0 0 1.2 1.6 0.195 2.4"
+      - "WHITE_CONCRETE 0 0 1.2 2.1 0.19 2.1"
+      - "GOLD_BLOCK 0 0 1.2 1.7 0.26 1.2"
+      - "GOLD_BLOCK 0 0 1.2 1.2 0.255 1.7"
+      - "BLUE_CONCRETE 0 0 1.2 1.5 0.32 1"
+      - "BLUE_CONCRETE 0 0 1.2 1 0.315 1.5"
+      - "YELLOW_CONCRETE 0.2 0 1.35 0.36 0.4 0.36"
+      - "YELLOW_CONCRETE -0.3 0 0.95 0.2 0.39 0.2"
+  q:
+    son: "item.bottle.fill 1.3"
+    remplace: {PINK_CONCRETEx2-5a54: cuillere}
+    effets:
+      - {quand: touche, anim: eclate, modele: croissant_lune, taille: 0.9}
+  w:
+    effets:
+      - {quand: zone, anim: couronne, modele: chandelier, n: 5, taille: 0.6}
+      - {quand: impact, anim: jaillit, modele: soupiere, taille: 1.5, duree: 24}
+  e:
+    son: "block.wool.place 0.9"
+    effets:
+      - {quand: bouclier, anim: dos, modele: serviette, taille: 1.1, duree: 50}
+  r:
+    son: "block.bell.use 0.9"
+    remplace: {GREEN_CONCRETEx6-bbb4: assiette}
+    effets:
+      - {quand: lancer, anim: ronde, modele: croissant_lune, n: 5, taille: 0.7, duree: 50}
+      - {quand: touche, anim: tombe, modele: soupiere, taille: 1.3, duree: 20}
+
+cristal:
+  idee: "Maître d'hôtel de cristal : service au palace, cloche d'argent, flûtes, seau à glace et grand lustre"
+  base:
+    verre: [CYAN_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [BLACK_CONCRETE, DIAMOND_BLOCK, WHITE_CONCRETE]
+    lumiere: PEARLESCENT_FROGLIGHT
+    debris: [DIAMOND_BLOCK, PACKED_ICE]
+    objets: [GLASS_BOTTLE, DIAMOND]
+    arme: DIAMOND
+    son: "block.amethyst_block.hit 1.6"
+  modeles:
+    plateau_flute:
+      - "IRON_BLOCK 0 0 0 0.8 0.08 0.6"
+      - "IRON_BLOCK 0 0 0 0.56 0.075 0.9"
+      - "WHITE_CONCRETE 0 0.05 0 0.6 0.05 0.44"
+      - "DIAMOND_BLOCK 0.2 0.1 0.1 0.16 0.08 0.16"
+      - "DIAMOND_BLOCK 0.2 0.28 0.1 0.06 0.3 0.06"
+      - "LIGHT_BLUE_CONCRETE 0.2 0.52 0.1 0.18 0.3 0.18"
+      - "PINK_CONCRETE -0.2 0.16 -0.05 0.2 0.18 0.2"
+      - "WHITE_CONCRETE -0.2 0.28 -0.05 0.14 0.09 0.14"
+    cloche:
+      - "IRON_BLOCK 0 0.07 0 1.3 0.1 1"
+      - "IRON_BLOCK 0 0.065 0 1 0.09 1.3"
+      - "LIGHT_GRAY_CONCRETE 0 0.3 0 1 0.36 0.8"
+      - "LIGHT_GRAY_CONCRETE 0 0.3 0 0.8 0.355 1"
+      - "IRON_BLOCK 0 0.55 0 0.76 0.2 0.76"
+      - "LIGHT_GRAY_CONCRETE 0 0.7 0 0.46 0.12 0.46"
+      - "GOLD_BLOCK 0 0.84 0 0.18 0.18 0.18"
+    seau_glace:
+      - "IRON_BLOCK 0 0.4 0 0.8 0.8 0.8"
+      - "GOLD_BLOCK 0 0.8 0 0.88 0.09 0.88"
+      - "PACKED_ICE 0.2 0.9 0.2 0.3 0.24 0.3"
+      - "PACKED_ICE -0.22 0.9 0.2 0.26 0.2 0.26"
+      - "PACKED_ICE 0.2 0.88 -0.22 0.28 0.2 0.24"
+      - "GREEN_CONCRETE -0.1 1.05 -0.14 0.28 0.6 0.28 14"
+      - "GREEN_CONCRETE -0.1 1.44 -0.05 0.14 0.34 0.14 14"
+      - "GOLD_BLOCK -0.1 1.64 0 0.18 0.18 0.18 14"
+      - "GOLD_BLOCK 0.46 0.55 0 0.1 0.12 0.3"
+      - "GOLD_BLOCK -0.46 0.55 0 0.1 0.12 0.3"
+    coupe:
+      - "DIAMOND_BLOCK 0 0.05 0 0.5 0.1 0.5"
+      - "WHITE_CONCRETE 0 0.36 0 0.1 0.54 0.1"
+      - "DIAMOND_BLOCK 0 0.66 0 0.34 0.12 0.34"
+      - "LIGHT_BLUE_STAINED_GLASS 0 0.95 0 0.62 0.5 0.62"
+      - "ORANGE_CONCRETE 0 0.88 0 0.46 0.34 0.46"
+      - "RED_CONCRETE 0.24 1.24 0 0.16 0.16 0.16"
+    lustre:
+      - "GOLD_BLOCK 0 1.7 0 0.1 0.8 0.1"
+      - "GOLD_BLOCK 0 1.3 0 0.4 0.2 0.4"
+      - "GOLD_BLOCK 0 1.1 0 1.7 0.1 0.12"
+      - "GOLD_BLOCK 0 1.105 0 0.12 0.1 1.7"
+      - "WHITE_CONCRETE 0.8 1.3 0 0.14 0.34 0.14"
+      - "WHITE_CONCRETE -0.8 1.3 0 0.14 0.34 0.14"
+      - "WHITE_CONCRETE 0 1.3 0.8 0.14 0.34 0.14"
+      - "WHITE_CONCRETE 0 1.3 -0.8 0.14 0.34 0.14"
+      - "DIAMOND_BLOCK 0.8 0.86 0 0.16 0.36 0.16"
+      - "DIAMOND_BLOCK -0.8 0.86 0 0.16 0.36 0.16"
+      - "DIAMOND_BLOCK 0 0.86 0.8 0.16 0.36 0.16"
+      - "DIAMOND_BLOCK 0 0.86 -0.8 0.16 0.36 0.16"
+      - "DIAMOND_BLOCK 0 0.75 0 0.3 0.6 0.3"
+    gaufrier:
+      - "IRON_BLOCK 0 0 1.2 2.2 0.3 2.2"
+      - "BLACK_CONCRETE 0 0 1.2 2.3 0.16 2.3"
+      - "BLACK_CONCRETE 0 0 2.6 0.36 0.2 0.6"
+      - "GOLD_BLOCK 0 0 0.7 1.9 0.4 0.14"
+      - "GOLD_BLOCK 0 0 1.2 1.9 0.4 0.14"
+      - "GOLD_BLOCK 0 0 1.7 1.9 0.4 0.14"
+      - "GOLD_BLOCK 0.5 0 1.2 0.14 0.39 1.9"
+      - "GOLD_BLOCK -0.5 0 1.2 0.14 0.39 1.9"
+  q:
+    remplace: {PINK_CONCRETEx2-5a54: plateau_flute}
+    effets:
+      - {quand: touche, anim: envole, modele: coupe, n: 2, taille: 0.7}
+  w:
+    son: "block.glass.place 0.8"
+    effets:
+      - {quand: impact, anim: tombe, modele: seau_glace, taille: 1.5, duree: 22}
+      - {quand: zone, anim: couronne, modele: coupe, n: 7, taille: 0.6}
+  e:
+    son: "item.shield.block 1.6"
+    effets:
+      - {quand: bouclier, anim: ronde, modele: cloche, n: 3, taille: 0.6, duree: 50}
+  r:
+    son: "block.amethyst_block.resonate 0.8"
+    remplace: {GREEN_CONCRETEx6-bbb4: gaufrier}
+    effets:
+      - {quand: lancer, anim: porte, modele: lustre, taille: 1.1, duree: 60}
+      - {quand: touche, anim: eclate, modele: cloche, taille: 1.6}

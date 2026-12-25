@@ -1,0 +1,179 @@
+# Dr. Mundo : deux apothicaires, deux ordonnances
+royal:
+  idee: "Apothicaire royal : sirop à la cuillère d'or, pots de faïence, tisanes et fiole couronnée"
+  base:
+    verre: [PURPLE_STAINED_GLASS, MAGENTA_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [PURPLE_CONCRETE, GOLD_BLOCK, WHITE_CONCRETE]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [GOLD_BLOCK, MAGENTA_CONCRETE]
+    objets: [HONEY_BOTTLE, GOLDEN_CARROT]
+    arme: GOLDEN
+    son: "item.bottle.fill 0.8"
+  modeles:
+    cuillere:
+      - "GOLD_BLOCK 0 0 -0.35 0.12 0.09 1.1"
+      - "GOLD_BLOCK 0 0.01 -0.88 0.24 0.12 0.2"
+      - "GOLD_BLOCK 0 -0.05 0.5 0.36 0.14 0.72"
+      - "GOLD_BLOCK 0 -0.04 0.5 0.54 0.14 0.5"
+      - "MAGENTA_CONCRETE 0 0.05 0.5 0.36 0.1 0.44"
+      - "MAGENTA_CONCRETE 0.06 0.12 0.56 0.14 0.1 0.14"
+    pot_faience:
+      - "WHITE_CONCRETE 0 0.38 0 0.6 0.76 0.6"
+      - "BLUE_CONCRETE 0 0.12 0 0.65 0.09 0.65"
+      - "BLUE_CONCRETE 0 0.65 0 0.65 0.09 0.65"
+      - "GOLD_BLOCK 0 0.82 0 0.5 0.13 0.5"
+      - "GOLD_BLOCK 0 0.95 0 0.17 0.16 0.17"
+      - "YELLOW_CONCRETE 0 0.38 0.31 0.42 0.28 0.05"
+      - "GREEN_CONCRETE 0 0.38 0.34 0.12 0.2 0.05"
+      - "GREEN_CONCRETE 0 0.42 0.345 0.26 0.08 0.05"
+    mortier:
+      - "LIGHT_GRAY_CONCRETE 0 0.1 0 0.5 0.2 0.5"
+      - "LIGHT_GRAY_CONCRETE 0 0.42 0 0.84 0.46 0.64"
+      - "LIGHT_GRAY_CONCRETE 0 0.42 0 0.64 0.45 0.84"
+      - "GREEN_CONCRETE 0 0.67 0 0.6 0.08 0.6"
+      - "LIME_CONCRETE 0.18 0.73 0.18 0.16 0.1 0.16"
+      - "GOLD_BLOCK 0.05 1 -0.12 0.15 0.8 0.15 -25"
+      - "GOLD_BLOCK 0.05 1.36 -0.29 0.26 0.24 0.26 -25"
+    gelule:
+      - "PURPLE_CONCRETE 0 0.08 0 0.28 0.16 0.28"
+      - "PURPLE_CONCRETE 0 0.3 0 0.42 0.36 0.42"
+      - "GOLD_BLOCK 0 0.5 0 0.46 0.08 0.46"
+      - "WHITE_CONCRETE 0 0.7 0 0.42 0.36 0.42"
+      - "WHITE_CONCRETE 0 0.92 0 0.28 0.16 0.28"
+    fiole_couronnee:   # fiole géante retournée, goulot vers le bas
+      - "MAGENTA_CONCRETE 0 0.1 0 0.16 0.3 0.16"
+      - "GOLD_BLOCK 0 0.38 0 0.38 0.3 0.38"
+      - "PURPLE_STAINED_GLASS 0 0.72 0 0.5 0.4 0.5"
+      - "PURPLE_STAINED_GLASS 0 1.5 0 0.98 1.2 0.74"
+      - "MAGENTA_CONCRETE 0 1.38 0 0.76 0.86 0.52"
+      - "WHITE_CONCRETE 0 1.5 0.38 0.5 0.44 0.05"
+      - "PURPLE_CONCRETE 0 1.5 0.41 0.22 0.22 0.05"
+      - "GOLD_BLOCK 0 2.24 0 0.86 0.3 0.66"
+      - "GOLD_BLOCK 0.35 2.52 0 0.16 0.3 0.6"
+      - "GOLD_BLOCK -0.35 2.52 0 0.16 0.3 0.6"
+      - "GOLD_BLOCK 0 2.58 0 0.16 0.42 0.6"
+      - "RED_CONCRETE 0 2.24 0.34 0.2 0.16 0.06"
+    theiere:
+      - "WHITE_CONCRETE 0 0.36 0 0.84 0.5 0.64"
+      - "WHITE_CONCRETE 0 0.36 0 0.64 0.6 0.72"
+      - "GOLD_BLOCK 0 0.05 0 0.5 0.1 0.5"
+      - "GOLD_BLOCK 0 0.7 0 0.44 0.1 0.44"
+      - "PURPLE_CONCRETE 0 0.81 0 0.15 0.14 0.15"
+      - "WHITE_CONCRETE 0.52 0.34 0 0.3 0.15 0.15"
+      - "WHITE_CONCRETE 0.66 0.55 0 0.13 0.38 0.13"
+      - "GOLD_BLOCK -0.52 0.56 0 0.26 0.1 0.12"
+      - "GOLD_BLOCK -0.6 0.36 0 0.1 0.36 0.12"
+      - "GOLD_BLOCK -0.5 0.18 0 0.24 0.1 0.12"
+      - "PURPLE_CONCRETE 0 0.36 0.35 0.24 0.2 0.05"
+  p:
+    remplace: {LIME_CONCRETEx4-8360: gelule}
+    effets:
+      - {quand: touche, anim: eclate, modele: gelule, taille: 0.5}
+  q:
+    remplace: {IRON_BLOCKx6-1fd6: cuillere}
+    effets:
+      - {quand: touche, anim: eclate, modele: pot_faience, taille: 0.8}
+  w:
+    verre: [PURPLE_STAINED_GLASS, YELLOW_STAINED_GLASS, WHITE_STAINED_GLASS]
+    effets:
+      - {quand: lancer, anim: ronde, modele: pot_faience, n: 5, taille: 0.6, duree: 60}
+      - {quand: impact, anim: fonce, modele: gelule, n: 8, taille: 0.8}
+  e:
+    effets:
+      - {quand: lancer, anim: porte, modele: mortier, taille: 0.9, duree: 40}
+  r:
+    remplace: {IRON_BLOCKx7-c283: fiole_couronnee}
+    effets:
+      - {quand: impact, anim: couronne, modele: theiere, n: 6, taille: 0.9, duree: 40}
+      - {quand: impact, anim: envole, modele: gelule, n: 4, taille: 0.7}
+
+tempete:
+  idee: "Apothicaire de la tempête : foudre en bocal, thermomètre géant, cachets et compte-gouttes de pluie"
+  base:
+    verre: [GRAY_STAINED_GLASS, CYAN_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS]
+    blocs: [GRAY_CONCRETE, CYAN_CONCRETE, YELLOW_CONCRETE]
+    lumiere: SEA_LANTERN
+    debris: [GRAY_WOOL, YELLOW_CONCRETE]
+    objets: [GLASS_BOTTLE, PRISMARINE_CRYSTALS]
+    arme: IRON
+    son: "entity.lightning_bolt.impact 1.6"
+  modeles:
+    thermometre:
+      - "WHITE_CONCRETE 0 0 -0.1 0.36 0.14 1.5"
+      - "RED_CONCRETE 0 0.05 0.1 0.12 0.12 1.1"
+      - "RED_CONCRETE 0 0 0.78 0.42 0.24 0.34"
+      - "RED_CONCRETE 0 0 0.78 0.28 0.26 0.46"
+      - "BLACK_CONCRETE 0.13 0.05 0.3 0.12 0.06 0.05"
+      - "BLACK_CONCRETE 0.13 0.05 0.05 0.12 0.06 0.05"
+      - "BLACK_CONCRETE 0.13 0.05 -0.2 0.12 0.06 0.05"
+      - "BLACK_CONCRETE 0.13 0.05 -0.45 0.12 0.06 0.05"
+      - "GRAY_CONCRETE 0 0 -0.88 0.24 0.16 0.14"
+    foudre_en_bocal:
+      - "LIGHT_BLUE_STAINED_GLASS 0 0.48 0 0.8 0.86 0.8"
+      - "GRAY_CONCRETE 0 0.04 0 0.84 0.1 0.84"
+      - "YELLOW_CONCRETE 0.12 0.72 0 0.2 0.3 0.14"
+      - "YELLOW_CONCRETE 0 0.5 0 0.4 0.15 0.14"
+      - "YELLOW_CONCRETE -0.1 0.28 0 0.18 0.34 0.14"
+      - "LIGHT_GRAY_CONCRETE 0 0.94 0 0.6 0.1 0.6"
+      - "BROWN_TERRACOTTA 0 1.07 0 0.44 0.2 0.44"
+    nuage_orage:
+      - "GRAY_CONCRETE 0 0.85 0 1.3 0.36 0.7"
+      - "GRAY_CONCRETE 0.2 1.08 0 0.6 0.4 0.6"
+      - "LIGHT_GRAY_CONCRETE -0.3 1.02 0.04 0.5 0.36 0.6"
+      - "LIGHT_GRAY_CONCRETE 0.55 0.86 0.05 0.4 0.28 0.66"
+      - "YELLOW_CONCRETE 0.12 0.58 0 0.18 0.24 0.12"
+      - "YELLOW_CONCRETE 0 0.42 0 0.38 0.13 0.12"
+      - "YELLOW_CONCRETE -0.12 0.2 0 0.15 0.36 0.12"
+      - "LIGHT_BLUE_CONCRETE 0.46 0.5 0 0.08 0.22 0.08"
+      - "LIGHT_BLUE_CONCRETE -0.46 0.46 0 0.08 0.22 0.08"
+    parapluie:
+      - "YELLOW_CONCRETE 0 1.05 0 1.4 0.14 0.9"
+      - "YELLOW_CONCRETE 0 1.05 0 0.9 0.15 1.4"
+      - "YELLOW_CONCRETE 0 1.2 0 0.8 0.17 0.8"
+      - "ORANGE_CONCRETE 0 1.32 0 0.4 0.12 0.4"
+      - "GRAY_CONCRETE 0 1.44 0 0.09 0.18 0.09"
+      - "GRAY_CONCRETE 0 0.6 0 0.09 0.9 0.09"
+      - "BROWN_CONCRETE 0 0.12 0 0.12 0.24 0.12"
+      - "BROWN_CONCRETE 0.12 0.05 0 0.32 0.11 0.12"
+      - "BROWN_CONCRETE 0.24 0.16 0 0.1 0.18 0.12"
+    compte_gouttes:   # compte-gouttes géant, pointe vers le bas
+      - "CYAN_CONCRETE 0 0.12 0 0.2 0.24 0.2"
+      - "WHITE_STAINED_GLASS 0 0.55 0 0.26 0.6 0.26"
+      - "WHITE_STAINED_GLASS 0 1.25 0 0.62 0.9 0.62"
+      - "CYAN_CONCRETE 0 1.14 0 0.44 0.66 0.44"
+      - "GRAY_CONCRETE 0 1.78 0 0.94 0.18 0.7"
+      - "ORANGE_CONCRETE 0 2.02 0 0.5 0.32 0.5"
+      - "ORANGE_CONCRETE 0 2.45 0 0.74 0.56 0.66"
+      - "ORANGE_CONCRETE 0 2.8 0 0.46 0.2 0.46"
+      - "WHITE_CONCRETE 0.2 1.4 0.3 0.12 0.05 0.06"
+      - "WHITE_CONCRETE 0.2 1.2 0.3 0.12 0.05 0.06"
+      - "WHITE_CONCRETE 0.2 1 0.3 0.12 0.05 0.06"
+    cachet:
+      - "WHITE_CONCRETE 0 0.12 0 0.76 0.22 0.46"
+      - "WHITE_CONCRETE 0 0.12 0 0.46 0.21 0.76"
+      - "WHITE_CONCRETE 0 0.12 0 0.62 0.2 0.62"
+      - "CYAN_CONCRETE 0 0.215 0 0.5 0.06 0.09"
+      - "CYAN_STAINED_GLASS 0.24 0.38 0.12 0.16 0.16 0.16"
+      - "CYAN_STAINED_GLASS -0.18 0.5 -0.1 0.2 0.2 0.2"
+      - "CYAN_STAINED_GLASS 0.02 0.7 0.05 0.12 0.12 0.12"
+  p:
+    remplace: {LIME_CONCRETEx4-8360: foudre_en_bocal}
+    effets:
+      - {quand: touche, anim: eclate, modele: cachet, taille: 0.5}
+  q:
+    remplace: {IRON_BLOCKx6-1fd6: thermometre}
+    effets:
+      - {quand: touche, anim: envole, modele: cachet, n: 2, taille: 0.7}
+  w:
+    verre: [GRAY_STAINED_GLASS, YELLOW_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS]
+    effets:
+      - {quand: lancer, anim: porte, modele: nuage_orage, taille: 1, duree: 60}
+      - {quand: impact, anim: couronne, modele: foudre_en_bocal, n: 7, taille: 0.8, duree: 30}
+  e:
+    effets:
+      - {quand: lancer, anim: porte, modele: parapluie, taille: 0.9, duree: 40}
+  r:
+    remplace: {IRON_BLOCKx7-c283: compte_gouttes}
+    effets:
+      - {quand: impact, anim: pluie, modele: cachet, n: 6, taille: 0.8, duree: 30}
+      - {quand: impact, anim: ronde, modele: nuage_orage, n: 3, taille: 0.6, duree: 40}

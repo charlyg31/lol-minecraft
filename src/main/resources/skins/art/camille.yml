@@ -1,0 +1,182 @@
+# Camille : une patineuse sur glace qui fond, une patineuse à roulettes
+printemps:
+  idee: "Patineuse du printemps : le lac gelé fond sous les patins, cygne, grenouille et nénuphars"
+  base:
+    verre: [CYAN_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [LIGHT_BLUE_CONCRETE, LIME_CONCRETE, SNOW_BLOCK]
+    lumiere: PEARLESCENT_FROGLIGHT
+    debris: [SNOW_BLOCK, LIME_CONCRETE]
+    objets: [SNOWBALL, LILY_OF_THE_VALLEY]
+    arme: DIAMOND
+    son: "block.glass.hit 1.5"
+  modeles:
+    patin:
+      - "WHITE_CONCRETE 0 0.44 0.12 0.32 0.3 0.8"
+      - "WHITE_CONCRETE 0 0.78 -0.12 0.34 0.44 0.36"
+      - "PINK_CONCRETE 0 1.02 -0.12 0.4 0.14 0.42"
+      - "PINK_CONCRETE 0 0.62 0.24 0.12 0.08 0.4"
+      - "LIGHT_GRAY_CONCRETE 0 0.26 0.1 0.24 0.06 0.8"
+      - "IRON_BLOCK 0 0.17 0.36 0.06 0.16 0.08"
+      - "IRON_BLOCK 0 0.17 -0.16 0.06 0.16 0.08"
+      - "IRON_BLOCK 0 0.06 0.14 0.07 0.1 1.2"
+      - "IRON_BLOCK 0 0.16 0.76 0.07 0.14 0.1"
+    cygne:
+      - "SNOW_BLOCK 0 0.35 -0.1 0.7 0.44 1"
+      - "SNOW_BLOCK 0 0.5 -0.66 0.4 0.24 0.3 -30"
+      - "SNOW_BLOCK 0.38 0.52 -0.16 0.12 0.4 0.8"
+      - "SNOW_BLOCK -0.38 0.52 -0.16 0.12 0.4 0.8"
+      - "SNOW_BLOCK 0 0.76 0.42 0.18 0.7 0.2"
+      - "SNOW_BLOCK 0 1.14 0.34 0.17 0.3 0.24"
+      - "SNOW_BLOCK 0 1.26 0.54 0.24 0.22 0.34"
+      - "ORANGE_CONCRETE 0 1.21 0.8 0.13 0.1 0.24"
+      - "BLACK_CONCRETE 0 1.28 0.68 0.26 0.08 0.08"
+    grenouille:
+      - "LIME_CONCRETE 0 0.3 0 0.7 0.36 0.7"
+      - "LIME_CONCRETE 0 0.5 0.2 0.6 0.26 0.4"
+      - "LIME_CONCRETE 0.2 0.7 0.26 0.2 0.2 0.2"
+      - "LIME_CONCRETE -0.2 0.7 0.26 0.2 0.2 0.2"
+      - "BLACK_CONCRETE 0.2 0.72 0.35 0.1 0.12 0.06"
+      - "BLACK_CONCRETE -0.2 0.72 0.35 0.1 0.12 0.06"
+      - "PINK_CONCRETE 0 0.43 0.39 0.44 0.06 0.06"
+      - "GREEN_CONCRETE 0.42 0.2 -0.16 0.2 0.34 0.5"
+      - "GREEN_CONCRETE -0.42 0.2 -0.16 0.2 0.34 0.5"
+      - "GREEN_CONCRETE 0.34 0.07 0.36 0.24 0.12 0.26"
+      - "GREEN_CONCRETE -0.34 0.07 0.36 0.24 0.12 0.26"
+    nenuphar:
+      - "GREEN_CONCRETE 0 0.05 0 1 0.08 0.7"
+      - "GREEN_CONCRETE 0 0.05 0.02 0.7 0.09 1"
+      - "PINK_CONCRETE 0 0.2 0 0.56 0.14 0.2"
+      - "PINK_CONCRETE 0 0.2 0 0.2 0.15 0.56"
+      - "PINK_WOOL 0 0.3 0 0.34 0.24 0.34"
+      - "YELLOW_CONCRETE 0 0.44 0 0.16 0.12 0.16"
+    grappin_glacon:
+      - "LIGHT_BLUE_CONCRETE 0 0.5 0 0.24 0.24 0.8"
+      - "PINK_WOOL 0 0.5 -0.44 0.36 0.36 0.14"
+      - "PACKED_ICE 0 0.5 0.55 0.16 0.16 0.5"
+      - "PACKED_ICE 0.26 0.5 0.34 0.4 0.12 0.12"
+      - "PACKED_ICE -0.26 0.5 0.34 0.4 0.12 0.12"
+      - "PACKED_ICE 0 0.76 0.34 0.12 0.4 0.12"
+    barriere_fleurie:
+      - "WHITE_CONCRETE 0 0.341 0 2.852 0.558 0.099"
+      - "PINK_CONCRETE 0 0.67 0 2.914 0.099 0.149"
+      - "LIGHT_BLUE_CONCRETE 0 0.087 0 2.914 0.149 0.136"
+      - "GREEN_CONCRETE 0 0.794 0 2.604 0.149 0.186"
+      - "PINK_WOOL -1.116 0.918 0 0.248 0.248 0.248"
+      - "YELLOW_WOOL -0.558 0.93 0 0.248 0.248 0.248"
+      - "PINK_WOOL 0 0.918 0 0.248 0.248 0.248"
+      - "YELLOW_WOOL 0.558 0.93 0 0.248 0.248 0.248"
+      - "PINK_WOOL 1.116 0.918 0 0.248 0.248 0.248"
+      - "RED_CONCRETE -0.744 0.372 0.012 0.186 0.372 0.099"
+      - "RED_CONCRETE 0.744 0.372 0.012 0.186 0.372 0.099"
+  q:
+    effets:
+      - {quand: lancer, anim: ronde, modele: patin, n: 2, taille: 0.7}
+  w:
+    effets:
+      - {quand: coup, anim: fonce, modele: grenouille, n: 5, taille: 0.7}
+      - {quand: touche, anim: eclate, modele: nenuphar, taille: 1.1}
+  e:
+    remplace: {IRON_BLOCKx5-3224: grappin_glacon}
+    effets:
+      - {quand: lancer, anim: dos, modele: cygne, taille: 0.7, duree: 16}
+      - {quand: coup, anim: envole, modele: patin, taille: 0.7}
+  r:
+    remplace: {GOLD_BLOCKx4-7186: barriere_fleurie}
+    effets:
+      - {quand: impact, anim: couronne, modele: nenuphar, n: 8, taille: 0.8, duree: 40}
+      - {quand: ruee, anim: porte, modele: cygne, taille: 0.8, duree: 30}
+
+automne:
+  idee: "Patineuse d'automne : patins à roulettes dans le parc, râteau, écureuil et feuilles mortes"
+  base:
+    verre: [BROWN_STAINED_GLASS, ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [BROWN_CONCRETE, ORANGE_CONCRETE, YELLOW_CONCRETE]
+    lumiere: SHROOMLIGHT
+    debris: [ORANGE_WOOL, BROWN_WOOL]
+    objets: [LEATHER_BOOTS, WHEAT]
+    arme: COPPER
+    son: "block.leaf_litter.break 0.9"
+  modeles:
+    roller:
+      - "ORANGE_CONCRETE 0 0.44 0.1 0.36 0.28 0.86"
+      - "ORANGE_CONCRETE 0 0.76 -0.14 0.38 0.44 0.4"
+      - "YELLOW_CONCRETE 0 1 -0.14 0.44 0.12 0.46"
+      - "YELLOW_CONCRETE 0 0.6 0.24 0.16 0.08 0.4"
+      - "BROWN_CONCRETE 0 0.27 0.1 0.28 0.08 0.9"
+      - "RED_CONCRETE 0.18 0.13 0.4 0.12 0.24 0.24"
+      - "RED_CONCRETE -0.18 0.13 0.4 0.12 0.24 0.24"
+      - "RED_CONCRETE 0.18 0.13 -0.2 0.12 0.24 0.24"
+      - "RED_CONCRETE -0.18 0.13 -0.2 0.12 0.24 0.24"
+      - "WHITE_CONCRETE 0 0.2 0.66 0.2 0.18 0.16"
+    rateau:
+      - "SPRUCE_PLANKS 0 1.1 0 0.1 1.6 0.1"
+      - "GREEN_CONCRETE 0 0.36 0 1 0.1 0.12"
+      - "GREEN_CONCRETE 0.44 0.16 0.04 0.07 0.34 0.07"
+      - "GREEN_CONCRETE 0.22 0.16 0.04 0.07 0.34 0.07"
+      - "GREEN_CONCRETE 0 0.16 0.04 0.07 0.34 0.07"
+      - "GREEN_CONCRETE -0.22 0.16 0.04 0.07 0.34 0.07"
+      - "GREEN_CONCRETE -0.44 0.16 0.04 0.07 0.34 0.07"
+      - "ORANGE_WOOL 0.26 0.16 0.12 0.24 0.2 0.08"
+      - "RED_WOOL -0.2 0.14 0.12 0.24 0.2 0.08"
+    ecureuil:
+      - "ORANGE_TERRACOTTA 0 0.36 0 0.36 0.5 0.4"
+      - "SMOOTH_SANDSTONE 0 0.34 0.19 0.22 0.38 0.06"
+      - "ORANGE_TERRACOTTA 0 0.74 0.1 0.36 0.32 0.36"
+      - "ORANGE_TERRACOTTA 0.13 0.95 0.06 0.09 0.16 0.08"
+      - "ORANGE_TERRACOTTA -0.13 0.95 0.06 0.09 0.16 0.08"
+      - "BLACK_CONCRETE 0.1 0.77 0.28 0.07 0.08 0.04"
+      - "BLACK_CONCRETE -0.1 0.77 0.28 0.07 0.08 0.04"
+      - "ORANGE_CONCRETE 0 0.55 -0.36 0.3 0.8 0.26"
+      - "ORANGE_CONCRETE 0 1.02 -0.46 0.28 0.3 0.34"
+      - "BROWN_CONCRETE 0 0.46 0.32 0.2 0.18 0.18"
+      - "ORANGE_TERRACOTTA 0 0.08 0.14 0.44 0.14 0.4"
+    gland:
+      - "ORANGE_TERRACOTTA 0 0.34 0 0.44 0.44 0.44"
+      - "ORANGE_TERRACOTTA 0 0.08 0 0.2 0.14 0.2"
+      - "BROWN_CONCRETE 0 0.62 0 0.6 0.18 0.6"
+      - "BROWN_CONCRETE 0 0.75 0 0.4 0.12 0.4"
+      - "BROWN_TERRACOTTA 0 0.9 0 0.1 0.22 0.1"
+    feuille:
+      - "RED_WOOL 0 0.62 0 0.34 0.76 0.06"
+      - "RED_WOOL 0 0.66 0 0.96 0.24 0.06"
+      - "RED_WOOL 0 0.42 0 0.66 0.22 0.06"
+      - "ORANGE_WOOL 0 1.04 0 0.16 0.2 0.06"
+      - "ORANGE_WOOL 0.5 0.8 0 0.16 0.16 0.06"
+      - "ORANGE_WOOL -0.5 0.8 0 0.16 0.16 0.06"
+      - "YELLOW_CONCRETE 0 0.5 0.01 0.05 0.9 0.08"
+      - "BROWN_CONCRETE 0 0.08 0 0.07 0.24 0.07"
+    parapluie_canne:
+      - "RED_CONCRETE 0 0.5 0.2 0.26 0.26 0.7"
+      - "RED_CONCRETE 0 0.5 -0.18 0.36 0.36 0.2"
+      - "IRON_BLOCK 0 0.5 0.72 0.08 0.08 0.4"
+      - "SPRUCE_PLANKS 0 0.5 -0.5 0.1 0.1 0.5"
+      - "SPRUCE_PLANKS 0 0.36 -0.74 0.1 0.36 0.1"
+      - "SPRUCE_PLANKS 0 0.22 -0.62 0.1 0.1 0.3"
+      - "YELLOW_CONCRETE 0 0.5 0.3 0.3 0.3 0.1"
+    banc:
+      - "SPRUCE_PLANKS 0 0.558 0.062 2.852 0.087 0.149"
+      - "SPRUCE_PLANKS 0 0.93 -0.05 2.852 0.161 0.062"
+      - "SPRUCE_PLANKS 0 1.178 -0.05 2.852 0.161 0.062"
+      - "BLACK_CONCRETE -1.178 0.62 -0.012 0.099 1.24 0.099"
+      - "BLACK_CONCRETE 1.178 0.62 -0.012 0.099 1.24 0.099"
+      - "BLACK_CONCRETE 0 0.62 -0.012 0.099 1.24 0.099"
+      - "ORANGE_WOOL -0.744 0.651 0.062 0.31 0.124 0.136"
+      - "RED_WOOL 0.558 0.651 0.062 0.372 0.099 0.136"
+      - "YELLOW_WOOL 0.868 1.302 -0.05 0.248 0.087 0.124"
+  q:
+    effets:
+      - {quand: lancer, anim: ronde, modele: roller, n: 2, taille: 0.7}
+  w:
+    effets:
+      - {quand: coup, anim: fonce, modele: feuille, n: 6, taille: 0.7}
+      - {quand: lancer, anim: porte, modele: rateau, taille: 0.7, duree: 22}
+  e:
+    remplace: {IRON_BLOCKx5-3224: parapluie_canne}
+    effets:
+      - {quand: coup, anim: eclate, modele: gland, taille: 0.9}
+      - {quand: lancer, anim: traine, modele: roller, n: 4, taille: 0.5}
+  r:
+    remplace: {GOLD_BLOCKx4-7186: banc}
+    effets:
+      - {quand: impact, anim: pluie, modele: feuille, n: 9, taille: 0.7, duree: 50}
+      - {quand: impact, anim: couronne, modele: ecureuil, n: 6, taille: 0.7, duree: 40}

@@ -1,0 +1,185 @@
+# Blitzcrank : pêche au gros dans la tempête, ou grillade au bord d'un lac de lave
+goalkeeper:
+  idee: "Pêcheur de la tempête : hameçon géant, gifle au thon et phare dans les éclairs"
+  base:
+    verre: [BLUE_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [BLUE_CONCRETE, CYAN_CONCRETE, YELLOW_CONCRETE]
+    lumiere: SEA_LANTERN
+    debris: [DRIED_KELP_BLOCK, PRISMARINE]
+    objets: [COD, SALMON]
+    arme: IRON
+    son: "entity.fishing_bobber.splash 0.7"
+  modeles:
+    hamecon:
+      - "LIGHT_GRAY_CONCRETE 0 0.75 -0.35 0.16 0.16 0.8"
+      - "LIGHT_GRAY_CONCRETE 0 0.52 0.08 0.16 0.62 0.16"
+      - "LIGHT_GRAY_CONCRETE 0 0.2 -0.1 0.16 0.16 0.5"
+      - "LIGHT_GRAY_CONCRETE 0 0.32 -0.38 0.16 0.36 0.14"
+      - "WHITE_CONCRETE 0 0.45 -0.28 0.12 0.14 0.24 35"
+      - "RED_CONCRETE 0 0.75 -0.55 0.34 0.34 0.26"
+      - "WHITE_CONCRETE 0 0.75 -0.8 0.32 0.32 0.26"
+      - "YELLOW_CONCRETE 0 0.75 -0.98 0.12 0.12 0.14"
+    ligne:
+      - "WHITE_CONCRETE 0 0.1 0 0.07 0.07 1.8"
+      - "RED_CONCRETE 0 0.1 0.12 0.26 0.26 0.22"
+      - "WHITE_CONCRETE 0 0.1 -0.1 0.25 0.25 0.22"
+    thon:
+      - "BLUE_CONCRETE 0 0.56 0 0.5 0.34 1.1"
+      - "LIGHT_GRAY_CONCRETE 0 0.33 0 0.46 0.24 1.04"
+      - "BLUE_CONCRETE 0 0.5 0.66 0.34 0.34 0.3"
+      - "LIGHT_GRAY_CONCRETE 0 0.45 -0.68 0.2 0.22 0.36"
+      - "BLUE_CONCRETE 0 0.66 -0.92 0.1 0.5 0.18 -30"
+      - "BLUE_CONCRETE 0 0.26 -0.92 0.1 0.5 0.18 30"
+      - "YELLOW_CONCRETE 0 0.84 0 0.08 0.26 0.26 -25"
+      - "BLACK_CONCRETE 0 0.56 0.62 0.37 0.11 0.11"
+      - "YELLOW_CONCRETE 0 0.4 0.1 0.8 0.06 0.24"
+    voile:
+      - "SPRUCE_PLANKS 0 1.6 -0.4 0.12 2.4 0.12"
+      - "SPRUCE_PLANKS 0 2.55 -0.38 1.4 0.1 0.1"
+      - "SPRUCE_PLANKS 0 1.1 -0.38 1.5 0.1 0.1"
+      - "WHITE_WOOL 0 2.2 -0.5 1.3 0.62 0.08"
+      - "BLUE_WOOL 0 1.83 -0.54 1.32 0.2 0.08"
+      - "WHITE_WOOL 0 1.45 -0.5 1.34 0.62 0.08"
+      - "RED_WOOL 0.2 2.88 -0.4 0.36 0.16 0.05"
+    vague:
+      - "BLUE_CONCRETE 0 0.25 -0.2 1.3 0.5 0.6"
+      - "CYAN_CONCRETE 0 0.65 -0.1 1.2 0.5 0.4"
+      - "CYAN_CONCRETE 0 0.98 0.12 1.1 0.24 0.5"
+      - "WHITE_CONCRETE 0 1.08 0.32 1.14 0.14 0.24"
+      - "WHITE_CONCRETE 0 0.92 0.42 1 0.24 0.12"
+      - "WHITE_CONCRETE 0.45 0.08 0.2 0.3 0.12 0.3"
+      - "WHITE_CONCRETE -0.3 0.08 0.25 0.36 0.12 0.3"
+    phare:
+      - "STONE 0 0.12 0 1.2 0.24 1.2"
+      - "WHITE_CONCRETE 0 0.5 0 0.8 0.54 0.8"
+      - "RED_CONCRETE 0 0.98 0 0.74 0.44 0.74"
+      - "WHITE_CONCRETE 0 1.4 0 0.68 0.42 0.68"
+      - "RED_CONCRETE 0 1.78 0 0.62 0.36 0.62"
+      - "BLACK_CONCRETE 0 2 0 0.84 0.1 0.84"
+      - "SEA_LANTERN 0 2.22 0 0.42 0.36 0.42"
+      - "RED_CONCRETE 0 2.46 0 0.62 0.14 0.62"
+      - "RED_CONCRETE 0 2.58 0 0.3 0.14 0.3"
+      - "YELLOW_STAINED_GLASS 0 2.22 0 2.4 0.22 0.2"
+    barque:
+      - "SPRUCE_PLANKS 0 0.12 0 0.6 0.18 1.5"
+      - "RED_CONCRETE 0.36 0.34 0 0.12 0.36 1.4"
+      - "RED_CONCRETE -0.36 0.34 0 0.12 0.36 1.4"
+      - "RED_CONCRETE 0 0.38 0.76 0.6 0.4 0.14"
+      - "RED_CONCRETE 0 0.38 -0.76 0.6 0.4 0.14"
+      - "WHITE_CONCRETE 0 0.48 0.9 0.24 0.3 0.2"
+      - "OAK_PLANKS 0 0.4 0 0.62 0.08 0.26"
+      - "OAK_PLANKS 0.75 0.56 0.1 1 0.07 0.1"
+      - "OAK_PLANKS -0.75 0.56 0.1 1 0.07 0.1"
+  q:
+    remplace: {GOLD_BLOCKx8-2835: hamecon, COPPER_BLOCKx2-b350: ligne}
+    effets:
+      - {quand: impact, anim: jaillit, modele: vague, taille: 0.9}
+  w:
+    effets:
+      - {quand: lancer, anim: dos, modele: voile, taille: 1, duree: 60}
+      - {quand: ruee, anim: traine, modele: vague, n: 5, taille: 0.5}
+  e:
+    remplace: {GOLD_BLOCKx8-2835: thon}
+    effets:
+      - {quand: lancer, anim: ronde, modele: thon, n: 3, taille: 0.35}
+  r:
+    effets:
+      - {quand: lancer, anim: jaillit, modele: phare, taille: 1.1, duree: 30}
+      - {quand: zone, anim: couronne, modele: barque, n: 6, taille: 0.9, duree: 24}
+      - {quand: touche, anim: tombe, modele: barque, taille: 0.8}
+
+witch_craft:
+  idee: "Pêcheur de braise : pince à barbecue, poêle brûlante et crabes de lave"
+  base:
+    verre: [RED_STAINED_GLASS, ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [BLACK_CONCRETE, ORANGE_CONCRETE, YELLOW_CONCRETE]
+    lumiere: SHROOMLIGHT
+    debris: [MAGMA_BLOCK, COAL_BLOCK]
+    objets: [COOKED_SALMON, COOKED_COD]
+    arme: IRON
+    son: "block.campfire.crackle 0.7"
+  modeles:
+    pince_barbecue:
+      - "LIGHT_GRAY_CONCRETE 0 0.78 0 0.18 0.1 1.2 14"
+      - "LIGHT_GRAY_CONCRETE 0 0.36 0 0.18 0.1 1.2 -14"
+      - "RED_CONCRETE 0 0.85 -0.34 0.24 0.16 0.44 14"
+      - "RED_CONCRETE 0 0.29 -0.34 0.24 0.16 0.44 -14"
+      - "LIGHT_GRAY_CONCRETE 0 0.68 0.62 0.4 0.1 0.3 20"
+      - "LIGHT_GRAY_CONCRETE 0 0.46 0.62 0.4 0.1 0.3 -20"
+      - "ORANGE_CONCRETE 0 0.57 0.62 0.26 0.13 0.2"
+      - "BLACK_CONCRETE 0 0.57 -0.62 0.2 0.76 0.12"
+    brochette:
+      - "LIGHT_GRAY_CONCRETE 0 0.15 0 0.06 0.06 1.8"
+      - "GREEN_CONCRETE 0 0.15 0.45 0.26 0.26 0.14"
+      - "ORANGE_TERRACOTTA 0 0.15 0.2 0.3 0.3 0.28"
+      - "RED_CONCRETE 0 0.15 -0.05 0.26 0.26 0.14"
+      - "ORANGE_TERRACOTTA 0 0.15 -0.3 0.3 0.3 0.28"
+      - "YELLOW_CONCRETE 0 0.15 -0.55 0.26 0.26 0.14"
+    poele:
+      - "BLACK_CONCRETE 0 0.7 0.5 0.8 0.8 0.12"
+      - "BLACK_CONCRETE 0 0.7 0.48 1 0.56 0.11"
+      - "BLACK_CONCRETE 0 0.7 0.48 0.56 1 0.1"
+      - "WHITE_CONCRETE 0 0.72 0.58 0.6 0.5 0.06"
+      - "YELLOW_CONCRETE 0.04 0.74 0.62 0.24 0.24 0.08"
+      - "BLACK_CONCRETE 0 0.12 0.48 0.14 0.4 0.1"
+      - "RED_CONCRETE 0 -0.16 0.48 0.18 0.4 0.14"
+    soufflet:
+      - "SPRUCE_PLANKS 0 1.35 -0.42 0.8 0.8 0.08"
+      - "SPRUCE_PLANKS 0 1.35 -0.85 0.8 0.8 0.08"
+      - "RED_CONCRETE 0 1.35 -0.54 0.66 0.7 0.08"
+      - "BLACK_CONCRETE 0 1.35 -0.63 0.72 0.76 0.08"
+      - "RED_CONCRETE 0 1.35 -0.73 0.66 0.7 0.08"
+      - "SPRUCE_PLANKS 0 1.98 -0.62 0.16 0.46 0.16"
+      - "GOLD_BLOCK 0 0.76 -0.62 0.24 0.4 0.24"
+      - "ORANGE_CONCRETE 0 0.46 -0.62 0.2 0.24 0.2"
+      - "YELLOW_CONCRETE 0 0.28 -0.62 0.11 0.16 0.11"
+    crabe_lave:
+      - "RED_CONCRETE 0 0.35 0 0.9 0.34 0.6"
+      - "ORANGE_CONCRETE 0 0.53 0 0.6 0.08 0.4"
+      - "BLACK_CONCRETE 0.16 0.66 0.22 0.1 0.26 0.1"
+      - "BLACK_CONCRETE -0.16 0.66 0.22 0.1 0.26 0.1"
+      - "RED_CONCRETE 0.6 0.4 0.3 0.4 0.12 0.14"
+      - "RED_CONCRETE -0.6 0.4 0.3 0.4 0.12 0.14"
+      - "ORANGE_CONCRETE 0.78 0.62 0.36 0.3 0.4 0.2"
+      - "ORANGE_CONCRETE -0.78 0.62 0.36 0.3 0.4 0.2"
+      - "BLACK_CONCRETE 0.78 0.74 0.36 0.09 0.24 0.22"
+      - "BLACK_CONCRETE -0.78 0.74 0.36 0.09 0.24 0.22"
+      - "RED_CONCRETE 0 0.12 0.1 1.2 0.24 0.1"
+      - "RED_CONCRETE 0 0.12 -0.18 1.2 0.24 0.1"
+    barbecue:
+      - "BLACK_CONCRETE 0 0.85 0 1 0.3 1"
+      - "BLACK_CONCRETE 0 0.64 0 0.7 0.14 0.7"
+      - "ORANGE_CONCRETE 0 0.98 0 0.88 0.1 0.88"
+      - "LIGHT_GRAY_CONCRETE 0.22 1.06 0 0.06 0.05 1.08"
+      - "LIGHT_GRAY_CONCRETE -0.22 1.06 0 0.06 0.05 1.08"
+      - "LIGHT_GRAY_CONCRETE 0 1.06 0 0.06 0.05 1.08"
+      - "ORANGE_TERRACOTTA 0.12 1.16 0.1 0.24 0.16 0.6"
+      - "BROWN_TERRACOTTA 0.12 1.16 -0.3 0.3 0.14 0.14"
+      - "LIGHT_GRAY_CONCRETE 0.34 0.3 0.34 0.09 0.6 0.09"
+      - "LIGHT_GRAY_CONCRETE -0.34 0.3 0.34 0.09 0.6 0.09"
+      - "LIGHT_GRAY_CONCRETE 0 0.3 -0.36 0.09 0.6 0.09"
+      - "RED_CONCRETE 0 1.75 -0.62 1 0.9 0.14 -10"
+    sardine:
+      - "ORANGE_TERRACOTTA 0 0.25 0 0.18 0.3 0.8"
+      - "BROWN_TERRACOTTA 0 0.25 0.2 0.2 0.32 0.07"
+      - "BROWN_TERRACOTTA 0 0.25 0 0.2 0.32 0.07"
+      - "BROWN_TERRACOTTA 0 0.25 -0.2 0.2 0.32 0.07"
+      - "ORANGE_TERRACOTTA 0 0.25 -0.5 0.1 0.4 0.18"
+      - "WHITE_CONCRETE 0 0.3 0.33 0.21 0.08 0.08"
+  q:
+    remplace: {GOLD_BLOCKx8-2835: pince_barbecue, COPPER_BLOCKx2-b350: brochette}
+    effets:
+      - {quand: touche, anim: eclate, modele: sardine, taille: 1}
+  w:
+    effets:
+      - {quand: lancer, anim: dos, modele: soufflet, taille: 1, duree: 60}
+      - {quand: ruee, anim: traine, modele: crabe_lave, n: 4, taille: 0.45}
+  e:
+    remplace: {GOLD_BLOCKx8-2835: poele}
+    effets:
+      - {quand: lancer, anim: envole, modele: poele, taille: 0.6}
+  r:
+    effets:
+      - {quand: lancer, anim: tombe, modele: barbecue, taille: 1.6, duree: 28}
+      - {quand: impact, anim: fonce, modele: crabe_lave, n: 6, taille: 0.8}
+      - {quand: zone, anim: pluie, modele: sardine, n: 10, taille: 0.8}

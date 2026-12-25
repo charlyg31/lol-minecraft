@@ -1,0 +1,218 @@
+# Wukong : le cirque de feu, ou le bouffon de la cour
+braise:
+  idee: "Acrobate de braise : jongleur de torches, cerceau en flammes et monocycle qui fume"
+  base:
+    verre: [RED_STAINED_GLASS, ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [RED_CONCRETE, ORANGE_CONCRETE, YELLOW_CONCRETE]
+    lumiere: SHROOMLIGHT
+    debris: [MAGMA_BLOCK, COAL_BLOCK]
+    objets: [BLAZE_ROD, TORCH]
+    arme: COPPER
+    son: "item.firecharge.use 1.1"
+  modeles:
+    torche_geante:
+      - "SPRUCE_PLANKS 0 0.3 1 0.2 0.2 2"
+      - "RED_CONCRETE 0 0.3 0.2 0.26 0.26 0.3"
+      - "BLACK_CONCRETE 0 0.3 2.1 0.38 0.38 0.4"
+      - "ORANGE_CONCRETE 0 0.3 2.5 0.46 0.46 0.44"
+      - "YELLOW_CONCRETE 0 0.3 2.86 0.32 0.32 0.36"
+      - "WHITE_CONCRETE 0 0.3 3 0.15 0.15 0.3"
+    balle_feu:
+      - "RED_CONCRETE 0 0.4 0 0.5 0.5 0.5"
+      - "ORANGE_CONCRETE 0 0.4 0 0.36 0.62 0.36"
+      - "ORANGE_CONCRETE 0 0.4 0 0.62 0.36 0.36"
+      - "YELLOW_CONCRETE 0 0.4 0.24 0.24 0.24 0.16"
+      - "ORANGE_CONCRETE 0 0.44 -0.4 0.3 0.3 0.36"
+      - "YELLOW_CONCRETE 0 0.48 -0.66 0.16 0.16 0.3"
+    cerceau:
+      - "RED_CONCRETE 0 1.6 0 0.9 0.14 0.14"
+      - "RED_CONCRETE 0 0.4 0 0.9 0.14 0.14"
+      - "RED_CONCRETE 0.6 1 0 0.14 0.9 0.14"
+      - "RED_CONCRETE -0.6 1 0 0.14 0.9 0.14"
+      - "ORANGE_CONCRETE 0.48 1.48 0 0.24 0.24 0.18"
+      - "ORANGE_CONCRETE -0.48 1.48 0 0.24 0.24 0.18"
+      - "ORANGE_CONCRETE 0.48 0.52 0 0.24 0.24 0.18"
+      - "ORANGE_CONCRETE -0.48 0.52 0 0.24 0.24 0.18"
+      - "YELLOW_CONCRETE 0 1.76 0 0.24 0.3 0.12"
+      - "YELLOW_CONCRETE 0.56 1.7 0 0.16 0.3 0.12"
+      - "YELLOW_CONCRETE -0.56 1.7 0 0.16 0.3 0.12"
+      - "YELLOW_CONCRETE 0.74 1.1 0 0.14 0.36 0.12"
+      - "YELLOW_CONCRETE -0.74 1.1 0 0.14 0.36 0.12"
+      - "BLACK_CONCRETE 0 0.16 0 0.12 0.34 0.12"
+      - "BLACK_CONCRETE 0 0.03 0 0.6 0.07 0.5"
+    monocycle:
+      - "BLACK_CONCRETE 0 0.36 0 0.14 0.5 0.72"
+      - "BLACK_CONCRETE 0 0.36 0 0.13 0.72 0.5"
+      - "ORANGE_CONCRETE 0 0.36 0 0.17 0.3 0.3"
+      - "LIGHT_GRAY_CONCRETE 0.13 0.66 0 0.06 0.7 0.09"
+      - "LIGHT_GRAY_CONCRETE -0.13 0.66 0 0.06 0.7 0.09"
+      - "LIGHT_GRAY_CONCRETE 0 1.05 0 0.32 0.1 0.12"
+      - "LIGHT_GRAY_CONCRETE 0 1.2 0 0.09 0.3 0.09"
+      - "RED_CONCRETE 0 1.4 -0.03 0.28 0.13 0.56"
+      - "YELLOW_CONCRETE 0.26 0.26 0.14 0.24 0.07 0.16"
+      - "YELLOW_CONCRETE -0.26 0.46 -0.14 0.24 0.07 0.16"
+      - "ORANGE_CONCRETE 0 0.36 -0.56 0.12 0.24 0.4"
+      - "YELLOW_CONCRETE 0 0.44 -0.82 0.1 0.12 0.26"
+    tapis_braise:
+      - "BLACK_CONCRETE 0 0.08 0 1.3 0.12 1.6"
+      - "RED_CONCRETE 0.3 0.16 0.3 0.4 0.12 0.44"
+      - "ORANGE_CONCRETE -0.3 0.17 0.1 0.44 0.12 0.4"
+      - "RED_CONCRETE 0.1 0.16 -0.4 0.5 0.12 0.4"
+      - "YELLOW_CONCRETE 0.36 0.24 0.3 0.16 0.24 0.16"
+      - "YELLOW_CONCRETE -0.36 0.26 0.1 0.16 0.26 0.16"
+      - "ORANGE_CONCRETE 0 0.24 -0.9 0.8 0.2 0.3"
+      - "YELLOW_CONCRETE 0 0.2 -1.1 0.4 0.14 0.24"
+    double_torche:
+      - "SPRUCE_PLANKS 0 1 0 0.2 0.2 3"
+      - "RED_CONCRETE 0 1 0 0.27 0.27 0.6"
+      - "BLACK_CONCRETE 0 1 1.7 0.34 0.34 0.5"
+      - "BLACK_CONCRETE 0 1 -1.7 0.34 0.34 0.5"
+      - "RED_CONCRETE 0 1 2.1 0.42 0.42 0.36"
+      - "RED_CONCRETE 0 1 -2.1 0.42 0.42 0.36"
+      - "ORANGE_CONCRETE 0 1.04 2.42 0.36 0.4 0.34"
+      - "ORANGE_CONCRETE 0 1.04 -2.42 0.36 0.4 0.34"
+      - "YELLOW_CONCRETE 0 1.08 2.74 0.24 0.3 0.36"
+      - "YELLOW_CONCRETE 0 1.08 -2.74 0.24 0.3 0.36"
+    chapiteau:
+      - "RED_CONCRETE 0 0.45 0 1.6 0.8 1.6"
+      - "WHITE_CONCRETE 0.45 0.46 0 0.3 0.78 1.63"
+      - "WHITE_CONCRETE -0.45 0.46 0 0.3 0.78 1.63"
+      - "YELLOW_CONCRETE 0 0.9 0 1.8 0.14 1.8"
+      - "RED_CONCRETE 0 1.08 0 1.4 0.24 1.4"
+      - "WHITE_CONCRETE 0 1.3 0 1 0.22 1"
+      - "RED_CONCRETE 0 1.52 0 0.6 0.24 0.6"
+      - "WHITE_CONCRETE 0 1.72 0 0.26 0.2 0.26"
+      - "SPRUCE_PLANKS 0 1.98 0 0.07 0.4 0.07"
+      - "ORANGE_CONCRETE 0 2.08 0.2 0.05 0.2 0.36"
+      - "BLACK_CONCRETE 0 0.36 0.8 0.4 0.6 0.06"
+  p:
+    projectile: {modele: balle_feu, taille: 0.7}
+    remplace: {RED_CONCRETEx2-e5e2: torche_geante}
+  q:
+    remplace: {RED_CONCRETEx2-e5e2: torche_geante}
+    effets:
+      - {quand: lancer, anim: ronde, modele: balle_feu, n: 5, taille: 0.6}
+  w:
+    effets:
+      - {quand: ruee, anim: traine, modele: balle_feu, n: 5, taille: 0.6}
+      - {quand: lancer, anim: jaillit, modele: cerceau, taille: 1.3, duree: 24}
+  e:
+    remplace: {YELLOW_STAINED_GLASSx4-773c: tapis_braise}
+    effets:
+      - {quand: ruee, anim: traine, modele: monocycle, n: 4, taille: 0.7}
+      - {quand: touche, anim: eclate, modele: cerceau, taille: 0.7}
+  r:
+    remplace: {RED_CONCRETEx3-b62c: double_torche}
+    effets:
+      - {quand: zone, anim: couronne, modele: monocycle, n: 6, taille: 0.7}
+      - {quand: lancer, anim: porte, modele: chapiteau, taille: 0.8, duree: 40}
+
+royal:
+  idee: "Acrobate royal : bouffon à marotte, coussin volant et couronne que personne n'arrive à garder"
+  base:
+    verre: [PURPLE_STAINED_GLASS, RED_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [PURPLE_CONCRETE, RED_CONCRETE, GOLD_BLOCK]
+    lumiere: GLOWSTONE
+    debris: [GOLD_BLOCK, PURPLE_WOOL]
+    objets: [GOLD_NUGGET, PAPER]
+    arme: GOLDEN
+    son: "block.note_block.bell 1.1"
+  modeles:
+    marotte:
+      - "GOLD_BLOCK 0 0.4 0.9 0.16 0.16 1.9"
+      - "PURPLE_CONCRETE 0 0.4 0.1 0.24 0.24 0.3"
+      - "RED_CONCRETE 0 0.4 1.86 0.6 0.24 0.2"
+      - "SMOOTH_SANDSTONE 0 0.4 2.16 0.4 0.4 0.4"
+      - "PURPLE_CONCRETE 0 0.4 2.46 0.46 0.44 0.24"
+      - "PURPLE_CONCRETE 0.34 0.4 2.66 0.4 0.18 0.18"
+      - "RED_CONCRETE -0.34 0.4 2.66 0.4 0.18 0.18"
+      - "GOLD_BLOCK 0.58 0.4 2.5 0.18 0.2 0.18"
+      - "GOLD_BLOCK -0.58 0.4 2.5 0.18 0.2 0.18"
+      - "RED_CONCRETE 0 0.4 2.76 0.18 0.2 0.44"
+      - "GOLD_BLOCK 0 0.4 3 0.2 0.22 0.18"
+    grelot_or:
+      - "GOLD_BLOCK 0 0.35 0 0.6 0.44 0.6"
+      - "GOLD_BLOCK 0 0.35 0 0.46 0.6 0.46"
+      - "RED_CONCRETE 0 0.36 0 0.64 0.08 0.64"
+      - "BLACK_CONCRETE 0 0.2 0.29 0.3 0.08 0.06"
+      - "GOLD_BLOCK 0 0.7 0 0.14 0.14 0.14"
+    coussin:
+      - "PURPLE_CONCRETE 0 0.2 0 1.2 0.3 1.4"
+      - "PURPLE_CONCRETE 0 0.2 0 1 0.4 1.2"
+      - "GOLD_BLOCK 0 0.2 0 1.26 0.07 1.46"
+      - "GOLD_BLOCK 0.66 0.2 0.76 0.18 0.18 0.18"
+      - "GOLD_BLOCK -0.66 0.2 0.76 0.18 0.18 0.18"
+      - "GOLD_BLOCK 0.66 0.2 -0.76 0.18 0.18 0.18"
+      - "GOLD_BLOCK -0.66 0.2 -0.76 0.18 0.18 0.18"
+      - "RED_CONCRETE 0 0.42 0 0.24 0.08 0.24"
+    couronne:
+      - "GOLD_BLOCK 0 0.2 0.44 1 0.3 0.12"
+      - "GOLD_BLOCK 0 0.2 -0.44 1 0.3 0.12"
+      - "GOLD_BLOCK 0.44 0.2 0 0.12 0.29 0.9"
+      - "GOLD_BLOCK -0.44 0.2 0 0.12 0.29 0.9"
+      - "GOLD_BLOCK 0.42 0.5 0.42 0.17 0.4 0.17"
+      - "GOLD_BLOCK -0.42 0.5 0.42 0.17 0.4 0.17"
+      - "GOLD_BLOCK 0.42 0.5 -0.42 0.17 0.4 0.17"
+      - "GOLD_BLOCK -0.42 0.5 -0.42 0.17 0.4 0.17"
+      - "GOLD_BLOCK 0 0.5 0.44 0.17 0.4 0.13"
+      - "RED_CONCRETE 0 0.2 0.51 0.2 0.18 0.06"
+      - "LAPIS_BLOCK 0.3 0.2 0.51 0.14 0.14 0.05"
+      - "LAPIS_BLOCK -0.3 0.2 0.51 0.14 0.14 0.05"
+      - "PURPLE_CONCRETE 0 0.24 0 0.76 0.36 0.76"
+    quilles:
+      - "WHITE_CONCRETE 0 0.3 0 0.26 0.5 0.26"
+      - "RED_CONCRETE 0 0.62 0 0.16 0.18 0.16"
+      - "WHITE_CONCRETE 0 0.82 0 0.14 0.24 0.14"
+      - "GOLD_BLOCK 0 0.98 0 0.18 0.12 0.18"
+      - "PURPLE_CONCRETE 0 0.32 0 0.29 0.14 0.29"
+      - "GOLD_BLOCK 0 0.04 0 0.16 0.08 0.16"
+    boite_surprise:
+      - "PURPLE_CONCRETE 0 0.35 0 0.8 0.7 0.8"
+      - "GOLD_BLOCK 0 0.35 0.02 0.3 0.3 0.8"
+      - "GOLD_BLOCK 0 0.03 0 0.86 0.08 0.86"
+      - "RED_CONCRETE 0 0.95 -0.46 0.8 0.7 0.1 -15"
+      - "LIGHT_GRAY_CONCRETE 0 0.8 0 0.3 0.1 0.3"
+      - "LIGHT_GRAY_CONCRETE 0.04 0.98 0 0.3 0.1 0.3"
+      - "LIGHT_GRAY_CONCRETE 0 1.16 0 0.3 0.1 0.3"
+      - "SMOOTH_SANDSTONE 0 1.42 0 0.44 0.4 0.44"
+      - "RED_CONCRETE 0 1.4 0.26 0.14 0.14 0.14"
+      - "BLACK_CONCRETE 0.12 1.5 0.23 0.08 0.1 0.04"
+      - "BLACK_CONCRETE -0.12 1.5 0.23 0.08 0.1 0.04"
+      - "PURPLE_CONCRETE 0.2 1.75 0 0.3 0.3 0.4"
+      - "RED_CONCRETE -0.2 1.75 0 0.3 0.3 0.4"
+      - "GOLD_BLOCK 0.42 1.72 0 0.16 0.16 0.16"
+      - "GOLD_BLOCK -0.42 1.72 0 0.16 0.16 0.16"
+    sceptre_double:
+      - "PURPLE_CONCRETE 0 1 0 0.2 0.2 3"
+      - "GOLD_BLOCK 0 1 0 0.3 0.3 0.4"
+      - "GOLD_BLOCK 0 1 1.7 0.32 0.32 0.5"
+      - "GOLD_BLOCK 0 1 -1.7 0.32 0.32 0.5"
+      - "GOLD_BLOCK 0 1 2.1 0.5 0.16 0.3"
+      - "GOLD_BLOCK 0 1 -2.1 0.5 0.16 0.3"
+      - "GOLD_BLOCK 0 1 2.08 0.16 0.5 0.3"
+      - "GOLD_BLOCK 0 1 -2.08 0.16 0.5 0.3"
+      - "RED_CONCRETE 0 1 2.45 0.36 0.36 0.4"
+      - "LAPIS_BLOCK 0 1 -2.45 0.36 0.36 0.4"
+      - "GOLD_BLOCK 0 1 2.78 0.16 0.16 0.3"
+      - "GOLD_BLOCK 0 1 -2.78 0.16 0.16 0.3"
+  p:
+    projectile: {modele: grelot_or, taille: 0.7}
+    remplace: {RED_CONCRETEx2-e5e2: marotte}
+  q:
+    remplace: {RED_CONCRETEx2-e5e2: marotte}
+    effets:
+      - {quand: lancer, anim: envole, modele: grelot_or, n: 4, taille: 0.6}
+  w:
+    effets:
+      - {quand: lancer, anim: jaillit, modele: boite_surprise, taille: 1, duree: 30}
+      - {quand: ruee, anim: traine, modele: quilles, n: 5, taille: 0.7}
+  e:
+    remplace: {YELLOW_STAINED_GLASSx4-773c: coussin}
+    effets:
+      - {quand: touche, anim: eclate, modele: grelot_or, taille: 0.8}
+  r:
+    remplace: {RED_CONCRETEx3-b62c: sceptre_double}
+    effets:
+      - {quand: lancer, anim: porte, modele: couronne, taille: 0.9, duree: 40}
+      - {quand: zone, anim: ronde, modele: quilles, n: 8, taille: 0.8, duree: 40}
+      - {quand: touche, anim: tombe, modele: couronne, taille: 1.2}

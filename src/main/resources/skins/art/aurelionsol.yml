@@ -1,0 +1,215 @@
+# Aurelion Sol : un astronaute qui décolle la nuit, un autre qui amerrit dans les coraux
+nuit:
+  idee: "Astronaute de la nuit étoilée : panneaux solaires, lune qui attire comme la marée et fusée qui se pose"
+  base:
+    verre: [BLUE_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [BLUE_CONCRETE, LIGHT_GRAY_CONCRETE, WHITE_CONCRETE]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [WHITE_CONCRETE, YELLOW_CONCRETE]
+    objets: [CLOCK, GLOWSTONE_DUST]
+    arme: IRON
+    son: "block.beacon.ambient 1.6"
+  modeles:
+    satellite:
+      - "GOLD_BLOCK 0 0.6 0 0.4 0.6 0.4"
+      - "LIGHT_GRAY_CONCRETE 0 0.6 0 1 0.08 0.08"
+      - "BLUE_CONCRETE 0.85 0.6 0 0.75 0.5 0.06"
+      - "BLUE_CONCRETE -0.85 0.6 0 0.75 0.5 0.06"
+      - "LIGHT_BLUE_CONCRETE 0.85 0.6 0 0.05 0.54 0.1"
+      - "LIGHT_BLUE_CONCRETE -0.85 0.6 0 0.05 0.54 0.1"
+      - "WHITE_CONCRETE 0 0.62 0.32 0.5 0.5 0.08"
+      - "RED_CONCRETE 0 0.62 0.45 0.08 0.08 0.22"
+    casque:
+      - "WHITE_CONCRETE 0 0.55 0 0.8 0.75 0.8"
+      - "WHITE_CONCRETE 0 0.55 0 0.6 0.92 0.6"
+      - "ORANGE_CONCRETE 0 0.56 0.4 0.62 0.46 0.1"
+      - "YELLOW_CONCRETE -0.14 0.66 0.46 0.2 0.12 0.04"
+      - "LIGHT_GRAY_CONCRETE 0 0.1 0 0.9 0.16 0.9"
+      - "RED_CONCRETE 0.44 0.55 0 0.12 0.3 0.3"
+      - "RED_CONCRETE -0.44 0.55 0 0.12 0.3 0.3"
+      - "LIGHT_GRAY_CONCRETE 0.44 0.95 0 0.05 0.5 0.05"
+      - "YELLOW_CONCRETE 0.44 1.23 0 0.12 0.12 0.12"
+    etoile:
+      - "YELLOW_CONCRETE 0 0.64 0 1.2 0.2 0.14"
+      - "YELLOW_CONCRETE 0 0.56 0 0.76 0.2 0.16"
+      - "YELLOW_CONCRETE 0 0.44 0 0.52 0.24 0.18"
+      - "YELLOW_CONCRETE 0 0.84 0 0.36 0.24 0.16"
+      - "YELLOW_CONCRETE 0 1.05 0 0.16 0.26 0.14"
+      - "YELLOW_CONCRETE 0.32 0.25 0 0.24 0.26 0.15"
+      - "YELLOW_CONCRETE -0.32 0.25 0 0.24 0.26 0.15"
+      - "YELLOW_CONCRETE 0.42 0.07 0 0.14 0.16 0.14"
+      - "YELLOW_CONCRETE -0.42 0.07 0 0.14 0.16 0.14"
+    drapeau:
+      - "LIGHT_GRAY_CONCRETE 0 0.07 0 0.5 0.14 0.5"
+      - "LIGHT_GRAY_CONCRETE 0 0.7 0 0.07 1.3 0.07"
+      - "BLUE_CONCRETE 0.4 1.1 0 0.74 0.5 0.05"
+      - "YELLOW_CONCRETE 0.5 1.1 0 0.12 0.34 0.09"
+      - "YELLOW_CONCRETE 0.4 1.24 0 0.16 0.1 0.09"
+      - "YELLOW_CONCRETE 0.4 0.96 0 0.16 0.1 0.09"
+      - "WHITE_CONCRETE 0.24 1.12 0 0.08 0.08 0.09"
+      - "GOLD_BLOCK 0 1.4 0 0.14 0.14 0.14"
+    ailes_solaires:
+      - "WHITE_CONCRETE 0 1.3 -0.45 0.7 0.95 0.45"
+      - "RED_CONCRETE 0 1.45 -0.7 0.4 0.2 0.08"
+      - "LIGHT_GRAY_CONCRETE 0 1.4 -0.45 1.4 0.1 0.1"
+      - "BLUE_CONCRETE 1.35 1.4 -0.45 1.3 0.85 0.06"
+      - "BLUE_CONCRETE -1.35 1.4 -0.45 1.3 0.85 0.06"
+      - "LIGHT_BLUE_CONCRETE 1.35 1.4 -0.45 0.06 0.88 0.1"
+      - "LIGHT_BLUE_CONCRETE -1.35 1.4 -0.45 0.06 0.88 0.1"
+      - "LIGHT_BLUE_CONCRETE 1.35 1.41 -0.45 1.33 0.06 0.1"
+      - "LIGHT_BLUE_CONCRETE -1.35 1.41 -0.45 1.33 0.06 0.1"
+      - "GRAY_CONCRETE 0.2 0.75 -0.45 0.24 0.25 0.24"
+      - "GRAY_CONCRETE -0.2 0.75 -0.45 0.24 0.25 0.24"
+      - "ORANGE_CONCRETE 0.2 0.52 -0.45 0.16 0.3 0.16"
+      - "ORANGE_CONCRETE -0.2 0.52 -0.45 0.16 0.3 0.16"
+    lune_maree:
+      - "WHITE_CONCRETE 0 0.95 0 1.1 0.8 0.8"
+      - "WHITE_CONCRETE 0 0.95 0 0.8 1.1 0.79"
+      - "WHITE_CONCRETE 0 0.95 0 0.78 0.78 1.1"
+      - "LIGHT_GRAY_CONCRETE 0.18 1.12 0.54 0.24 0.24 0.06"
+      - "LIGHT_GRAY_CONCRETE -0.2 0.8 0.54 0.16 0.16 0.06"
+      - "LIGHT_GRAY_CONCRETE 0.2 1.49 0.1 0.26 0.06 0.26"
+      - "BLUE_STAINED_GLASS 0 0.1 0 3 0.08 3"
+      - "YELLOW_CONCRETE 2.1 0.2 0 0.3 0.12 0.3"
+      - "YELLOW_CONCRETE -2.1 0.2 0 0.3 0.12 0.3"
+      - "YELLOW_CONCRETE 0 0.2 2.1 0.3 0.12 0.3"
+      - "YELLOW_CONCRETE 0 0.2 -2.1 0.3 0.12 0.3"
+      - "WHITE_CONCRETE 1.5 0.2 1.5 0.2 0.12 0.2"
+      - "WHITE_CONCRETE -1.5 0.2 1.5 0.2 0.12 0.2"
+      - "WHITE_CONCRETE 1.5 0.2 -1.5 0.2 0.12 0.2"
+      - "WHITE_CONCRETE -1.5 0.2 -1.5 0.2 0.12 0.2"
+    fusee:
+      - "YELLOW_CONCRETE 0 0.14 0 0.24 0.28 0.24"
+      - "ORANGE_CONCRETE 0 0.38 0 0.46 0.34 0.46"
+      - "GRAY_CONCRETE 0 0.62 0 0.6 0.2 0.6"
+      - "WHITE_CONCRETE 0 1.4 0 0.84 1.4 0.84"
+      - "BLUE_CONCRETE 0 1.05 0 0.88 0.16 0.88"
+      - "RED_CONCRETE 0.58 0.75 0 0.36 0.65 0.12"
+      - "RED_CONCRETE -0.58 0.75 0 0.36 0.65 0.12"
+      - "RED_CONCRETE 0 0.75 0.58 0.12 0.65 0.36"
+      - "RED_CONCRETE 0 0.75 -0.58 0.12 0.65 0.36"
+      - "YELLOW_CONCRETE 0 1.62 0.42 0.44 0.44 0.06"
+      - "LIGHT_BLUE_CONCRETE 0 1.62 0.45 0.3 0.3 0.06"
+      - "RED_CONCRETE 0 2.25 0 0.66 0.32 0.66"
+      - "RED_CONCRETE 0 2.52 0 0.4 0.26 0.4"
+      - "RED_CONCRETE 0 2.75 0 0.16 0.26 0.16"
+  q:
+    effets:
+      - {quand: lancer, anim: ronde, modele: satellite, n: 3, taille: 0.55}
+      - {quand: touche, anim: eclate, modele: etoile, taille: 0.7}
+  w:
+    remplace: {BLUE_CONCRETEx10-63bf: ailes_solaires}
+    effets:
+      - {quand: lancer, anim: porte, modele: casque, taille: 0.7, duree: 24}
+      - {quand: impact, anim: jaillit, modele: drapeau, taille: 1, duree: 30}
+  e:
+    verre: [BLACK_STAINED_GLASS, BLUE_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS]
+    remplace: {BLACK_CONCRETEx15-1697: lune_maree}
+    effets:
+      - {quand: zone, anim: couronne, modele: satellite, n: 5, taille: 0.5, duree: 40}
+  r:
+    verre: [ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS, WHITE_STAINED_GLASS]
+    remplace: {SHROOMLIGHTx10-2927: fusee}
+    effets:
+      - {quand: impact, anim: fonce, modele: etoile, n: 8, taille: 0.9}
+      - {quand: lancer, anim: porte, modele: casque, taille: 0.8, duree: 30}
+
+corail:
+  idee: "Astronaute des coraux : capsule en parachute, poisson en scaphandre et palourde géante"
+  base:
+    verre: [CYAN_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS, PINK_STAINED_GLASS]
+    blocs: [CYAN_CONCRETE, TUBE_CORAL_BLOCK, BRAIN_CORAL_BLOCK]
+    lumiere: SEA_LANTERN
+    debris: [BRAIN_CORAL_BLOCK, FIRE_CORAL_BLOCK]
+    objets: [NAUTILUS_SHELL, TROPICAL_FISH]
+    arme: DIAMOND
+    son: "block.conduit.ambient 1.4"
+  modeles:
+    poisson_bocal:
+      - "LIGHT_BLUE_STAINED_GLASS 0 0.6 0 0.95 0.95 0.95"
+      - "LIGHT_GRAY_CONCRETE 0 0.08 0 0.8 0.16 0.8"
+      - "ORANGE_CONCRETE 0 0.6 0 0.3 0.4 0.55"
+      - "WHITE_CONCRETE 0 0.6 0.06 0.32 0.42 0.1"
+      - "ORANGE_CONCRETE 0 0.6 -0.36 0.08 0.5 0.18"
+      - "BLACK_CONCRETE 0.15 0.68 0.2 0.05 0.1 0.1"
+      - "BLACK_CONCRETE -0.15 0.68 0.2 0.05 0.1 0.1"
+      - "ORANGE_CONCRETE 0 0.86 -0.05 0.08 0.16 0.3"
+    etoile_de_mer:
+      - "ORANGE_CONCRETE 0 0.12 0 0.45 0.22 0.45"
+      - "ORANGE_CONCRETE 0 0.1 0.45 0.22 0.16 0.6"
+      - "ORANGE_CONCRETE 0.45 0.1 0.05 0.6 0.16 0.22"
+      - "ORANGE_CONCRETE -0.45 0.1 0.05 0.6 0.16 0.22"
+      - "ORANGE_CONCRETE 0.24 0.1 -0.42 0.22 0.16 0.55"
+      - "ORANGE_CONCRETE -0.24 0.1 -0.42 0.22 0.16 0.55"
+      - "WHITE_CONCRETE 0 0.2 0.4 0.1 0.08 0.1"
+      - "WHITE_CONCRETE 0.4 0.2 0.05 0.1 0.08 0.1"
+      - "WHITE_CONCRETE -0.4 0.2 0.05 0.1 0.08 0.1"
+      - "WHITE_CONCRETE 0 0.25 0 0.12 0.08 0.12"
+    ailes_raie:
+      - "BLUE_CONCRETE 0 1.3 -0.9 0.9 0.28 1.3"
+      - "BLUE_CONCRETE 0.8 1.4 -0.85 0.8 0.18 1"
+      - "BLUE_CONCRETE -0.8 1.4 -0.85 0.8 0.18 1"
+      - "LIGHT_BLUE_CONCRETE 1.45 1.55 -0.95 0.6 0.12 0.6"
+      - "LIGHT_BLUE_CONCRETE -1.45 1.55 -0.95 0.6 0.12 0.6"
+      - "BLUE_CONCRETE 0.3 1.3 -0.12 0.14 0.16 0.35"
+      - "BLUE_CONCRETE -0.3 1.3 -0.12 0.14 0.16 0.35"
+      - "WHITE_CONCRETE 0 1.47 -0.9 0.3 0.08 0.7"
+      - "YELLOW_CONCRETE 0.35 1.46 -0.4 0.12 0.1 0.12"
+      - "YELLOW_CONCRETE -0.35 1.46 -0.4 0.12 0.1 0.12"
+      - "LIGHT_BLUE_CONCRETE 0 1.25 -1.95 0.1 0.1 0.9"
+    palourde:
+      - "PINK_CONCRETE 0 0.3 0 1.5 0.3 1.1"
+      - "MAGENTA_CONCRETE 0.5 0.42 0.5 0.3 0.26 0.24"
+      - "MAGENTA_CONCRETE 0 0.42 0.5 0.3 0.26 0.24"
+      - "MAGENTA_CONCRETE -0.5 0.42 0.5 0.3 0.26 0.24"
+      - "PINK_CONCRETE 0 0.95 -0.4 1.5 0.22 1.05 -55"
+      - "MAGENTA_CONCRETE 0 1.02 -0.28 1.1 0.12 0.8 -55"
+      - "WHITE_CONCRETE 0 0.65 0.05 0.42 0.42 0.42"
+      - "CYAN_STAINED_GLASS 0 0.08 0 3 0.08 3"
+      - "LIGHT_BLUE_CONCRETE 2.1 0.16 0.6 0.3 0.1 0.7"
+      - "LIGHT_BLUE_CONCRETE -2.1 0.16 -0.6 0.3 0.1 0.7"
+      - "LIGHT_BLUE_CONCRETE 0.6 0.16 -2.1 0.7 0.1 0.3"
+      - "LIGHT_BLUE_CONCRETE -0.6 0.16 2.1 0.7 0.1 0.3"
+      - "ORANGE_CONCRETE 1.55 0.3 -1.5 0.2 0.45 0.2"
+      - "ORANGE_CONCRETE -1.55 0.3 1.5 0.2 0.45 0.2"
+    capsule_parachute:
+      - "GRAY_CONCRETE 0 0.1 0 0.95 0.18 0.95"
+      - "WHITE_CONCRETE 0 0.38 0 0.8 0.4 0.8"
+      - "WHITE_CONCRETE 0 0.7 0 0.5 0.28 0.5"
+      - "LIGHT_BLUE_CONCRETE 0 0.4 0.4 0.28 0.24 0.06"
+      - "LIGHT_GRAY_CONCRETE 0.45 1.4 0 0.04 1.2 0.04"
+      - "LIGHT_GRAY_CONCRETE -0.45 1.4 0 0.04 1.2 0.04"
+      - "RED_CONCRETE 0 2.2 0 0.46 0.5 1.5"
+      - "WHITE_CONCRETE 0.42 2.16 0 0.4 0.42 1.4"
+      - "WHITE_CONCRETE -0.42 2.16 0 0.4 0.42 1.4"
+      - "RED_CONCRETE 0.8 2.04 0 0.36 0.32 1.1"
+      - "RED_CONCRETE -0.8 2.04 0 0.36 0.32 1.1"
+      - "RED_CONCRETE 0 2.52 0 0.6 0.18 0.6"
+    corail_plante:
+      - "SMOOTH_SANDSTONE 0 0.08 0 0.7 0.16 0.6"
+      - "MAGENTA_CONCRETE 0 0.55 0 0.18 0.85 0.18"
+      - "MAGENTA_CONCRETE 0.24 0.55 0 0.36 0.14 0.14"
+      - "MAGENTA_CONCRETE 0.4 0.78 0 0.15 0.5 0.15"
+      - "MAGENTA_CONCRETE -0.22 0.72 0 0.34 0.14 0.14"
+      - "MAGENTA_CONCRETE -0.36 0.95 0 0.15 0.46 0.15"
+      - "PINK_CONCRETE 0 1.03 0 0.22 0.16 0.22"
+      - "PINK_CONCRETE 0.4 1.07 0 0.19 0.14 0.19"
+      - "PINK_CONCRETE -0.36 1.22 0 0.19 0.14 0.19"
+  q:
+    effets:
+      - {quand: lancer, anim: porte, modele: poisson_bocal, taille: 0.75}
+      - {quand: touche, anim: envole, modele: etoile_de_mer, taille: 0.6}
+  w:
+    remplace: {BLUE_CONCRETEx10-63bf: ailes_raie}
+    effets:
+      - {quand: impact, anim: jaillit, modele: corail_plante, n: 4, taille: 0.8}
+  e:
+    remplace: {BLACK_CONCRETEx15-1697: palourde}
+    effets:
+      - {quand: zone, anim: couronne, modele: corail_plante, n: 7, taille: 0.6, duree: 50}
+  r:
+    verre: [BLUE_STAINED_GLASS, CYAN_STAINED_GLASS, WHITE_STAINED_GLASS]
+    remplace: {SHROOMLIGHTx10-2927: capsule_parachute}
+    effets:
+      - {quand: impact, anim: fonce, modele: etoile_de_mer, n: 7, taille: 0.9}
+      - {quand: impact, anim: envole, modele: poisson_bocal, n: 4, taille: 0.7}

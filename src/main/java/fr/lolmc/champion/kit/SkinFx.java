@@ -7,7 +7,11 @@ import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 
+import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -17,7 +21,8 @@ import java.util.function.Supplier;
  * Apparence des sorts selon le skin porté. Purement esthétique : seuls les blocs, les objets
  * affichés et quelques sons changent ; dégâts, portées, tailles et délais sont ceux du sort.
  * Chaque skin a un thème ; les effets créés pendant un sort (et par ses {@link EffectTask})
- * passent par {@link #block} et {@link #item}, qui remplacent la matière d'origine.
+ * passent par {@link #block} et {@link #item}, qui remplacent la matière d'origine. Les skins
+ * dessinés sur mesure ({@link SkinArt}) ajoutent leurs modèles et leurs animations à chaque sort.
  */
 public final class SkinFx {
 
@@ -76,7 +81,8 @@ public final class SkinFx {
 
     // ══ Skin porté ════════════════════════════════════════════════
 
-    private record Worn(String champion, Theme theme) {}
+    /** @param art sorts sur mesure, ou null : le skin garde seulement les matières de sa saison */
+    private record Worn(String champion, Theme theme, SkinArt art) {}
     private static final Map<UUID, Worn> WORN = new HashMap<>();
 
     /** Thème d'un skin (null : apparence d'origine). Les 20 premiers champions se lisent sur le nom du skin. */
@@ -89,41 +95,113 @@ public final class SkinFx {
                 : n.endsWith("d'automne") ? "automne" : n.endsWith("de la tempête") ? "tempete" : n.endsWith("de cristal") ? "cristal" : skin.id();
         return THEMES.get(id);
     }
-    /** Le joueur porte ce skin : ses sorts prennent son thème. */
+    /** Le joueur porte ce skin : ses sorts prennent son apparence. */
     public static void wear(UUID player, String championId, String skinId) {
         Theme t = skinId == null ? null : fr.lolmc.champion.skin.SkinRegistry.getAll(championId).stream()
                 .filter(s -> s.id().equals(skinId)).findFirst().map(SkinFx::themeOf).orElse(null);
         if (t == null) { WORN.remove(player); return; }
-        if (COLOR_MATTERS.contains(championId)) // même thème, matières d'origine
-            t = new Theme(t.id(), null, null, null, t.decor(), t.items(), t.tier(), t.cast(), t.pitch(), new HashMap<>());
-        WORN.put(player, new Worn(championId, t));
+        WORN.put(player, new Worn(championId, keepColors(championId, t), SkinArt.of(championId, skinId, t)));
+    }
+    /** Même thème, mais matières d'origine, pour les champions dont les couleurs informent. */
+    private static Theme keepColors(String championId, Theme t) {
+        return COLOR_MATTERS.contains(championId)
+                ? new Theme(t.id(), null, null, null, t.decor(), t.items(), t.tier(), t.cast(), t.pitch(), new HashMap<>()) : t;
     }
     public static void remove(UUID player) { WORN.remove(player); }
-    private static Theme worn(Player p) {
+    private static Worn worn(Player p) {
         Worn w = WORN.get(p.getUniqueId());
         if (w == null) return null;
         var cm = LolPlugin.getInstance().getChampionManager();
-        return cm.hasChampion(p) && cm.getChampion(p).getId().equals(w.champion()) ? w.theme() : null;
+        return cm.hasChampion(p) && cm.getChampion(p).getId().equals(w.champion()) ? w : null;
     }
 
     // ══ Contexte ══════════════════════════════════════════════════
 
-    private static Theme current;
-    static Theme current() { return current; }
-    static void in(Theme theme, Runnable r) {
-        Theme before = current; current = theme;
+    /** Outil de test : reçoit « champion emplacement détail » pour chaque effet affiché. */
+    public static java.util.function.Consumer<String> trace;
+
+    /** Apparence d'un sort en cours. Une seule par lancer, partagée avec ses effets différés. */
+    static final class Look {
+        final Player caster; final int slot; final Theme theme; final SkinArt.Slot art;
+        private final Map<SkinArt.When, List<Played>> played = new EnumMap<>(SkinArt.When.class);
+        private Look(Player caster, int slot, Theme theme, SkinArt.Slot art) { this.caster = caster; this.slot = slot; this.theme = theme; this.art = art; }
+    }
+    private record Played(Location at, int tick, UUID on) {}
+
+    private static Look current;
+    static Look current() { return current; }
+    private static Theme theme() { return current == null ? null : current.theme; }
+    static void in(Look look, Runnable r) {
+        Look before = current; current = look;
         try { r.run(); } finally { current = before; }
     }
-    /** Exécute {@code r} avec l'apparence du skin porté par {@code p}. */
-    public static void as(Player p, Runnable r) { in(worn(p), r); }
-    /** Exécute {@code s} sans changer les matières (modèle dessiné exprès pour un thème). */
+    /** Exécute {@code r} avec l'apparence du skin porté par {@code p} (passif, attaque, réaction). */
+    public static void as(Player p, Runnable r) {
+        if (current != null && p.equals(current.caster)) r.run(); // conséquence d'un sort : elle garde son apparence
+        else as(p, 0, r);
+    }
+    /** Exécute {@code r}, le sort {@code slot} de {@code p}, avec l'apparence de son skin. */
+    public static void as(Player p, int slot, Runnable r) { in(look(p, slot), r); }
+    private static Look look(Player p, int slot) {
+        Worn w = worn(p);
+        if (w == null) return trace == null ? null : new Look(p, slot, null, null);
+        var art = w.art() == null ? null : w.art().slot(slot);
+        return new Look(p, slot, art == null ? w.theme() : keepColors(w.champion(), art.theme()), art);
+    }
+    /** Exécute {@code s} sans changer les matières (modèle dessiné exprès pour un skin). */
     static <T> T raw(Supplier<T> s) {
-        Theme before = current; current = null;
+        Look before = current; current = null;
         try { return s.get(); } finally { current = before; }
     }
     /** Le sort en cours est-il lancé avec ce thème ? */
-    public static boolean is(String id) { return current != null && current.id().equals(id); }
-    public static boolean themed() { return current != null; }
+    public static boolean is(String id) { return theme() != null && theme().id().equals(id); }
+    public static boolean themed() { return theme() != null; }
+
+    // ══ Sorts sur mesure ══════════════════════════════════════════
+
+    private static void note(String what) {
+        if (trace == null || current == null) return;
+        var cm = LolPlugin.getInstance().getChampionManager();
+        if (cm.hasChampion(current.caster)) trace.accept(cm.getChampion(current.caster).getId() + " " + current.slot + " " + what);
+    }
+    private static String num(double v) { return String.format(Locale.ROOT, "%.1f", v); }
+
+    /** Modèle à afficher à la place de {@code parts}, ou null pour garder l'original. */
+    static List<Fx.Part> swap(List<Fx.Part> parts) {
+        if (current == null || parts.isEmpty()) return null;
+        if (trace != null) {
+            double[] b = SkinArt.bounds(parts);
+            note("modele " + SkinArt.key(parts) + " taille=" + num(b[3]) + "x" + num(b[4]) + "x" + num(b[5]) + " centre=" + num(b[0]) + "," + num(b[1]) + "," + num(b[2]));
+        }
+        if (current.art == null) return null;
+        var m = current.art.swaps().get(SkinArt.key(parts));
+        return m == null ? null : SkinArt.fit(m, parts);
+    }
+    /** Donne au projectile le modèle prévu pour ce sort. */
+    public static void dress(org.bukkit.entity.ItemDisplay d, double size) {
+        note("projectile taille=" + num(size));
+        if (current == null || current.art == null || current.art.shot() == null) return;
+        d.setItemStack(null);
+        SkinAnim.ride(d, current.art.shot(), Math.max(0.45, size));
+    }
+    /** Joue les animations prévues pour ce moment du sort, sans en empiler deux au même endroit. */
+    static void moment(SkinArt.When when, Location at, double radius, int ticks, org.bukkit.entity.Entity on) {
+        Look l = current;
+        if (l == null) return;
+        note("moment " + when + " rayon=" + num(radius) + " ticks=" + ticks + (on == null ? "" : " suivi"));
+        if (l.art == null || l.art.effects().stream().noneMatch(e -> e.when() == when)) return;
+        var seen = l.played.computeIfAbsent(when, _ -> new ArrayList<>());
+        int now = org.bukkit.Bukkit.getCurrentTick();
+        UUID id = on == null ? null : on.getUniqueId();
+        if (seen.size() >= 6) return;
+        for (Played p : seen) if (now - p.tick() < 16 && (id != null ? id.equals(p.on()) : p.at().getWorld() == at.getWorld() && p.at().distanceSquared(at) < 6.25)) return;
+        seen.add(new Played(at.clone(), now, id));
+        for (var e : l.art.effects()) if (e.when() == when) SkinAnim.run(e, at, radius, ticks, on);
+    }
+    /** Un sort de ce skin vient de blesser {@code target}. */
+    public static void hit(org.bukkit.entity.LivingEntity target) {
+        moment(SkinArt.When.TOUCHE, target.getLocation(), 1, 16, null);
+    }
 
     // ══ Matières ══════════════════════════════════════════════════
 
@@ -154,19 +232,24 @@ public final class SkinFx {
     }
     /** Bloc à afficher à la place de {@code m} avec le skin du lanceur. */
     public static Material block(Material m) {
-        Theme t = current;
-        if (t == null || t.glass() == null || !m.isBlock()) return m;
-        return t.cache().computeIfAbsent(m, x -> {
+        Theme t = theme();
+        if (trace != null) note("bloc " + m);
+        if (t == null || !m.isBlock()) return m;
+        if (t.glass() == null) return m;
+        Material r = t.cache().computeIfAbsent(m, x -> {
             if (KEEP.contains(x) || x.isAir()) return x;
             if (GLOW.contains(x)) return t.glow();
             if (x.name().endsWith("STAINED_GLASS") || CLEAR.contains(x)) return t.glass()[shade(x)];
             return x.isOccluding() || x.name().endsWith("LEAVES") ? t.solid()[shade(x)] : x; // chaînes, lanternes, fleurs : forme gardée
         });
+        return r.isBlock() ? r : m; // un skin peut changer un bloc en objet : il ne vaut alors que pour les objets affichés
     }
     /** Objet à afficher à la place de {@code m} avec le skin du lanceur. */
     public static Material item(Material m) {
-        Theme t = current;
+        Theme t = theme();
+        if (trace != null) note("objet " + m);
         if (t == null) return m;
+        if (t.cache().get(m) instanceof Material exact && !m.isBlock()) return exact;
         if (t.glass() != null && MAGIC.contains(m)) return t.items()[Math.floorMod(m.name().hashCode(), t.items().length)];
         if (t.tier() != null) for (String tool : new String[]{"_SWORD", "_AXE", "_HOE", "_SPEAR", "_SHOVEL", "_PICKAXE"})
             if (m.name().endsWith(tool)) {
@@ -174,32 +257,38 @@ public final class SkinFx {
                 return r != null ? r : m;
             }
         if (!m.isBlock()) return m;
+        if (t.cache().get(m) instanceof Material exact && exact.isItem()) return exact;
         Material b = block(m);
         return b.isItem() ? b : m;
     }
     /** Un débris sur deux prend un bloc propre au thème. */
     static Material debris(Material m, int i) {
-        Theme t = current;
-        return t == null || i % 2 == 1 ? m : t.decor()[(i / 2) % t.decor().length];
+        Theme t = theme();
+        if (t == null || i % 2 == 1) return m;
+        Material d = t.decor()[(i / 2) % t.decor().length];
+        return d.isBlock() ? d : m;
     }
     /** Vrai bloc d'un mur de sort : remplacé seulement si la vue et le sol restent identiques. */
     static Material wall(Material m) {
-        Theme t = current;
+        Theme t = theme();
         if (t == null) return m;
-        Material b = t.glass() != null && t.id().equals("corail") && m.isOccluding() ? Material.PRISMARINE : block(m); // le corail meurt hors de l'eau
+        Material b = block(m);
+        if (b.name().contains("CORAL")) b = Material.PRISMARINE; // le corail meurt hors de l'eau
         boolean same = b.isSolid() == m.isSolid() && b.isOccluding() == m.isOccluding() && b.getSlipperiness() == m.getSlipperiness();
         return same && !b.hasGravity() && b != Material.MAGMA_BLOCK ? b : m;
     }
 
     // ══ Touche finale ═════════════════════════════════════════════
 
-    /** Son du thème, joué doucement avec chaque sort ; petit bouquet autour du lanceur pour l'ultime. */
+    /** Son du skin, joué doucement avec chaque sort, puis sa touche finale autour du lanceur. */
     public static void flourish(Player c, int slot) {
-        Theme t = worn(c);
-        if (t == null || slot < 1 || Stealth.is(c)) return;
-        fr.lolmc.util.VisualEffectUtil.soundOf(c, c.getLocation(), t.cast(), 0.6f, t.pitch());
+        Look l = look(c, slot);
+        if (l == null || slot < 1 || Stealth.is(c)) return;
+        Theme t = l.theme;
+        if (t != null) fr.lolmc.util.VisualEffectUtil.soundOf(c, c.getLocation(), t.cast(), 0.6f, t.pitch());
+        if (l.art != null || t == null) { in(l, () -> moment(SkinArt.When.LANCER, c.getLocation(), 1.4, 24, c)); return; }
         if (slot != 4) return;
-        in(t, () -> {
+        in(l, () -> {
             Location at = c.getLocation();
             switch (t.id()) {
                 case "hiver" -> { Fx.orbit(c, Material.SNOWBALL, 5, 1.1, 24); Fx.rise(c, Material.WHITE_STAINED_GLASS, 8); }
@@ -216,5 +305,5 @@ public final class SkinFx {
         });
     }
     /** Remplace un son de feu par celui du thème (Annie). */
-    public static Sound fire(Sound s) { return current == null || current.id().equals("braise") ? s : current.cast(); }
+    public static Sound fire(Sound s) { return theme() == null || theme().id().equals("braise") ? s : theme().cast(); }
 }

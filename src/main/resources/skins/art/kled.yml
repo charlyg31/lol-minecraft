@@ -1,0 +1,188 @@
+# Kled : une ronde de nuit à dos de blaireau, et une forêt inondée à dos de canard
+nuit:
+  idee: "Garde-chasse de la nuit étoilée : épuisette à lucioles, longue-vue et grand blaireau de monte"
+  base:
+    verre: [BLUE_STAINED_GLASS, PURPLE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [GRAY_CONCRETE, BLUE_CONCRETE, WHITE_CONCRETE]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [DARK_OAK_LEAVES, YELLOW_CONCRETE]
+    objets: [SPYGLASS, LANTERN]
+    arme: WOODEN
+    son: "entity.fox.screech 1.3"
+  modeles:
+    epuisette:
+      - "SPRUCE_PLANKS 0 0 -0.9 0.1 0.1 1.5"
+      - "GOLD_BLOCK 0 0.4 0.1 0.8 0.08 0.1"
+      - "GOLD_BLOCK 0 -0.4 0.1 0.8 0.08 0.1"
+      - "GOLD_BLOCK 0.4 0 0.1 0.08 0.72 0.1"
+      - "GOLD_BLOCK -0.4 0 0.1 0.08 0.72 0.1"
+      - "WHITE_STAINED_GLASS 0 0 -0.12 0.72 0.72 0.36"
+      - "WHITE_STAINED_GLASS 0 0 -0.45 0.46 0.46 0.34"
+      - "YELLOW_CONCRETE 0.1 0.08 0.12 0.18 0.18 0.18"
+    longue_vue:
+      - "GOLD_BLOCK 0 0 -1.25 0.2 0.2 0.12"
+      - "BROWN_TERRACOTTA 0 0 -0.8 0.15 0.15 0.8"
+      - "GOLD_BLOCK 0 0 -0.35 0.21 0.21 0.12"
+      - "BROWN_TERRACOTTA 0 0 0.1 0.2 0.2 0.8"
+      - "GOLD_BLOCK 0 0 0.55 0.26 0.26 0.12"
+      - "BLUE_CONCRETE 0 0 1 0.25 0.25 0.8"
+      - "GOLD_BLOCK 0 0 1.42 0.31 0.31 0.12"
+      - "LIGHT_BLUE_CONCRETE 0 0 1.49 0.22 0.22 0.06"
+    blaireau:
+      - "GRAY_CONCRETE 0 0.62 -0.2 0.95 0.62 1.7"
+      - "LIGHT_GRAY_CONCRETE 0 0.9 -0.25 0.7 0.14 1.5"
+      - "WHITE_CONCRETE 0 0.72 0.95 0.72 0.55 0.75"
+      - "WHITE_CONCRETE 0 0.6 1.42 0.4 0.3 0.4"
+      - "BLACK_CONCRETE 0.22 0.78 1 0.17 0.5 0.78"
+      - "BLACK_CONCRETE -0.22 0.78 1 0.17 0.5 0.78"
+      - "BLACK_CONCRETE 0 0.68 1.64 0.18 0.14 0.1"
+      - "WHITE_CONCRETE 0.3 1.08 0.75 0.18 0.16 0.12"
+      - "WHITE_CONCRETE -0.3 1.08 0.75 0.18 0.16 0.12"
+      - "BLACK_CONCRETE 0.32 0.17 0.5 0.26 0.34 0.32"
+      - "BLACK_CONCRETE -0.32 0.17 0.5 0.26 0.34 0.32"
+      - "BLACK_CONCRETE 0.32 0.17 -0.8 0.26 0.34 0.32"
+      - "BLACK_CONCRETE -0.32 0.17 -0.8 0.26 0.34 0.32"
+      - "WHITE_CONCRETE 0 0.75 -1.25 0.24 0.22 0.5 -15"
+      - "RED_CONCRETE 0 1 -0.15 0.75 0.12 0.6"
+    hibou:
+      - "BROWN_TERRACOTTA 0 0.45 0 0.62 0.8 0.5"
+      - "WHITE_TERRACOTTA 0 0.38 0.24 0.4 0.5 0.08"
+      - "BROWN_TERRACOTTA 0 1.02 0 0.7 0.44 0.54"
+      - "YELLOW_CONCRETE 0.17 1.06 0.27 0.26 0.26 0.08"
+      - "YELLOW_CONCRETE -0.17 1.06 0.27 0.26 0.26 0.08"
+      - "BLACK_CONCRETE 0.15 1.06 0.32 0.12 0.12 0.05"
+      - "BLACK_CONCRETE -0.15 1.06 0.32 0.12 0.12 0.05"
+      - "ORANGE_CONCRETE 0 0.92 0.32 0.1 0.16 0.12"
+      - "BROWN_TERRACOTTA 0.27 1.32 0 0.14 0.22 0.14"
+      - "BROWN_TERRACOTTA -0.27 1.32 0 0.14 0.22 0.14"
+      - "BLACK_TERRACOTTA 0.36 0.5 -0.02 0.12 0.66 0.4"
+      - "BLACK_TERRACOTTA -0.36 0.5 -0.02 0.12 0.66 0.4"
+    luciole:
+      - "BLACK_CONCRETE 0 0.4 0.16 0.24 0.22 0.3"
+      - "YELLOW_CONCRETE 0 0.38 -0.16 0.28 0.28 0.38"
+      - "WHITE_STAINED_GLASS 0.28 0.55 -0.04 0.36 0.04 0.26"
+      - "WHITE_STAINED_GLASS -0.28 0.55 -0.04 0.36 0.04 0.26"
+      - "RED_CONCRETE 0 0.42 0.33 0.2 0.14 0.06"
+    lanterne_ronde:
+      - "GRAY_CONCRETE 0 0.06 0 0.6 0.12 0.6"
+      - "YELLOW_CONCRETE 0 0.4 0 0.36 0.5 0.36"
+      - "GRAY_CONCRETE 0.24 0.4 0.24 0.07 0.6 0.07"
+      - "GRAY_CONCRETE -0.24 0.4 0.24 0.07 0.6 0.07"
+      - "GRAY_CONCRETE 0.24 0.4 -0.24 0.07 0.6 0.07"
+      - "GRAY_CONCRETE -0.24 0.4 -0.24 0.07 0.6 0.07"
+      - "GRAY_CONCRETE 0 0.74 0 0.64 0.12 0.64"
+      - "GRAY_CONCRETE 0 0.85 0 0.36 0.12 0.36"
+      - "GOLD_BLOCK 0.14 1.02 0 0.05 0.24 0.05"
+      - "GOLD_BLOCK -0.14 1.02 0 0.05 0.24 0.05"
+      - "GOLD_BLOCK 0 1.14 0 0.33 0.05 0.05"
+  p:
+    effets:
+      - {quand: touche, anim: envole, modele: luciole, taille: 0.4}
+  q:
+    remplace: {IRON_BLOCKx7-ba41: epuisette}
+    effets:
+      - {quand: touche, anim: envole, modele: luciole, n: 4, taille: 0.5}
+  w:
+    effets:
+      - {quand: lancer, anim: porte, modele: hibou, taille: 0.7}
+      - {quand: coup, anim: eclate, modele: hibou, taille: 0.7}
+  e:
+    remplace: {STRIPPED_DARK_OAK_LOGx3-962b: longue_vue}
+    effets:
+      - {quand: ruee, anim: traine, modele: lanterne_ronde, n: 5, taille: 0.6}
+  r:
+    remplace: {ORANGE_TERRACOTTAx9-b478: blaireau}
+    effets:
+      - {quand: lancer, anim: ronde, modele: lanterne_ronde, n: 4, taille: 0.6, duree: 60}
+      - {quand: impact, anim: fonce, modele: luciole, n: 10, taille: 0.7}
+
+tempete:
+  idee: "Garde-chasse de la tempête : la forêt est inondée, il patrouille sur un canard géant avec bouée et pagaie"
+  base:
+    verre: [BLUE_STAINED_GLASS, CYAN_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [GREEN_CONCRETE, CYAN_CONCRETE, YELLOW_CONCRETE]
+    lumiere: SEA_LANTERN
+    debris: [MOSS_BLOCK, OAK_LEAVES]
+    objets: [OAK_BOAT, WATER_BUCKET]
+    arme: STONE
+    son: "entity.generic.splash 1.3"
+  modeles:
+    bouee_laisse:
+      - "RED_CONCRETE 0 0.32 0.1 0.44 0.24 0.24"
+      - "RED_CONCRETE 0 -0.32 0.1 0.44 0.24 0.24"
+      - "RED_CONCRETE 0.32 0 0.1 0.24 0.44 0.24"
+      - "RED_CONCRETE -0.32 0 0.1 0.24 0.44 0.24"
+      - "WHITE_CONCRETE 0.3 0.3 0.1 0.24 0.24 0.26"
+      - "WHITE_CONCRETE -0.3 0.3 0.1 0.24 0.24 0.26"
+      - "WHITE_CONCRETE 0.3 -0.3 0.1 0.24 0.24 0.26"
+      - "WHITE_CONCRETE -0.3 -0.3 0.1 0.24 0.24 0.26"
+      - "YELLOW_TERRACOTTA 0 -0.32 -0.75 0.08 0.08 1.4"
+      - "YELLOW_TERRACOTTA 0 -0.32 -1.4 0.16 0.16 0.14"
+    pagaie:
+      - "SPRUCE_PLANKS 0 0 -0.4 0.1 0.1 1.9"
+      - "RED_CONCRETE 0 0 -1.38 0.3 0.1 0.12"
+      - "YELLOW_CONCRETE 0 0 0.72 0.24 0.09 0.4"
+      - "YELLOW_CONCRETE 0 0 1.12 0.36 0.08 0.5"
+      - "RED_CONCRETE 0 0 1.42 0.32 0.085 0.14"
+    canard_geant:
+      - "LIGHT_GRAY_CONCRETE 0 0.62 -0.2 0.95 0.55 1.8"
+      - "BROWN_CONCRETE 0 0.66 0.62 0.85 0.55 0.5"
+      - "BROWN_TERRACOTTA 0.5 0.72 -0.3 0.14 0.4 1.3"
+      - "BROWN_TERRACOTTA -0.5 0.72 -0.3 0.14 0.4 1.3"
+      - "LIGHT_BLUE_CONCRETE 0.52 0.66 -0.55 0.14 0.14 0.4"
+      - "LIGHT_BLUE_CONCRETE -0.52 0.66 -0.55 0.14 0.14 0.4"
+      - "WHITE_CONCRETE 0 1.02 0.8 0.44 0.16 0.44"
+      - "GREEN_CONCRETE 0 1.4 0.88 0.54 0.62 0.6"
+      - "YELLOW_CONCRETE 0 1.3 1.38 0.4 0.12 0.5"
+      - "ORANGE_CONCRETE 0 1.2 1.33 0.34 0.08 0.4"
+      - "BLACK_CONCRETE 0.27 1.5 1.02 0.05 0.12 0.12"
+      - "BLACK_CONCRETE -0.27 1.5 1.02 0.05 0.12 0.12"
+      - "BLACK_CONCRETE 0 0.95 -1.2 0.4 0.2 0.5 -30"
+      - "ORANGE_CONCRETE 0.25 0.16 -0.1 0.28 0.34 0.5"
+      - "ORANGE_CONCRETE -0.25 0.16 -0.1 0.28 0.34 0.5"
+    corne_brume:
+      - "RED_CONCRETE 0 0.35 -0.25 0.4 0.7 0.4"
+      - "WHITE_CONCRETE 0 0.4 -0.25 0.42 0.2 0.42"
+      - "GRAY_CONCRETE 0 0.76 -0.25 0.22 0.16 0.22"
+      - "YELLOW_CONCRETE 0 0.92 -0.05 0.18 0.18 0.5"
+      - "YELLOW_CONCRETE 0 0.92 0.25 0.36 0.36 0.24"
+      - "YELLOW_CONCRETE 0 0.92 0.45 0.58 0.58 0.18"
+      - "BLACK_CONCRETE 0 0.92 0.53 0.36 0.36 0.06"
+    grenouille:
+      - "LIME_CONCRETE 0 0.26 0 0.6 0.34 0.6"
+      - "LIME_CONCRETE 0.19 0.5 0.16 0.2 0.2 0.2"
+      - "LIME_CONCRETE -0.19 0.5 0.16 0.2 0.2 0.2"
+      - "BLACK_CONCRETE 0.19 0.52 0.27 0.11 0.11 0.05"
+      - "BLACK_CONCRETE -0.19 0.52 0.27 0.11 0.11 0.05"
+      - "WHITE_CONCRETE 0 0.16 0.29 0.5 0.12 0.06"
+      - "GREEN_CONCRETE 0.36 0.16 -0.14 0.18 0.3 0.4"
+      - "GREEN_CONCRETE -0.36 0.16 -0.14 0.18 0.3 0.4"
+      - "GREEN_CONCRETE 0.3 0.05 0.32 0.24 0.08 0.24"
+      - "GREEN_CONCRETE -0.3 0.05 0.32 0.24 0.08 0.24"
+    nenuphar:
+      - "GREEN_CONCRETE 0 0.05 0 1 0.08 0.66"
+      - "GREEN_CONCRETE 0 0.05 0 0.66 0.081 1"
+      - "LIME_CONCRETE 0 0.1 0.2 0.05 0.04 0.55"
+      - "PINK_CONCRETE 0.12 0.18 -0.1 0.42 0.16 0.42"
+      - "WHITE_CONCRETE 0.12 0.28 -0.1 0.28 0.16 0.28"
+      - "YELLOW_CONCRETE 0.12 0.38 -0.1 0.12 0.1 0.12"
+  p:
+    effets:
+      - {quand: touche, anim: eclate, modele: grenouille, taille: 0.35}
+  q:
+    remplace: {IRON_BLOCKx7-ba41: bouee_laisse}
+    effets:
+      - {quand: touche, anim: eclate, modele: grenouille, taille: 0.9}
+  w:
+    effets:
+      - {quand: lancer, anim: porte, modele: corne_brume, taille: 0.7}
+      - {quand: coup, anim: envole, modele: corne_brume, taille: 0.6}
+  e:
+    remplace: {STRIPPED_DARK_OAK_LOGx3-962b: pagaie}
+    effets:
+      - {quand: ruee, anim: traine, modele: nenuphar, n: 7, taille: 0.9}
+  r:
+    remplace: {ORANGE_TERRACOTTAx9-b478: canard_geant}
+    effets:
+      - {quand: impact, anim: fonce, modele: grenouille, n: 7, taille: 0.9}
+      - {quand: impact, anim: jaillit, modele: nenuphar, n: 4, taille: 1}

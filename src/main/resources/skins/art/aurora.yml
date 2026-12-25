@@ -1,0 +1,219 @@
+# Aurora : deux libraires, deux rayons
+printemps:
+  idee: "Libraire du printemps : romans à l'eau de rose qui s'envolent comme des papillons"
+  base:
+    verre: [MAGENTA_STAINED_GLASS, PINK_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [MAGENTA_CONCRETE, PINK_CONCRETE, WHITE_CONCRETE]
+    lumiere: PEARLESCENT_FROGLIGHT
+    debris: [CHERRY_LEAVES, WHITE_WOOL]
+    objets: [BOOK, PINK_TULIP]
+    arme: GOLDEN
+    son: "item.book.page_turn 1.3"
+  modeles:
+    livre_papillon:
+      - "MAGENTA_CONCRETE 0 0 0 0.12 0.14 1"
+      - "PINK_CONCRETE 0.44 0.04 0.12 0.78 0.05 0.76"
+      - "PINK_CONCRETE -0.44 0.04 0.12 0.78 0.05 0.76"
+      - "WHITE_CONCRETE 0.4 0.1 0.12 0.68 0.08 0.64"
+      - "WHITE_CONCRETE -0.4 0.1 0.12 0.68 0.08 0.64"
+      - "GRAY_CONCRETE 0.4 0.15 0.28 0.48 0.03 0.06"
+      - "GRAY_CONCRETE -0.4 0.15 0.28 0.48 0.03 0.06"
+      - "GRAY_CONCRETE 0.4 0.15 0.06 0.48 0.03 0.06"
+      - "GRAY_CONCRETE -0.4 0.15 0.06 0.48 0.03 0.06"
+      - "YELLOW_CONCRETE 0.33 0.05 -0.48 0.5 0.05 0.36"
+      - "YELLOW_CONCRETE -0.33 0.05 -0.48 0.5 0.05 0.36"
+      - "BLACK_CONCRETE 0.09 0.16 0.64 0.04 0.04 0.36 -30"
+      - "BLACK_CONCRETE -0.09 0.16 0.64 0.04 0.04 0.36 -30"
+      - "RED_CONCRETE 0 0 -0.85 0.08 0.04 0.8"
+    arche_fleurie:
+      - "PINK_STAINED_GLASS 0 1.1 0 1.1 2 0.05"
+      - "BOOKSHELF -0.68 1 0 0.32 2 0.3"
+      - "BOOKSHELF 0.68 1 0 0.32 2 0.3"
+      - "BIRCH_PLANKS 0 2.12 0 1.75 0.2 0.34"
+      - "CHERRY_LEAVES -0.55 2.35 0 0.5 0.35 0.4"
+      - "CHERRY_LEAVES 0.6 2.33 0 0.42 0.32 0.4"
+      - "CHERRY_LEAVES 0.05 2.42 0 0.6 0.4 0.42"
+      - "CHERRY_LEAVES -0.75 1.6 0.12 0.3 0.45 0.25"
+      - "CHERRY_LEAVES 0.75 0.7 0.12 0.3 0.5 0.25"
+      - "RED_CONCRETE 0.05 2.4 0.22 0.18 0.18 0.1"
+    marque_page:
+      - "MAGENTA_CONCRETE 0 0.6 0 0.44 1 0.06"
+      - "WHITE_CONCRETE 0 0.6 0.02 0.34 0.88 0.06"
+      - "RED_CONCRETE -0.07 0.72 0.05 0.13 0.13 0.05"
+      - "RED_CONCRETE 0.07 0.72 0.05 0.13 0.13 0.05"
+      - "RED_CONCRETE 0 0.62 0.05 0.16 0.12 0.05"
+      - "RED_CONCRETE 0 0.53 0.05 0.07 0.08 0.05"
+      - "YELLOW_CONCRETE 0 1.2 0 0.06 0.24 0.06"
+      - "YELLOW_CONCRETE 0 1.36 0 0.18 0.14 0.14"
+    pile_de_romans:
+      - "MAGENTA_CONCRETE 0 0.14 0 0.8 0.28 0.6"
+      - "WHITE_CONCRETE 0.05 0.14 0.03 0.74 0.2 0.6"
+      - "LIGHT_BLUE_CONCRETE -0.05 0.4 0 0.7 0.22 0.56"
+      - "WHITE_CONCRETE 0 0.4 0.03 0.64 0.14 0.56"
+      - "YELLOW_CONCRETE 0.06 0.62 0 0.66 0.22 0.5"
+      - "WHITE_CONCRETE 0.1 0.62 0.03 0.6 0.14 0.5"
+      - "PINK_CONCRETE -0.03 0.83 0 0.6 0.2 0.46"
+      - "TERRACOTTA 0 1.05 0 0.28 0.24 0.28"
+      - "GREEN_CONCRETE 0 1.32 0 0.06 0.32 0.06"
+      - "RED_CONCRETE 0 1.56 0 0.24 0.26 0.24"
+    lunettes_de_lecture:
+      - "RED_CONCRETE 0.36 0.67 0 0.54 0.08 0.1"
+      - "RED_CONCRETE 0.36 0.23 0 0.54 0.08 0.1"
+      - "RED_CONCRETE 0.6 0.45 0 0.08 0.4 0.1"
+      - "RED_CONCRETE 0.12 0.45 0 0.08 0.4 0.1"
+      - "RED_CONCRETE -0.36 0.67 0 0.54 0.08 0.1"
+      - "RED_CONCRETE -0.36 0.23 0 0.54 0.08 0.1"
+      - "RED_CONCRETE -0.6 0.45 0 0.08 0.4 0.1"
+      - "RED_CONCRETE -0.12 0.45 0 0.08 0.4 0.1"
+      - "WHITE_STAINED_GLASS 0.36 0.45 0 0.4 0.36 0.04"
+      - "WHITE_STAINED_GLASS -0.36 0.45 0 0.4 0.36 0.04"
+      - "RED_CONCRETE 0 0.55 0 0.2 0.08 0.08"
+      - "RED_CONCRETE 0.63 0.62 -0.36 0.06 0.07 0.66"
+      - "RED_CONCRETE -0.63 0.62 -0.36 0.06 0.07 0.66"
+    roman_geant:
+      - "MAGENTA_CONCRETE 0 0.05 0 2 0.1 1.4"
+      - "WHITE_CONCRETE 0.47 0.18 0 0.86 0.2 1.24"
+      - "WHITE_CONCRETE -0.47 0.18 0 0.86 0.2 1.24"
+      - "RED_CONCRETE 0 0.2 0.1 0.08 0.24 1.5"
+      - "GRAY_CONCRETE -0.47 0.29 0.35 0.6 0.03 0.07"
+      - "GRAY_CONCRETE -0.47 0.29 0.12 0.6 0.03 0.07"
+      - "GRAY_CONCRETE -0.47 0.29 -0.11 0.6 0.03 0.07"
+      - "GRAY_CONCRETE -0.47 0.29 -0.34 0.6 0.03 0.07"
+      - "GREEN_CONCRETE 0.47 0.6 0 0.08 0.66 0.08"
+      - "LIME_CONCRETE 0.62 0.55 0 0.26 0.06 0.14"
+      - "RED_CONCRETE 0.47 1.05 0 0.4 0.36 0.4"
+      - "PINK_CONCRETE 0.47 1.2 0 0.24 0.16 0.24"
+  p:
+    effets:
+      - {quand: touche, anim: eclate, modele: marque_page, taille: 0.6}
+  q:
+    remplace: {PEARLESCENT_FROGLIGHTx6-8ca3: livre_papillon}
+    effets:
+      - {quand: touche, anim: envole, modele: lunettes_de_lecture, taille: 0.7}
+  w:
+    remplace: {PINK_STAINED_GLASSx6-95be: arche_fleurie}
+    effets:
+      - {quand: ruee, anim: traine, modele: livre_papillon, n: 3, taille: 0.5}
+  e:
+    verre: [MAGENTA_STAINED_GLASS, PINK_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    effets:
+      - {quand: lancer, anim: fonce, modele: marque_page, n: 6, taille: 0.7}
+      - {quand: touche, anim: eclate, modele: lunettes_de_lecture, taille: 0.8}
+  r:
+    remplace: {AMETHYST_BLOCKx1-f614: pile_de_romans}
+    effets:
+      - {quand: impact, anim: tombe, modele: roman_geant, taille: 1.8, duree: 30}
+      - {quand: impact, anim: pluie, modele: marque_page, n: 8, taille: 0.6, duree: 50}
+
+automne:
+  idee: "Libraire d'automne : contes qui font peur, lus au coin du feu avec une tasse de thé"
+  base:
+    verre: [BROWN_STAINED_GLASS, ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [DARK_OAK_PLANKS, ORANGE_TERRACOTTA, SMOOTH_SANDSTONE]
+    lumiere: SHROOMLIGHT
+    debris: [BOOKSHELF, ORANGE_TERRACOTTA]
+    objets: [WRITTEN_BOOK, FEATHER]
+    arme: WOODEN
+    son: "item.book.page_turn 0.7"
+  modeles:
+    fantome_des_pages:
+      - "WHITE_CONCRETE 0 0.1 0.35 0.74 0.8 0.6"
+      - "WHITE_CONCRETE 0 0.02 -0.2 0.62 0.6 0.6"
+      - "WHITE_WOOL 0 -0.04 -0.72 0.42 0.4 0.5"
+      - "WHITE_WOOL 0 -0.08 -1.15 0.2 0.2 0.42"
+      - "BLACK_CONCRETE 0.18 0.2 0.64 0.15 0.22 0.06"
+      - "BLACK_CONCRETE -0.18 0.2 0.64 0.15 0.22 0.06"
+      - "BLACK_CONCRETE 0 -0.08 0.64 0.16 0.2 0.06"
+      - "WHITE_CONCRETE 0.48 0.02 0.45 0.26 0.18 0.3"
+      - "WHITE_CONCRETE -0.48 0.02 0.45 0.26 0.18 0.3"
+      - "RED_TERRACOTTA 0 -0.24 0.85 0.8 0.08 0.4"
+      - "SMOOTH_SANDSTONE 0 -0.18 0.85 0.7 0.08 0.34"
+    passage_secret:
+      - "DARK_OAK_PLANKS -0.72 1.2 0 0.18 2.4 0.32"
+      - "DARK_OAK_PLANKS 0.72 1.2 0 0.18 2.4 0.32"
+      - "DARK_OAK_PLANKS 0 2.45 0 1.75 0.2 0.36"
+      - "ORANGE_STAINED_GLASS 0.3 1.15 0 0.66 2.2 0.05"
+      - "BOOKSHELF -0.32 0.58 0.04 0.62 0.95 0.22"
+      - "BOOKSHELF -0.32 1.68 0.04 0.62 0.95 0.22"
+      - "DARK_OAK_PLANKS -0.32 1.13 0.06 0.62 0.1 0.26"
+      - "GOLD_BLOCK 0.05 1.13 0.14 0.08 0.2 0.1"
+      - "RED_CONCRETE -0.5 1.6 0.17 0.1 0.6 0.06"
+      - "SHROOMLIGHT 0.72 1.75 0.24 0.14 0.22 0.14"
+    lampe_de_bureau:
+      - "GOLD_BLOCK 0 0.05 0 0.5 0.1 0.36"
+      - "GOLD_BLOCK 0 0.42 -0.05 0.08 0.7 0.08"
+      - "GREEN_CONCRETE 0 0.88 0.06 0.9 0.14 0.36"
+      - "GREEN_CONCRETE 0 0.78 0.06 1 0.12 0.46"
+      - "OCHRE_FROGLIGHT 0 0.7 0.06 0.8 0.08 0.3"
+      - "GOLD_BLOCK 0.36 0.55 0.15 0.03 0.24 0.03"
+      - "GOLD_BLOCK 0.36 0.41 0.15 0.07 0.07 0.07"
+    tasse_de_the:
+      - "WHITE_CONCRETE 0 0.04 0 0.8 0.08 0.8"
+      - "BLUE_CONCRETE 0 0.05 0 0.86 0.04 0.7"
+      - "WHITE_CONCRETE 0 0.28 0 0.5 0.4 0.5"
+      - "BLUE_CONCRETE 0 0.34 0 0.52 0.08 0.52"
+      - "BROWN_CONCRETE 0 0.47 0 0.42 0.04 0.42"
+      - "WHITE_CONCRETE 0.38 0.38 0 0.26 0.07 0.1"
+      - "WHITE_CONCRETE 0.38 0.18 0 0.26 0.07 0.1"
+      - "WHITE_CONCRETE 0.48 0.28 0 0.07 0.26 0.1"
+      - "WHITE_WOOL 0.05 0.68 0 0.1 0.22 0.1"
+      - "WHITE_WOOL -0.06 0.9 0 0.09 0.18 0.09"
+      - "YELLOW_CONCRETE -0.12 0.32 0.28 0.14 0.16 0.04"
+    fauteuil:
+      - "BROWN_TERRACOTTA 0 0.35 0 1.1 0.34 0.9"
+      - "RED_TERRACOTTA 0 0.56 0.1 0.8 0.18 0.8"
+      - "BROWN_TERRACOTTA 0 1 -0.4 1.1 1.1 0.26"
+      - "RED_TERRACOTTA 0 1.05 -0.26 0.76 0.76 0.1"
+      - "BROWN_TERRACOTTA 0.54 0.66 0.05 0.24 0.44 0.94"
+      - "BROWN_TERRACOTTA -0.54 0.66 0.05 0.24 0.44 0.94"
+      - "BROWN_TERRACOTTA 0.5 1.25 -0.2 0.16 0.5 0.3"
+      - "BROWN_TERRACOTTA -0.5 1.25 -0.2 0.16 0.5 0.3"
+      - "DARK_OAK_PLANKS 0.42 0.09 0.34 0.12 0.18 0.12"
+      - "DARK_OAK_PLANKS -0.42 0.09 0.34 0.12 0.18 0.12"
+      - "LIME_TERRACOTTA 0.5 0.92 0.2 0.3 0.06 0.4"
+      - "ORANGE_CONCRETE 0 0.7 0.18 0.36 0.08 0.44"
+    chandelier:
+      - "GOLD_BLOCK 0 0.05 0 0.5 0.1 0.5"
+      - "GOLD_BLOCK 0 0.55 0 0.1 0.95 0.1"
+      - "GOLD_BLOCK 0 1 0 0.84 0.08 0.1"
+      - "SMOOTH_SANDSTONE 0.38 1.2 0 0.13 0.32 0.13"
+      - "SMOOTH_SANDSTONE -0.38 1.2 0 0.13 0.32 0.13"
+      - "SMOOTH_SANDSTONE 0 1.26 0 0.13 0.44 0.13"
+      - "ORANGE_CONCRETE 0.38 1.44 0 0.09 0.16 0.09"
+      - "ORANGE_CONCRETE -0.38 1.44 0 0.09 0.16 0.09"
+      - "ORANGE_CONCRETE 0 1.57 0 0.09 0.18 0.09"
+    chouette_conteuse:
+      - "BROWN_TERRACOTTA 0 0.42 0 0.56 0.74 0.46"
+      - "SMOOTH_SANDSTONE 0 0.36 0.2 0.38 0.5 0.12"
+      - "BROWN_TERRACOTTA 0 0.95 0.02 0.64 0.44 0.48"
+      - "WHITE_CONCRETE 0.16 0.98 0.26 0.26 0.26 0.06"
+      - "WHITE_CONCRETE -0.16 0.98 0.26 0.26 0.26 0.06"
+      - "BLACK_CONCRETE 0.15 0.98 0.3 0.12 0.12 0.05"
+      - "BLACK_CONCRETE -0.15 0.98 0.3 0.12 0.12 0.05"
+      - "ORANGE_CONCRETE 0 0.86 0.31 0.09 0.13 0.12"
+      - "BROWN_TERRACOTTA 0.25 1.24 0 0.13 0.18 0.13"
+      - "BROWN_TERRACOTTA -0.25 1.24 0 0.13 0.18 0.13"
+      - "DARK_OAK_PLANKS 0.33 0.42 -0.03 0.13 0.56 0.38"
+      - "DARK_OAK_PLANKS -0.33 0.42 -0.03 0.13 0.56 0.38"
+      - "RED_CONCRETE 0 0.1 0.36 0.5 0.06 0.3 -20"
+      - "WHITE_CONCRETE 0 0.15 0.36 0.42 0.06 0.24 -20"
+  p:
+    effets:
+      - {quand: touche, anim: eclate, modele: tasse_de_the, taille: 0.6}
+  q:
+    remplace: {PEARLESCENT_FROGLIGHTx6-8ca3: fantome_des_pages}
+    effets:
+      - {quand: impact, anim: jaillit, modele: chouette_conteuse, taille: 0.8, duree: 16}
+  w:
+    remplace: {PINK_STAINED_GLASSx6-95be: passage_secret}
+  e:
+    verre: [ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS, WHITE_STAINED_GLASS]
+    effets:
+      - {quand: lancer, anim: porte, modele: lampe_de_bureau, taille: 1, duree: 20}
+      - {quand: touche, anim: envole, modele: tasse_de_the, taille: 0.8}
+  r:
+    remplace: {AMETHYST_BLOCKx1-f614: chandelier}
+    effets:
+      - {quand: impact, anim: tombe, modele: fauteuil, taille: 1.6, duree: 30}
+      - {quand: lancer, anim: ronde, modele: chouette_conteuse, n: 3, taille: 0.6, duree: 50}
+      - {quand: impact, anim: fonce, modele: fantome_des_pages, n: 6, taille: 0.8}

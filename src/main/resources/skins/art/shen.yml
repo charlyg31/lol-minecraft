@@ -1,0 +1,176 @@
+# Shen : le goûter du palais et le bar à thé glacé
+royal:
+  idee: "Maître de thé royal : cuillère d'or plantée au sol, présentoir à gâteaux et goûter au palais"
+  base:
+    verre: [PURPLE_STAINED_GLASS, YELLOW_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [PURPLE_CONCRETE, GOLD_BLOCK, QUARTZ_BLOCK]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [GOLD_BLOCK, QUARTZ_BLOCK]
+    objets: [GOLDEN_CARROT, SUGAR]
+    arme: GOLDEN
+    son: "block.note_block.bell 0.9"
+  modeles:
+    cuillere_or:              # plantée le manche en haut, le cuilleron en bas
+      - "GOLD_BLOCK 0 0.36 0 0.5 0.6 0.1"
+      - "GOLD_BLOCK 0 0.36 0 0.36 0.78 0.1"
+      - "YELLOW_CONCRETE 0 0.37 0.05 0.32 0.46 0.06"
+      - "GOLD_BLOCK 0 1.3 0 0.11 1.2 0.1"
+      - "GOLD_BLOCK 0 1.94 0 0.26 0.16 0.12"
+      - "PURPLE_CONCRETE 0 2.12 0 0.36 0.26 0.13"
+      - "GOLD_BLOCK 0 2.3 0 0.2 0.14 0.12"
+      - "WHITE_CONCRETE 0 2.12 0.07 0.14 0.14 0.05"
+    presentoir:               # trois étages de petits gâteaux
+      - "GOLD_BLOCK 0 0.8 0 0.09 1.5 0.09"
+      - "WHITE_CONCRETE 0 0.12 0 1.3 0.08 1.3"
+      - "WHITE_CONCRETE 0 0.64 0 0.94 0.08 0.94"
+      - "WHITE_CONCRETE 0 1.14 0 0.6 0.08 0.6"
+      - "GOLD_BLOCK 0 1.58 0 0.24 0.16 0.12"
+      - "PINK_CONCRETE 0.42 0.27 0.38 0.28 0.22 0.28"
+      - "ORANGE_CONCRETE -0.42 0.27 0.38 0.28 0.22 0.28"
+      - "BROWN_CONCRETE 0.42 0.27 -0.38 0.28 0.22 0.28"
+      - "LIME_CONCRETE -0.42 0.27 -0.38 0.28 0.22 0.28"
+      - "RED_CONCRETE 0.28 0.78 0.2 0.24 0.2 0.24"
+      - "YELLOW_CONCRETE -0.28 0.78 -0.1 0.24 0.2 0.24"
+      - "PINK_CONCRETE 0.16 1.27 0.1 0.2 0.18 0.2"
+    theiere_palais:
+      - "WHITE_CONCRETE 0 0.5 0 0.7 0.6 0.7"
+      - "WHITE_CONCRETE 0 0.5 0 0.86 0.36 0.5"
+      - "PURPLE_CONCRETE 0 0.5 0 0.73 0.16 0.73"
+      - "GOLD_BLOCK 0 0.14 0 0.56 0.14 0.56"
+      - "GOLD_BLOCK 0 0.84 0 0.5 0.1 0.5"
+      - "PURPLE_CONCRETE 0 0.96 0 0.2 0.18 0.2"
+      - "WHITE_CONCRETE 0 0.56 0.6 0.16 0.16 0.6 -40"
+      - "GOLD_BLOCK 0 0.8 0.86 0.2 0.1 0.24"
+      - "GOLD_BLOCK 0 0.76 -0.52 0.12 0.1 0.4"
+      - "GOLD_BLOCK 0 0.28 -0.52 0.12 0.1 0.4"
+      - "GOLD_BLOCK 0 0.52 -0.74 0.12 0.58 0.1"
+    tasse_porcelaine:
+      - "GOLD_BLOCK 0 0.04 0 1 0.06 1"
+      - "WHITE_CONCRETE 0 0.09 0 0.84 0.06 0.84"
+      - "WHITE_CONCRETE 0 0.4 0 0.62 0.54 0.62"
+      - "PURPLE_CONCRETE 0 0.36 0 0.65 0.14 0.65"
+      - "GOLD_BLOCK 0 0.68 0 0.68 0.06 0.68"
+      - "ORANGE_TERRACOTTA 0 0.7 0 0.52 0.05 0.52"
+      - "GOLD_BLOCK 0.42 0.54 0 0.24 0.08 0.1"
+      - "GOLD_BLOCK 0.42 0.26 0 0.24 0.08 0.1"
+      - "GOLD_BLOCK 0.52 0.4 0 0.08 0.34 0.1"
+    coussin:
+      - "PURPLE_WOOL 0 0.2 0 1 0.24 1"
+      - "MAGENTA_WOOL 0 0.32 0 0.72 0.12 0.72"
+      - "GOLD_BLOCK 0.5 0.2 0.5 0.16 0.2 0.16"
+      - "GOLD_BLOCK -0.5 0.2 0.5 0.16 0.2 0.16"
+      - "GOLD_BLOCK 0.5 0.2 -0.5 0.16 0.2 0.16"
+      - "GOLD_BLOCK -0.5 0.2 -0.5 0.16 0.2 0.16"
+      - "GOLD_BLOCK 0 0.4 0 0.14 0.08 0.14"
+    dais:                     # dais de réception : toit drapé sur deux colonnes
+      - "PURPLE_WOOL 0 1.7 0 1.6 0.16 0.9"
+      - "PURPLE_WOOL 0 1.86 0 1.1 0.16 0.6"
+      - "GOLD_BLOCK 0 2.02 0 0.24 0.18 0.24"
+      - "YELLOW_WOOL 0 1.56 0.42 1.6 0.16 0.08"
+      - "YELLOW_WOOL 0 1.56 -0.42 1.6 0.16 0.08"
+      - "QUARTZ_BLOCK 0.68 0.8 0 0.16 1.6 0.16"
+      - "QUARTZ_BLOCK -0.68 0.8 0 0.16 1.6 0.16"
+      - "GOLD_BLOCK 0.68 0.06 0 0.3 0.12 0.3"
+      - "GOLD_BLOCK -0.68 0.06 0 0.3 0.12 0.3"
+  p:
+    remplace: {LIGHT_BLUE_STAINED_GLASSx5-41fc: cuillere_or}
+  q:
+    remplace: {LIGHT_BLUE_STAINED_GLASSx5-41fc: cuillere_or}
+    effets:
+      - {quand: lancer, anim: ronde, modele: tasse_porcelaine, n: 3, taille: 0.5, duree: 36}
+  w:
+    effets:
+      - {quand: zone, anim: couronne, modele: tasse_porcelaine, n: 8, taille: 0.7}
+      - {quand: lancer, anim: porte, modele: theiere_palais, taille: 0.8}
+  e:
+    effets:
+      - {quand: ruee, anim: traine, modele: coussin, n: 5, taille: 0.8}
+      - {quand: touche, anim: envole, modele: theiere_palais, taille: 0.6}
+  r:
+    remplace: {LIGHT_BLUE_STAINED_GLASSx5-41fc: cuillere_or}
+    effets:
+      - {quand: bouclier, anim: porte, modele: presentoir, taille: 0.8, duree: 70}
+      - {quand: impact, anim: jaillit, modele: dais, taille: 1.4, duree: 24}
+
+cristal:
+  idee: "Maître de thé de cristal : bar à thé glacé, sucre candi, tranches de citron et paille tordue"
+  base:
+    verre: [PURPLE_STAINED_GLASS, MAGENTA_STAINED_GLASS, PINK_STAINED_GLASS]
+    blocs: [PURPLE_CONCRETE, AMETHYST_BLOCK, CALCITE]
+    lumiere: PEARLESCENT_FROGLIGHT
+    debris: [AMETHYST_BLOCK, CALCITE]
+    objets: [SUGAR, AMETHYST_SHARD]
+    arme: DIAMOND
+    son: "block.glass.place 1.4"
+  modeles:
+    baton_candi:              # bâton de sucre candi planté : gros cristaux en bas, manche en haut
+      - "BIRCH_PLANKS 0 1.6 0 0.1 1.6 0.09"
+      - "PINK_CONCRETE 0 0.62 0 0.26 1.2 0.12"
+      - "AMETHYST_BLOCK 0.14 0.3 0 0.26 0.34 0.15"
+      - "MAGENTA_CONCRETE -0.14 0.44 0 0.26 0.34 0.16"
+      - "WHITE_CONCRETE 0.13 0.68 0 0.24 0.3 0.15"
+      - "AMETHYST_BLOCK -0.13 0.82 0 0.24 0.3 0.15"
+      - "MAGENTA_CONCRETE 0.1 1.02 0 0.24 0.28 0.16"
+      - "WHITE_CONCRETE -0.06 1.2 0 0.2 0.2 0.15"
+      - "WHITE_CONCRETE 0 2.4 0 0.2 0.14 0.14"
+    the_glace:
+      - "WHITE_STAINED_GLASS 0 0.6 0 0.72 1.16 0.72"
+      - "ORANGE_CONCRETE 0 0.44 0 0.6 0.76 0.6"
+      - "PACKED_ICE 0.12 0.92 0.1 0.3 0.28 0.3"
+      - "PACKED_ICE -0.14 0.88 -0.12 0.28 0.28 0.28"
+      - "PINK_CONCRETE -0.16 1.2 0.12 0.09 1 0.09 -12"
+      - "PINK_CONCRETE -0.16 1.68 0.14 0.09 0.09 0.3"
+      - "YELLOW_CONCRETE 0.38 1.16 0 0.1 0.4 0.4"
+      - "WHITE_CONCRETE 0.39 1.16 0 0.1 0.26 0.26"
+    citron:                   # tranche de citron debout
+      - "YELLOW_CONCRETE 0 0.6 0 1 0.6 0.12"
+      - "YELLOW_CONCRETE 0 0.6 0 0.6 1 0.121"
+      - "YELLOW_CONCRETE 0 0.6 0 0.82 0.82 0.122"
+      - "WHITE_CONCRETE 0 0.6 0 0.76 0.58 0.14"
+      - "WHITE_CONCRETE 0 0.6 0 0.58 0.76 0.141"
+      - "YELLOW_WOOL 0.18 0.78 0 0.28 0.28 0.2"
+      - "YELLOW_WOOL -0.18 0.78 0 0.28 0.28 0.2"
+      - "YELLOW_WOOL 0.18 0.42 0 0.28 0.28 0.2"
+      - "YELLOW_WOOL -0.18 0.42 0 0.28 0.28 0.2"
+    sachet:                   # sachet de thé et son étiquette
+      - "SMOOTH_SANDSTONE 0 0.36 0 0.7 0.66 0.18"
+      - "BROWN_CONCRETE 0 0.28 0 0.54 0.4 0.22"
+      - "SMOOTH_SANDSTONE 0 0.74 0 0.44 0.14 0.16"
+      - "WHITE_CONCRETE 0.04 1 0 0.04 0.5 0.04"
+      - "WHITE_CONCRETE 0.2 1.24 0 0.36 0.04 0.04"
+      - "MAGENTA_CONCRETE 0.4 1.08 0 0.3 0.32 0.06"
+      - "WHITE_CONCRETE 0.4 1.08 0.03 0.14 0.14 0.05"
+    glacons:
+      - "PACKED_ICE 0.2 0.2 0.06 0.4 0.4 0.4"
+      - "LIGHT_BLUE_CONCRETE -0.24 0.18 0.14 0.34 0.34 0.34"
+      - "PACKED_ICE -0.02 0.52 -0.04 0.36 0.36 0.36 20"
+      - "WHITE_CONCRETE 0.28 0.3 0.26 0.12 0.12 0.05"
+      - "LIME_CONCRETE 0.1 0.74 0 0.34 0.05 0.2 15"
+      - "LIME_CONCRETE -0.16 0.76 0 0.26 0.05 0.18 -15"
+    parasol_cocktail:
+      - "BIRCH_PLANKS 0 0.65 0 0.08 1.3 0.08"
+      - "MAGENTA_CONCRETE 0 1.14 0 1.3 0.12 1.3"
+      - "WHITE_CONCRETE 0 1.25 0 1.32 0.1 0.36"
+      - "PINK_CONCRETE 0 1.32 0 0.86 0.14 0.86"
+      - "MAGENTA_CONCRETE 0 1.44 0 0.4 0.12 0.4"
+      - "WHITE_CONCRETE 0 1.56 0 0.14 0.14 0.14"
+      - "RED_CONCRETE 0 0.1 0 0.3 0.3 0.3"
+  p:
+    remplace: {LIGHT_BLUE_STAINED_GLASSx5-41fc: baton_candi}
+  q:
+    remplace: {LIGHT_BLUE_STAINED_GLASSx5-41fc: baton_candi}
+    effets:
+      - {quand: lancer, anim: envole, modele: sachet, n: 3, taille: 0.5}
+  w:
+    verre: [ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS, WHITE_STAINED_GLASS]
+    effets:
+      - {quand: zone, anim: ronde, modele: citron, n: 7, taille: 0.6}
+  e:
+    effets:
+      - {quand: ruee, anim: traine, modele: glacons, n: 5, taille: 0.8}
+      - {quand: touche, anim: eclate, modele: citron, taille: 0.8}
+  r:
+    remplace: {LIGHT_BLUE_STAINED_GLASSx5-41fc: baton_candi}
+    effets:
+      - {quand: bouclier, anim: porte, modele: parasol_cocktail, taille: 1, duree: 70}
+      - {quand: impact, anim: tombe, modele: the_glace, taille: 1.5, duree: 24}

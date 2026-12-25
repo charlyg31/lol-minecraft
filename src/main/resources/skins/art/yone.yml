@@ -1,0 +1,194 @@
+# Yone : un porteur de bagages à la montagne, un porteur d'eau au jardin
+hiver:
+  idee: "Porteur d'hiver : bagagiste d'un hôtel de montagne, clé de chambre, valises, chariot doré et paire de skis"
+  base:
+    verre: [RED_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [RED_CONCRETE, BLUE_CONCRETE, SNOW_BLOCK]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [SNOW_BLOCK, RED_WOOL]
+    objets: [SNOWBALL, LEATHER]
+    arme: IRON
+    son: "block.note_block.bell 1.6"
+  modeles:
+    cle_chambre:
+      - "GOLD_BLOCK 0 0.5 0.3 0.12 0.12 1.5"
+      - "GOLD_BLOCK 0 0.3 0.92 0.1 0.34 0.14"
+      - "GOLD_BLOCK 0 0.34 0.66 0.1 0.26 0.14"
+      - "GOLD_BLOCK 0 0.76 -0.7 0.12 0.12 0.5"
+      - "GOLD_BLOCK 0 0.24 -0.7 0.12 0.12 0.5"
+      - "GOLD_BLOCK 0 0.5 -0.46 0.13 0.6 0.12"
+      - "GOLD_BLOCK 0 0.5 -0.94 0.13 0.6 0.12"
+      - "RED_CONCRETE 0 0.04 -1.02 0.24 0.6 0.36"
+      - "SNOW_BLOCK 0 0.06 -1.02 0.28 0.2 0.2"
+    valise:
+      - "BROWN_CONCRETE 0 0.42 0 1.1 0.74 0.36"
+      - "ORANGE_TERRACOTTA 0.3 0.42 0 0.12 0.78 0.4"
+      - "ORANGE_TERRACOTTA -0.3 0.42 0 0.12 0.78 0.4"
+      - "BLACK_CONCRETE 0 0.96 0 0.36 0.08 0.1"
+      - "BLACK_CONCRETE 0.16 0.87 0 0.08 0.18 0.1"
+      - "BLACK_CONCRETE -0.16 0.87 0 0.08 0.18 0.1"
+      - "GOLD_BLOCK 0 0.62 0.19 0.16 0.12 0.06"
+      - "LIGHT_BLUE_CONCRETE 0 0.3 0.19 0.26 0.2 0.04"
+      - "YELLOW_CONCRETE 0.45 0.24 0.19 0.14 0.16 0.04"
+    chariot_dore:
+      - "RED_WOOL 0 0.26 0 1 0.14 0.7"
+      - "GOLD_BLOCK 0 0.17 0 1.1 0.08 0.8"
+      - "BLACK_CONCRETE 0.4 0.07 0 0.14 0.14 0.6"
+      - "BLACK_CONCRETE -0.4 0.07 0 0.14 0.14 0.6"
+      - "GOLD_BLOCK 0.5 1.1 0 0.07 1.7 0.07"
+      - "GOLD_BLOCK -0.5 1.1 0 0.07 1.7 0.07"
+      - "GOLD_BLOCK 0 1.94 0 1.07 0.08 0.08"
+      - "BROWN_CONCRETE 0 0.56 0 0.8 0.44 0.5"
+      - "BLUE_CONCRETE 0.04 0.92 0 0.66 0.28 0.44"
+      - "RED_CONCRETE -0.08 1.2 0 0.5 0.28 0.4"
+      - "YELLOW_CONCRETE 0 0.56 0.24 0.12 0.46 0.06"
+      - "SNOW_BLOCK 0.04 0.92 0.21 0.1 0.3 0.05"
+    ski_rouge:
+      - "RED_CONCRETE 0 0.5 0 0.1 0.4 3"
+      - "RED_CONCRETE 0 0.62 1.62 0.1 0.38 0.4 -30"
+      - "SNOW_BLOCK 0 0.5 0.9 0.12 0.41 0.3"
+      - "SNOW_BLOCK 0 0.5 -1.1 0.12 0.41 0.3"
+      - "BLACK_CONCRETE 0.12 0.5 -0.1 0.2 0.32 0.6"
+      - "YELLOW_CONCRETE 0.14 0.5 0.26 0.2 0.34 0.14"
+    ski_bleu:
+      - "LIGHT_BLUE_CONCRETE 0 0.5 0 0.1 0.4 3"
+      - "LIGHT_BLUE_CONCRETE 0 0.62 1.62 0.1 0.38 0.4 -30"
+      - "YELLOW_CONCRETE 0 0.5 1 0.12 0.41 0.14"
+      - "YELLOW_CONCRETE 0 0.5 0.7 0.12 0.41 0.14"
+      - "YELLOW_CONCRETE 0 0.5 -1.1 0.12 0.41 0.14"
+      - "BLACK_CONCRETE 0.12 0.5 -0.1 0.2 0.32 0.6"
+      - "SNOW_BLOCK 0.14 0.5 0.26 0.2 0.34 0.14"
+    sonnette:
+      - "SPRUCE_PLANKS 0 0.08 0 1 0.16 1"
+      - "GOLD_BLOCK 0 0.28 0 0.84 0.24 0.84"
+      - "GOLD_BLOCK 0 0.46 0 0.66 0.16 0.66"
+      - "GOLD_BLOCK 0 0.58 0 0.4 0.1 0.4"
+      - "IRON_BLOCK 0 0.7 0 0.1 0.18 0.1"
+      - "RED_CONCRETE 0 0.82 0 0.22 0.1 0.22"
+    calot:
+      - "RED_CONCRETE 0 0.3 0 0.7 0.44 0.7"
+      - "GOLD_BLOCK 0 0.12 0 0.74 0.1 0.74"
+      - "GOLD_BLOCK 0 0.48 0 0.73 0.06 0.73"
+      - "GOLD_BLOCK 0 0.58 0 0.16 0.14 0.16"
+      - "GOLD_BLOCK 0.12 0.3 0.36 0.08 0.08 0.05"
+      - "GOLD_BLOCK -0.12 0.3 0.36 0.08 0.08 0.05"
+      - "BLACK_CONCRETE 0.36 0 0 0.05 0.3 0.1"
+      - "BLACK_CONCRETE -0.36 0 0 0.05 0.3 0.1"
+  q:
+    effets:
+      - {quand: coup, anim: envole, modele: cle_chambre, taille: 0.7}
+      - {quand: touche, anim: eclate, modele: sonnette, taille: 0.8}
+  w:
+    effets:
+      - {quand: coup, anim: fonce, modele: valise, n: 4, taille: 0.7}
+      - {quand: bouclier, anim: ronde, modele: valise, n: 4, taille: 0.45, duree: 30}
+  e:
+    remplace: {WHITE_TERRACOTTAx9-e1ce: chariot_dore}
+    effets:
+      - {quand: lancer, anim: porte, modele: calot, taille: 0.8, duree: 40}
+  r:
+    remplace: {IRON_BLOCKx5-f19e: ski_bleu, RED_CONCRETEx5-ddb7: ski_rouge}
+    effets:
+      - {quand: impact, anim: pluie, modele: valise, n: 7, taille: 0.9, duree: 40}
+      - {quand: impact, anim: jaillit, modele: sonnette, taille: 1.8, duree: 24}
+
+printemps:
+  idee: "Porteur du printemps : porteur d'eau au jardin, palanche de bambou, seaux, épouvantail et branches fleuries"
+  base:
+    verre: [PINK_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [SPRUCE_PLANKS, PINK_WOOL, LIME_CONCRETE]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [CHERRY_LEAVES, PINK_WOOL]
+    objets: [WATER_BUCKET, BAMBOO]
+    arme: WOODEN
+    son: "block.bamboo.hit 1"
+  modeles:
+    palanche:
+      - "LIME_CONCRETE 0 1.2 0 2 0.12 0.12"
+      - "GREEN_CONCRETE 0.5 1.2 0 0.07 0.16 0.16"
+      - "GREEN_CONCRETE -0.5 1.2 0 0.07 0.16 0.16"
+      - "SMOOTH_SANDSTONE 0.9 0.85 0 0.04 0.6 0.04"
+      - "SMOOTH_SANDSTONE -0.9 0.85 0 0.04 0.6 0.04"
+      - "SPRUCE_PLANKS 0.9 0.35 0 0.5 0.44 0.5"
+      - "SPRUCE_PLANKS -0.9 0.35 0 0.5 0.44 0.5"
+      - "LIGHT_BLUE_CONCRETE 0.9 0.57 0 0.4 0.06 0.4"
+      - "LIGHT_BLUE_CONCRETE -0.9 0.57 0 0.4 0.06 0.4"
+      - "IRON_BLOCK 0.9 0.35 0 0.53 0.08 0.53"
+      - "IRON_BLOCK -0.9 0.35 0 0.53 0.08 0.53"
+    seau_renverse:
+      - "SPRUCE_PLANKS 0 0.6 -0.3 0.7 0.7 0.7"
+      - "IRON_BLOCK 0 0.6 -0.1 0.75 0.75 0.09"
+      - "IRON_BLOCK 0 0.6 -0.5 0.75 0.75 0.09"
+      - "LIGHT_BLUE_CONCRETE 0 0.6 0.2 0.56 0.5 0.4"
+      - "LIGHT_BLUE_CONCRETE 0 0.5 0.56 0.7 0.3 0.4"
+      - "SNOW_BLOCK 0.2 0.56 0.84 0.24 0.2 0.2"
+      - "SNOW_BLOCK -0.2 0.46 0.84 0.26 0.2 0.24"
+      - "LIGHT_BLUE_CONCRETE 0.1 0.82 0.74 0.14 0.14 0.14"
+    epouvantail:
+      - "SPRUCE_PLANKS 0 0.4 0 0.12 0.8 0.12"
+      - "SPRUCE_PLANKS 0 1.2 -0.02 1.4 0.1 0.1"
+      - "LIGHT_BLUE_CONCRETE 0 1.02 0 0.52 0.6 0.34"
+      - "LIGHT_BLUE_CONCRETE 0.42 1.2 0 0.4 0.24 0.26"
+      - "LIGHT_BLUE_CONCRETE -0.42 1.2 0 0.4 0.24 0.26"
+      - "YELLOW_CONCRETE 0.66 1.18 0 0.14 0.2 0.2"
+      - "YELLOW_CONCRETE -0.66 1.18 0 0.14 0.2 0.2"
+      - "SMOOTH_SANDSTONE 0 1.54 0 0.42 0.42 0.4"
+      - "BLACK_CONCRETE 0.1 1.58 0.2 0.08 0.08 0.04"
+      - "BLACK_CONCRETE -0.1 1.58 0.2 0.08 0.08 0.04"
+      - "RED_CONCRETE 0 1.45 0.2 0.2 0.05 0.04"
+      - "YELLOW_CONCRETE 0 1.77 0 0.9 0.08 0.86"
+      - "YELLOW_CONCRETE 0 1.88 0 0.44 0.18 0.44"
+      - "RED_CONCRETE 0.1 0.95 0.18 0.18 0.18 0.04"
+    branche_cerisier:
+      - "BROWN_CONCRETE 0 0.5 0 0.12 0.14 3"
+      - "BROWN_CONCRETE 0 0.7 0.6 0.1 0.1 0.7 -35"
+      - "BROWN_CONCRETE 0 0.34 0.1 0.1 0.1 0.6 35"
+      - "PINK_WOOL 0 0.94 0.86 0.28 0.34 0.4"
+      - "PINK_WOOL 0 0.5 1.5 0.28 0.4 0.5"
+      - "PINK_CONCRETE 0 0.2 0.36 0.26 0.3 0.34"
+      - "PINK_WOOL 0 0.66 -0.3 0.24 0.26 0.3"
+      - "PINK_CONCRETE 0 0.66 0.3 0.22 0.22 0.24"
+    branche_pommier:
+      - "BROWN_CONCRETE 0 0.5 0 0.12 0.14 3"
+      - "BROWN_CONCRETE 0 0.68 0.7 0.1 0.1 0.7 -35"
+      - "LIME_CONCRETE 0 0.92 0.98 0.26 0.24 0.46"
+      - "LIME_CONCRETE 0 0.5 1.5 0.26 0.3 0.5"
+      - "LIME_CONCRETE 0 0.68 -0.2 0.24 0.2 0.44"
+      - "RED_CONCRETE 0 0.26 1.2 0.3 0.32 0.3"
+      - "RED_CONCRETE 0 0.26 0.4 0.3 0.32 0.3"
+      - "SNOW_BLOCK 0 0.66 0.3 0.2 0.2 0.2"
+    arrosoir:
+      - "CYAN_CONCRETE 0 0.4 -0.1 0.6 0.7 0.7"
+      - "CYAN_CONCRETE 0 0.5 0.5 0.14 0.14 0.7 -35"
+      - "CYAN_CONCRETE 0 0.76 0.84 0.36 0.3 0.14 -35"
+      - "CYAN_CONCRETE 0 0.96 -0.1 0.1 0.1 0.6"
+      - "CYAN_CONCRETE 0 0.6 -0.66 0.1 0.6 0.1"
+      - "CYAN_CONCRETE 0 0.9 -0.54 0.1 0.1 0.34"
+      - "PINK_CONCRETE 0.31 0.42 -0.1 0.05 0.24 0.24"
+      - "PINK_CONCRETE -0.31 0.42 -0.1 0.05 0.24 0.24"
+      - "LIGHT_BLUE_CONCRETE 0.08 0.52 1.04 0.07 0.2 0.07"
+      - "LIGHT_BLUE_CONCRETE -0.08 0.36 1.08 0.07 0.2 0.07"
+    pousse:
+      - "BROWN_CONCRETE 0 0.1 0 0.7 0.2 0.7"
+      - "LIME_CONCRETE 0 0.5 0 0.12 0.7 0.12"
+      - "LIME_CONCRETE 0.26 0.8 0 0.44 0.1 0.26"
+      - "LIME_CONCRETE -0.26 0.68 0 0.44 0.1 0.26"
+      - "PINK_CONCRETE 0 1 0 0.3 0.3 0.3"
+      - "YELLOW_CONCRETE 0 1.17 0 0.14 0.08 0.14"
+  q:
+    effets:
+      - {quand: lancer, anim: tourne, modele: palanche, taille: 0.8, duree: 14}
+      - {quand: touche, anim: eclate, modele: seau_renverse, taille: 0.7}
+  w:
+    effets:
+      - {quand: coup, anim: fonce, modele: seau_renverse, n: 4, taille: 0.7}
+      - {quand: bouclier, anim: porte, modele: arrosoir, taille: 0.7, duree: 30}
+  e:
+    remplace: {WHITE_TERRACOTTAx9-e1ce: epouvantail}
+    effets:
+      - {quand: ruee, anim: traine, modele: pousse, n: 5, taille: 0.6}
+  r:
+    remplace: {IRON_BLOCKx5-f19e: branche_cerisier, RED_CONCRETEx5-ddb7: branche_pommier}
+    effets:
+      - {quand: impact, anim: couronne, modele: pousse, n: 8, taille: 0.9, duree: 40}
+      - {quand: impact, anim: tombe, modele: arrosoir, taille: 1.6, duree: 24}

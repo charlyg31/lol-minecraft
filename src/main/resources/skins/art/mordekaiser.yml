@@ -1,0 +1,184 @@
+# Mordekaiser : deux sonneurs de cloches
+printemps:
+  idee: "Sonneur de la transhumance : grosse clarine, houlette de berger, muguet et vaches fleuries"
+  base:
+    verre: [GREEN_STAINED_GLASS, LIME_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [GREEN_CONCRETE, LIME_CONCRETE, WHITE_CONCRETE]
+    lumiere: VERDANT_FROGLIGHT
+    debris: [MOSS_BLOCK, FLOWERING_AZALEA_LEAVES]
+    objets: [LILY_OF_THE_VALLEY, MILK_BUCKET]
+    arme: COPPER
+    son: "block.note_block.cow_bell 0.7"
+  modeles:
+    clarine_a_manche:              # cloche de vache au bout d'un manche, vers l'avant
+      - "SPRUCE_PLANKS 0 0 -1.4 0.16 0.16 2.6"
+      - "SPRUCE_PLANKS 0 0 0.6 0.16 0.16 1.6"
+      - "RED_CONCRETE 0 0 1.4 0.36 0.36 0.2"
+      - "GOLD_BLOCK 0 0 1.7 0.56 0.5 0.44"
+      - "GOLD_BLOCK 0 0 2.1 0.78 0.66 0.44"
+      - "GOLD_BLOCK 0 0 2.45 1 0.8 0.34"
+      - "BLACK_CONCRETE 0 0 2.61 0.8 0.6 0.06"
+      - "IRON_BLOCK 0 0 2.72 0.26 0.26 0.26"
+    cloche_fleurie:                # cloche creuse autour du sonneur
+      - "LIME_STAINED_GLASS 0 1.75 0 1.1 0.3 1.1"
+      - "LIME_STAINED_GLASS 0 1.2 0.7 1.4 0.9 0.07"
+      - "LIME_STAINED_GLASS 0 1.2 -0.7 1.4 0.9 0.07"
+      - "LIME_STAINED_GLASS 0.7 1.2 0 0.07 0.9 1.3"
+      - "LIME_STAINED_GLASS -0.7 1.2 0 0.07 0.9 1.3"
+      - "GOLD_BLOCK 0 0.6 0.82 1.7 0.24 0.1"
+      - "GOLD_BLOCK 0 0.6 -0.82 1.7 0.24 0.1"
+      - "GOLD_BLOCK 0.82 0.6 0 0.1 0.24 1.5"
+      - "GOLD_BLOCK -0.82 0.6 0 0.1 0.24 1.5"
+      - "GOLD_BLOCK 0 2 0 0.4 0.2 0.4"
+      - "PINK_CONCRETE 0 0.63 0.9 0.24 0.24 0.1"
+      - "RED_CONCRETE 0.55 0.63 0.9 0.2 0.2 0.1"
+      - "WHITE_CONCRETE -0.55 0.63 0.9 0.2 0.2 0.1"
+    houlette:                      # bâton de berger, crosse vers l'avant
+      - "SPRUCE_PLANKS 0 0.7 -0.6 0.16 0.16 2.2"
+      - "SPRUCE_PLANKS 0 0.7 0.7 0.18 0.18 0.5"
+      - "SPRUCE_PLANKS 0 0.95 1.05 0.18 0.18 0.5 -45"
+      - "SPRUCE_PLANKS 0 1.1 1.45 0.18 0.18 0.5"
+      - "SPRUCE_PLANKS 0 0.85 1.72 0.18 0.5 0.18"
+      - "SPRUCE_PLANKS 0 0.6 1.55 0.18 0.18 0.3 30"
+      - "LIME_CONCRETE 0 0.7 0.3 0.26 0.26 0.2"
+      - "PINK_CONCRETE 0.16 0.8 0.3 0.16 0.16 0.16"
+    muguet:
+      - "GREEN_CONCRETE 0.22 0.35 -0.05 0.2 0.7 0.08"
+      - "GREEN_CONCRETE -0.22 0.42 -0.05 0.2 0.84 0.08"
+      - "LIME_CONCRETE 0 0.55 0 0.07 1.1 0.07"
+      - "LIME_CONCRETE 0.17 1.08 0 0.36 0.07 0.07"
+      - "WHITE_CONCRETE 0.34 0.92 0 0.2 0.22 0.2"
+      - "WHITE_CONCRETE 0.12 0.76 0.12 0.18 0.2 0.18"
+      - "WHITE_CONCRETE -0.12 0.6 0.12 0.18 0.2 0.18"
+      - "YELLOW_CONCRETE 0.34 0.79 0 0.08 0.07 0.08"
+    clarine:
+      - "RED_CONCRETE 0 1.1 0 0.6 0.14 0.12"
+      - "RED_CONCRETE 0.26 0.94 0 0.1 0.24 0.12"
+      - "RED_CONCRETE -0.26 0.94 0 0.1 0.24 0.12"
+      - "GOLD_BLOCK 0 0.74 0 0.56 0.24 0.4"
+      - "GOLD_BLOCK 0 0.44 0 0.72 0.4 0.5"
+      - "BLACK_CONCRETE 0 0.23 0 0.56 0.06 0.36"
+      - "IRON_BLOCK 0 0.15 0 0.16 0.2 0.16"
+      - "WHITE_CONCRETE 0 0.5 0.25 0.2 0.2 0.05"
+    vache_fleurie:
+      - "WHITE_CONCRETE 0 0.95 0 0.8 0.7 1.4"
+      - "BROWN_CONCRETE 0.38 1.05 -0.2 0.08 0.4 0.5"
+      - "BROWN_CONCRETE -0.38 0.95 0.2 0.08 0.4 0.5"
+      - "BROWN_CONCRETE 0 1.3 -0.3 0.5 0.06 0.5"
+      - "BROWN_CONCRETE 0 1.35 0.9 0.54 0.54 0.5"
+      - "PINK_CONCRETE 0 1.2 1.17 0.44 0.24 0.12"
+      - "SMOOTH_SANDSTONE 0.36 1.66 0.85 0.12 0.24 0.12"
+      - "SMOOTH_SANDSTONE -0.36 1.66 0.85 0.12 0.24 0.12"
+      - "PINK_CONCRETE 0 1.68 0.85 0.5 0.14 0.24"
+      - "GOLD_BLOCK 0 0.88 0.85 0.3 0.34 0.24"
+      - "WHITE_CONCRETE 0.28 0.3 0.5 0.2 0.6 0.2"
+      - "WHITE_CONCRETE -0.28 0.3 0.5 0.2 0.6 0.2"
+      - "WHITE_CONCRETE 0.28 0.3 -0.5 0.2 0.6 0.2"
+      - "WHITE_CONCRETE -0.28 0.3 -0.5 0.2 0.6 0.2"
+  q:
+    remplace: {POLISHED_DEEPSLATEx8-c419: clarine_a_manche}
+    effets:
+      - {quand: touche, anim: eclate, modele: clarine, taille: 0.7}
+  w:
+    remplace: {GREEN_STAINED_GLASSx8-2ec7: cloche_fleurie}
+  e:
+    remplace: {EMERALD_BLOCKx10-de9a: houlette}
+    effets:
+      - {quand: touche, anim: envole, modele: muguet, n: 2, taille: 0.6}
+  r:
+    effets:
+      - {quand: impact, anim: tombe, modele: vache_fleurie, taille: 1.8, duree: 26}
+      - {quand: zone, anim: couronne, modele: muguet, n: 9, taille: 1.3, duree: 140}
+
+cristal:
+  idee: "Sonneur du beffroi de cristal : maillet d'améthyste, corde à tirer et carillon de verre"
+  base:
+    verre: [PURPLE_STAINED_GLASS, MAGENTA_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS]
+    blocs: [PURPLE_CONCRETE, AMETHYST_BLOCK, LIGHT_BLUE_CONCRETE]
+    lumiere: PEARLESCENT_FROGLIGHT
+    debris: [AMETHYST_BLOCK, CALCITE]
+    objets: [AMETHYST_SHARD, BELL]
+    arme: DIAMOND
+    son: "block.bell.resonate 1.4"
+  modeles:
+    maillet:                       # grand marteau à carillon
+      - "CALCITE 0 0 -1.6 0.18 0.18 2.6"
+      - "CALCITE 0 0 0.6 0.18 0.18 1.8"
+      - "GOLD_BLOCK 0 0 1.55 0.32 0.32 0.2"
+      - "AMETHYST_BLOCK 0 0 2.1 1.5 0.8 0.9"
+      - "LIGHT_BLUE_CONCRETE 0.8 0 2.1 0.2 0.92 1.02"
+      - "LIGHT_BLUE_CONCRETE -0.8 0 2.1 0.2 0.92 1.02"
+      - "GOLD_BLOCK 0 0 2.1 0.24 0.88 0.98"
+    geode_ouverte:                 # coque de pointes autour du sonneur
+      - "PURPLE_STAINED_GLASS 0 0.7 0.8 1.1 1.3 0.1"
+      - "PURPLE_STAINED_GLASS 0 0.7 -0.8 1.1 1.3 0.1"
+      - "PURPLE_STAINED_GLASS 0.8 0.7 0 0.1 1.3 1.1"
+      - "PURPLE_STAINED_GLASS -0.8 0.7 0 0.1 1.3 1.1"
+      - "AMETHYST_BLOCK 0.7 1 0.7 0.24 2 0.24"
+      - "AMETHYST_BLOCK -0.7 0.8 0.7 0.24 1.6 0.24"
+      - "AMETHYST_BLOCK 0.7 0.8 -0.7 0.24 1.6 0.24"
+      - "AMETHYST_BLOCK -0.7 1 -0.7 0.24 2 0.24"
+      - "PINK_CONCRETE 0.7 2.06 0.7 0.13 0.24 0.13"
+      - "PINK_CONCRETE -0.7 1.66 0.7 0.13 0.24 0.13"
+      - "PINK_CONCRETE 0.7 1.66 -0.7 0.13 0.24 0.13"
+      - "PINK_CONCRETE -0.7 2.06 -0.7 0.13 0.24 0.13"
+      - "CALCITE 0 0.08 0 1.8 0.14 1.8"
+    corde_de_sonneur:              # corde à poignée rayée, nœud vers l'avant
+      - "SMOOTH_SANDSTONE 0 0.6 -1.1 0.14 0.14 1.3"
+      - "MAGENTA_CONCRETE 0 0.6 -0.3 0.34 0.34 0.34"
+      - "WHITE_CONCRETE 0 0.6 0 0.36 0.36 0.28"
+      - "MAGENTA_CONCRETE 0 0.6 0.28 0.34 0.34 0.3"
+      - "WHITE_CONCRETE 0 0.6 0.56 0.3 0.3 0.28"
+      - "SMOOTH_SANDSTONE 0 0.6 0.95 0.14 0.14 0.6"
+      - "SMOOTH_SANDSTONE 0.4 0.6 1.6 0.14 0.14 0.8"
+      - "SMOOTH_SANDSTONE -0.4 0.6 1.6 0.14 0.14 0.8"
+      - "SMOOTH_SANDSTONE 0 0.6 1.24 0.94 0.14 0.14"
+      - "SMOOTH_SANDSTONE 0 0.6 2 0.94 0.14 0.14"
+    clochette:
+      - "GOLD_BLOCK 0 1.12 0 0.2 0.2 0.2"
+      - "LIGHT_BLUE_CONCRETE 0 0.92 0 0.4 0.22 0.4"
+      - "LIGHT_BLUE_STAINED_GLASS 0 0.62 0 0.56 0.4 0.56"
+      - "LIGHT_BLUE_CONCRETE 0 0.36 0 0.8 0.14 0.8"
+      - "MAGENTA_CONCRETE 0 0.22 0 0.2 0.2 0.2"
+    lustre:
+      - "GOLD_BLOCK 0 1.5 0 0.1 0.8 0.1"
+      - "GOLD_BLOCK 0 1.05 0 1.5 0.12 0.12"
+      - "GOLD_BLOCK 0 1.05 0 0.12 0.13 1.5"
+      - "WHITE_CONCRETE 0.7 1.28 0 0.12 0.34 0.12"
+      - "WHITE_CONCRETE -0.7 1.28 0 0.12 0.34 0.12"
+      - "WHITE_CONCRETE 0 1.28 0.7 0.12 0.34 0.12"
+      - "WHITE_CONCRETE 0 1.28 -0.7 0.12 0.34 0.12"
+      - "LIGHT_BLUE_CONCRETE 0.7 0.84 0 0.16 0.3 0.16"
+      - "LIGHT_BLUE_CONCRETE -0.7 0.84 0 0.16 0.3 0.16"
+      - "LIGHT_BLUE_CONCRETE 0 0.84 0.7 0.16 0.3 0.16"
+      - "LIGHT_BLUE_CONCRETE 0 0.84 -0.7 0.16 0.3 0.16"
+      - "MAGENTA_CONCRETE 0 0.75 0 0.4 0.4 0.4"
+      - "MAGENTA_CONCRETE 0 0.48 0 0.2 0.24 0.2"
+    beffroi:
+      - "CALCITE 0 0.55 0 1 1.1 1"
+      - "PURPLE_CONCRETE 0 0.3 0.5 0.34 0.6 0.06"
+      - "GOLD_BLOCK 0 1.14 0 1.14 0.1 1.14"
+      - "CALCITE 0.42 1.5 0.42 0.16 0.64 0.16"
+      - "CALCITE -0.42 1.5 0.42 0.16 0.64 0.16"
+      - "CALCITE 0.42 1.5 -0.42 0.16 0.64 0.16"
+      - "CALCITE -0.42 1.5 -0.42 0.16 0.64 0.16"
+      - "GOLD_BLOCK 0 1.55 0 0.36 0.3 0.36"
+      - "GOLD_BLOCK 0 1.36 0 0.5 0.12 0.5"
+      - "AMETHYST_BLOCK 0 1.92 0 1.16 0.2 1.16"
+      - "AMETHYST_BLOCK 0 2.15 0 0.8 0.28 0.8"
+      - "AMETHYST_BLOCK 0 2.44 0 0.44 0.32 0.44"
+      - "PINK_CONCRETE 0 2.75 0 0.16 0.34 0.16"
+  q:
+    remplace: {POLISHED_DEEPSLATEx8-c419: maillet}
+    effets:
+      - {quand: touche, anim: envole, modele: clochette, taille: 0.7}
+  w:
+    remplace: {GREEN_STAINED_GLASSx8-2ec7: geode_ouverte}
+  e:
+    remplace: {EMERALD_BLOCKx10-de9a: corde_de_sonneur}
+    effets:
+      - {quand: touche, anim: eclate, modele: clochette, taille: 0.7}
+  r:
+    effets:
+      - {quand: lancer, anim: porte, modele: lustre, taille: 1, duree: 40}
+      - {quand: zone, anim: couronne, modele: beffroi, n: 5, taille: 1.6, duree: 140}

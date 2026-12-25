@@ -1,0 +1,206 @@
+# Kayle : l'atelier du verre sous la neige, puis un aquarium tout en vitrail
+hiver:
+  idee: "Vitrailliste d'hiver : flocon et rouge-gorge en verre, sapin lumineux, fer à souder et rosace de givre"
+  base:
+    verre: [BLUE_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [LIGHT_BLUE_CONCRETE, PACKED_ICE, SNOW_BLOCK]
+    lumiere: PEARLESCENT_FROGLIGHT
+    debris: [SNOW_BLOCK, LIGHT_BLUE_STAINED_GLASS]
+    objets: [SNOWBALL, LIGHT_BLUE_STAINED_GLASS_PANE]
+    arme: IRON
+    son: "block.glass.place 1.4"
+  modeles:
+    flocon:
+      - "LIGHT_BLUE_STAINED_GLASS 0 0.7 0 0.34 0.34 0.14"
+      - "WHITE_CONCRETE 0 0.7 0 0.14 1.4 0.1"
+      - "WHITE_CONCRETE 0 0.7 0 1.4 0.14 0.11"
+      - "LIGHT_BLUE_CONCRETE 0 1.18 0 0.44 0.1 0.12"
+      - "LIGHT_BLUE_CONCRETE 0 0.22 0 0.44 0.1 0.12"
+      - "LIGHT_BLUE_CONCRETE 0.48 0.7 0 0.1 0.44 0.12"
+      - "LIGHT_BLUE_CONCRETE -0.48 0.7 0 0.1 0.44 0.12"
+      - "WHITE_CONCRETE 0.34 1.04 0 0.18 0.18 0.1"
+      - "WHITE_CONCRETE -0.34 1.04 0 0.18 0.18 0.1"
+      - "WHITE_CONCRETE 0.34 0.36 0 0.18 0.18 0.1"
+      - "WHITE_CONCRETE -0.34 0.36 0 0.18 0.18 0.1"
+    rouge_gorge:
+      - "GRAY_CONCRETE 0 0.05 0 1.4 0.1 0.18"
+      - "GRAY_CONCRETE 0 1.45 0 1.4 0.1 0.18"
+      - "GRAY_CONCRETE 0.66 0.75 0 0.1 1.3 0.18"
+      - "GRAY_CONCRETE -0.66 0.75 0 0.1 1.3 0.18"
+      - "LIGHT_BLUE_STAINED_GLASS 0 0.75 0 1.22 1.3 0.06"
+      - "BROWN_CONCRETE 0.05 0.75 0 0.7 0.46 0.12"
+      - "ORANGE_CONCRETE -0.27 0.7 0 0.34 0.46 0.19"
+      - "BROWN_CONCRETE -0.2 1.02 0 0.36 0.28 0.13"
+      - "YELLOW_CONCRETE -0.46 1 0 0.18 0.1 0.12"
+      - "BLACK_CONCRETE -0.26 1.07 0.02 0.09 0.09 0.13"
+      - "BROWN_CONCRETE 0.48 0.94 0 0.28 0.14 0.11"
+      - "WHITE_CONCRETE 0 0.4 0 1.24 0.12 0.13"
+    lampe:
+      - "BROWN_TERRACOTTA 0 0.05 0 0.6 0.1 0.6"
+      - "GOLD_BLOCK 0 0.4 0 0.12 0.64 0.12"
+      - "BLUE_STAINED_GLASS 0 0.78 0 1.1 0.18 1.1"
+      - "LIGHT_BLUE_STAINED_GLASS 0 0.96 0 0.86 0.18 0.86"
+      - "WHITE_STAINED_GLASS 0 1.13 0 0.56 0.16 0.56"
+      - "GOLD_BLOCK 0 1.26 0 0.2 0.12 0.2"
+      - "SHROOMLIGHT 0 0.82 0 0.3 0.3 0.3"
+      - "RED_CONCRETE 0 0.8 0.55 0.16 0.12 0.06"
+      - "RED_CONCRETE 0.55 0.8 0 0.06 0.12 0.16"
+      - "RED_CONCRETE -0.55 0.8 0 0.06 0.12 0.16"
+      - "RED_CONCRETE 0 0.8 -0.55 0.16 0.12 0.06"
+    fer_a_souder:
+      - "ORANGE_CONCRETE 0 0.4 0 0.24 0.7 0.24"
+      - "BLACK_CONCRETE 0 0.42 0 0.27 0.12 0.27"
+      - "BLACK_CONCRETE 0 0.8 0 0.3 0.1 0.3"
+      - "IRON_BLOCK 0 1.05 0 0.14 0.44 0.14"
+      - "YELLOW_CONCRETE 0 1.34 0 0.09 0.18 0.09"
+      - "BLACK_CONCRETE 0 0.02 -0.12 0.08 0.08 0.4"
+      - "LIGHT_GRAY_CONCRETE 0.18 1.52 0 0.14 0.14 0.14"
+      - "LIGHT_GRAY_CONCRETE 0.06 1.72 0 0.2 0.18 0.2"
+    sapin:
+      - "BROWN_TERRACOTTA 0 0.12 0 0.2 0.24 0.12"
+      - "GREEN_STAINED_GLASS 0 0.4 0 1.1 0.34 0.16"
+      - "LIME_STAINED_GLASS 0 0.74 0 0.8 0.34 0.16"
+      - "GREEN_STAINED_GLASS 0 1.08 0 0.5 0.34 0.16"
+      - "GRAY_CONCRETE 0 0.57 0 1.14 0.05 0.2"
+      - "GRAY_CONCRETE 0 0.91 0 0.84 0.05 0.2"
+      - "YELLOW_CONCRETE 0 1.36 0 0.26 0.26 0.14"
+      - "RED_CONCRETE 0.3 0.42 0 0.15 0.15 0.22"
+      - "LIGHT_BLUE_CONCRETE -0.25 0.4 0 0.15 0.15 0.22"
+      - "RED_CONCRETE -0.12 0.74 0 0.14 0.14 0.22"
+      - "YELLOW_CONCRETE 0.12 1.05 0 0.12 0.12 0.22"
+    rosace:
+      - "WHITE_CONCRETE 0 0.12 0 1.1 0.2 0.24"
+      - "WHITE_CONCRETE 0 2.08 0 1.1 0.2 0.24"
+      - "WHITE_CONCRETE 0.98 1.1 0 0.2 1.1 0.24"
+      - "WHITE_CONCRETE -0.98 1.1 0 0.2 1.1 0.24"
+      - "WHITE_CONCRETE 0.7 1.8 0 0.42 0.42 0.23"
+      - "WHITE_CONCRETE -0.7 1.8 0 0.42 0.42 0.23"
+      - "WHITE_CONCRETE 0.7 0.4 0 0.42 0.42 0.23"
+      - "WHITE_CONCRETE -0.7 0.4 0 0.42 0.42 0.23"
+      - "BLUE_STAINED_GLASS 0.42 1.52 0 0.76 0.76 0.08"
+      - "LIGHT_BLUE_STAINED_GLASS -0.42 1.52 0 0.76 0.76 0.08"
+      - "LIGHT_BLUE_STAINED_GLASS 0.42 0.68 0 0.76 0.76 0.08"
+      - "BLUE_STAINED_GLASS -0.42 0.68 0 0.76 0.76 0.08"
+      - "WHITE_CONCRETE 0 1.1 0 0.08 1.9 0.12"
+      - "WHITE_CONCRETE 0 1.1 0 1.9 0.08 0.13"
+      - "YELLOW_CONCRETE 0 1.1 0 0.44 0.44 0.18"
+      - "ORANGE_CONCRETE 0 1.1 0 0.22 0.22 0.22"
+  p:
+    projectile: {modele: flocon, taille: 1.2, roule: true}
+  q:
+    effets:
+      - {quand: impact, anim: tombe, modele: rouge_gorge, taille: 1, duree: 20}
+      - {quand: touche, anim: eclate, modele: flocon, taille: 0.7}
+  w:
+    effets:
+      - {quand: lancer, anim: tourne, modele: lampe, taille: 0.9, duree: 30}
+  e:
+    verre: [RED_STAINED_GLASS, ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    effets:
+      - {quand: lancer, anim: porte, modele: fer_a_souder, taille: 0.9, duree: 50}
+  r:
+    son: "block.glass.break 0.6"
+    effets:
+      - {quand: impact, anim: jaillit, modele: rosace, taille: 1.6, duree: 36}
+      - {quand: zone, anim: couronne, modele: sapin, n: 6, taille: 1, duree: 50}
+
+corail:
+  idee: "Vitrailliste des coraux : un aquarium en verre coloré, poisson, hippocampe, tortue mosaïque et méduse-lampe"
+  base:
+    verre: [CYAN_STAINED_GLASS, PINK_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [CYAN_CONCRETE, MAGENTA_CONCRETE, PINK_CONCRETE]
+    lumiere: SEA_LANTERN
+    debris: [PINK_STAINED_GLASS, HORN_CORAL_BLOCK]
+    objets: [PINK_STAINED_GLASS_PANE, TROPICAL_FISH]
+    arme: GOLDEN
+    son: "block.amethyst_block.chime 1.2"
+  modeles:
+    poisson:
+      - "ORANGE_CONCRETE 0 0.4 0.1 0.2 0.5 0.6"
+      - "WHITE_CONCRETE 0 0.4 0.2 0.22 0.52 0.12"
+      - "MAGENTA_CONCRETE 0 0.4 -0.06 0.22 0.52 0.1"
+      - "ORANGE_CONCRETE 0 0.4 0.46 0.16 0.3 0.16"
+      - "YELLOW_CONCRETE 0 0.74 0.04 0.08 0.2 0.4"
+      - "MAGENTA_CONCRETE 0 0.4 -0.36 0.1 0.2 0.34"
+      - "YELLOW_CONCRETE 0 0.6 -0.56 0.08 0.36 0.2 -25"
+      - "YELLOW_CONCRETE 0 0.2 -0.56 0.08 0.36 0.2 25"
+      - "BLACK_CONCRETE 0 0.48 0.37 0.23 0.1 0.1"
+    tortue:
+      - "GRAY_CONCRETE 0 0.2 0 1 0.14 1.1"
+      - "LIME_CONCRETE 0.24 0.36 0.27 0.42 0.24 0.48"
+      - "CYAN_CONCRETE -0.24 0.36 0.27 0.42 0.24 0.48"
+      - "YELLOW_CONCRETE 0.24 0.36 -0.27 0.42 0.24 0.48"
+      - "PINK_CONCRETE -0.24 0.36 -0.27 0.42 0.24 0.48"
+      - "ORANGE_CONCRETE 0 0.5 0 0.42 0.16 0.42"
+      - "GREEN_CONCRETE 0 0.26 0.75 0.32 0.28 0.36"
+      - "BLACK_CONCRETE 0 0.32 0.86 0.34 0.08 0.08"
+      - "GREEN_CONCRETE 0.66 0.12 0.4 0.5 0.09 0.26"
+      - "GREEN_CONCRETE -0.66 0.12 0.4 0.5 0.09 0.26"
+      - "GREEN_CONCRETE 0.55 0.12 -0.45 0.36 0.09 0.22"
+      - "GREEN_CONCRETE -0.55 0.12 -0.45 0.36 0.09 0.22"
+    meduse:
+      - "PINK_STAINED_GLASS 0 1.05 0 0.9 0.3 0.9"
+      - "MAGENTA_STAINED_GLASS 0 1.27 0 0.62 0.2 0.62"
+      - "SEA_LANTERN 0 1.05 0 0.34 0.26 0.34"
+      - "PINK_CONCRETE 0 0.88 0 0.94 0.07 0.94"
+      - "PINK_CONCRETE 0.3 0.5 0.3 0.08 0.72 0.08"
+      - "MAGENTA_CONCRETE -0.3 0.55 0.3 0.08 0.62 0.08"
+      - "MAGENTA_CONCRETE 0.3 0.55 -0.3 0.08 0.62 0.08"
+      - "PINK_CONCRETE -0.3 0.5 -0.3 0.08 0.72 0.08"
+      - "WHITE_CONCRETE 0 0.45 0 0.14 0.8 0.14"
+    hippocampe:
+      - "YELLOW_CONCRETE 0 1.5 0.05 0.26 0.32 0.34"
+      - "YELLOW_CONCRETE 0 1.44 0.36 0.14 0.14 0.36"
+      - "ORANGE_CONCRETE 0 1.74 -0.02 0.1 0.2 0.22"
+      - "YELLOW_CONCRETE 0 1.2 -0.08 0.24 0.36 0.24 20"
+      - "YELLOW_CONCRETE 0 0.85 0.02 0.36 0.5 0.4"
+      - "ORANGE_CONCRETE 0 0.85 0.1 0.38 0.09 0.3"
+      - "ORANGE_CONCRETE 0 0.68 0.1 0.38 0.09 0.3"
+      - "PINK_CONCRETE 0 0.95 -0.28 0.08 0.36 0.26"
+      - "YELLOW_CONCRETE 0 0.48 -0.05 0.24 0.36 0.24"
+      - "YELLOW_CONCRETE 0 0.24 0.02 0.17 0.24 0.17"
+      - "YELLOW_CONCRETE 0 0.1 0.16 0.14 0.14 0.32"
+      - "YELLOW_CONCRETE 0 0.22 0.3 0.12 0.16 0.12"
+      - "BLACK_CONCRETE 0 1.55 0.12 0.28 0.09 0.09"
+    hublot:
+      - "GOLD_BLOCK 0 0.1 0 0.8 0.2 0.24"
+      - "GOLD_BLOCK 0 1.5 0 0.8 0.2 0.24"
+      - "GOLD_BLOCK 0.7 0.8 0 0.2 0.8 0.24"
+      - "GOLD_BLOCK -0.7 0.8 0 0.2 0.8 0.24"
+      - "GOLD_BLOCK 0.5 1.3 0 0.32 0.32 0.22"
+      - "GOLD_BLOCK -0.5 1.3 0 0.32 0.32 0.22"
+      - "GOLD_BLOCK 0.5 0.3 0 0.32 0.32 0.22"
+      - "GOLD_BLOCK -0.5 0.3 0 0.32 0.32 0.22"
+      - "CYAN_STAINED_GLASS 0 0.8 0 1.3 1.3 0.08"
+      - "ORANGE_CONCRETE 0.05 0.85 0.02 0.44 0.28 0.1"
+      - "YELLOW_CONCRETE -0.26 0.85 0.02 0.14 0.36 0.09"
+      - "BLACK_CONCRETE 0.18 0.9 0.04 0.07 0.07 0.09"
+      - "LIME_CONCRETE 0.36 0.45 0.02 0.09 0.44 0.09"
+      - "LIME_CONCRETE -0.3 0.4 0.02 0.09 0.34 0.09"
+    kaleidoscope:
+      - "MAGENTA_CONCRETE 0 0.6 0 0.3 0.3 0.9"
+      - "GOLD_BLOCK 0 0.6 0.5 0.4 0.4 0.12"
+      - "GOLD_BLOCK 0 0.6 -0.45 0.36 0.36 0.1"
+      - "CYAN_CONCRETE 0.1 0.7 0.56 0.17 0.17 0.06"
+      - "YELLOW_CONCRETE -0.1 0.7 0.56 0.17 0.17 0.06"
+      - "PINK_CONCRETE 0.1 0.5 0.56 0.17 0.17 0.06"
+      - "LIME_CONCRETE -0.1 0.5 0.56 0.17 0.17 0.06"
+      - "YELLOW_CONCRETE 0 0.6 0.1 0.32 0.32 0.1"
+      - "CYAN_CONCRETE 0 0.6 -0.12 0.32 0.32 0.1"
+  p:
+    projectile: {modele: poisson, taille: 1.2}
+  q:
+    effets:
+      - {quand: impact, anim: jaillit, modele: hippocampe, taille: 1, duree: 20}
+      - {quand: touche, anim: envole, modele: poisson, n: 3, taille: 0.5}
+  w:
+    effets:
+      - {quand: lancer, anim: ronde, modele: meduse, n: 3, taille: 0.6, duree: 40}
+  e:
+    effets:
+      - {quand: lancer, anim: porte, modele: kaleidoscope, taille: 1, duree: 50}
+  r:
+    son: "block.amethyst_block.resonate 0.7"
+    effets:
+      - {quand: impact, anim: tombe, modele: tortue, taille: 2.2, duree: 36}
+      - {quand: zone, anim: couronne, modele: hublot, n: 5, taille: 1.1, duree: 50}

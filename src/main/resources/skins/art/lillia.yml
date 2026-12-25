@@ -1,0 +1,199 @@
+# Lillia : deux rêveuses, deux nuits
+nuit:
+  idee: "Rêveuse de la nuit étoilée : filet à étoiles, mouton à compter et lit à baldaquin"
+  base:
+    verre: [BLUE_STAINED_GLASS, PURPLE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [BLUE_CONCRETE, PURPLE_CONCRETE, YELLOW_CONCRETE]
+    lumiere: PEARLESCENT_FROGLIGHT
+    debris: [WHITE_WOOL, YELLOW_CONCRETE]
+    objets: [NETHER_STAR, FEATHER]
+    arme: GOLDEN
+    son: "block.amethyst_block.chime 0.8"
+  modeles:
+    filet_etoiles:
+      - "BIRCH_PLANKS 0 0 0.75 0.1 0.1 1.7"
+      - "BLUE_CONCRETE 0 0 0.05 0.14 0.14 0.4"
+      - "GOLD_BLOCK 0 0.46 1.7 0.8 0.1 0.12"
+      - "GOLD_BLOCK 0 -0.46 1.7 0.8 0.1 0.12"
+      - "GOLD_BLOCK 0.46 0 1.7 0.1 0.84 0.12"
+      - "GOLD_BLOCK -0.46 0 1.7 0.1 0.84 0.12"
+      - "WHITE_STAINED_GLASS 0 0 2.05 0.8 0.8 0.6"
+      - "WHITE_STAINED_GLASS 0 0 2.42 0.5 0.5 0.3"
+      - "YELLOW_CONCRETE 0 0 2.05 0.5 0.16 0.16"
+      - "YELLOW_CONCRETE 0 0 2.05 0.16 0.5 0.161"
+      - "YELLOW_CONCRETE 0 0 2.05 0.28 0.28 0.2"
+    oreiller:
+      - "LIGHT_BLUE_WOOL 0 0.25 0 1.2 0.24 0.8"
+      - "LIGHT_BLUE_WOOL 0 0.25 0 0.9 0.42 0.6"
+      - "WHITE_CONCRETE 0.6 0.25 0.4 0.16 0.16 0.16"
+      - "WHITE_CONCRETE -0.6 0.25 0.4 0.16 0.16 0.16"
+      - "WHITE_CONCRETE 0.6 0.25 -0.4 0.16 0.16 0.16"
+      - "WHITE_CONCRETE -0.6 0.25 -0.4 0.16 0.16 0.16"
+      - "YELLOW_CONCRETE -0.08 0.47 0 0.14 0.06 0.4"
+      - "YELLOW_CONCRETE 0.06 0.47 0.16 0.2 0.05 0.12"
+      - "YELLOW_CONCRETE 0.06 0.47 -0.16 0.2 0.05 0.12"
+    mouton:
+      - "WHITE_WOOL 0 0.55 0 0.8 0.56 0.9"
+      - "WHITE_WOOL 0 0.6 0 0.6 0.66 0.7"
+      - "BLACK_CONCRETE 0 0.68 0.55 0.32 0.34 0.32"
+      - "WHITE_CONCRETE 0.09 0.74 0.71 0.08 0.04 0.04"
+      - "WHITE_CONCRETE -0.09 0.74 0.71 0.08 0.04 0.04"
+      - "BLACK_CONCRETE 0.24 0.74 0.5 0.18 0.08 0.12"
+      - "BLACK_CONCRETE -0.24 0.74 0.5 0.18 0.08 0.12"
+      - "BLUE_CONCRETE 0 0.92 0.5 0.36 0.16 0.34"
+      - "BLUE_CONCRETE 0 1.05 0.42 0.22 0.16 0.24"
+      - "YELLOW_CONCRETE 0 1.1 0.24 0.14 0.14 0.14"
+      - "BLACK_CONCRETE 0.22 0.15 0.26 0.12 0.3 0.12"
+      - "BLACK_CONCRETE -0.22 0.15 0.26 0.12 0.3 0.12"
+      - "BLACK_CONCRETE 0.22 0.15 -0.26 0.12 0.3 0.12"
+      - "BLACK_CONCRETE -0.22 0.15 -0.26 0.12 0.3 0.12"
+    lit_baldaquin:
+      - "SPRUCE_PLANKS 0.8 1.2 0.8 0.12 2.4 0.12"
+      - "SPRUCE_PLANKS -0.8 1.2 0.8 0.12 2.4 0.12"
+      - "SPRUCE_PLANKS 0.8 1.2 -0.8 0.12 2.4 0.12"
+      - "SPRUCE_PLANKS -0.8 1.2 -0.8 0.12 2.4 0.12"
+      - "BLUE_WOOL 0 2.42 0 1.8 0.16 1.8"
+      - "PURPLE_WOOL 0 2.25 0.84 1.76 0.24 0.06"
+      - "PURPLE_WOOL 0 2.25 -0.84 1.76 0.24 0.06"
+      - "SPRUCE_PLANKS 0 0.6 -0.82 1.6 0.9 0.08"
+      - "LIGHT_BLUE_WOOL 0 0.25 0 1.5 0.3 1.5"
+      - "WHITE_WOOL 0 0.48 -0.5 1 0.2 0.4"
+      - "YELLOW_CONCRETE -0.12 2.75 0 0.16 0.5 0.14"
+      - "YELLOW_CONCRETE 0.06 2.93 0 0.28 0.14 0.14"
+      - "YELLOW_CONCRETE 0.06 2.57 0 0.28 0.14 0.14"
+    mobile_etoiles:
+      - "BIRCH_PLANKS 0 1 0 1.3 0.08 0.08"
+      - "BIRCH_PLANKS 0 1 0 0.08 0.081 1.3"
+      - "YELLOW_CONCRETE 0.6 0.66 0 0.24 0.24 0.1"
+      - "YELLOW_CONCRETE -0.6 0.5 0 0.24 0.24 0.1"
+      - "WHITE_CONCRETE 0 0.55 0.6 0.24 0.24 0.1"
+      - "WHITE_CONCRETE 0 0.7 -0.6 0.24 0.24 0.1"
+      - "WHITE_WOOL 0.6 0.86 0 0.03 0.24 0.03"
+      - "WHITE_WOOL -0.6 0.8 0 0.03 0.4 0.03"
+      - "WHITE_WOOL 0 0.82 0.6 0.03 0.34 0.03"
+      - "WHITE_WOOL 0 0.88 -0.6 0.03 0.2 0.03"
+      - "YELLOW_CONCRETE -0.08 0.66 0 0.14 0.44 0.12"
+      - "YELLOW_CONCRETE 0.06 0.82 0 0.2 0.12 0.12"
+      - "YELLOW_CONCRETE 0.06 0.5 0 0.2 0.12 0.12"
+    etoile_filante:
+      - "YELLOW_CONCRETE 0 0.4 0.3 0.8 0.2 0.16"
+      - "YELLOW_CONCRETE 0 0.4 0.3 0.2 0.8 0.161"
+      - "YELLOW_CONCRETE 0 0.4 0.3 0.42 0.42 0.2"
+      - "WHITE_CONCRETE 0 0.4 -0.1 0.24 0.24 0.6"
+      - "LIGHT_BLUE_CONCRETE 0 0.4 -0.6 0.16 0.16 0.5"
+      - "BLUE_CONCRETE 0 0.4 -1 0.09 0.09 0.4"
+  q:
+    remplace: {STRIPPED_CHERRY_LOGx5-422a: filet_etoiles}
+    effets:
+      - {quand: coup, anim: fonce, modele: etoile_filante, n: 6, taille: 0.6}
+  w:
+    remplace: {STRIPPED_CHERRY_LOGx5-422a: filet_etoiles}
+    effets:
+      - {quand: impact, anim: tombe, modele: oreiller, taille: 1.7, duree: 16}
+  e:
+    remplace: {PINK_CONCRETEx6-dcf2: mouton}
+    effets:
+      - {quand: impact, anim: envole, modele: mouton, taille: 0.7}
+  r:
+    remplace: {PINK_STAINED_GLASSx9-b209: lit_baldaquin}
+    effets:
+      - {quand: lancer, anim: porte, modele: mobile_etoiles, taille: 1.2, duree: 36}
+      - {quand: touche, anim: fonce, modele: etoile_filante, n: 7, taille: 0.7}
+
+tempete:
+  idee: "Rêveuse de la tempête : parapluie, bottes de pluie et bateau en papier dans les flaques"
+  base:
+    verre: [BLUE_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [CYAN_TERRACOTTA, LIGHT_BLUE_CONCRETE, YELLOW_CONCRETE]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [LIGHT_BLUE_CONCRETE, WHITE_WOOL]
+    objets: [PAPER, WIND_CHARGE]
+    arme: IRON
+    son: "weather.rain 1.4"
+  modeles:
+    parapluie:
+      - "SPRUCE_PLANKS 0 0 1 0.09 0.09 1.9"
+      - "RED_CONCRETE 0 -0.08 0.02 0.12 0.28 0.12"
+      - "RED_CONCRETE 0 -0.2 0.16 0.12 0.1 0.34"
+      - "YELLOW_CONCRETE 0 0 1.75 1.5 0.9 0.14"
+      - "YELLOW_CONCRETE 0 0 1.75 0.9 1.5 0.141"
+      - "YELLOW_CONCRETE 0 0 1.755 1.24 1.24 0.14"
+      - "WHITE_CONCRETE 0 0 1.9 1 0.24 0.18"
+      - "WHITE_CONCRETE 0 0 1.9 0.24 1 0.181"
+      - "YELLOW_CONCRETE 0 0 1.93 0.74 0.74 0.16"
+      - "YELLOW_CONCRETE 0 0 2.05 0.36 0.36 0.14"
+      - "SPRUCE_PLANKS 0 0 2.2 0.08 0.08 0.24"
+    bottes:
+      - "YELLOW_CONCRETE 0.26 0.45 -0.08 0.34 0.7 0.36"
+      - "YELLOW_CONCRETE -0.26 0.45 -0.08 0.34 0.7 0.36"
+      - "YELLOW_CONCRETE 0.26 0.2 0.18 0.35 0.26 0.4"
+      - "YELLOW_CONCRETE -0.26 0.2 0.18 0.35 0.26 0.4"
+      - "BLACK_CONCRETE 0.26 0.04 0.05 0.38 0.08 0.72"
+      - "BLACK_CONCRETE -0.26 0.04 0.05 0.38 0.08 0.72"
+      - "RED_CONCRETE 0.26 0.78 -0.08 0.38 0.1 0.4"
+      - "RED_CONCRETE -0.26 0.78 -0.08 0.38 0.1 0.4"
+      - "LIGHT_BLUE_CONCRETE 0 0.015 0 1.4 0.03 1.1"
+    bateau_papier:
+      - "WHITE_CONCRETE 0 0.2 0 0.5 0.24 0.9"
+      - "WHITE_CONCRETE 0 0.38 0 0.6 0.16 1.3"
+      - "WHITE_CONCRETE 0 0.52 0.62 0.4 0.2 0.3"
+      - "WHITE_CONCRETE 0 0.52 -0.62 0.4 0.2 0.3"
+      - "LIGHT_GRAY_CONCRETE 0 0.58 0 0.1 0.3 0.8"
+      - "LIGHT_GRAY_CONCRETE 0 0.82 0 0.1 0.24 0.5"
+      - "LIGHT_GRAY_CONCRETE 0 1.02 0 0.1 0.2 0.22"
+      - "RED_CONCRETE 0 0.38 0 0.62 0.05 1.32"
+      - "LIGHT_BLUE_CONCRETE 0 0.07 0 0.9 0.12 1.2"
+    couette_nuage:
+      - "WHITE_WOOL 0 0.35 0.75 1.5 0.5 0.5"
+      - "WHITE_WOOL 0 0.35 -0.75 1.5 0.5 0.5"
+      - "LIGHT_GRAY_WOOL 0.75 0.4 0 0.6 0.6 1.3"
+      - "LIGHT_GRAY_WOOL -0.75 0.4 0 0.6 0.6 1.3"
+      - "WHITE_WOOL 0.6 0.65 -0.6 0.7 0.6 0.7"
+      - "WHITE_WOOL -0.55 0.7 -0.6 0.7 0.7 0.7"
+      - "YELLOW_CONCRETE 0.5 0.5 1.02 0.16 0.3 0.08"
+      - "YELLOW_CONCRETE 0.44 0.35 1.02 0.3 0.1 0.08"
+      - "YELLOW_CONCRETE 0.38 0.2 1.02 0.14 0.26 0.08"
+      - "LIGHT_BLUE_CONCRETE 0 3 0 0.8 0.18 0.18"
+      - "LIGHT_BLUE_CONCRETE -0.16 2.8 0 0.26 0.22 0.18"
+      - "LIGHT_BLUE_CONCRETE 0.12 2.6 0 0.26 0.22 0.18"
+      - "LIGHT_BLUE_CONCRETE 0 2.4 0 0.8 0.18 0.18"
+    cerf_volant:
+      - "RED_CONCRETE 0 1.75 0 0.24 0.2 0.08"
+      - "RED_CONCRETE 0 1.56 0 0.54 0.2 0.08"
+      - "YELLOW_CONCRETE 0 1.37 0 0.84 0.2 0.08"
+      - "BLUE_CONCRETE 0 1.18 0 0.62 0.2 0.08"
+      - "BLUE_CONCRETE 0 0.99 0 0.42 0.2 0.08"
+      - "BLUE_CONCRETE 0 0.82 0 0.2 0.16 0.08"
+      - "WHITE_CONCRETE 0 1.3 0.03 0.05 1.05 0.06"
+      - "WHITE_WOOL 0 0.45 0 0.04 0.6 0.04"
+      - "RED_CONCRETE 0 0.6 0 0.28 0.1 0.08"
+      - "YELLOW_CONCRETE 0 0.38 0 0.28 0.1 0.08"
+      - "RED_CONCRETE 0 0.16 0 0.28 0.1 0.08"
+    goutte_bonnet:
+      - "LIGHT_BLUE_CONCRETE 0 0.3 0 0.56 0.36 0.44"
+      - "LIGHT_BLUE_CONCRETE 0 0.3 0 0.4 0.5 0.45"
+      - "LIGHT_BLUE_CONCRETE 0 0.58 0 0.3 0.2 0.3"
+      - "BLACK_CONCRETE 0.12 0.32 0.23 0.12 0.04 0.04"
+      - "BLACK_CONCRETE -0.12 0.32 0.23 0.12 0.04 0.04"
+      - "WHITE_CONCRETE 0 0.62 0 0.42 0.1 0.42"
+      - "PURPLE_CONCRETE 0 0.74 0 0.32 0.18 0.32"
+      - "PURPLE_CONCRETE 0.1 0.88 0 0.26 0.14 0.22"
+      - "WHITE_CONCRETE 0.28 0.82 0 0.14 0.14 0.14"
+  q:
+    remplace: {STRIPPED_CHERRY_LOGx5-422a: parapluie}
+    effets:
+      - {quand: touche, anim: envole, modele: goutte_bonnet, n: 2, taille: 0.6}
+  w:
+    remplace: {STRIPPED_CHERRY_LOGx5-422a: parapluie}
+    effets:
+      - {quand: ruee, anim: traine, modele: bottes, n: 4, taille: 0.7}
+      - {quand: impact, anim: fonce, modele: goutte_bonnet, n: 6, taille: 0.7}
+  e:
+    remplace: {PINK_CONCRETEx6-dcf2: bateau_papier}
+    effets:
+      - {quand: impact, anim: eclate, modele: bateau_papier, taille: 1.1}
+  r:
+    remplace: {PINK_STAINED_GLASSx9-b209: couette_nuage}
+    effets:
+      - {quand: lancer, anim: porte, modele: cerf_volant, taille: 1.1, duree: 36}
+      - {quand: impact, anim: tombe, modele: bottes, taille: 1.3, duree: 16}

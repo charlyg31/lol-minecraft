@@ -1,0 +1,230 @@
+# Yuumi : deux relieuses, deux livres
+braise:
+  idee: "Relieuse de braise : dorure au fer chaud, soufflet d'atelier et livre qui ne brûle jamais"
+  base:
+    verre: [RED_STAINED_GLASS, ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [RED_CONCRETE, ORANGE_CONCRETE, GOLD_BLOCK]
+    lumiere: SHROOMLIGHT
+    debris: [MAGMA_BLOCK, SMOOTH_SANDSTONE]
+    objets: [BLAZE_POWDER, WRITABLE_BOOK]
+    arme: GOLDEN
+    son: "item.firecharge.use 1.5"
+  modeles:
+    plume_ardente:
+      - "SMOOTH_SANDSTONE 0 0 0.1 0.08 0.08 1.5"
+      - "BLACK_CONCRETE 0 0 0.92 0.1 0.1 0.2"
+      - "RED_CONCRETE 0.1 0 -0.02 0.2 0.05 0.7"
+      - "RED_CONCRETE -0.1 0 -0.02 0.2 0.05 0.7"
+      - "ORANGE_CONCRETE 0.17 0.01 -0.4 0.3 0.06 0.5"
+      - "ORANGE_CONCRETE -0.17 0.01 -0.4 0.3 0.06 0.5"
+      - "YELLOW_CONCRETE 0.1 0.02 -0.76 0.2 0.08 0.3"
+      - "YELLOW_CONCRETE -0.1 0.02 -0.76 0.2 0.08 0.3"
+      - "YELLOW_CONCRETE 0 0.14 -0.66 0.1 0.24 0.34"
+      - "ORANGE_CONCRETE 0 0.1 -0.96 0.13 0.18 0.2"
+    presse_a_relier:
+      - "DARK_OAK_PLANKS 0 0.1 0 1.2 0.2 0.8"
+      - "DARK_OAK_PLANKS 0.52 0.75 0 0.14 1.2 0.2"
+      - "DARK_OAK_PLANKS -0.52 0.75 0 0.14 1.2 0.2"
+      - "DARK_OAK_PLANKS 0 1.34 0 1.24 0.16 0.26"
+      - "GOLD_BLOCK 0 1.2 0 0.14 0.7 0.14"
+      - "GOLD_BLOCK 0 1.58 0 0.8 0.09 0.09"
+      - "SPRUCE_PLANKS 0 0.8 0 0.84 0.14 0.6"
+      - "RED_CONCRETE 0 0.68 0 0.7 0.08 0.54"
+      - "SMOOTH_SANDSTONE 0.02 0.52 0.02 0.66 0.24 0.52"
+      - "RED_CONCRETE 0 0.36 0 0.7 0.08 0.54"
+      - "ORANGE_CONCRETE 0 0.26 0 0.6 0.12 0.44"
+    soufflet_d_atelier:
+      - "SPRUCE_PLANKS 0 0.42 -0.05 0.62 0.09 0.7 12"
+      - "SPRUCE_PLANKS 0 0.12 -0.05 0.62 0.09 0.7 -12"
+      - "RED_CONCRETE 0 0.27 -0.12 0.5 0.26 0.5"
+      - "SPRUCE_PLANKS 0 0.53 -0.55 0.16 0.09 0.4 12"
+      - "SPRUCE_PLANKS 0 0.01 -0.55 0.16 0.09 0.4 -12"
+      - "GOLD_BLOCK 0 0.27 0.42 0.24 0.2 0.3"
+      - "GOLD_BLOCK 0 0.27 0.68 0.13 0.13 0.3"
+      - "ORANGE_CONCRETE 0 0.27 0.94 0.24 0.24 0.24"
+      - "YELLOW_CONCRETE 0 0.3 1.14 0.14 0.14 0.2"
+    cachet_de_cire:
+      - "RED_CONCRETE 0 0.5 0 0.8 0.56 0.12"
+      - "RED_CONCRETE 0 0.5 0 0.56 0.8 0.12"
+      - "RED_CONCRETE 0 0.5 0.02 0.68 0.68 0.13"
+      - "ORANGE_CONCRETE 0 0.44 0.09 0.32 0.26 0.05"
+      - "ORANGE_CONCRETE 0.12 0.62 0.09 0.1 0.14 0.05"
+      - "ORANGE_CONCRETE -0.12 0.62 0.09 0.1 0.14 0.05"
+      - "SMOOTH_SANDSTONE 0.16 0.02 -0.03 0.18 0.5 0.05"
+      - "SMOOTH_SANDSTONE -0.16 0.06 -0.03 0.18 0.44 0.05"
+    fer_a_dorer:
+      - "SPRUCE_PLANKS 0 1 0 0.2 0.5 0.2"
+      - "GOLD_BLOCK 0 0.73 0 0.25 0.08 0.25"
+      - "IRON_BLOCK 0 0.5 0 0.1 0.42 0.1"
+      - "IRON_BLOCK 0 0.27 0 0.44 0.12 0.32"
+      - "ORANGE_CONCRETE 0 0.17 0 0.36 0.1 0.24"
+      - "YELLOW_CONCRETE 0 0.06 0 0.5 0.06 0.4"
+    livre_incombustible:
+      - "RED_CONCRETE 0.62 1.7 1.3 1.25 1.6 0.1"
+      - "RED_CONCRETE -0.62 1.7 1.3 1.25 1.6 0.1"
+      - "SMOOTH_SANDSTONE 0.58 1.7 1.4 1.05 1.4 0.12"
+      - "SMOOTH_SANDSTONE -0.58 1.7 1.4 1.05 1.4 0.12"
+      - "GOLD_BLOCK 0 1.7 1.25 0.15 1.65 0.2"
+      - "ORANGE_CONCRETE 0.9 2.55 1.35 0.24 0.3 0.12"
+      - "YELLOW_CONCRETE 0.55 2.6 1.35 0.24 0.44 0.12"
+      - "ORANGE_CONCRETE 0.2 2.55 1.35 0.24 0.3 0.12"
+      - "ORANGE_CONCRETE -0.9 2.55 1.35 0.24 0.3 0.12"
+      - "YELLOW_CONCRETE -0.55 2.6 1.35 0.24 0.44 0.12"
+      - "ORANGE_CONCRETE -0.2 2.55 1.35 0.24 0.3 0.12"
+      - "ORANGE_CONCRETE 0.58 1.65 1.48 0.5 0.6 0.05"
+      - "YELLOW_CONCRETE 0.58 1.52 1.52 0.24 0.3 0.05"
+      - "GRAY_CONCRETE -0.58 2.05 1.48 0.8 0.08 0.05"
+      - "GRAY_CONCRETE -0.58 1.75 1.48 0.8 0.08 0.05"
+      - "GRAY_CONCRETE -0.58 1.45 1.48 0.6 0.08 0.05"
+    pages_en_accordeon:
+      - "SMOOTH_SANDSTONE -1.9 0.55 0 0.7 0.9 0.08"
+      - "SMOOTH_SANDSTONE -1.14 0.6 0.14 0.74 0.95 0.08"
+      - "SMOOTH_SANDSTONE -0.38 0.65 0 0.74 1 0.08"
+      - "SMOOTH_SANDSTONE 0.38 0.65 0.14 0.74 1 0.08"
+      - "SMOOTH_SANDSTONE 1.14 0.6 0 0.74 0.95 0.08"
+      - "SMOOTH_SANDSTONE 1.9 0.55 0.14 0.7 0.9 0.08"
+      - "ORANGE_CONCRETE 1.125 0.12 0.07 2.25 0.24 0.3"
+      - "ORANGE_CONCRETE -1.125 0.12 0.07 2.25 0.24 0.3"
+      - "YELLOW_CONCRETE -1.5 1.2 0.05 0.3 0.4 0.12"
+      - "ORANGE_CONCRETE -0.4 1.35 0.05 0.4 0.5 0.12"
+      - "YELLOW_CONCRETE 0.7 1.28 0.05 0.3 0.4 0.12"
+      - "ORANGE_CONCRETE 1.6 1.15 0.05 0.4 0.4 0.12"
+  p:
+    effets:
+      - {quand: touche, anim: eclate, modele: fer_a_dorer, taille: 0.6}
+  q:
+    remplace: {ORANGE_CONCRETEx6-46df: plume_ardente}
+    effets:
+      - {quand: touche, anim: tombe, modele: fer_a_dorer, taille: 1, duree: 12}
+  w:
+    effets:
+      - {quand: ruee, anim: traine, modele: plume_ardente, n: 3, taille: 0.6}
+      - {quand: lancer, anim: eclate, modele: presse_a_relier, taille: 0.8}
+  e:
+    effets:
+      - {quand: ruee, anim: traine, modele: soufflet_d_atelier, n: 3, taille: 0.7}
+      - {quand: bouclier, anim: porte, modele: cachet_de_cire, taille: 0.7, duree: 40}
+  r:
+    remplace: {PURPLE_CONCRETEx6-45c4: livre_incombustible, PINK_STAINED_GLASSx6-1767: pages_en_accordeon, MAGENTA_STAINED_GLASSx6-6ce7: pages_en_accordeon}
+    effets:
+      - {quand: lancer, anim: ronde, modele: cachet_de_cire, n: 5, taille: 0.45, duree: 70}
+      - {quand: touche, anim: eclate, modele: fer_a_dorer, taille: 0.8}
+
+corail:
+  idee: "Relieuse des coraux : atelier sous la mer, encre de poulpe et livre dans une coquille"
+  base:
+    verre: [BLUE_STAINED_GLASS, CYAN_STAINED_GLASS, PINK_STAINED_GLASS]
+    blocs: [CYAN_CONCRETE, PINK_CONCRETE, WHITE_CONCRETE]
+    lumiere: SEA_LANTERN
+    debris: [TUBE_CORAL_BLOCK, BRAIN_CORAL_BLOCK]
+    objets: [NAUTILUS_SHELL, INK_SAC]
+    arme: DIAMOND
+    son: "block.coral_block.break 1.2"
+  modeles:
+    poisson_carnet:
+      - "BLUE_CONCRETE 0.13 0 0 0.08 0.7 1"
+      - "BLUE_CONCRETE -0.13 0 0 0.08 0.7 1"
+      - "WHITE_CONCRETE 0 0 0.02 0.2 0.6 1"
+      - "PINK_CONCRETE 0 0 -0.52 0.35 0.72 0.1"
+      - "PINK_CONCRETE 0 0.2 -0.78 0.1 0.4 0.44 40"
+      - "PINK_CONCRETE 0 -0.2 -0.78 0.1 0.4 0.44 -40"
+      - "PINK_CONCRETE 0 0.42 0 0.1 0.24 0.5 20"
+      - "WHITE_CONCRETE 0.18 0.12 0.3 0.05 0.2 0.2"
+      - "WHITE_CONCRETE -0.18 0.12 0.3 0.05 0.2 0.2"
+      - "BLACK_CONCRETE 0.21 0.12 0.33 0.04 0.1 0.1"
+      - "BLACK_CONCRETE -0.21 0.12 0.33 0.04 0.1 0.1"
+      - "YELLOW_CONCRETE 0.18 -0.14 -0.05 0.04 0.12 0.4"
+      - "YELLOW_CONCRETE -0.18 -0.14 -0.05 0.04 0.12 0.4"
+    sac_coquille:
+      - "PINK_CONCRETE 0 1.1 -0.42 0.8 0.8 0.24"
+      - "WHITE_CONCRETE 0 1.1 -0.5 0.12 0.9 0.24"
+      - "WHITE_CONCRETE 0.26 1.12 -0.5 0.1 0.76 0.24"
+      - "WHITE_CONCRETE -0.26 1.12 -0.5 0.1 0.76 0.24"
+      - "PINK_CONCRETE 0 1.54 -0.42 0.56 0.14 0.2"
+      - "PINK_CONCRETE 0 0.68 -0.42 0.4 0.14 0.24"
+      - "SPRUCE_PLANKS 0.24 1.2 -0.05 0.08 0.7 0.56"
+      - "SPRUCE_PLANKS -0.24 1.2 -0.05 0.08 0.7 0.56"
+      - "SEA_LANTERN 0 1.1 -0.66 0.22 0.22 0.14"
+    bobine_d_algue:
+      - "PINK_CONCRETE 0 0.08 0 0.7 0.14 0.7"
+      - "GREEN_CONCRETE 0 0.4 0 0.5 0.5 0.5"
+      - "LIME_CONCRETE 0 0.3 0 0.54 0.07 0.54"
+      - "LIME_CONCRETE 0 0.48 0 0.54 0.07 0.54"
+      - "PINK_CONCRETE 0 0.72 0 0.7 0.14 0.7"
+      - "IRON_BLOCK 0.42 0.6 0.1 0.06 1 0.06 20"
+      - "LIME_CONCRETE 0.36 0.22 0.3 0.2 0.05 0.3"
+    tortue_marque_page:
+      - "GREEN_CONCRETE 0 0.3 0 0.8 0.28 0.9"
+      - "CYAN_CONCRETE 0 0.48 0 0.56 0.16 0.62"
+      - "YELLOW_CONCRETE 0 0.57 0 0.2 0.05 0.24"
+      - "LIME_CONCRETE 0 0.34 0.62 0.3 0.28 0.36"
+      - "BLACK_CONCRETE 0.16 0.4 0.68 0.03 0.1 0.1"
+      - "BLACK_CONCRETE -0.16 0.4 0.68 0.03 0.1 0.1"
+      - "LIME_CONCRETE 0.56 0.2 0.3 0.5 0.07 0.24"
+      - "LIME_CONCRETE -0.56 0.2 0.3 0.5 0.07 0.24"
+      - "LIME_CONCRETE 0.46 0.2 -0.38 0.3 0.07 0.2"
+      - "LIME_CONCRETE -0.46 0.2 -0.38 0.3 0.07 0.2"
+      - "RED_CONCRETE 0 0.3 -0.7 0.2 0.05 0.6"
+    poulpe_encrier:
+      - "LIGHT_BLUE_CONCRETE 0 0.2 0 0.8 0.36 0.8"
+      - "WHITE_CONCRETE 0 0.4 0 0.6 0.08 0.6"
+      - "PINK_CONCRETE 0 0.76 0 0.6 0.6 0.54"
+      - "PINK_CONCRETE 0 1.08 0 0.44 0.12 0.4"
+      - "WHITE_CONCRETE 0.15 0.72 0.28 0.18 0.2 0.05"
+      - "WHITE_CONCRETE -0.15 0.72 0.28 0.18 0.2 0.05"
+      - "BLACK_CONCRETE 0.14 0.7 0.31 0.09 0.11 0.04"
+      - "BLACK_CONCRETE -0.14 0.7 0.31 0.09 0.11 0.04"
+      - "PINK_CONCRETE 0.46 0.34 0.2 0.13 0.4 0.13"
+      - "PINK_CONCRETE -0.46 0.34 0.2 0.13 0.4 0.13"
+      - "PINK_CONCRETE 0.24 0.3 0.46 0.13 0.36 0.13"
+      - "PINK_CONCRETE -0.24 0.3 0.46 0.13 0.36 0.13"
+      - "YELLOW_CONCRETE 0.52 0.9 0.2 0.08 0.7 0.08 15"
+      - "BLACK_CONCRETE 0 0.1 0.5 0.4 0.05 0.3"
+    livre_coquille:
+      - "PINK_CONCRETE 0.62 1.7 1.3 1.25 1.4 0.1"
+      - "PINK_CONCRETE -0.62 1.7 1.3 1.25 1.4 0.1"
+      - "PINK_CONCRETE 0.6 2.46 1.3 0.8 0.2 0.1"
+      - "PINK_CONCRETE -0.6 2.46 1.3 0.8 0.2 0.1"
+      - "WHITE_CONCRETE 0.58 1.7 1.4 1.05 1.2 0.12"
+      - "WHITE_CONCRETE -0.58 1.7 1.4 1.05 1.2 0.12"
+      - "SEA_LANTERN 0 2.5 1.3 0.3 0.3 0.24"
+      - "CYAN_CONCRETE 0 1.65 1.3 0.14 1.5 0.24"
+      - "BLUE_CONCRETE 0.58 1.45 1.48 0.8 0.24 0.05"
+      - "BLUE_CONCRETE 0.4 1.65 1.48 0.3 0.2 0.05"
+      - "ORANGE_CONCRETE 0.7 1.95 1.48 0.3 0.16 0.05"
+      - "BLACK_CONCRETE -0.58 2 1.48 0.8 0.08 0.05"
+      - "BLACK_CONCRETE -0.58 1.72 1.48 0.8 0.08 0.05"
+      - "BLACK_CONCRETE -0.58 1.44 1.48 0.6 0.08 0.05"
+    vague_et_bateau:
+      - "BLUE_CONCRETE 1.125 0.2 -0.3 2.25 0.4 0.9"
+      - "BLUE_CONCRETE -1.125 0.2 -0.3 2.25 0.4 0.9"
+      - "CYAN_CONCRETE 0.9 0.55 -0.2 1.8 0.5 0.6"
+      - "CYAN_CONCRETE -0.9 0.55 -0.2 1.8 0.5 0.6"
+      - "WHITE_CONCRETE -1.3 0.86 0 0.9 0.16 0.6"
+      - "WHITE_CONCRETE 1.3 0.86 0 0.9 0.16 0.6"
+      - "WHITE_CONCRETE 0.95 0.44 0.3 1.9 0.1 0.24"
+      - "WHITE_CONCRETE -0.95 0.44 0.3 1.9 0.1 0.24"
+      - "YELLOW_CONCRETE 0 0.92 0 0.9 0.24 0.5"
+      - "YELLOW_CONCRETE 0 1.14 0 1.4 0.22 0.56"
+      - "ORANGE_CONCRETE 0 1.4 0 0.7 0.32 0.14"
+      - "ORANGE_CONCRETE 0 1.68 0 0.34 0.26 0.13"
+      - "PINK_CONCRETE 1.95 0.55 -0.1 0.24 0.4 0.24"
+  p:
+    effets:
+      - {quand: touche, anim: eclate, modele: bobine_d_algue, taille: 0.6}
+  q:
+    remplace: {ORANGE_CONCRETEx6-46df: poisson_carnet}
+    effets:
+      - {quand: touche, anim: envole, modele: bobine_d_algue, taille: 0.7}
+  w:
+    effets:
+      - {quand: lancer, anim: dos, modele: sac_coquille, taille: 1, duree: 40}
+      - {quand: ruee, anim: traine, modele: poisson_carnet, n: 3, taille: 0.6}
+  e:
+    effets:
+      - {quand: bouclier, anim: ronde, modele: tortue_marque_page, n: 2, taille: 0.6, duree: 50}
+  r:
+    remplace: {PURPLE_CONCRETEx6-45c4: livre_coquille, PINK_STAINED_GLASSx6-1767: vague_et_bateau, MAGENTA_STAINED_GLASSx6-6ce7: vague_et_bateau}
+    effets:
+      - {quand: lancer, anim: porte, modele: poulpe_encrier, taille: 0.9, duree: 70}
+      - {quand: touche, anim: envole, modele: tortue_marque_page, taille: 0.6}

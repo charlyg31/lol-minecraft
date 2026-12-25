@@ -1,0 +1,164 @@
+# Syndra : deux souffleuses de verre. Sa sphère devient la pièce qu'elle vient de souffler.
+hiver:
+  idee: "Souffleuse d'hiver : boules à neige, sapin et pingouin de verre, canne à souffler et four rougeoyant"
+  base:
+    verre: [BLUE_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [BLUE_CONCRETE, LIGHT_BLUE_CONCRETE, SNOW_BLOCK]
+    lumiere: SEA_LANTERN
+    debris: [SNOW_BLOCK, PACKED_ICE]
+    objets: [SNOWBALL, GLASS_BOTTLE]
+    arme: DIAMOND
+    son: "block.glass.place 1.5"
+  modeles:
+    boule_neige:                  # boule à neige, petite maison à l'intérieur
+      - "SPRUCE_PLANKS 0 -0.42 0 0.72 0.2 0.72"
+      - "GOLD_BLOCK 0 -0.3 0 0.62 0.07 0.62"
+      - "LIGHT_BLUE_STAINED_GLASS 0 0.1 0 0.86 0.74 0.86"
+      - "SNOW_BLOCK 0 -0.2 0 0.74 0.14 0.74"
+      - "RED_CONCRETE 0 -0.02 0 0.32 0.24 0.28"
+      - "SNOW_BLOCK 0 0.14 0 0.42 0.1 0.36"
+      - "SNOW_BLOCK 0 0.23 0 0.22 0.09 0.32"
+      - "YELLOW_CONCRETE 0 -0.02 0.15 0.1 0.12 0.03"
+      - "SNOW_BLOCK 0.26 0.3 0.2 0.07 0.07 0.07"
+      - "SNOW_BLOCK -0.24 0.26 -0.14 0.07 0.07 0.07"
+      - "SNOW_BLOCK -0.2 0.1 0.28 0.07 0.07 0.07"
+    canne_souffler:               # canne et sa goutte de verre en fusion
+      - "IRON_BLOCK 0 0.5 -0.4 0.08 0.08 1.3"
+      - "SPRUCE_PLANKS 0 0.5 -0.7 0.14 0.14 0.4"
+      - "ORANGE_CONCRETE 0 0.5 0.36 0.3 0.3 0.24"
+      - "ORANGE_STAINED_GLASS 0 0.5 0.66 0.6 0.6 0.5"
+      - "YELLOW_CONCRETE 0 0.5 0.62 0.28 0.28 0.3"
+      - "WHITE_CONCRETE 0.16 0.68 0.92 0.12 0.12 0.03"
+    sapin_verre:
+      - "SPRUCE_LOG 0 0.12 0 0.2 0.24 0.2"
+      - "CYAN_CONCRETE 0 0.4 0 1 0.3 1"
+      - "SNOW_BLOCK 0 0.57 0 0.84 0.07 0.84"
+      - "CYAN_CONCRETE 0 0.74 0 0.74 0.28 0.74"
+      - "SNOW_BLOCK 0 0.9 0 0.6 0.07 0.6"
+      - "CYAN_CONCRETE 0 1.06 0 0.48 0.28 0.48"
+      - "CYAN_CONCRETE 0 1.3 0 0.24 0.22 0.24"
+      - "YELLOW_CONCRETE 0 1.5 0 0.18 0.2 0.18"
+      - "RED_CONCRETE 0.3 0.42 0.5 0.15 0.15 0.12"
+      - "LIGHT_BLUE_CONCRETE -0.24 0.38 0.5 0.15 0.15 0.12"
+      - "RED_CONCRETE -0.1 0.76 0.38 0.14 0.14 0.12"
+    pingouin_verre:
+      - "BLUE_CONCRETE 0 0.42 0 0.5 0.7 0.44"
+      - "WHITE_CONCRETE 0 0.36 0.2 0.36 0.52 0.1"
+      - "BLUE_CONCRETE 0 0.92 0 0.42 0.34 0.4"
+      - "WHITE_CONCRETE 0 0.9 0.19 0.3 0.18 0.06"
+      - "ORANGE_CONCRETE 0 0.86 0.29 0.12 0.08 0.18"
+      - "BLACK_CONCRETE 0.1 0.95 0.215 0.06 0.08 0.04"
+      - "BLACK_CONCRETE -0.1 0.95 0.215 0.06 0.08 0.04"
+      - "LIGHT_BLUE_CONCRETE 0.3 0.46 0 0.1 0.5 0.24"
+      - "LIGHT_BLUE_CONCRETE -0.3 0.46 0 0.1 0.5 0.24"
+      - "ORANGE_CONCRETE 0.13 0.04 0.14 0.18 0.08 0.3"
+      - "ORANGE_CONCRETE -0.13 0.04 0.14 0.18 0.08 0.3"
+    four_verrier:                 # four de briques, gueule en feu, neige sur le toit
+      - "BRICKS 0 0.45 0 1.1 0.9 1"
+      - "BRICKS 0 1 0 0.8 0.24 0.76"
+      - "SNOW_BLOCK 0 1.15 0 0.84 0.1 0.8"
+      - "BRICKS 0.2 1.36 -0.15 0.3 0.4 0.3"
+      - "SNOW_BLOCK 0.2 1.58 -0.15 0.36 0.08 0.36"
+      - "BLACK_CONCRETE 0 0.42 0.49 0.66 0.56 0.06"
+      - "ORANGE_CONCRETE 0 0.34 0.52 0.5 0.36 0.05"
+      - "YELLOW_CONCRETE 0 0.28 0.55 0.28 0.22 0.04"
+      - "IRON_BLOCK 0 0.08 0.6 0.8 0.08 0.24"
+  q:
+    remplace: {CRYING_OBSIDIANx3-cabe: boule_neige}
+    effets:
+      - {quand: impact, anim: eclate, modele: sapin_verre, taille: 0.9}
+  w:
+    effets:
+      - {quand: lancer, anim: ronde, modele: pingouin_verre, n: 3, taille: 0.6, duree: 30}
+      - {quand: impact, anim: jaillit, modele: sapin_verre, n: 3, taille: 0.8, duree: 22}
+  e:
+    effets:
+      - {quand: touche, anim: envole, modele: canne_souffler, taille: 0.6}
+      - {quand: coup, anim: fonce, modele: pingouin_verre, n: 4, taille: 0.7}
+  r:
+    remplace: {CRYING_OBSIDIANx3-cabe: boule_neige}
+    effets:
+      - {quand: lancer, anim: porte, modele: canne_souffler, taille: 0.9, duree: 40}
+      - {quand: impact, anim: tombe, modele: four_verrier, taille: 1.3, duree: 24}
+
+automne:
+  idee: "Souffleuse d'automne : citrouilles soufflées, hibou lampe, champignons de verre et vitrail de feuilles"
+  base:
+    verre: [BROWN_STAINED_GLASS, ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [BROWN_TERRACOTTA, ORANGE_CONCRETE, YELLOW_TERRACOTTA]
+    lumiere: SHROOMLIGHT
+    debris: [ORANGE_WOOL, YELLOW_WOOL]
+    objets: [HONEY_BOTTLE, PUMPKIN_PIE]
+    arme: COPPER
+    son: "block.glass.break 0.8"
+  modeles:
+    citrouille_verre:             # citrouille en verre, bougie dedans
+      - "ORANGE_STAINED_GLASS 0 0 0 0.9 0.6 0.9"
+      - "ORANGE_CONCRETE 0.38 0 0 0.18 0.66 0.3"
+      - "ORANGE_CONCRETE -0.38 0 0 0.18 0.66 0.3"
+      - "ORANGE_CONCRETE 0 0 0.38 0.3 0.66 0.18"
+      - "ORANGE_CONCRETE 0 0 -0.38 0.3 0.66 0.18"
+      - "SHROOMLIGHT 0 -0.05 0 0.3 0.36 0.3"
+      - "GREEN_CONCRETE 0 0.4 0 0.16 0.26 0.16"
+      - "LIME_CONCRETE 0.16 0.36 0.08 0.26 0.06 0.18"
+    hibou_lampe:                  # hibou de verre, yeux allumés
+      - "BROWN_CONCRETE 0 0.4 0 0.54 0.7 0.44"
+      - "ORANGE_TERRACOTTA 0 0.34 0.2 0.34 0.44 0.08"
+      - "BROWN_CONCRETE 0 0.88 0 0.6 0.36 0.48"
+      - "YELLOW_CONCRETE 0.15 0.9 0.24 0.22 0.22 0.06"
+      - "YELLOW_CONCRETE -0.15 0.9 0.24 0.22 0.22 0.06"
+      - "BLACK_CONCRETE 0.15 0.9 0.28 0.1 0.12 0.04"
+      - "BLACK_CONCRETE -0.15 0.9 0.28 0.1 0.12 0.04"
+      - "ORANGE_CONCRETE 0 0.79 0.28 0.09 0.14 0.1"
+      - "BROWN_CONCRETE 0.22 1.13 0.04 0.14 0.18 0.14"
+      - "BROWN_CONCRETE -0.22 1.13 0.04 0.14 0.18 0.14"
+      - "ORANGE_TERRACOTTA 0.31 0.4 0 0.1 0.5 0.34"
+      - "ORANGE_TERRACOTTA -0.31 0.4 0 0.1 0.5 0.34"
+    champignons_verre:            # trois champignons, chapeaux de verre rouge
+      - "SMOOTH_SANDSTONE 0 0.35 0 0.2 0.7 0.2"
+      - "RED_CONCRETE 0 0.76 0 0.8 0.18 0.8"
+      - "RED_CONCRETE 0 0.92 0 0.5 0.16 0.5"
+      - "WHITE_CONCRETE 0.2 0.86 0.25 0.12 0.06 0.12"
+      - "WHITE_CONCRETE -0.24 0.86 0.1 0.13 0.06 0.13"
+      - "WHITE_CONCRETE 0.02 1.01 0.05 0.14 0.05 0.14"
+      - "SMOOTH_SANDSTONE 0.42 0.18 0.3 0.12 0.36 0.12"
+      - "ORANGE_CONCRETE 0.42 0.4 0.3 0.4 0.14 0.4"
+      - "SMOOTH_SANDSTONE -0.42 0.14 0.26 0.1 0.28 0.1"
+      - "YELLOW_CONCRETE -0.42 0.32 0.26 0.32 0.12 0.32"
+    vitrail_feuille:              # losange de vitrail, feuille au milieu
+      - "BLACK_CONCRETE 0 0.7 -0.02 0.94 0.94 0.06"
+      - "ORANGE_CONCRETE 0.23 0.93 0.02 0.38 0.38 0.06"
+      - "YELLOW_CONCRETE -0.23 0.93 0.02 0.38 0.38 0.06"
+      - "YELLOW_CONCRETE 0.23 0.47 0.02 0.38 0.38 0.06"
+      - "ORANGE_CONCRETE -0.23 0.47 0.02 0.38 0.38 0.06"
+      - "RED_CONCRETE 0 0.72 0.06 0.34 0.36 0.06"
+      - "RED_CONCRETE 0 0.98 0.06 0.16 0.18 0.05"
+      - "RED_CONCRETE 0 0.83 0.06 0.62 0.13 0.05"
+      - "RED_CONCRETE 0 0.6 0.06 0.5 0.12 0.05"
+      - "BLACK_CONCRETE 0 0.42 0.06 0.06 0.24 0.05"
+    carafe_cidre:                 # carafe ventrue à demi pleine
+      - "ORANGE_CONCRETE 0 0.24 0 0.6 0.36 0.6"
+      - "WHITE_STAINED_GLASS 0 0.35 0 0.74 0.66 0.74"
+      - "WHITE_STAINED_GLASS 0 0.86 0 0.3 0.4 0.3"
+      - "WHITE_CONCRETE 0 1.06 0 0.4 0.07 0.4"
+      - "SPRUCE_PLANKS 0 1.18 0 0.22 0.2 0.22"
+      - "YELLOW_CONCRETE 0 0.44 0 0.58 0.06 0.58"
+      - "RED_CONCRETE 0 0.36 0.38 0.24 0.24 0.04"
+      - "GREEN_CONCRETE 0.04 0.52 0.38 0.06 0.1 0.04"
+  q:
+    remplace: {CRYING_OBSIDIANx3-cabe: citrouille_verre}
+    effets:
+      - {quand: impact, anim: jaillit, modele: champignons_verre, taille: 0.9, duree: 16}
+  w:
+    effets:
+      - {quand: zone, anim: couronne, modele: carafe_cidre, n: 5, taille: 0.5, duree: 16}
+      - {quand: impact, anim: eclate, modele: carafe_cidre, taille: 1.4}
+  e:
+    effets:
+      - {quand: coup, anim: ronde, modele: vitrail_feuille, n: 4, taille: 0.8, duree: 16}
+      - {quand: touche, anim: envole, modele: vitrail_feuille, taille: 0.6}
+  r:
+    remplace: {CRYING_OBSIDIANx3-cabe: citrouille_verre}
+    effets:
+      - {quand: lancer, anim: porte, modele: hibou_lampe, taille: 0.9, duree: 50}
+      - {quand: impact, anim: couronne, modele: champignons_verre, n: 6, taille: 0.9, duree: 26}

@@ -10,10 +10,10 @@ import org.bukkit.scheduler.BukkitTask;
  */
 public abstract class EffectTask implements Runnable {
 
-    private final SkinFx.Theme theme = SkinFx.current();
+    private final SkinFx.Look look = SkinFx.current();
     private BukkitTask task;
 
-    private Runnable themed() { return () -> SkinFx.in(theme, this); }
+    private Runnable themed() { return () -> SkinFx.in(look, this); }
 
     public BukkitTask runTask(Plugin plugin) { return task = Bukkit.getScheduler().runTask(plugin, themed()); }
     public BukkitTask runTaskLater(Plugin plugin, long delay) { return task = Bukkit.getScheduler().runTaskLater(plugin, themed(), delay); }

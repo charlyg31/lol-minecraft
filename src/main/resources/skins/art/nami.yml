@@ -1,0 +1,198 @@
+# Nami : la plage du volcan, puis le poste de secours du récif
+braise:
+  idee: "Sauveteuse de la plage du volcan : bouées, fusées de détresse, gilet et canot qui surfe sur la lave"
+  base:
+    verre: [RED_STAINED_GLASS, ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [RED_CONCRETE, ORANGE_CONCRETE, WHITE_CONCRETE]
+    lumiere: SHROOMLIGHT
+    debris: [ORANGE_CONCRETE, MAGMA_BLOCK]
+    objets: [MAGMA_CREAM, FIREWORK_ROCKET]
+    arme: COPPER
+    son: "entity.firework_rocket.launch 0.9"
+  modeles:
+    bouee:
+      - ORANGE_CONCRETE 0 0 0.6 0.7 0.3 0.32
+      - ORANGE_CONCRETE 0 0 -0.6 0.7 0.3 0.32
+      - ORANGE_CONCRETE 0.6 0 0 0.32 0.3 0.7
+      - ORANGE_CONCRETE -0.6 0 0 0.32 0.3 0.7
+      - WHITE_CONCRETE 0.44 0 0.44 0.38 0.33 0.38
+      - WHITE_CONCRETE -0.44 0 0.44 0.38 0.33 0.38
+      - WHITE_CONCRETE 0.44 0 -0.44 0.38 0.33 0.38
+      - WHITE_CONCRETE -0.44 0 -0.44 0.38 0.33 0.38
+    fusee_detresse:
+      - RED_CONCRETE 0 0 0.05 0.32 0.32 0.8
+      - WHITE_CONCRETE 0 0 0.1 0.34 0.34 0.16
+      - WHITE_CONCRETE 0 0 0.52 0.22 0.22 0.18
+      - RED_CONCRETE 0 0 0.66 0.11 0.11 0.14
+      - WHITE_CONCRETE 0 0 -0.3 0.7 0.07 0.28
+      - WHITE_CONCRETE 0 0 -0.3 0.07 0.7 0.27
+      - SHROOMLIGHT 0 0 -0.48 0.26 0.26 0.28
+      - ORANGE_STAINED_GLASS 0 0 -0.75 0.36 0.36 0.4
+      - YELLOW_STAINED_GLASS 0 0 -1.05 0.18 0.18 0.4
+    gilet:
+      - ORANGE_CONCRETE 0.2 1.12 0.2 0.3 0.7 0.18
+      - ORANGE_CONCRETE -0.2 1.12 0.2 0.3 0.7 0.18
+      - ORANGE_CONCRETE 0 1.1 -0.22 0.66 0.74 0.18
+      - ORANGE_CONCRETE 0.36 1.02 0 0.12 0.54 0.32
+      - ORANGE_CONCRETE -0.36 1.02 0 0.12 0.54 0.32
+      - YELLOW_CONCRETE 0 1.18 0.02 0.8 0.1 0.62
+      - YELLOW_CONCRETE 0 0.9 0.02 0.8 0.1 0.62
+      - BLACK_CONCRETE 0 1.05 0.32 0.14 0.44 0.06
+      - WHITE_WOOL 0 1.54 -0.2 0.6 0.2 0.2
+    sifflet:
+      - RED_CONCRETE 0 0.4 -0.1 0.3 0.6 0.5
+      - RED_CONCRETE 0 0.4 -0.1 0.3 0.46 0.66
+      - RED_CONCRETE 0 0.6 0.38 0.28 0.2 0.6
+      - BLACK_CONCRETE 0 0.71 0.18 0.2 0.05 0.18
+      - WHITE_CONCRETE 0 0.6 0.66 0.3 0.22 0.1
+      - YELLOW_CONCRETE 0 0.4 -0.46 0.1 0.2 0.12
+      - YELLOW_CONCRETE 0 0.75 -0.65 0.06 0.8 0.06 -25
+    chaise_sauveteur:
+      - WHITE_CONCRETE 0.36 0.6 0.3 0.1 1.3 0.1 -8
+      - WHITE_CONCRETE -0.36 0.6 0.3 0.1 1.3 0.1 -8
+      - WHITE_CONCRETE 0.36 0.6 -0.3 0.1 1.3 0.1 8
+      - WHITE_CONCRETE -0.36 0.6 -0.3 0.1 1.3 0.1 8
+      - WHITE_CONCRETE 0 0.4 0.33 0.66 0.08 0.07
+      - WHITE_CONCRETE 0 0.8 0.28 0.66 0.08 0.07
+      - RED_CONCRETE 0 1.26 0 0.9 0.12 0.66
+      - RED_CONCRETE 0 1.6 -0.3 0.9 0.6 0.1
+      - YELLOW_CONCRETE 0 2.3 -0.05 1.3 0.1 1.2
+      - RED_CONCRETE 0 2.4 -0.05 0.8 0.12 0.7
+      - WHITE_CONCRETE 0 1.85 -0.38 0.08 0.9 0.08
+    vague_et_canot:
+      - RED_STAINED_GLASS 0 1.05 -0.3 1.7 2.1 0.9 7
+      - RED_STAINED_GLASS 1.65 0.85 -0.3 1.6 1.7 0.9 7
+      - RED_STAINED_GLASS -1.65 0.85 -0.3 1.6 1.7 0.9 7
+      - ORANGE_STAINED_GLASS 0 1.9 0.2 1.7 0.5 1.1 28
+      - ORANGE_STAINED_GLASS 1.65 1.55 0.2 1.6 0.5 1.1 28
+      - ORANGE_STAINED_GLASS -1.65 1.55 0.2 1.6 0.5 1.1 28
+      - SHROOMLIGHT 0 1.7 0.72 1.68 0.26 0.34 30
+      - SHROOMLIGHT 1.65 1.35 0.72 1.58 0.26 0.34 30
+      - SHROOMLIGHT -1.65 1.35 0.72 1.58 0.26 0.34 30
+      - ORANGE_CONCRETE 0 2.4 0 0.84 0.2 1.6 14
+      - WHITE_CONCRETE 0.42 2.56 0 0.2 0.24 1.6 14
+      - WHITE_CONCRETE -0.42 2.56 0 0.2 0.24 1.6 14
+      - WHITE_CONCRETE 0 2.4 0.82 0.7 0.26 0.24 14
+      - SPRUCE_PLANKS 0 2.6 0.05 0.8 0.08 0.24 14
+  q:
+    remplace: {LIGHT_BLUE_STAINED_GLASSx2-326d: bouee}
+    effets:
+      - {quand: impact, anim: eclate, modele: bouee, taille: 1.4}
+  w:
+    projectile: {modele: fusee_detresse, taille: 1.1}
+    effets:
+      - {quand: touche, anim: envole, modele: fusee_detresse, taille: 0.7}
+  e:
+    effets:
+      - {quand: lancer, anim: dos, modele: gilet, taille: 1, duree: 40}
+      - {quand: zone, anim: ronde, modele: sifflet, n: 3, taille: 0.45}
+  r:
+    remplace: {BLUE_STAINED_GLASSx20-5112: vague_et_canot}
+    effets:
+      - {quand: lancer, anim: jaillit, modele: chaise_sauveteur, taille: 1, duree: 24}
+      - {quand: touche, anim: tombe, modele: bouee, taille: 1, duree: 16}
+
+corail:
+  idee: "Poste de secours du récif : méduse-brancard, hippocampe express, crabe gyrophare et baleine en renfort"
+  base:
+    verre: [CYAN_STAINED_GLASS, PINK_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [CYAN_CONCRETE, BRAIN_CORAL_BLOCK, WHITE_CONCRETE]
+    lumiere: SEA_LANTERN
+    debris: [BRAIN_CORAL_BLOCK, TUBE_CORAL_BLOCK]
+    objets: [NAUTILUS_SHELL, SEA_PICKLE]
+    arme: DIAMOND
+    son: "entity.dolphin.play 1"
+  modeles:
+    meduse:
+      - PINK_STAINED_GLASS 0 1.16 0 1.04 0.56 1.04
+      - PINK_STAINED_GLASS 0 1.52 0 0.74 0.2 0.74
+      - MAGENTA_CONCRETE 0 1.2 0 0.4 0.4 0.4
+      - PINK_CONCRETE 0 0.88 0.44 0.8 0.14 0.12
+      - PINK_CONCRETE 0 0.88 -0.44 0.8 0.14 0.12
+      - PINK_CONCRETE 0.44 0.88 0 0.12 0.14 0.8
+      - PINK_CONCRETE -0.44 0.88 0 0.12 0.14 0.8
+      - WHITE_CONCRETE 0.12 0.6 0.1 0.14 0.7 0.14 12
+      - WHITE_CONCRETE -0.12 0.5 -0.1 0.14 0.9 0.14 -10
+      - MAGENTA_CONCRETE 0.26 0.4 -0.18 0.08 1 0.08 -14
+      - MAGENTA_CONCRETE -0.28 0.45 0.2 0.08 0.9 0.08 14
+      - BLACK_CONCRETE 0.2 1.12 0.52 0.12 0.16 0.05
+      - BLACK_CONCRETE -0.2 1.12 0.52 0.12 0.16 0.05
+    hippocampe:
+      - YELLOW_CONCRETE 0 1.25 0.05 0.3 0.34 0.36
+      - YELLOW_CONCRETE 0 1.2 0.38 0.16 0.16 0.4
+      - YELLOW_CONCRETE 0 0.96 -0.06 0.26 0.34 0.26
+      - YELLOW_CONCRETE 0 0.66 0.06 0.36 0.44 0.4
+      - YELLOW_CONCRETE 0 0.34 -0.02 0.26 0.32 0.28
+      - YELLOW_CONCRETE 0 0.1 0.08 0.2 0.18 0.36
+      - YELLOW_CONCRETE 0 0.24 0.3 0.18 0.2 0.14
+      - ORANGE_CONCRETE 0 1.46 0 0.1 0.16 0.3
+      - ORANGE_CONCRETE 0 0.7 -0.26 0.08 0.44 0.3
+      - BLACK_CONCRETE 0.16 1.3 0.1 0.05 0.12 0.12
+      - BLACK_CONCRETE -0.16 1.3 0.1 0.05 0.12 0.12
+      - RED_CONCRETE 0 0.7 0.27 0.2 0.2 0.06
+    tortue_brancard:
+      - GREEN_CONCRETE 0 0.34 0 0.9 0.3 1
+      - GREEN_CONCRETE 0 0.52 0 0.66 0.2 0.76
+      - LIME_CONCRETE 0 0.34 0.68 0.32 0.3 0.42
+      - BLACK_CONCRETE 0.17 0.4 0.76 0.05 0.1 0.1
+      - BLACK_CONCRETE -0.17 0.4 0.76 0.05 0.1 0.1
+      - LIME_CONCRETE 0.6 0.2 0.32 0.5 0.09 0.3
+      - LIME_CONCRETE -0.6 0.2 0.32 0.5 0.09 0.3
+      - LIME_CONCRETE 0.5 0.2 -0.46 0.32 0.09 0.24
+      - LIME_CONCRETE -0.5 0.2 -0.46 0.32 0.09 0.24
+      - WHITE_CONCRETE 0 0.7 -0.04 0.54 0.16 0.84
+      - PINK_CONCRETE 0 0.82 0.24 0.46 0.12 0.24
+      - RED_CONCRETE 0 0.72 -0.3 0.57 0.17 0.14
+    crabe_gyrophare:
+      - ORANGE_CONCRETE 0 0.38 0 0.9 0.36 0.6
+      - ORANGE_CONCRETE 0.62 0.5 0.32 0.36 0.3 0.34
+      - ORANGE_CONCRETE -0.62 0.5 0.32 0.36 0.3 0.34
+      - WHITE_CONCRETE 0.2 0.66 0.22 0.12 0.24 0.12
+      - WHITE_CONCRETE -0.2 0.66 0.22 0.12 0.24 0.12
+      - BLACK_CONCRETE 0.2 0.76 0.29 0.08 0.1 0.05
+      - BLACK_CONCRETE -0.2 0.76 0.29 0.08 0.1 0.05
+      - WHITE_CONCRETE 0 0.6 -0.1 0.4 0.1 0.3
+      - BLUE_CONCRETE 0 0.76 -0.1 0.28 0.26 0.24
+      - ORANGE_CONCRETE 0 0.14 0.18 1.16 0.24 0.1
+      - ORANGE_CONCRETE 0 0.14 -0.06 1.2 0.24 0.1
+    palourde:
+      - PINK_CONCRETE 0 0.14 0 1.1 0.24 0.8
+      - PINK_CONCRETE 0 0.62 -0.36 1.1 0.86 0.2 -20
+      - PINK_CONCRETE 0 1.08 -0.5 0.7 0.24 0.18 -20
+      - MAGENTA_CONCRETE 0.28 0.62 -0.26 0.08 0.8 0.08 -20
+      - MAGENTA_CONCRETE -0.28 0.62 -0.26 0.08 0.8 0.08 -20
+      - MAGENTA_CONCRETE 0 0.28 0.02 0.9 0.08 0.62
+      - WHITE_CONCRETE 0 0.44 0.06 0.32 0.32 0.32
+    baleine:
+      - BLUE_CONCRETE 0 1.4 -0.1 3 1.6 2
+      - BLUE_CONCRETE 0 2.2 -0.2 2.3 0.3 1.6
+      - LIGHT_BLUE_CONCRETE 0 0.6 0 2.8 0.6 2.05
+      - WHITE_CONCRETE 0 0.84 0.92 2.6 0.1 0.08
+      - WHITE_CONCRETE 0.96 1.5 0.92 0.4 0.4 0.08
+      - WHITE_CONCRETE -0.96 1.5 0.92 0.4 0.4 0.08
+      - BLACK_CONCRETE 0.92 1.46 0.97 0.22 0.26 0.06
+      - BLACK_CONCRETE -0.92 1.46 0.97 0.22 0.26 0.06
+      - BLUE_CONCRETE 1.95 0.8 0.1 1.1 0.18 0.7
+      - BLUE_CONCRETE -1.95 0.8 0.1 1.1 0.18 0.7
+      - WHITE_STAINED_GLASS 0 2.65 -0.2 0.24 0.7 0.24
+      - WHITE_CONCRETE 0.3 2.96 -0.2 0.4 0.18 0.24
+      - WHITE_CONCRETE -0.3 2.96 -0.2 0.4 0.18 0.24
+      - RED_CONCRETE 0 2.02 0.72 1.4 0.34 0.4
+      - WHITE_CONCRETE 0 2.02 0.93 1 0.12 0.05
+  q:
+    remplace: {LIGHT_BLUE_STAINED_GLASSx2-326d: meduse}
+    effets:
+      - {quand: zone, anim: couronne, modele: meduse, n: 5, taille: 0.4}
+  w:
+    projectile: {modele: hippocampe, taille: 1.1}
+    effets:
+      - {quand: touche, anim: eclate, modele: hippocampe, taille: 0.7}
+  e:
+    effets:
+      - {quand: lancer, anim: porte, modele: crabe_gyrophare, taille: 0.8, duree: 40}
+      - {quand: zone, anim: ronde, modele: tortue_brancard, n: 3, taille: 0.45}
+  r:
+    remplace: {BLUE_STAINED_GLASSx20-5112: baleine}
+    effets:
+      - {quand: lancer, anim: ronde, modele: crabe_gyrophare, n: 4, taille: 0.5}
+      - {quand: impact, anim: jaillit, modele: palourde, taille: 1.4, duree: 18}

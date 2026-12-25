@@ -1,0 +1,210 @@
+# Swain : la partie d'échecs au jardin, puis la revanche sous l'orage
+printemps:
+  idee: "Partie d'échecs au jardin : pièces en buis taillé, damier de pique-nique, reine des abeilles et ailes en damier"
+  base:
+    verre: [GREEN_STAINED_GLASS, LIME_STAINED_GLASS, PINK_STAINED_GLASS]
+    blocs: [GREEN_CONCRETE, LIME_CONCRETE, PINK_CONCRETE]
+    lumiere: VERDANT_FROGLIGHT
+    debris: [AZALEA_LEAVES, CHERRY_LEAVES]
+    objets: [SHEARS, DANDELION]
+    arme: WOODEN
+    son: "block.azalea_leaves.break 0.7"
+  modeles:
+    pion_buis:
+      - ORANGE_TERRACOTTA 0 0.16 0 0.6 0.32 0.6
+      - ORANGE_TERRACOTTA 0 0.34 0 0.7 0.1 0.7
+      - LIME_CONCRETE 0 0.54 0 0.54 0.3 0.54
+      - LIME_CONCRETE 0 0.84 0 0.3 0.34 0.3
+      - LIME_CONCRETE 0 1.02 0 0.46 0.08 0.46
+      - LIME_CONCRETE 0 1.26 0 0.42 0.42 0.42
+      - PINK_CONCRETE 0.14 1.36 0.2 0.14 0.14 0.08
+      - YELLOW_CONCRETE -0.18 0.58 0.27 0.12 0.12 0.06
+    damier_pique_nique:
+      - WHITE_CONCRETE 0 0 0 3 0.2 2.1
+      - RED_CONCRETE -1.12 0.02 0.65 0.74 0.21 0.68
+      - RED_CONCRETE 0.38 0.02 0.65 0.74 0.21 0.68
+      - RED_CONCRETE -0.37 0.02 -0.03 0.74 0.21 0.68
+      - RED_CONCRETE 1.12 0.02 -0.03 0.74 0.21 0.68
+      - RED_CONCRETE -1.12 0.02 -0.7 0.74 0.21 0.68
+      - RED_CONCRETE 0.38 0.02 -0.7 0.74 0.21 0.68
+      - BROWN_WOOL -0.4 0.32 0.1 0.8 0.44 0.56
+      - YELLOW_TERRACOTTA -0.4 0.56 0.1 0.88 0.08 0.64
+      - YELLOW_TERRACOTTA -0.4 0.8 0.1 0.1 0.1 0.6
+      - LIME_CONCRETE 0.7 0.34 0.4 0.3 0.4 0.3
+      - LIME_CONCRETE 0.7 0.62 0.4 0.24 0.24 0.24
+      - PINK_CONCRETE 1.1 0.26 -0.4 0.3 0.24 0.3
+    cavalier_buis:
+      - ORANGE_TERRACOTTA 0 0.12 -0.55 0.66 0.26 0.7
+      - LIME_CONCRETE 0 0.42 -0.42 0.46 0.7 0.5 30
+      - LIME_CONCRETE 0 0.78 -0.08 0.42 0.5 0.6 30
+      - LIME_CONCRETE 0 0.84 0.42 0.38 0.38 0.6 12
+      - LIME_CONCRETE 0 0.74 0.78 0.32 0.28 0.3 12
+      - GREEN_CONCRETE 0 0.86 -0.5 0.16 0.9 0.2 38
+      - GREEN_CONCRETE 0.13 1.14 0.08 0.1 0.26 0.12
+      - GREEN_CONCRETE -0.13 1.14 0.08 0.1 0.26 0.12
+      - BLACK_CONCRETE 0.2 0.94 0.36 0.05 0.12 0.12
+      - BLACK_CONCRETE -0.2 0.94 0.36 0.05 0.12 0.12
+      - PINK_CONCRETE 0.2 0.56 -0.3 0.1 0.16 0.16
+      - YELLOW_CONCRETE -0.2 0.56 -0.3 0.1 0.16 0.16
+    tour_fleurie:
+      - ORANGE_TERRACOTTA 0 0.12 0 0.9 0.24 0.9
+      - LIME_CONCRETE 0 0.75 0 0.62 1.1 0.62
+      - LIME_CONCRETE 0 1.36 0 0.86 0.18 0.86
+      - LIME_CONCRETE 0.3 1.56 0.3 0.24 0.24 0.24
+      - LIME_CONCRETE -0.3 1.56 0.3 0.24 0.24 0.24
+      - LIME_CONCRETE 0.3 1.56 -0.3 0.24 0.24 0.24
+      - LIME_CONCRETE -0.3 1.56 -0.3 0.24 0.24 0.24
+      - SPRUCE_PLANKS 0 0.44 0.31 0.28 0.44 0.06
+      - PINK_CONCRETE 0.2 0.96 0.32 0.14 0.14 0.07
+      - YELLOW_CONCRETE -0.16 1.1 0.32 0.12 0.12 0.07
+      - WHITE_CONCRETE 0.32 0.7 0.1 0.07 0.14 0.14
+    reine_abeille:
+      - YELLOW_CONCRETE 0 0.1 0 0.76 0.2 0.76
+      - BLACK_CONCRETE 0 0.26 0 0.58 0.14 0.58
+      - YELLOW_CONCRETE 0 0.44 0 0.46 0.24 0.46
+      - BLACK_CONCRETE 0 0.63 0 0.36 0.14 0.36
+      - YELLOW_CONCRETE 0 0.82 0 0.3 0.26 0.3
+      - BLACK_CONCRETE 0 0.99 0 0.52 0.1 0.52
+      - YELLOW_CONCRETE 0 1.22 0 0.46 0.38 0.46
+      - BLACK_CONCRETE 0.12 1.24 0.24 0.09 0.14 0.05
+      - BLACK_CONCRETE -0.12 1.24 0.24 0.09 0.14 0.05
+      - GOLD_BLOCK 0 1.46 0 0.54 0.12 0.54
+      - GOLD_BLOCK 0.21 1.58 0 0.1 0.18 0.5
+      - GOLD_BLOCK -0.21 1.58 0 0.1 0.18 0.5
+      - WHITE_STAINED_GLASS 0.46 0.86 -0.14 0.6 0.44 0.05
+      - WHITE_STAINED_GLASS -0.46 0.86 -0.14 0.6 0.44 0.05
+    ailes_damier:
+      - PINK_CONCRETE 0.55 1.75 -0.4 0.5 0.5 0.09
+      - WHITE_CONCRETE 1.05 1.75 -0.42 0.5 0.5 0.09
+      - WHITE_CONCRETE 0.55 2.25 -0.42 0.5 0.5 0.09
+      - PINK_CONCRETE 1.05 2.25 -0.4 0.5 0.5 0.09
+      - WHITE_CONCRETE 1.5 2.3 -0.45 0.4 0.4 0.09
+      - LIME_CONCRETE 0.7 1.2 -0.4 0.56 0.6 0.08
+      - PINK_CONCRETE -0.55 1.75 -0.4 0.5 0.5 0.09
+      - WHITE_CONCRETE -1.05 1.75 -0.42 0.5 0.5 0.09
+      - WHITE_CONCRETE -0.55 2.25 -0.42 0.5 0.5 0.09
+      - PINK_CONCRETE -1.05 2.25 -0.4 0.5 0.5 0.09
+      - WHITE_CONCRETE -1.5 2.3 -0.45 0.4 0.4 0.09
+      - LIME_CONCRETE -0.7 1.2 -0.4 0.56 0.6 0.08
+      - GREEN_CONCRETE 0 1.7 -0.38 0.16 1.3 0.16
+      - GREEN_CONCRETE 0.14 2.5 -0.38 0.06 0.4 0.06
+      - GREEN_CONCRETE -0.14 2.5 -0.38 0.06 0.4 0.06
+  p:
+    remplace: {REDSTONE_BLOCKx2-1e38: pion_buis}
+  q:
+    effets:
+      - {quand: lancer, anim: ronde, modele: pion_buis, n: 5, taille: 0.5}
+      - {quand: touche, anim: envole, modele: pion_buis, taille: 0.6}
+  w:
+    remplace: {RED_CONCRETEx6-d636: damier_pique_nique}
+    effets:
+      - {quand: zone, anim: couronne, modele: reine_abeille, n: 5, taille: 0.6}
+  e:
+    remplace: {BLACK_CONCRETEx6-bcd5: cavalier_buis}
+    effets:
+      - {quand: impact, anim: jaillit, modele: cavalier_buis, taille: 1, duree: 16}
+  r:
+    remplace: {BLACK_CONCRETEx8-707: ailes_damier}
+    effets:
+      - {quand: lancer, anim: porte, modele: reine_abeille, taille: 0.8, duree: 50}
+      - {quand: zone, anim: couronne, modele: tour_fleurie, n: 6, taille: 0.8, duree: 80}
+
+tempete:
+  idee: "Finale sous l'orage : fou foudroyé, pendule qui tombe, roi couché pour échec et mat et tours paratonnerres"
+  base:
+    verre: [GRAY_STAINED_GLASS, BLUE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [BLACK_CONCRETE, BLUE_CONCRETE, YELLOW_CONCRETE]
+    lumiere: SEA_LANTERN
+    debris: [GRAY_WOOL, BLACK_CONCRETE]
+    objets: [CLOCK, LIGHTNING_ROD]
+    arme: NETHERITE
+    son: "entity.lightning_bolt.impact 1.4"
+  modeles:
+    fou_foudroye:
+      - BLACK_CONCRETE 0 0.1 0 0.7 0.2 0.7
+      - GRAY_CONCRETE 0 0.28 0 0.5 0.18 0.5
+      - BLACK_CONCRETE 0 0.6 0 0.28 0.5 0.28
+      - GRAY_CONCRETE 0 0.88 0 0.48 0.1 0.48
+      - BLACK_CONCRETE 0 1.14 0 0.4 0.44 0.4
+      - BLACK_CONCRETE 0 1.42 0 0.24 0.16 0.24
+      - YELLOW_CONCRETE 0 1.56 0 0.13 0.14 0.13
+      - YELLOW_CONCRETE 0.06 1.26 0.2 0.09 0.24 0.06
+      - YELLOW_CONCRETE 0 1.13 0.2 0.2 0.07 0.06
+      - YELLOW_CONCRETE -0.06 1 0.2 0.09 0.24 0.06
+    pendule:
+      - SPRUCE_PLANKS 0 0 0 2.8 1.1 0.7
+      - DARK_OAK_PLANKS 0 -0.6 0 3 0.16 0.9
+      - WHITE_CONCRETE 0.72 0.02 0.33 0.84 0.84 0.1
+      - WHITE_CONCRETE -0.72 0.02 0.33 0.84 0.84 0.1
+      - BLACK_CONCRETE 0.72 0.17 0.39 0.08 0.36 0.05
+      - BLACK_CONCRETE 0.86 0.02 0.39 0.3 0.08 0.05
+      - RED_CONCRETE -0.72 0.17 0.39 0.08 0.36 0.05
+      - RED_CONCRETE -0.72 0.4 0.39 0.2 0.1 0.05
+      - YELLOW_CONCRETE 0.72 0.64 0 0.3 0.2 0.3
+      - YELLOW_CONCRETE -0.72 0.7 0 0.3 0.32 0.3
+      - YELLOW_CONCRETE 0 0.02 0.36 0.14 0.7 0.06
+    roi_couche:
+      - WHITE_CONCRETE 0 0 -0.9 0.9 0.9 0.24
+      - LIGHT_GRAY_CONCRETE 0 0 -0.7 0.68 0.68 0.2
+      - WHITE_CONCRETE 0 0 -0.2 0.42 0.42 0.86
+      - LIGHT_GRAY_CONCRETE 0 0 0.26 0.7 0.7 0.12
+      - WHITE_CONCRETE 0 0 0.5 0.5 0.5 0.4
+      - GOLD_BLOCK 0 0 0.74 0.7 0.7 0.14
+      - GOLD_BLOCK 0.28 0 0.92 0.12 0.6 0.26
+      - GOLD_BLOCK -0.28 0 0.92 0.12 0.6 0.26
+      - BLUE_CONCRETE 0 0 0.92 0.3 0.3 0.26
+    tour_paratonnerre:
+      - GRAY_CONCRETE 0 0.12 0 0.9 0.24 0.9
+      - BLACK_CONCRETE 0 0.72 0 0.6 1 0.6
+      - GRAY_CONCRETE 0 1.28 0 0.84 0.18 0.84
+      - GRAY_CONCRETE 0.3 1.48 0.3 0.23 0.24 0.23
+      - GRAY_CONCRETE -0.3 1.48 0.3 0.23 0.24 0.23
+      - GRAY_CONCRETE 0.3 1.48 -0.3 0.23 0.24 0.23
+      - GRAY_CONCRETE -0.3 1.48 -0.3 0.23 0.24 0.23
+      - COPPER_BLOCK 0 1.8 0 0.09 0.9 0.09
+      - COPPER_BLOCK 0 2.28 0 0.22 0.16 0.22
+      - YELLOW_CONCRETE 0 0.8 0.31 0.18 0.34 0.05
+      - YELLOW_CONCRETE 0.24 2.4 0 0.3 0.07 0.07
+      - YELLOW_CONCRETE -0.22 2.2 0 0.26 0.07 0.07
+    eclair:
+      - YELLOW_CONCRETE 0.3 1.7 0 0.24 0.7 0.16
+      - YELLOW_CONCRETE 0.14 1.36 0 0.56 0.18 0.17
+      - YELLOW_CONCRETE 0 1.06 0 0.22 0.6 0.16
+      - YELLOW_CONCRETE -0.14 0.76 0 0.5 0.16 0.17
+      - YELLOW_CONCRETE -0.28 0.46 0 0.18 0.56 0.16
+      - WHITE_CONCRETE -0.3 0.12 0 0.1 0.3 0.12
+      - WHITE_CONCRETE 0.3 1.8 0.02 0.1 0.4 0.17
+    ailes_orage:
+      - GRAY_WOOL 0.6 1.75 -0.45 0.9 0.5 0.3
+      - GRAY_WOOL -0.6 1.75 -0.45 0.9 0.5 0.3
+      - LIGHT_GRAY_WOOL 1.15 2 -0.5 0.8 0.5 0.28
+      - LIGHT_GRAY_WOOL -1.15 2 -0.5 0.8 0.5 0.28
+      - GRAY_WOOL 1.65 2.25 -0.5 0.6 0.4 0.24
+      - GRAY_WOOL -1.65 2.25 -0.5 0.6 0.4 0.24
+      - YELLOW_CONCRETE 0.7 1.4 -0.42 0.12 0.4 0.1
+      - YELLOW_CONCRETE -0.7 1.4 -0.42 0.12 0.4 0.1
+      - YELLOW_CONCRETE 0.6 1.12 -0.42 0.11 0.34 0.1
+      - YELLOW_CONCRETE -0.6 1.12 -0.42 0.11 0.34 0.1
+      - YELLOW_CONCRETE 1.4 1.62 -0.46 0.12 0.4 0.1
+      - YELLOW_CONCRETE -1.4 1.62 -0.46 0.12 0.4 0.1
+      - YELLOW_CONCRETE 1.3 1.34 -0.46 0.1 0.34 0.1
+      - YELLOW_CONCRETE -1.3 1.34 -0.46 0.1 0.34 0.1
+  p:
+    remplace: {REDSTONE_BLOCKx2-1e38: fou_foudroye}
+  q:
+    effets:
+      - {quand: lancer, anim: porte, modele: fou_foudroye, taille: 0.7}
+      - {quand: touche, anim: tombe, modele: eclair, taille: 0.8, duree: 12}
+  w:
+    remplace: {RED_CONCRETEx6-d636: pendule}
+    effets:
+      - {quand: impact, anim: pluie, modele: eclair, n: 7, taille: 0.8, duree: 30}
+  e:
+    remplace: {BLACK_CONCRETEx6-bcd5: roi_couche}
+    effets:
+      - {quand: impact, anim: eclate, modele: roi_couche, taille: 0.9}
+  r:
+    remplace: {BLACK_CONCRETEx8-707: ailes_orage}
+    effets:
+      - {quand: zone, anim: couronne, modele: tour_paratonnerre, n: 6, taille: 0.8, duree: 80}
+      - {quand: lancer, anim: ronde, modele: fou_foudroye, n: 4, taille: 0.6, duree: 40}

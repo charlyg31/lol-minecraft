@@ -1,0 +1,211 @@
+# Yorick : la grotte sous la mer et la grotte aux géodes
+corail:
+  idee: "Spéléologue des coraux : plongée en grotte sous-marine, coffres engloutis, poissons-lunes et méduse guide"
+  base:
+    verre: [CYAN_STAINED_GLASS, PINK_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS]
+    blocs: [CYAN_CONCRETE, BRAIN_CORAL_BLOCK, SANDSTONE]
+    lumiere: SEA_LANTERN
+    debris: [TUBE_CORAL_BLOCK, SAND]
+    objets: [HEART_OF_THE_SEA, KELP]
+    arme: COPPER
+    son: "block.coral_block.break 0.8"
+  modeles:
+    coffre_englouti:          # coffre entrouvert, à moitié dans le sable
+      - "SAND 0 0.05 0 1.1 0.1 1.2"
+      - "SPRUCE_PLANKS 0 0.32 0 0.86 0.46 0.6"
+      - "SPRUCE_PLANKS 0 0.78 -0.2 0.86 0.2 0.6 -35"
+      - "GOLD_BLOCK 0 0.55 0.02 0.7 0.12 0.44"
+      - "GOLD_BLOCK 0.3 0.33 0 0.1 0.48 0.64"
+      - "GOLD_BLOCK -0.3 0.33 0 0.1 0.48 0.64"
+      - "YELLOW_CONCRETE 0 0.4 0.32 0.16 0.2 0.06"
+      - "PINK_CONCRETE 0.46 0.3 0.36 0.14 0.44 0.14"
+      - "PINK_CONCRETE 0.36 0.44 0.44 0.12 0.24 0.12"
+      - "RED_CONCRETE -0.36 0.15 0.46 0.24 0.1 0.24"
+    enclos_corail:            # récif en rond : branches roses et algues, une bulle sur deux
+      - "BRAIN_CORAL_BLOCK 1.2 0.5 0 0.3 1 0.3"
+      - "BRAIN_CORAL_BLOCK -1.2 0.5 0 0.3 1 0.3"
+      - "BRAIN_CORAL_BLOCK 0 0.5 1.2 0.3 1 0.3"
+      - "BRAIN_CORAL_BLOCK 0 0.5 -1.2 0.3 1 0.3"
+      - "GREEN_CONCRETE 0.85 0.55 0.85 0.16 1.1 0.24 8"
+      - "GREEN_CONCRETE -0.85 0.55 0.85 0.16 1.1 0.24 8"
+      - "GREEN_CONCRETE 0.85 0.55 -0.85 0.16 1.1 0.24 -8"
+      - "GREEN_CONCRETE -0.85 0.55 -0.85 0.16 1.1 0.24 -8"
+      - "PINK_CONCRETE 1.2 1.06 0 0.4 0.16 0.5"
+      - "PINK_CONCRETE -1.2 1.06 0 0.4 0.16 0.5"
+      - "PINK_CONCRETE 0 1.06 1.2 0.5 0.16 0.4"
+      - "PINK_CONCRETE 0 1.06 -1.2 0.5 0.16 0.4"
+      - "LIME_CONCRETE 0.85 1.02 0.9 0.4 0.12 0.16"
+      - "LIME_CONCRETE -0.85 1.02 0.9 0.4 0.12 0.16"
+      - "LIME_CONCRETE 0.85 1.02 -0.9 0.4 0.12 0.16"
+      - "LIME_CONCRETE -0.85 1.02 -0.9 0.4 0.12 0.16"
+    poisson_lune:
+      - "YELLOW_CONCRETE 0 0.5 0 0.7 0.7 0.7"
+      - "WHITE_CONCRETE 0 0.26 0.02 0.6 0.3 0.68"
+      - "ORANGE_CONCRETE 0 0.5 -0.5 0.08 0.4 0.34"
+      - "ORANGE_CONCRETE 0.44 0.5 0 0.24 0.24 0.08"
+      - "ORANGE_CONCRETE -0.44 0.5 0 0.24 0.24 0.08"
+      - "BLACK_CONCRETE 0.24 0.66 0.36 0.16 0.16 0.06"
+      - "BLACK_CONCRETE -0.24 0.66 0.36 0.16 0.16 0.06"
+      - "PINK_CONCRETE 0 0.46 0.38 0.22 0.14 0.1"
+      - "ORANGE_CONCRETE 0.24 0.92 0.2 0.08 0.2 0.08"
+      - "ORANGE_CONCRETE -0.24 0.92 0.2 0.08 0.2 0.08"
+      - "ORANGE_CONCRETE 0.24 0.92 -0.2 0.08 0.2 0.08"
+      - "ORANGE_CONCRETE -0.24 0.92 -0.2 0.08 0.2 0.08"
+    meduse:                   # la guide lumineuse
+      - "PINK_CONCRETE 0 1.6 0 1 0.3 1"
+      - "MAGENTA_CONCRETE 0 1.42 0 1.14 0.14 1.14"
+      - "PINK_CONCRETE 0 1.84 0 0.74 0.24 0.74"
+      - "WHITE_CONCRETE 0 2 0 0.4 0.12 0.4"
+      - "SEA_LANTERN 0 1.26 0 0.4 0.24 0.4"
+      - "LIGHT_BLUE_CONCRETE 0.38 0.86 0.38 0.12 1 0.12 -8"
+      - "LIGHT_BLUE_CONCRETE -0.38 0.76 0.38 0.12 1.2 0.12 8"
+      - "LIGHT_BLUE_CONCRETE 0.38 0.76 -0.38 0.12 1.2 0.12 8"
+      - "LIGHT_BLUE_CONCRETE -0.38 0.86 -0.38 0.12 1 0.12 -8"
+      - "PINK_WOOL 0 0.7 0.06 0.2 1 0.1 6"
+      - "PINK_WOOL 0 0.6 -0.12 0.1 1.2 0.2 -6"
+      - "BLACK_CONCRETE 0.2 1.62 0.5 0.12 0.14 0.05"
+      - "BLACK_CONCRETE -0.2 1.62 0.5 0.12 0.14 0.05"
+    masque_tuba:
+      - "BLUE_CONCRETE 0 0.5 0 0.9 0.5 0.2"
+      - "LIGHT_BLUE_CONCRETE 0.21 0.52 0.07 0.34 0.32 0.12"
+      - "LIGHT_BLUE_CONCRETE -0.21 0.52 0.07 0.34 0.32 0.12"
+      - "BLUE_CONCRETE 0 0.3 0.12 0.2 0.24 0.2"
+      - "BLACK_CONCRETE 0 0.5 -0.3 0.94 0.12 0.44"
+      - "ORANGE_CONCRETE 0.56 0.6 0 0.12 1 0.12"
+      - "RED_CONCRETE 0.56 1.16 0 0.14 0.2 0.14"
+      - "ORANGE_CONCRETE 0.36 0.1 0.04 0.5 0.12 0.12"
+    crabe:
+      - "RED_CONCRETE 0 0.34 0 0.8 0.3 0.56"
+      - "ORANGE_CONCRETE 0 0.5 0 0.56 0.08 0.4"
+      - "WHITE_CONCRETE 0.16 0.62 0.24 0.12 0.24 0.12"
+      - "WHITE_CONCRETE -0.16 0.62 0.24 0.12 0.24 0.12"
+      - "BLACK_CONCRETE 0.16 0.68 0.3 0.08 0.1 0.05"
+      - "BLACK_CONCRETE -0.16 0.68 0.3 0.08 0.1 0.05"
+      - "RED_CONCRETE 0.58 0.5 0.3 0.34 0.32 0.34"
+      - "RED_CONCRETE -0.58 0.5 0.3 0.34 0.32 0.34"
+      - "ORANGE_CONCRETE 0.58 0.7 0.42 0.12 0.2 0.12"
+      - "ORANGE_CONCRETE -0.58 0.7 0.42 0.12 0.2 0.12"
+      - "RED_CONCRETE 0 0.1 0.14 1.2 0.2 0.1"
+      - "RED_CONCRETE 0 0.1 -0.14 1.2 0.2 0.1"
+  p:
+    remplace: {DEEPSLATE_TILESx4-cfb3: coffre_englouti}
+  q:
+    remplace: {DEEPSLATE_TILESx4-cfb3: coffre_englouti}
+    effets:
+      - {quand: lancer, anim: porte, modele: masque_tuba, taille: 0.7, duree: 24}
+  w:
+    remplace: {CYAN_STAINED_GLASSx20-3779: enclos_corail}
+  e:
+    projectile: {modele: poisson_lune, taille: 0.8}
+    effets:
+      - {quand: impact, anim: jaillit, modele: crabe, n: 3, taille: 0.6, duree: 24}
+  r:
+    remplace: {BLACK_CONCRETEx9-7f65: meduse}
+    effets:
+      - {quand: zone, anim: couronne, modele: poisson_lune, n: 6, taille: 0.7, duree: 36}
+      - {quand: impact, anim: fonce, modele: crabe, n: 5, taille: 0.6}
+
+cristal:
+  idee: "Spéléologue de cristal : casque à lampe, pioche, géodes qui s'ouvrent et chauve-souris d'améthyste"
+  base:
+    verre: [PURPLE_STAINED_GLASS, MAGENTA_STAINED_GLASS, PINK_STAINED_GLASS]
+    blocs: [PURPLE_CONCRETE, AMETHYST_BLOCK, CALCITE]
+    lumiere: PEARLESCENT_FROGLIGHT
+    debris: [AMETHYST_BLOCK, CALCITE]
+    objets: [AMETHYST_SHARD, STRING]
+    arme: IRON
+    son: "block.amethyst_block.hit 0.7"
+  modeles:
+    geode:                    # demi-boule de pierre, cristaux à l'intérieur
+      - "GRAY_CONCRETE 0 0.14 0 1 0.28 1.1"
+      - "GRAY_CONCRETE 0 0.56 -0.4 0.9 0.7 0.3"
+      - "GRAY_CONCRETE 0.42 0.42 0 0.2 0.5 0.8"
+      - "GRAY_CONCRETE -0.42 0.42 0 0.2 0.5 0.8"
+      - "WHITE_CONCRETE 0 0.3 0.04 0.66 0.1 0.74"
+      - "WHITE_CONCRETE 0 0.56 -0.23 0.64 0.5 0.08"
+      - "PURPLE_CONCRETE 0 0.62 -0.02 0.2 0.7 0.2 15"
+      - "MAGENTA_CONCRETE 0.2 0.5 0.12 0.16 0.44 0.16 20"
+      - "AMETHYST_BLOCK -0.2 0.52 0.08 0.18 0.5 0.18 10"
+      - "PINK_CONCRETE 0 0.42 0.28 0.14 0.26 0.14 25"
+    cercle_stalagmites:       # barrière de pointes, claires et foncées
+      - "PURPLE_CONCRETE 1.2 0.35 0 0.44 0.7 0.44"
+      - "PURPLE_CONCRETE -1.2 0.35 0 0.44 0.7 0.44"
+      - "PURPLE_CONCRETE 0 0.35 1.2 0.44 0.7 0.44"
+      - "PURPLE_CONCRETE 0 0.35 -1.2 0.44 0.7 0.44"
+      - "AMETHYST_BLOCK 1.2 0.92 0 0.24 0.5 0.24"
+      - "AMETHYST_BLOCK -1.2 0.92 0 0.24 0.5 0.24"
+      - "AMETHYST_BLOCK 0 0.92 1.2 0.24 0.5 0.24"
+      - "AMETHYST_BLOCK 0 0.92 -1.2 0.24 0.5 0.24"
+      - "MAGENTA_CONCRETE 0.85 0.26 0.85 0.38 0.52 0.38"
+      - "MAGENTA_CONCRETE -0.85 0.26 0.85 0.38 0.52 0.38"
+      - "MAGENTA_CONCRETE 0.85 0.26 -0.85 0.38 0.52 0.38"
+      - "MAGENTA_CONCRETE -0.85 0.26 -0.85 0.38 0.52 0.38"
+      - "PINK_CONCRETE 0.85 0.7 0.85 0.2 0.4 0.2"
+      - "PINK_CONCRETE -0.85 0.7 0.85 0.2 0.4 0.2"
+      - "PINK_CONCRETE 0.85 0.7 -0.85 0.2 0.4 0.2"
+      - "PINK_CONCRETE -0.85 0.7 -0.85 0.2 0.4 0.2"
+    casque_lampe:
+      - "YELLOW_CONCRETE 0 0.36 0 0.8 0.36 0.86"
+      - "YELLOW_CONCRETE 0 0.6 0 0.6 0.16 0.66"
+      - "ORANGE_CONCRETE 0 0.52 0 0.14 0.36 0.9"
+      - "YELLOW_CONCRETE 0 0.18 0.08 0.96 0.08 1.14"
+      - "GRAY_CONCRETE 0 0.44 0.5 0.36 0.32 0.16"
+      - "PEARLESCENT_FROGLIGHT 0 0.44 0.6 0.24 0.22 0.1"
+      - "WHITE_STAINED_GLASS 0 0.44 0.86 0.4 0.36 0.46"
+    pioche:
+      - "SPRUCE_PLANKS 0 0.65 0 0.12 1.3 0.12"
+      - "RED_CONCRETE 0 0.14 0 0.15 0.26 0.15"
+      - "IRON_BLOCK 0 1.26 0 0.2 0.2 0.44"
+      - "IRON_BLOCK 0 1.2 0.36 0.14 0.16 0.44 20"
+      - "IRON_BLOCK 0 1.02 0.66 0.1 0.12 0.34 45"
+      - "IRON_BLOCK 0 1.2 -0.36 0.14 0.16 0.44 -20"
+      - "IRON_BLOCK 0 1.02 -0.66 0.1 0.12 0.34 -45"
+    chauve_souris:            # debout, ailes repliées, yeux brillants
+      - "PURPLE_CONCRETE 0 0.95 0 0.6 1.3 0.5"
+      - "MAGENTA_CONCRETE 0 0.95 0.22 0.4 1 0.12"
+      - "PURPLE_CONCRETE 0 1.8 0.04 0.66 0.5 0.56"
+      - "PURPLE_CONCRETE 0.24 2.2 0 0.2 0.46 0.12"
+      - "PURPLE_CONCRETE -0.24 2.2 0 0.2 0.46 0.12"
+      - "PINK_CONCRETE 0.24 2.16 0.05 0.1 0.28 0.08"
+      - "PINK_CONCRETE -0.24 2.16 0.05 0.1 0.28 0.08"
+      - "PEARLESCENT_FROGLIGHT 0.17 1.88 0.33 0.14 0.14 0.06"
+      - "PEARLESCENT_FROGLIGHT -0.17 1.88 0.33 0.14 0.14 0.06"
+      - "WHITE_CONCRETE 0.1 1.58 0.33 0.07 0.16 0.06"
+      - "WHITE_CONCRETE -0.1 1.58 0.33 0.07 0.16 0.06"
+      - "AMETHYST_BLOCK 0.46 1 -0.1 0.3 1.3 0.14"
+      - "AMETHYST_BLOCK -0.46 1 -0.1 0.3 1.3 0.14"
+      - "AMETHYST_BLOCK 0.62 1.74 -0.1 0.1 0.34 0.12"
+      - "AMETHYST_BLOCK -0.62 1.74 -0.1 0.1 0.34 0.12"
+      - "PINK_CONCRETE 0 0.18 0.1 0.44 0.24 0.3"
+    corde_enroulee:
+      - "ORANGE_WOOL 0 0.1 0.36 0.9 0.16 0.18"
+      - "ORANGE_WOOL 0 0.1 -0.36 0.9 0.16 0.18"
+      - "ORANGE_WOOL 0.36 0.11 0 0.18 0.16 0.56"
+      - "ORANGE_WOOL -0.36 0.11 0 0.18 0.16 0.56"
+      - "WHITE_WOOL 0 0.26 0.32 0.8 0.16 0.17"
+      - "WHITE_WOOL 0 0.26 -0.32 0.8 0.16 0.17"
+      - "WHITE_WOOL 0.32 0.27 0 0.17 0.16 0.5"
+      - "WHITE_WOOL -0.32 0.27 0 0.17 0.16 0.5"
+      - "IRON_BLOCK 0.4 0.42 0.3 0.08 0.4 0.08"
+      - "IRON_BLOCK 0.62 0.42 0.3 0.08 0.4 0.08"
+      - "IRON_BLOCK 0.51 0.62 0.3 0.3 0.08 0.08"
+      - "IRON_BLOCK 0.51 0.22 0.3 0.3 0.08 0.08"
+  p:
+    remplace: {DEEPSLATE_TILESx4-cfb3: geode}
+  q:
+    remplace: {DEEPSLATE_TILESx4-cfb3: geode}
+    effets:
+      - {quand: lancer, anim: tourne, modele: pioche, n: 2, taille: 0.7}
+  w:
+    remplace: {CYAN_STAINED_GLASSx20-3779: cercle_stalagmites}
+    effets:
+      - {quand: lancer, anim: porte, modele: corde_enroulee, taille: 0.7}
+  e:
+    projectile: {modele: casque_lampe, taille: 0.8}
+    effets:
+      - {quand: touche, anim: eclate, modele: geode, taille: 0.8}
+  r:
+    remplace: {BLACK_CONCRETEx9-7f65: chauve_souris}
+    effets:
+      - {quand: zone, anim: ronde, modele: casque_lampe, n: 5, taille: 0.6, duree: 36}
+      - {quand: impact, anim: envole, modele: pioche, n: 4, taille: 0.7}

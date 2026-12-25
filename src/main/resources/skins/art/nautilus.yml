@@ -1,0 +1,201 @@
+# Nautilus : deux dockers, l'un décharge le ciel, l'autre la récolte
+nuit:
+  idee: "Docker de la nuit étoilée : il décharge les étoiles en caisses, croc en croissant de lune et planète à quai"
+  base:
+    verre: [BLUE_STAINED_GLASS, PURPLE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [BLUE_CONCRETE, PURPLE_CONCRETE, YELLOW_CONCRETE]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [YELLOW_CONCRETE, BLUE_CONCRETE]
+    objets: [GLOWSTONE_DUST, IRON_CHAIN]
+    arme: GOLDEN
+    son: "block.bell.use 0.7"
+  modeles:
+    croc_lune:                    # crochet en croissant, pointes tournées vers le docker
+      - "IRON_BLOCK 0 0 -0.7 0.22 0.22 1.5"
+      - "BLUE_CONCRETE 0 0 -1.45 0.5 0.4 0.24"
+      - "YELLOW_CONCRETE 0 0 0.95 1 0.36 0.4"
+      - "YELLOW_CONCRETE 0.62 0 0.7 0.42 0.35 0.46"
+      - "YELLOW_CONCRETE -0.62 0 0.7 0.42 0.35 0.46"
+      - "YELLOW_CONCRETE 0.84 0 0.32 0.26 0.33 0.44"
+      - "YELLOW_CONCRETE -0.84 0 0.32 0.26 0.33 0.44"
+      - "WHITE_CONCRETE 0.86 0 0 0.15 0.26 0.3"
+      - "WHITE_CONCRETE -0.86 0 0 0.15 0.26 0.3"
+      - "WHITE_CONCRETE 0 0 1.16 0.4 0.26 0.1"
+    conteneur:                    # coque : conteneur bleu ouvert, étoiles peintes
+      - "BLUE_STAINED_GLASS 0 1.05 0.85 1.5 1.7 0.08"
+      - "BLUE_STAINED_GLASS 0 1.05 -0.85 1.5 1.7 0.08"
+      - "BLUE_STAINED_GLASS 0.85 1.05 0 0.08 1.7 1.5"
+      - "BLUE_STAINED_GLASS -0.85 1.05 0 0.08 1.7 1.5"
+      - "BLUE_CONCRETE 0.85 1 0.85 0.16 1.96 0.16"
+      - "BLUE_CONCRETE -0.85 1 0.85 0.16 1.96 0.16"
+      - "BLUE_CONCRETE 0.85 1 -0.85 0.16 1.96 0.16"
+      - "BLUE_CONCRETE -0.85 1 -0.85 0.16 1.96 0.16"
+      - "YELLOW_CONCRETE 0.3 1.4 0.9 0.24 0.24 0.06"
+      - "YELLOW_CONCRETE -0.35 0.8 0.9 0.18 0.18 0.06"
+      - "YELLOW_CONCRETE 0.2 1.3 -0.9 0.24 0.24 0.06"
+      - "YELLOW_CONCRETE 0.9 1.2 0.2 0.06 0.24 0.24"
+      - "YELLOW_CONCRETE -0.9 1.2 -0.2 0.06 0.24 0.24"
+    phare:                        # phare rayé, faisceau des deux côtés
+      - "WHITE_CONCRETE 0 0.2 0 0.7 0.4 0.7"
+      - "BLUE_CONCRETE 0 0.55 0 0.6 0.32 0.6"
+      - "WHITE_CONCRETE 0 0.86 0 0.52 0.32 0.52"
+      - "BLUE_CONCRETE 0 1.16 0 0.46 0.3 0.46"
+      - "IRON_BLOCK 0 1.35 0 0.7 0.08 0.7"
+      - "OCHRE_FROGLIGHT 0 1.54 0 0.32 0.3 0.32"
+      - "YELLOW_STAINED_GLASS 0.6 1.54 0 0.84 0.22 0.2"
+      - "YELLOW_STAINED_GLASS -0.6 1.54 0 0.84 0.22 0.2"
+      - "BLUE_CONCRETE 0 1.76 0 0.52 0.14 0.52"
+      - "BLUE_CONCRETE 0 1.88 0 0.24 0.12 0.24"
+    caisse_etoiles:               # caisse ouverte pleine d'étoiles
+      - "SPRUCE_PLANKS 0 0.3 0 0.8 0.6 0.8"
+      - "DARK_OAK_PLANKS 0.38 0.3 0.38 0.12 0.64 0.12"
+      - "DARK_OAK_PLANKS -0.38 0.3 0.38 0.12 0.64 0.12"
+      - "DARK_OAK_PLANKS 0.38 0.3 -0.38 0.12 0.64 0.12"
+      - "DARK_OAK_PLANKS -0.38 0.3 -0.38 0.12 0.64 0.12"
+      - "YELLOW_CONCRETE 0 0.78 0 0.32 0.34 0.12"
+      - "YELLOW_CONCRETE 0 1.02 0 0.13 0.2 0.11"
+      - "YELLOW_CONCRETE 0 0.84 0 0.66 0.13 0.11"
+      - "YELLOW_CONCRETE 0.22 0.64 0.2 0.2 0.2 0.12"
+      - "YELLOW_CONCRETE -0.22 0.64 -0.2 0.2 0.2 0.12"
+      - "BLUE_CONCRETE 0 0.3 0.41 0.3 0.3 0.04"
+      - "YELLOW_CONCRETE 0 0.3 0.43 0.14 0.14 0.04"
+    bouee_astre:                  # bouée de sauvetage aux couleurs du ciel
+      - "WHITE_CONCRETE 0 0.95 0 0.56 0.24 0.2"
+      - "WHITE_CONCRETE 0 0.15 0 0.56 0.24 0.2"
+      - "WHITE_CONCRETE 0.4 0.55 0 0.24 0.56 0.2"
+      - "WHITE_CONCRETE -0.4 0.55 0 0.24 0.56 0.2"
+      - "PURPLE_CONCRETE 0.32 0.87 0 0.26 0.26 0.22"
+      - "PURPLE_CONCRETE -0.32 0.87 0 0.26 0.26 0.22"
+      - "PURPLE_CONCRETE 0.32 0.23 0 0.26 0.26 0.22"
+      - "PURPLE_CONCRETE -0.32 0.23 0 0.26 0.26 0.22"
+      - "YELLOW_CONCRETE 0 0.96 0.1 0.14 0.14 0.06"
+    planete:                      # planète à anneau qui roule vers sa proie
+      - "PURPLE_CONCRETE 0 0 0 1 1 1"
+      - "MAGENTA_CONCRETE 0 0.22 0 1.06 0.2 1.06"
+      - "BLUE_CONCRETE 0 -0.25 0 1.06 0.2 1.06"
+      - "PURPLE_CONCRETE 0 0 0 0.7 1.24 0.7"
+      - "YELLOW_CONCRETE 0 0 0.86 1.9 0.09 0.2"
+      - "YELLOW_CONCRETE 0 0 -0.86 1.9 0.09 0.2"
+      - "YELLOW_CONCRETE 0.86 0 0 0.2 0.09 1.56"
+      - "YELLOW_CONCRETE -0.86 0 0 0.2 0.09 1.56"
+      - "WHITE_CONCRETE 0.7 0.5 0.4 0.2 0.2 0.2"
+  q:
+    remplace: {IRON_BLOCKx7-d325: croc_lune}
+    effets:
+      - {quand: touche, anim: eclate, modele: bouee_astre, taille: 1}
+  w:
+    remplace: {CYAN_STAINED_GLASSx8-f007: conteneur}
+  e:
+    effets:
+      - {quand: zone, anim: couronne, modele: caisse_etoiles, n: 6, taille: 0.6, duree: 16}
+      - {quand: touche, anim: envole, modele: bouee_astre, taille: 0.6}
+  r:
+    remplace: {DARK_PRISMARINEx8-4bbe: planete}
+    effets:
+      - {quand: lancer, anim: porte, modele: phare, taille: 0.8, duree: 50}
+      - {quand: touche, anim: jaillit, modele: phare, taille: 1.2, duree: 26}
+
+automne:
+  idee: "Docker d'automne : râteau-grappin, tonneau de cidre, chariot de pommes et bogue de châtaigne géante"
+  base:
+    verre: [BROWN_STAINED_GLASS, ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [SPRUCE_PLANKS, ORANGE_TERRACOTTA, YELLOW_TERRACOTTA]
+    lumiere: SHROOMLIGHT
+    debris: [ORANGE_WOOL, SPRUCE_PLANKS]
+    objets: [APPLE, PUMPKIN_PIE]
+    arme: COPPER
+    son: "block.barrel.open 0.8"
+  modeles:
+    rateau_grappin:               # râteau à feuilles lancé au bout de sa chaîne
+      - "SPRUCE_PLANKS 0 0 -0.6 0.2 0.2 2"
+      - "RED_CONCRETE 0 0 -1.6 0.3 0.3 0.2"
+      - "ORANGE_CONCRETE 0 0 0.5 1.8 0.24 0.24"
+      - "ORANGE_CONCRETE 0.82 0 0.9 0.14 0.18 0.7"
+      - "ORANGE_CONCRETE 0.41 0 0.95 0.14 0.18 0.8"
+      - "ORANGE_CONCRETE 0 0 0.98 0.14 0.18 0.86"
+      - "ORANGE_CONCRETE -0.41 0 0.95 0.14 0.18 0.8"
+      - "ORANGE_CONCRETE -0.82 0 0.9 0.14 0.18 0.7"
+      - "RED_WOOL 0.5 0.12 0.75 0.4 0.08 0.34"
+      - "YELLOW_WOOL -0.3 0.13 0.85 0.36 0.08 0.36"
+    tonneau_coque:                # coque : tonneau de cidre à claire-voie
+      - "ORANGE_STAINED_GLASS 0 1 0.84 1.1 1.8 0.08"
+      - "ORANGE_STAINED_GLASS 0 1 -0.84 1.1 1.8 0.08"
+      - "ORANGE_STAINED_GLASS 0.84 1 0 0.08 1.8 1.1"
+      - "ORANGE_STAINED_GLASS -0.84 1 0 0.08 1.8 1.1"
+      - "SPRUCE_PLANKS 0.7 1 0.7 0.3 1.9 0.3"
+      - "SPRUCE_PLANKS -0.7 1 0.7 0.3 1.9 0.3"
+      - "SPRUCE_PLANKS 0.7 1 -0.7 0.3 1.9 0.3"
+      - "SPRUCE_PLANKS -0.7 1 -0.7 0.3 1.9 0.3"
+      - "IRON_BLOCK 0 0.35 0.88 1.8 0.14 0.1"
+      - "IRON_BLOCK 0 0.35 -0.88 1.8 0.14 0.1"
+      - "IRON_BLOCK 0.88 0.35 0 0.1 0.14 1.66"
+      - "IRON_BLOCK -0.88 0.35 0 0.1 0.14 1.66"
+      - "IRON_BLOCK 0 1.65 0.88 1.8 0.14 0.1"
+      - "IRON_BLOCK 0 1.65 -0.88 1.8 0.14 0.1"
+      - "IRON_BLOCK 0.88 1.65 0 0.1 0.14 1.66"
+      - "IRON_BLOCK -0.88 1.65 0 0.1 0.14 1.66"
+    feuille_erable:               # feuille rouge dressée, nervure jaune
+      - "RED_CONCRETE 0 0.62 0 0.5 0.5 0.08"
+      - "RED_CONCRETE 0 1 0 0.26 0.4 0.09"
+      - "RED_CONCRETE 0 1.24 0 0.12 0.16 0.08"
+      - "RED_CONCRETE 0.4 0.72 0 0.4 0.24 0.09"
+      - "RED_CONCRETE -0.4 0.72 0 0.4 0.24 0.09"
+      - "ORANGE_CONCRETE 0.5 0.9 0 0.16 0.18 0.08"
+      - "ORANGE_CONCRETE -0.5 0.9 0 0.16 0.18 0.08"
+      - "ORANGE_CONCRETE 0.3 0.4 0 0.26 0.14 0.09"
+      - "ORANGE_CONCRETE -0.3 0.4 0 0.26 0.14 0.09"
+      - "YELLOW_CONCRETE 0 0.45 0 0.07 0.9 0.12"
+    cageot_pommes:
+      - "SPRUCE_PLANKS 0 0.05 0 0.96 0.1 0.7"
+      - "BIRCH_PLANKS 0 0.28 0.34 1 0.3 0.06"
+      - "BIRCH_PLANKS 0 0.28 -0.34 1 0.3 0.06"
+      - "BIRCH_PLANKS 0.47 0.28 0 0.06 0.3 0.62"
+      - "BIRCH_PLANKS -0.47 0.28 0 0.06 0.3 0.62"
+      - "RED_CONCRETE 0.26 0.4 0.12 0.28 0.28 0.28"
+      - "RED_CONCRETE -0.26 0.4 0.12 0.28 0.28 0.28"
+      - "LIME_CONCRETE 0 0.4 -0.14 0.28 0.28 0.28"
+      - "RED_CONCRETE 0 0.6 0.04 0.28 0.28 0.28"
+      - "BROWN_CONCRETE 0 0.79 0.04 0.05 0.12 0.05"
+      - "LIME_CONCRETE 0.08 0.8 0.04 0.12 0.05 0.08"
+    diable_quai:                  # diable de manutention chargé d'une citrouille
+      - "RED_CONCRETE 0.26 0.85 -0.25 0.09 1.4 0.09"
+      - "RED_CONCRETE -0.26 0.85 -0.25 0.09 1.4 0.09"
+      - "RED_CONCRETE 0 1.5 -0.25 0.6 0.1 0.1"
+      - "RED_CONCRETE 0 1.05 -0.25 0.5 0.08 0.08"
+      - "IRON_BLOCK 0 0.17 0.06 0.7 0.06 0.6"
+      - "BLACK_CONCRETE 0.42 0.18 -0.3 0.14 0.36 0.36"
+      - "BLACK_CONCRETE -0.42 0.18 -0.3 0.14 0.36 0.36"
+      - "ORANGE_CONCRETE 0 0.46 0.1 0.56 0.5 0.56"
+      - "PUMPKIN 0 0.46 0.1 0.66 0.4 0.4"
+      - "GREEN_CONCRETE 0 0.77 0.1 0.12 0.14 0.12"
+    bogue:                        # châtaigne dans sa bogue hérissée
+      - "LIME_TERRACOTTA 0 0 0 1.1 1.1 1.1"
+      - "BROWN_CONCRETE 0 0.05 0.5 0.7 0.7 0.3"
+      - "BIRCH_PLANKS 0 -0.2 0.62 0.44 0.18 0.1"
+      - "LIME_CONCRETE 0.72 0.25 0.2 0.4 0.12 0.12"
+      - "LIME_CONCRETE -0.72 0.25 0.2 0.4 0.12 0.12"
+      - "LIME_CONCRETE 0.72 -0.25 -0.2 0.4 0.12 0.12"
+      - "LIME_CONCRETE -0.72 -0.25 -0.2 0.4 0.12 0.12"
+      - "LIME_CONCRETE 0.25 0.72 0.2 0.12 0.4 0.12"
+      - "LIME_CONCRETE -0.25 0.72 -0.2 0.12 0.4 0.12"
+      - "LIME_CONCRETE 0.25 -0.72 -0.2 0.12 0.4 0.12"
+      - "LIME_CONCRETE -0.25 -0.72 0.2 0.12 0.4 0.12"
+      - "LIME_CONCRETE 0.25 0.2 -0.72 0.12 0.12 0.4"
+      - "LIME_CONCRETE -0.25 -0.2 -0.72 0.12 0.12 0.4"
+      - "LIME_CONCRETE 0.42 0.42 0.6 0.12 0.12 0.36"
+      - "LIME_CONCRETE -0.42 -0.42 0.6 0.12 0.12 0.36"
+  q:
+    remplace: {IRON_BLOCKx7-d325: rateau_grappin}
+    effets:
+      - {quand: ruee, anim: traine, modele: feuille_erable, n: 5, taille: 0.6}
+  w:
+    remplace: {CYAN_STAINED_GLASSx8-f007: tonneau_coque}
+  e:
+    effets:
+      - {quand: zone, anim: couronne, modele: feuille_erable, n: 7, taille: 0.8, duree: 16}
+      - {quand: touche, anim: envole, modele: cageot_pommes, taille: 0.6}
+  r:
+    remplace: {DARK_PRISMARINEx8-4bbe: bogue}
+    effets:
+      - {quand: lancer, anim: fonce, modele: diable_quai, n: 3, taille: 0.8}
+      - {quand: touche, anim: tombe, modele: cageot_pommes, taille: 1.4, duree: 22}

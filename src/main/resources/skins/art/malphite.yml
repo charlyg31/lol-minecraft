@@ -1,0 +1,195 @@
+# Malphite : un scaphandrier de l'espace, un scaphandrier des récifs
+obsidian:
+  idee: "Scaphandrier de la nuit étoilée : il plonge dans le ciel, planètes, lune, télescope et fusée"
+  base:
+    verre: [BLUE_STAINED_GLASS, PURPLE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [BLACK_CONCRETE, BLUE_CONCRETE, YELLOW_CONCRETE]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [BLUE_CONCRETE, YELLOW_CONCRETE]
+    objets: [GLOWSTONE_DUST, FIREWORK_STAR]
+    arme: NETHERITE
+    son: "block.beacon.power_select 0.7"
+  modeles:
+    planete:
+      - "ORANGE_CONCRETE 0 0.7 0 0.9 0.7 0.7"
+      - "ORANGE_CONCRETE 0 0.7 0 0.7 0.9 0.68"
+      - "ORANGE_CONCRETE 0 0.7 0 0.68 0.68 0.9"
+      - "YELLOW_CONCRETE 0 0.7 0.75 1.7 0.07 0.24"
+      - "YELLOW_CONCRETE 0 0.7 -0.75 1.7 0.07 0.24"
+      - "YELLOW_CONCRETE 0.75 0.7 0 0.24 0.06 1.3"
+      - "YELLOW_CONCRETE -0.75 0.7 0 0.24 0.06 1.3"
+      - "RED_CONCRETE 0 0.9 0 0.74 0.12 0.74"
+    casque_etoile:
+      - "SNOW_BLOCK 0 0.6 0 0.9 0.8 0.8"
+      - "SNOW_BLOCK 0 1.06 0 0.66 0.14 0.6"
+      - "GOLD_BLOCK 0 0.62 0.36 0.76 0.56 0.14"
+      - "BLACK_CONCRETE 0 0.62 0.41 0.64 0.44 0.1"
+      - "YELLOW_CONCRETE 0.16 0.72 0.46 0.1 0.1 0.04"
+      - "YELLOW_CONCRETE -0.14 0.56 0.46 0.07 0.07 0.04"
+      - "BLUE_CONCRETE 0 0.12 0 1 0.18 0.9"
+      - "RED_CONCRETE 0.5 0.6 0 0.14 0.36 0.36"
+      - "RED_CONCRETE -0.5 0.6 0 0.14 0.36 0.36"
+      - "IRON_BLOCK 0.36 1.24 0 0.05 0.4 0.05"
+      - "RED_CONCRETE 0.36 1.46 0 0.12 0.12 0.12"
+    lune:
+      - "YELLOW_CONCRETE -0.3 0.8 0 0.3 0.8 0.2"
+      - "YELLOW_CONCRETE -0.14 1.24 0 0.36 0.26 0.2"
+      - "YELLOW_CONCRETE -0.14 0.36 0 0.36 0.26 0.2"
+      - "YELLOW_CONCRETE 0.16 1.4 0 0.36 0.18 0.2"
+      - "YELLOW_CONCRETE 0.16 0.2 0 0.36 0.18 0.2"
+      - "YELLOW_CONCRETE 0.38 1.44 0 0.16 0.1 0.2"
+      - "YELLOW_CONCRETE 0.38 0.16 0 0.16 0.1 0.2"
+      - "ORANGE_CONCRETE -0.3 0.96 0.04 0.14 0.14 0.16"
+      - "ORANGE_CONCRETE -0.34 0.62 0.04 0.1 0.1 0.16"
+    etoile:
+      - "ORANGE_CONCRETE 0 1.24 0 0.18 0.24 0.18"
+      - "YELLOW_CONCRETE 0 1.04 0 0.38 0.2 0.2"
+      - "YELLOW_CONCRETE 0 0.85 0 1.4 0.2 0.2"
+      - "YELLOW_CONCRETE 0 0.67 0 0.96 0.18 0.2"
+      - "YELLOW_CONCRETE 0 0.5 0 0.72 0.2 0.2"
+      - "YELLOW_CONCRETE 0.32 0.32 0 0.34 0.2 0.2"
+      - "YELLOW_CONCRETE -0.32 0.32 0 0.34 0.2 0.2"
+      - "YELLOW_CONCRETE 0.48 0.14 0 0.24 0.2 0.18"
+      - "YELLOW_CONCRETE -0.48 0.14 0 0.24 0.2 0.18"
+      - "SNOW_BLOCK 0 0.76 0.06 0.3 0.3 0.16"
+    telescope:
+      - "BLUE_CONCRETE 0 1.1 0.1 0.34 0.34 1 -25"
+      - "GOLD_BLOCK 0 1.34 0.62 0.46 0.46 0.2 -25"
+      - "GOLD_BLOCK 0 0.86 -0.42 0.24 0.24 0.24 -25"
+      - "SPRUCE_PLANKS 0 0.7 0 0.14 0.5 0.14"
+      - "SPRUCE_PLANKS 0.24 0.3 0 0.1 0.6 0.1"
+      - "SPRUCE_PLANKS -0.24 0.3 0 0.1 0.6 0.1"
+      - "SPRUCE_PLANKS 0 0.3 -0.24 0.1 0.6 0.1"
+      - "SPRUCE_PLANKS 0 0.56 0 0.6 0.1 0.5"
+    fusee:
+      - "SNOW_BLOCK 0 0.8 0.3 1 1 2"
+      - "RED_CONCRETE 0 0.8 1.5 0.8 0.8 0.44"
+      - "RED_CONCRETE 0 0.8 1.84 0.5 0.5 0.3"
+      - "RED_CONCRETE 0 0.8 2.08 0.22 0.22 0.24"
+      - "BLUE_CONCRETE 0 0.8 0.2 1.06 1.06 0.3"
+      - "LIGHT_BLUE_CONCRETE 0 1.32 0.86 0.44 0.08 0.44"
+      - "RED_CONCRETE 0.72 0.8 -0.5 0.5 0.14 0.8"
+      - "RED_CONCRETE -0.72 0.8 -0.5 0.5 0.14 0.8"
+      - "RED_CONCRETE 0 1.5 -0.5 0.14 0.46 0.8"
+      - "GRAY_CONCRETE 0 0.8 -0.8 0.7 0.7 0.24"
+      - "ORANGE_CONCRETE 0 0.8 -1.1 0.56 0.56 0.4"
+      - "YELLOW_CONCRETE 0 0.8 -1.4 0.3 0.3 0.36"
+  q:
+    projectile: {modele: planete, taille: 1.2, roule: true}
+    effets:
+      - {quand: touche, anim: eclate, modele: lune, taille: 0.8}
+  w:
+    effets:
+      - {quand: lancer, anim: porte, modele: casque_etoile, taille: 0.8, duree: 60}
+      - {quand: lancer, anim: ronde, modele: etoile, n: 4, taille: 0.45, duree: 60}
+  e:
+    effets:
+      - {quand: impact, anim: tombe, modele: lune, taille: 1.6, duree: 18}
+      - {quand: impact, anim: couronne, modele: telescope, n: 6, taille: 0.7, duree: 26}
+  r:
+    remplace: {STONEx9-3e93: fusee}
+    effets:
+      - {quand: impact, anim: fonce, modele: planete, n: 6, taille: 0.8}
+      - {quand: impact, anim: pluie, modele: etoile, n: 7, taille: 0.8, duree: 50}
+
+mecha:
+  idee: "Scaphandrier des coraux : casque de cuivre, poisson-lune, coffre au trésor, poulpe et sous-marin"
+  base:
+    verre: [CYAN_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS, PINK_STAINED_GLASS]
+    blocs: [TUBE_CORAL_BLOCK, BRAIN_CORAL_BLOCK, HORN_CORAL_BLOCK]
+    lumiere: SEA_LANTERN
+    debris: [FIRE_CORAL_BLOCK, HORN_CORAL_BLOCK]
+    objets: [NAUTILUS_SHELL, PRISMARINE_CRYSTALS]
+    arme: COPPER
+    son: "block.bubble_column.whirlpool_inside 0.8"
+  modeles:
+    poisson_ballon:
+      - "YELLOW_CONCRETE 0 0.6 0 0.9 0.7 0.8"
+      - "YELLOW_CONCRETE 0 0.6 0 0.7 0.9 0.7"
+      - "SNOW_BLOCK 0 0.28 0.02 0.74 0.3 0.84"
+      - "SNOW_BLOCK 0.24 0.76 0.4 0.22 0.24 0.08"
+      - "SNOW_BLOCK -0.24 0.76 0.4 0.22 0.24 0.08"
+      - "BLACK_CONCRETE 0.24 0.76 0.45 0.1 0.12 0.05"
+      - "BLACK_CONCRETE -0.24 0.76 0.45 0.1 0.12 0.05"
+      - "PINK_CONCRETE 0 0.52 0.44 0.24 0.12 0.12"
+      - "ORANGE_CONCRETE 0.55 0.6 0 0.24 0.3 0.1"
+      - "ORANGE_CONCRETE -0.55 0.6 0 0.24 0.3 0.1"
+      - "ORANGE_CONCRETE 0 0.6 -0.52 0.1 0.5 0.3"
+      - "ORANGE_CONCRETE 0.2 1.12 0 0.08 0.2 0.08"
+      - "ORANGE_CONCRETE -0.2 1.12 0 0.08 0.2 0.08"
+      - "ORANGE_CONCRETE 0 1.12 -0.24 0.08 0.2 0.08"
+    casque_cuivre:
+      - "COPPER_BLOCK 0 0.66 0 0.94 0.76 0.84"
+      - "COPPER_BLOCK 0 1.08 0 0.66 0.16 0.6"
+      - "GOLD_BLOCK 0 0.66 0.42 0.56 0.56 0.12"
+      - "CYAN_CONCRETE 0 0.66 0.46 0.4 0.4 0.1"
+      - "GOLD_BLOCK 0 0.66 0.5 0.06 0.44 0.06"
+      - "GOLD_BLOCK 0.48 0.7 0 0.1 0.4 0.4"
+      - "GOLD_BLOCK -0.48 0.7 0 0.1 0.4 0.4"
+      - "GOLD_BLOCK 0 0.16 0 1.14 0.22 1.04"
+      - "BLACK_CONCRETE 0 1.22 -0.12 0.16 0.2 0.16"
+      - "BLACK_CONCRETE 0 1.3 -0.4 0.14 0.14 0.5"
+    palme:
+      - "YELLOW_CONCRETE 0 0.14 0.4 0.6 0.09 0.5"
+      - "YELLOW_CONCRETE 0 0.14 0.72 0.8 0.08 0.3"
+      - "ORANGE_CONCRETE 0.24 0.18 0.5 0.07 0.1 0.7"
+      - "ORANGE_CONCRETE -0.24 0.18 0.5 0.07 0.1 0.7"
+      - "ORANGE_CONCRETE 0 0.18 0.5 0.07 0.1 0.7"
+      - "BLACK_CONCRETE 0 0.2 -0.1 0.4 0.26 0.6"
+      - "BLACK_CONCRETE 0 0.34 -0.36 0.36 0.24 0.12"
+    coffre:
+      - "SPRUCE_PLANKS 0 0.3 0 1.1 0.56 0.7"
+      - "GOLD_BLOCK 0.4 0.3 0 0.12 0.58 0.74"
+      - "GOLD_BLOCK -0.4 0.3 0 0.12 0.58 0.74"
+      - "YELLOW_CONCRETE 0 0.6 0.02 0.94 0.16 0.56"
+      - "RED_CONCRETE 0.2 0.72 0.1 0.18 0.18 0.18"
+      - "LIME_CONCRETE -0.16 0.72 0.12 0.16 0.16 0.16"
+      - "SPRUCE_PLANKS 0 0.92 -0.42 1.1 0.24 0.7 -60"
+      - "GOLD_BLOCK 0.4 0.92 -0.42 0.12 0.28 0.74 -60"
+      - "GOLD_BLOCK -0.4 0.92 -0.42 0.12 0.28 0.74 -60"
+      - "GOLD_BLOCK 0 0.42 0.36 0.2 0.24 0.08"
+    poulpe:
+      - "MAGENTA_CONCRETE 0 0.8 0 0.7 0.7 0.66"
+      - "MAGENTA_CONCRETE 0 1.18 -0.04 0.5 0.2 0.46"
+      - "SNOW_BLOCK 0.18 0.76 0.34 0.2 0.24 0.06"
+      - "SNOW_BLOCK -0.18 0.76 0.34 0.2 0.24 0.06"
+      - "BLACK_CONCRETE 0.18 0.74 0.38 0.1 0.12 0.04"
+      - "BLACK_CONCRETE -0.18 0.74 0.38 0.1 0.12 0.04"
+      - "PINK_CONCRETE 0.5 0.16 0.2 0.7 0.16 0.16"
+      - "PINK_CONCRETE -0.5 0.16 0.2 0.7 0.16 0.16"
+      - "PINK_CONCRETE 0.5 0.16 -0.2 0.7 0.16 0.16"
+      - "PINK_CONCRETE -0.5 0.16 -0.2 0.7 0.16 0.16"
+      - "PINK_CONCRETE 0.16 0.16 0.5 0.16 0.16 0.6"
+      - "PINK_CONCRETE -0.16 0.16 0.5 0.16 0.16 0.6"
+      - "MAGENTA_CONCRETE 0 0.36 0 0.56 0.3 0.52"
+    sous_marin:
+      - "ORANGE_CONCRETE 0 0.8 0.4 1.3 1.1 2.4"
+      - "ORANGE_CONCRETE 0 0.8 1.75 0.9 0.8 0.4"
+      - "SNOW_BLOCK 0 0.8 0.3 1.36 0.16 2.44"
+      - "LIGHT_BLUE_CONCRETE 0 0.9 1.96 0.56 0.5 0.1"
+      - "ORANGE_CONCRETE 0 1.5 0.3 0.6 0.4 0.8"
+      - "BLACK_CONCRETE 0 1.95 0.4 0.12 0.6 0.12"
+      - "BLACK_CONCRETE 0 2.2 0.55 0.13 0.14 0.4"
+      - "LIGHT_BLUE_CONCRETE 0.66 1.02 1 0.06 0.34 0.34"
+      - "LIGHT_BLUE_CONCRETE -0.66 1.02 1 0.06 0.34 0.34"
+      - "LIGHT_BLUE_CONCRETE 0.66 1.02 0.1 0.06 0.34 0.34"
+      - "LIGHT_BLUE_CONCRETE -0.66 1.02 0.1 0.06 0.34 0.34"
+      - "GRAY_CONCRETE 0 0.8 -0.9 0.24 0.24 0.3"
+      - "SNOW_BLOCK 0 0.8 -1.1 1.2 0.2 0.08"
+      - "SNOW_BLOCK 0 0.8 -1.1 0.2 1.2 0.09"
+  q:
+    projectile: {modele: poisson_ballon, taille: 1.1}
+    effets:
+      - {quand: ruee, anim: traine, modele: palme, n: 5, taille: 0.6}
+  w:
+    effets:
+      - {quand: lancer, anim: porte, modele: casque_cuivre, taille: 0.8, duree: 60}
+  e:
+    effets:
+      - {quand: impact, anim: jaillit, modele: coffre, taille: 1.6, duree: 22}
+      - {quand: impact, anim: fonce, modele: poisson_ballon, n: 5, taille: 0.6}
+  r:
+    remplace: {STONEx9-3e93: sous_marin}
+    effets:
+      - {quand: impact, anim: couronne, modele: poulpe, n: 5, taille: 1, duree: 30}
+      - {quand: impact, anim: jaillit, modele: poulpe, taille: 1.8, duree: 24}

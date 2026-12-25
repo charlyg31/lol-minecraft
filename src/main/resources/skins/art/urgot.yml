@@ -1,0 +1,218 @@
+# Urgot : il perce la terre pour planter des tulipes, puis pour trouver de la soupe de potiron
+printemps:
+  idee: "Foreur du printemps : plante ses tulipes à la foreuse, arrosoir au bras, abeilles, bulbes et taupe casquée"
+  base:
+    verre: [GREEN_STAINED_GLASS, LIME_STAINED_GLASS, PINK_STAINED_GLASS]
+    blocs: [GREEN_CONCRETE, LIME_CONCRETE, PINK_CONCRETE]
+    lumiere: VERDANT_FROGLIGHT
+    debris: [ROOTED_DIRT, MOSS_BLOCK]
+    objets: [RED_TULIP, WHEAT_SEEDS]
+    arme: COPPER
+    son: "block.rooted_dirt.break 0.7"
+  modeles:
+    arrosoir:
+      - "CYAN_CONCRETE 0.7 1.15 0.2 0.44 0.5 0.6"
+      - "CYAN_CONCRETE 0.7 1.44 0.14 0.34 0.1 0.4"
+      - "WHITE_CONCRETE 0.7 1.15 0.2 0.47 0.12 0.63"
+      - "CYAN_CONCRETE 0.7 1.22 0.8 0.12 0.12 0.8 -15"
+      - "WHITE_CONCRETE 0.7 1.34 1.22 0.3 0.3 0.12 -15"
+      - "CYAN_CONCRETE 0.7 1.35 -0.24 0.1 0.1 0.34"
+      - "CYAN_CONCRETE 0.7 1.12 -0.38 0.1 0.5 0.1"
+      - "LIGHT_BLUE_CONCRETE 0.62 1.28 1.42 0.07 0.07 0.2"
+      - "LIGHT_BLUE_CONCRETE 0.78 1.38 1.45 0.07 0.07 0.2"
+    abeille:
+      - "YELLOW_CONCRETE 0 0.4 0 0.44 0.42 0.7"
+      - "BLACK_CONCRETE 0 0.4 0.1 0.46 0.44 0.12"
+      - "BLACK_CONCRETE 0 0.4 -0.16 0.46 0.44 0.12"
+      - "BLACK_CONCRETE 0 0.4 -0.42 0.1 0.1 0.18"
+      - "WHITE_CONCRETE 0.34 0.66 -0.05 0.44 0.05 0.3"
+      - "WHITE_CONCRETE -0.34 0.66 -0.05 0.44 0.05 0.3"
+      - "BLACK_CONCRETE 0.13 0.45 0.35 0.1 0.12 0.05"
+      - "BLACK_CONCRETE -0.13 0.45 0.35 0.1 0.12 0.05"
+      - "PINK_CONCRETE 0 0.3 0.35 0.12 0.06 0.05"
+    bulbe:
+      - "ORANGE_TERRACOTTA 0 0.4 0 0.6 0.5 0.6"
+      - "ORANGE_TERRACOTTA 0 0.38 0 0.7 0.3 0.7"
+      - "ORANGE_TERRACOTTA 0 0.72 0 0.36 0.2 0.36"
+      - "WHITE_CONCRETE 0 0.12 0 0.36 0.1 0.36"
+      - "WHITE_CONCRETE 0.1 0 0.05 0.06 0.2 0.06 20"
+      - "WHITE_CONCRETE -0.1 0 -0.05 0.06 0.2 0.06 -20"
+      - "LIME_CONCRETE 0 0.95 0 0.16 0.34 0.16"
+      - "LIME_CONCRETE 0 1.05 0.12 0.12 0.3 0.08 25"
+    tulipe:
+      - "GREEN_CONCRETE 0 0.45 0 0.1 0.9 0.1"
+      - "LIME_CONCRETE 0.18 0.32 0 0.1 0.6 0.2"
+      - "LIME_CONCRETE -0.18 0.26 0 0.1 0.5 0.2"
+      - "PINK_CONCRETE 0 1.02 0 0.46 0.3 0.46"
+      - "PINK_CONCRETE 0.19 1.28 0.19 0.14 0.26 0.14"
+      - "PINK_CONCRETE -0.19 1.28 0.19 0.14 0.26 0.14"
+      - "PINK_CONCRETE 0.19 1.28 -0.19 0.14 0.26 0.14"
+      - "PINK_CONCRETE -0.19 1.28 -0.19 0.14 0.26 0.14"
+      - "YELLOW_CONCRETE 0 1.2 0 0.18 0.14 0.18"
+      - "MAGENTA_CONCRETE 0 1.05 0 0.2 0.34 0.48"
+    taupe:
+      - "ROOTED_DIRT 0 0.12 0 1.2 0.24 1.2"
+      - "ROOTED_DIRT 0 0.3 0 0.86 0.16 0.86"
+      - "BLACK_CONCRETE 0 0.65 0 0.5 0.6 0.46"
+      - "PINK_CONCRETE 0 0.7 0.3 0.16 0.14 0.2"
+      - "WHITE_CONCRETE 0.13 0.82 0.22 0.08 0.08 0.05"
+      - "WHITE_CONCRETE -0.13 0.82 0.22 0.08 0.08 0.05"
+      - "PINK_CONCRETE 0.36 0.48 0.28 0.26 0.1 0.26"
+      - "PINK_CONCRETE -0.36 0.48 0.28 0.26 0.1 0.26"
+      - "YELLOW_CONCRETE 0 1.02 0 0.56 0.2 0.52"
+      - "YELLOW_CONCRETE 0 0.95 0.1 0.62 0.07 0.7"
+      - "WHITE_CONCRETE 0 1.06 0.28 0.16 0.14 0.1"
+    ver:
+      - "PINK_CONCRETE 0 0.12 -0.45 0.2 0.2 0.44"
+      - "PINK_CONCRETE 0 0.32 -0.2 0.2 0.44 0.2"
+      - "PINK_CONCRETE 0 0.5 0.04 0.2 0.2 0.4"
+      - "PINK_CONCRETE 0 0.32 0.28 0.2 0.44 0.2"
+      - "PINK_CONCRETE 0 0.3 0.52 0.22 0.24 0.36"
+      - "MAGENTA_CONCRETE 0 0.5 0.03 0.22 0.22 0.14"
+      - "BLACK_CONCRETE 0.07 0.37 0.7 0.05 0.07 0.04"
+      - "BLACK_CONCRETE -0.07 0.37 0.7 0.05 0.07 0.04"
+    foreuse_fleur:
+      - "YELLOW_CONCRETE 0 0 1.05 0.14 0.14 0.4"
+      - "PINK_CONCRETE 0 0 0.78 0.34 0.34 0.24"
+      - "MAGENTA_CONCRETE 0 0 0.54 0.52 0.52 0.24"
+      - "PINK_CONCRETE 0 0 0.3 0.7 0.7 0.24"
+      - "GREEN_CONCRETE 0 0 0.1 0.5 0.5 0.18"
+      - "LIME_CONCRETE 0 0 -0.35 0.56 0.6 0.74"
+      - "WHITE_CONCRETE 0 0 -0.35 0.6 0.16 0.76"
+      - "GREEN_CONCRETE 0.42 0 0 0.4 0.08 0.5"
+      - "GREEN_CONCRETE -0.42 0 0 0.4 0.08 0.5"
+      - "GRAY_CONCRETE 0 0 -0.8 0.3 0.3 0.2"
+  p:
+    projectile: {modele: abeille, taille: 0.9}
+    remplace: {POLISHED_BLACKSTONEx5-c80f: arrosoir}
+  q:
+    remplace: {LIME_CONCRETEx3-928: bulbe}
+    effets:
+      - {quand: impact, anim: jaillit, modele: tulipe, n: 5, taille: 0.9, duree: 30}
+  w:
+    son: "entity.bee.loop_aggressive 1.2"
+    effets:
+      - {quand: lancer, anim: ronde, modele: abeille, n: 5, taille: 0.6, duree: 70}
+  e:
+    effets:
+      - {quand: ruee, anim: traine, modele: taupe, n: 3, taille: 0.7}
+      - {quand: touche, anim: envole, modele: ver, n: 2, taille: 0.8}
+  r:
+    remplace: {IRON_BLOCKx7-238b: foreuse_fleur}
+    effets:
+      - {quand: lancer, anim: jaillit, modele: taupe, taille: 1.2, duree: 30}
+      - {quand: touche, anim: couronne, modele: tulipe, n: 6, taille: 0.8, duree: 50}
+
+automne:
+  idee: "Foreur d'automne : derrick à soupe de potiron, tonneau de cidre, tire-bouchon géant, marrons chauds et cochon truffier"
+  base:
+    verre: [BROWN_STAINED_GLASS, ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [SPRUCE_PLANKS, ORANGE_CONCRETE, HAY_BLOCK]
+    lumiere: SHROOMLIGHT
+    debris: [OAK_LEAVES, PUMPKIN]
+    objets: [PUMPKIN_PIE, APPLE]
+    arme: IRON
+    son: "block.barrel.open 0.6"
+  modeles:
+    lance_marrons:
+      - "GRAY_CONCRETE 0.7 1.15 0.95 0.26 0.26 1.1"
+      - "COPPER_BLOCK 0.7 1.15 1.5 0.36 0.36 0.14"
+      - "COPPER_BLOCK 0.7 1.15 0.55 0.32 0.32 0.12"
+      - "RED_CONCRETE 0.7 1.12 0.15 0.44 0.44 0.6"
+      - "COPPER_BLOCK 0.7 1.4 0.15 0.36 0.12 0.44"
+      - "BROWN_CONCRETE 0.62 1.52 0.2 0.18 0.16 0.18"
+      - "BROWN_CONCRETE 0.8 1.52 0.05 0.18 0.16 0.18"
+      - "SPRUCE_PLANKS 0.7 0.85 0.05 0.12 0.24 0.16"
+    marron:
+      - "BROWN_CONCRETE 0 0.34 0 0.62 0.46 0.5"
+      - "BROWN_CONCRETE 0 0.32 0 0.46 0.45 0.64"
+      - "SMOOTH_SANDSTONE 0 0.12 0 0.4 0.1 0.4"
+      - "BROWN_CONCRETE 0 0.62 0 0.24 0.16 0.2"
+      - "SMOOTH_SANDSTONE 0 0.74 0 0.08 0.14 0.08"
+      - "ORANGE_TERRACOTTA 0.14 0.42 0.27 0.12 0.18 0.12"
+    tonneau:
+      - "OAK_PLANKS 0 0 0 0.62 0.46 0.96"
+      - "OAK_PLANKS 0 0 0 0.46 0.62 0.955"
+      - "GRAY_CONCRETE 0 0 0.3 0.66 0.5 0.09"
+      - "GRAY_CONCRETE 0 0 0.3 0.5 0.66 0.088"
+      - "GRAY_CONCRETE 0 0 -0.3 0.66 0.5 0.09"
+      - "GRAY_CONCRETE 0 0 -0.3 0.5 0.66 0.088"
+      - "GOLD_BLOCK 0 -0.12 0.55 0.1 0.1 0.2"
+      - "RED_CONCRETE 0 0.1 0.5 0.2 0.18 0.06"
+      - "GREEN_CONCRETE 0.04 0.22 0.5 0.12 0.07 0.05"
+    cochon:
+      - "PINK_CONCRETE 0 0.5 -0.1 0.6 0.5 0.9"
+      - "PINK_CONCRETE 0 0.6 0.5 0.5 0.46 0.4"
+      - "MAGENTA_CONCRETE 0 0.52 0.74 0.24 0.18 0.12"
+      - "BLACK_CONCRETE 0.16 0.7 0.7 0.08 0.1 0.04"
+      - "BLACK_CONCRETE -0.16 0.7 0.7 0.08 0.1 0.04"
+      - "MAGENTA_CONCRETE 0.2 0.88 0.46 0.16 0.16 0.08"
+      - "MAGENTA_CONCRETE -0.2 0.88 0.46 0.16 0.16 0.08"
+      - "PINK_CONCRETE 0.2 0.13 0.22 0.17 0.26 0.17"
+      - "PINK_CONCRETE -0.2 0.13 0.22 0.17 0.26 0.17"
+      - "PINK_CONCRETE 0.2 0.13 -0.4 0.17 0.26 0.17"
+      - "PINK_CONCRETE -0.2 0.13 -0.4 0.17 0.26 0.17"
+      - "MAGENTA_CONCRETE 0 0.66 -0.62 0.08 0.16 0.16"
+      - "BLACK_CONCRETE 0 0.33 0.84 0.28 0.2 0.22"
+    ecureuil:
+      - "ORANGE_TERRACOTTA 0 0.42 0 0.4 0.6 0.4"
+      - "ORANGE_TERRACOTTA 0 0.85 0.1 0.38 0.34 0.4"
+      - "WHITE_CONCRETE 0 0.4 0.19 0.24 0.44 0.06"
+      - "ORANGE_TERRACOTTA 0.13 1.08 0.05 0.1 0.2 0.1"
+      - "ORANGE_TERRACOTTA -0.13 1.08 0.05 0.1 0.2 0.1"
+      - "BLACK_CONCRETE 0.12 0.9 0.31 0.08 0.1 0.04"
+      - "BLACK_CONCRETE -0.12 0.9 0.31 0.08 0.1 0.04"
+      - "ORANGE_CONCRETE 0 0.4 -0.38 0.3 0.6 0.3"
+      - "ORANGE_CONCRETE 0 0.85 -0.5 0.36 0.5 0.36"
+      - "ORANGE_CONCRETE 0 1.14 -0.38 0.3 0.24 0.36"
+      - "BROWN_CONCRETE 0 0.52 0.34 0.24 0.24 0.24"
+      - "SMOOTH_SANDSTONE 0 0.67 0.34 0.28 0.08 0.28"
+    tire_bouchon:
+      - "SPRUCE_PLANKS 0 0 -0.85 1 0.26 0.26"
+      - "RED_CONCRETE 0.46 0 -0.85 0.12 0.3 0.3"
+      - "RED_CONCRETE -0.46 0 -0.85 0.12 0.3 0.3"
+      - "IRON_BLOCK 0 0 -0.45 0.14 0.14 0.6"
+      - "IRON_BLOCK 0.12 0 -0.1 0.12 0.4 0.14"
+      - "IRON_BLOCK 0 0.16 0.06 0.36 0.12 0.14"
+      - "IRON_BLOCK -0.12 0 0.22 0.12 0.4 0.14"
+      - "IRON_BLOCK 0 -0.16 0.38 0.36 0.12 0.14"
+      - "IRON_BLOCK 0.12 0 0.54 0.12 0.4 0.14"
+      - "IRON_BLOCK 0 0.14 0.7 0.3 0.12 0.14"
+      - "IRON_BLOCK 0 0.04 0.95 0.1 0.1 0.44"
+    derrick:
+      - "SPRUCE_PLANKS 0.42 0.6 0.42 0.12 1.2 0.12"
+      - "SPRUCE_PLANKS -0.42 0.6 0.42 0.12 1.2 0.12"
+      - "SPRUCE_PLANKS 0.42 0.6 -0.42 0.12 1.2 0.12"
+      - "SPRUCE_PLANKS -0.42 0.6 -0.42 0.12 1.2 0.12"
+      - "OAK_PLANKS 0 0.6 0 1 0.1 1"
+      - "OAK_PLANKS 0 1.2 0 1 0.1 1"
+      - "SPRUCE_PLANKS 0.24 1.6 0.24 0.12 0.8 0.12"
+      - "SPRUCE_PLANKS -0.24 1.6 0.24 0.12 0.8 0.12"
+      - "SPRUCE_PLANKS 0.24 1.6 -0.24 0.12 0.8 0.12"
+      - "SPRUCE_PLANKS -0.24 1.6 -0.24 0.12 0.8 0.12"
+      - "OAK_PLANKS 0 2 0 0.66 0.12 0.66"
+      - "ORANGE_CONCRETE 0 1.3 0 0.22 2.6 0.22"
+      - "ORANGE_CONCRETE 0 2.65 0 0.7 0.2 0.7"
+      - "ORANGE_CONCRETE 0.5 2.4 0 0.2 0.44 0.2"
+      - "ORANGE_CONCRETE -0.5 2.35 0.1 0.2 0.5 0.2"
+      - "WHITE_CONCRETE 0 2.79 0 0.36 0.1 0.36"
+  p:
+    projectile: {modele: marron, taille: 0.8, roule: true}
+    remplace: {POLISHED_BLACKSTONEx5-c80f: lance_marrons}
+  q:
+    remplace: {LIME_CONCRETEx3-928: tonneau}
+    effets:
+      - {quand: impact, anim: fonce, modele: marron, n: 6, taille: 0.5}
+  w:
+    effets:
+      - {quand: lancer, anim: couronne, modele: ecureuil, n: 5, taille: 0.8, duree: 60}
+  e:
+    son: "entity.pig.ambient 0.8"
+    effets:
+      - {quand: ruee, anim: traine, modele: cochon, n: 4, taille: 0.8}
+      - {quand: bouclier, anim: tourne, modele: tonneau, n: 3, taille: 0.6, duree: 40}
+  r:
+    remplace: {IRON_BLOCKx7-238b: tire_bouchon}
+    effets:
+      - {quand: lancer, anim: jaillit, modele: derrick, taille: 1.1, duree: 40}
+      - {quand: touche, anim: envole, modele: ecureuil, taille: 0.8}

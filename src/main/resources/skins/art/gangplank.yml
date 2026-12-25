@@ -1,0 +1,172 @@
+# Gangplank : l'étal de décembre et la récolte d'octobre
+hiver:
+  idee: "Primeur d'hiver : clémentines qui claquent, soupe de poireaux et averse de choux"
+  base:
+    verre: [GREEN_STAINED_GLASS, LIME_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [SPRUCE_PLANKS, LIME_CONCRETE, SNOW_BLOCK]
+    lumiere: SEA_LANTERN
+    debris: [SNOW_BLOCK, LIME_CONCRETE]
+    objets: [CARROT, SNOWBALL]
+    arme: IRON
+    son: "block.barrel.open 0.9"
+  modeles:
+    clementine:
+      - "ORANGE_CONCRETE 0 0.4 0 0.66 0.6 0.66"
+      - "ORANGE_CONCRETE 0 0.4 0 0.8 0.4 0.44"
+      - "ORANGE_CONCRETE 0 0.4 0 0.44 0.4 0.8"
+      - "ORANGE_WOOL 0 0.4 0 0.4 0.76 0.4"
+      - "GREEN_CONCRETE 0 0.82 0 0.12 0.14 0.12"
+      - "LIME_CONCRETE 0.22 0.86 0 0.4 0.06 0.24"
+    poireau:
+      - "WHITE_CONCRETE 0 0.35 0 0.22 0.6 0.22"
+      - "WHITE_WOOL 0 0.03 0 0.3 0.06 0.3"
+      - "LIME_CONCRETE 0 0.76 0 0.24 0.3 0.24"
+      - "GREEN_CONCRETE 0.12 1.15 0 0.1 0.6 0.2"
+      - "GREEN_CONCRETE -0.12 1.1 0 0.1 0.5 0.2"
+      - "LIME_TERRACOTTA 0 1.15 0.16 0.2 0.64 0.08 25"
+      - "LIME_TERRACOTTA 0 1.15 -0.16 0.2 0.64 0.08 -25"
+    soupe:
+      - "RED_CONCRETE 0 0.08 0 0.5 0.16 0.5"
+      - "RED_CONCRETE 0 0.34 0 0.96 0.4 0.96"
+      - "WHITE_CONCRETE 0 0.55 0 1.02 0.08 1.02"
+      - "LIME_CONCRETE 0 0.59 0 0.84 0.06 0.84"
+      - "ORANGE_CONCRETE 0.2 0.64 0.16 0.18 0.1 0.18"
+      - "WHITE_CONCRETE -0.22 0.64 -0.05 0.18 0.1 0.18"
+      - "IRON_BLOCK 0.3 0.9 -0.25 0.08 0.8 0.08 -25"
+      - "WHITE_STAINED_GLASS -0.12 0.98 0.1 0.14 0.5 0.14"
+    chou:
+      - "LIME_CONCRETE 0 0.5 0 0.74 0.74 0.74"
+      - "VERDANT_FROGLIGHT 0 0.6 0 0.5 0.72 0.5"
+      - "GREEN_CONCRETE 0.42 0.4 0 0.1 0.62 0.72"
+      - "GREEN_CONCRETE -0.42 0.4 0 0.1 0.62 0.72"
+      - "GREEN_CONCRETE 0 0.4 0.42 0.72 0.62 0.1 14"
+      - "GREEN_CONCRETE 0 0.4 -0.42 0.72 0.62 0.1 -14"
+      - "WHITE_CONCRETE 0 0.4 0.49 0.08 0.56 0.04 14"
+      - "WHITE_CONCRETE 0.48 0.4 0 0.04 0.56 0.08"
+      - "WHITE_CONCRETE 0 0.05 0 0.26 0.14 0.26"
+    cageot:
+      - "BIRCH_PLANKS 0 0.05 0 1.2 0.1 0.8"
+      - "SPRUCE_PLANKS 0 0.22 0.4 1.2 0.12 0.06"
+      - "SPRUCE_PLANKS 0 0.42 0.4 1.2 0.12 0.06"
+      - "SPRUCE_PLANKS 0 0.32 -0.4 1.2 0.34 0.06"
+      - "BIRCH_PLANKS 0.6 0.3 0 0.08 0.5 0.9"
+      - "BIRCH_PLANKS -0.6 0.3 0 0.08 0.5 0.9"
+      - "ORANGE_CONCRETE 0.32 0.42 0.1 0.36 0.36 0.36"
+      - "ORANGE_CONCRETE -0.08 0.42 0.14 0.36 0.36 0.36"
+      - "LIME_CONCRETE -0.38 0.46 -0.1 0.4 0.4 0.4"
+      - "ORANGE_CONCRETE 0.15 0.46 -0.18 0.36 0.36 0.36"
+    balance:
+      - "RED_CONCRETE 0 0.12 0 0.8 0.24 0.5"
+      - "WHITE_CONCRETE 0 0.16 0.26 0.4 0.12 0.04"
+      - "GOLD_BLOCK 0 0.62 0 0.12 0.8 0.12"
+      - "GOLD_BLOCK 0 1.02 0 1.4 0.08 0.1"
+      - "GOLD_BLOCK 0.64 0.88 0 0.04 0.24 0.04"
+      - "GOLD_BLOCK -0.64 0.88 0 0.04 0.24 0.04"
+      - "IRON_BLOCK 0.64 0.74 0 0.5 0.06 0.5"
+      - "IRON_BLOCK -0.64 0.74 0 0.5 0.06 0.5"
+      - "LIME_CONCRETE 0.64 0.93 0 0.3 0.3 0.3"
+      - "GRAY_CONCRETE -0.64 0.87 0 0.2 0.2 0.2"
+  q:
+    verre: [ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS, WHITE_STAINED_GLASS]
+    projectile: {modele: clementine, taille: 0.9, roule: true}
+    effets:
+      - {quand: touche, anim: eclate, modele: clementine, taille: 0.8}
+  w:
+    effets:
+      - {quand: lancer, anim: porte, modele: soupe, taille: 0.8}
+      - {quand: lancer, anim: envole, modele: poireau, n: 3, taille: 0.6}
+  e:
+    matieres: {BARREL: BARREL}      # tonneau de choucroute : la forme reste la même
+    effets:
+      - {quand: lancer, anim: ronde, modele: poireau, n: 4, taille: 0.6}
+  r:
+    remplace: {BLACK_CONCRETEx2-f6e7: chou}
+    effets:
+      - {quand: lancer, anim: porte, modele: balance, taille: 0.9}
+      - {quand: zone, anim: couronne, modele: cageot, n: 7, taille: 0.7}
+
+automne:
+  idee: "Primeur d'automne : pommes à la volée, citrouilles piégées et pluie de potirons"
+  base:
+    verre: [BROWN_STAINED_GLASS, ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [BROWN_TERRACOTTA, ORANGE_CONCRETE, HAY_BLOCK]
+    lumiere: SHROOMLIGHT
+    debris: [HAY_BLOCK, PUMPKIN]
+    objets: [APPLE, PUMPKIN_SEEDS]
+    arme: COPPER
+    son: "block.wood.break 0.8"
+  modeles:
+    pomme:
+      - "RED_CONCRETE 0 0.4 0 0.72 0.6 0.72"
+      - "RED_WOOL 0 0.44 0 0.84 0.4 0.5"
+      - "RED_WOOL 0 0.44 0 0.5 0.41 0.84"
+      - "YELLOW_CONCRETE 0.2 0.48 0.4 0.2 0.24 0.06"
+      - "SPRUCE_PLANKS 0 0.82 0 0.08 0.28 0.08 15"
+      - "LIME_CONCRETE 0.2 0.86 0 0.32 0.06 0.2"
+    bouteille_jus:
+      - "MAGENTA_CONCRETE 0 0.4 0 0.5 0.74 0.5"
+      - "MAGENTA_STAINED_GLASS 0 0.44 0 0.58 0.86 0.58"
+      - "PURPLE_STAINED_GLASS 0 0.98 0 0.26 0.32 0.26"
+      - "BIRCH_PLANKS 0 1.2 0 0.2 0.18 0.2"
+      - "WHITE_CONCRETE 0 0.44 0.28 0.4 0.36 0.06"
+      - "PURPLE_CONCRETE 0.07 0.49 0.32 0.12 0.12 0.04"
+      - "PURPLE_CONCRETE -0.07 0.49 0.32 0.12 0.12 0.04"
+      - "PURPLE_CONCRETE 0 0.37 0.32 0.12 0.12 0.04"
+    cepe:
+      - "WHITE_TERRACOTTA 0 0.25 0 0.34 0.5 0.34"
+      - "SMOOTH_SANDSTONE 0 0.12 0 0.44 0.24 0.44"
+      - "SMOOTH_SANDSTONE 0 0.5 0 0.7 0.08 0.7"
+      - "BROWN_CONCRETE 0 0.62 0 0.9 0.2 0.9"
+      - "ORANGE_TERRACOTTA 0 0.78 0 0.62 0.16 0.62"
+      - "BROWN_CONCRETE 0 0.63 0 1.02 0.14 0.6"
+    potiron:
+      - "ORANGE_CONCRETE 0 0.42 0 0.8 0.74 0.8"
+      - "ORANGE_TERRACOTTA 0 0.42 0 0.98 0.6 0.3"
+      - "ORANGE_TERRACOTTA 0 0.42 0 0.3 0.6 0.98"
+      - "ORANGE_CONCRETE 0.3 0.42 0.3 0.34 0.62 0.34"
+      - "ORANGE_CONCRETE -0.3 0.42 -0.3 0.34 0.62 0.34"
+      - "ORANGE_CONCRETE 0.3 0.42 -0.3 0.34 0.62 0.34"
+      - "ORANGE_CONCRETE -0.3 0.42 0.3 0.34 0.62 0.34"
+      - "GREEN_CONCRETE 0 0.88 0 0.18 0.24 0.18"
+      - "GREEN_CONCRETE 0 1 0.1 0.14 0.12 0.26"
+    brouette:
+      - "GREEN_CONCRETE 0 0.55 0 0.8 0.1 1"
+      - "GREEN_CONCRETE 0.4 0.72 0 0.08 0.34 1.1"
+      - "GREEN_CONCRETE -0.4 0.72 0 0.08 0.34 1.1"
+      - "GREEN_CONCRETE 0 0.72 0.55 0.8 0.36 0.08 25"
+      - "BLACK_CONCRETE 0 0.24 0.62 0.14 0.48 0.34"
+      - "BLACK_CONCRETE 0 0.24 0.62 0.13 0.34 0.48"
+      - "SPRUCE_PLANKS 0.4 0.52 -0.85 0.09 0.09 0.8 10"
+      - "SPRUCE_PLANKS -0.4 0.52 -0.85 0.09 0.09 0.8 10"
+      - "SPRUCE_PLANKS 0.34 0.25 -0.4 0.1 0.5 0.1"
+      - "SPRUCE_PLANKS -0.34 0.25 -0.4 0.1 0.5 0.1"
+      - "ORANGE_CONCRETE 0.12 0.86 0.15 0.44 0.44 0.44"
+      - "RED_CONCRETE -0.16 0.8 -0.25 0.32 0.32 0.32"
+      - "GREEN_CONCRETE 0.12 1.12 0.15 0.1 0.12 0.1"
+    ardoise:                  # le panneau de prix de l'étal
+      - "SPRUCE_PLANKS 0 0.8 0 1 0.76 0.08"
+      - "BLACK_CONCRETE 0 0.8 0.03 0.86 0.62 0.08"
+      - "SPRUCE_PLANKS 0.42 0.25 0 0.08 0.5 0.08"
+      - "SPRUCE_PLANKS -0.42 0.25 0 0.08 0.5 0.08"
+      - "ORANGE_CONCRETE 0.2 0.82 0.08 0.3 0.28 0.04"
+      - "GREEN_CONCRETE 0.2 1 0.08 0.08 0.1 0.04"
+      - "WHITE_CONCRETE -0.2 0.95 0.08 0.3 0.06 0.04"
+      - "WHITE_CONCRETE -0.2 0.8 0.08 0.3 0.06 0.04"
+      - "WHITE_CONCRETE -0.26 0.65 0.08 0.18 0.06 0.04"
+  q:
+    verre: [RED_STAINED_GLASS, ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    projectile: {modele: pomme, taille: 0.9, roule: true}
+    effets:
+      - {quand: touche, anim: envole, modele: pomme, n: 3, taille: 0.45}
+  w:
+    effets:
+      - {quand: lancer, anim: tourne, modele: bouteille_jus, n: 3, taille: 0.6, duree: 26}
+  e:
+    matieres: {BARREL: PUMPKIN}
+    effets:
+      - {quand: lancer, anim: fonce, modele: cepe, n: 5, taille: 0.6}
+  r:
+    remplace: {BLACK_CONCRETEx2-f6e7: potiron}
+    effets:
+      - {quand: lancer, anim: porte, modele: ardoise, taille: 1}
+      - {quand: zone, anim: couronne, modele: brouette, n: 5, taille: 0.75}

@@ -265,6 +265,7 @@ public class DamageUtil {
         if (reacting || dealt <= 0 || fr.lolmc.item.ItemEffects.inItemDamage()) return;
         var cm = LolPlugin.getInstance().getChampionManager();
         reacting = true;
+        if (ability) fr.lolmc.champion.kit.SkinFx.hit(target);
         try {
             if (attacker != null && cm.hasChampion(attacker)) fr.lolmc.champion.kit.SkinFx.as(attacker, () -> cm.getChampion(attacker).onDamageDealt(attacker, target, dealt, ability));
             if (target instanceof Player v && cm.hasChampion(v)) fr.lolmc.champion.kit.SkinFx.as(v, () -> cm.getChampion(v).onDamageTaken(v, attacker, dealt, ability));

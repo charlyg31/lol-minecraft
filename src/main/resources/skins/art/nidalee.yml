@@ -1,0 +1,188 @@
+# Nidalee : une guide de haute montagne, une guide de plongée
+hiver:
+  idee: "Guide d'hiver : randonnée en montagne, ski lancé, tente piège, soupe chaude et chien de traîneau"
+  base:
+    verre: [BLUE_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [SPRUCE_PLANKS, RED_CONCRETE, SNOW_BLOCK]
+    lumiere: SHROOMLIGHT
+    debris: [SNOW_BLOCK, SPRUCE_LEAVES]
+    objets: [COMPASS, MAP]
+    arme: IRON
+    son: "block.snow.hit 0.8"
+  modeles:
+    ski:
+      - "RED_CONCRETE 0 0.1 0 0.3 0.08 2.4"
+      - "RED_CONCRETE 0 0.2 1.3 0.3 0.08 0.36 -35"
+      - "RED_CONCRETE 0 0.36 1.5 0.2 0.08 0.24 -50"
+      - "SNOW_BLOCK 0 0.12 0.6 0.31 0.07 0.24"
+      - "SNOW_BLOCK 0 0.12 -0.8 0.31 0.07 0.24"
+      - "BLACK_CONCRETE 0 0.2 -0.1 0.26 0.16 0.5"
+      - "YELLOW_CONCRETE 0 0.27 0.12 0.28 0.14 0.12"
+    tente:
+      - "ORANGE_CONCRETE 0 0.14 0 1.5 0.28 1.4"
+      - "ORANGE_CONCRETE 0 0.4 0 1.2 0.26 1.38"
+      - "ORANGE_CONCRETE 0 0.65 0 0.86 0.26 1.36"
+      - "ORANGE_CONCRETE 0 0.89 0 0.52 0.24 1.34"
+      - "YELLOW_CONCRETE 0 1.06 0 0.2 0.14 1.46"
+      - "BLACK_CONCRETE 0 0.3 0.68 0.5 0.6 0.08"
+      - "BLACK_CONCRETE 0 0.66 0.68 0.24 0.2 0.07"
+      - "SNOW_BLOCK 0 0.03 0 1.9 0.07 1.8"
+    soupe:
+      - "RED_CONCRETE 0 0.3 0 0.8 0.4 0.8"
+      - "RED_CONCRETE 0 0.08 0 0.56 0.16 0.56"
+      - "SNOW_BLOCK 0 0.5 0 0.86 0.08 0.86"
+      - "ORANGE_CONCRETE 0 0.54 0 0.7 0.06 0.7"
+      - "GREEN_CONCRETE 0.14 0.59 0.12 0.12 0.06 0.12"
+      - "YELLOW_CONCRETE -0.16 0.59 -0.08 0.14 0.06 0.14"
+      - "SPRUCE_PLANKS 0.3 0.8 -0.14 0.08 0.7 0.08 20"
+      - "WHITE_STAINED_GLASS -0.14 0.92 0.06 0.12 0.4 0.12"
+      - "WHITE_STAINED_GLASS 0.08 1.04 0.1 0.12 0.4 0.12"
+    husky:
+      - "LIGHT_GRAY_CONCRETE 0 0.8 0 0.52 0.46 1.3"
+      - "SNOW_BLOCK 0 0.56 0.1 0.42 0.12 1.1"
+      - "LIGHT_GRAY_CONCRETE 0 1.14 0.86 0.5 0.46 0.44"
+      - "SNOW_BLOCK 0 1.02 1.12 0.28 0.24 0.3"
+      - "BLACK_CONCRETE 0 1.1 1.28 0.13 0.1 0.06"
+      - "BLACK_CONCRETE 0.17 1.44 0.8 0.13 0.22 0.1"
+      - "BLACK_CONCRETE -0.17 1.44 0.8 0.13 0.22 0.1"
+      - "LIGHT_BLUE_CONCRETE 0.15 1.22 1.08 0.1 0.08 0.05"
+      - "LIGHT_BLUE_CONCRETE -0.15 1.22 1.08 0.1 0.08 0.05"
+      - "RED_CONCRETE 0 0.92 0.6 0.58 0.5 0.14"
+      - "SNOW_BLOCK 0.18 0.28 0.5 0.16 0.56 0.18"
+      - "SNOW_BLOCK -0.18 0.28 0.5 0.16 0.56 0.18"
+      - "SNOW_BLOCK 0.18 0.28 -0.5 0.16 0.56 0.18"
+      - "SNOW_BLOCK -0.18 0.28 -0.5 0.16 0.56 0.18"
+      - "SNOW_BLOCK 0 1.14 -0.7 0.2 0.5 0.24 -25"
+    panneau:
+      - "SPRUCE_PLANKS 0 0.8 0 0.14 1.6 0.14"
+      - "YELLOW_CONCRETE 0.16 1.4 0.08 0.9 0.26 0.08"
+      - "YELLOW_CONCRETE 0.68 1.4 0.08 0.16 0.14 0.08"
+      - "RED_CONCRETE -0.14 1.02 0.08 0.8 0.24 0.08"
+      - "RED_CONCRETE -0.6 1.02 0.08 0.14 0.12 0.08"
+      - "SNOW_BLOCK 0 1.65 0 0.3 0.12 0.3"
+      - "SNOW_BLOCK 0 0.08 0 0.7 0.16 0.7"
+    raquette:
+      - "SPRUCE_PLANKS 0.28 0.1 0 0.09 0.1 1.1"
+      - "SPRUCE_PLANKS -0.28 0.1 0 0.09 0.1 1.1"
+      - "SPRUCE_PLANKS 0 0.1 0.58 0.5 0.1 0.1"
+      - "SPRUCE_PLANKS 0 0.1 -0.56 0.4 0.1 0.1"
+      - "SPRUCE_PLANKS 0 0.1 -0.8 0.1 0.1 0.44"
+      - "SMOOTH_SANDSTONE 0 0.1 0.24 0.5 0.05 0.08"
+      - "SMOOTH_SANDSTONE 0 0.1 -0.24 0.5 0.05 0.08"
+      - "SMOOTH_SANDSTONE 0 0.1 0 0.08 0.06 1.06"
+      - "RED_CONCRETE 0 0.17 0 0.44 0.08 0.18"
+  q:
+    remplace: {STRIPPED_JUNGLE_LOGx5-ca2b: ski}
+    effets:
+      - {quand: touche, anim: envole, modele: raquette, n: 2, taille: 0.7}
+  w:
+    effets:
+      - {quand: impact, anim: jaillit, modele: tente, taille: 1.3, duree: 24}
+      - {quand: zone, anim: tourne, modele: panneau, taille: 0.7, duree: 30}
+  e:
+    effets:
+      - {quand: impact, anim: envole, modele: soupe, taille: 0.9}
+      - {quand: lancer, anim: ronde, modele: soupe, n: 3, taille: 0.45}
+  r:
+    remplace: {YELLOW_TERRACOTTAx10-a7fa: husky}
+    effets:
+      - {quand: lancer, anim: fonce, modele: husky, n: 4, taille: 0.6}
+      - {quand: lancer, anim: porte, modele: panneau, taille: 0.6, duree: 30}
+
+corail:
+  idee: "Guide des coraux : visite guidée du récif, espadon lancé, bénitier piège, bouteille d'air et dauphin"
+  base:
+    verre: [CYAN_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS, PINK_STAINED_GLASS]
+    blocs: [TUBE_CORAL_BLOCK, BRAIN_CORAL_BLOCK, HORN_CORAL_BLOCK]
+    lumiere: SEA_LANTERN
+    debris: [BRAIN_CORAL_BLOCK, HORN_CORAL_BLOCK]
+    objets: [TROPICAL_FISH, SEA_PICKLE]
+    arme: DIAMOND
+    son: "entity.dolphin.splash 1.2"
+  modeles:
+    espadon:
+      - "BLUE_CONCRETE 0 0.5 -0.1 0.3 0.4 1.1"
+      - "LIGHT_BLUE_CONCRETE 0 0.34 -0.05 0.26 0.14 1.1"
+      - "BLUE_CONCRETE 0 0.5 0.55 0.24 0.28 0.3"
+      - "LIGHT_GRAY_CONCRETE 0 0.5 1.15 0.08 0.08 1"
+      - "BLUE_CONCRETE 0 0.86 0.1 0.07 0.5 0.36 -25"
+      - "BLUE_CONCRETE 0 0.5 -0.8 0.16 0.22 0.4"
+      - "BLUE_CONCRETE 0 0.72 -1.06 0.08 0.5 0.16 30"
+      - "BLUE_CONCRETE 0 0.28 -1.06 0.08 0.5 0.16 -30"
+      - "SNOW_BLOCK 0 0.56 0.52 0.28 0.12 0.12"
+      - "BLACK_CONCRETE 0 0.56 0.54 0.3 0.07 0.07"
+    benitier:
+      - "MAGENTA_CONCRETE 0 0.16 0 1.3 0.26 0.8"
+      - "MAGENTA_CONCRETE 0 0.12 0 1 0.2 1.1"
+      - "PINK_CONCRETE 0 0.32 0.02 1.06 0.1 0.66"
+      - "SNOW_BLOCK 0 0.52 0.12 0.34 0.34 0.34"
+      - "MAGENTA_CONCRETE 0 0.78 -0.36 1.3 0.2 0.8 -55"
+      - "MAGENTA_CONCRETE 0 0.92 -0.26 0.9 0.18 1 -55"
+      - "PINK_CONCRETE 0 0.72 -0.22 1.06 0.1 0.66 -55"
+      - "PURPLE_CONCRETE 0.5 0.28 0.42 0.18 0.24 0.16"
+      - "PURPLE_CONCRETE -0.5 0.28 0.42 0.18 0.24 0.16"
+      - "PURPLE_CONCRETE 0 0.24 0.56 0.18 0.22 0.16"
+    bouteille:
+      - "YELLOW_CONCRETE 0.2 0.6 0 0.34 1 0.34"
+      - "YELLOW_CONCRETE -0.2 0.6 0 0.34 1 0.34"
+      - "BLACK_CONCRETE 0 0.4 0 0.8 0.1 0.4"
+      - "BLACK_CONCRETE 0 0.82 0 0.8 0.1 0.4"
+      - "IRON_BLOCK 0.2 1.18 0 0.14 0.2 0.14"
+      - "IRON_BLOCK -0.2 1.18 0 0.14 0.2 0.14"
+      - "IRON_BLOCK 0 1.28 0 0.54 0.1 0.12"
+      - "BLACK_CONCRETE 0.5 1 0.1 0.08 0.66 0.08"
+      - "BLACK_CONCRETE 0.38 1.3 0.1 0.3 0.08 0.08"
+      - "RED_CONCRETE 0.5 0.62 0.12 0.2 0.18 0.16"
+    dauphin:
+      - "LIGHT_BLUE_CONCRETE 0 0.75 0.05 0.6 0.56 1.3"
+      - "SNOW_BLOCK 0 0.5 0.15 0.48 0.18 1.2"
+      - "LIGHT_BLUE_CONCRETE 0 0.8 0.86 0.48 0.46 0.36"
+      - "LIGHT_BLUE_CONCRETE 0 0.68 1.2 0.24 0.18 0.4"
+      - "BLACK_CONCRETE 0.24 0.84 0.92 0.05 0.1 0.1"
+      - "BLACK_CONCRETE -0.24 0.84 0.92 0.05 0.1 0.1"
+      - "BLUE_CONCRETE 0 1.16 0 0.1 0.44 0.36 -25"
+      - "BLUE_CONCRETE 0.44 0.52 0.4 0.4 0.08 0.26"
+      - "BLUE_CONCRETE -0.44 0.52 0.4 0.4 0.08 0.26"
+      - "LIGHT_BLUE_CONCRETE 0 0.78 -0.8 0.34 0.32 0.5"
+      - "LIGHT_BLUE_CONCRETE 0 0.82 -1.1 0.2 0.2 0.3"
+      - "BLUE_CONCRETE 0.24 0.86 -1.3 0.42 0.08 0.3"
+      - "BLUE_CONCRETE -0.24 0.86 -1.3 0.42 0.08 0.3"
+    hippocampe:
+      - "ORANGE_CONCRETE 0 1.36 0.06 0.3 0.3 0.3"
+      - "ORANGE_CONCRETE 0 1.3 0.34 0.14 0.14 0.34"
+      - "ORANGE_CONCRETE 0 1.06 -0.04 0.24 0.4 0.24"
+      - "ORANGE_CONCRETE 0 0.72 0.06 0.32 0.46 0.36"
+      - "YELLOW_CONCRETE 0 0.72 0.24 0.22 0.4 0.06"
+      - "ORANGE_CONCRETE 0 0.38 -0.02 0.2 0.32 0.2"
+      - "ORANGE_CONCRETE 0 0.16 0.1 0.18 0.16 0.36"
+      - "ORANGE_CONCRETE 0 0.3 0.26 0.16 0.16 0.14"
+      - "YELLOW_CONCRETE 0 0.8 -0.24 0.08 0.36 0.24"
+      - "YELLOW_CONCRETE 0 1.58 -0.04 0.1 0.18 0.22"
+      - "BLACK_CONCRETE 0 1.4 0.12 0.32 0.09 0.09"
+    corail_branche:
+      - "PINK_CONCRETE 0 0.45 0 0.2 0.9 0.2"
+      - "PINK_CONCRETE 0.24 0.6 0 0.36 0.16 0.16"
+      - "PINK_CONCRETE 0.38 0.86 0 0.16 0.44 0.16"
+      - "PINK_CONCRETE -0.24 0.36 0 0.36 0.16 0.16"
+      - "PINK_CONCRETE -0.38 0.66 0 0.16 0.52 0.16"
+      - "ORANGE_CONCRETE 0 0.96 0 0.24 0.16 0.24"
+      - "ORANGE_CONCRETE 0.38 1.12 0 0.2 0.14 0.2"
+      - "ORANGE_CONCRETE -0.38 0.96 0 0.2 0.14 0.2"
+      - "SMOOTH_SANDSTONE 0 0.06 0 0.7 0.12 0.6"
+  q:
+    remplace: {STRIPPED_JUNGLE_LOGx5-ca2b: espadon}
+    effets:
+      - {quand: touche, anim: eclate, modele: corail_branche, taille: 0.9}
+  w:
+    effets:
+      - {quand: impact, anim: jaillit, modele: benitier, taille: 1.3, duree: 24}
+      - {quand: zone, anim: couronne, modele: corail_branche, n: 5, taille: 0.45, duree: 30}
+  e:
+    effets:
+      - {quand: impact, anim: envole, modele: hippocampe, n: 3, taille: 0.6}
+      - {quand: lancer, anim: dos, modele: bouteille, taille: 0.6, duree: 24}
+  r:
+    remplace: {YELLOW_TERRACOTTAx10-a7fa: dauphin}
+    effets:
+      - {quand: lancer, anim: ronde, modele: hippocampe, n: 4, taille: 0.6, duree: 36}
+      - {quand: lancer, anim: envole, modele: dauphin, n: 2, taille: 0.6}

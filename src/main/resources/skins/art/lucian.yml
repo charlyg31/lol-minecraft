@@ -1,0 +1,182 @@
+# Lucian : trompettiste de la cour, puis musicien de rue surpris par l'orage
+royal:
+  idee: "Trompettiste royal : fanfare du palais, trompette à fanion, tapis rouge, couronne et trône"
+  base:
+    verre: [PURPLE_STAINED_GLASS, YELLOW_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [PURPLE_CONCRETE, GOLD_BLOCK, WHITE_CONCRETE]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [GOLD_BLOCK, RED_WOOL]
+    objets: [GOLD_INGOT, MUSIC_DISC_13]
+    arme: GOLDEN
+    son: "block.note_block.trumpet 1.2"
+  modeles:
+    trompette:
+      - "GOLD_BLOCK 0 1.5 0.45 0.12 0.12 0.2"
+      - "GOLD_BLOCK 0 1.5 1.05 0.09 0.09 1.1"
+      - "GOLD_BLOCK 0 1.5 1.65 0.2 0.2 0.16"
+      - "GOLD_BLOCK 0 1.5 1.8 0.34 0.34 0.16"
+      - "GOLD_BLOCK 0 1.5 1.92 0.48 0.48 0.1"
+      - "RED_CONCRETE 0 1.18 1.05 0.05 0.55 0.8"
+      - "YELLOW_CONCRETE 0 0.92 1.05 0.06 0.08 0.82"
+      - "YELLOW_CONCRETE 0 1.22 1.05 0.07 0.22 0.24"
+    note_doree:
+      - "GOLD_BLOCK 0.24 0.16 0 0.34 0.26 0.14"
+      - "GOLD_BLOCK -0.32 0.1 0 0.34 0.26 0.14"
+      - "GOLD_BLOCK 0.36 0.6 0 0.09 0.8 0.1"
+      - "GOLD_BLOCK -0.2 0.54 0 0.09 0.8 0.1"
+      - "RED_CONCRETE 0.08 0.97 0 0.68 0.2 0.12"
+    couronne:
+      - "GOLD_BLOCK 0 0.2 0.36 0.8 0.36 0.1"
+      - "GOLD_BLOCK 0 0.2 -0.36 0.8 0.36 0.1"
+      - "GOLD_BLOCK 0.38 0.2 0 0.1 0.36 0.66"
+      - "GOLD_BLOCK -0.38 0.2 0 0.1 0.36 0.66"
+      - "GOLD_BLOCK 0.36 0.5 0.36 0.16 0.3 0.12"
+      - "GOLD_BLOCK -0.36 0.5 0.36 0.16 0.3 0.12"
+      - "GOLD_BLOCK 0 0.53 0.36 0.18 0.36 0.12"
+      - "GOLD_BLOCK 0.36 0.5 -0.36 0.16 0.3 0.12"
+      - "GOLD_BLOCK -0.36 0.5 -0.36 0.16 0.3 0.12"
+      - "RED_CONCRETE 0 0.24 0 0.66 0.4 0.6"
+      - "RED_CONCRETE 0 0.22 0.42 0.16 0.16 0.05"
+      - "LIGHT_BLUE_CONCRETE 0.24 0.22 0.42 0.12 0.12 0.05"
+      - "LIGHT_BLUE_CONCRETE -0.24 0.22 0.42 0.12 0.12 0.05"
+    tapis:
+      - "RED_CONCRETE 0 0.04 0 1 0.06 1.4"
+      - "YELLOW_CONCRETE 0.46 0.05 0 0.1 0.065 1.42"
+      - "YELLOW_CONCRETE -0.46 0.05 0 0.1 0.065 1.42"
+      - "RED_CONCRETE 0 0.17 0.72 1.06 0.26 0.26"
+      - "YELLOW_CONCRETE 0 0.17 0.72 1.12 0.12 0.12"
+    trone:
+      - "RED_CONCRETE 0 0.4 0.05 0.7 0.2 0.6"
+      - "GOLD_BLOCK 0 0.24 0 0.86 0.16 0.74"
+      - "GOLD_BLOCK 0 0.95 -0.36 0.86 1.3 0.12"
+      - "RED_CONCRETE 0 0.95 -0.3 0.62 1 0.1"
+      - "GOLD_BLOCK 0.43 0.62 0 0.14 0.12 0.66"
+      - "GOLD_BLOCK -0.43 0.62 0 0.14 0.12 0.66"
+      - "GOLD_BLOCK 0.32 1.7 -0.36 0.18 0.26 0.14"
+      - "GOLD_BLOCK -0.32 1.7 -0.36 0.18 0.26 0.14"
+      - "PURPLE_CONCRETE 0 1.72 -0.36 0.24 0.24 0.16"
+      - "GOLD_BLOCK 0.34 0.08 0.28 0.14 0.18 0.14"
+      - "GOLD_BLOCK -0.34 0.08 0.28 0.14 0.18 0.14"
+    tambour:
+      - "BLUE_CONCRETE 0 0.4 0 0.8 0.56 0.56"
+      - "BLUE_CONCRETE 0 0.4 0 0.56 0.55 0.8"
+      - "WHITE_CONCRETE 0 0.71 0 0.72 0.06 0.72"
+      - "GOLD_BLOCK 0 0.66 0 0.84 0.07 0.64"
+      - "GOLD_BLOCK 0 0.655 0 0.64 0.07 0.84"
+      - "GOLD_BLOCK 0 0.13 0 0.84 0.07 0.64"
+      - "GOLD_BLOCK 0 0.135 0 0.64 0.07 0.84"
+      - "WHITE_CONCRETE 0 0.4 0.4 0.07 0.46 0.05"
+      - "OAK_PLANKS 0.16 0.85 0.1 0.07 0.07 0.7 -12"
+      - "OAK_PLANKS -0.16 0.85 0.1 0.07 0.07 0.7 -12"
+  p:
+    projectile: {modele: note_doree, taille: 0.9}
+  q:
+    effets:
+      - {quand: lancer, anim: dos, modele: trompette, taille: 1, duree: 16}
+      - {quand: touche, anim: envole, modele: note_doree, n: 3, taille: 0.6}
+  w:
+    projectile: {modele: couronne, taille: 1.1, roule: true}
+    effets:
+      - {quand: touche, anim: eclate, modele: tambour, taille: 0.9}
+  e:
+    effets:
+      - {quand: ruee, anim: traine, modele: tapis, n: 5, taille: 1}
+  r:
+    projectile: {modele: note_doree, taille: 1.1}
+    son: "item.goat_horn.sound.0 1.2"
+    effets:
+      - {quand: lancer, anim: jaillit, modele: tambour, n: 4, taille: 1, duree: 60}
+      - {quand: lancer, anim: porte, modele: trone, taille: 0.7, duree: 60}
+
+tempete:
+  idee: "Trompettiste de la tempête : concert de rue sous l'orage, nuage grognon, vinyles, gramophone et canards en plastique"
+  base:
+    verre: [BLUE_STAINED_GLASS, GRAY_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS]
+    blocs: [BLUE_TERRACOTTA, GRAY_CONCRETE, LIGHT_BLUE_CONCRETE]
+    lumiere: SEA_LANTERN
+    debris: [CYAN_TERRACOTTA, LIGHT_BLUE_CONCRETE]
+    objets: [MUSIC_DISC_CAT, WATER_BUCKET]
+    arme: IRON
+    son: "block.note_block.trumpet_weathered 0.7"
+  modeles:
+    gramophone:
+      - "DARK_OAK_PLANKS 0 0.2 0 0.8 0.36 0.8"
+      - "SPRUCE_PLANKS 0 0.03 0 0.9 0.08 0.9"
+      - "BLACK_CONCRETE 0 0.42 0.05 0.64 0.07 0.64"
+      - "RED_CONCRETE 0 0.45 0.05 0.2 0.06 0.2"
+      - "GOLD_BLOCK 0 0.6 -0.34 0.1 0.5 0.1"
+      - "GOLD_BLOCK 0 0.88 -0.22 0.2 0.2 0.26"
+      - "GOLD_BLOCK 0 0.98 0 0.4 0.4 0.24"
+      - "GOLD_BLOCK 0 1.06 0.2 0.64 0.64 0.2"
+      - "GOLD_BLOCK 0 1.12 0.36 0.9 0.9 0.14"
+      - "BLACK_CONCRETE 0 1.12 0.42 0.6 0.6 0.06"
+      - "IRON_BLOCK 0.5 0.22 0 0.26 0.07 0.07"
+    vinyle:
+      - "BLACK_CONCRETE 0 0.6 0 0.1 0.6 1.1"
+      - "BLACK_CONCRETE 0 0.6 0 0.102 1.1 0.6"
+      - "BLACK_CONCRETE 0 0.6 0 0.098 0.9 0.9"
+      - "GRAY_CONCRETE 0 0.6 0 0.12 0.62 0.62"
+      - "BLACK_CONCRETE 0 0.6 0 0.13 0.52 0.52"
+      - "LIGHT_BLUE_CONCRETE 0 0.6 0 0.15 0.34 0.34"
+      - "WHITE_CONCRETE 0 0.6 0 0.17 0.1 0.1"
+    nuage:
+      - "GRAY_WOOL 0 0.45 0 1.3 0.4 0.7"
+      - "GRAY_WOOL 0.2 0.72 0 0.66 0.4 0.56"
+      - "LIGHT_GRAY_WOOL -0.32 0.62 0 0.5 0.36 0.6"
+      - "BLACK_CONCRETE 0.24 0.52 0.36 0.12 0.16 0.05"
+      - "BLACK_CONCRETE -0.24 0.52 0.36 0.12 0.16 0.05"
+      - "BLACK_CONCRETE 0.24 0.65 0.37 0.26 0.06 0.05"
+      - "BLACK_CONCRETE -0.24 0.65 0.37 0.26 0.06 0.05"
+      - "BLACK_CONCRETE 0 0.36 0.36 0.24 0.06 0.05"
+      - "LIGHT_BLUE_CONCRETE 0.45 0.1 0 0.07 0.24 0.07"
+      - "LIGHT_BLUE_CONCRETE -0.42 0.06 0.1 0.07 0.24 0.07"
+      - "LIGHT_BLUE_CONCRETE 0.1 0.02 -0.1 0.07 0.24 0.07"
+    eclair:
+      - "YELLOW_CONCRETE 0.16 1.1 0 0.3 0.5 0.12"
+      - "YELLOW_CONCRETE 0.04 0.78 0 0.34 0.26 0.13"
+      - "YELLOW_CONCRETE 0.06 0.6 0 0.56 0.16 0.12"
+      - "YELLOW_CONCRETE 0.02 0.42 0 0.28 0.26 0.13"
+      - "YELLOW_CONCRETE -0.1 0.2 0 0.2 0.26 0.12"
+      - "YELLOW_CONCRETE -0.18 0.02 0 0.1 0.2 0.11"
+    canard:
+      - "YELLOW_CONCRETE 0 0.25 0 0.6 0.4 0.76"
+      - "YELLOW_CONCRETE 0 0.42 -0.4 0.36 0.24 0.2"
+      - "YELLOW_CONCRETE 0 0.64 0.2 0.42 0.42 0.42"
+      - "ORANGE_CONCRETE 0 0.56 0.48 0.28 0.12 0.2"
+      - "BLACK_CONCRETE 0.13 0.7 0.4 0.09 0.1 0.05"
+      - "BLACK_CONCRETE -0.13 0.7 0.4 0.09 0.1 0.05"
+      - "LIGHT_BLUE_CONCRETE 0 0.03 0 1.1 0.07 1.2"
+      - "BLUE_CONCRETE 0 0.88 0.18 0.34 0.12 0.34"
+    trompette_bosselee:
+      - "ORANGE_TERRACOTTA 0 1.5 0.45 0.14 0.14 0.16"
+      - "ORANGE_TERRACOTTA 0 1.55 0.95 0.1 0.1 0.95"
+      - "ORANGE_TERRACOTTA 0 1.28 0.9 0.1 0.1 0.6"
+      - "ORANGE_TERRACOTTA 0 1.41 0.62 0.1 0.36 0.1"
+      - "ORANGE_TERRACOTTA 0 1.41 1.2 0.1 0.36 0.1"
+      - "IRON_BLOCK 0 1.6 0.78 0.08 0.36 0.08"
+      - "IRON_BLOCK 0 1.6 0.92 0.08 0.36 0.08"
+      - "IRON_BLOCK 0 1.6 1.06 0.08 0.36 0.08"
+      - "ORANGE_TERRACOTTA 0 1.55 1.48 0.26 0.26 0.18"
+      - "ORANGE_TERRACOTTA 0 1.55 1.63 0.46 0.46 0.14"
+      - "LIGHT_BLUE_CONCRETE 0 1.52 1.76 0.32 0.3 0.14"
+      - "LIGHT_BLUE_CONCRETE 0 1.2 1.78 0.1 0.24 0.1"
+  p:
+    projectile: {modele: eclair, taille: 0.9}
+  q:
+    effets:
+      - {quand: lancer, anim: dos, modele: trompette_bosselee, taille: 1, duree: 16}
+      - {quand: touche, anim: eclate, modele: eclair, taille: 0.8}
+  w:
+    projectile: {modele: vinyle, taille: 1.1, roule: true}
+    effets:
+      - {quand: touche, anim: tombe, modele: gramophone, taille: 0.8, duree: 16}
+  e:
+    son: "item.bucket.empty 1.3"
+    effets:
+      - {quand: ruee, anim: traine, modele: canard, n: 4, taille: 0.7}
+  r:
+    projectile: {modele: eclair, taille: 1.2}
+    son: "item.trident.thunder 1.2"
+    effets:
+      - {quand: lancer, anim: porte, modele: nuage, taille: 1.3, duree: 60}
+      - {quand: coup, anim: envole, modele: vinyle, n: 2, taille: 0.4}

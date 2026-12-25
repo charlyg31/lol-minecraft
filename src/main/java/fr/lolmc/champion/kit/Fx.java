@@ -84,6 +84,7 @@ public final class Fx {
         slash(c.getLocation().add(0, 1, 0), Kit.flat(c.getLocation().getDirection()), radius, arcDeg, m);
     }
     public static void slash(Location center, Vector dir, double radius, double arcDeg, Material m) {
+        SkinFx.moment(SkinArt.When.COUP, center.clone().subtract(0, 1, 0).add(dir.clone().multiply(radius * 0.6)), radius * 0.5, 14, null);
         int n = (int) Math.clamp(arcDeg / 14, 4, 26);
         float r = (float) radius, len = (float) (Math.toRadians(arcDeg) * radius / n * 1.15);
         double base = Math.atan2(dir.getX(), dir.getZ());
@@ -98,6 +99,7 @@ public final class Fx {
     }
     /** Entailles croisées sur une cible (coup au corps à corps, griffes). */
     public static void cut(LivingEntity t, Material m, int marks) {
+        SkinFx.moment(SkinArt.When.COUP, t.getLocation(), 1, 14, null);
         Location at = t.getLocation().add(0, 1.1, 0);
         for (int i = 0; i < marks; i++) {
             Quaternionf rot = new Quaternionf().rotateY(rnd(0, 6.28)).rotateZ((marks == 1 ? 0.8f : i % 2 == 0 ? 0.8f : -0.8f) + rnd(-0.2, 0.2));
@@ -107,6 +109,7 @@ public final class Fx {
     }
     /** Estoc : lame droite qui jaillit vers l'avant. */
     public static void thrust(Location from, Vector dir, double length, double width, Material m) {
+        SkinFx.moment(SkinArt.When.COUP, from.clone().subtract(0, 1, 0).add(dir.clone().multiply(length * 0.6)), 1, 14, null);
         Quaternionf rot = along(dir); float l = (float) length, w = (float) width;
         life(from, m, box(new Vector3f(0, 0, 0.2f).rotate(rot), rot, w, w * 0.4f, 0.2f), box(new Vector3f(0, 0, l / 2).rotate(rot), rot, w, w * 0.4f, l),
                 box(new Vector3f(0, 0, l * 0.9f).rotate(rot), rot, 0f, 0f, l * 0.2f), 0, 3, 2, 4);
@@ -135,6 +138,7 @@ public final class Fx {
     }
     /** Éclair en zigzag tombant du ciel. */
     public static void bolt(Location at, Material m) {
+        SkinFx.moment(SkinArt.When.IMPACT, at, 1.6, 16, null);
         Vector3f p = new Vector3f(rnd(-2, 2), 11, rnd(-2, 2));
         for (int i = 0; i < 5; i++) {
             float y = 11 * (1 - (i + 1) / 5f);
@@ -161,6 +165,7 @@ public final class Fx {
 
     /** Onde de choc qui s'étend jusqu'à {@code radius}. */
     public static void wave(Location at, double radius, Material m, int ticks) {
+        SkinFx.moment(SkinArt.When.IMPACT, at, radius, 16, null);
         int n = (int) Math.clamp(radius * 5, 10, 30); float len = (float) (2 * Math.PI * radius / n * 1.05), h = (float) Math.min(0.9, 0.25 + radius * 0.09);
         for (int i = 0; i < n; i++) {
             Quaternionf rot = new Quaternionf().rotateY((float) (2 * Math.PI * i / n));
@@ -172,6 +177,7 @@ public final class Fx {
     /** Cercle au sol rempli, à demi transparent avec du verre teinté : annonce ou zone persistante. */
     public static void disc(Location at, double radius, Material m, int ticks) { disc(at, radius, m, ticks, true); }
     static void disc(Location at, double radius, Material m, int ticks, boolean grow) {
+        if (grow) SkinFx.moment(SkinArt.When.ZONE, at, radius, ticks, null);
         float s = (float) (radius * Math.sqrt(2));
         int n = radius >= 4.5 ? 2 : 6; // grande zone : moins de couches, le sol et les unités restent lisibles
         for (int i = 0; i < n; i++) {
@@ -182,6 +188,7 @@ public final class Fx {
     }
     /** Bordure de cercle continue. {@code grow} : elle s'ouvre depuis le centre. */
     static void edge(Location at, double radius, Material m, int ticks, boolean grow) {
+        if (grow) SkinFx.moment(SkinArt.When.ZONE, at, radius, ticks, null);
         int n = (int) Math.clamp(radius * 5, 10, 32); float len = (float) (2 * Math.PI * radius / n * 1.12);
         for (int i = 0; i < n; i++) {
             Quaternionf rot = new Quaternionf().rotateY((float) (2 * Math.PI * i / n));
@@ -216,6 +223,7 @@ public final class Fx {
     }
     /** Piques qui jaillissent du sol. */
     public static void spikes(Location at, double radius, int n, Material m, int ticks) {
+        SkinFx.moment(SkinArt.When.IMPACT, at, radius, ticks, null);
         for (int i = 0; i < n; i++) {
             double a = i * 2.399, r = radius * Math.sqrt((i + 0.5) / n); float h = rnd(0.9, 1.7), w = rnd(0.2, 0.38);
             Quaternionf rot = new Quaternionf().rotateY((float) -a).rotateZ(-0.35f * (float) (r / Math.max(0.1, radius))).rotateY(0.6f);
@@ -225,11 +233,18 @@ public final class Fx {
     }
     /** Colonne qui s'élève ou s'abat (lumière, feu, glace). */
     public static void pillar(Location at, double width, double height, Material m, int ticks) {
+        SkinFx.moment(SkinArt.When.IMPACT, at, Math.max(1, width), ticks, null);
         float w = (float) width, h = (float) height; Quaternionf q = new Quaternionf(), r = new Quaternionf().rotateY(0.78f);
         life(at, m, box(new Vector3f(0, h, 0), q, w * 0.3f, 0.1f, w * 0.3f), box(new Vector3f(0, h / 2, 0), r, w, h, w), box(new Vector3f(0, h / 2, 0), q, 0f, h, 0f), 0, 3, Math.max(1, ticks - 8), 5);
     }
+    /** Miette laissée par un projectile. */
+    static void crumb(Location at, double size) {
+        float s = (float) size; Quaternionf q = new Quaternionf().rotateXYZ(rnd(0, 3), rnd(0, 3), 0);
+        life(at, SkinFx.debris(Material.WHITE_STAINED_GLASS, 0), box(new Vector3f(), q, s, s, s), box(new Vector3f(rnd(-0.2, 0.2), -0.1f, rnd(-0.2, 0.2)), q, s, s, s), box(new Vector3f(0, -0.4f, 0), q, 0f, 0f, 0f), 0, 1, 0, 6);
+    }
     /** Projectiles tombant du ciel sur la zone, étalés sur {@code ticks}. */
     public static void rain(Location at, double radius, int n, Material m, int ticks) {
+        SkinFx.moment(SkinArt.When.ZONE, at, radius, ticks, null);
         for (int i = 0; i < n; i++) {
             double a = rnd(0, 6.283), r = radius * Math.sqrt(rnd(0, 1)); float x = (float) (Math.cos(a) * r), z = (float) (Math.sin(a) * r), s = rnd(0.25, 0.45);
             Quaternionf q = new Quaternionf().rotateY(rnd(0, 3));
@@ -238,6 +253,7 @@ public final class Fx {
     }
     /** Tourbillon (tornade) sur place. */
     public static void tornado(Location at, double radius, double height, Material m, int ticks) {
+        SkinFx.moment(SkinArt.When.ZONE, at, radius, ticks, null);
         int n = 14;
         for (int i = 0; i < n; i++) {
             float k = i / (float) n, r = (float) radius * (0.25f + 0.75f * k), y = (float) height * k; double a = i * 1.3;
@@ -264,6 +280,7 @@ public final class Fx {
     }
     /** Bouclier : bulle transparente qui suit l'unité. */
     public static void shield(Entity e, Material m, int ticks) {
+        SkinFx.moment(SkinArt.When.BOUCLIER, e.getLocation(), 1.1, ticks, e);
         for (int i = 0; i < 3; i++) {
             Quaternionf q = new Quaternionf().rotateY(0.52f * i);
             BlockDisplay d = block(e.getLocation(), m, box(new Vector3f(0, 1, 0), q, 0.3f, 0.3f, 0.3f));
@@ -273,6 +290,7 @@ public final class Fx {
     }
     /** Cercle au sol qui colle à une unité (zone attachée à une cible) ; renvoie les blocs, à retirer avec {@link #clear}. */
     public static List<Display> ringOn(Entity e, double radius, Material m, int ticks) {
+        SkinFx.moment(SkinArt.When.ZONE, e.getLocation(), radius, ticks, e);
         List<Display> l = new ArrayList<>();
         int n = (int) Math.clamp(radius * 5, 10, 28); float len = (float) (2 * Math.PI * radius / n * 1.12);
         for (int i = 0; i < n; i++) {
@@ -334,6 +352,7 @@ public final class Fx {
     }
     /** Traînée laissée par une unité en mouvement (ruée, course). */
     public static void trail(Entity e, Material m, int ticks) {
+        SkinFx.moment(SkinArt.When.RUEE, e.getLocation(), 1, ticks, e);
         new EffectTask() { int t = 0; Location last = null; @Override public void run() {
             if (lost(e, e) || t++ >= ticks) { cancel(); return; }
             Location at = e.getLocation();
@@ -380,10 +399,11 @@ public final class Fx {
     public static final class Model {
         private final List<BlockDisplay> parts = new ArrayList<>();
         private final List<Part> spec;
-        private Model(Location at, double yawDeg, double scale, List<Part> spec, int maxTicks) {
-            this.spec = spec;
+        private Model(Location at, double yawDeg, double scale, List<Part> original, int maxTicks) {
+            List<Part> drawn = SkinFx.swap(original); // modèle propre au skin, à la même place
+            this.spec = drawn == null ? original : drawn;
             for (Part p : spec) {
-                BlockDisplay d = block(at, p.block(), transform(p, yawDeg, 0, scale));
+                BlockDisplay d = drawn == null ? block(at, p.block(), transform(p, yawDeg, 0, scale)) : SkinFx.raw(() -> block(at, p.block(), transform(p, yawDeg, 0, scale)));
                 d.setTeleportDuration(1);
                 parts.add(d);
             }

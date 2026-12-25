@@ -641,6 +641,7 @@ public class AutoAttackManager {
                     new org.joml.Vector3f(s, s, s),
                     new org.joml.Quaternionf()));
         });
+        fr.lolmc.champion.kit.SkinFx.dress(orb, 0.6);
 
         new EffectTask() {
             int step_ = 0;
@@ -701,6 +702,7 @@ public class AutoAttackManager {
                     new org.joml.Vector3f(s, s, s),
                     new org.joml.Quaternionf()));
         });
+        fr.lolmc.champion.kit.SkinFx.dress(head, 0.6);
 
         new EffectTask() {
             int step_ = 0;

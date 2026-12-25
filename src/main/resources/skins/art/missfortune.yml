@@ -1,0 +1,279 @@
+# Miss Fortune : trois tournées de courrier, la forêt, le fond de la mer et le pôle
+cowgirl:
+  idee: "Postière d'automne : tournée en forêt, glands recommandés, tampons et feuilles timbrées"
+  base:
+    verre: [BROWN_STAINED_GLASS, ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [BROWN_TERRACOTTA, ORANGE_TERRACOTTA, YELLOW_CONCRETE]
+    lumiere: SHROOMLIGHT
+    debris: [ORANGE_TERRACOTTA, HAY_BLOCK]
+    objets: [PAPER, SPRUCE_SAPLING]
+    arme: COPPER
+    son: "item.book.put 0.9"
+  modeles:
+    gland:
+      - "ORANGE_TERRACOTTA 0 0.4 0.15 0.5 0.5 0.6"
+      - "ORANGE_TERRACOTTA 0 0.4 0.5 0.3 0.3 0.14"
+      - "ORANGE_TERRACOTTA 0 0.4 0.61 0.1 0.1 0.1"
+      - "BROWN_TERRACOTTA 0 0.4 -0.2 0.62 0.62 0.24"
+      - "BROWN_TERRACOTTA 0 0.4 -0.36 0.42 0.42 0.12"
+      - "SPRUCE_PLANKS 0 0.4 -0.52 0.1 0.1 0.24"
+      - "WHITE_CONCRETE 0 0.66 0.15 0.26 0.04 0.32"
+      - "RED_CONCRETE 0 0.685 0.15 0.12 0.03 0.16"
+    boite_citrouille:
+      - "SPRUCE_PLANKS 0 0.3 0 0.16 0.6 0.16"
+      - "ORANGE_CONCRETE 0 0.95 0 0.86 0.7 0.7"
+      - "ORANGE_TERRACOTTA 0 0.95 0 0.3 0.76 0.76"
+      - "ORANGE_TERRACOTTA 0 0.95 0 0.92 0.6 0.24"
+      - "BLACK_CONCRETE 0 1.05 0.38 0.56 0.1 0.05"
+      - "WHITE_CONCRETE 0.06 1.14 0.42 0.36 0.24 0.05"
+      - "GREEN_CONCRETE 0 1.4 0 0.14 0.2 0.14"
+      - "RED_CONCRETE -0.5 1.2 0 0.06 0.4 0.08"
+      - "RED_CONCRETE -0.5 1.34 0.14 0.06 0.16 0.24"
+    feuille_lettre:
+      - "ORANGE_CONCRETE 0 0.7 0 0.5 0.6 0.07"
+      - "ORANGE_CONCRETE 0.38 0.74 0 0.4 0.22 0.06"
+      - "ORANGE_CONCRETE -0.38 0.74 0 0.4 0.22 0.06"
+      - "RED_CONCRETE 0.52 0.92 0 0.16 0.2 0.05"
+      - "RED_CONCRETE -0.52 0.92 0 0.16 0.2 0.05"
+      - "RED_CONCRETE 0 1.12 0 0.24 0.32 0.05"
+      - "BROWN_TERRACOTTA 0 0.24 0 0.08 0.4 0.08"
+      - "WHITE_CONCRETE 0.1 0.82 0.05 0.2 0.24 0.04"
+      - "BLUE_CONCRETE 0.1 0.82 0.075 0.1 0.13 0.03"
+    ecureuil:
+      - "ORANGE_TERRACOTTA 0 0.38 0 0.4 0.6 0.36"
+      - "WHITE_CONCRETE 0 0.34 0.17 0.24 0.42 0.05"
+      - "ORANGE_TERRACOTTA 0 0.84 0.08 0.4 0.36 0.4"
+      - "BLACK_CONCRETE 0.12 0.9 0.29 0.08 0.1 0.04"
+      - "BLACK_CONCRETE -0.12 0.9 0.29 0.08 0.1 0.04"
+      - "BLUE_CONCRETE 0 1.06 0.1 0.44 0.12 0.48"
+      - "ORANGE_TERRACOTTA 0.15 1.18 0 0.1 0.16 0.1"
+      - "ORANGE_TERRACOTTA -0.15 1.18 0 0.1 0.16 0.1"
+      - "RED_TERRACOTTA 0 0.5 -0.34 0.28 0.8 0.26"
+      - "RED_TERRACOTTA 0 0.95 -0.46 0.28 0.3 0.34"
+      - "BROWN_CONCRETE 0.26 0.36 0.06 0.16 0.3 0.34"
+      - "WHITE_CONCRETE -0.1 0.5 0.28 0.3 0.2 0.05"
+    tampons:
+      - "BROWN_TERRACOTTA 0.45 0 0.35 0.18 0.18 0.5"
+      - "BROWN_TERRACOTTA 0.45 0 0.05 0.3 0.3 0.16"
+      - "ORANGE_CONCRETE 0.45 0 0.68 0.42 0.3 0.18"
+      - "RED_CONCRETE 0.45 0 0.8 0.36 0.24 0.08"
+      - "BROWN_TERRACOTTA -0.45 0 0.35 0.18 0.18 0.5"
+      - "BROWN_TERRACOTTA -0.45 0 0.05 0.3 0.3 0.16"
+      - "ORANGE_CONCRETE -0.45 0 0.68 0.42 0.3 0.18"
+      - "RED_CONCRETE -0.45 0 0.8 0.36 0.24 0.08"
+    enveloppe:
+      - "WHITE_CONCRETE 0 0.3 0 0.62 0.08 0.9"
+      - "LIGHT_GRAY_CONCRETE 0.2 0.345 0.14 0.24 0.03 0.12"
+      - "LIGHT_GRAY_CONCRETE -0.2 0.345 0.14 0.24 0.03 0.12"
+      - "LIGHT_GRAY_CONCRETE 0 0.345 0.04 0.22 0.03 0.12"
+      - "RED_CONCRETE 0 0.36 0 0.16 0.06 0.16"
+      - "ORANGE_CONCRETE 0.2 0.345 -0.32 0.14 0.03 0.18"
+  q:
+    projectile: {modele: gland, taille: 0.9, roule: true}
+    effets:
+      - {quand: touche, anim: envole, modele: feuille_lettre, taille: 0.6}
+  w:
+    effets:
+      - {quand: lancer, anim: porte, modele: boite_citrouille, taille: 0.7}
+      - {quand: ruee, anim: traine, modele: ecureuil, n: 3, taille: 0.7}
+  e:
+    effets:
+      - {quand: zone, anim: pluie, modele: feuille_lettre, n: 8, taille: 0.8}
+      - {quand: touche, anim: eclate, modele: boite_citrouille, taille: 0.8}
+  r:
+    remplace: {GOLD_BLOCKx6-d727: tampons}
+    projectile: {modele: enveloppe, taille: 1}
+    effets:
+      - {quand: lancer, anim: ronde, modele: ecureuil, n: 4, taille: 0.7}
+
+pool_party:
+  idee: "Postière des coraux : courrier sous-marin, bouteilles à la mer, conques et sous-marin postal"
+  base:
+    verre: [BLUE_STAINED_GLASS, CYAN_STAINED_GLASS, PINK_STAINED_GLASS]
+    blocs: [BLUE_CONCRETE, PRISMARINE_BRICKS, PINK_CONCRETE]
+    lumiere: SEA_LANTERN
+    debris: [TUBE_CORAL, PINK_CONCRETE]
+    objets: [NAUTILUS_SHELL, TROPICAL_FISH]
+    arme: DIAMOND
+    son: "block.bubble_column.bubble_pop 1"
+  modeles:
+    bouteille_mer:
+      - "CYAN_STAINED_GLASS 0 0.4 -0.1 0.46 0.46 0.8"
+      - "CYAN_STAINED_GLASS 0 0.4 0.42 0.22 0.22 0.26"
+      - "WHITE_CONCRETE 0 0.38 -0.1 0.2 0.2 0.6"
+      - "RED_CONCRETE 0 0.38 -0.1 0.24 0.24 0.12"
+      - "ORANGE_TERRACOTTA 0 0.4 0.62 0.2 0.2 0.2"
+      - "CYAN_CONCRETE 0 0.4 -0.52 0.48 0.48 0.06"
+      - "CYAN_CONCRETE 0 0.4 0.31 0.48 0.48 0.05"
+    hippocampe:
+      - "ORANGE_CONCRETE 0 0.7 0 0.34 0.6 0.36"
+      - "YELLOW_CONCRETE 0 0.7 0.2 0.24 0.46 0.08"
+      - "ORANGE_CONCRETE 0 1.15 0.08 0.32 0.34 0.4"
+      - "ORANGE_CONCRETE 0 1.1 0.4 0.16 0.16 0.3"
+      - "BLACK_CONCRETE 0 1.2 0.16 0.35 0.1 0.1"
+      - "RED_CONCRETE 0 1.4 0 0.1 0.2 0.3"
+      - "RED_CONCRETE 0 0.75 -0.27 0.08 0.36 0.22"
+      - "ORANGE_CONCRETE 0 0.32 0.03 0.24 0.24 0.26"
+      - "ORANGE_CONCRETE 0 0.12 0.16 0.18 0.18 0.32"
+      - "ORANGE_CONCRETE 0 0.24 0.35 0.16 0.16 0.14"
+      - "BLUE_CONCRETE 0.24 0.62 0 0.16 0.3 0.34"
+    colis_corail:
+      - "BROWN_TERRACOTTA 0 0.35 0 0.8 0.6 0.7"
+      - "CYAN_CONCRETE 0 0.35 0 0.12 0.63 0.73"
+      - "CYAN_CONCRETE 0 0.35 0 0.83 0.62 0.12"
+      - "PINK_CONCRETE 0.2 0.8 0 0.1 0.36 0.1"
+      - "PINK_CONCRETE 0.36 0.86 0 0.24 0.09 0.1"
+      - "PINK_CONCRETE 0.44 0.98 0 0.09 0.22 0.1"
+      - "MAGENTA_CONCRETE -0.2 0.76 0.1 0.1 0.28 0.1"
+      - "MAGENTA_CONCRETE -0.2 0.86 0.24 0.1 0.1 0.24"
+      - "WHITE_CONCRETE 0.24 0.42 0.36 0.2 0.22 0.04"
+    conques:
+      - "PINK_CONCRETE 0.45 0 0.1 0.24 0.24 0.2"
+      - "ORANGE_TERRACOTTA 0.45 0 0.28 0.32 0.32 0.2"
+      - "PINK_CONCRETE 0.45 0 0.48 0.4 0.4 0.22"
+      - "WHITE_CONCRETE 0.45 0 0.68 0.5 0.46 0.2"
+      - "MAGENTA_CONCRETE 0.45 0 0.79 0.34 0.3 0.06"
+      - "PINK_CONCRETE -0.45 0 0.1 0.24 0.24 0.2"
+      - "ORANGE_TERRACOTTA -0.45 0 0.28 0.32 0.32 0.2"
+      - "PINK_CONCRETE -0.45 0 0.48 0.4 0.4 0.22"
+      - "WHITE_CONCRETE -0.45 0 0.68 0.5 0.46 0.2"
+      - "MAGENTA_CONCRETE -0.45 0 0.79 0.34 0.3 0.06"
+    poisson_lettre:
+      - "LIGHT_BLUE_CONCRETE 0 0.4 0.05 0.24 0.5 0.6"
+      - "LIGHT_BLUE_CONCRETE 0 0.4 0.4 0.2 0.32 0.18"
+      - "YELLOW_CONCRETE 0 0.4 -0.36 0.12 0.2 0.24"
+      - "YELLOW_CONCRETE 0 0.4 -0.54 0.1 0.56 0.18"
+      - "YELLOW_CONCRETE 0 0.7 0 0.08 0.16 0.36"
+      - "BLACK_CONCRETE 0 0.48 0.38 0.23 0.1 0.09"
+      - "WHITE_CONCRETE 0 0.34 0.55 0.5 0.3 0.05"
+      - "RED_CONCRETE 0 0.34 0.58 0.1 0.1 0.04"
+    sous_marin:
+      - "ORANGE_CONCRETE 0 0.6 0 0.8 0.6 1.5"
+      - "ORANGE_CONCRETE 0 0.6 0 0.6 0.76 1.3"
+      - "WHITE_CONCRETE 0 0.6 0 0.84 0.12 1.26"
+      - "ORANGE_CONCRETE 0 1.1 -0.05 0.4 0.34 0.5"
+      - "GRAY_CONCRETE 0 1.42 0.02 0.09 0.4 0.09"
+      - "GRAY_CONCRETE 0 1.6 0.1 0.12 0.1 0.24"
+      - "LIGHT_BLUE_CONCRETE 0.41 0.75 0.4 0.06 0.24 0.24"
+      - "LIGHT_BLUE_CONCRETE -0.41 0.75 0.4 0.06 0.24 0.24"
+      - "WHITE_CONCRETE 0 0.72 0.76 0.44 0.3 0.05"
+      - "RED_CONCRETE 0 0.75 0.79 0.12 0.12 0.03"
+      - "GRAY_CONCRETE 0 0.6 -0.82 0.12 0.7 0.1"
+      - "GRAY_CONCRETE 0 0.6 -0.83 0.7 0.12 0.1"
+    timbre_etoile:
+      - "WHITE_CONCRETE 0 0.6 0 0.96 1.1 0.06"
+      - "CYAN_CONCRETE 0 0.6 0.03 0.78 0.92 0.04"
+      - "ORANGE_CONCRETE 0 0.62 0.07 0.2 0.24 0.06"
+      - "ORANGE_CONCRETE 0 0.84 0.07 0.13 0.22 0.05"
+      - "ORANGE_CONCRETE 0.2 0.68 0.07 0.22 0.13 0.05"
+      - "ORANGE_CONCRETE -0.2 0.68 0.07 0.22 0.13 0.05"
+      - "ORANGE_CONCRETE 0.13 0.42 0.07 0.13 0.24 0.05"
+      - "ORANGE_CONCRETE -0.13 0.42 0.07 0.13 0.24 0.05"
+  q:
+    projectile: {modele: bouteille_mer, taille: 1}
+    effets:
+      - {quand: touche, anim: eclate, modele: timbre_etoile, taille: 0.8}
+  w:
+    effets:
+      - {quand: zone, anim: ronde, modele: hippocampe, n: 3, taille: 0.5, duree: 50}
+  e:
+    effets:
+      - {quand: zone, anim: pluie, modele: colis_corail, n: 7, taille: 0.7}
+      - {quand: touche, anim: envole, modele: poisson_lettre, n: 2, taille: 0.6}
+  r:
+    remplace: {GOLD_BLOCKx6-d727: conques}
+    projectile: {modele: poisson_lettre, taille: 1}
+    effets:
+      - {quand: lancer, anim: porte, modele: sous_marin, taille: 0.9}
+
+bullet_angel:
+  idee: "Postière d'hiver : courrier du pôle, cadeaux express, manchot facteur et sucres d'orge"
+  base:
+    verre: [GREEN_STAINED_GLASS, RED_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [GREEN_CONCRETE, RED_CONCRETE, SNOW_BLOCK]
+    lumiere: PEARLESCENT_FROGLIGHT
+    debris: [SNOW_BLOCK, RED_WOOL]
+    objets: [SNOWBALL, SWEET_BERRIES]
+    arme: IRON
+    son: "block.note_block.chime 1.5"
+  modeles:
+    cadeau:
+      - "RED_CONCRETE 0 0.3 0 0.7 0.56 0.7"
+      - "WHITE_CONCRETE 0 0.3 0 0.16 0.59 0.73"
+      - "WHITE_CONCRETE 0 0.3 0 0.73 0.58 0.16"
+      - "RED_CONCRETE 0 0.6 0 0.78 0.12 0.78"
+      - "WHITE_CONCRETE 0.16 0.76 0 0.26 0.2 0.12"
+      - "WHITE_CONCRETE -0.16 0.76 0 0.26 0.2 0.12"
+      - "YELLOW_CONCRETE 0 0.74 0 0.12 0.14 0.16"
+    manchot:
+      - "BLACK_CONCRETE 0 0.5 0 0.56 0.8 0.46"
+      - "WHITE_CONCRETE 0 0.44 0.22 0.4 0.62 0.06"
+      - "BLACK_CONCRETE 0 1.02 0.02 0.44 0.3 0.42"
+      - "WHITE_CONCRETE 0.11 1.05 0.23 0.12 0.12 0.03"
+      - "WHITE_CONCRETE -0.11 1.05 0.23 0.12 0.12 0.03"
+      - "ORANGE_CONCRETE 0 0.94 0.3 0.16 0.08 0.2"
+      - "ORANGE_CONCRETE 0.15 0.05 0.12 0.2 0.1 0.36"
+      - "ORANGE_CONCRETE -0.15 0.05 0.12 0.2 0.1 0.36"
+      - "BLACK_CONCRETE 0.33 0.56 0.02 0.1 0.5 0.26"
+      - "BLACK_CONCRETE -0.33 0.56 0.02 0.1 0.5 0.26"
+      - "BLUE_CONCRETE 0 1.22 0.02 0.48 0.14 0.46"
+      - "BLUE_CONCRETE 0 1.17 0.3 0.4 0.05 0.2"
+      - "BROWN_TERRACOTTA 0.42 0.36 0 0.14 0.3 0.4"
+    colis_parachute:
+      - "BROWN_TERRACOTTA 0 0.25 0 0.5 0.44 0.5"
+      - "WHITE_CONCRETE 0 0.25 0 0.53 0.1 0.53"
+      - "LIGHT_GRAY_CONCRETE 0.2 0.8 0 0.04 0.7 0.04"
+      - "LIGHT_GRAY_CONCRETE -0.2 0.8 0 0.04 0.7 0.04"
+      - "RED_CONCRETE 0 1.16 0 0.34 0.2 0.9"
+      - "WHITE_CONCRETE 0.3 1.14 0 0.27 0.18 0.84"
+      - "WHITE_CONCRETE -0.3 1.14 0 0.27 0.18 0.84"
+      - "GREEN_CONCRETE 0.5 1.08 0 0.14 0.18 0.6"
+      - "GREEN_CONCRETE -0.5 1.08 0 0.14 0.18 0.6"
+      - "RED_CONCRETE 0 1.3 0 0.5 0.1 0.5"
+    sucres_orge:
+      - "WHITE_CONCRETE 0.45 0 0.45 0.16 0.16 0.9"
+      - "RED_CONCRETE 0.45 0 0.8 0.18 0.18 0.14"
+      - "RED_CONCRETE 0.45 0 0.5 0.18 0.18 0.14"
+      - "RED_CONCRETE 0.45 0 0.2 0.18 0.18 0.14"
+      - "WHITE_CONCRETE 0.45 -0.16 -0.02 0.16 0.34 0.16"
+      - "RED_CONCRETE 0.45 -0.32 0.1 0.17 0.14 0.24"
+      - "WHITE_CONCRETE -0.45 0 0.45 0.16 0.16 0.9"
+      - "RED_CONCRETE -0.45 0 0.8 0.18 0.18 0.14"
+      - "RED_CONCRETE -0.45 0 0.5 0.18 0.18 0.14"
+      - "RED_CONCRETE -0.45 0 0.2 0.18 0.18 0.14"
+      - "WHITE_CONCRETE -0.45 -0.16 -0.02 0.16 0.34 0.16"
+      - "RED_CONCRETE -0.45 -0.32 0.1 0.17 0.14 0.24"
+    boule_sapin:
+      - "RED_CONCRETE 0 0.35 0 0.6 0.42 0.42"
+      - "RED_CONCRETE 0 0.35 0 0.42 0.6 0.42"
+      - "RED_CONCRETE 0 0.35 0 0.42 0.42 0.6"
+      - "WHITE_CONCRETE 0 0.35 0 0.62 0.1 0.44"
+      - "WHITE_CONCRETE 0 0.35 0 0.44 0.1 0.62"
+      - "GOLD_BLOCK 0 0.7 0 0.18 0.14 0.18"
+      - "GOLD_BLOCK 0 0.82 0 0.05 0.14 0.14"
+    chaussette:
+      - "GREEN_CONCRETE 0 0.65 -0.1 0.36 0.7 0.42"
+      - "GREEN_CONCRETE 0 0.2 0.05 0.36 0.38 0.72"
+      - "RED_CONCRETE 0 0.2 0.44 0.32 0.32 0.16"
+      - "RED_CONCRETE 0 0.16 -0.3 0.38 0.26 0.12"
+      - "WHITE_WOOL 0 1.05 -0.1 0.48 0.22 0.54"
+      - "WHITE_CONCRETE 0 1.24 -0.12 0.08 0.36 0.3"
+      - "RED_CONCRETE 0 1.42 -0.12 0.1 0.08 0.14"
+      - "YELLOW_CONCRETE 0 0.65 -0.1 0.38 0.1 0.44"
+  q:
+    projectile: {modele: cadeau, taille: 0.9, roule: true}
+    effets:
+      - {quand: touche, anim: eclate, modele: cadeau, taille: 0.8}
+  w:
+    effets:
+      - {quand: ruee, anim: traine, modele: manchot, n: 4, taille: 0.7}
+      - {quand: lancer, anim: porte, modele: chaussette, taille: 0.7}
+  e:
+    effets:
+      - {quand: zone, anim: pluie, modele: colis_parachute, n: 7, taille: 0.9}
+      - {quand: touche, anim: envole, modele: chaussette, taille: 0.7}
+  r:
+    remplace: {GOLD_BLOCKx6-d727: sucres_orge}
+    projectile: {modele: boule_sapin, taille: 1, roule: true}
+    effets:
+      - {quand: lancer, anim: ronde, modele: manchot, n: 5, taille: 0.7}

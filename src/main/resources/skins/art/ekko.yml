@@ -1,0 +1,184 @@
+# Ekko : deux radiomans, l'un au palais, l'autre en mer
+royal:
+  idee: "Radio du palais : disques d'or, cassettes qu'on rembobine et antenne couronnée"
+  base:
+    verre: [PURPLE_STAINED_GLASS, YELLOW_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [PURPLE_CONCRETE, GOLD_BLOCK, WHITE_CONCRETE]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [GOLD_BLOCK, BLACK_CONCRETE]
+    objets: [JUKEBOX, GOLDEN_HELMET]
+    arme: GOLDEN
+    son: "block.note_block.pling 1.5"
+  modeles:
+    disque:                        # disque noir à étiquette dorée
+      - "BLACK_CONCRETE 0 0 0 1 0.08 0.6"
+      - "BLACK_CONCRETE 0 0 0 0.6 0.085 1"
+      - "BLACK_CONCRETE 0 0 0 0.84 0.075 0.84"
+      - "GOLD_BLOCK 0 0 0 0.4 0.13 0.4"
+      - "PURPLE_CONCRETE 0 0 0 0.14 0.17 0.14"
+      - "GRAY_CONCRETE 0.33 0.02 0 0.05 0.08 0.5"
+      - "GRAY_CONCRETE -0.33 0.02 0 0.05 0.08 0.5"
+    micro_ancien:
+      - "GOLD_BLOCK 0 0.05 0 0.5 0.1 0.5"
+      - "BLACK_CONCRETE 0 0.4 0 0.08 0.6 0.08"
+      - "GOLD_BLOCK 0 0.72 0 0.56 0.08 0.2"
+      - "IRON_BLOCK 0 1.02 0 0.44 0.56 0.36"
+      - "IRON_BLOCK 0 1.34 0 0.3 0.1 0.26"
+      - "BLACK_CONCRETE 0.11 1.02 0.02 0.05 0.44 0.36"
+      - "BLACK_CONCRETE -0.11 1.02 0.02 0.05 0.44 0.36"
+      - "PURPLE_CONCRETE 0 1.02 0.03 0.48 0.1 0.38"
+    poste_de_radio:
+      - "SPRUCE_PLANKS 0 0.42 0 1.3 0.7 0.5"
+      - "SPRUCE_PLANKS 0 0.82 0 1 0.14 0.5"
+      - "HAY_BLOCK -0.3 0.45 0.24 0.5 0.46 0.08"
+      - "WHITE_CONCRETE 0.32 0.6 0.24 0.46 0.18 0.08"
+      - "RED_CONCRETE 0.38 0.6 0.27 0.05 0.18 0.06"
+      - "GOLD_BLOCK 0.2 0.3 0.27 0.16 0.16 0.1"
+      - "GOLD_BLOCK 0.46 0.3 0.27 0.16 0.16 0.1"
+      - "GOLD_BLOCK 0 0.96 0 0.44 0.16 0.3"
+      - "GOLD_BLOCK 0.18 1.1 0 0.08 0.16 0.08"
+      - "GOLD_BLOCK 0 1.13 0 0.08 0.22 0.08"
+      - "GOLD_BLOCK -0.18 1.1 0 0.08 0.16 0.08"
+    casque_audio:                  # posé sur les oreilles du joueur
+      - "GOLD_BLOCK 0 2.02 0 0.74 0.12 0.16"
+      - "GOLD_BLOCK 0.36 1.84 0 0.1 0.36 0.14"
+      - "GOLD_BLOCK -0.36 1.84 0 0.1 0.36 0.14"
+      - "PURPLE_CONCRETE 0.36 1.58 0 0.2 0.34 0.34"
+      - "PURPLE_CONCRETE -0.36 1.58 0 0.2 0.34 0.34"
+      - "BLACK_CONCRETE 0.5 1.58 0 0.1 0.22 0.22"
+      - "BLACK_CONCRETE -0.5 1.58 0 0.1 0.22 0.22"
+    cassette:
+      - "PURPLE_CONCRETE 0 0.35 0 1 0.64 0.14"
+      - "WHITE_CONCRETE 0 0.42 0.06 0.84 0.36 0.08"
+      - "BLACK_CONCRETE 0.22 0.4 0.09 0.2 0.2 0.08"
+      - "BLACK_CONCRETE -0.22 0.4 0.09 0.2 0.2 0.08"
+      - "WHITE_CONCRETE 0.22 0.4 0.12 0.08 0.08 0.07"
+      - "WHITE_CONCRETE -0.22 0.4 0.12 0.08 0.08 0.07"
+      - "GOLD_BLOCK 0 0.12 0.05 0.56 0.14 0.12"
+    antenne_couronnee:             # pylône rayé, couronne au sommet
+      - "RED_CONCRETE 0 0.25 0 0.8 0.5 0.8"
+      - "WHITE_CONCRETE 0 0.7 0 0.6 0.4 0.6"
+      - "RED_CONCRETE 0 1.1 0 0.44 0.4 0.44"
+      - "WHITE_CONCRETE 0 1.5 0 0.3 0.4 0.3"
+      - "RED_CONCRETE 0 1.9 0 0.18 0.4 0.18"
+      - "GOLD_BLOCK 0 2.18 0 0.6 0.16 0.6"
+      - "GOLD_BLOCK 0.24 2.36 0.24 0.12 0.2 0.12"
+      - "GOLD_BLOCK -0.24 2.36 0.24 0.12 0.2 0.12"
+      - "GOLD_BLOCK 0.24 2.36 -0.24 0.12 0.2 0.12"
+      - "GOLD_BLOCK -0.24 2.36 -0.24 0.12 0.2 0.12"
+      - "PURPLE_CONCRETE 0 2.4 0 0.2 0.28 0.2"
+  q:
+    remplace: {SEA_LANTERNx6-59f6: disque}
+    effets:
+      - {quand: zone, anim: couronne, modele: micro_ancien, n: 6, taille: 0.5}
+  w:
+    remplace: {SEA_LANTERNx6-59f6: poste_de_radio}
+    projectile: {modele: disque, taille: 0.7, roule: true}
+    effets:
+      - {quand: impact, anim: tombe, modele: poste_de_radio, taille: 1.4, duree: 20}
+      - {quand: bouclier, anim: dos, modele: casque_audio, taille: 1, duree: 40}
+  e:
+    effets:
+      - {quand: ruee, anim: traine, modele: cassette, n: 5, taille: 0.6}
+  r:
+    effets:
+      - {quand: ruee, anim: traine, modele: cassette, n: 4, taille: 0.8}
+      - {quand: impact, anim: jaillit, modele: antenne_couronnee, taille: 1.6, duree: 28}
+      - {quand: zone, anim: couronne, modele: micro_ancien, n: 8, taille: 0.7}
+
+tempete:
+  idee: "Radio de bord dans la tempête : balise, ballon-sonde, talkie-walkie et chalutier"
+  base:
+    verre: [BLUE_STAINED_GLASS, CYAN_STAINED_GLASS, LIGHT_GRAY_STAINED_GLASS]
+    blocs: [BLUE_CONCRETE, CYAN_CONCRETE, LIGHT_GRAY_CONCRETE]
+    lumiere: SEA_LANTERN
+    debris: [CYAN_CONCRETE, WHITE_WOOL]
+    objets: [COMPASS, SPYGLASS]
+    arme: IRON
+    son: "block.note_block.bit 0.7"
+  modeles:
+    balise:                        # bouée de mer avec feu et antenne
+      - "RED_CONCRETE 0 0.18 0 1 0.3 0.7"
+      - "RED_CONCRETE 0 0.18 0 0.7 0.31 1"
+      - "WHITE_CONCRETE 0 0.44 0 0.56 0.24 0.56"
+      - "RED_CONCRETE 0 0.68 0 0.42 0.26 0.42"
+      - "WHITE_CONCRETE 0 0.92 0 0.28 0.24 0.28"
+      - "SHROOMLIGHT 0 1.13 0 0.22 0.2 0.22"
+      - "BLACK_CONCRETE 0.24 1.05 0 0.05 0.6 0.05"
+    ballon_sonde:
+      - "WHITE_WOOL 0 1.25 0 0.9 0.8 0.6"
+      - "WHITE_WOOL 0 1.25 0 0.6 0.81 0.9"
+      - "WHITE_WOOL 0 1.25 0 0.62 1.02 0.62"
+      - "ORANGE_CONCRETE 0 1.25 0 0.94 0.12 0.94"
+      - "LIGHT_GRAY_CONCRETE 0 0.52 0 0.04 0.5 0.04"
+      - "GRAY_CONCRETE 0 0.17 0 0.36 0.3 0.36"
+      - "RED_CONCRETE 0 0.17 0.17 0.12 0.12 0.06"
+    talkie:
+      - "YELLOW_CONCRETE 0 0.5 0 0.5 0.9 0.26"
+      - "BLACK_CONCRETE 0.16 1.2 0 0.09 0.6 0.09"
+      - "BLACK_CONCRETE -0.12 1 0 0.14 0.12 0.14"
+      - "LIME_CONCRETE 0 0.76 0.12 0.34 0.18 0.06"
+      - "BLACK_CONCRETE 0 0.5 0.12 0.34 0.05 0.06"
+      - "BLACK_CONCRETE 0 0.4 0.12 0.34 0.05 0.06"
+      - "BLACK_CONCRETE 0 0.3 0.12 0.34 0.05 0.06"
+      - "RED_CONCRETE 0.28 0.6 0 0.08 0.24 0.14"
+    vague:
+      - "BLUE_CONCRETE 0 0.2 0 1.4 0.4 0.7"
+      - "CYAN_CONCRETE 0 0.55 -0.05 1.38 0.4 0.4 -15"
+      - "CYAN_CONCRETE 0 0.85 0.14 1.36 0.24 0.5 15"
+      - "WHITE_CONCRETE 0 0.92 0.42 1.34 0.18 0.22 30"
+      - "WHITE_CONCRETE 0 0.72 0.54 1.2 0.18 0.12"
+      - "WHITE_CONCRETE 0.45 0.44 0.36 0.24 0.1 0.12"
+      - "WHITE_CONCRETE -0.3 0.44 0.36 0.4 0.1 0.12"
+    rose_des_vents:                # couchée au sol
+      - "RED_CONCRETE 0 0.12 1.7 0.34 0.1 2.4"
+      - "WHITE_CONCRETE 0 0.12 -1.7 0.34 0.1 2.4"
+      - "WHITE_CONCRETE 1.7 0.12 0 2.4 0.1 0.34"
+      - "WHITE_CONCRETE -1.7 0.12 0 2.4 0.1 0.34"
+      - "CYAN_CONCRETE 0 0.14 0 1 0.14 1"
+      - "SEA_LANTERN 0 0.18 0 0.44 0.16 0.44"
+      - "RED_CONCRETE 0.3 0.12 2.3 0.3 0.1 0.34"
+      - "RED_CONCRETE -0.3 0.12 2.3 0.3 0.1 0.34"
+      - "BLUE_CONCRETE 0.62 0.12 0.62 0.5 0.1 0.5"
+      - "BLUE_CONCRETE -0.62 0.12 0.62 0.5 0.1 0.5"
+      - "BLUE_CONCRETE 0.62 0.12 -0.62 0.5 0.1 0.5"
+      - "BLUE_CONCRETE -0.62 0.12 -0.62 0.5 0.1 0.5"
+    chalutier:                     # proue vers l'avant
+      - "RED_CONCRETE 0 0.15 0 0.7 0.3 1.6"
+      - "BLUE_CONCRETE 0 0.4 0 0.86 0.24 1.8"
+      - "BLUE_CONCRETE 0 0.46 1.05 0.5 0.36 0.4"
+      - "SPRUCE_PLANKS 0 0.54 0 0.7 0.06 1.6"
+      - "WHITE_CONCRETE 0 0.8 -0.3 0.54 0.5 0.6"
+      - "LIGHT_BLUE_CONCRETE 0 0.86 0.02 0.42 0.2 0.06"
+      - "RED_CONCRETE 0 1.1 -0.3 0.62 0.1 0.7"
+      - "BLACK_CONCRETE 0 1.55 -0.3 0.07 0.85 0.07"
+      - "YELLOW_CONCRETE 0 1.8 -0.3 0.4 0.07 0.07"
+      - "BLACK_CONCRETE 0 1 0.6 0.07 0.9 0.07"
+      - "ORANGE_CONCRETE 0.45 0.56 0.4 0.08 0.26 0.26"
+      - "ORANGE_CONCRETE -0.45 0.56 0.4 0.08 0.26 0.26"
+    manche_a_air:
+      - "GRAY_CONCRETE -0.5 0.7 0 0.08 1.4 0.08"
+      - "ORANGE_WOOL -0.28 1.2 0 0.3 0.42 0.42"
+      - "WHITE_WOOL 0.02 1.19 0 0.3 0.36 0.36"
+      - "ORANGE_WOOL 0.32 1.17 0 0.3 0.3 0.3"
+      - "WHITE_WOOL 0.6 1.14 0 0.26 0.24 0.24"
+      - "ORANGE_WOOL 0.84 1.1 0 0.22 0.18 0.18"
+  q:
+    remplace: {SEA_LANTERNx6-59f6: balise}
+    effets:
+      - {quand: zone, anim: couronne, modele: vague, n: 5, taille: 0.5}
+  w:
+    remplace: {SEA_LANTERNx6-59f6: ballon_sonde}
+    projectile: {modele: ballon_sonde, taille: 0.7}
+    effets:
+      - {quand: zone, anim: couronne, modele: manche_a_air, n: 7, taille: 0.6}
+      - {quand: impact, anim: envole, modele: ballon_sonde, n: 3, taille: 0.9}
+  e:
+    effets:
+      - {quand: lancer, anim: porte, modele: talkie, taille: 0.6}
+      - {quand: ruee, anim: traine, modele: vague, n: 4, taille: 0.45}
+  r:
+    remplace: {GOLD_BLOCKx15-3aa7: rose_des_vents}
+    effets:
+      - {quand: impact, anim: jaillit, modele: chalutier, taille: 1.9, duree: 28}
+      - {quand: impact, anim: fonce, modele: balise, n: 7, taille: 0.7}

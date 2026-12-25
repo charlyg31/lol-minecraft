@@ -1,0 +1,200 @@
+# Anivia : deux danseuses, deux scènes
+braise:
+  idee: "Danseuse de braise : flamenco autour du brasero, tambourin, castagnettes et guitare"
+  base:
+    verre: [RED_STAINED_GLASS, ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [RED_CONCRETE, ORANGE_CONCRETE, YELLOW_CONCRETE]
+    lumiere: SHROOMLIGHT
+    debris: [RED_WOOL, SHROOMLIGHT]
+    objets: [BLAZE_POWDER, POPPY]
+    arme: GOLDEN
+    son: "block.note_block.guitar 0.9"
+  modeles:
+    tambourin:
+      - "SMOOTH_SANDSTONE 0 0.7 0 1 1 0.12"
+      - "RED_CONCRETE 0 1.28 0 0.9 0.18 0.34"
+      - "RED_CONCRETE 0 0.12 0 0.9 0.18 0.34"
+      - "RED_CONCRETE 0.58 0.7 0 0.18 0.9 0.34"
+      - "RED_CONCRETE -0.58 0.7 0 0.18 0.9 0.34"
+      - "GOLD_BLOCK 0.5 1.2 0 0.26 0.26 0.2"
+      - "GOLD_BLOCK -0.5 1.2 0 0.26 0.26 0.2"
+      - "GOLD_BLOCK 0.5 0.2 0 0.26 0.26 0.2"
+      - "GOLD_BLOCK -0.5 0.2 0 0.26 0.26 0.2"
+      - "RED_WOOL 0 0.7 0.02 0.36 0.36 0.14"
+    castagnettes:
+      - "BROWN_CONCRETE 0 0.12 0 0.9 0.18 0.56"
+      - "BROWN_CONCRETE 0 0.12 0 0.6 0.19 0.86"
+      - "ORANGE_TERRACOTTA 0 0.22 0.02 0.5 0.06 0.5"
+      - "BROWN_CONCRETE 0 0.6 0 0.9 0.18 0.56 -32"
+      - "BROWN_CONCRETE 0 0.6 0 0.6 0.19 0.86 -32"
+      - "ORANGE_TERRACOTTA 0 0.51 0.04 0.5 0.06 0.5 -32"
+      - "RED_WOOL 0 0.28 -0.46 0.34 0.34 0.16"
+      - "YELLOW_CONCRETE 0.3 0.16 -0.56 0.12 0.12 0.4"
+      - "YELLOW_CONCRETE -0.3 0.16 -0.56 0.12 0.12 0.4"
+    eventail:
+      - "BROWN_CONCRETE 0 0.15 0 0.14 0.4 0.1"
+      - "ORANGE_CONCRETE 0 0.72 0 0.3 0.9 0.06"
+      - "RED_CONCRETE 0.26 0.68 0 0.26 0.76 0.06"
+      - "RED_CONCRETE -0.26 0.68 0 0.26 0.76 0.06"
+      - "ORANGE_CONCRETE 0.5 0.72 0 0.24 0.5 0.06"
+      - "ORANGE_CONCRETE -0.5 0.72 0 0.24 0.5 0.06"
+      - "RED_CONCRETE 0.7 0.74 0 0.18 0.26 0.06"
+      - "RED_CONCRETE -0.7 0.74 0 0.18 0.26 0.06"
+      - "YELLOW_CONCRETE 0 1.2 0 0.42 0.09 0.08"
+      - "YELLOW_CONCRETE 0.33 1.09 0 0.26 0.09 0.08"
+      - "YELLOW_CONCRETE -0.33 1.09 0 0.26 0.09 0.08"
+    robe:
+      - "BLACK_CONCRETE 0 0.1 0 1.5 0.2 1.5"
+      - "RED_CONCRETE 0 0.28 0 1.36 0.2 1.36"
+      - "BLACK_CONCRETE 0 0.45 0 1.12 0.16 1.12"
+      - "RED_CONCRETE 0 0.62 0 0.96 0.2 0.96"
+      - "BLACK_CONCRETE 0 0.78 0 0.72 0.14 0.72"
+      - "RED_CONCRETE 0 0.95 0 0.52 0.24 0.52"
+      - "RED_CONCRETE 0 1.28 0 0.56 0.44 0.36"
+      - "YELLOW_CONCRETE 0 1.07 0 0.58 0.08 0.54"
+      - "RED_WOOL 0.36 1.42 0 0.26 0.24 0.3"
+      - "RED_WOOL -0.36 1.42 0 0.26 0.24 0.3"
+    brasero:
+      - "BLACK_CONCRETE 0 0.62 0 1 0.2 1"
+      - "BLACK_CONCRETE 0 0.44 0 0.7 0.18 0.7"
+      - "BLACK_CONCRETE 0.34 0.2 0.34 0.1 0.44 0.1"
+      - "BLACK_CONCRETE -0.34 0.2 0.34 0.1 0.44 0.1"
+      - "BLACK_CONCRETE 0.34 0.2 -0.34 0.1 0.44 0.1"
+      - "BLACK_CONCRETE -0.34 0.2 -0.34 0.1 0.44 0.1"
+      - "ORANGE_CONCRETE 0 0.9 0 0.7 0.4 0.7"
+      - "YELLOW_CONCRETE 0.12 1.2 0.05 0.36 0.4 0.36"
+      - "ORANGE_CONCRETE -0.2 1.15 -0.1 0.26 0.4 0.26"
+      - "RED_CONCRETE 0.05 1.45 0 0.18 0.3 0.18"
+    guitare:
+      - "ORANGE_TERRACOTTA 0 0.35 0 0.95 0.6 0.24"
+      - "ORANGE_TERRACOTTA 0 0.78 0 0.7 0.4 0.24"
+      - "BLACK_CONCRETE 0 0.68 0.03 0.28 0.28 0.22"
+      - "BROWN_CONCRETE 0 1.3 0.04 0.14 1 0.18"
+      - "BLACK_CONCRETE 0 1.88 0 0.26 0.28 0.14"
+      - "BROWN_CONCRETE 0 0.25 0.05 0.4 0.08 0.22"
+      - "WHITE_CONCRETE 0 1 0.1 0.04 1.5 0.12"
+      - "GOLD_BLOCK 0.18 1.9 0 0.1 0.18 0.08"
+      - "GOLD_BLOCK -0.18 1.9 0 0.1 0.18 0.08"
+  p:
+    remplace: {BLUE_ICEx9-3dec: robe}
+  q:
+    remplace: {BLUE_ICEx8-204: tambourin}
+    effets:
+      - {quand: impact, anim: fonce, modele: eventail, n: 5, taille: 0.7}
+      - {quand: touche, anim: eclate, modele: tambourin, taille: 0.8}
+  w:
+    effets:
+      - {quand: lancer, anim: ronde, modele: eventail, n: 3, taille: 0.6}
+      - {quand: impact, anim: jaillit, modele: guitare, taille: 0.9, duree: 40}
+  e:
+    projectile: {modele: castagnettes, taille: 1.1, roule: true}
+    effets:
+      - {quand: touche, anim: envole, modele: castagnettes, n: 2, taille: 0.6}
+  r:
+    effets:
+      - {quand: lancer, anim: porte, modele: robe, taille: 0.8, duree: 40}
+      - {quand: zone, anim: couronne, modele: brasero, n: 5, taille: 0.55}
+      - {quand: impact, anim: jaillit, modele: robe, taille: 1.7, duree: 26}
+
+royal:
+  idee: "Danseuse royale : ballet à l'opéra, boîte à musique, chaussons de pointe et grand lustre"
+  base:
+    verre: [PURPLE_STAINED_GLASS, PINK_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [RED_WOOL, PINK_WOOL, WHITE_CONCRETE]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [PINK_WOOL, GOLD_BLOCK]
+    objets: [PINK_TULIP, GOLD_NUGGET]
+    arme: GOLDEN
+    son: "block.note_block.chime 1.4"
+  modeles:
+    boite_musique:
+      - "PURPLE_CONCRETE 0 0.28 0 1.2 0.5 0.9"
+      - "GOLD_BLOCK 0 0.5 0 1.26 0.1 0.96"
+      - "GOLD_BLOCK 0 0.05 0 1.26 0.1 0.96"
+      - "PURPLE_CONCRETE 0 0.95 -0.5 1.2 0.86 0.1 -12"
+      - "PINK_CONCRETE 0 0.95 -0.43 1 0.66 0.06 -12"
+      - "PINK_WOOL 0 0.84 0.05 0.56 0.1 0.56"
+      - "SMOOTH_SANDSTONE 0 0.64 0.05 0.07 0.34 0.07"
+      - "WHITE_CONCRETE 0 1.02 0.05 0.16 0.28 0.14"
+      - "SMOOTH_SANDSTONE 0 1.26 0.05 0.18 0.18 0.18"
+      - "BROWN_CONCRETE 0 1.39 0.03 0.14 0.12 0.14"
+      - "GOLD_BLOCK 0.68 0.3 0 0.2 0.1 0.1"
+      - "GOLD_BLOCK 0.78 0.4 0 0.08 0.26 0.1"
+    chausson:
+      - "PINK_WOOL 0 0.32 0.35 0.34 0.32 0.6"
+      - "PINK_WOOL 0 0.28 0.75 0.26 0.24 0.3"
+      - "WHITE_CONCRETE 0 0.27 0.94 0.24 0.2 0.12"
+      - "PINK_WOOL 0 0.36 -0.12 0.34 0.42 0.4"
+      - "SMOOTH_SANDSTONE 0 0.52 0.12 0.22 0.1 0.6"
+      - "PINK_CONCRETE 0 0.62 -0.2 0.4 0.1 0.34"
+      - "PINK_CONCRETE 0 0.85 -0.24 0.36 0.1 0.3"
+      - "PINK_CONCRETE 0.2 1.02 -0.2 0.3 0.16 0.1"
+      - "PINK_CONCRETE -0.2 1.02 -0.2 0.3 0.16 0.1"
+    rideau:
+      - "GOLD_BLOCK 0 2.05 0 2.2 0.14 0.2"
+      - "RED_WOOL 0 1.84 0.04 2 0.3 0.2"
+      - "RED_CONCRETE 0.88 0.95 0 0.26 1.6 0.2"
+      - "RED_WOOL 0.64 1 0 0.24 1.5 0.14"
+      - "RED_CONCRETE -0.88 0.95 0 0.26 1.6 0.2"
+      - "RED_WOOL -0.64 1 0 0.24 1.5 0.14"
+      - "RED_CONCRETE 0.42 1.4 0 0.22 0.7 0.12"
+      - "RED_CONCRETE -0.42 1.4 0 0.22 0.7 0.12"
+      - "GOLD_BLOCK 0.76 0.75 0.02 0.56 0.1 0.24"
+      - "GOLD_BLOCK -0.76 0.75 0.02 0.56 0.1 0.24"
+      - "SPRUCE_PLANKS 0 0.07 0.05 2.2 0.14 0.5"
+    lustre:
+      - "GOLD_BLOCK 0 1.6 0 0.1 0.7 0.1"
+      - "GOLD_BLOCK 0 1.2 0 0.4 0.24 0.4"
+      - "GOLD_BLOCK 0 0.9 0 1.6 0.1 0.14"
+      - "GOLD_BLOCK 0 0.9 0 0.14 0.11 1.6"
+      - "WHITE_CONCRETE 0.74 1.1 0 0.14 0.32 0.14"
+      - "WHITE_CONCRETE -0.74 1.1 0 0.14 0.32 0.14"
+      - "WHITE_CONCRETE 0 1.1 0.74 0.14 0.32 0.14"
+      - "WHITE_CONCRETE 0 1.1 -0.74 0.14 0.32 0.14"
+      - "SHROOMLIGHT 0.74 1.34 0 0.1 0.16 0.1"
+      - "SHROOMLIGHT -0.74 1.34 0 0.1 0.16 0.1"
+      - "SHROOMLIGHT 0 1.34 0.74 0.1 0.16 0.1"
+      - "SHROOMLIGHT 0 1.34 -0.74 0.1 0.16 0.1"
+      - "WHITE_STAINED_GLASS 0 0.62 0 0.6 0.4 0.6"
+      - "WHITE_STAINED_GLASS 0 0.34 0 0.3 0.24 0.3"
+    bouquet:
+      - "WHITE_CONCRETE 0 0.4 0 0.36 0.5 0.36"
+      - "WHITE_CONCRETE 0 0.14 0 0.22 0.28 0.22"
+      - "PINK_CONCRETE 0 0.34 0 0.42 0.1 0.42"
+      - "GREEN_CONCRETE 0 0.68 0 0.66 0.14 0.66"
+      - "RED_CONCRETE 0 0.92 0 0.28 0.28 0.28"
+      - "PINK_CONCRETE 0.24 0.82 0.16 0.26 0.26 0.26"
+      - "PINK_CONCRETE -0.24 0.82 -0.16 0.26 0.26 0.26"
+      - "RED_CONCRETE -0.22 0.84 0.2 0.24 0.24 0.24"
+      - "RED_CONCRETE 0.22 0.84 -0.2 0.24 0.24 0.24"
+    masque:
+      - "WHITE_CONCRETE 0 0.6 0 1 0.36 0.1"
+      - "WHITE_CONCRETE 0.32 0.4 0 0.32 0.2 0.1"
+      - "WHITE_CONCRETE -0.32 0.4 0 0.32 0.2 0.1"
+      - "BLACK_CONCRETE 0.27 0.56 0.05 0.28 0.18 0.1"
+      - "BLACK_CONCRETE -0.27 0.56 0.05 0.28 0.18 0.1"
+      - "GOLD_BLOCK 0 0.8 0.02 1.04 0.08 0.12"
+      - "GOLD_BLOCK 0 0.5 0.05 0.12 0.26 0.12"
+      - "PURPLE_CONCRETE 0.44 1.05 0 0.14 0.5 0.06"
+      - "PINK_CONCRETE 0.6 0.98 0 0.14 0.4 0.06"
+      - "MAGENTA_CONCRETE 0.29 1 0 0.14 0.36 0.06"
+  p:
+    remplace: {BLUE_ICEx9-3dec: boite_musique}
+  q:
+    remplace: {BLUE_ICEx8-204: boite_musique}
+    effets:
+      - {quand: impact, anim: fonce, modele: masque, n: 5, taille: 0.7}
+      - {quand: touche, anim: eclate, modele: bouquet, taille: 0.9}
+  w:
+    effets:
+      - {quand: impact, anim: jaillit, modele: rideau, taille: 0.9, duree: 40}
+      - {quand: lancer, anim: porte, modele: masque, taille: 0.7, duree: 30}
+  e:
+    projectile: {modele: chausson, taille: 1.1}
+    effets:
+      - {quand: touche, anim: envole, modele: chausson, n: 2, taille: 0.6}
+  r:
+    effets:
+      - {quand: impact, anim: tombe, modele: lustre, taille: 1.8, duree: 24}
+      - {quand: zone, anim: couronne, modele: bouquet, n: 6, taille: 0.6}
+      - {quand: lancer, anim: ronde, modele: lustre, n: 2, taille: 0.45}

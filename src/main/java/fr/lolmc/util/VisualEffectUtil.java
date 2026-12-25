@@ -275,20 +275,22 @@ public final class VisualEffectUtil {
     public static ItemDisplay spawnProjectile(Location start, Vector dir, ItemStack item, float size) {
         fr.lolmc.champion.kit.Fx.counted();
         Location at = start.clone().setDirection(dir);
-        return start.getWorld().spawn(at, ItemDisplay.class, disp -> {
+        var proj = start.getWorld().spawn(at, ItemDisplay.class, disp -> {
             disp.setItemStack(themed(item));
             disp.setBrightness(new Display.Brightness(15, 15));
             disp.setPersistent(false);
             disp.setTeleportDuration(1);
             disp.setTransformation(itemTf(size * 0.4f, new Quaternionf()));
         });
+        fr.lolmc.champion.kit.SkinFx.dress(proj, size);
+        return proj;
     }
 
     /** Avance le projectile (déplacement lissé) et le fait tourner autour de son axe. */
     public static void moveProjectile(ItemDisplay proj, Location pos, Vector dir, float size, int age) {
         if (proj.isDead()) return;
         // Sillage : copies qui rétrécissent derrière les projectiles de sort (pas les attaques de base)
-        if (size >= 0.84f && age > 0 && age % 2 == 0) {
+        if (size >= 0.84f && age > 0 && age % 2 == 0 && !proj.getItemStack().isEmpty()) {
             float s = size * 0.7f;
             ItemDisplay ghost = proj.getWorld().spawn(proj.getLocation(), ItemDisplay.class, disp -> {
                 disp.setItemStack(proj.getItemStack());

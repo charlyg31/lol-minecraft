@@ -1,0 +1,198 @@
+# Yunara : un jardin sec réchauffé par les braises, et un jardin de bambous sous le vent
+braise:
+  idee: "Jardinière zen de braise : lotus de feu, galets chauds empilés, bonsaï rougeoyant et grand éventail"
+  base:
+    verre: [RED_STAINED_GLASS, ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [RED_CONCRETE, ORANGE_CONCRETE, SMOOTH_SANDSTONE]
+    lumiere: SHROOMLIGHT
+    debris: [ORANGE_CONCRETE, SAND]
+    objets: [CHARCOAL, CANDLE]
+    arme: WOODEN
+    son: "block.bell.resonate 1.7"
+  modeles:
+    lotus_feu:
+      - "YELLOW_CONCRETE 0 0.24 0 0.34 0.3 0.34"
+      - "ORANGE_CONCRETE 0 0.2 0.36 0.32 0.12 0.4 -25"
+      - "ORANGE_CONCRETE 0 0.2 -0.36 0.32 0.12 0.4 25"
+      - "ORANGE_CONCRETE 0.36 0.2 0 0.4 0.12 0.32"
+      - "ORANGE_CONCRETE -0.36 0.2 0 0.4 0.12 0.32"
+      - "RED_CONCRETE 0.4 0.1 0.4 0.36 0.1 0.36"
+      - "RED_CONCRETE -0.4 0.1 0.4 0.36 0.1 0.36"
+      - "RED_CONCRETE 0.4 0.1 -0.4 0.36 0.1 0.36"
+      - "RED_CONCRETE -0.4 0.1 -0.4 0.36 0.1 0.36"
+      - "WHITE_CONCRETE 0 0.42 0 0.16 0.1 0.16"
+    galets_chauds:
+      - "GRAY_CONCRETE 0 0.14 0 0.9 0.28 0.7"
+      - "LIGHT_GRAY_CONCRETE 0.05 0.4 0 0.66 0.22 0.54"
+      - "GRAY_CONCRETE -0.04 0.6 0.02 0.48 0.18 0.4"
+      - "ORANGE_CONCRETE 0.02 0.76 0 0.32 0.14 0.28"
+      - "YELLOW_CONCRETE 0 0.88 0 0.16 0.12 0.16"
+      - "ORANGE_CONCRETE 0 0.285 0 0.6 0.04 0.5"
+      - "ORANGE_CONCRETE 0 0.51 0 0.44 0.04 0.36"
+    ronde_bougies:
+      - "RED_CONCRETE 1.05 0.12 0 0.22 0.2 0.22"
+      - "RED_CONCRETE -1.05 0.12 0 0.22 0.2 0.22"
+      - "RED_CONCRETE 0 0.12 1.05 0.22 0.2 0.22"
+      - "RED_CONCRETE 0 0.12 -1.05 0.22 0.2 0.22"
+      - "YELLOW_CONCRETE 1.05 0.28 0 0.1 0.14 0.1"
+      - "YELLOW_CONCRETE -1.05 0.28 0 0.1 0.14 0.1"
+      - "YELLOW_CONCRETE 0 0.28 1.05 0.1 0.14 0.1"
+      - "YELLOW_CONCRETE 0 0.28 -1.05 0.1 0.14 0.1"
+      - "GRAY_CONCRETE 0.74 0.08 0.74 0.3 0.14 0.3"
+      - "GRAY_CONCRETE -0.74 0.08 0.74 0.3 0.14 0.3"
+      - "GRAY_CONCRETE 0.74 0.08 -0.74 0.3 0.14 0.3"
+      - "GRAY_CONCRETE -0.74 0.08 -0.74 0.3 0.14 0.3"
+    lanterne_pierre:
+      - "LIGHT_GRAY_CONCRETE 0 0.1 0 0.7 0.2 0.7"
+      - "LIGHT_GRAY_CONCRETE 0 0.45 0 0.26 0.55 0.26"
+      - "LIGHT_GRAY_CONCRETE 0 0.78 0 0.62 0.12 0.62"
+      - "ORANGE_CONCRETE 0 1 0 0.32 0.34 0.32"
+      - "LIGHT_GRAY_CONCRETE 0.22 1 0.22 0.09 0.34 0.09"
+      - "LIGHT_GRAY_CONCRETE -0.22 1 0.22 0.09 0.34 0.09"
+      - "LIGHT_GRAY_CONCRETE 0.22 1 -0.22 0.09 0.34 0.09"
+      - "LIGHT_GRAY_CONCRETE -0.22 1 -0.22 0.09 0.34 0.09"
+      - "GRAY_CONCRETE 0 1.24 0 0.95 0.14 0.95"
+      - "GRAY_CONCRETE 0 1.37 0 0.6 0.14 0.6"
+      - "GRAY_CONCRETE 0 1.52 0 0.18 0.2 0.18"
+    bonsai_braise:
+      - "BLUE_CONCRETE 0 0.14 0 0.9 0.26 0.56"
+      - "BROWN_CONCRETE 0 0.28 0 0.8 0.05 0.46"
+      - "SPRUCE_PLANKS -0.12 0.5 0 0.18 0.46 0.18"
+      - "SPRUCE_PLANKS 0.08 0.8 0 0.46 0.16 0.16"
+      - "SPRUCE_PLANKS 0.22 1 0 0.14 0.36 0.14"
+      - "ORANGE_CONCRETE 0.25 1.22 0 0.8 0.24 0.62"
+      - "RED_CONCRETE 0.2 1.4 0 0.46 0.18 0.4"
+      - "ORANGE_CONCRETE -0.38 0.86 0.05 0.5 0.2 0.44"
+      - "YELLOW_CONCRETE 0.45 1.36 0.2 0.12 0.12 0.12"
+      - "YELLOW_CONCRETE -0.42 0.99 0.12 0.12 0.1 0.12"
+    grand_eventail:
+      - "SPRUCE_PLANKS 0 0.5 -0.5 0.24 0.7 0.16"
+      - "RED_CONCRETE 0 1.75 -0.55 0.44 1.9 0.07"
+      - "ORANGE_CONCRETE 0.4 1.65 -0.55 0.4 1.6 0.06"
+      - "ORANGE_CONCRETE -0.4 1.65 -0.55 0.4 1.6 0.06"
+      - "RED_CONCRETE 0.76 1.6 -0.55 0.36 1.15 0.07"
+      - "RED_CONCRETE -0.76 1.6 -0.55 0.36 1.15 0.07"
+      - "ORANGE_CONCRETE 1.06 1.6 -0.55 0.3 0.65 0.06"
+      - "ORANGE_CONCRETE -1.06 1.6 -0.55 0.3 0.65 0.06"
+      - "GOLD_BLOCK 0 2.7 -0.55 0.46 0.1 0.1"
+      - "GOLD_BLOCK 0.4 2.45 -0.55 0.42 0.1 0.1"
+      - "GOLD_BLOCK -0.4 2.45 -0.55 0.42 0.1 0.1"
+      - "GOLD_BLOCK 0.76 2.18 -0.55 0.38 0.1 0.1"
+      - "GOLD_BLOCK -0.76 2.18 -0.55 0.38 0.1 0.1"
+      - "YELLOW_CONCRETE 0 1.8 -0.55 0.32 0.32 0.13"
+  p:
+    projectile: {modele: lotus_feu, taille: 0.6, roule: true}
+  q:
+    remplace: {QUARTZ_BLOCKx8-3d87: ronde_bougies}
+    effets:
+      - {quand: impact, anim: envole, modele: galets_chauds, n: 3, taille: 0.6}
+  w:
+    remplace: {QUARTZ_BLOCKx14-c1d6: lotus_feu}
+    effets:
+      - {quand: touche, anim: eclate, modele: lotus_feu, taille: 0.8}
+      - {quand: zone, anim: couronne, modele: galets_chauds, n: 5, taille: 0.5, duree: 20}
+  e:
+    effets:
+      - {quand: ruee, anim: traine, modele: lanterne_pierre, n: 5, taille: 0.6}
+  r:
+    remplace: {QUARTZ_BLOCKx8-3d87: ronde_bougies, QUARTZ_BLOCKx12-e720: grand_eventail}
+    effets:
+      - {quand: impact, anim: jaillit, modele: bonsai_braise, n: 4, taille: 1, duree: 36}
+      - {quand: lancer, anim: ronde, modele: lanterne_pierre, n: 5, taille: 0.6, duree: 40}
+
+tempete:
+  idee: "Jardinière zen de la tempête : ombrelle tournoyante, moulinet géant et bascule de bambou qui déborde"
+  base:
+    verre: [GREEN_STAINED_GLASS, CYAN_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [GREEN_CONCRETE, CYAN_CONCRETE, WHITE_CONCRETE]
+    lumiere: VERDANT_FROGLIGHT
+    debris: [LIME_CONCRETE, CHERRY_LEAVES]
+    objets: [BAMBOO, WIND_CHARGE]
+    arme: COPPER
+    son: "block.bamboo_wood.hit 1.2"
+  modeles:
+    ombrelle:
+      - "CYAN_CONCRETE 0 0.12 0 1.3 0.08 0.7"
+      - "CYAN_CONCRETE 0 0.12 0 0.7 0.081 1.3"
+      - "CYAN_CONCRETE 0 0.13 0 1.04 0.08 1.04"
+      - "WHITE_CONCRETE 0 0.2 0 0.8 0.08 0.8"
+      - "CYAN_CONCRETE 0 0.27 0 0.44 0.09 0.44"
+      - "WHITE_CONCRETE 0.55 0.17 0 0.2 0.05 0.2"
+      - "WHITE_CONCRETE -0.55 0.17 0 0.2 0.05 0.2"
+      - "WHITE_CONCRETE 0 0.17 0.55 0.2 0.05 0.2"
+      - "WHITE_CONCRETE 0 0.17 -0.55 0.2 0.05 0.2"
+      - "GOLD_BLOCK 0 0.36 0 0.13 0.16 0.13"
+      - "SPRUCE_PLANKS 0 -0.12 0 0.08 0.42 0.08"
+    collier_gouttes:
+      - "LIGHT_BLUE_CONCRETE 1.05 0.12 0 0.26 0.2 0.26"
+      - "LIGHT_BLUE_CONCRETE -1.05 0.12 0 0.26 0.2 0.26"
+      - "LIGHT_BLUE_CONCRETE 0 0.12 1.05 0.26 0.2 0.26"
+      - "LIGHT_BLUE_CONCRETE 0 0.12 -1.05 0.26 0.2 0.26"
+      - "WHITE_CONCRETE 1.05 0.27 0 0.12 0.12 0.12"
+      - "WHITE_CONCRETE -1.05 0.27 0 0.12 0.12 0.12"
+      - "WHITE_CONCRETE 0 0.27 1.05 0.12 0.12 0.12"
+      - "WHITE_CONCRETE 0 0.27 -1.05 0.12 0.12 0.12"
+      - "LIME_CONCRETE 0.74 0.12 0.74 0.4 0.12 0.16"
+      - "LIME_CONCRETE -0.74 0.12 0.74 0.4 0.12 0.16"
+      - "LIME_CONCRETE 0.74 0.12 -0.74 0.4 0.12 0.16"
+      - "LIME_CONCRETE -0.74 0.12 -0.74 0.4 0.12 0.16"
+    bascule_bambou:
+      - "GRAY_CONCRETE 0 0.12 0.55 0.8 0.24 0.7"
+      - "LIGHT_BLUE_CONCRETE 0 0.23 0.55 0.6 0.06 0.5"
+      - "GREEN_CONCRETE 0.24 0.45 -0.2 0.13 0.9 0.13"
+      - "GREEN_CONCRETE -0.24 0.45 -0.2 0.13 0.9 0.13"
+      - "SPRUCE_PLANKS 0 0.72 -0.2 0.6 0.08 0.08"
+      - "LIME_CONCRETE 0 0.75 0 0.24 0.24 1.2 25"
+      - "GREEN_CONCRETE 0 0.75 0 0.27 0.27 0.08 25"
+      - "GREEN_CONCRETE 0 0.92 -0.38 0.27 0.27 0.08 25"
+      - "LIGHT_BLUE_CONCRETE 0 0.4 0.62 0.16 0.4 0.12"
+    carillon:
+      - "SPRUCE_PLANKS 0 1.3 0 0.8 0.1 0.4"
+      - "SPRUCE_PLANKS 0 1.5 0 0.06 0.3 0.06"
+      - "LIME_CONCRETE 0.32 0.9 0 0.12 0.7 0.12"
+      - "LIME_CONCRETE 0.11 0.78 0 0.12 0.94 0.12"
+      - "LIME_CONCRETE -0.11 0.86 0 0.12 0.78 0.12"
+      - "LIME_CONCRETE -0.32 0.96 0 0.12 0.58 0.12"
+      - "WHITE_CONCRETE 0 0.18 0.1 0.3 0.24 0.04"
+      - "RED_CONCRETE 0 0.62 0.12 0.2 0.12 0.12"
+      - "WHITE_CONCRETE 0 0.42 0.1 0.03 0.3 0.03"
+    carpe_vent:
+      - "RED_CONCRETE 0 0.4 0.3 0.42 0.42 0.5"
+      - "WHITE_CONCRETE 0 0.4 0.62 0.46 0.46 0.16"
+      - "WHITE_CONCRETE 0 0.4 -0.05 0.38 0.38 0.2"
+      - "RED_CONCRETE 0 0.4 -0.3 0.32 0.32 0.32"
+      - "WHITE_CONCRETE 0 0.4 -0.54 0.24 0.24 0.18"
+      - "RED_CONCRETE 0 0.56 -0.8 0.08 0.24 0.4 -20"
+      - "RED_CONCRETE 0 0.24 -0.8 0.08 0.24 0.4 20"
+      - "BLACK_CONCRETE 0.22 0.46 0.42 0.05 0.13 0.13"
+      - "BLACK_CONCRETE -0.22 0.46 0.42 0.05 0.13 0.13"
+      - "ORANGE_CONCRETE 0 0.66 0.2 0.07 0.16 0.34"
+    moulinet_geant:
+      - "SPRUCE_PLANKS 0 0.8 -0.62 0.12 1.6 0.1"
+      - "CYAN_CONCRETE 0.24 2.25 -0.55 0.42 0.8 0.08"
+      - "WHITE_CONCRETE 0.6 1.94 -0.54 0.8 0.26 0.07"
+      - "PINK_CONCRETE 0.65 1.46 -0.55 0.8 0.42 0.08"
+      - "WHITE_CONCRETE 0.34 1.1 -0.54 0.26 0.8 0.07"
+      - "CYAN_CONCRETE -0.24 1.05 -0.55 0.42 0.8 0.08"
+      - "WHITE_CONCRETE -0.6 1.36 -0.54 0.8 0.26 0.07"
+      - "PINK_CONCRETE -0.65 1.84 -0.55 0.8 0.42 0.08"
+      - "WHITE_CONCRETE -0.34 2.2 -0.54 0.26 0.8 0.07"
+      - "YELLOW_CONCRETE 0 1.65 -0.5 0.3 0.3 0.16"
+  p:
+    projectile: {modele: carpe_vent, taille: 0.8}
+  q:
+    remplace: {QUARTZ_BLOCKx8-3d87: collier_gouttes}
+    effets:
+      - {quand: lancer, anim: porte, modele: carillon, taille: 0.8, duree: 50}
+  w:
+    remplace: {QUARTZ_BLOCKx14-c1d6: ombrelle}
+    effets:
+      - {quand: touche, anim: envole, modele: ombrelle, n: 2, taille: 0.6}
+  e:
+    effets:
+      - {quand: ruee, anim: traine, modele: carpe_vent, n: 6, taille: 0.8}
+  r:
+    remplace: {QUARTZ_BLOCKx8-3d87: collier_gouttes, QUARTZ_BLOCKx12-e720: moulinet_geant}
+    effets:
+      - {quand: impact, anim: jaillit, modele: bascule_bambou, n: 4, taille: 1, duree: 40}
+      - {quand: lancer, anim: ronde, modele: carillon, n: 5, taille: 0.6, duree: 40}

@@ -1,0 +1,192 @@
+# Veigar : un bibliothécaire frileux, un bibliothécaire qui range les étoiles
+bad_santa:
+  idee: "Bibliothécaire d'hiver : livres volants, pile de romans qui s'écroule, chocolat chaud et tampon « en retard »"
+  base:
+    verre: [BLUE_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [SPRUCE_PLANKS, RED_CONCRETE, SNOW_BLOCK]
+    lumiere: SHROOMLIGHT
+    debris: [BOOKSHELF, SNOW_BLOCK]
+    objets: [BOOK, PAPER]
+    arme: IRON
+    son: "item.book.page_turn 0.7"
+  modeles:
+    livre_volant:
+      - "RED_CONCRETE 0 0.5 0.1 0.3 0.1 1.1"
+      - "RED_CONCRETE 0.5 0.6 0.1 0.8 0.08 1.1"
+      - "RED_CONCRETE -0.5 0.6 0.1 0.8 0.08 1.1"
+      - "SNOW_BLOCK 0.42 0.7 0.1 0.7 0.14 0.96"
+      - "SNOW_BLOCK -0.42 0.7 0.1 0.7 0.14 0.96"
+      - "BLACK_CONCRETE 0.42 0.79 0.3 0.46 0.04 0.07"
+      - "BLACK_CONCRETE 0.42 0.79 0.06 0.46 0.04 0.07"
+      - "BLACK_CONCRETE -0.42 0.79 0.3 0.46 0.04 0.07"
+      - "BLACK_CONCRETE -0.42 0.79 0.06 0.46 0.04 0.07"
+      - "YELLOW_CONCRETE 0 0.66 -0.7 0.12 0.06 0.8"
+    pile_livres:
+      - "BLUE_CONCRETE 0 0.2 0 1.3 0.36 0.9"
+      - "SNOW_BLOCK 0.04 0.2 0.04 1.26 0.24 0.9"
+      - "RED_CONCRETE 0.1 0.55 0 1.1 0.32 0.84"
+      - "SNOW_BLOCK 0.14 0.55 0.04 1.06 0.2 0.84"
+      - "GREEN_CONCRETE -0.08 0.92 0 1.2 0.4 0.9"
+      - "SNOW_BLOCK -0.04 0.92 0.04 1.16 0.28 0.9"
+      - "YELLOW_CONCRETE 0.06 1.28 0 0.96 0.3 0.76"
+      - "SNOW_BLOCK 0.1 1.28 0.04 0.92 0.18 0.76"
+      - "PURPLE_CONCRETE -0.04 1.62 0 1.1 0.36 0.8"
+      - "SNOW_BLOCK 0 1.62 0.04 1.06 0.24 0.8"
+      - "RED_WOOL 0 1.96 0 0.6 0.3 0.6"
+      - "SNOW_BLOCK 0 1.86 0 0.7 0.14 0.7"
+      - "SNOW_BLOCK 0 2.2 0 0.24 0.24 0.24"
+    etagere:
+      - "SPRUCE_PLANKS 0.55 0.8 0 0.1 1.6 0.4"
+      - "SPRUCE_PLANKS -0.55 0.8 0 0.1 1.6 0.4"
+      - "SPRUCE_PLANKS 0 0.05 0 1.1 0.1 0.4"
+      - "SPRUCE_PLANKS 0 0.8 0 1.1 0.1 0.4"
+      - "SNOW_BLOCK 0 1.62 0 1.3 0.14 0.5"
+      - "RED_CONCRETE -0.36 0.36 0 0.2 0.52 0.3"
+      - "BLUE_CONCRETE -0.12 0.32 0 0.2 0.44 0.3"
+      - "YELLOW_CONCRETE 0.2 0.35 0 0.3 0.5 0.3"
+      - "GREEN_CONCRETE -0.3 1.1 0 0.28 0.5 0.3"
+      - "ORANGE_CONCRETE 0.02 1.06 0 0.2 0.42 0.3"
+      - "RED_CONCRETE 0.3 1.1 0 0.24 0.5 0.3"
+    chocolat:
+      - "RED_CONCRETE 0 0.4 0 0.7 0.7 0.7"
+      - "SNOW_BLOCK 0 0.3 0 0.73 0.16 0.73"
+      - "BROWN_CONCRETE 0 0.76 0 0.58 0.06 0.58"
+      - "SNOW_BLOCK 0.12 0.84 0.1 0.2 0.16 0.2"
+      - "PINK_CONCRETE -0.14 0.84 -0.06 0.18 0.16 0.18"
+      - "RED_CONCRETE 0.46 0.56 0 0.24 0.1 0.14"
+      - "RED_CONCRETE 0.46 0.24 0 0.24 0.1 0.14"
+      - "RED_CONCRETE 0.56 0.4 0 0.1 0.4 0.14"
+      - "WHITE_STAINED_GLASS 0 1.16 0 0.12 0.4 0.12"
+    lampe:
+      - "GOLD_BLOCK 0 0.06 0 0.6 0.12 0.5"
+      - "GOLD_BLOCK 0 0.5 0 0.1 0.8 0.1"
+      - "GREEN_CONCRETE 0 1 0.06 1 0.2 0.5"
+      - "GREEN_CONCRETE 0 1.14 0.06 0.8 0.12 0.34"
+      - "YELLOW_CONCRETE 0 0.87 0.06 0.8 0.08 0.36"
+      - "GOLD_BLOCK 0.24 0.7 0.06 0.04 0.3 0.04"
+    tampon:
+      - "SPRUCE_PLANKS 0 0.5 -1 0.44 0.44 0.4"
+      - "SPRUCE_PLANKS 0 0.5 -0.6 0.24 0.24 0.6"
+      - "SPRUCE_PLANKS 0 0.5 -0.16 1 0.7 0.3"
+      - "BLACK_CONCRETE 0 0.5 0.06 1.06 0.76 0.16"
+      - "RED_CONCRETE 0 0.5 0.2 0.96 0.66 0.14"
+      - "SNOW_BLOCK 0 0.72 0.26 0.7 0.07 0.06"
+      - "SNOW_BLOCK 0 0.28 0.26 0.7 0.07 0.06"
+      - "SNOW_BLOCK 0 0.54 0.26 0.1 0.2 0.06"
+      - "SNOW_BLOCK 0 0.39 0.26 0.1 0.07 0.06"
+  q:
+    remplace: {BLACK_CONCRETEx6-9b8a: livre_volant}
+    effets:
+      - {quand: touche, anim: eclate, modele: livre_volant, taille: 0.6}
+  w:
+    remplace: {OBSIDIANx5-5363: pile_livres}
+    effets:
+      - {quand: impact, anim: fonce, modele: chocolat, n: 6, taille: 0.7}
+      - {quand: zone, anim: tourne, modele: lampe, taille: 0.8}
+  e:
+    effets:
+      - {quand: zone, anim: couronne, modele: etagere, n: 6, taille: 0.9}
+      - {quand: lancer, anim: porte, modele: lampe, taille: 0.7, duree: 30}
+  r:
+    remplace: {BLACK_CONCRETEx6-9b8a: tampon}
+    effets:
+      - {quand: impact, anim: tombe, modele: pile_livres, taille: 1, duree: 20}
+      - {quand: impact, anim: fonce, modele: etagere, n: 5, taille: 0.6}
+
+omega_squad:
+  idee: "Bibliothécaire de la nuit étoilée : plume comète, globe céleste, parchemins, encrier et hibou de lecture"
+  base:
+    verre: [BLUE_STAINED_GLASS, PURPLE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [BLACK_CONCRETE, BLUE_CONCRETE, YELLOW_CONCRETE]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [BLUE_CONCRETE, GOLD_BLOCK]
+    objets: [FEATHER, INK_SAC]
+    arme: GOLDEN
+    son: "block.enchantment_table.use 1.3"
+  modeles:
+    plume_comete:
+      - "GOLD_BLOCK 0 0.5 0.85 0.1 0.1 0.4"
+      - "YELLOW_CONCRETE 0 0.5 1.1 0.16 0.16 0.16"
+      - "SNOW_BLOCK 0 0.5 0 0.1 0.12 1.6"
+      - "LIGHT_BLUE_CONCRETE 0.2 0.5 0.1 0.36 0.06 0.8"
+      - "LIGHT_BLUE_CONCRETE -0.2 0.5 0.1 0.36 0.06 0.8"
+      - "BLUE_CONCRETE 0.28 0.5 -0.5 0.5 0.06 0.6"
+      - "BLUE_CONCRETE -0.28 0.5 -0.5 0.5 0.06 0.6"
+      - "PURPLE_CONCRETE 0.16 0.5 -0.96 0.3 0.06 0.4"
+      - "PURPLE_CONCRETE -0.16 0.5 -0.96 0.3 0.06 0.4"
+    globe_celeste:
+      - "BLUE_CONCRETE 0 1.3 0 1.1 0.8 0.8"
+      - "BLUE_CONCRETE 0 1.3 0 0.8 1.1 0.78"
+      - "BLUE_CONCRETE 0 1.3 0 0.78 0.78 1.1"
+      - "GOLD_BLOCK 0 1.3 0 1.5 0.1 0.2"
+      - "GOLD_BLOCK 0 1.98 0 1 0.1 0.2"
+      - "GOLD_BLOCK 0.72 1.3 0 0.1 1.2 0.2"
+      - "GOLD_BLOCK -0.72 1.3 0 0.1 1.2 0.2"
+      - "GOLD_BLOCK 0 0.5 0 0.16 0.6 0.16"
+      - "SPRUCE_PLANKS 0 0.12 0 1 0.24 1"
+      - "YELLOW_CONCRETE 0.24 1.5 0.52 0.14 0.14 0.1"
+      - "YELLOW_CONCRETE -0.2 1.36 0.52 0.1 0.1 0.1"
+      - "YELLOW_CONCRETE 0.1 1.08 0.52 0.12 0.12 0.1"
+    parchemin:
+      - "SMOOTH_SANDSTONE 0 0.8 0 0.8 1.1 0.06"
+      - "SMOOTH_SANDSTONE 0 1.4 0.04 0.9 0.18 0.2"
+      - "SMOOTH_SANDSTONE 0 0.2 0.04 0.9 0.18 0.2"
+      - "SPRUCE_PLANKS 0 1.4 0.04 1.14 0.1 0.1"
+      - "SPRUCE_PLANKS 0 0.2 0.04 1.14 0.1 0.1"
+      - "BLUE_CONCRETE -0.2 1.1 0.04 0.12 0.12 0.05"
+      - "BLUE_CONCRETE 0.2 0.96 0.04 0.12 0.12 0.05"
+      - "BLUE_CONCRETE -0.06 0.62 0.04 0.12 0.12 0.05"
+      - "PURPLE_CONCRETE 0 1.03 0.035 0.36 0.04 0.05"
+      - "PURPLE_CONCRETE 0.12 0.8 0.035 0.04 0.3 0.05"
+    encrier:
+      - "BLUE_CONCRETE 0 0.28 0 0.8 0.5 0.8"
+      - "BLUE_CONCRETE 0 0.58 0 0.5 0.14 0.5"
+      - "GOLD_BLOCK 0 0.7 0 0.6 0.1 0.6"
+      - "BLACK_CONCRETE 0 0.76 0 0.4 0.06 0.4"
+      - "YELLOW_CONCRETE 0 0.3 0.41 0.3 0.3 0.05"
+      - "SNOW_BLOCK 0 1.16 -0.1 0.08 0.9 0.08 -18"
+      - "LIGHT_BLUE_CONCRETE 0 1.44 -0.2 0.3 0.6 0.06 -18"
+    hibou:
+      - "PURPLE_CONCRETE 0 0.55 0 0.76 0.8 0.6"
+      - "SMOOTH_SANDSTONE 0 0.48 0.28 0.5 0.56 0.1"
+      - "PURPLE_CONCRETE 0 1.14 0.02 0.8 0.5 0.6"
+      - "PURPLE_CONCRETE 0.32 1.48 0.02 0.16 0.24 0.16"
+      - "PURPLE_CONCRETE -0.32 1.48 0.02 0.16 0.24 0.16"
+      - "YELLOW_CONCRETE 0.2 1.16 0.32 0.32 0.32 0.08"
+      - "YELLOW_CONCRETE -0.2 1.16 0.32 0.32 0.32 0.08"
+      - "BLACK_CONCRETE 0.2 1.16 0.36 0.15 0.18 0.06"
+      - "BLACK_CONCRETE -0.2 1.16 0.36 0.15 0.18 0.06"
+      - "ORANGE_CONCRETE 0 1 0.38 0.12 0.18 0.14"
+      - "BLUE_CONCRETE 0.7 0.7 -0.16 0.7 0.5 0.14"
+      - "BLUE_CONCRETE -0.7 0.7 -0.16 0.7 0.5 0.14"
+      - "BLUE_CONCRETE 1.14 0.86 -0.2 0.3 0.4 0.12"
+      - "BLUE_CONCRETE -1.14 0.86 -0.2 0.3 0.4 0.12"
+      - "ORANGE_CONCRETE 0 0.1 0.16 0.5 0.12 0.24"
+    lutrin_etoile:
+      - "GOLD_BLOCK 0 0.07 0 0.6 0.14 0.6"
+      - "SPRUCE_PLANKS 0 0.5 0 0.14 0.8 0.14"
+      - "SPRUCE_PLANKS 0 0.98 0 0.9 0.1 0.6 30"
+      - "SNOW_BLOCK 0.21 1.08 0 0.38 0.08 0.5 30"
+      - "SNOW_BLOCK -0.21 1.08 0 0.38 0.08 0.5 30"
+      - "YELLOW_CONCRETE 0 1.84 0 0.14 0.18 0.12"
+      - "YELLOW_CONCRETE 0 1.69 0 0.62 0.14 0.12"
+      - "YELLOW_CONCRETE 0 1.56 0 0.38 0.14 0.12"
+      - "YELLOW_CONCRETE 0.18 1.43 0 0.16 0.14 0.12"
+      - "YELLOW_CONCRETE -0.18 1.43 0 0.16 0.14 0.12"
+  q:
+    remplace: {BLACK_CONCRETEx6-9b8a: plume_comete}
+    effets:
+      - {quand: touche, anim: envole, modele: encrier, taille: 0.7}
+  w:
+    remplace: {OBSIDIANx5-5363: globe_celeste}
+    effets:
+      - {quand: impact, anim: fonce, modele: plume_comete, n: 7, taille: 0.8}
+  e:
+    effets:
+      - {quand: zone, anim: couronne, modele: lutrin_etoile, n: 7, taille: 0.8}
+      - {quand: lancer, anim: porte, modele: parchemin, taille: 0.7, duree: 30}
+  r:
+    remplace: {BLACK_CONCRETEx6-9b8a: hibou}
+    effets:
+      - {quand: impact, anim: eclate, modele: globe_celeste, taille: 1.4}
+      - {quand: impact, anim: ronde, modele: parchemin, n: 6, taille: 0.7, duree: 30}

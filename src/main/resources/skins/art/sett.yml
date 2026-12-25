@@ -1,0 +1,168 @@
+# Sett : un haltérophile à la ferme au printemps, un haltérophile qui soulève l'orage
+printemps:
+  idee: "Haltérophile du printemps : musculation à la ferme, bélier d'entraînement, haltères en marguerites"
+  base:
+    verre: [GREEN_STAINED_GLASS, LIME_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [GREEN_CONCRETE, LIME_CONCRETE, YELLOW_CONCRETE]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [LIME_CONCRETE, HAY_BLOCK]
+    objets: [OXEYE_DAISY, GOLDEN_CARROT]
+    arme: WOODEN
+    son: "entity.goat.prepare_ram 1.1"
+  modeles:
+    haltere_marguerite:
+      - "OAK_LOG 0 0.5 0 1.3 0.14 0.14"
+      - "WHITE_CONCRETE 0.6 0.5 0 0.14 1 0.4"
+      - "WHITE_CONCRETE 0.6 0.5 0 0.13 0.4 1"
+      - "WHITE_CONCRETE 0.6 0.5 0 0.12 0.74 0.74"
+      - "YELLOW_CONCRETE 0.66 0.5 0 0.14 0.36 0.36"
+      - "WHITE_CONCRETE -0.6 0.5 0 0.14 1 0.4"
+      - "WHITE_CONCRETE -0.6 0.5 0 0.13 0.4 1"
+      - "WHITE_CONCRETE -0.6 0.5 0 0.12 0.74 0.74"
+      - "YELLOW_CONCRETE -0.66 0.5 0 0.14 0.36 0.36"
+    belier:
+      - "WHITE_WOOL 0 1 -0.5 1.2 1 1.9"
+      - "WHITE_WOOL 0 1.5 -0.4 0.9 0.14 1.4"
+      - "BROWN_CONCRETE 0 1.25 0.72 0.6 0.66 0.6 15"
+      - "BROWN_CONCRETE 0 1.05 1.1 0.4 0.36 0.34"
+      - "YELLOW_CONCRETE 0.48 1.5 0.66 0.3 0.24 0.6"
+      - "YELLOW_CONCRETE -0.48 1.5 0.66 0.3 0.24 0.6"
+      - "YELLOW_CONCRETE 0.6 1.2 0.5 0.24 0.5 0.24"
+      - "YELLOW_CONCRETE -0.6 1.2 0.5 0.24 0.5 0.24"
+      - "YELLOW_CONCRETE 0.6 1.05 0.78 0.22 0.22 0.4"
+      - "YELLOW_CONCRETE -0.6 1.05 0.78 0.22 0.22 0.4"
+      - "BLACK_CONCRETE 0.31 1.38 0.92 0.05 0.14 0.12"
+      - "BLACK_CONCRETE -0.31 1.38 0.92 0.05 0.14 0.12"
+      - "BROWN_CONCRETE 0.36 0.3 0.2 0.2 0.6 0.2 -30"
+      - "BROWN_CONCRETE -0.36 0.3 0.2 0.2 0.6 0.2 -30"
+      - "BROWN_CONCRETE 0.36 0.3 -1.2 0.2 0.6 0.2 30"
+      - "BROWN_CONCRETE -0.36 0.3 -1.2 0.2 0.6 0.2 30"
+    botte_foin:
+      - "HAY_BLOCK 0 0 0 1.3 1.1 0.9"
+      - "RED_CONCRETE 0.34 0 0 0.12 1.14 0.94"
+      - "RED_CONCRETE -0.34 0 0 0.12 1.14 0.94"
+      - "BROWN_CONCRETE 0 0 -1 0.2 0.2 1.1"
+      - "BROWN_CONCRETE 0 0 0.56 0.9 0.16 0.12"
+      - "IRON_BLOCK 0.4 0 0.8 0.12 0.12 0.44"
+      - "IRON_BLOCK 0 0 0.8 0.12 0.12 0.44"
+      - "IRON_BLOCK -0.4 0 0.8 0.12 0.12 0.44"
+      - "LIME_STAINED_GLASS 0 0 -1.7 0.7 0.6 0.7"
+    carotte:
+      - "ORANGE_CONCRETE 0 0.85 0 0.44 0.3 0.44"
+      - "ORANGE_CONCRETE 0 0.6 0 0.34 0.3 0.34"
+      - "ORANGE_CONCRETE 0 0.36 0 0.24 0.3 0.24"
+      - "ORANGE_CONCRETE 0 0.12 0 0.12 0.24 0.12"
+      - "GREEN_CONCRETE 0 1.16 0 0.1 0.4 0.1"
+      - "LIME_CONCRETE 0.12 1.1 0 0.1 0.3 0.1"
+      - "LIME_CONCRETE -0.12 1.1 0 0.1 0.3 0.1"
+      - "LIME_CONCRETE 0 1.1 0.12 0.1 0.3 0.1 20"
+    poussin:
+      - "YELLOW_CONCRETE 0 0.4 0 0.6 0.56 0.6"
+      - "YELLOW_CONCRETE 0 0.82 0.06 0.44 0.36 0.44"
+      - "ORANGE_CONCRETE 0 0.8 0.34 0.14 0.1 0.16"
+      - "BLACK_CONCRETE 0.13 0.88 0.27 0.07 0.09 0.05"
+      - "BLACK_CONCRETE -0.13 0.88 0.27 0.07 0.09 0.05"
+      - "RED_CONCRETE 0 0.99 0.06 0.48 0.09 0.48"
+      - "ORANGE_CONCRETE 0.14 0.06 0.06 0.1 0.14 0.2"
+      - "ORANGE_CONCRETE -0.14 0.06 0.06 0.1 0.14 0.2"
+      - "IRON_BLOCK 0 1.32 0.06 1 0.06 0.06"
+      - "GREEN_CONCRETE 0.5 1.32 0.06 0.1 0.36 0.36"
+      - "GREEN_CONCRETE -0.5 1.32 0.06 0.1 0.36 0.36"
+  q:
+    effets:
+      - {quand: lancer, anim: porte, modele: haltere_marguerite, taille: 0.9, duree: 30}
+  w:
+    son: "entity.goat.ram_impact 0.8"
+    remplace: {ORANGE_TERRACOTTAx8-10ea: belier}
+    effets:
+      - {quand: coup, anim: envole, modele: carotte, n: 3, taille: 0.8}
+  e:
+    son: "block.grass.break 0.7"
+    remplace: {ORANGE_TERRACOTTAx8-10ea: botte_foin}
+    effets:
+      - {quand: touche, anim: eclate, modele: carotte, n: 2, taille: 0.8}
+  r:
+    son: "entity.goat.ram_impact 0.6"
+    effets:
+      - {quand: zone, anim: couronne, modele: poussin, n: 6, taille: 0.8, duree: 30}
+      - {quand: impact, anim: tombe, modele: haltere_marguerite, taille: 2.5, duree: 26}
+
+tempete:
+  idee: "Haltérophile de la tempête : il soulève les nuages, claque les cymbales du tonnerre et jongle avec la foudre"
+  base:
+    verre: [BLUE_STAINED_GLASS, GRAY_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [GRAY_CONCRETE, LIGHT_BLUE_CONCRETE, YELLOW_CONCRETE]
+    lumiere: SEA_LANTERN
+    debris: [GRAY_WOOL, YELLOW_CONCRETE]
+    objets: [LIGHTNING_ROD, NETHER_STAR]
+    arme: IRON
+    son: "entity.lightning_bolt.thunder 1.7"
+  modeles:
+    kettlebell:
+      - "BLACK_CONCRETE 0 0.4 0 0.9 0.5 0.6"
+      - "BLACK_CONCRETE 0 0.4 0 0.6 0.8 0.6"
+      - "BLACK_CONCRETE 0 0.4 0 0.6 0.5 0.9"
+      - "BLACK_CONCRETE 0.24 0.95 0 0.12 0.4 0.14"
+      - "BLACK_CONCRETE -0.24 0.95 0 0.12 0.4 0.14"
+      - "BLACK_CONCRETE 0 1.16 0 0.6 0.12 0.15"
+      - "YELLOW_CONCRETE 0.07 0.55 0.46 0.12 0.24 0.05"
+      - "YELLOW_CONCRETE 0 0.42 0.46 0.3 0.09 0.05"
+      - "YELLOW_CONCRETE -0.07 0.28 0.46 0.12 0.24 0.05"
+    gant_nuage:
+      - "LIGHT_GRAY_WOOL 0 0 0 1.7 1.2 1.1"
+      - "WHITE_WOOL 0.64 0.16 0.72 0.38 0.8 0.5"
+      - "WHITE_WOOL 0.21 0.2 0.78 0.38 0.9 0.5"
+      - "WHITE_WOOL -0.21 0.2 0.78 0.38 0.9 0.5"
+      - "WHITE_WOOL -0.64 0.16 0.72 0.38 0.8 0.5"
+      - "WHITE_WOOL 0.98 -0.2 0.35 0.4 0.5 1"
+      - "WHITE_WOOL 0 0.64 -0.1 1.2 0.2 0.8"
+      - "LIGHT_BLUE_CONCRETE 0 0 -0.75 1.3 1 0.44"
+      - "YELLOW_CONCRETE 0 0 -1.02 1.4 1.1 0.14"
+      - "YELLOW_CONCRETE 0.3 0.2 -1.5 0.2 0.2 0.9"
+      - "YELLOW_CONCRETE 0 0 -1.9 0.8 0.18 0.18"
+      - "YELLOW_CONCRETE -0.3 -0.2 -2.3 0.2 0.2 0.9"
+    cymbale:
+      - "GOLD_BLOCK 0 0 0.3 2 1.1 0.12"
+      - "GOLD_BLOCK 0 0 0.3 1.1 2 0.115"
+      - "GOLD_BLOCK 0 0 0.3 1.6 1.6 0.11"
+      - "YELLOW_CONCRETE 0 0 0.16 0.7 0.7 0.24"
+      - "BROWN_CONCRETE 0 0 -0.1 0.3 0.6 0.34"
+      - "YELLOW_STAINED_GLASS 0 0 -1.4 0.6 0.6 2"
+      - "LIGHT_BLUE_CONCRETE 0.6 0.4 -0.9 0.09 0.09 1.4"
+      - "LIGHT_BLUE_CONCRETE -0.6 -0.4 -0.9 0.09 0.09 1.4"
+    eclair:
+      - "YELLOW_CONCRETE 0.2 1.35 0 0.3 0.5 0.16"
+      - "YELLOW_CONCRETE 0.1 1.1 0 0.3 0.24 0.15"
+      - "YELLOW_CONCRETE 0.04 0.84 0 0.64 0.2 0.16"
+      - "YELLOW_CONCRETE -0.02 0.62 0 0.28 0.3 0.15"
+      - "YELLOW_CONCRETE -0.12 0.4 0 0.24 0.3 0.16"
+      - "WHITE_CONCRETE -0.2 0.14 0 0.13 0.28 0.14"
+    haltere_nuages:
+      - "IRON_BLOCK 0 0.6 0 1.6 0.12 0.12"
+      - "GRAY_WOOL 0.85 0.6 0 0.5 0.8 0.9"
+      - "LIGHT_GRAY_WOOL 0.9 0.95 0.1 0.44 0.4 0.6"
+      - "LIGHT_GRAY_WOOL 0.95 0.45 -0.35 0.4 0.5 0.4"
+      - "GRAY_WOOL -0.85 0.6 0 0.5 0.8 0.9"
+      - "LIGHT_GRAY_WOOL -0.9 0.95 -0.1 0.44 0.4 0.6"
+      - "LIGHT_GRAY_WOOL -0.95 0.45 0.35 0.4 0.5 0.4"
+      - "YELLOW_CONCRETE 0.85 0.12 0.2 0.12 0.4 0.12"
+      - "YELLOW_CONCRETE -0.85 0.12 -0.2 0.12 0.4 0.12"
+      - "RED_CONCRETE 0.45 0.6 0 0.1 0.24 0.24"
+      - "RED_CONCRETE -0.45 0.6 0 0.1 0.24 0.24"
+  q:
+    effets:
+      - {quand: lancer, anim: ronde, modele: kettlebell, n: 2, taille: 0.6, duree: 40}
+  w:
+    remplace: {ORANGE_TERRACOTTAx8-10ea: gant_nuage}
+    effets:
+      - {quand: coup, anim: jaillit, modele: eclair, n: 4, taille: 1.1, duree: 14}
+  e:
+    son: "block.bell.use 0.6"
+    remplace: {ORANGE_TERRACOTTAx8-10ea: cymbale}
+    effets:
+      - {quand: touche, anim: envole, modele: kettlebell, taille: 0.7}
+  r:
+    son: "entity.lightning_bolt.thunder 0.9"
+    effets:
+      - {quand: impact, anim: tombe, modele: haltere_nuages, taille: 2.4, duree: 26}
+      - {quand: zone, anim: pluie, modele: eclair, n: 10, taille: 1.2, duree: 40}

@@ -1,0 +1,292 @@
+# Jinx : trois feux d'artifice, le ciel endormi, le jardin farceur et l'anniversaire de la reine
+star_guardian:
+  idee: "Artificière de la nuit étoilée : elle réveille le ciel avec des réveils et une comète en bonnet de nuit"
+  base:
+    verre: [BLUE_STAINED_GLASS, PURPLE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [BLUE_CONCRETE, PURPLE_CONCRETE, YELLOW_CONCRETE]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [YELLOW_CONCRETE, BLUE_CONCRETE]
+    objets: [NETHER_STAR, CLOCK]
+    arme: DIAMOND
+    son: "block.amethyst_block.chime 1.3"
+  modeles:
+    planete:
+      - "ORANGE_CONCRETE 0 0.5 0 0.7 0.44 0.7"
+      - "ORANGE_TERRACOTTA 0 0.5 0 0.54 0.72 0.54"
+      - "YELLOW_CONCRETE 0 0.6 0 0.73 0.1 0.73"
+      - "PINK_CONCRETE 0.55 0.46 0 0.3 0.06 1.3"
+      - "PINK_CONCRETE -0.55 0.46 0 0.3 0.06 1.3"
+      - "PINK_CONCRETE 0 0.46 0.55 0.9 0.06 0.3"
+      - "PINK_CONCRETE 0 0.46 -0.55 0.9 0.06 0.3"
+    etoile_filante:
+      - "YELLOW_CONCRETE 0 0.5 0.45 0.3 0.3 0.34"
+      - "YELLOW_CONCRETE 0 0.5 0.45 0.9 0.18 0.18"
+      - "YELLOW_CONCRETE 0 0.5 0.45 0.18 0.9 0.18"
+      - "WHITE_CONCRETE 0 0.5 0.64 0.16 0.16 0.1"
+      - "LIGHT_BLUE_CONCRETE 0 0.5 -0.1 0.16 0.16 0.8"
+      - "LIGHT_BLUE_CONCRETE 0.2 0.6 -0.1 0.08 0.08 0.7"
+      - "LIGHT_BLUE_CONCRETE -0.2 0.6 -0.15 0.08 0.08 0.6"
+      - "BLUE_CONCRETE 0 0.3 -0.15 0.08 0.08 0.7"
+    reveil:
+      - "PURPLE_CONCRETE 0 0.4 0 0.85 0.6 0.36"
+      - "PURPLE_CONCRETE 0 0.4 0 0.6 0.76 0.35"
+      - "WHITE_CONCRETE 0 0.4 0.19 0.58 0.5 0.06"
+      - "BLACK_CONCRETE 0 0.49 0.23 0.07 0.24 0.04"
+      - "BLACK_CONCRETE -0.09 0.4 0.235 0.24 0.07 0.04"
+      - "GOLD_BLOCK 0.27 0.82 0 0.32 0.16 0.32"
+      - "GOLD_BLOCK -0.27 0.82 0 0.32 0.16 0.32"
+      - "GOLD_BLOCK 0 0.86 0 0.09 0.18 0.09"
+      - "BLACK_CONCRETE 0.28 0.07 0 0.12 0.12 0.3"
+      - "BLACK_CONCRETE -0.28 0.07 0 0.12 0.12 0.3"
+      - "YELLOW_STAINED_GLASS 0 0.03 0 2.5 0.03 1.4"
+      - "YELLOW_STAINED_GLASS 0 0.05 0 1.4 0.03 2.5"
+    comete_dormeuse:
+      - "YELLOW_CONCRETE 0 0.6 1.2 1.2 0.9 1"
+      - "YELLOW_CONCRETE 0 0.6 1.2 0.9 1.2 0.99"
+      - "BLACK_CONCRETE 0.26 0.7 1.72 0.28 0.08 0.06"
+      - "BLACK_CONCRETE -0.26 0.7 1.72 0.28 0.08 0.06"
+      - "RED_CONCRETE 0 0.4 1.72 0.2 0.18 0.06"
+      - "WHITE_CONCRETE 0 0.62 0.62 1.32 1.32 0.24"
+      - "BLUE_CONCRETE 0 0.66 0.2 1.08 1.08 0.64"
+      - "PURPLE_CONCRETE 0 0.76 -0.35 0.76 0.76 0.54"
+      - "BLUE_CONCRETE 0 0.84 -0.85 0.46 0.46 0.5"
+      - "WHITE_WOOL 0 0.89 -1.25 0.42 0.42 0.36"
+      - "LIGHT_BLUE_STAINED_GLASS 0.44 0.3 -0.9 0.24 0.24 1.6"
+      - "LIGHT_BLUE_STAINED_GLASS -0.44 0.3 -0.9 0.24 0.24 1.6"
+    lune:
+      - "YELLOW_CONCRETE -0.3 0.6 0 0.26 0.8 0.2"
+      - "YELLOW_CONCRETE -0.12 0.98 0 0.4 0.22 0.19"
+      - "YELLOW_CONCRETE -0.12 0.22 0 0.4 0.22 0.19"
+      - "YELLOW_CONCRETE 0.12 1.12 0 0.3 0.16 0.18"
+      - "YELLOW_CONCRETE 0.12 0.08 0 0.3 0.16 0.18"
+      - "BLACK_CONCRETE -0.26 0.74 0.11 0.1 0.12 0.04"
+      - "WHITE_CONCRETE 0.3 0.62 0 0.12 0.34 0.1"
+      - "WHITE_CONCRETE 0.3 0.62 0.005 0.34 0.12 0.1"
+    constellation:
+      - "WHITE_CONCRETE 0.6 1.3 0 0.2 0.2 0.2"
+      - "WHITE_CONCRETE 0.6 0.7 0 0.2 0.2 0.2"
+      - "WHITE_CONCRETE 0 0.7 0 0.26 0.26 0.26"
+      - "WHITE_CONCRETE 0 0.15 0 0.2 0.2 0.2"
+      - "WHITE_CONCRETE -0.6 0.15 0 0.2 0.2 0.2"
+      - "LIGHT_BLUE_CONCRETE 0.6 1 0 0.06 0.5 0.06"
+      - "LIGHT_BLUE_CONCRETE 0.3 0.7 0 0.5 0.06 0.06"
+      - "LIGHT_BLUE_CONCRETE 0 0.42 0 0.06 0.4 0.06"
+      - "LIGHT_BLUE_CONCRETE -0.3 0.15 0 0.5 0.06 0.06"
+  q:
+    effets:
+      - {quand: lancer, anim: porte, modele: planete, taille: 0.7, duree: 24}
+  w:
+    projectile: {modele: etoile_filante, taille: 1}
+    effets:
+      - {quand: lancer, anim: porte, modele: constellation, taille: 0.8}
+      - {quand: touche, anim: eclate, modele: lune, taille: 0.9}
+  e:
+    remplace: {IRON_BLOCKx9-9ae9: reveil}
+    effets:
+      - {quand: touche, anim: envole, modele: etoile_filante, n: 3, taille: 0.6}
+  r:
+    remplace: {PINK_CONCRETEx13-6189: comete_dormeuse}
+    effets:
+      - {quand: impact, anim: fonce, modele: planete, n: 6, taille: 0.8}
+      - {quand: touche, anim: tombe, modele: lune, n: 3, taille: 1.1, duree: 24}
+
+arcane:
+  idee: "Artificière du printemps : le jardin farceur, taupe surprise, tulipes fusées et bourdon géant"
+  base:
+    verre: [GREEN_STAINED_GLASS, LIME_STAINED_GLASS, PINK_STAINED_GLASS]
+    blocs: [GREEN_CONCRETE, PINK_CONCRETE, WHITE_CONCRETE]
+    lumiere: VERDANT_FROGLIGHT
+    debris: [CHERRY_LEAVES, MOSS_BLOCK]
+    objets: [PINK_TULIP, HONEYCOMB]
+    arme: COPPER
+    son: "entity.bee.loop_aggressive 1.2"
+  modeles:
+    tulipe:
+      - "GREEN_CONCRETE 0 0.4 -0.35 0.1 0.1 1"
+      - "LIME_CONCRETE 0.18 0.4 -0.4 0.28 0.06 0.4"
+      - "LIME_CONCRETE -0.18 0.4 -0.25 0.28 0.06 0.4"
+      - "PINK_CONCRETE 0 0.4 0.3 0.42 0.42 0.4"
+      - "MAGENTA_CONCRETE 0.17 0.4 0.55 0.14 0.4 0.3"
+      - "MAGENTA_CONCRETE -0.17 0.4 0.55 0.14 0.4 0.3"
+      - "PINK_CONCRETE 0 0.56 0.58 0.18 0.12 0.32"
+      - "PINK_CONCRETE 0 0.24 0.58 0.18 0.12 0.32"
+      - "YELLOW_CONCRETE 0 0.4 0.55 0.12 0.12 0.2"
+    taupe:
+      - "BROWN_TERRACOTTA 0 0.1 0 1.2 0.2 1.2"
+      - "BROWN_TERRACOTTA 0 0.24 0 0.86 0.14 0.86"
+      - "GRAY_CONCRETE 0 0.55 0 0.5 0.6 0.44"
+      - "PINK_CONCRETE 0 0.6 0.28 0.16 0.14 0.16"
+      - "WHITE_CONCRETE 0.13 0.74 0.22 0.13 0.12 0.05"
+      - "WHITE_CONCRETE -0.13 0.74 0.22 0.13 0.12 0.05"
+      - "WHITE_CONCRETE 0 0.46 0.23 0.12 0.1 0.05"
+      - "PINK_CONCRETE 0.32 0.42 0.2 0.18 0.16 0.24"
+      - "PINK_CONCRETE -0.32 0.42 0.2 0.18 0.16 0.24"
+      - "YELLOW_CONCRETE 0 0.88 0 0.54 0.12 0.5"
+      - "LIME_STAINED_GLASS 0 0.03 0 2.5 0.03 1.4"
+      - "LIME_STAINED_GLASS 0 0.05 0 1.4 0.03 2.5"
+    bourdon:
+      - "YELLOW_CONCRETE 0 0.6 1 0.9 0.9 0.6"
+      - "BLACK_CONCRETE 0 0.6 0.55 1.1 1.1 0.34"
+      - "YELLOW_CONCRETE 0 0.6 0.2 1.16 1.16 0.38"
+      - "BLACK_CONCRETE 0 0.6 -0.16 1.1 1.1 0.36"
+      - "YELLOW_CONCRETE 0 0.6 -0.5 0.9 0.9 0.34"
+      - "BLACK_CONCRETE 0 0.6 -0.82 0.56 0.56 0.32"
+      - "GRAY_CONCRETE 0 0.6 -1.15 0.14 0.14 0.36"
+      - "BLACK_CONCRETE 0.28 0.72 1.32 0.24 0.28 0.08"
+      - "BLACK_CONCRETE -0.28 0.72 1.32 0.24 0.28 0.08"
+      - "WHITE_CONCRETE 0.85 1.2 0.1 0.9 0.07 0.55"
+      - "WHITE_CONCRETE -0.85 1.2 0.1 0.9 0.07 0.55"
+      - "WHITE_CONCRETE 0.65 1.18 -0.4 0.6 0.07 0.4"
+      - "WHITE_CONCRETE -0.65 1.18 -0.4 0.6 0.07 0.4"
+      - "BLACK_CONCRETE 0.2 1.16 1.35 0.08 0.08 0.5 -30"
+      - "BLACK_CONCRETE -0.2 1.16 1.35 0.08 0.08 0.5 -30"
+      - "PINK_CONCRETE 0 0.4 1.32 0.24 0.1 0.06"
+    arrosoir:
+      - "LIGHT_BLUE_CONCRETE 0 0.35 -0.05 0.6 0.7 0.7"
+      - "WHITE_CONCRETE 0 0.35 -0.05 0.63 0.12 0.73"
+      - "LIGHT_BLUE_CONCRETE 0 0.5 0.52 0.13 0.13 0.7 -40"
+      - "YELLOW_CONCRETE 0 0.76 0.8 0.36 0.36 0.12 -40"
+      - "LIGHT_BLUE_CONCRETE 0 0.62 -0.6 0.1 0.1 0.5"
+      - "LIGHT_BLUE_CONCRETE 0 0.4 -0.8 0.1 0.52 0.1"
+      - "LIGHT_BLUE_CONCRETE 0 0.17 -0.6 0.1 0.1 0.5"
+      - "BLUE_CONCRETE 0 0.52 1 0.08 0.16 0.08"
+      - "BLUE_CONCRETE 0.12 0.32 1.06 0.08 0.16 0.08"
+      - "BLUE_CONCRETE -0.12 0.24 0.98 0.08 0.16 0.08"
+    papillon:
+      - "BLACK_CONCRETE 0 0.5 0 0.1 0.12 0.7"
+      - "ORANGE_CONCRETE 0.36 0.54 0.16 0.6 0.06 0.44"
+      - "ORANGE_CONCRETE -0.36 0.54 0.16 0.6 0.06 0.44"
+      - "YELLOW_CONCRETE 0.3 0.52 -0.24 0.46 0.06 0.32"
+      - "YELLOW_CONCRETE -0.3 0.52 -0.24 0.46 0.06 0.32"
+      - "WHITE_CONCRETE 0.44 0.55 0.18 0.2 0.08 0.2"
+      - "WHITE_CONCRETE -0.44 0.55 0.18 0.2 0.08 0.2"
+      - "BLACK_CONCRETE 0.09 0.62 0.44 0.04 0.04 0.3 -35"
+      - "BLACK_CONCRETE -0.09 0.62 0.44 0.04 0.04 0.3 -35"
+    marguerite:
+      - "GREEN_CONCRETE 0 0.4 0 0.09 0.8 0.09"
+      - "LIME_CONCRETE 0.2 0.3 0 0.34 0.07 0.16"
+      - "YELLOW_CONCRETE 0 1 0.06 0.32 0.32 0.16"
+      - "WHITE_CONCRETE 0 1.34 0 0.26 0.4 0.1"
+      - "WHITE_CONCRETE 0 0.66 0 0.26 0.4 0.1"
+      - "WHITE_CONCRETE 0.34 1 0 0.4 0.26 0.1"
+      - "WHITE_CONCRETE -0.34 1 0 0.4 0.26 0.1"
+      - "PINK_CONCRETE 0.25 1.25 -0.03 0.22 0.22 0.08"
+      - "PINK_CONCRETE -0.25 1.25 -0.03 0.22 0.22 0.08"
+      - "PINK_CONCRETE 0.25 0.75 -0.03 0.22 0.22 0.08"
+      - "PINK_CONCRETE -0.25 0.75 -0.03 0.22 0.22 0.08"
+  q:
+    effets:
+      - {quand: lancer, anim: envole, modele: papillon, n: 3, taille: 0.6}
+  w:
+    projectile: {modele: tulipe, taille: 1.1}
+    effets:
+      - {quand: touche, anim: jaillit, modele: marguerite, n: 3, taille: 0.8, duree: 22}
+  e:
+    remplace: {IRON_BLOCKx9-9ae9: taupe}
+    effets:
+      - {quand: lancer, anim: porte, modele: arrosoir, taille: 0.7}
+      - {quand: impact, anim: fonce, modele: papillon, n: 5, taille: 0.6}
+  r:
+    remplace: {PINK_CONCRETEx13-6189: bourdon}
+    effets:
+      - {quand: impact, anim: couronne, modele: marguerite, n: 6, taille: 1.1, duree: 30}
+
+crime_city:
+  idee: "Artificière royale : feu d'artifice pour l'anniversaire de la reine, champagne, gâteau et trompettes"
+  base:
+    verre: [RED_STAINED_GLASS, YELLOW_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [RED_CONCRETE, GOLD_BLOCK, WHITE_CONCRETE]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [GOLD_BLOCK, RED_WOOL]
+    objets: [FIREWORK_ROCKET, CAKE]
+    arme: GOLDEN
+    son: "entity.firework_rocket.launch 0.9"
+  modeles:
+    trompette:
+      - "GOLD_BLOCK 0 0.7 0 0.12 0.12 1.2"
+      - "GOLD_BLOCK 0 0.7 0.62 0.3 0.3 0.16"
+      - "GOLD_BLOCK 0 0.7 0.78 0.5 0.5 0.16"
+      - "BLACK_CONCRETE 0 0.7 0.86 0.34 0.34 0.04"
+      - "GOLD_BLOCK 0 0.7 -0.64 0.2 0.2 0.1"
+      - "RED_CONCRETE 0 0.4 -0.05 0.05 0.5 0.7"
+      - "GOLD_BLOCK 0 0.13 -0.05 0.07 0.08 0.72"
+      - "WHITE_CONCRETE 0 0.42 -0.05 0.08 0.2 0.24"
+    sceptre:
+      - "RED_CONCRETE 0 0.4 -0.3 0.12 0.12 1"
+      - "GOLD_BLOCK 0 0.4 -0.82 0.24 0.24 0.16"
+      - "GOLD_BLOCK 0 0.4 0.24 0.24 0.24 0.14"
+      - "PURPLE_CONCRETE 0 0.4 0.5 0.36 0.36 0.36"
+      - "GOLD_BLOCK 0 0.4 0.5 0.1 0.46 0.46"
+      - "GOLD_BLOCK 0 0.4 0.5 0.46 0.1 0.46"
+      - "WHITE_CONCRETE 0 0.4 0.8 0.18 0.18 0.18"
+    coussin_piege:
+      - "RED_WOOL 0 0.2 0 1.1 0.3 1.1"
+      - "RED_CONCRETE 0 0.2 0 1.2 0.14 1.2"
+      - "GOLD_BLOCK 0.6 0.2 0.6 0.18 0.2 0.18"
+      - "GOLD_BLOCK -0.6 0.2 0.6 0.18 0.2 0.18"
+      - "GOLD_BLOCK 0.6 0.2 -0.6 0.18 0.2 0.18"
+      - "GOLD_BLOCK -0.6 0.2 -0.6 0.18 0.2 0.18"
+      - "GOLD_BLOCK 0 0.5 0 0.7 0.28 0.7"
+      - "PURPLE_WOOL 0 0.58 0 0.5 0.3 0.5"
+      - "GOLD_BLOCK 0.27 0.76 0.27 0.15 0.34 0.15"
+      - "GOLD_BLOCK -0.27 0.76 0.27 0.15 0.34 0.15"
+      - "GOLD_BLOCK 0.27 0.76 -0.27 0.15 0.34 0.15"
+      - "GOLD_BLOCK -0.27 0.76 -0.27 0.15 0.34 0.15"
+      - "YELLOW_STAINED_GLASS 0 0.03 0 2.5 0.03 1.4"
+      - "YELLOW_STAINED_GLASS 0 0.05 0 1.4 0.03 2.5"
+    champagne:
+      - "GREEN_CONCRETE 0 0.5 -0.45 1 0.7 1.5"
+      - "GREEN_CONCRETE 0 0.5 -0.45 0.7 1 1.49"
+      - "GREEN_CONCRETE 0 0.5 0.42 0.62 0.62 0.3"
+      - "GREEN_CONCRETE 0 0.5 0.75 0.4 0.4 0.5"
+      - "GOLD_BLOCK 0 0.5 0.98 0.46 0.46 0.42"
+      - "SMOOTH_SANDSTONE 0 0.5 1.32 0.36 0.36 0.3"
+      - "SMOOTH_SANDSTONE 0 0.5 1.5 0.5 0.5 0.16"
+      - "WHITE_CONCRETE 0 0.5 -0.45 1.04 0.74 0.8"
+      - "WHITE_CONCRETE 0 0.5 -0.45 0.74 1.04 0.8"
+      - "RED_CONCRETE 0 0.5 -0.45 1.07 0.34 0.34"
+      - "RED_CONCRETE 0 0.5 -0.45 0.34 1.07 0.34"
+      - "YELLOW_STAINED_GLASS 0 0.5 -1.45 0.7 0.7 0.5"
+      - "WHITE_CONCRETE 0.2 0.7 -1.5 0.16 0.16 0.16"
+      - "WHITE_CONCRETE -0.2 0.4 -1.65 0.16 0.16 0.16"
+    gateau_reine:
+      - "WHITE_CONCRETE 0 0.2 0 1.1 0.4 1.1"
+      - "RED_CONCRETE 0 0.38 0 1.14 0.08 1.14"
+      - "WHITE_CONCRETE 0 0.58 0 0.76 0.36 0.76"
+      - "RED_CONCRETE 0 0.75 0 0.8 0.08 0.8"
+      - "WHITE_CONCRETE 0 0.92 0 0.46 0.3 0.46"
+      - "GOLD_BLOCK 0 1.09 0 0.5 0.06 0.5"
+      - "LIGHT_BLUE_CONCRETE 0.12 1.24 0 0.08 0.26 0.08"
+      - "LIGHT_BLUE_CONCRETE -0.12 1.24 0 0.08 0.26 0.08"
+      - "ORANGE_CONCRETE 0.12 1.42 0 0.1 0.12 0.1"
+      - "ORANGE_CONCRETE -0.12 1.42 0 0.1 0.12 0.1"
+    gerbe:
+      - "GOLD_BLOCK 0 0.9 0 0.2 0.2 0.2"
+      - "RED_CONCRETE 0.45 0.9 0 0.5 0.1 0.1"
+      - "RED_CONCRETE -0.45 0.9 0 0.5 0.1 0.1"
+      - "RED_CONCRETE 0 1.35 0 0.1 0.5 0.1"
+      - "RED_CONCRETE 0 0.45 0 0.1 0.5 0.1"
+      - "YELLOW_CONCRETE 0 1.22 0.32 0.1 0.1 0.5 -45"
+      - "YELLOW_CONCRETE 0 0.58 -0.32 0.1 0.1 0.5 -45"
+      - "YELLOW_CONCRETE 0 0.58 0.32 0.1 0.1 0.5 45"
+      - "YELLOW_CONCRETE 0 1.22 -0.32 0.1 0.1 0.5 45"
+      - "WHITE_CONCRETE 0.36 1.26 0 0.14 0.14 0.14"
+      - "WHITE_CONCRETE -0.36 1.26 0 0.14 0.14 0.14"
+      - "WHITE_CONCRETE 0.36 0.54 0 0.14 0.14 0.14"
+      - "WHITE_CONCRETE -0.36 0.54 0 0.14 0.14 0.14"
+  q:
+    effets:
+      - {quand: lancer, anim: ronde, modele: trompette, n: 3, taille: 0.6, duree: 24}
+  w:
+    projectile: {modele: sceptre, taille: 1.1}
+    effets:
+      - {quand: touche, anim: eclate, modele: gerbe, taille: 0.9}
+  e:
+    remplace: {IRON_BLOCKx9-9ae9: coussin_piege}
+    effets:
+      - {quand: touche, anim: envole, modele: trompette, taille: 0.8}
+  r:
+    remplace: {PINK_CONCRETEx13-6189: champagne}
+    effets:
+      - {quand: impact, anim: jaillit, modele: gateau_reine, taille: 2, duree: 28}
+      - {quand: touche, anim: envole, modele: gerbe, n: 4, taille: 1.1}

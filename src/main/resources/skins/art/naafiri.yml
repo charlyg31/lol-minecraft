@@ -1,0 +1,199 @@
+# Naafiri : le pré au printemps, ou le troupeau de verre de la grotte
+printemps:
+  idee: "Bergère du printemps : jour de tonte, bélier géant qui charge et pelotes de laine partout"
+  base:
+    verre: [GREEN_STAINED_GLASS, LIME_STAINED_GLASS, PINK_STAINED_GLASS]
+    blocs: [GREEN_CONCRETE, LIME_CONCRETE, WHITE_WOOL]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [WHITE_WOOL, MOSS_BLOCK]
+    objets: [WHEAT, STRING]
+    arme: WOODEN
+    son: "entity.sheep.shear 0.9"
+  modeles:
+    tulipes:
+      - "GREEN_CONCRETE 0 0.1 -0.25 0.08 0.08 1"
+      - "PINK_CONCRETE 0 0.1 0.42 0.24 0.22 0.4"
+      - "GREEN_CONCRETE 0.34 0.1 -0.35 0.08 0.08 1"
+      - "YELLOW_CONCRETE 0.34 0.1 0.32 0.24 0.22 0.4"
+      - "GREEN_CONCRETE -0.34 0.1 -0.35 0.08 0.08 1"
+      - "WHITE_CONCRETE -0.34 0.1 0.32 0.24 0.22 0.4"
+      - "LIME_CONCRETE 0.12 0.1 -0.3 0.18 0.05 0.4"
+      - "LIME_CONCRETE -0.22 0.1 -0.4 0.18 0.05 0.4"
+    coquelicots:
+      - "GREEN_CONCRETE 0 0.1 -0.3 0.08 0.08 1"
+      - "RED_CONCRETE 0 0.1 0.35 0.36 0.32 0.24"
+      - "BLACK_CONCRETE 0 0.1 0.49 0.15 0.15 0.08"
+      - "GREEN_CONCRETE 0.4 0.1 -0.4 0.08 0.08 1"
+      - "RED_CONCRETE 0.4 0.1 0.22 0.34 0.3 0.24"
+      - "BLACK_CONCRETE 0.4 0.1 0.36 0.14 0.14 0.08"
+      - "GREEN_CONCRETE -0.4 0.1 -0.4 0.08 0.08 1"
+      - "RED_CONCRETE -0.4 0.1 0.22 0.34 0.3 0.24"
+      - "BLACK_CONCRETE -0.4 0.1 0.36 0.14 0.14 0.08"
+    belier:
+      - "WHITE_WOOL 0 1.15 -0.35 1.1 0.95 2.1"
+      - "WHITE_WOOL 0 1.3 -0.3 0.9 0.95 1.8"
+      - "BLACK_CONCRETE 0 1.35 1.05 0.56 0.6 0.8"
+      - "WHITE_WOOL 0 1.72 0.92 0.6 0.24 0.5"
+      - "SMOOTH_SANDSTONE 0.42 1.55 0.9 0.2 0.56 0.56"
+      - "SMOOTH_SANDSTONE -0.42 1.55 0.9 0.2 0.56 0.56"
+      - "SMOOTH_SANDSTONE 0.5 1.28 1.2 0.18 0.2 0.4"
+      - "SMOOTH_SANDSTONE -0.5 1.28 1.2 0.18 0.2 0.4"
+      - "YELLOW_CONCRETE 0.2 1.42 1.44 0.13 0.13 0.05"
+      - "YELLOW_CONCRETE -0.2 1.42 1.44 0.13 0.13 0.05"
+      - "BLACK_CONCRETE 0.34 0.38 0.4 0.24 0.8 0.24 -25"
+      - "BLACK_CONCRETE -0.34 0.38 0.4 0.24 0.8 0.24 -25"
+      - "BLACK_CONCRETE 0.34 0.38 -1.1 0.24 0.8 0.24 25"
+      - "BLACK_CONCRETE -0.34 0.38 -1.1 0.24 0.8 0.24 25"
+      - "WHITE_WOOL 0 1.35 -1.5 0.3 0.4 0.36"
+      - "PINK_CONCRETE 0 1.85 0.55 0.4 0.12 0.4"
+    ciseaux:
+      - "LIGHT_GRAY_CONCRETE 0.12 0.6 0 0.14 0.7 0.08"
+      - "LIGHT_GRAY_CONCRETE 0.22 1.06 0 0.12 0.4 0.08"
+      - "LIGHT_GRAY_CONCRETE -0.12 0.6 0.02 0.14 0.7 0.08"
+      - "LIGHT_GRAY_CONCRETE -0.22 1.06 0.02 0.12 0.4 0.08"
+      - "BLACK_CONCRETE 0 0.44 0.01 0.14 0.14 0.14"
+      - "RED_CONCRETE 0.26 0.24 0 0.4 0.1 0.12"
+      - "RED_CONCRETE 0.26 -0.06 0 0.4 0.1 0.12"
+      - "RED_CONCRETE 0.42 0.09 0 0.1 0.24 0.12"
+      - "RED_CONCRETE 0.1 0.09 0 0.1 0.24 0.12"
+      - "RED_CONCRETE -0.26 0.24 0.02 0.4 0.1 0.12"
+      - "RED_CONCRETE -0.26 -0.06 0.02 0.4 0.1 0.12"
+      - "RED_CONCRETE -0.42 0.09 0.02 0.1 0.24 0.12"
+      - "RED_CONCRETE -0.1 0.09 0.02 0.1 0.24 0.12"
+    pelote:
+      - "PINK_WOOL 0 0.4 0 0.6 0.76 0.6"
+      - "PINK_WOOL 0 0.4 0 0.77 0.55 0.61"
+      - "PINK_WOOL 0 0.4 0 0.59 0.56 0.77"
+      - "MAGENTA_WOOL 0 0.42 0 0.8 0.1 0.8"
+      - "MAGENTA_WOOL 0.05 0.4 0 0.1 0.8 0.8"
+      - "OAK_PLANKS 0.15 0.75 0 0.07 0.07 1.3 40"
+      - "OAK_PLANKS -0.12 0.75 0 0.07 0.07 1.3 -40"
+      - "MAGENTA_WOOL 0.5 0.04 0.3 0.7 0.07 0.07"
+    agneau:
+      - "WHITE_WOOL 0 0.5 -0.1 0.56 0.5 0.76"
+      - "WHITE_WOOL 0 0.74 0.36 0.36 0.4 0.3"
+      - "PINK_CONCRETE 0 0.68 0.54 0.24 0.26 0.1"
+      - "BLACK_CONCRETE 0.13 0.8 0.52 0.07 0.09 0.05"
+      - "BLACK_CONCRETE -0.13 0.8 0.52 0.07 0.09 0.05"
+      - "PINK_CONCRETE 0.26 0.82 0.36 0.2 0.1 0.14"
+      - "PINK_CONCRETE -0.26 0.82 0.36 0.2 0.1 0.14"
+      - "BLACK_CONCRETE 0.17 0.13 0.14 0.12 0.28 0.12"
+      - "BLACK_CONCRETE -0.17 0.13 0.14 0.12 0.28 0.12"
+      - "BLACK_CONCRETE 0.17 0.13 -0.34 0.12 0.28 0.12"
+      - "BLACK_CONCRETE -0.17 0.13 -0.34 0.12 0.28 0.12"
+      - "YELLOW_CONCRETE 0 0.5 0.4 0.16 0.16 0.16"
+  p:
+    effets:
+      - {quand: touche, anim: envole, modele: pelote, taille: 0.3}
+  q:
+    effets:
+      - {quand: coup, anim: fonce, modele: tulipes, n: 4, taille: 0.7}
+      - {quand: impact, anim: jaillit, modele: coquelicots, taille: 0.7}
+  w:
+    effets:
+      - {quand: lancer, anim: ronde, modele: agneau, n: 4, taille: 0.7, duree: 30}
+      - {quand: impact, anim: fonce, modele: pelote, n: 6, taille: 0.6}
+  e:
+    effets:
+      - {quand: ruee, anim: traine, modele: pelote, n: 5, taille: 0.6}
+      - {quand: coup, anim: eclate, modele: ciseaux, taille: 0.8}
+  r:
+    remplace: {BLACK_STAINED_GLASSx12-3b19: belier}
+    effets:
+      - {quand: ruee, anim: traine, modele: agneau, n: 5, taille: 0.7}
+      - {quand: touche, anim: tombe, modele: ciseaux, taille: 1.6, duree: 22}
+
+cristal:
+  idee: "Bergère de cristal : bouquetin de gemme, grelots givrés et étoile du berger au bout de la houlette"
+  base:
+    verre: [BLUE_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [LAPIS_BLOCK, DIAMOND_BLOCK, CALCITE]
+    lumiere: SEA_LANTERN
+    debris: [AMETHYST_BLOCK, PACKED_ICE]
+    objets: [PRISMARINE_CRYSTALS, DIAMOND]
+    arme: DIAMOND
+    son: "block.amethyst_cluster.place 0.9"
+  modeles:
+    aiguilles:
+      - "DIAMOND_BLOCK 0 0.1 0.1 0.2 0.12 0.7"
+      - "WHITE_CONCRETE 0 0.1 0.6 0.1 0.08 0.4"
+      - "LAPIS_BLOCK 0 0.1 -0.42 0.1 0.1 0.4"
+      - "DIAMOND_BLOCK 0.34 0.1 0 0.18 0.12 0.6"
+      - "WHITE_CONCRETE 0.34 0.1 0.44 0.09 0.08 0.34"
+      - "LAPIS_BLOCK 0.34 0.1 -0.45 0.1 0.1 0.34"
+      - "DIAMOND_BLOCK -0.34 0.1 0 0.18 0.12 0.6"
+      - "WHITE_CONCRETE -0.34 0.1 0.44 0.09 0.08 0.34"
+      - "LAPIS_BLOCK -0.34 0.1 -0.45 0.1 0.1 0.34"
+    rubis:
+      - "RED_CONCRETE 0 0.1 0.15 0.26 0.2 0.5"
+      - "PINK_CONCRETE 0 0.1 0.5 0.14 0.12 0.3"
+      - "RED_CONCRETE 0.36 0.1 0 0.26 0.2 0.5"
+      - "PINK_CONCRETE 0.36 0.1 0.35 0.14 0.12 0.3"
+      - "RED_CONCRETE -0.36 0.1 0 0.26 0.2 0.5"
+      - "PINK_CONCRETE -0.36 0.1 0.35 0.14 0.12 0.3"
+      - "WHITE_CONCRETE 0.18 0.1 -0.4 0.08 0.08 0.7"
+      - "WHITE_CONCRETE -0.18 0.1 -0.4 0.08 0.08 0.7"
+    houlette:
+      - "LAPIS_BLOCK 0 0.75 0 0.12 1.5 0.12"
+      - "DIAMOND_BLOCK 0 1.56 0.16 0.14 0.14 0.44"
+      - "DIAMOND_BLOCK 0 1.38 0.42 0.14 0.44 0.14"
+      - "DIAMOND_BLOCK 0 1.18 0.32 0.14 0.13 0.24"
+      - "YELLOW_CONCRETE 0 1.4 0.17 0.18 0.18 0.18"
+      - "WHITE_CONCRETE 0 1.4 0.17 0.08 0.3 0.08"
+      - "WHITE_CONCRETE 0 0.95 0 0.2 0.14 0.2"
+    bouquetin:
+      - "DIAMOND_BLOCK 0 1.1 -0.35 0.8 0.75 1.9"
+      - "WHITE_CONCRETE 0 0.76 -0.35 0.64 0.14 1.7"
+      - "DIAMOND_BLOCK 0 1.6 0.55 0.46 0.9 0.46 25"
+      - "DIAMOND_BLOCK 0 2 0.9 0.46 0.42 0.7 10"
+      - "WHITE_CONCRETE 0 1.66 1.05 0.2 0.36 0.16"
+      - "AMETHYST_BLOCK 0.17 2.45 0.65 0.14 0.7 0.18 -25"
+      - "AMETHYST_BLOCK -0.17 2.45 0.65 0.14 0.7 0.18 -25"
+      - "AMETHYST_BLOCK 0.17 2.72 0.2 0.13 0.7 0.17 -75"
+      - "AMETHYST_BLOCK -0.17 2.72 0.2 0.13 0.7 0.17 -75"
+      - "YELLOW_CONCRETE 0.24 2.08 1 0.05 0.12 0.14"
+      - "YELLOW_CONCRETE -0.24 2.08 1 0.05 0.12 0.14"
+      - "LAPIS_BLOCK 0.27 0.36 0.4 0.2 0.8 0.2 -25"
+      - "LAPIS_BLOCK -0.27 0.36 0.4 0.2 0.8 0.2 -25"
+      - "LAPIS_BLOCK 0.27 0.36 -1.15 0.2 0.8 0.2 25"
+      - "LAPIS_BLOCK -0.27 0.36 -1.15 0.2 0.8 0.2 25"
+      - "WHITE_CONCRETE 0 1.42 -1.38 0.16 0.34 0.2 -30"
+    grelot:
+      - "DIAMOND_BLOCK 0 0.4 0 0.66 0.5 0.66"
+      - "DIAMOND_BLOCK 0 0.4 0 0.5 0.68 0.5"
+      - "LAPIS_BLOCK 0 0.4 0 0.7 0.09 0.7"
+      - "BLACK_CONCRETE 0 0.18 0.3 0.3 0.09 0.1"
+      - "BLACK_CONCRETE 0 0.2 0.32 0.09 0.24 0.05"
+      - "WHITE_CONCRETE 0 0.82 0 0.24 0.16 0.12"
+      - "AMETHYST_BLOCK 0.24 0.94 0 0.3 0.2 0.14"
+      - "AMETHYST_BLOCK -0.24 0.94 0 0.3 0.2 0.14"
+    chevreau_verre:
+      - "LIGHT_BLUE_CONCRETE 0 0.45 -0.06 0.44 0.4 0.7"
+      - "LIGHT_BLUE_CONCRETE 0 0.78 0.3 0.34 0.36 0.4"
+      - "WHITE_CONCRETE 0 0.7 0.53 0.22 0.2 0.12"
+      - "AMETHYST_BLOCK 0.1 1.05 0.2 0.08 0.24 0.08 -20"
+      - "AMETHYST_BLOCK -0.1 1.05 0.2 0.08 0.24 0.08 -20"
+      - "BLACK_CONCRETE 0.18 0.84 0.38 0.04 0.1 0.1"
+      - "BLACK_CONCRETE -0.18 0.84 0.38 0.04 0.1 0.1"
+      - "WHITE_CONCRETE 0.13 0.13 0.2 0.1 0.28 0.1"
+      - "WHITE_CONCRETE -0.13 0.13 0.2 0.1 0.28 0.1"
+      - "WHITE_CONCRETE 0.13 0.13 -0.3 0.1 0.28 0.1"
+      - "WHITE_CONCRETE -0.13 0.13 -0.3 0.1 0.28 0.1"
+  q:
+    effets:
+      - {quand: lancer, anim: ronde, modele: aiguilles, n: 4, taille: 0.6}
+      - {quand: impact, anim: jaillit, modele: rubis, taille: 0.8}
+      - {quand: touche, anim: eclate, modele: grelot, taille: 0.6}
+  w:
+    effets:
+      - {quand: lancer, anim: porte, modele: houlette, taille: 0.8, duree: 30}
+      - {quand: impact, anim: fonce, modele: chevreau_verre, n: 5, taille: 0.7}
+  e:
+    effets:
+      - {quand: ruee, anim: traine, modele: chevreau_verre, n: 4, taille: 0.6}
+      - {quand: touche, anim: jaillit, modele: aiguilles, taille: 0.7}
+  r:
+    remplace: {BLACK_STAINED_GLASSx12-3b19: bouquetin}
+    effets:
+      - {quand: lancer, anim: ronde, modele: grelot, n: 5, taille: 0.5, duree: 40}
+      - {quand: touche, anim: jaillit, modele: houlette, taille: 1.5, duree: 22}

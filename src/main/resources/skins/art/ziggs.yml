@@ -1,0 +1,195 @@
+# Ziggs : deux percussionnistes, deux façons de faire boum
+braise:
+  idee: "Percussionniste de braise : djembé à peau de feu, cajón grondant, maracas et gong de volcan"
+  base:
+    verre: [RED_STAINED_GLASS, ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [BROWN_CONCRETE, ORANGE_CONCRETE, YELLOW_CONCRETE]
+    lumiere: SHROOMLIGHT
+    debris: [MAGMA_BLOCK, ORANGE_TERRACOTTA]
+    objets: [FIRE_CHARGE, BLAZE_POWDER]
+    arme: WOODEN
+    son: "block.note_block.basedrum 0.8"
+  modeles:
+    djembe:
+      - "BROWN_CONCRETE 0 0.08 0 0.6 0.16 0.6"
+      - "BROWN_CONCRETE 0 0.3 0 0.36 0.36 0.36"
+      - "BROWN_CONCRETE 0 0.6 0 0.6 0.3 0.6"
+      - "ORANGE_CONCRETE 0 0.62 0 0.64 0.1 0.64"
+      - "BROWN_CONCRETE 0 0.88 0 0.8 0.3 0.8"
+      - "RED_CONCRETE 0 0.98 0 0.86 0.07 0.86"
+      - "YELLOW_CONCRETE 0.2 0.84 0.4 0.1 0.2 0.06"
+      - "YELLOW_CONCRETE -0.2 0.84 0.4 0.1 0.2 0.06"
+      - "SHROOMLIGHT 0 1.05 0 0.74 0.08 0.74"
+      - "ORANGE_CONCRETE 0.1 1.2 0 0.24 0.26 0.24"
+      - "YELLOW_CONCRETE -0.12 1.18 0.1 0.18 0.2 0.18"
+    cajon:
+      - "SPRUCE_PLANKS 0 0.6 0 0.86 1.1 0.6"
+      - "ORANGE_TERRACOTTA 0 0.6 0.3 0.76 1 0.05"
+      - "BLACK_CONCRETE 0 0.72 0.32 0.4 0.26 0.05"
+      - "BLACK_CONCRETE 0 0.72 0.32 0.26 0.4 0.051"
+      - "SHROOMLIGHT 0 0.7 0.34 0.22 0.22 0.05"
+      - "BLACK_CONCRETE 0.36 0.04 0.2 0.12 0.1 0.12"
+      - "BLACK_CONCRETE -0.36 0.04 0.2 0.12 0.1 0.12"
+      - "RED_CONCRETE 0 0.24 0.33 0.76 0.08 0.04"
+      - "RED_CONCRETE 0 1.2 0 0.9 0.1 0.64"
+      - "YELLOW_CONCRETE 0.2 1.28 0.06 0.24 0.06 0.3"
+      - "YELLOW_CONCRETE -0.2 1.28 -0.06 0.24 0.06 0.3"
+    maracas:
+      - "SPRUCE_PLANKS 0.26 0.3 0 0.1 0.6 0.1"
+      - "SPRUCE_PLANKS -0.26 0.3 0 0.1 0.6 0.1"
+      - "RED_CONCRETE 0.26 0.8 0 0.42 0.5 0.3"
+      - "RED_CONCRETE 0.26 0.8 0 0.3 0.6 0.4"
+      - "ORANGE_CONCRETE -0.26 0.8 0 0.42 0.5 0.3"
+      - "ORANGE_CONCRETE -0.26 0.8 0 0.3 0.6 0.4"
+      - "YELLOW_CONCRETE 0.26 0.8 0 0.44 0.1 0.42"
+      - "YELLOW_CONCRETE -0.26 0.8 0 0.44 0.1 0.42"
+      - "YELLOW_CONCRETE 0.26 0.03 0 0.16 0.08 0.16"
+      - "YELLOW_CONCRETE -0.26 0.03 0 0.16 0.08 0.16"
+    gong:
+      - "BLACK_CONCRETE 0.8 0.75 0 0.14 1.5 0.2"
+      - "BLACK_CONCRETE -0.8 0.75 0 0.14 1.5 0.2"
+      - "BLACK_CONCRETE 0 1.5 0 1.9 0.14 0.24"
+      - "BLACK_CONCRETE 0.8 0.06 0 0.24 0.12 0.7"
+      - "BLACK_CONCRETE -0.8 0.06 0 0.24 0.12 0.7"
+      - "GOLD_BLOCK 0 0.78 0 1.16 0.7 0.12"
+      - "GOLD_BLOCK 0 0.78 0 0.7 1.16 0.121"
+      - "GOLD_BLOCK 0 0.78 0 0.96 0.96 0.118"
+      - "ORANGE_CONCRETE 0 0.78 0.06 0.7 0.44 0.06"
+      - "ORANGE_CONCRETE 0 0.78 0.06 0.44 0.7 0.061"
+      - "RED_CONCRETE 0 0.78 0.1 0.34 0.34 0.08"
+      - "YELLOW_CONCRETE 0 0.78 0.14 0.16 0.16 0.06"
+      - "RED_CONCRETE 0.3 1.4 0 0.05 0.24 0.05"
+      - "RED_CONCRETE -0.3 1.4 0 0.05 0.24 0.05"
+    mailloche:
+      - "BIRCH_PLANKS 0 0.3 -0.2 0.1 0.1 1.1"
+      - "RED_CONCRETE 0 0.3 0.5 0.44 0.3 0.4"
+      - "RED_CONCRETE 0 0.3 0.5 0.3 0.44 0.401"
+      - "ORANGE_CONCRETE 0 0.56 0.45 0.24 0.24 0.24"
+      - "YELLOW_CONCRETE 0.04 0.74 0.4 0.13 0.18 0.13"
+      - "BLACK_CONCRETE 0 0.3 -0.7 0.14 0.14 0.24"
+    castagnettes:
+      - "BLACK_CONCRETE 0 0.62 -0.1 0.7 0.5 0.14 -20"
+      - "BLACK_CONCRETE 0 0.62 -0.1 0.5 0.7 0.141 -20"
+      - "RED_CONCRETE 0 0.62 0.24 0.7 0.5 0.14 20"
+      - "RED_CONCRETE 0 0.62 0.24 0.5 0.7 0.141 20"
+      - "YELLOW_CONCRETE 0 0.64 0.32 0.24 0.24 0.06 20"
+      - "ORANGE_CONCRETE 0.12 0.22 0.06 0.1 0.12 0.4"
+      - "ORANGE_CONCRETE -0.12 0.22 0.06 0.1 0.12 0.4"
+      - "ORANGE_CONCRETE 0 0.1 0.06 0.06 0.24 0.06"
+  q:
+    remplace: {GRAY_CONCRETEx7-aa23: djembe}
+    effets:
+      - {quand: touche, anim: envole, modele: castagnettes, n: 2, taille: 0.6}
+  w:
+    remplace: {GRAY_CONCRETEx7-aa23: cajon, BROWN_WOOLx6-438c: cajon}
+    effets:
+      - {quand: impact, anim: fonce, modele: mailloche, n: 6, taille: 0.8}
+  e:
+    remplace: {GRAY_CONCRETEx7-aa23: maracas}
+    effets:
+      - {quand: touche, anim: eclate, modele: castagnettes, taille: 0.9}
+  r:
+    remplace: {GRAY_CONCRETEx7-aa23: gong}
+    effets:
+      - {quand: zone, anim: couronne, modele: djembe, n: 6, taille: 0.7}
+      - {quand: impact, anim: jaillit, modele: mailloche, n: 5, taille: 1.4, duree: 20}
+
+royal:
+  idee: "Percussionniste royal : grelot d'or, tambour de la garde, triangle et bourdon couronné"
+  base:
+    verre: [PURPLE_STAINED_GLASS, RED_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [PURPLE_CONCRETE, RED_CONCRETE, GOLD_BLOCK]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [GOLD_BLOCK, RED_CONCRETE]
+    objets: [GOLD_NUGGET, GOLD_INGOT]
+    arme: GOLDEN
+    son: "block.bell.use 1.5"
+  modeles:
+    grelot:
+      - "GOLD_BLOCK 0 0.42 0 0.86 0.6 0.6"
+      - "GOLD_BLOCK 0 0.42 0 0.6 0.84 0.6"
+      - "GOLD_BLOCK 0 0.42 0 0.6 0.6 0.86"
+      - "YELLOW_CONCRETE 0 0.44 0 0.9 0.08 0.9"
+      - "BLACK_CONCRETE 0 0.24 0.42 0.4 0.07 0.05"
+      - "BLACK_CONCRETE 0.2 0.24 0.42 0.12 0.14 0.05"
+      - "BLACK_CONCRETE -0.2 0.24 0.42 0.12 0.14 0.05"
+      - "PURPLE_CONCRETE 0 0.92 0 0.16 0.16 0.16"
+      - "PURPLE_CONCRETE 0.24 1 0 0.34 0.24 0.14"
+      - "PURPLE_CONCRETE -0.24 1 0 0.34 0.24 0.14"
+    tambour_garde:
+      - "RED_CONCRETE 0 0.45 0 1.1 0.6 0.76"
+      - "RED_CONCRETE 0 0.45 0 0.76 0.6 1.1"
+      - "GOLD_BLOCK 0 0.12 0 1.14 0.12 0.8"
+      - "GOLD_BLOCK 0 0.12 0 0.8 0.121 1.14"
+      - "GOLD_BLOCK 0 0.78 0 1.14 0.12 0.8"
+      - "GOLD_BLOCK 0 0.78 0 0.8 0.121 1.14"
+      - "WHITE_CONCRETE 0 0.83 0 0.92 0.06 0.92"
+      - "WHITE_CONCRETE 0.24 0.45 0.55 0.06 0.56 0.05"
+      - "WHITE_CONCRETE -0.24 0.45 0.55 0.06 0.56 0.05"
+      - "PURPLE_CONCRETE 0 0.45 0.56 0.26 0.3 0.06"
+      - "GOLD_BLOCK 0 0.47 0.6 0.14 0.14 0.05"
+      - "BIRCH_PLANKS 0.16 1 -0.05 0.07 0.07 0.9 20"
+      - "BIRCH_PLANKS -0.16 1 -0.05 0.07 0.07 0.9 20"
+      - "GOLD_BLOCK 0.16 0.86 0.4 0.13 0.13 0.13"
+      - "GOLD_BLOCK -0.16 0.86 0.4 0.13 0.13 0.13"
+    triangle:
+      - "IRON_BLOCK 0 0.1 0 0.13 0.13 1.1"
+      - "IRON_BLOCK 0 0.58 0.29 0.13 1.12 0.13 -30"
+      - "IRON_BLOCK 0 0.58 -0.24 0.131 0.96 0.13 30"
+      - "PURPLE_CONCRETE 0 1.2 0 0.06 0.3 0.06"
+      - "GOLD_BLOCK 0.3 0.45 -0.05 0.07 0.07 0.8 25"
+      - "RED_CONCRETE 0.3 0.64 -0.46 0.14 0.14 0.2 25"
+    bourdon:
+      - "GOLD_BLOCK 0 0.15 0 1.3 0.2 0.9"
+      - "GOLD_BLOCK 0 0.15 0 0.9 0.201 1.3"
+      - "GOLD_BLOCK 0 0.4 0 0.96 0.4 0.96"
+      - "GOLD_BLOCK 0 0.75 0 0.76 0.4 0.76"
+      - "PURPLE_CONCRETE 0 0.56 0 1 0.1 1"
+      - "GOLD_BLOCK 0 0.98 0 0.5 0.12 0.5"
+      - "BLACK_CONCRETE 0 0.02 0 0.24 0.24 0.24"
+      - "RED_CONCRETE 0 1.12 0 0.56 0.18 0.56"
+      - "YELLOW_CONCRETE 0 1.16 0 0.6 0.1 0.6"
+      - "YELLOW_CONCRETE 0.24 1.32 0.24 0.12 0.24 0.12"
+      - "YELLOW_CONCRETE -0.24 1.32 0.24 0.12 0.24 0.12"
+      - "YELLOW_CONCRETE 0.24 1.32 -0.24 0.12 0.24 0.12"
+      - "YELLOW_CONCRETE -0.24 1.32 -0.24 0.12 0.24 0.12"
+      - "RED_CONCRETE 0 0.75 0.39 0.2 0.2 0.05"
+    cymbales:
+      - "GOLD_BLOCK 0 0.6 0.2 1 0.6 0.06"
+      - "GOLD_BLOCK 0 0.6 0.2 0.6 1 0.061"
+      - "GOLD_BLOCK 0 0.6 0.24 0.7 0.7 0.06"
+      - "GOLD_BLOCK 0 0.6 0.3 0.3 0.3 0.1"
+      - "RED_CONCRETE 0 0.6 0.4 0.1 0.36 0.1"
+      - "GOLD_BLOCK 0 0.6 -0.2 1 0.6 0.06"
+      - "GOLD_BLOCK 0 0.6 -0.2 0.6 1 0.061"
+      - "GOLD_BLOCK 0 0.6 -0.24 0.7 0.7 0.06"
+      - "GOLD_BLOCK 0 0.6 -0.3 0.3 0.3 0.1"
+      - "RED_CONCRETE 0 0.6 -0.4 0.1 0.36 0.1"
+    xylophone:
+      - "SPRUCE_PLANKS 0 0.2 0.22 1.3 0.12 0.1"
+      - "SPRUCE_PLANKS 0 0.2 -0.22 1.3 0.12 0.1"
+      - "RED_CONCRETE 0.54 0.3 0 0.18 0.08 0.9"
+      - "ORANGE_CONCRETE 0.32 0.3 0 0.18 0.08 0.82"
+      - "YELLOW_CONCRETE 0.1 0.3 0 0.18 0.08 0.74"
+      - "LIME_CONCRETE -0.12 0.3 0 0.18 0.08 0.66"
+      - "LIGHT_BLUE_CONCRETE -0.34 0.3 0 0.18 0.08 0.58"
+      - "PURPLE_CONCRETE -0.56 0.3 0 0.18 0.08 0.5"
+      - "BIRCH_PLANKS 0.2 0.52 0.2 0.06 0.06 0.7 15"
+      - "GOLD_BLOCK 0.2 0.42 -0.14 0.16 0.16 0.16"
+  q:
+    remplace: {GRAY_CONCRETEx7-aa23: grelot}
+    effets:
+      - {quand: touche, anim: eclate, modele: cymbales, taille: 0.8}
+  w:
+    remplace: {GRAY_CONCRETEx7-aa23: tambour_garde, BROWN_WOOLx6-438c: tambour_garde}
+    effets:
+      - {quand: touche, anim: envole, modele: grelot, n: 3, taille: 0.5}
+  e:
+    remplace: {GRAY_CONCRETEx7-aa23: triangle}
+    effets:
+      - {quand: zone, anim: couronne, modele: xylophone, n: 5, taille: 0.7, duree: 40}
+  r:
+    remplace: {GRAY_CONCRETEx7-aa23: bourdon}
+    effets:
+      - {quand: zone, anim: couronne, modele: tambour_garde, n: 4, taille: 0.8}
+      - {quand: impact, anim: eclate, modele: cymbales, n: 3, taille: 1.6}

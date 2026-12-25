@@ -161,7 +161,7 @@ public abstract class BaseChampion {
         ability.setLevel(levelSystem.getAbilityRank(slot));
         ability.consumeCancelled(); ability.consumeDeferred(); // état d'un cast précédent
         int effects = fr.lolmc.champion.kit.Fx.count();
-        fr.lolmc.champion.kit.SkinFx.as(caster, () -> ability.cast(caster, stats, target));
+        fr.lolmc.champion.kit.SkinFx.as(caster, slot, () -> ability.cast(caster, stats, target));
         // Sort sans cible : ressource rendue, pas de recharge, pas d'interruption du recall
         if (ability.consumeCancelled()) {
             if (resourceSystem != null && ability.getResourceCost() > 0)
@@ -172,7 +172,7 @@ public abstract class BaseChampion {
         fr.lolmc.instance.InstanceHelper.baseManager(caster).onAction(caster); // un sort interrompt le recall
         // Aucun effet visible dès le lancer (bonus, charge, sort différé) : l'icône du sort s'affiche au-dessus du lanceur
         if (slot >= 1 && fr.lolmc.champion.kit.Fx.count() == effects && !fr.lolmc.champion.kit.Stealth.is(caster))
-            fr.lolmc.champion.kit.SkinFx.as(caster, () -> fr.lolmc.champion.kit.Fx.icon(caster, ability.getIcon(), 14));
+            fr.lolmc.champion.kit.SkinFx.as(caster, slot, () -> fr.lolmc.champion.kit.Fx.icon(caster, ability.getIcon(), 14));
         fr.lolmc.champion.kit.SkinFx.flourish(caster, slot);
         // Lancer un sort révèle le lanceur, même depuis un bush, si un ennemi est proche
         var bush = fr.lolmc.LolPlugin.getInstance().getBushManager();
@@ -194,7 +194,7 @@ public abstract class BaseChampion {
 // Déclencher passifs post-sort (Spellblade, Shojin, etc.)
         var pm = LolPlugin.getInstance().getPassiveManager();
         if (pm != null) pm.onAbilityCast(caster, slot);
-        if (slot >= 1) fr.lolmc.champion.kit.SkinFx.as(caster, () -> onAbilityCast(caster, slot));
+        if (slot >= 1) fr.lolmc.champion.kit.SkinFx.as(caster, slot, () -> onAbilityCast(caster, slot));
         // Effets d'objets au lancer (Lame enchantée, Catalyseur, Hexplaque, Zeke…), hors attaque de base
         if (slot >= 1) {
             double manaCost = resourceSystem != null && resourceSystem.getType() == ResourceSystem.ResourceType.MANA

@@ -1,0 +1,197 @@
+# Poppy : le chantier de la lune, ou la toiture qui s'envole
+nuit:
+  idee: "Charpentière de la nuit étoilée : elle construit un escalier jusqu'à la lune et recloue les étoiles tombées"
+  base:
+    verre: [BLACK_STAINED_GLASS, BLUE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [DARK_OAK_PLANKS, BLUE_CONCRETE, YELLOW_CONCRETE]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [DARK_OAK_PLANKS, LAPIS_BLOCK]
+    objets: [GLOWSTONE_DUST, STICK]
+    arme: GOLDEN
+    son: "block.wood.place 0.7"
+  modeles:
+    maillet_lune:
+      - "DARK_OAK_PLANKS 0 0 1.15 0.14 0.14 2.1"
+      - "BLUE_CONCRETE 0 0 0.12 0.22 0.22 0.3"
+      - "YELLOW_CONCRETE 0 0 2.35 0.5 1 0.36"
+      - "YELLOW_CONCRETE 0 0.58 2.62 0.48 0.36 0.5"
+      - "YELLOW_CONCRETE 0 -0.58 2.62 0.48 0.36 0.5"
+      - "YELLOW_CONCRETE 0 0.72 2.94 0.44 0.22 0.24"
+      - "YELLOW_CONCRETE 0 -0.72 2.94 0.44 0.22 0.24"
+      - "WHITE_CONCRETE 0 0 2.62 0.2 0.24 0.2"
+    etoile_clouee:
+      - "YELLOW_CONCRETE 0 0.6 0 0.46 0.42 0.18"
+      - "YELLOW_CONCRETE 0 0.92 0 0.24 0.3 0.15"
+      - "YELLOW_CONCRETE 0 1.12 0 0.11 0.16 0.13"
+      - "YELLOW_CONCRETE 0 0.69 0.01 0.94 0.2 0.15"
+      - "YELLOW_CONCRETE 0 0.71 0.01 1.22 0.09 0.13"
+      - "YELLOW_CONCRETE 0.24 0.34 0 0.26 0.26 0.15"
+      - "YELLOW_CONCRETE -0.24 0.34 0 0.26 0.26 0.15"
+      - "YELLOW_CONCRETE 0.38 0.14 0 0.18 0.22 0.14"
+      - "YELLOW_CONCRETE -0.38 0.14 0 0.18 0.22 0.14"
+      - "LIGHT_GRAY_CONCRETE 0 0.62 0.18 0.07 0.07 0.26"
+      - "LIGHT_GRAY_CONCRETE 0 0.62 0.32 0.18 0.18 0.05"
+    escalier_ciel:
+      - "SPRUCE_PLANKS 0 0.12 0.75 0.9 0.14 0.4"
+      - "SPRUCE_PLANKS 0 0.42 0.4 0.9 0.14 0.4"
+      - "SPRUCE_PLANKS 0 0.72 0.05 0.9 0.14 0.4"
+      - "SPRUCE_PLANKS 0 1.02 -0.3 0.9 0.14 0.4"
+      - "SPRUCE_PLANKS 0 1.32 -0.65 0.9 0.14 0.4"
+      - "DARK_OAK_PLANKS 0.4 0.6 0 0.1 0.16 2 40"
+      - "DARK_OAK_PLANKS -0.4 0.6 0 0.1 0.16 2 40"
+      - "YELLOW_CONCRETE 0 1.95 -0.8 0.4 0.4 0.16"
+      - "WHITE_CONCRETE 0 1.95 -0.8 0.56 0.24 0.14"
+    lanterne_chantier:
+      - "BLUE_CONCRETE 0 0.06 0 0.56 0.12 0.56"
+      - "GLOWSTONE 0 0.36 0 0.34 0.44 0.34"
+      - "BLUE_CONCRETE 0.21 0.36 0.21 0.08 0.5 0.08"
+      - "BLUE_CONCRETE -0.21 0.36 0.21 0.08 0.5 0.08"
+      - "BLUE_CONCRETE 0.21 0.36 -0.21 0.08 0.5 0.08"
+      - "BLUE_CONCRETE -0.21 0.36 -0.21 0.08 0.5 0.08"
+      - "BLUE_CONCRETE 0 0.65 0 0.6 0.1 0.6"
+      - "BLUE_CONCRETE 0 0.75 0 0.36 0.12 0.36"
+      - "YELLOW_CONCRETE 0 0.92 0 0.3 0.06 0.06"
+    scie:
+      - "LIGHT_GRAY_CONCRETE 0 0.45 0.3 0.06 0.36 1.1"
+      - "LIGHT_GRAY_CONCRETE 0 0.4 0.95 0.05 0.24 0.3"
+      - "WHITE_CONCRETE 0 0.22 0 0.05 0.12 0.12 45"
+      - "WHITE_CONCRETE 0 0.22 0.22 0.05 0.12 0.12 45"
+      - "WHITE_CONCRETE 0 0.22 0.44 0.05 0.12 0.12 45"
+      - "WHITE_CONCRETE 0 0.22 0.66 0.05 0.12 0.12 45"
+      - "DARK_OAK_PLANKS 0 0.66 -0.45 0.14 0.14 0.5"
+      - "DARK_OAK_PLANKS 0 0.26 -0.45 0.14 0.14 0.5"
+      - "DARK_OAK_PLANKS 0 0.46 -0.65 0.14 0.3 0.14"
+      - "BLUE_CONCRETE 0 0.46 -0.24 0.16 0.3 0.12"
+    comete_planches:
+      - "YELLOW_CONCRETE 0 0.7 0.7 0.7 0.7 0.5"
+      - "YELLOW_CONCRETE 0 0.7 0.7 0.44 1 0.4"
+      - "YELLOW_CONCRETE 0 0.7 0.7 1 0.44 0.4"
+      - "SPRUCE_PLANKS 0.3 0.95 -0.2 0.24 0.1 1.4"
+      - "SPRUCE_PLANKS -0.3 0.85 -0.3 0.24 0.1 1.5"
+      - "SPRUCE_PLANKS 0.05 0.5 -0.4 0.24 0.1 1.5"
+      - "BLUE_CONCRETE 0 0.7 -0.15 0.4 0.3 1.2"
+    lame_ronde:
+      - "LIGHT_GRAY_CONCRETE 0 0.1 0 0.95 0.08 0.6"
+      - "LIGHT_GRAY_CONCRETE 0 0.1 0 0.6 0.07 0.95"
+      - "LIGHT_GRAY_CONCRETE 0 0.1 0 0.8 0.075 0.8"
+      - "WHITE_CONCRETE 0.52 0.1 0.12 0.16 0.06 0.14"
+      - "WHITE_CONCRETE -0.52 0.1 -0.12 0.16 0.06 0.14"
+      - "WHITE_CONCRETE 0.12 0.1 -0.52 0.14 0.06 0.16"
+      - "WHITE_CONCRETE -0.12 0.1 0.52 0.14 0.06 0.16"
+      - "WHITE_CONCRETE 0.42 0.1 -0.42 0.14 0.06 0.14"
+      - "WHITE_CONCRETE -0.42 0.1 0.42 0.14 0.06 0.14"
+      - "BLUE_CONCRETE 0 0.15 0 0.36 0.06 0.36"
+      - "YELLOW_CONCRETE 0 0.2 0 0.14 0.06 0.14"
+  p:
+    remplace: {GOLD_BLOCKx4-ba64: lame_ronde}
+  q:
+    remplace: {DARK_OAK_PLANKSx6-a2ad: maillet_lune}
+    effets:
+      - {quand: impact, anim: jaillit, modele: etoile_clouee, taille: 0.8}
+      - {quand: lancer, anim: porte, modele: lame_ronde, taille: 0.7}
+  w:
+    effets:
+      - {quand: zone, anim: couronne, modele: lanterne_chantier, n: 7, taille: 0.6}
+  e:
+    effets:
+      - {quand: ruee, anim: traine, modele: etoile_clouee, n: 5, taille: 0.5}
+      - {quand: touche, anim: eclate, modele: scie, taille: 0.9}
+  r:
+    remplace: {DARK_OAK_PLANKSx6-a2ad: maillet_lune, GOLD_BLOCKx5-69a7: comete_planches}
+    effets:
+      - {quand: impact, anim: jaillit, modele: escalier_ciel, taille: 1.4, duree: 26}
+
+tempete:
+  idee: "Charpentière de la tempête : le toit s'envole, le coq de la girouette crie et le tonneau roule"
+  base:
+    verre: [GRAY_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [GRAY_CONCRETE, SPRUCE_PLANKS, LIGHT_BLUE_CONCRETE]
+    lumiere: SEA_LANTERN
+    debris: [SPRUCE_PLANKS, BRICKS]
+    objets: [FEATHER, IRON_NUGGET]
+    arme: IRON
+    son: "entity.breeze.wind_burst 0.8"
+  modeles:
+    marteau_poutre:
+      - "OAK_PLANKS 0 0 1.1 0.16 0.16 2"
+      - "RED_CONCRETE 0 0 0.25 0.2 0.2 0.5"
+      - "LIGHT_GRAY_CONCRETE 0 0 2.45 0.46 0.5 0.5"
+      - "GRAY_CONCRETE 0 -0.5 2.45 0.6 0.5 0.62"
+      - "LIGHT_GRAY_CONCRETE 0 0.45 2.36 0.4 0.44 0.3 -20"
+      - "LIGHT_GRAY_CONCRETE 0.13 0.8 2.18 0.12 0.44 0.22 -40"
+      - "LIGHT_GRAY_CONCRETE -0.13 0.8 2.18 0.12 0.44 0.22 -40"
+    girouette:
+      - "GRAY_CONCRETE 0 0.4 0 0.1 0.8 0.1"
+      - "GRAY_CONCRETE 0 0.05 0 0.5 0.1 0.5"
+      - "RED_CONCRETE 0 0.78 0 0.08 0.08 1.4"
+      - "RED_CONCRETE 0 0.78 0.72 0.09 0.24 0.24 45"
+      - "RED_CONCRETE 0 0.78 -0.66 0.08 0.3 0.24"
+      - "GOLD_BLOCK 0 1.1 0 0.14 0.4 0.56"
+      - "GOLD_BLOCK 0 1.4 0.24 0.13 0.34 0.22"
+      - "GOLD_BLOCK 0 1.38 -0.34 0.12 0.5 0.24 -25"
+      - "RED_CONCRETE 0 1.62 0.22 0.1 0.14 0.26"
+      - "ORANGE_CONCRETE 0 1.42 0.41 0.1 0.1 0.16"
+      - "RED_CONCRETE 0 1.28 0.36 0.09 0.14 0.09"
+    planche_clous:
+      - "OAK_PLANKS 0 0.1 0 0.3 0.12 1.3"
+      - "SPRUCE_PLANKS 0.3 0.14 0.1 0.26 0.12 1.1"
+      - "SPRUCE_PLANKS -0.28 0.14 -0.12 0.24 0.12 1"
+      - "OAK_PLANKS 0 0.24 0.3 0.95 0.1 0.2"
+      - "LIGHT_GRAY_CONCRETE 0.28 0.32 0.3 0.09 0.12 0.09"
+      - "LIGHT_GRAY_CONCRETE -0.28 0.32 0.3 0.09 0.12 0.09"
+      - "LIGHT_GRAY_CONCRETE 0 0.32 0.3 0.09 0.12 0.09"
+    parapluie:
+      - "BLUE_CONCRETE 0 1.3 0 1.4 0.12 0.7"
+      - "BLUE_CONCRETE 0 1.31 0 0.7 0.12 1.4"
+      - "LIGHT_BLUE_CONCRETE 0 1.4 0 0.9 0.14 0.9"
+      - "BLUE_CONCRETE 0 1.52 0 0.5 0.14 0.5"
+      - "GRAY_CONCRETE 0 1.66 0 0.08 0.2 0.08"
+      - "GRAY_CONCRETE 0 0.75 0 0.08 1.1 0.08"
+      - "OAK_PLANKS 0 0.16 0.1 0.1 0.1 0.3"
+      - "OAK_PLANKS 0 0.26 0.22 0.1 0.2 0.1"
+    tonneau_roulant:
+      - "SPRUCE_PLANKS 0 0.5 0 1 0.7 0.7"
+      - "SPRUCE_PLANKS 0 0.5 0 0.8 0.9 0.56"
+      - "SPRUCE_PLANKS 0 0.5 0 0.79 0.56 0.9"
+      - "GRAY_CONCRETE 0.3 0.5 0 0.12 0.96 0.62"
+      - "GRAY_CONCRETE 0.3 0.5 0 0.11 0.62 0.96"
+      - "GRAY_CONCRETE -0.3 0.5 0 0.12 0.96 0.62"
+      - "GRAY_CONCRETE -0.3 0.5 0 0.11 0.62 0.96"
+      - "BLACK_CONCRETE 0.5 0.5 0 0.06 0.16 0.16"
+    toit_envole:
+      - "RED_TERRACOTTA 0 0.95 0.45 1.5 0.14 1.3 40"
+      - "RED_TERRACOTTA 0 0.95 -0.45 1.5 0.14 1.3 -40"
+      - "SPRUCE_PLANKS 0 1.38 0 1.6 0.16 0.24"
+      - "ORANGE_TERRACOTTA 0 0.82 0.62 1.52 0.15 0.14 40"
+      - "ORANGE_TERRACOTTA 0 0.82 -0.62 1.52 0.15 0.14 -40"
+      - "BRICKS 0.4 1.5 -0.35 0.36 0.7 0.36"
+      - "GRAY_CONCRETE 0.4 1.88 -0.35 0.46 0.1 0.46"
+      - "WHITE_CONCRETE 0 0.68 0 1.3 0.36 1"
+      - "LIGHT_BLUE_CONCRETE 0.67 0.75 0 0.06 0.24 0.3"
+    couvercle_tonneau:
+      - "SPRUCE_PLANKS 0.33 0.1 0 0.2 0.1 0.66"
+      - "OAK_PLANKS 0.11 0.1 0 0.22 0.1 0.96"
+      - "SPRUCE_PLANKS -0.11 0.1 0 0.2 0.1 0.96"
+      - "OAK_PLANKS -0.33 0.1 0 0.22 0.1 0.66"
+      - "GRAY_CONCRETE 0 0.17 0.24 0.84 0.07 0.11"
+      - "GRAY_CONCRETE 0 0.17 -0.24 0.84 0.07 0.11"
+      - "RED_CONCRETE 0 0.21 0 0.12 0.16 0.3"
+  p:
+    remplace: {GOLD_BLOCKx4-ba64: couvercle_tonneau}
+  q:
+    remplace: {DARK_OAK_PLANKSx6-a2ad: marteau_poutre}
+    effets:
+      - {quand: impact, anim: envole, modele: planche_clous, taille: 0.7}
+      - {quand: touche, anim: eclate, modele: couvercle_tonneau, taille: 0.7}
+  w:
+    effets:
+      - {quand: lancer, anim: porte, modele: girouette, taille: 0.8, duree: 40}
+      - {quand: zone, anim: ronde, modele: parapluie, n: 5, taille: 0.5, duree: 50}
+  e:
+    effets:
+      - {quand: ruee, anim: traine, modele: planche_clous, n: 5, taille: 0.7}
+      - {quand: touche, anim: envole, modele: parapluie, taille: 0.7}
+  r:
+    remplace: {DARK_OAK_PLANKSx6-a2ad: marteau_poutre, GOLD_BLOCKx5-69a7: tonneau_roulant}
+    effets:
+      - {quand: impact, anim: tombe, modele: toit_envole, taille: 1.8, duree: 26}

@@ -1,0 +1,190 @@
+# Jarvan IV : un corso fleuri, un port dans la tempête
+printemps:
+  idee: "Porte-étendard du printemps : fanfare du corso fleuri, mât enrubanné, tulipe géante et char en fleurs"
+  base:
+    verre: [MAGENTA_STAINED_GLASS, PINK_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [GREEN_CONCRETE, PINK_CONCRETE, YELLOW_CONCRETE]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [PINK_WOOL, YELLOW_WOOL]
+    objets: [PINK_TULIP, DANDELION]
+    arme: GOLDEN
+    son: "block.note_block.trumpet 1"
+  modeles:
+    tulipe:
+      - "GREEN_CONCRETE 0 0.5 -0.5 0.14 0.14 2.4"
+      - "PINK_CONCRETE 0 0.5 0.95 0.5 0.5 0.5"
+      - "PINK_CONCRETE 0.2 0.5 1.36 0.18 0.36 0.5"
+      - "PINK_CONCRETE -0.2 0.5 1.36 0.18 0.36 0.5"
+      - "MAGENTA_CONCRETE 0 0.68 1.36 0.3 0.16 0.5"
+      - "MAGENTA_CONCRETE 0 0.32 1.36 0.3 0.16 0.5"
+      - "YELLOW_CONCRETE 0 0.5 1.3 0.16 0.16 0.3"
+      - "LIME_CONCRETE 0.24 0.5 -0.3 0.36 0.06 0.8"
+      - "LIME_CONCRETE -0.24 0.5 -0.7 0.36 0.06 0.8"
+    mat_rubans:
+      - "WHITE_CONCRETE 0 1.55 0 0.14 3 0.14"
+      - "GREEN_CONCRETE 0 2.7 0 0.8 0.2 0.8"
+      - "PINK_WOOL 0 3 0 0.34 0.3 0.34"
+      - "PINK_CONCRETE 0.48 2 0 0.12 1.3 0.08"
+      - "YELLOW_CONCRETE -0.48 2 0 0.12 1.3 0.08"
+      - "LIGHT_BLUE_CONCRETE 0 1.95 0.48 0.12 1.3 0.08"
+      - "MAGENTA_CONCRETE 0 1.95 -0.48 0.12 1.3 0.08"
+      - "PINK_CONCRETE 0 0.5 0 0.18 0.16 0.18"
+      - "PINK_CONCRETE 0 1.1 0 0.18 0.16 0.18"
+      - "PINK_CONCRETE 0 1.7 0 0.18 0.16 0.18"
+    tambour:
+      - "RED_CONCRETE 0 0.4 0 0.8 0.6 0.8"
+      - "WHITE_CONCRETE 0 0.72 0 0.76 0.06 0.76"
+      - "GOLD_BLOCK 0 0.66 0 0.88 0.08 0.88"
+      - "GOLD_BLOCK 0 0.12 0 0.88 0.08 0.88"
+      - "WHITE_CONCRETE 0 0.4 0.4 0.08 0.5 0.04"
+      - "WHITE_CONCRETE 0.28 0.4 0.4 0.08 0.5 0.04"
+      - "WHITE_CONCRETE -0.28 0.4 0.4 0.08 0.5 0.04"
+      - "SPRUCE_PLANKS 0.16 0.9 0.1 0.07 0.07 0.8 25"
+      - "SPRUCE_PLANKS -0.16 0.9 0.1 0.07 0.07 0.8 25"
+    trompette:
+      - "GOLD_BLOCK 0 0.6 0 0.12 0.12 1.2"
+      - "GOLD_BLOCK 0 0.6 0.62 0.3 0.3 0.16"
+      - "GOLD_BLOCK 0 0.6 0.76 0.5 0.5 0.14"
+      - "GOLD_BLOCK 0 0.36 0 0.1 0.1 0.6"
+      - "GOLD_BLOCK 0 0.48 0.28 0.1 0.3 0.1"
+      - "GOLD_BLOCK 0 0.48 -0.28 0.1 0.3 0.1"
+      - "WHITE_CONCRETE 0 0.76 0.12 0.08 0.2 0.08"
+      - "WHITE_CONCRETE 0 0.76 -0.04 0.08 0.2 0.08"
+      - "PINK_WOOL 0 0.2 0.1 0.06 0.5 0.5"
+    couronne_fleurs:
+      - "GREEN_CONCRETE 0 0.2 0.45 1 0.14 0.14"
+      - "GREEN_CONCRETE 0 0.2 -0.45 1 0.14 0.14"
+      - "GREEN_CONCRETE 0.45 0.2 0 0.14 0.13 0.9"
+      - "GREEN_CONCRETE -0.45 0.2 0 0.14 0.13 0.9"
+      - "PINK_CONCRETE 0 0.28 0.47 0.28 0.28 0.22"
+      - "YELLOW_CONCRETE 0.45 0.28 0.45 0.24 0.24 0.24"
+      - "YELLOW_CONCRETE -0.45 0.28 0.45 0.24 0.24 0.24"
+      - "PINK_CONCRETE 0.47 0.28 -0.1 0.22 0.28 0.28"
+      - "PINK_CONCRETE -0.47 0.28 -0.1 0.22 0.28 0.28"
+      - "WHITE_CONCRETE 0.3 0.28 -0.46 0.24 0.24 0.22"
+      - "WHITE_CONCRETE -0.3 0.28 -0.46 0.24 0.24 0.22"
+    char_fleuri:
+      - "SPRUCE_PLANKS 0 0.42 0 1 0.24 1.7"
+      - "PINK_WOOL 0 0.62 0 1.1 0.2 1.8"
+      - "BROWN_CONCRETE 0.55 0.24 0.5 0.12 0.48 0.48"
+      - "BROWN_CONCRETE -0.55 0.24 0.5 0.12 0.48 0.48"
+      - "BROWN_CONCRETE 0.55 0.24 -0.5 0.12 0.48 0.48"
+      - "BROWN_CONCRETE -0.55 0.24 -0.5 0.12 0.48 0.48"
+      - "YELLOW_WOOL 0 0.88 0.4 0.8 0.36 0.6"
+      - "GREEN_CONCRETE 0 1.1 -0.4 0.14 0.8 0.14"
+      - "SNOW_BLOCK 0 1.6 -0.4 1.04 0.36 0.12"
+      - "SNOW_BLOCK 0 1.6 -0.41 0.8 0.8 0.1"
+      - "SNOW_BLOCK 0 1.6 -0.4 0.36 1.04 0.13"
+      - "YELLOW_CONCRETE 0 1.6 -0.36 0.44 0.44 0.18"
+  q:
+    remplace: {GOLD_BLOCKx3-ba0c: tulipe}
+    effets:
+      - {quand: coup, anim: envole, modele: trompette, taille: 0.8}
+  w:
+    effets:
+      - {quand: bouclier, anim: ronde, modele: couronne_fleurs, n: 3, taille: 0.6, duree: 60}
+      - {quand: impact, anim: fonce, modele: trompette, n: 6, taille: 0.7}
+  e:
+    remplace: {GOLD_BLOCKx5-2672: mat_rubans}
+    effets:
+      - {quand: impact, anim: couronne, modele: tambour, n: 5, taille: 0.6, duree: 50}
+  r:
+    remplace: {GOLD_BLOCKx3-ba0c: tulipe}
+    effets:
+      - {quand: impact, anim: jaillit, modele: char_fleuri, taille: 1.4, duree: 24}
+      - {quand: impact, anim: pluie, modele: couronne_fleurs, n: 6, taille: 0.6, duree: 50}
+
+tempete:
+  idee: "Porte-étendard de la tempête : port breton sous le grain, manche à air, longue-vue, phare et bouées"
+  base:
+    verre: [BLUE_STAINED_GLASS, CYAN_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [BLUE_CONCRETE, CYAN_CONCRETE, WHITE_CONCRETE]
+    lumiere: SEA_LANTERN
+    debris: [PRISMARINE, WHITE_CONCRETE]
+    objets: [HEART_OF_THE_SEA, NAUTILUS_SHELL]
+    arme: IRON
+    son: "item.goat_horn.sound.2 1.2"
+  modeles:
+    manche_a_air:
+      - "IRON_BLOCK 0 1.5 0 0.12 3 0.12"
+      - "RED_CONCRETE 0.3 2.8 0 0.5 0.64 0.64"
+      - "WHITE_CONCRETE 0.72 2.77 0 0.36 0.54 0.54"
+      - "RED_CONCRETE 1.06 2.72 0 0.34 0.44 0.44"
+      - "WHITE_CONCRETE 1.36 2.65 0 0.28 0.34 0.34"
+      - "RED_CONCRETE 1.6 2.58 0 0.22 0.26 0.26"
+      - "GOLD_BLOCK 0 3 0 0.2 0.16 0.2"
+      - "STONE 0 0.12 0 0.6 0.24 0.6"
+    longue_vue:
+      - "GOLD_BLOCK 0 0.5 -1.3 0.3 0.3 0.16"
+      - "COPPER_BLOCK 0 0.5 -0.8 0.24 0.24 1"
+      - "GOLD_BLOCK 0 0.5 -0.28 0.36 0.36 0.14"
+      - "COPPER_BLOCK 0 0.5 0.2 0.32 0.32 0.9"
+      - "GOLD_BLOCK 0 0.5 0.7 0.46 0.46 0.14"
+      - "COPPER_BLOCK 0 0.5 1.15 0.42 0.42 0.8"
+      - "GOLD_BLOCK 0 0.5 1.6 0.56 0.56 0.16"
+      - "LIGHT_BLUE_CONCRETE 0 0.5 1.68 0.38 0.38 0.06"
+    bouee:
+      - "RED_CONCRETE 0 1.02 0 0.6 0.26 0.3"
+      - "RED_CONCRETE 0 0.18 0 0.6 0.26 0.3"
+      - "RED_CONCRETE 0.42 0.6 0 0.26 0.6 0.3"
+      - "RED_CONCRETE -0.42 0.6 0 0.26 0.6 0.3"
+      - "WHITE_CONCRETE 0.36 0.96 0 0.3 0.28 0.34"
+      - "WHITE_CONCRETE -0.36 0.96 0 0.3 0.28 0.34"
+      - "WHITE_CONCRETE 0.36 0.24 0 0.3 0.28 0.34"
+      - "WHITE_CONCRETE -0.36 0.24 0 0.3 0.28 0.34"
+    phare:
+      - "STONE 0 0.14 0 1.2 0.28 1.2"
+      - "WHITE_CONCRETE 0 0.55 0 0.9 0.56 0.9"
+      - "RED_CONCRETE 0 1.05 0 0.82 0.46 0.82"
+      - "WHITE_CONCRETE 0 1.5 0 0.74 0.46 0.74"
+      - "RED_CONCRETE 0 1.92 0 0.66 0.4 0.66"
+      - "BLACK_CONCRETE 0 2.17 0 0.9 0.1 0.9"
+      - "YELLOW_CONCRETE 0 2.42 0 0.46 0.4 0.46"
+      - "BLACK_CONCRETE 0 2.68 0 0.66 0.14 0.66"
+      - "RED_CONCRETE 0 2.84 0 0.34 0.18 0.34"
+      - "YELLOW_STAINED_GLASS 0 2.42 1 0.36 0.3 1.4"
+    ancre:
+      - "GRAY_CONCRETE 0 0.8 0 0.16 1.2 0.16"
+      - "GRAY_CONCRETE 0 1.18 0 0.76 0.14 0.14"
+      - "GRAY_CONCRETE 0 1.55 0 0.36 0.1 0.12"
+      - "GRAY_CONCRETE 0.16 1.44 0 0.1 0.2 0.12"
+      - "GRAY_CONCRETE -0.16 1.44 0 0.1 0.2 0.12"
+      - "GRAY_CONCRETE 0 0.14 0 0.7 0.18 0.17"
+      - "GRAY_CONCRETE 0.44 0.34 0 0.18 0.4 0.17"
+      - "GRAY_CONCRETE -0.44 0.34 0 0.18 0.4 0.17"
+      - "GRAY_CONCRETE 0.54 0.52 0 0.24 0.14 0.18"
+      - "GRAY_CONCRETE -0.54 0.52 0 0.24 0.14 0.18"
+    rame:
+      - "SPRUCE_PLANKS 0 0.5 -0.3 0.14 0.14 2.2"
+      - "RED_CONCRETE 0 0.5 -1.45 0.22 0.22 0.3"
+      - "WHITE_CONCRETE 0 0.5 0.9 0.44 0.1 0.5"
+      - "RED_CONCRETE 0 0.5 1.2 0.56 0.11 0.2"
+      - "WHITE_CONCRETE 0 0.5 1.45 0.52 0.1 0.36"
+      - "WHITE_CONCRETE 0 0.5 0.3 0.18 0.18 0.16"
+    mouette:
+      - "WHITE_CONCRETE 0 0.6 0 0.28 0.26 0.8"
+      - "WHITE_CONCRETE 0 0.74 0.44 0.24 0.24 0.26"
+      - "ORANGE_CONCRETE 0 0.72 0.64 0.1 0.08 0.2"
+      - "WHITE_CONCRETE 0.42 0.72 0 0.6 0.07 0.36"
+      - "WHITE_CONCRETE -0.42 0.72 0 0.6 0.07 0.36"
+      - "LIGHT_GRAY_CONCRETE 0.88 0.8 -0.06 0.4 0.07 0.26"
+      - "LIGHT_GRAY_CONCRETE -0.88 0.8 -0.06 0.4 0.07 0.26"
+      - "BLACK_CONCRETE 0 0.8 0.48 0.26 0.06 0.06"
+      - "LIGHT_GRAY_CONCRETE 0 0.6 -0.48 0.24 0.06 0.24"
+  q:
+    remplace: {GOLD_BLOCKx3-ba0c: longue_vue}
+    effets:
+      - {quand: touche, anim: envole, modele: mouette, n: 2, taille: 0.7}
+  w:
+    effets:
+      - {quand: bouclier, anim: ronde, modele: bouee, n: 4, taille: 0.5, duree: 60}
+      - {quand: impact, anim: fonce, modele: mouette, n: 6, taille: 0.8}
+  e:
+    remplace: {GOLD_BLOCKx5-2672: manche_a_air}
+    effets:
+      - {quand: impact, anim: eclate, modele: ancre, taille: 1.1}
+  r:
+    remplace: {GOLD_BLOCKx3-ba0c: rame}
+    effets:
+      - {quand: impact, anim: jaillit, modele: phare, taille: 1.4, duree: 30}
+      - {quand: impact, anim: couronne, modele: bouee, n: 8, taille: 0.7, duree: 50}

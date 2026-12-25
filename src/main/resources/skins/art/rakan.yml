@@ -1,0 +1,182 @@
+# Rakan : un danseur sur glace, un danseur de tango sous-marin
+hiver:
+  idee: "Danseur d'hiver : gala sur glace, patins, boule à facettes et ours polaire en tutu"
+  base:
+    verre: [LIGHT_BLUE_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [BLUE_CONCRETE, LIGHT_BLUE_CONCRETE, WHITE_CONCRETE]
+    lumiere: PEARLESCENT_FROGLIGHT
+    debris: [PACKED_ICE, SNOW_BLOCK]
+    objets: [SNOWBALL, DIAMOND]
+    arme: DIAMOND
+    son: "block.amethyst_block.step 1.7"
+  modeles:
+    patin:
+      - "WHITE_CONCRETE 0 0.8 -0.16 0.4 0.7 0.42"
+      - "WHITE_CONCRETE 0 0.42 0.1 0.42 0.3 0.94"
+      - "LIGHT_BLUE_CONCRETE 0 1.16 -0.16 0.48 0.12 0.5"
+      - "RED_CONCRETE 0 0.72 0.07 0.24 0.07 0.06"
+      - "RED_CONCRETE 0 0.92 0.07 0.24 0.07 0.06"
+      - "IRON_BLOCK 0 0.2 0.35 0.09 0.16 0.12"
+      - "IRON_BLOCK 0 0.2 -0.2 0.09 0.16 0.12"
+      - "IRON_BLOCK 0 0.08 0.1 0.07 0.1 1.2"
+      - "IRON_BLOCK 0 0.17 0.7 0.07 0.14 0.1"
+    boule_facettes:
+      - "IRON_BLOCK 0 0.5 0 0.9 0.48 0.52"
+      - "LIGHT_BLUE_CONCRETE 0 0.5 0 0.52 0.9 0.48"
+      - "WHITE_CONCRETE 0 0.5 0 0.48 0.52 0.9"
+      - "LIGHT_BLUE_CONCRETE 0 0.5 0 0.73 0.3 0.75"
+      - "IRON_BLOCK 0 0.5 0 0.3 0.75 0.73"
+      - "WHITE_CONCRETE 0 0.5 0 0.75 0.73 0.3"
+      - "GRAY_CONCRETE 0 1.15 0 0.06 0.4 0.06"
+    ours_tutu:
+      - "WHITE_CONCRETE 0 0.75 0 0.66 0.8 0.5"
+      - "WHITE_CONCRETE 0 1.36 0.04 0.54 0.46 0.46"
+      - "WHITE_CONCRETE 0 1.28 0.32 0.26 0.2 0.16"
+      - "BLACK_CONCRETE 0 1.34 0.41 0.1 0.08 0.05"
+      - "BLACK_CONCRETE 0.14 1.45 0.27 0.06 0.08 0.05"
+      - "BLACK_CONCRETE -0.14 1.45 0.27 0.06 0.08 0.05"
+      - "WHITE_CONCRETE 0.22 1.64 0 0.16 0.14 0.12"
+      - "WHITE_CONCRETE -0.22 1.64 0 0.16 0.14 0.12"
+      - "PINK_CONCRETE 0 0.6 0 1.3 0.1 1.1"
+      - "PINK_WOOL 0 0.7 0 0.96 0.1 0.8"
+      - "WHITE_CONCRETE 0.44 1.35 0 0.18 0.7 0.2"
+      - "WHITE_CONCRETE -0.44 1.35 0 0.18 0.7 0.2"
+      - "WHITE_CONCRETE 0.18 0.2 0 0.22 0.4 0.26"
+      - "WHITE_CONCRETE -0.18 0.36 0.3 0.2 0.22 0.4"
+    noeud:
+      - "BLUE_CONCRETE 0.36 0.5 0 0.44 0.5 0.16"
+      - "BLUE_CONCRETE -0.36 0.5 0 0.44 0.5 0.16"
+      - "BLUE_CONCRETE 0.15 0.5 0 0.16 0.3 0.15"
+      - "BLUE_CONCRETE -0.15 0.5 0 0.16 0.3 0.15"
+      - "WHITE_CONCRETE 0 0.5 0.02 0.2 0.24 0.2"
+      - "LIGHT_BLUE_CONCRETE 0.14 0.14 0 0.16 0.44 0.1"
+      - "LIGHT_BLUE_CONCRETE -0.14 0.14 0 0.16 0.44 0.1"
+    cape_givre:
+      - "WHITE_CONCRETE 0.85 2.35 -0.5 1.7 0.24 0.2"
+      - "WHITE_CONCRETE -0.85 2.35 -0.5 1.7 0.24 0.2"
+      - "LIGHT_BLUE_CONCRETE 0.35 1.65 -0.5 0.36 1.2 0.12"
+      - "LIGHT_BLUE_CONCRETE -0.35 1.65 -0.5 0.36 1.2 0.12"
+      - "WHITE_CONCRETE 0.75 1.75 -0.5 0.34 1 0.12"
+      - "WHITE_CONCRETE -0.75 1.75 -0.5 0.34 1 0.12"
+      - "LIGHT_BLUE_CONCRETE 1.12 1.85 -0.5 0.32 0.8 0.12"
+      - "LIGHT_BLUE_CONCRETE -1.12 1.85 -0.5 0.32 0.8 0.12"
+      - "WHITE_CONCRETE 1.46 1.95 -0.5 0.28 0.6 0.12"
+      - "WHITE_CONCRETE -1.46 1.95 -0.5 0.28 0.6 0.12"
+      - "PACKED_ICE 0.35 0.92 -0.5 0.16 0.3 0.1"
+      - "PACKED_ICE -0.35 0.92 -0.5 0.16 0.3 0.1"
+      - "PACKED_ICE 1.12 1.32 -0.5 0.14 0.3 0.1"
+      - "PACKED_ICE -1.12 1.32 -0.5 0.14 0.3 0.1"
+  q:
+    effets:
+      - {quand: touche, anim: eclate, modele: noeud, taille: 1}
+      - {quand: zone, anim: couronne, modele: patin, n: 5, taille: 0.45}
+  w:
+    son: "block.glass.step 1.5"
+    effets:
+      - {quand: ruee, anim: traine, modele: patin, n: 5, taille: 0.7}
+      - {quand: impact, anim: jaillit, modele: ours_tutu, taille: 1.4, duree: 24}
+  e:
+    effets:
+      - {quand: bouclier, anim: porte, modele: boule_facettes, taille: 0.7, duree: 50}
+      - {quand: ruee, anim: traine, modele: noeud, n: 4, taille: 0.6}
+  r:
+    son: "block.note_block.chime 1.2"
+    remplace: {GOLD_BLOCKx8-9ce7: cape_givre}
+    effets:
+      - {quand: lancer, anim: tombe, modele: boule_facettes, taille: 1.6, duree: 24}
+      - {quand: touche, anim: tourne, modele: ours_tutu, taille: 0.9, duree: 24}
+
+corail:
+  idee: "Danseur des coraux : tango au fond du lagon, castagnettes, éventails et poulpe cavalier"
+  base:
+    verre: [MAGENTA_STAINED_GLASS, ORANGE_STAINED_GLASS, PINK_STAINED_GLASS]
+    blocs: [MAGENTA_CONCRETE, ORANGE_CONCRETE, PINK_CONCRETE]
+    lumiere: SEA_LANTERN
+    debris: [BRAIN_CORAL_BLOCK, FIRE_CORAL_BLOCK]
+    objets: [NAUTILUS_SHELL, HEART_OF_THE_SEA]
+    arme: GOLDEN
+    son: "block.note_block.guitar 1.3"
+  modeles:
+    castagnettes:
+      - "ORANGE_CONCRETE 0 0.5 0.3 0.8 0.5 0.14 -18"
+      - "ORANGE_CONCRETE 0 0.5 0.3 0.5 0.76 0.135 -18"
+      - "ORANGE_CONCRETE 0 0.5 -0.3 0.8 0.5 0.14 18"
+      - "ORANGE_CONCRETE 0 0.5 -0.3 0.5 0.76 0.135 18"
+      - "YELLOW_CONCRETE 0 0.5 0.38 0.2 0.2 0.12 -18"
+      - "YELLOW_CONCRETE 0 0.5 -0.38 0.2 0.2 0.12 18"
+      - "RED_CONCRETE 0 0.08 0 0.34 0.12 0.5"
+      - "RED_CONCRETE 0.2 -0.05 0 0.1 0.3 0.1"
+      - "RED_CONCRETE -0.2 -0.05 0 0.1 0.3 0.1"
+    hippocampe:
+      - "YELLOW_CONCRETE 0 1.35 0.04 0.26 0.34 0.36"
+      - "YELLOW_CONCRETE 0 1.3 0.34 0.14 0.14 0.32"
+      - "ORANGE_CONCRETE 0 1.58 -0.04 0.1 0.18 0.3"
+      - "BLACK_CONCRETE 0.14 1.42 0.12 0.04 0.09 0.09"
+      - "BLACK_CONCRETE -0.14 1.42 0.12 0.04 0.09 0.09"
+      - "YELLOW_CONCRETE 0 1.08 -0.1 0.24 0.3 0.26"
+      - "YELLOW_CONCRETE 0 0.8 0 0.34 0.4 0.4"
+      - "ORANGE_CONCRETE 0 0.8 0.2 0.24 0.34 0.08"
+      - "ORANGE_CONCRETE 0 0.85 -0.28 0.06 0.4 0.24"
+      - "YELLOW_CONCRETE 0 0.5 -0.06 0.22 0.3 0.24"
+      - "YELLOW_CONCRETE 0 0.26 -0.08 0.16 0.26 0.18"
+      - "YELLOW_CONCRETE 0 0.1 0.08 0.14 0.12 0.4"
+      - "YELLOW_CONCRETE 0 0.22 0.24 0.14 0.14 0.12"
+    rose_corail:
+      - "RED_CONCRETE 0 0.9 0 0.5 0.3 0.5"
+      - "PINK_CONCRETE 0 1 0 0.3 0.3 0.3"
+      - "RED_CONCRETE 0.24 0.98 0 0.12 0.36 0.4"
+      - "RED_CONCRETE -0.24 0.98 0 0.12 0.36 0.4"
+      - "RED_CONCRETE 0 0.98 0.24 0.4 0.36 0.12"
+      - "RED_CONCRETE 0 0.98 -0.24 0.4 0.36 0.12"
+      - "GREEN_CONCRETE 0 0.4 0 0.08 0.8 0.08"
+      - "GREEN_CONCRETE 0.16 0.44 0 0.28 0.08 0.16"
+      - "GREEN_CONCRETE -0.16 0.3 0 0.28 0.08 0.16"
+    nageoires:
+      - "ORANGE_CONCRETE 0.3 1.5 -0.5 0.3 0.9 0.1"
+      - "ORANGE_CONCRETE -0.3 1.5 -0.5 0.3 0.9 0.1"
+      - "PINK_CONCRETE 0.62 1.75 -0.5 0.3 1.2 0.09"
+      - "PINK_CONCRETE -0.62 1.75 -0.5 0.3 1.2 0.09"
+      - "ORANGE_CONCRETE 0.94 1.88 -0.5 0.3 1.4 0.1"
+      - "ORANGE_CONCRETE -0.94 1.88 -0.5 0.3 1.4 0.1"
+      - "PINK_CONCRETE 1.26 1.9 -0.5 0.3 1.2 0.09"
+      - "PINK_CONCRETE -1.26 1.9 -0.5 0.3 1.2 0.09"
+      - "ORANGE_CONCRETE 1.58 1.85 -0.5 0.3 0.8 0.1"
+      - "ORANGE_CONCRETE -1.58 1.85 -0.5 0.3 0.8 0.1"
+      - "MAGENTA_CONCRETE 0.94 2.62 -0.5 0.9 0.12 0.12"
+      - "MAGENTA_CONCRETE -0.94 2.62 -0.5 0.9 0.12 0.12"
+      - "GOLD_BLOCK 0 1.35 -0.48 0.36 0.36 0.16"
+    poulpe:
+      - "MAGENTA_CONCRETE 0 0.9 0 0.7 0.7 0.7"
+      - "MAGENTA_CONCRETE 0 1.3 0 0.5 0.14 0.5"
+      - "WHITE_CONCRETE 0.17 0.95 0.34 0.2 0.24 0.06"
+      - "WHITE_CONCRETE -0.17 0.95 0.34 0.2 0.24 0.06"
+      - "BLACK_CONCRETE 0.15 0.93 0.37 0.1 0.12 0.05"
+      - "BLACK_CONCRETE -0.15 0.93 0.37 0.1 0.12 0.05"
+      - "RED_CONCRETE 0 0.66 0.38 0.3 0.12 0.08"
+      - "MAGENTA_CONCRETE 0.5 0.45 0 0.5 0.18 0.2"
+      - "MAGENTA_CONCRETE -0.5 0.45 0 0.5 0.18 0.2"
+      - "MAGENTA_CONCRETE 0.7 0.7 0 0.16 0.4 0.18"
+      - "MAGENTA_CONCRETE -0.7 0.25 0 0.16 0.4 0.18"
+      - "MAGENTA_CONCRETE 0.2 0.28 0.24 0.18 0.56 0.18"
+      - "MAGENTA_CONCRETE -0.2 0.28 0.24 0.18 0.56 0.18"
+      - "MAGENTA_CONCRETE 0 0.28 -0.24 0.18 0.56 0.18"
+      - "BLACK_CONCRETE 0 1.41 0 0.9 0.08 0.9"
+      - "BLACK_CONCRETE 0 1.58 0 0.46 0.28 0.46"
+  q:
+    effets:
+      - {quand: touche, anim: envole, modele: rose_corail, n: 3, taille: 0.6}
+      - {quand: lancer, anim: ronde, modele: castagnettes, n: 2, taille: 0.5}
+  w:
+    effets:
+      - {quand: ruee, anim: traine, modele: rose_corail, n: 5, taille: 0.6}
+      - {quand: impact, anim: fonce, modele: hippocampe, n: 5, taille: 0.9}
+  e:
+    son: "block.note_block.guitar 1.7"
+    effets:
+      - {quand: bouclier, anim: ronde, modele: hippocampe, n: 3, taille: 0.6, duree: 50}
+  r:
+    son: "block.note_block.guitar 0.8"
+    remplace: {GOLD_BLOCKx8-9ce7: nageoires}
+    effets:
+      - {quand: lancer, anim: jaillit, modele: poulpe, taille: 1.5, duree: 24}
+      - {quand: touche, anim: eclate, modele: castagnettes, taille: 1}

@@ -1,0 +1,199 @@
+# Locke : le jardin secret au printemps, la joaillerie blindée en cristal
+printemps:
+  idee: "Serrurier du jardin secret : clés-fleurs, nichoir à trou de serrure, abeille porte-clés et portillon fleuri"
+  base:
+    verre: [GREEN_STAINED_GLASS, PINK_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [GREEN_CONCRETE, PINK_CONCRETE, YELLOW_CONCRETE]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [CHERRY_LEAVES, AZALEA_LEAVES]
+    objets: [PINK_TULIP, HONEYCOMB]
+    arme: GOLDEN
+    son: "block.chest.locked 1.3"
+  modeles:
+    cle_fleur:
+      - GOLD_BLOCK 0 0 0.15 0.12 0.12 1.2
+      - GOLD_BLOCK 0 -0.15 0.66 0.1 0.26 0.12
+      - GOLD_BLOCK 0 -0.13 0.42 0.1 0.2 0.12
+      - GOLD_BLOCK 0 0 -0.36 0.2 0.2 0.08
+      - YELLOW_CONCRETE 0 0 -0.55 0.2 0.2 0.22
+      - MAGENTA_CONCRETE 0 0 -0.55 0.42 0.42 0.1
+      - PINK_CONCRETE 0 0.2 -0.55 0.2 0.22 0.13
+      - PINK_CONCRETE 0 -0.2 -0.55 0.2 0.22 0.13
+      - PINK_CONCRETE 0.2 0 -0.55 0.22 0.2 0.14
+      - PINK_CONCRETE -0.2 0 -0.55 0.22 0.2 0.14
+    nichoir:
+      - SPRUCE_PLANKS 0 0.35 0 0.12 0.7 0.12
+      - LIGHT_BLUE_CONCRETE 0 0.98 0 0.66 0.62 0.6
+      - RED_CONCRETE 0 1.38 0.2 0.84 0.1 0.62 38
+      - RED_CONCRETE 0 1.38 -0.2 0.84 0.1 0.62 -38
+      - BLACK_CONCRETE 0 1.06 0.31 0.2 0.2 0.05
+      - BLACK_CONCRETE 0 0.9 0.31 0.09 0.2 0.05
+      - YELLOW_CONCRETE 0 0.72 0.4 0.3 0.06 0.22
+      - YELLOW_WOOL 0.3 1.6 0.1 0.2 0.2 0.28
+      - ORANGE_CONCRETE 0.3 1.6 0.28 0.07 0.07 0.12
+    cadenas_fleuri:
+      - YELLOW_CONCRETE 0 0.36 0 0.86 0.66 0.34
+      - YELLOW_TERRACOTTA 0 0.36 0 0.9 0.14 0.38
+      - IRON_BLOCK 0.27 0.86 0 0.13 0.44 0.13
+      - IRON_BLOCK -0.27 0.86 0 0.13 0.44 0.13
+      - IRON_BLOCK 0 1.12 0 0.66 0.14 0.14
+      - BLACK_CONCRETE 0 0.42 0.2 0.18 0.18 0.05
+      - BLACK_CONCRETE 0 0.27 0.2 0.08 0.2 0.05
+      - PINK_CONCRETE 0.36 0.66 0.16 0.24 0.24 0.16
+      - WHITE_CONCRETE 0.36 0.66 0.25 0.1 0.1 0.05
+      - LIME_CONCRETE 0.5 0.5 0.12 0.2 0.12 0.1
+      - MAGENTA_CONCRETE -0.36 0.12 0.16 0.22 0.22 0.16
+      - WHITE_CONCRETE -0.36 0.12 0.25 0.09 0.09 0.05
+    portillon:
+      - GREEN_CONCRETE 0.72 1.1 0 0.36 2.2 0.6
+      - GREEN_CONCRETE -0.72 1.1 0 0.36 2.2 0.6
+      - GREEN_CONCRETE 0 2.4 0 1.5 0.4 0.6
+      - GREEN_CONCRETE 0 2.68 0 0.8 0.3 0.5
+      - LIGHT_BLUE_CONCRETE 0 1.08 0.05 1.08 2.14 0.2
+      - WHITE_CONCRETE 0 1.75 0.17 0.8 0.08 0.06
+      - WHITE_CONCRETE 0 0.5 0.17 0.8 0.08 0.06
+      - GOLD_BLOCK 0.3 1.12 0.18 0.26 0.44 0.07
+      - BLACK_CONCRETE 0.3 1.18 0.225 0.12 0.12 0.04
+      - BLACK_CONCRETE 0.3 1.06 0.225 0.05 0.16 0.04
+      - PINK_CONCRETE 0.5 2.45 0.32 0.26 0.26 0.12
+      - YELLOW_CONCRETE -0.2 2.6 0.3 0.24 0.24 0.14
+      - PINK_CONCRETE -0.75 2.05 0.32 0.26 0.26 0.12
+      - WHITE_CONCRETE 0.76 1.6 0.32 0.22 0.22 0.12
+      - MAGENTA_CONCRETE -0.72 1.1 0.32 0.22 0.22 0.12
+      - YELLOW_CONCRETE 0.72 0.6 0.32 0.22 0.22 0.12
+    abeille:
+      - YELLOW_CONCRETE 0 0.6 0.24 0.46 0.44 0.28
+      - BLACK_CONCRETE 0 0.6 0.04 0.48 0.46 0.14
+      - YELLOW_CONCRETE 0 0.6 -0.1 0.46 0.44 0.16
+      - BLACK_CONCRETE 0 0.6 -0.25 0.42 0.4 0.14
+      - BLACK_CONCRETE 0.12 0.66 0.39 0.1 0.14 0.05
+      - BLACK_CONCRETE -0.12 0.66 0.39 0.1 0.14 0.05
+      - WHITE_STAINED_GLASS 0.38 0.9 0 0.5 0.06 0.34
+      - WHITE_STAINED_GLASS -0.38 0.9 0 0.5 0.06 0.34
+      - GOLD_BLOCK 0 0.3 0 0.24 0.2 0.08
+      - GOLD_BLOCK 0 0.05 0 0.08 0.36 0.08
+      - GOLD_BLOCK 0.1 -0.06 0 0.16 0.08 0.08
+    trousseau:
+      - IRON_BLOCK 0 1.2 0 0.5 0.08 0.08
+      - IRON_BLOCK 0.26 1.02 0 0.08 0.36 0.08
+      - IRON_BLOCK -0.26 1.02 0 0.08 0.36 0.08
+      - IRON_BLOCK 0 0.84 0 0.5 0.08 0.08
+      - PINK_CONCRETE -0.26 0.66 0.06 0.26 0.26 0.07
+      - PINK_CONCRETE -0.26 0.34 0.06 0.08 0.44 0.07
+      - PINK_CONCRETE -0.17 0.18 0.06 0.14 0.07 0.07
+      - GOLD_BLOCK 0 0.62 0 0.26 0.26 0.07
+      - GOLD_BLOCK 0 0.24 0 0.08 0.56 0.07
+      - GOLD_BLOCK 0.09 0.02 0 0.14 0.07 0.07
+      - LIME_CONCRETE 0.28 0.66 0.05 0.26 0.26 0.07
+      - LIME_CONCRETE 0.28 0.34 0.05 0.08 0.44 0.07
+      - LIME_CONCRETE 0.37 0.18 0.05 0.14 0.07 0.07
+  q:
+    remplace: {IRON_BLOCKx4-d038: cle_fleur}
+    effets:
+      - {quand: touche, anim: envole, modele: cle_fleur, taille: 0.6}
+  w:
+    effets:
+      - {quand: lancer, anim: jaillit, modele: nichoir, taille: 0.9, duree: 18}
+      - {quand: impact, anim: fonce, modele: abeille, n: 4, taille: 0.6}
+  e:
+    effets:
+      - {quand: zone, anim: couronne, modele: trousseau, n: 5, taille: 0.6}
+      - {quand: impact, anim: tombe, modele: cadenas_fleuri, taille: 1.3, duree: 16}
+  r:
+    projectile: {modele: abeille, taille: 0.9}
+    remplace: {GRAY_CONCRETEx10-d263: portillon}
+    effets:
+      - {quand: zone, anim: couronne, modele: cadenas_fleuri, n: 6, taille: 0.6, duree: 60}
+      - {quand: lancer, anim: porte, modele: trousseau, taille: 0.8}
+
+cristal:
+  idee: "Perceur de coffres en cristal : tournevis taillé, coffret à bijoux, cadran à code et chambre forte"
+  base:
+    verre: [BLUE_STAINED_GLASS, MAGENTA_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [NETHERITE_BLOCK, AMETHYST_BLOCK, DIAMOND_BLOCK]
+    lumiere: PEARLESCENT_FROGLIGHT
+    debris: [AMETHYST_BLOCK, IRON_BLOCK]
+    objets: [DIAMOND, TRIPWIRE_HOOK]
+    arme: DIAMOND
+    son: "block.vault.insert_item 1"
+  modeles:
+    tournevis:
+      - MAGENTA_CONCRETE 0 0 -0.5 0.36 0.24 0.66
+      - MAGENTA_CONCRETE 0 0 -0.5 0.24 0.36 0.66
+      - PURPLE_CONCRETE 0 0 -0.86 0.26 0.26 0.12
+      - WHITE_CONCRETE 0 0 -0.12 0.24 0.24 0.12
+      - IRON_BLOCK 0 0 0.3 0.1 0.1 0.8
+      - DIAMOND_BLOCK 0 0 0.78 0.2 0.08 0.26
+      - DIAMOND_BLOCK 0 0 0.94 0.26 0.05 0.12
+    coffret:
+      - PURPLE_CONCRETE 0 0.25 0 1 0.44 0.7
+      - GOLD_BLOCK 0 0.06 0 1.08 0.12 0.78
+      - PURPLE_CONCRETE 0 0.82 -0.36 1 0.7 0.12 -15
+      - LIGHT_BLUE_CONCRETE 0 0.82 -0.28 0.8 0.5 0.06 -15
+      - MAGENTA_WOOL 0 0.48 0.02 0.86 0.1 0.56
+      - DIAMOND_BLOCK 0 0.66 0.06 0.3 0.2 0.3
+      - DIAMOND_BLOCK 0 0.8 0.06 0.17 0.12 0.17
+      - GOLD_BLOCK 0.3 0.6 0.12 0.18 0.16 0.18
+      - RED_CONCRETE -0.3 0.6 0.1 0.18 0.18 0.18
+      - GOLD_BLOCK 0 0.3 0.36 0.18 0.22 0.06
+    cadran:
+      - GRAY_CONCRETE 0 0.6 0 1.1 0.76 0.2
+      - GRAY_CONCRETE 0 0.6 0 0.76 1.1 0.21
+      - WHITE_CONCRETE 0 0.6 0.09 0.7 0.7 0.1
+      - RED_CONCRETE 0 1.02 0.12 0.08 0.2 0.05
+      - WHITE_CONCRETE 0 0.17 0.12 0.06 0.15 0.05
+      - WHITE_CONCRETE 0.43 0.6 0.12 0.15 0.06 0.05
+      - WHITE_CONCRETE -0.43 0.6 0.12 0.15 0.06 0.05
+      - AMETHYST_BLOCK 0 0.6 0.24 0.36 0.36 0.24
+      - DIAMOND_BLOCK 0 0.6 0.38 0.08 0.5 0.08
+    loupe:
+      - GOLD_BLOCK 0 1.34 0 0.5 0.12 0.12
+      - GOLD_BLOCK 0 0.74 0 0.5 0.12 0.12
+      - GOLD_BLOCK 0.31 1.04 0 0.12 0.5 0.12
+      - GOLD_BLOCK -0.31 1.04 0 0.12 0.5 0.12
+      - LIGHT_BLUE_STAINED_GLASS 0 1.04 0 0.5 0.5 0.06
+      - WHITE_CONCRETE 0.12 1.16 0.04 0.12 0.12 0.04
+      - PURPLE_CONCRETE 0 0.36 0 0.15 0.64 0.15
+      - GOLD_BLOCK 0 0.06 0 0.19 0.1 0.19
+    diamant:
+      - DIAMOND_BLOCK 0 0.72 0 0.9 0.2 0.9
+      - LIGHT_BLUE_CONCRETE 0 0.88 0 0.66 0.14 0.66
+      - WHITE_CONCRETE 0 0.96 0 0.4 0.06 0.4
+      - LIGHT_BLUE_CONCRETE 0 0.54 0 0.66 0.18 0.66
+      - DIAMOND_BLOCK 0 0.36 0 0.44 0.2 0.44
+      - LIGHT_BLUE_CONCRETE 0 0.17 0 0.2 0.2 0.2
+    chambre_forte:
+      - NETHERITE_BLOCK 0 1.45 0 1.6 2.9 0.7
+      - IRON_BLOCK 0 1.45 0.33 1.36 2.6 0.12
+      - NETHERITE_BLOCK 0 1.45 0.38 1.2 2.4 0.1
+      - AMETHYST_BLOCK 0 1.5 0.5 0.3 0.3 0.24
+      - GOLD_BLOCK 0 1.5 0.56 0.7 0.1 0.09
+      - GOLD_BLOCK 0.36 1.5 0.55 0.1 0.6 0.09
+      - GOLD_BLOCK -0.36 1.5 0.55 0.1 0.6 0.09
+      - GOLD_BLOCK 0 1.82 0.55 0.6 0.1 0.09
+      - GOLD_BLOCK 0 1.18 0.55 0.6 0.1 0.09
+      - MAGENTA_CONCRETE 0 2.4 0.45 0.44 0.3 0.1
+      - WHITE_CONCRETE 0 2.4 0.51 0.3 0.12 0.04
+      - IRON_BLOCK 0.78 2.2 0.3 0.2 0.44 0.2
+      - IRON_BLOCK 0.78 0.7 0.3 0.2 0.44 0.2
+      - DIAMOND_BLOCK 0.42 0.5 0.45 0.16 0.16 0.09
+      - DIAMOND_BLOCK -0.42 0.5 0.45 0.16 0.16 0.09
+      - DIAMOND_BLOCK 0 0.5 0.45 0.16 0.16 0.09
+  q:
+    remplace: {IRON_BLOCKx4-d038: tournevis}
+    effets:
+      - {quand: touche, anim: eclate, modele: loupe, taille: 0.8}
+  w:
+    effets:
+      - {quand: lancer, anim: porte, modele: coffret, taille: 0.8, duree: 26}
+      - {quand: impact, anim: envole, modele: diamant, n: 3, taille: 0.5}
+  e:
+    effets:
+      - {quand: zone, anim: tourne, modele: cadran, taille: 1.3, duree: 24}
+      - {quand: impact, anim: fonce, modele: loupe, n: 5, taille: 0.5}
+  r:
+    projectile: {modele: diamant, taille: 0.8, roule: true}
+    remplace: {GRAY_CONCRETEx10-d263: chambre_forte}
+    effets:
+      - {quand: zone, anim: couronne, modele: cadran, n: 7, taille: 0.6, duree: 60}
+      - {quand: impact, anim: pluie, modele: coffret, n: 6, taille: 0.6}

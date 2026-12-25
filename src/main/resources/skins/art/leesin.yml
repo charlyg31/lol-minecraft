@@ -1,0 +1,190 @@
+# Lee Sin : deux salles de boxe, le ring du palais et le volcan
+god_fist:
+  idee: "Boxeur royal : combat de gala au palais, gant de velours, ceinture d'or et lion du blason"
+  base:
+    verre: [RED_STAINED_GLASS, YELLOW_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [RED_CONCRETE, GOLD_BLOCK, WHITE_CONCRETE]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [GOLD_BLOCK, RED_WOOL]
+    objets: [GOLD_INGOT, GOLDEN_HELMET]
+    arme: GOLDEN
+    son: "block.bell.use 1.4"
+  modeles:
+    gant_velours:
+      - "RED_WOOL 0 0.5 0.25 0.66 0.6 0.6"
+      - "RED_CONCRETE 0 0.56 0.5 0.6 0.44 0.3"
+      - "RED_CONCRETE 0.38 0.52 0.2 0.2 0.28 0.44"
+      - "GOLD_BLOCK 0 0.5 -0.1 0.62 0.62 0.12"
+      - "WHITE_WOOL 0 0.5 -0.32 0.72 0.72 0.34"
+      - "BLACK_CONCRETE 0.2 0.87 -0.3 0.07 0.05 0.14"
+      - "BLACK_CONCRETE -0.15 0.87 -0.36 0.07 0.05 0.14"
+      - "BLACK_CONCRETE -0.37 0.55 -0.3 0.05 0.14 0.07"
+    ceinture:
+      - "RED_CONCRETE 0 0.5 -0.06 1.6 0.34 0.12"
+      - "GOLD_BLOCK 0 0.5 0.03 0.62 0.62 0.14"
+      - "GOLD_BLOCK 0 0.5 0.02 0.44 0.8 0.12"
+      - "LIGHT_BLUE_CONCRETE 0 0.5 0.12 0.26 0.26 0.08"
+      - "GOLD_BLOCK 0.55 0.5 0.02 0.28 0.38 0.1"
+      - "GOLD_BLOCK -0.55 0.5 0.02 0.28 0.38 0.1"
+      - "WHITE_CONCRETE 0.55 0.5 0.09 0.12 0.16 0.05"
+      - "WHITE_CONCRETE -0.55 0.5 0.09 0.12 0.16 0.05"
+      - "GOLD_BLOCK 0 1 0 0.12 0.24 0.1"
+      - "GOLD_BLOCK 0.17 0.95 0 0.1 0.18 0.1"
+      - "GOLD_BLOCK -0.17 0.95 0 0.1 0.18 0.1"
+    gong:
+      - "GOLD_BLOCK 0 0.85 0 0.8 0.56 0.1"
+      - "GOLD_BLOCK 0 0.85 0 0.56 0.8 0.11"
+      - "ORANGE_TERRACOTTA 0 0.85 0.07 0.26 0.26 0.06"
+      - "RED_CONCRETE 0.6 0.75 0 0.12 1.5 0.12"
+      - "RED_CONCRETE -0.6 0.75 0 0.12 1.5 0.12"
+      - "RED_CONCRETE 0 1.52 0 1.6 0.14 0.16"
+      - "BLACK_CONCRETE 0.6 0.06 0 0.14 0.12 0.6"
+      - "BLACK_CONCRETE -0.6 0.06 0 0.14 0.12 0.6"
+      - "WHITE_CONCRETE 0 1.35 0 0.06 0.22 0.06"
+    lion:
+      - "GOLD_BLOCK 0 1.35 1.75 0.7 0.7 0.7"
+      - "ORANGE_TERRACOTTA 0 1.35 1.3 1.1 1.15 0.5"
+      - "WHITE_CONCRETE 0 1.18 2.15 0.42 0.3 0.24"
+      - "BLACK_CONCRETE 0 1.32 2.29 0.18 0.1 0.08"
+      - "BLACK_CONCRETE 0.2 1.52 2.11 0.12 0.12 0.06"
+      - "BLACK_CONCRETE -0.2 1.52 2.11 0.12 0.12 0.06"
+      - "GOLD_BLOCK 0 1.1 0 0.76 0.76 2.3"
+      - "RED_CONCRETE 0 1.12 -0.1 0.82 0.8 0.7"
+      - "GOLD_BLOCK 0.26 0.85 1.4 0.24 0.24 1.3 20"
+      - "GOLD_BLOCK -0.26 0.75 1.2 0.24 0.24 1.3 35"
+      - "GOLD_BLOCK 0.26 0.65 -1.3 0.24 0.24 1.2 -35"
+      - "GOLD_BLOCK -0.26 0.75 -1.4 0.24 0.24 1.2 -20"
+      - "GOLD_BLOCK 0 1.55 -1.7 0.16 0.16 1.3 20"
+      - "ORANGE_TERRACOTTA 0 1.8 -2.4 0.32 0.32 0.4"
+      - "GOLD_BLOCK 0 1.95 1.65 0.5 0.24 0.5"
+    tabouret_trone:
+      - "RED_WOOL 0 0.6 0 0.8 0.2 0.8"
+      - "GOLD_BLOCK 0 0.47 0 0.86 0.1 0.86"
+      - "GOLD_BLOCK 0.34 0.22 0.34 0.12 0.44 0.12"
+      - "GOLD_BLOCK -0.34 0.22 0.34 0.12 0.44 0.12"
+      - "GOLD_BLOCK 0.34 0.22 -0.34 0.12 0.44 0.12"
+      - "GOLD_BLOCK -0.34 0.22 -0.34 0.12 0.44 0.12"
+      - "RED_WOOL 0 1.05 -0.34 0.7 0.75 0.12"
+      - "GOLD_BLOCK 0 1.08 -0.42 0.86 0.86 0.08"
+      - "GOLD_BLOCK 0 1.6 -0.4 0.16 0.24 0.12"
+      - "GOLD_BLOCK 0.33 1.56 -0.4 0.14 0.18 0.12"
+      - "GOLD_BLOCK -0.33 1.56 -0.4 0.14 0.18 0.12"
+      - "WHITE_WOOL 0.24 0.76 0.28 0.26 0.14 0.4"
+    cape_champion:
+      - "RED_WOOL 0 0.95 -0.3 0.9 1.2 0.1"
+      - "WHITE_WOOL 0 0.32 -0.3 0.96 0.16 0.14"
+      - "WHITE_WOOL 0 1.55 -0.22 0.76 0.18 0.24"
+      - "GOLD_BLOCK 0 1.05 -0.37 0.42 0.12 0.05"
+      - "GOLD_BLOCK 0 1.22 -0.37 0.1 0.22 0.05"
+      - "GOLD_BLOCK 0.16 1.18 -0.37 0.1 0.16 0.05"
+      - "GOLD_BLOCK -0.16 1.18 -0.37 0.1 0.16 0.05"
+  q:
+    projectile: {modele: gant_velours, taille: 1}
+    effets:
+      - {quand: impact, anim: eclate, modele: gant_velours, taille: 1.3}
+  w:
+    effets:
+      - {quand: bouclier, anim: porte, modele: ceinture, taille: 0.8}
+      - {quand: lancer, anim: dos, modele: cape_champion, taille: 1, duree: 40}
+  e:
+    effets:
+      - {quand: impact, anim: jaillit, modele: gong, taille: 1.2, duree: 20}
+      - {quand: touche, anim: tourne, modele: ceinture, taille: 0.7, duree: 18}
+  r:
+    remplace: {ORANGE_CONCRETEx12-4544: lion}
+    effets:
+      - {quand: touche, anim: jaillit, modele: tabouret_trone, taille: 1.1, duree: 26}
+      - {quand: lancer, anim: porte, modele: gong, taille: 0.7}
+
+muay_thai:
+  idee: "Boxeur de braise : salle de sport au pied du volcan, haltères rougis et salamandre de lave"
+  base:
+    verre: [BLACK_STAINED_GLASS, ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [BLACKSTONE, MAGMA_BLOCK, ORANGE_CONCRETE]
+    lumiere: SHROOMLIGHT
+    debris: [MAGMA_BLOCK, BLACKSTONE]
+    objets: [MAGMA_CREAM, BLAZE_POWDER]
+    arme: NETHERITE
+    son: "item.firecharge.use 0.9"
+  modeles:
+    poing_lave:
+      - "BLACK_CONCRETE 0 0.5 0 0.7 0.6 0.56"
+      - "ORANGE_CONCRETE 0.26 0.6 0.34 0.16 0.36 0.2"
+      - "ORANGE_CONCRETE 0.08 0.62 0.36 0.16 0.38 0.2"
+      - "ORANGE_CONCRETE -0.1 0.62 0.36 0.16 0.38 0.2"
+      - "ORANGE_CONCRETE -0.28 0.6 0.34 0.16 0.36 0.2"
+      - "RED_CONCRETE 0.12 0.32 0.36 0.5 0.16 0.24"
+      - "YELLOW_CONCRETE 0 0.5 -0.32 0.5 0.46 0.14"
+      - "ORANGE_CONCRETE 0 0.5 -0.5 0.34 0.32 0.3"
+      - "RED_CONCRETE 0 0.55 -0.72 0.18 0.18 0.26"
+    haltere:
+      - "LIGHT_GRAY_CONCRETE 0 0.4 0 1.5 0.12 0.12"
+      - "BLACK_CONCRETE 0.5 0.4 0 0.16 0.8 0.6"
+      - "BLACK_CONCRETE 0.5 0.4 0 0.15 0.6 0.8"
+      - "BLACK_CONCRETE -0.5 0.4 0 0.16 0.8 0.6"
+      - "BLACK_CONCRETE -0.5 0.4 0 0.15 0.6 0.8"
+      - "ORANGE_CONCRETE 0.66 0.4 0 0.14 0.56 0.56"
+      - "ORANGE_CONCRETE -0.66 0.4 0 0.14 0.56 0.56"
+    sac_frappe:
+      - "RED_CONCRETE 0 0.65 0 0.6 1.1 0.46"
+      - "RED_CONCRETE 0 0.65 0 0.46 1.1 0.6"
+      - "BLACK_CONCRETE 0 0.95 0 0.64 0.14 0.5"
+      - "BLACK_CONCRETE 0 0.95 0 0.5 0.14 0.64"
+      - "BLACK_CONCRETE 0 0.35 0 0.64 0.14 0.5"
+      - "BLACK_CONCRETE 0 0.35 0 0.5 0.14 0.64"
+      - "YELLOW_CONCRETE 0 0.65 0.31 0.24 0.24 0.05"
+      - "GRAY_CONCRETE 0 1.35 0 0.08 0.34 0.16"
+      - "GRAY_CONCRETE 0 1.6 0 0.16 0.24 0.08"
+      - "ORANGE_CONCRETE 0 1.25 0 0.4 0.12 0.4"
+    volcan:
+      - "BLACKSTONE 0 0.15 0 1.5 0.3 1.5"
+      - "BLACKSTONE 0 0.42 0 1.14 0.26 1.14"
+      - "BLACKSTONE 0 0.67 0 0.8 0.26 0.8"
+      - "ORANGE_CONCRETE 0 0.8 0 0.56 0.1 0.56"
+      - "ORANGE_CONCRETE 0.1 0.62 0.41 0.16 0.44 0.06"
+      - "ORANGE_CONCRETE 0.1 0.38 0.58 0.16 0.3 0.06"
+      - "YELLOW_CONCRETE 0 1 0 0.24 0.4 0.24"
+      - "RED_CONCRETE 0.24 1.2 0.05 0.16 0.16 0.16"
+      - "RED_CONCRETE -0.22 1.3 -0.05 0.16 0.16 0.16"
+    seau_vapeur:
+      - "IRON_BLOCK 0 0.3 0 0.6 0.6 0.6"
+      - "GRAY_CONCRETE 0 0.55 0 0.66 0.08 0.66"
+      - "LIGHT_BLUE_CONCRETE 0 0.6 0 0.52 0.06 0.52"
+      - "BLUE_ICE 0.12 0.68 0.08 0.2 0.2 0.2"
+      - "BLUE_ICE -0.12 0.66 -0.1 0.18 0.18 0.18"
+      - "WHITE_WOOL 0.3 0.5 0.3 0.22 0.3 0.12"
+      - "WHITE_STAINED_GLASS 0 1 0 0.3 0.24 0.3"
+      - "WHITE_STAINED_GLASS 0.1 1.28 0 0.22 0.2 0.22"
+    salamandre:
+      - "BLACK_CONCRETE 0 0.5 2 0.8 0.5 0.9"
+      - "ORANGE_CONCRETE 0 0.24 2.05 0.7 0.12 0.85"
+      - "YELLOW_CONCRETE 0.32 0.78 1.95 0.22 0.22 0.24"
+      - "YELLOW_CONCRETE -0.32 0.78 1.95 0.22 0.22 0.24"
+      - "BLACK_CONCRETE 0 0.5 0.6 0.9 0.56 2"
+      - "ORANGE_CONCRETE 0 0.8 1.1 0.3 0.16 0.4"
+      - "ORANGE_CONCRETE 0 0.8 0.45 0.3 0.16 0.4"
+      - "ORANGE_CONCRETE 0 0.8 -0.18 0.3 0.16 0.4"
+      - "BLACK_CONCRETE 0 0.45 -0.85 0.56 0.4 1"
+      - "ORANGE_CONCRETE 0 0.45 -1.7 0.36 0.3 0.8"
+      - "YELLOW_CONCRETE 0 0.5 -2.4 0.2 0.24 0.7"
+      - "ORANGE_CONCRETE 0.65 0.18 1.2 0.6 0.2 0.3"
+      - "ORANGE_CONCRETE -0.65 0.18 1.4 0.6 0.2 0.3"
+      - "ORANGE_CONCRETE 0.65 0.18 0 0.6 0.2 0.3"
+      - "ORANGE_CONCRETE -0.65 0.18 -0.2 0.6 0.2 0.3"
+  q:
+    projectile: {modele: poing_lave, taille: 1}
+    effets:
+      - {quand: ruee, anim: traine, modele: poing_lave, n: 4, taille: 0.6}
+  w:
+    effets:
+      - {quand: bouclier, anim: tourne, modele: seau_vapeur, n: 2, taille: 0.7, duree: 30}
+      - {quand: lancer, anim: ronde, modele: haltere, n: 3, taille: 0.5}
+  e:
+    effets:
+      - {quand: impact, anim: jaillit, modele: volcan, taille: 1.3, duree: 22}
+      - {quand: touche, anim: tombe, modele: haltere, taille: 0.9, duree: 14}
+  r:
+    remplace: {ORANGE_CONCRETEx12-4544: salamandre}
+    effets:
+      - {quand: touche, anim: tombe, modele: sac_frappe, taille: 1.4, duree: 24}
+      - {quand: lancer, anim: porte, modele: volcan, taille: 0.6}

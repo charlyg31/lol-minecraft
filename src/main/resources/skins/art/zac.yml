@@ -1,0 +1,209 @@
+# Zac : un peintre de paysages et un peintre en bâtiment
+printemps:
+  idee: "Peintre du printemps : chevalet au jardin, pinceau élastique, tubes qui giclent, lapin et grenouille de peinture"
+  base:
+    verre: [MAGENTA_STAINED_GLASS, PINK_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS]
+    blocs: [MAGENTA_CONCRETE, PINK_CONCRETE, LIGHT_BLUE_CONCRETE]
+    lumiere: PEARLESCENT_FROGLIGHT
+    debris: [PINK_CONCRETE, YELLOW_CONCRETE]
+    objets: [PINK_DYE, YELLOW_DYE]
+    arme: WOODEN
+    son: "item.dye.use 1.2"
+  modeles:
+    pinceau:
+      - "YELLOW_CONCRETE 0 0 -0.35 0.2 0.2 1.1"
+      - "RED_CONCRETE 0 0 -0.95 0.24 0.24 0.16"
+      - "IRON_BLOCK 0 0 0.3 0.3 0.28 0.3"
+      - "SPRUCE_PLANKS 0 0 0.55 0.4 0.34 0.3"
+      - "PINK_CONCRETE 0 0 0.8 0.46 0.38 0.3"
+      - "MAGENTA_CONCRETE 0 0 1.02 0.28 0.24 0.2"
+      - "PINK_CONCRETE 0.1 -0.28 0.8 0.12 0.24 0.12"
+    tache:
+      - "PINK_CONCRETE 0 0.3 0 0.7 0.5 0.7"
+      - "MAGENTA_CONCRETE 0.36 0.4 0.2 0.3 0.32 0.32"
+      - "LIGHT_BLUE_CONCRETE -0.36 0.3 0.15 0.34 0.3 0.34"
+      - "YELLOW_CONCRETE 0.05 0.6 -0.1 0.36 0.3 0.36"
+      - "PINK_CONCRETE 0.55 0.62 0.3 0.14 0.14 0.14"
+      - "LIGHT_BLUE_CONCRETE -0.62 0.55 0.3 0.14 0.14 0.14"
+      - "YELLOW_CONCRETE 0.1 0.9 0.1 0.14 0.14 0.14"
+      - "MAGENTA_CONCRETE 0 0.24 0.42 0.3 0.24 0.24"
+    tube:
+      - "WHITE_CONCRETE 0 0.1 0 0.8 0.2 0.14"
+      - "WHITE_CONCRETE 0 0.5 0 0.7 0.64 0.34"
+      - "MAGENTA_CONCRETE 0 0.48 0.03 0.72 0.24 0.34"
+      - "WHITE_CONCRETE 0 0.88 0 0.4 0.14 0.3"
+      - "BLACK_CONCRETE 0 1 0 0.2 0.14 0.2"
+      - "MAGENTA_CONCRETE 0 1.2 0 0.18 0.3 0.18"
+      - "MAGENTA_CONCRETE 0.1 1.4 0.02 0.3 0.18 0.26"
+    palette:
+      - "OAK_PLANKS 0 0.7 0 1.3 0.7 0.1"
+      - "OAK_PLANKS 0 0.7 0 0.9 1 0.09"
+      - "RED_CONCRETE 0.42 0.88 0.07 0.24 0.22 0.08"
+      - "YELLOW_CONCRETE 0.12 1.02 0.07 0.24 0.22 0.08"
+      - "LIGHT_BLUE_CONCRETE -0.22 1 0.07 0.24 0.22 0.08"
+      - "LIME_CONCRETE -0.46 0.76 0.07 0.24 0.22 0.08"
+      - "PINK_CONCRETE 0.42 0.52 0.07 0.24 0.22 0.08"
+      - "BLACK_CONCRETE -0.18 0.44 0.03 0.22 0.2 0.08"
+    chevalet:
+      - "SPRUCE_PLANKS 0.4 0.75 0.05 0.1 1.6 0.1 -10"
+      - "SPRUCE_PLANKS -0.4 0.75 0.05 0.1 1.6 0.1 -10"
+      - "SPRUCE_PLANKS 0 0.75 -0.35 0.1 1.6 0.1 15"
+      - "SPRUCE_PLANKS 0 0.62 0.12 1.1 0.1 0.2"
+      - "LIGHT_BLUE_CONCRETE 0 1.2 0.08 1.1 1 0.08"
+      - "WHITE_CONCRETE 0 1.2 0.05 1.24 1.14 0.08"
+      - "LIME_CONCRETE 0 0.85 0.12 1.08 0.28 0.06"
+      - "BROWN_CONCRETE 0.15 1.08 0.13 0.1 0.3 0.06"
+      - "PINK_CONCRETE 0.15 1.36 0.13 0.46 0.36 0.07"
+      - "YELLOW_CONCRETE -0.36 1.52 0.12 0.2 0.2 0.06"
+    lapin_peinture:
+      - "PINK_CONCRETE 0 0.4 -0.1 1 0.7 1.2"
+      - "PINK_CONCRETE 0 0.8 0.5 0.7 0.6 0.6"
+      - "PINK_CONCRETE 0.2 1.35 0.42 0.2 0.7 0.16"
+      - "PINK_CONCRETE -0.2 1.35 0.42 0.2 0.7 0.16"
+      - "WHITE_CONCRETE 0.2 1.35 0.5 0.1 0.5 0.04"
+      - "WHITE_CONCRETE -0.2 1.35 0.5 0.1 0.5 0.04"
+      - "BLACK_CONCRETE 0.2 0.9 0.81 0.14 0.18 0.05"
+      - "BLACK_CONCRETE -0.2 0.9 0.81 0.14 0.18 0.05"
+      - "MAGENTA_CONCRETE 0 0.75 0.82 0.12 0.1 0.08"
+      - "WHITE_WOOL 0 0.5 -0.78 0.34 0.34 0.24"
+      - "LIGHT_BLUE_CONCRETE 0.3 0.08 0.5 0.3 0.16 0.44"
+      - "LIGHT_BLUE_CONCRETE -0.3 0.08 0.5 0.3 0.16 0.44"
+      - "YELLOW_CONCRETE 0.2 0.76 -0.25 0.4 0.08 0.4"
+    grenouille_peinture:
+      - "LIME_CONCRETE 0 0.5 0 1.5 0.7 1.3"
+      - "YELLOW_CONCRETE 0 0.32 0.06 1.3 0.4 1.3"
+      - "LIME_CONCRETE 0.45 0.95 0.4 0.4 0.4 0.4"
+      - "LIME_CONCRETE -0.45 0.95 0.4 0.4 0.4 0.4"
+      - "WHITE_CONCRETE 0.45 0.98 0.6 0.3 0.28 0.06"
+      - "WHITE_CONCRETE -0.45 0.98 0.6 0.3 0.28 0.06"
+      - "BLACK_CONCRETE 0.45 0.98 0.64 0.14 0.16 0.05"
+      - "BLACK_CONCRETE -0.45 0.98 0.64 0.14 0.16 0.05"
+      - "RED_CONCRETE 0 0.55 0.66 0.9 0.08 0.06"
+      - "GREEN_CONCRETE 0.85 0.3 -0.2 0.34 0.6 0.8"
+      - "GREEN_CONCRETE -0.85 0.3 -0.2 0.34 0.6 0.8"
+      - "PINK_CONCRETE 0.25 0.87 -0.25 0.4 0.08 0.4"
+      - "LIGHT_BLUE_CONCRETE -0.3 0.87 -0.35 0.34 0.08 0.34"
+      - "GREEN_CONCRETE 0.6 0.08 0.75 0.4 0.12 0.36"
+      - "GREEN_CONCRETE -0.6 0.08 0.75 0.4 0.12 0.36"
+  q:
+    projectile: {modele: pinceau, taille: 1.2}
+    effets:
+      - {quand: touche, anim: eclate, modele: tache, taille: 0.8}
+  w:
+    effets:
+      - {quand: impact, anim: fonce, modele: tache, n: 7, taille: 0.8}
+      - {quand: lancer, anim: ronde, modele: tube, n: 4, taille: 0.6, duree: 20}
+  e:
+    remplace: {LIME_STAINED_GLASSx7-c9a9: lapin_peinture}
+    effets:
+      - {quand: impact, anim: envole, modele: palette, n: 3, taille: 0.6}
+  r:
+    remplace: {LIME_STAINED_GLASSx7-c9a9: grenouille_peinture}
+    effets:
+      - {quand: impact, anim: jaillit, modele: chevalet, n: 3, taille: 1.1, duree: 24}
+      - {quand: impact, anim: couronne, modele: tube, n: 6, taille: 0.7, duree: 22}
+
+automne:
+  idee: "Peintre d'automne : peintre en bâtiment qui repeint les feuilles, rouleau, échelle, hérisson-brosse et pot à ressort"
+  base:
+    verre: [RED_STAINED_GLASS, ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [RED_CONCRETE, ORANGE_CONCRETE, YELLOW_CONCRETE]
+    lumiere: SHROOMLIGHT
+    debris: [ORANGE_CONCRETE, YELLOW_WOOL]
+    objets: [ORANGE_DYE, BUCKET]
+    arme: IRON
+    son: "item.bucket.empty 0.8"
+  modeles:
+    rouleau:
+      - "BLUE_CONCRETE 0 0 -0.75 0.24 0.24 0.6"
+      - "IRON_BLOCK 0 0 -0.2 0.1 0.1 0.6"
+      - "IRON_BLOCK 0.28 0 0.1 0.62 0.09 0.1"
+      - "IRON_BLOCK 0.58 0 0.35 0.09 0.1 0.5"
+      - "ORANGE_CONCRETE 0 0 0.55 1 0.42 0.3"
+      - "ORANGE_CONCRETE 0 0 0.55 0.99 0.3 0.42"
+      - "WHITE_CONCRETE 0 0 0.55 1.06 0.16 0.16"
+      - "ORANGE_CONCRETE -0.3 -0.3 0.6 0.12 0.24 0.12"
+    pot_peinture:
+      - "IRON_BLOCK 0 0.4 0 0.8 0.8 0.6"
+      - "IRON_BLOCK 0 0.4 0 0.6 0.79 0.8"
+      - "WHITE_CONCRETE 0 0.4 0.03 0.5 0.4 0.8"
+      - "ORANGE_CONCRETE 0 0.4 0.05 0.24 0.24 0.8"
+      - "ORANGE_CONCRETE 0 0.82 0 0.66 0.06 0.66"
+      - "ORANGE_CONCRETE 0.3 0.62 0.3 0.16 0.4 0.24"
+      - "GRAY_CONCRETE 0.42 1 0 0.05 0.5 0.06"
+      - "GRAY_CONCRETE -0.42 1 0 0.05 0.5 0.06"
+      - "GRAY_CONCRETE 0 1.26 0 0.89 0.05 0.06"
+    brosse_plate:
+      - "SPRUCE_PLANKS 0 1.05 0 0.2 0.6 0.14"
+      - "SPRUCE_PLANKS 0 0.72 0 0.6 0.16 0.18"
+      - "IRON_BLOCK 0 0.55 0 0.66 0.2 0.22"
+      - "BROWN_WOOL 0 0.34 0 0.6 0.26 0.18"
+      - "RED_CONCRETE 0 0.14 0 0.62 0.2 0.2"
+      - "RED_CONCRETE 0.2 0 0 0.12 0.14 0.14"
+    echelle:
+      - "YELLOW_CONCRETE 0.4 0.9 0.25 0.1 1.8 0.12 -14"
+      - "YELLOW_CONCRETE -0.4 0.9 0.25 0.1 1.8 0.12 -14"
+      - "SPRUCE_PLANKS 0.36 0.9 -0.25 0.1 1.8 0.1 14"
+      - "SPRUCE_PLANKS -0.36 0.9 -0.25 0.1 1.8 0.1 14"
+      - "IRON_BLOCK 0 0.4 0.4 0.8 0.08 0.16"
+      - "IRON_BLOCK 0 0.8 0.3 0.8 0.08 0.16"
+      - "IRON_BLOCK 0 1.2 0.2 0.8 0.08 0.16"
+      - "YELLOW_CONCRETE 0 1.78 0 0.94 0.1 0.36"
+      - "RED_CONCRETE 0.15 1.98 0 0.3 0.3 0.28"
+    feuille_repeinte:
+      - "LIME_CONCRETE -0.2 0.7 0 0.4 0.8 0.1"
+      - "ORANGE_CONCRETE 0.2 0.7 0 0.4 0.8 0.1"
+      - "LIME_CONCRETE -0.46 0.72 0 0.16 0.5 0.08"
+      - "ORANGE_CONCRETE 0.46 0.72 0 0.16 0.5 0.08"
+      - "YELLOW_CONCRETE 0 0.7 0.02 0.07 1.1 0.12"
+      - "ORANGE_CONCRETE 0.08 1.2 0 0.2 0.24 0.12"
+      - "ORANGE_CONCRETE 0.3 0.2 0.02 0.1 0.24 0.1"
+      - "BROWN_CONCRETE 0 0.12 0 0.09 0.36 0.09"
+    herisson_brosse:
+      - "BROWN_CONCRETE 0 0.55 -0.1 1.3 0.8 1.3"
+      - "SMOOTH_SANDSTONE 0 0.42 0.62 0.8 0.6 0.5"
+      - "SMOOTH_SANDSTONE 0 0.34 0.95 0.36 0.3 0.24"
+      - "BLACK_CONCRETE 0 0.42 1.09 0.16 0.16 0.08"
+      - "BLACK_CONCRETE 0.24 0.6 0.88 0.13 0.15 0.05"
+      - "BLACK_CONCRETE -0.24 0.6 0.88 0.13 0.15 0.05"
+      - "ORANGE_CONCRETE 0.4 1.05 0.25 0.16 0.4 0.16 -20"
+      - "YELLOW_CONCRETE 0 1.1 0.25 0.16 0.44 0.16 -20"
+      - "RED_CONCRETE -0.4 1.05 0.25 0.16 0.4 0.16 -20"
+      - "RED_CONCRETE 0.4 1.05 -0.2 0.16 0.4 0.16 -30"
+      - "ORANGE_CONCRETE 0 1.1 -0.2 0.16 0.44 0.16 -30"
+      - "YELLOW_CONCRETE -0.4 1.05 -0.2 0.16 0.4 0.16 -30"
+      - "ORANGE_CONCRETE 0.25 0.95 -0.65 0.16 0.44 0.16 -45"
+      - "RED_CONCRETE -0.25 0.95 -0.65 0.16 0.44 0.16 -45"
+      - "SMOOTH_SANDSTONE 0.4 0.08 0.4 0.26 0.16 0.34"
+      - "SMOOTH_SANDSTONE -0.4 0.08 0.4 0.26 0.16 0.34"
+    pot_ressort:
+      - "IRON_BLOCK 0 0.12 0 1.6 0.12 1.6"
+      - "GRAY_CONCRETE 0 0.27 0 0.9 0.1 0.9"
+      - "IRON_BLOCK 0 0.41 0 1.1 0.1 1.1"
+      - "RED_CONCRETE 0 0.95 0 1.5 0.9 1.2"
+      - "RED_CONCRETE 0 0.95 0 1.2 0.89 1.5"
+      - "YELLOW_CONCRETE 0 1.42 0 1.24 0.1 1.24"
+      - "YELLOW_CONCRETE 0.5 1.15 0.7 0.26 0.5 0.2"
+      - "WHITE_CONCRETE 0.24 1.05 0.76 0.3 0.34 0.06"
+      - "WHITE_CONCRETE -0.24 1.05 0.76 0.3 0.34 0.06"
+      - "BLACK_CONCRETE 0.24 1.02 0.8 0.14 0.18 0.05"
+      - "BLACK_CONCRETE -0.24 1.02 0.8 0.14 0.18 0.05"
+      - "BLACK_CONCRETE 0 0.72 0.76 0.5 0.09 0.05"
+  q:
+    projectile: {modele: rouleau, taille: 1.2}
+    effets:
+      - {quand: touche, anim: eclate, modele: feuille_repeinte, taille: 0.9}
+  w:
+    son: "item.bucket.empty_lava 1.3"
+    effets:
+      - {quand: impact, anim: envole, modele: pot_peinture, n: 5, taille: 0.8}
+      - {quand: impact, anim: fonce, modele: brosse_plate, n: 6, taille: 0.7}
+  e:
+    remplace: {LIME_STAINED_GLASSx7-c9a9: herisson_brosse}
+    effets:
+      - {quand: zone, anim: couronne, modele: brosse_plate, n: 6, taille: 0.5}
+  r:
+    remplace: {LIME_STAINED_GLASSx7-c9a9: pot_ressort}
+    effets:
+      - {quand: impact, anim: pluie, modele: feuille_repeinte, n: 8, taille: 0.7, duree: 30}
+      - {quand: lancer, anim: tourne, modele: echelle, n: 2, taille: 0.9, duree: 40}

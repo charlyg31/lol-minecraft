@@ -1,0 +1,180 @@
+# Darius : la forge du palais frappe la monnaie, la forge des nuages frappe la foudre
+god_king:
+  idee: "Forgeron royal : il bat la monnaie, pose les couronnes et scelle le trésor"
+  base:
+    verre: [RED_STAINED_GLASS, ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [RED_CONCRETE, RAW_GOLD_BLOCK, GOLD_BLOCK]
+    lumiere: SHROOMLIGHT
+    debris: [GOLD_BLOCK, RED_CONCRETE]
+    objets: [GOLD_INGOT, GOLD_NUGGET]
+    arme: GOLDEN
+    son: "block.anvil.use 1.3"
+  modeles:
+    marteau_monnaie:
+      - "DARK_OAK_PLANKS 0 0 0.75 0.16 0.16 2"
+      - "RED_CONCRETE 0 0 0 0.22 0.22 0.4"
+      - "GOLD_BLOCK 0 0 -0.28 0.28 0.28 0.18"
+      - "GOLD_BLOCK 0 0 1.95 0.6 1 0.6"
+      - "RED_CONCRETE 0 0 1.95 0.64 0.2 0.64"
+      - "YELLOW_CONCRETE 0 -0.62 1.95 0.76 0.26 0.76"
+      - "YELLOW_CONCRETE 0 0.62 1.95 0.76 0.26 0.76"
+      - "RED_CONCRETE 0 0.79 1.95 0.3 0.1 0.3"
+    piece:
+      - "GOLD_BLOCK 0 0.5 0 0.66 1 0.12"
+      - "GOLD_BLOCK 0 0.5 0 1 0.66 0.11"
+      - "GOLD_BLOCK 0 0.5 0 0.86 0.86 0.1"
+      - "RED_CONCRETE 0 0.36 0 0.5 0.12 0.2"
+      - "RED_CONCRETE 0 0.56 0 0.12 0.32 0.2"
+      - "RED_CONCRETE 0.19 0.52 0 0.1 0.24 0.2"
+      - "RED_CONCRETE -0.19 0.52 0 0.1 0.24 0.2"
+    couronne_roi:
+      - "GOLD_BLOCK 0 0.2 0.5 1.1 0.35 0.12"
+      - "GOLD_BLOCK 0 0.2 -0.5 1.1 0.35 0.12"
+      - "GOLD_BLOCK 0.5 0.2 0 0.12 0.35 0.9"
+      - "GOLD_BLOCK -0.5 0.2 0 0.12 0.35 0.9"
+      - "RED_WOOL 0 0.35 0 0.86 0.5 0.86"
+      - "GOLD_BLOCK 0.48 0.55 0.48 0.2 0.4 0.2"
+      - "GOLD_BLOCK -0.48 0.55 0.48 0.2 0.4 0.2"
+      - "GOLD_BLOCK 0.48 0.55 -0.48 0.2 0.4 0.2"
+      - "GOLD_BLOCK -0.48 0.55 -0.48 0.2 0.4 0.2"
+      - "GOLD_BLOCK 0 0.55 0.5 0.2 0.5 0.15"
+      - "REDSTONE_BLOCK 0 0.22 0.57 0.18 0.18 0.08"
+      - "LIGHT_BLUE_CONCRETE 0.33 0.22 0.57 0.13 0.13 0.08"
+      - "LIGHT_BLUE_CONCRETE -0.33 0.22 0.57 0.13 0.13 0.08"
+    enclume:
+      - "GRAY_CONCRETE 0 0.12 0 0.9 0.24 0.7"
+      - "GRAY_CONCRETE 0 0.38 0 0.5 0.34 0.4"
+      - "GRAY_CONCRETE 0 0.7 0 1.1 0.32 0.55"
+      - "GRAY_CONCRETE 0.72 0.74 0 0.4 0.2 0.3"
+      - "GOLD_BLOCK 0 0.88 0 1 0.07 0.5"
+      - "ORANGE_CONCRETE -0.1 0.97 0 0.4 0.12 0.2"
+    pince_forge:
+      - "GRAY_CONCRETE 0.2 0 0.4 0.12 0.14 1.3"
+      - "GRAY_CONCRETE -0.2 0 0.4 0.12 0.14 1.3"
+      - "RED_CONCRETE 0.2 0 -0.3 0.17 0.19 0.4"
+      - "RED_CONCRETE -0.2 0 -0.3 0.17 0.19 0.4"
+      - "GOLD_BLOCK 0 0 1.05 0.55 0.24 0.22"
+      - "GRAY_CONCRETE 0.36 0 1.5 0.13 0.18 0.75"
+      - "GRAY_CONCRETE -0.36 0 1.5 0.13 0.18 0.75"
+      - "GRAY_CONCRETE 0.24 0 1.92 0.32 0.18 0.13"
+      - "GRAY_CONCRETE -0.24 0 1.92 0.32 0.18 0.13"
+      - "ORANGE_CONCRETE 0 0 1.75 0.34 0.3 0.3"
+    coffre_tresor:
+      - "BROWN_TERRACOTTA 0 0.3 0 1.2 0.6 0.8"
+      - "GOLD_BLOCK 0 0.62 0.02 1.1 0.16 0.68"
+      - "BROWN_TERRACOTTA 0 1 -0.42 1.2 0.24 0.8 -70"
+      - "GOLD_BLOCK 0.45 0.31 0 0.12 0.62 0.84"
+      - "GOLD_BLOCK -0.45 0.31 0 0.12 0.62 0.84"
+      - "YELLOW_CONCRETE 0 0.45 0.42 0.24 0.28 0.08"
+      - "REDSTONE_BLOCK 0.2 0.76 0.1 0.18 0.18 0.18"
+      - "LIGHT_BLUE_CONCRETE -0.25 0.76 -0.02 0.18 0.18 0.18"
+  p:
+    effets:
+      - {quand: touche, anim: envole, modele: piece, taille: 0.3}
+  q:
+    remplace: {STRIPPED_DARK_OAK_LOGx7-367b: marteau_monnaie}
+    effets:
+      - {quand: coup, anim: fonce, modele: piece, n: 8, taille: 0.6}
+  w:
+    effets:
+      - {quand: lancer, anim: porte, modele: enclume, taille: 0.6, duree: 30}
+  e:
+    remplace: {STRIPPED_DARK_OAK_LOGx7-367b: pince_forge}
+    effets:
+      - {quand: lancer, anim: jaillit, modele: coffre_tresor, taille: 0.8, duree: 18}
+  r:
+    verre: [ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS, WHITE_STAINED_GLASS]
+    remplace: {STRIPPED_DARK_OAK_LOGx7-367b: marteau_monnaie}
+    effets:
+      - {quand: impact, anim: tombe, modele: couronne_roi, taille: 1.6, duree: 26}
+      - {quand: impact, anim: envole, modele: piece, n: 6, taille: 0.5}
+
+academy:
+  idee: "Forgeron de la tempête : sa forge flotte dans les nuages, il y plie les éclairs"
+  base:
+    verre: [GRAY_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [GRAY_CONCRETE, OXIDIZED_COPPER, COPPER_BLOCK]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [COPPER_BLOCK, GRAY_WOOL]
+    objets: [LIGHTNING_ROD, COPPER_INGOT]
+    arme: COPPER
+    son: "block.copper.hit 0.7"
+  modeles:
+    hache_foudre:
+      - "OXIDIZED_COPPER 0 0 0.75 0.15 0.15 2"
+      - "GRAY_CONCRETE 0 0 0 0.22 0.22 0.45"
+      - "COPPER_BLOCK 0 0 1.75 0.26 0.32 0.32"
+      - "YELLOW_CONCRETE 0 -0.3 1.65 0.13 0.4 0.55"
+      - "YELLOW_CONCRETE 0 -0.55 1.95 0.12 0.24 0.7"
+      - "YELLOW_CONCRETE 0 -0.8 1.7 0.13 0.36 0.35"
+      - "YELLOW_CONCRETE 0 -1.05 1.85 0.12 0.22 0.4"
+      - "OXIDIZED_COPPER 0 0.36 1.75 0.12 0.45 0.3"
+      - "COPPER_BLOCK 0 0.66 1.75 0.2 0.2 0.2"
+    soufflet:
+      - "COPPER_BLOCK 0 0 1.95 0.18 0.18 0.7"
+      - "GRAY_CONCRETE 0 0 1.55 0.4 0.36 0.24"
+      - "SPRUCE_PLANKS 0 0.34 0.75 0.9 0.12 1.45 16"
+      - "SPRUCE_PLANKS 0 -0.34 0.75 0.9 0.12 1.45 -16"
+      - "RED_WOOL 0 0 1.15 0.7 0.34 0.4"
+      - "RED_WOOL 0 0 0.75 0.74 0.56 0.36"
+      - "RED_WOOL 0 0 0.35 0.78 0.8 0.36"
+      - "SPRUCE_PLANKS 0 0.56 -0.2 0.2 0.12 0.6 16"
+      - "SPRUCE_PLANKS 0 -0.56 -0.2 0.2 0.12 0.6 -16"
+    nuage_forge:
+      - "GRAY_WOOL 0 0.5 0 1.3 0.5 0.8"
+      - "LIGHT_GRAY_WOOL 0.25 0.8 0 0.7 0.5 0.6"
+      - "LIGHT_GRAY_WOOL -0.35 0.72 0.05 0.5 0.4 0.6"
+      - "GRAY_WOOL 0.65 0.5 0 0.4 0.32 0.5"
+      - "BLACK_CONCRETE 0 0.44 0.4 0.5 0.36 0.06"
+      - "ORANGE_CONCRETE 0 0.36 0.43 0.38 0.16 0.05"
+      - "YELLOW_CONCRETE 0 0.44 0.45 0.16 0.12 0.04"
+      - "COPPER_BLOCK -0.35 1.08 -0.05 0.18 0.5 0.18"
+    eclair_forge:
+      - "YELLOW_CONCRETE 0.45 2.3 0 0.4 0.6 0.2"
+      - "YELLOW_CONCRETE 0.25 1.95 0 0.45 0.5 0.21"
+      - "YELLOW_CONCRETE 0.02 1.6 0 0.45 0.45 0.2"
+      - "YELLOW_CONCRETE 0.2 1.32 0 0.9 0.24 0.22"
+      - "YELLOW_CONCRETE 0.3 1.05 0 0.36 0.4 0.2"
+      - "YELLOW_CONCRETE 0.1 0.75 0 0.32 0.4 0.19"
+      - "YELLOW_CONCRETE -0.08 0.45 0 0.26 0.36 0.18"
+      - "YELLOW_CONCRETE -0.22 0.16 0 0.16 0.34 0.16"
+    girouette:
+      - "GRAY_CONCRETE 0 0.1 0 0.45 0.2 0.45"
+      - "GRAY_CONCRETE 0 0.6 0 0.08 0.9 0.08"
+      - "OXIDIZED_COPPER 0 0.7 0 1 0.07 0.07"
+      - "OXIDIZED_COPPER 0 0.7 0 0.071 0.071 1"
+      - "COPPER_BLOCK 0 1.08 0 0.08 0.1 1.1"
+      - "COPPER_BLOCK 0 1.08 0.55 0.09 0.32 0.16"
+      - "COPPER_BLOCK 0 1.34 0 0.1 0.36 0.5"
+      - "COPPER_BLOCK 0 1.6 0.2 0.1 0.3 0.2"
+      - "COPPER_BLOCK 0 1.55 -0.3 0.1 0.5 0.2"
+      - "RED_CONCRETE 0 1.8 0.2 0.08 0.14 0.24"
+      - "YELLOW_CONCRETE 0 1.62 0.36 0.08 0.08 0.14"
+    parapluie_acier:
+      - "GRAY_CONCRETE 0 0.55 0 0.08 1 0.08"
+      - "COPPER_BLOCK 0.12 0.08 0 0.3 0.1 0.1"
+      - "COPPER_BLOCK 0.24 0.18 0 0.1 0.2 0.101"
+      - "IRON_BLOCK 0 0.9 0 1.2 0.14 1.2"
+      - "IRON_BLOCK 0 1.03 0 0.86 0.14 0.86"
+      - "IRON_BLOCK 0 1.15 0 0.46 0.12 0.46"
+      - "YELLOW_CONCRETE 0 0.92 0 0.26 0.12 1.24"
+      - "YELLOW_CONCRETE 0 0.921 0 1.24 0.12 0.26"
+      - "COPPER_BLOCK 0 1.3 0 0.1 0.24 0.1"
+  q:
+    remplace: {STRIPPED_DARK_OAK_LOGx7-367b: hache_foudre}
+    effets:
+      - {quand: zone, anim: couronne, modele: girouette, n: 6, taille: 0.6, duree: 18}
+      - {quand: touche, anim: envole, modele: parapluie_acier, taille: 0.6}
+  w:
+    effets:
+      - {quand: lancer, anim: ronde, modele: parapluie_acier, n: 4, taille: 0.55, duree: 36}
+  e:
+    remplace: {STRIPPED_DARK_OAK_LOGx7-367b: soufflet}
+    effets:
+      - {quand: coup, anim: tourne, modele: girouette, taille: 0.9, duree: 20}
+  r:
+    verre: [BLUE_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS, WHITE_STAINED_GLASS]
+    remplace: {STRIPPED_DARK_OAK_LOGx7-367b: hache_foudre}
+    effets:
+      - {quand: lancer, anim: porte, modele: nuage_forge, taille: 1, duree: 40}
+      - {quand: impact, anim: tombe, modele: eclair_forge, n: 3, taille: 1.3, duree: 16}

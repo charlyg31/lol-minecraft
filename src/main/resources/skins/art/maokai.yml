@@ -1,0 +1,177 @@
+# Maokai : des sabots qui dansent au clair de lune, et des sabots taillés dans le cristal
+nuit:
+  idee: "Sabotier de la nuit étoilée : l'atelier s'anime quand il dort, sabots-veilleuses et étagère qui marche"
+  base:
+    verre: [BLUE_STAINED_GLASS, PURPLE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [BLUE_CONCRETE, STRIPPED_SPRUCE_WOOD, YELLOW_CONCRETE]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [STRIPPED_OAK_WOOD, BLUE_WOOL]
+    objets: [STRIPPED_OAK_LOG, CANDLE]
+    arme: WOODEN
+    son: "block.wood.step 0.7"
+  modeles:
+    sabot_nuit:
+      - "BLUE_CONCRETE 0 0.2 0.05 0.44 0.32 1"
+      - "BLUE_CONCRETE 0 0.34 0.3 0.42 0.26 0.5"
+      - "BLUE_CONCRETE 0 0.3 0.62 0.28 0.26 0.26 -30"
+      - "BLACK_CONCRETE 0 0.37 -0.2 0.3 0.06 0.44"
+      - "BLUE_CONCRETE 0 0.4 -0.42 0.42 0.2 0.1"
+      - "SPRUCE_PLANKS 0 0.04 -0.32 0.4 0.12 0.26"
+      - "YELLOW_CONCRETE 0 0.49 0.3 0.2 0.06 0.2"
+      - "YELLOW_CONCRETE 0.23 0.26 0.1 0.05 0.12 0.12"
+      - "YELLOW_CONCRETE -0.23 0.26 0.1 0.05 0.12 0.12"
+    sabot_veilleuse:
+      - "SPRUCE_PLANKS 0 0.2 0.05 0.5 0.34 0.9"
+      - "SPRUCE_PLANKS 0 0.38 0.34 0.46 0.22 0.4"
+      - "SPRUCE_PLANKS 0 0.36 0.62 0.28 0.22 0.26 -30"
+      - "WHITE_CONCRETE 0 0.6 -0.16 0.28 0.6 0.28"
+      - "ORANGE_CONCRETE 0 1 -0.16 0.18 0.24 0.18"
+      - "YELLOW_CONCRETE 0 1.14 -0.16 0.1 0.24 0.1"
+      - "BLACK_CONCRETE 0.12 0.4 0.56 0.07 0.12 0.06"
+      - "BLACK_CONCRETE -0.12 0.4 0.56 0.07 0.12 0.06"
+    rabot:
+      - "SPRUCE_PLANKS 0 0.2 0 0.44 0.32 1.3"
+      - "IRON_BLOCK 0 0.42 0.05 0.32 0.5 0.06 25"
+      - "RED_CONCRETE 0 0.5 -0.4 0.16 0.4 0.18 -15"
+      - "RED_CONCRETE 0 0.46 0.46 0.2 0.24 0.2"
+      - "SMOOTH_SANDSTONE 0 0.5 0.22 0.3 0.06 0.3 -30"
+      - "SMOOTH_SANDSTONE 0 0.64 0.32 0.3 0.22 0.06"
+      - "SMOOTH_SANDSTONE 0 0.74 0.2 0.3 0.06 0.24"
+    lune_berceuse:
+      - "YELLOW_CONCRETE 0 0.14 0 0.7 0.26 0.24"
+      - "YELLOW_CONCRETE -0.42 0.42 0 0.3 0.5 0.26"
+      - "YELLOW_CONCRETE -0.5 0.75 0 0.28 0.5 0.24"
+      - "YELLOW_CONCRETE -0.36 1.12 0 0.3 0.4 0.25"
+      - "YELLOW_CONCRETE -0.05 1.32 0 0.55 0.22 0.22"
+      - "YELLOW_CONCRETE 0.42 0.26 0 0.26 0.2 0.2"
+      - "BLUE_CONCRETE 0.1 1.5 0 0.4 0.2 0.3"
+      - "BLUE_CONCRETE 0.36 1.34 0 0.18 0.3 0.24"
+      - "WHITE_CONCRETE 0.38 1.12 0 0.18 0.18 0.18"
+      - "BLACK_CONCRETE -0.36 0.92 0.13 0.16 0.06 0.05"
+    etagere_sabots:
+      - "SPRUCE_PLANKS 1.1 1.3 0 0.14 2.6 0.7"
+      - "SPRUCE_PLANKS -1.1 1.3 0 0.14 2.6 0.7"
+      - "SPRUCE_PLANKS 0 0.2 0 2.1 0.12 0.68"
+      - "SPRUCE_PLANKS 0 1.05 0 2.1 0.12 0.68"
+      - "SPRUCE_PLANKS 0 1.9 0 2.1 0.12 0.68"
+      - "BLUE_CONCRETE 0 2.65 0 2.5 0.16 0.8"
+      - "YELLOW_CONCRETE 0 2.68 0.41 0.4 0.1 0.06"
+      - "RED_CONCRETE 0.6 0.44 0.1 0.36 0.36 0.8"
+      - "YELLOW_CONCRETE -0.1 0.44 0.1 0.36 0.36 0.8"
+      - "LIGHT_BLUE_CONCRETE -0.7 0.44 0.1 0.36 0.36 0.8"
+      - "LIME_CONCRETE 0.45 1.29 0.1 0.36 0.36 0.8"
+      - "PURPLE_CONCRETE -0.45 1.29 0.1 0.36 0.36 0.8"
+      - "ORANGE_CONCRETE 0.6 2.14 0.1 0.36 0.36 0.8"
+      - "PINK_CONCRETE -0.2 2.14 0.1 0.36 0.36 0.8"
+    copeau:
+      - "SMOOTH_SANDSTONE 0 0.06 0 0.3 0.09 0.8"
+      - "SMOOTH_SANDSTONE 0 0.36 0.42 0.3 0.62 0.09"
+      - "SMOOTH_SANDSTONE 0 0.68 0.12 0.3 0.09 0.62"
+      - "SMOOTH_SANDSTONE 0 0.5 -0.2 0.3 0.4 0.09"
+      - "SMOOTH_SANDSTONE 0 0.28 0 0.3 0.09 0.4"
+      - "SMOOTH_SANDSTONE 0 0.12 -0.5 0.3 0.09 0.36 20"
+      - "YELLOW_CONCRETE 0 0.45 0.12 0.2 0.18 0.18"
+  q:
+    effets:
+      - {quand: coup, anim: tourne, modele: rabot, taille: 1.1, duree: 18}
+      - {quand: impact, anim: fonce, modele: copeau, n: 4, taille: 0.6}
+  w:
+    effets:
+      - {quand: ruee, anim: traine, modele: sabot_nuit, n: 6, taille: 0.7}
+      - {quand: impact, anim: jaillit, modele: lune_berceuse, taille: 1, duree: 28}
+  e:
+    projectile: {modele: sabot_veilleuse, taille: 1}
+    remplace: {OAK_LOGx6-2d6b: sabot_veilleuse}
+    effets:
+      - {quand: impact, anim: envole, modele: copeau, n: 5, taille: 0.7}
+  r:
+    remplace: {MANGROVE_ROOTSx6-ee7e: etagere_sabots}
+    effets:
+      - {quand: lancer, anim: ronde, modele: sabot_nuit, n: 6, taille: 0.7, duree: 40}
+      - {quand: touche, anim: tombe, modele: lune_berceuse, taille: 1.1, duree: 20}
+
+cristal:
+  idee: "Sabotier de cristal : géodes qui éclosent, ciseau de verre et meule géante qui roule"
+  base:
+    verre: [PURPLE_STAINED_GLASS, MAGENTA_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS]
+    blocs: [PURPLE_CONCRETE, AMETHYST_BLOCK, CALCITE]
+    lumiere: PEARLESCENT_FROGLIGHT
+    debris: [AMETHYST_BLOCK, CALCITE]
+    objets: [AMETHYST_SHARD, PRISMARINE_CRYSTALS]
+    arme: DIAMOND
+    son: "block.amethyst_block.resonate 1.1"
+  modeles:
+    sabot_cristal:
+      - "LIGHT_BLUE_STAINED_GLASS 0 0.22 0.05 0.46 0.36 1"
+      - "LIGHT_BLUE_CONCRETE 0 0.4 0.34 0.42 0.2 0.44"
+      - "LIGHT_BLUE_CONCRETE 0 0.38 0.62 0.26 0.26 0.24 -30"
+      - "WHITE_CONCRETE 0 0.05 0.05 0.4 0.08 0.94"
+      - "LIGHT_BLUE_CONCRETE 0 0.42 -0.44 0.44 0.16 0.1"
+      - "MAGENTA_CONCRETE 0 0.56 0.34 0.2 0.16 0.2"
+      - "WHITE_CONCRETE 0 0.66 0.34 0.1 0.08 0.1"
+    ciseau_verre:
+      - "PURPLE_CONCRETE 0 1.75 0 0.34 0.12 0.34"
+      - "MAGENTA_CONCRETE 0 1.4 0 0.26 0.6 0.26"
+      - "GOLD_BLOCK 0 1.08 0 0.3 0.1 0.3"
+      - "LIGHT_BLUE_CONCRETE 0 0.65 0 0.22 0.8 0.1"
+      - "LIGHT_BLUE_CONCRETE 0 0.22 0 0.34 0.26 0.09"
+      - "WHITE_CONCRETE 0 0.05 0 0.34 0.1 0.06"
+      - "MAGENTA_CONCRETE 0.45 0.2 0.1 0.18 0.4 0.18 15"
+      - "PURPLE_CONCRETE -0.45 0.26 -0.05 0.2 0.52 0.2 -15"
+    etau:
+      - "GRAY_CONCRETE 0 0.14 0 1.2 0.28 0.5"
+      - "PURPLE_CONCRETE 0.48 0.62 0 0.26 0.72 0.6"
+      - "PURPLE_CONCRETE -0.48 0.62 0 0.26 0.72 0.6"
+      - "LIGHT_BLUE_CONCRETE 0.31 0.76 0 0.1 0.4 0.56"
+      - "LIGHT_BLUE_CONCRETE -0.31 0.76 0 0.1 0.4 0.56"
+      - "IRON_BLOCK 0.85 0.55 0 0.6 0.12 0.12"
+      - "IRON_BLOCK 1.12 0.55 0 0.08 0.08 0.6"
+      - "GOLD_BLOCK 1.12 0.55 0.32 0.14 0.14 0.12"
+      - "GOLD_BLOCK 1.12 0.55 -0.32 0.14 0.14 0.12"
+    geode_eclose:
+      - "GRAY_CONCRETE 0 0.25 0 0.76 0.4 0.66"
+      - "GRAY_CONCRETE 0 0.1 0 0.5 0.16 0.5"
+      - "WHITE_CONCRETE 0 0.44 0 0.62 0.08 0.52"
+      - "PURPLE_CONCRETE 0 0.7 0 0.2 0.56 0.2"
+      - "MAGENTA_CONCRETE 0.2 0.6 0.06 0.15 0.36 0.15 12"
+      - "MAGENTA_CONCRETE -0.2 0.63 -0.04 0.15 0.42 0.15 -12"
+      - "PINK_CONCRETE 0.04 0.56 0.2 0.13 0.26 0.13 20"
+      - "LIGHT_BLUE_CONCRETE 0.16 0.28 0.34 0.12 0.14 0.05"
+      - "LIGHT_BLUE_CONCRETE -0.16 0.28 0.34 0.12 0.14 0.05"
+    meule_polir:
+      - "PURPLE_CONCRETE 0 1.2 0 0.5 2 1.1"
+      - "PURPLE_CONCRETE 0 1.2 0 0.49 1.1 2"
+      - "PURPLE_CONCRETE 0 1.2 0 0.48 1.65 1.65"
+      - "LIGHT_BLUE_CONCRETE 0 1.2 0 0.56 0.7 0.7"
+      - "GOLD_BLOCK 0 1.2 0 1.9 0.18 0.18"
+      - "SPRUCE_PLANKS 0.8 0.65 0 0.2 1.3 0.3"
+      - "SPRUCE_PLANKS -0.8 0.65 0 0.2 1.3 0.3"
+      - "SPRUCE_PLANKS 0.8 0.08 0 0.3 0.16 1.6"
+      - "SPRUCE_PLANKS -0.8 0.08 0 0.3 0.16 1.6"
+      - "WHITE_CONCRETE 0.4 1.5 1 0.12 0.12 0.4 20"
+      - "WHITE_CONCRETE -0.4 1.1 1.1 0.12 0.12 0.4 -20"
+    diamant_taille:
+      - "LIGHT_BLUE_CONCRETE 0 0.95 0 0.5 0.12 0.5"
+      - "LIGHT_BLUE_CONCRETE 0 0.8 0 0.84 0.2 0.84"
+      - "CYAN_CONCRETE 0 0.6 0 0.62 0.22 0.62"
+      - "CYAN_CONCRETE 0 0.4 0 0.4 0.22 0.4"
+      - "CYAN_CONCRETE 0 0.2 0 0.18 0.22 0.18"
+      - "WHITE_CONCRETE 0.18 0.93 0.18 0.2 0.12 0.2"
+  q:
+    effets:
+      - {quand: coup, anim: envole, modele: diamant_taille, n: 3, taille: 0.6}
+      - {quand: impact, anim: jaillit, modele: ciseau_verre, taille: 0.8}
+  w:
+    effets:
+      - {quand: ruee, anim: traine, modele: sabot_cristal, n: 6, taille: 0.7}
+      - {quand: impact, anim: jaillit, modele: etau, taille: 1.3, duree: 28}
+  e:
+    projectile: {modele: geode_eclose, taille: 0.9, roule: true}
+    remplace: {OAK_LOGx6-2d6b: geode_eclose}
+    effets:
+      - {quand: impact, anim: fonce, modele: diamant_taille, n: 6, taille: 0.6}
+  r:
+    remplace: {MANGROVE_ROOTSx6-ee7e: meule_polir}
+    effets:
+      - {quand: lancer, anim: porte, modele: sabot_cristal, taille: 1.1, duree: 36}
+      - {quand: impact, anim: eclate, modele: ciseau_verre, n: 2, taille: 0.8}

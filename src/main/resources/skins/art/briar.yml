@@ -1,0 +1,187 @@
+# Briar : deux confiseuses gourmandes
+nuit:
+  idee: "Confiseuse de la nuit étoilée : sucette-lune, barbe à papa nébuleuse et bonbon comète"
+  base:
+    verre: [BLUE_STAINED_GLASS, PURPLE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [BLUE_CONCRETE, PURPLE_CONCRETE, YELLOW_CONCRETE]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [YELLOW_CONCRETE, BLUE_CONCRETE]
+    objets: [SUGAR, COOKIE]
+    arme: GOLDEN
+    son: "block.amethyst_block.chime 1.4"
+  modeles:
+    sucette_lune:                 # croissant de sucre sur un bâton
+      - "WHITE_CONCRETE 0 0.4 0 0.09 0.8 0.09"
+      - "YELLOW_CONCRETE 0 0.86 0 0.5 0.2 0.2"
+      - "YELLOW_CONCRETE -0.26 1.12 0 0.26 0.52 0.2"
+      - "YELLOW_CONCRETE 0 1.38 0 0.5 0.2 0.2"
+      - "YELLOW_CONCRETE 0.28 0.94 0 0.18 0.16 0.18"
+      - "YELLOW_CONCRETE 0.28 1.3 0 0.18 0.16 0.18"
+      - "WHITE_CONCRETE -0.26 1.24 0.1 0.1 0.18 0.03"
+      - "BLUE_CONCRETE 0 0.68 0 0.26 0.1 0.12"
+    etoile_sucre:                 # étoile à cinq branches
+      - "YELLOW_CONCRETE 0 0.45 0 0.4 0.4 0.2"
+      - "YELLOW_CONCRETE 0 0.75 0 0.16 0.3 0.17"
+      - "YELLOW_CONCRETE 0.32 0.52 0 0.36 0.15 0.17"
+      - "YELLOW_CONCRETE -0.32 0.52 0 0.36 0.15 0.17"
+      - "YELLOW_CONCRETE 0.18 0.18 0 0.16 0.3 0.17"
+      - "YELLOW_CONCRETE -0.18 0.18 0 0.16 0.3 0.17"
+      - "WHITE_CONCRETE 0 0.46 0.09 0.2 0.2 0.06"
+    barbe_nebuleuse:              # barbe à papa bleue et violette, piquée d'étoiles
+      - "WHITE_CONCRETE 0 0.25 0 0.1 0.5 0.1"
+      - "BIRCH_PLANKS 0 0.45 0 0.2 0.2 0.2"
+      - "BLUE_WOOL 0 0.7 0 0.56 0.32 0.56"
+      - "PURPLE_WOOL 0.06 0.95 0 0.74 0.3 0.7"
+      - "MAGENTA_WOOL -0.06 1.2 0.03 0.6 0.28 0.6"
+      - "PINK_WOOL 0.02 1.42 0 0.36 0.24 0.36"
+      - "YELLOW_CONCRETE 0.2 0.98 0.35 0.1 0.1 0.06"
+      - "YELLOW_CONCRETE -0.18 1.22 0.33 0.09 0.09 0.06"
+      - "YELLOW_CONCRETE -0.1 0.72 0.28 0.08 0.08 0.06"
+    chocolat_lune:                # plaque de chocolat, une mâchoire en haut, une en bas
+      - "BROWN_CONCRETE 0 0 0 1.1 0.2 0.9"
+      - "BROWN_TERRACOTTA 0.28 0 0.23 0.44 0.3 0.36"
+      - "BROWN_TERRACOTTA -0.28 0 0.23 0.44 0.3 0.36"
+      - "BROWN_TERRACOTTA 0.28 0 -0.22 0.44 0.3 0.36"
+      - "BROWN_TERRACOTTA -0.28 0 -0.22 0.44 0.3 0.36"
+      - "YELLOW_CONCRETE 0.28 0 0.23 0.18 0.4 0.14"
+      - "YELLOW_CONCRETE -0.28 0 0.23 0.18 0.4 0.14"
+      - "WHITE_CONCRETE 0.36 0 0.5 0.16 0.44 0.14"
+      - "WHITE_CONCRETE -0.36 0 0.5 0.16 0.44 0.14"
+      - "WHITE_CONCRETE 0 0 0.5 0.16 0.4 0.14"
+    bocal_etoiles:
+      - "PURPLE_CONCRETE 0 0.05 0 0.72 0.1 0.72"
+      - "LIGHT_BLUE_STAINED_GLASS 0 0.5 0 0.7 0.8 0.7"
+      - "YELLOW_CONCRETE 0.15 0.22 0.1 0.2 0.2 0.2"
+      - "YELLOW_CONCRETE -0.15 0.36 -0.05 0.2 0.2 0.2"
+      - "MAGENTA_CONCRETE 0.12 0.52 -0.1 0.2 0.2 0.2"
+      - "YELLOW_CONCRETE -0.08 0.66 0.12 0.2 0.2 0.2"
+      - "WHITE_CONCRETE -0.16 0.18 0.18 0.18 0.18 0.18"
+      - "PURPLE_CONCRETE 0 0.96 0 0.6 0.14 0.6"
+      - "YELLOW_CONCRETE 0 1.09 0 0.18 0.14 0.18"
+    comete:                       # gros bonbon emballé, traîne de papier doré
+      - "PURPLE_CONCRETE 0 0 1 1 1 1"
+      - "MAGENTA_CONCRETE 0 0 1 1.08 0.26 1.08"
+      - "YELLOW_CONCRETE 0 0 1 0.26 1.1 1.1"
+      - "YELLOW_CONCRETE 0 0 1.65 0.6 0.6 0.22"
+      - "YELLOW_CONCRETE 0 0 1.85 0.9 0.9 0.12"
+      - "YELLOW_CONCRETE 0 0 0.35 0.5 0.5 0.3"
+      - "ORANGE_CONCRETE 0 0 0 0.9 0.2 0.5"
+      - "ORANGE_CONCRETE 0 0 0 0.2 0.9 0.5"
+      - "YELLOW_CONCRETE 0.3 0.2 -0.6 0.16 0.16 0.9"
+      - "YELLOW_CONCRETE -0.3 0.1 -0.7 0.16 0.16 1.1"
+      - "WHITE_CONCRETE 0 -0.25 -0.65 0.14 0.14 1"
+  p:
+    effets:
+      - {quand: touche, anim: envole, modele: etoile_sucre, taille: 0.35}
+  q:
+    effets:
+      - {quand: impact, anim: tombe, modele: sucette_lune, taille: 1.2, duree: 18}
+      - {quand: ruee, anim: traine, modele: etoile_sucre, n: 5, taille: 0.6}
+  w:
+    remplace: {RED_NETHER_BRICKSx7-e004: chocolat_lune}
+    effets:
+      - {quand: lancer, anim: porte, modele: bocal_etoiles, taille: 0.8, duree: 40}
+      - {quand: coup, anim: eclate, modele: etoile_sucre, taille: 0.8}
+  e:
+    effets:
+      - {quand: lancer, anim: porte, modele: barbe_nebuleuse, taille: 0.9, duree: 24}
+      - {quand: coup, anim: fonce, modele: barbe_nebuleuse, n: 3, taille: 0.6}
+  r:
+    remplace: {REDSTONE_BLOCKx8-48ef: comete, RED_NETHER_BRICKSx7-e004: chocolat_lune}
+    effets:
+      - {quand: zone, anim: couronne, modele: sucette_lune, n: 5, taille: 0.6}
+      - {quand: impact, anim: jaillit, modele: bocal_etoiles, n: 4, taille: 1.1, duree: 24}
+
+corail:
+  idee: "Confiseuse des coraux : poissons gélifiés, corail en sucre d'orge et requin à la guimauve"
+  base:
+    verre: [CYAN_STAINED_GLASS, PINK_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [CYAN_CONCRETE, PINK_CONCRETE, WHITE_WOOL]
+    lumiere: SEA_LANTERN
+    debris: [BRAIN_CORAL_BLOCK, SLIME_BLOCK]
+    objets: [TROPICAL_FISH, SUGAR]
+    arme: DIAMOND
+    son: "block.slime_block.hit 1.4"
+  modeles:
+    poisson_gelifie:
+      - "ORANGE_CONCRETE 0 0.4 0 0.3 0.44 0.6"
+      - "ORANGE_CONCRETE 0 0.4 0.04 0.28 0.28 0.9"
+      - "WHITE_CONCRETE 0 0.4 0.1 0.32 0.46 0.12"
+      - "ORANGE_CONCRETE 0 0.54 -0.55 0.12 0.24 0.26 35"
+      - "ORANGE_CONCRETE 0 0.26 -0.55 0.12 0.24 0.26 -35"
+      - "YELLOW_CONCRETE 0 0.68 -0.05 0.1 0.2 0.4"
+      - "BLACK_CONCRETE 0.15 0.46 0.34 0.05 0.1 0.1"
+      - "BLACK_CONCRETE -0.15 0.46 0.34 0.05 0.1 0.1"
+    corail_orge:                  # sucre d'orge rayé qui pousse en branches
+      - "WHITE_CONCRETE 0 0.6 0 0.18 1.2 0.18"
+      - "RED_CONCRETE 0 0.25 0 0.2 0.14 0.2"
+      - "RED_CONCRETE 0 0.65 0 0.2 0.14 0.2"
+      - "RED_CONCRETE 0 1.05 0 0.2 0.14 0.2"
+      - "WHITE_CONCRETE 0.25 0.5 0 0.4 0.15 0.15"
+      - "RED_CONCRETE 0.4 0.72 0 0.16 0.44 0.16"
+      - "WHITE_CONCRETE 0.4 1 0 0.15 0.14 0.15"
+      - "WHITE_CONCRETE -0.25 0.82 0 0.4 0.15 0.15"
+      - "RED_CONCRETE -0.4 1.05 0 0.16 0.46 0.16"
+      - "WHITE_CONCRETE -0.4 1.33 0 0.15 0.12 0.15"
+    huitre_nougat:                # coquille ouverte, perle de sucre
+      - "PINK_CONCRETE 0 0.1 0.1 0.9 0.16 0.7"
+      - "WHITE_CONCRETE 0 0.19 0.1 0.74 0.08 0.56"
+      - "PINK_CONCRETE 0 0.5 -0.32 0.9 0.7 0.14 -15"
+      - "PINK_CONCRETE 0 0.85 -0.44 0.6 0.18 0.14 -15"
+      - "WHITE_CONCRETE 0.2 0.5 -0.24 0.06 0.62 0.06 -15"
+      - "WHITE_CONCRETE -0.2 0.5 -0.24 0.06 0.62 0.06 -15"
+      - "PEARLESCENT_FROGLIGHT 0 0.36 0.12 0.28 0.28 0.28"
+    guimauve_etoile:              # étoile de mer en guimauve bicolore
+      - "PINK_WOOL 0 0.45 0 0.42 0.42 0.24"
+      - "PINK_WOOL 0 0.78 0 0.2 0.36 0.2"
+      - "PINK_WOOL 0.36 0.52 0 0.4 0.18 0.2"
+      - "PINK_WOOL -0.36 0.52 0 0.4 0.18 0.2"
+      - "PINK_WOOL 0.2 0.16 0 0.18 0.34 0.2"
+      - "PINK_WOOL -0.2 0.16 0 0.18 0.34 0.2"
+      - "WHITE_WOOL 0 0.47 0.11 0.24 0.24 0.06"
+      - "WHITE_WOOL 0 0.8 0.09 0.09 0.09 0.06"
+      - "WHITE_WOOL 0.42 0.52 0.09 0.09 0.09 0.06"
+      - "WHITE_WOOL -0.42 0.52 0.09 0.09 0.09 0.06"
+    dentier_bonbon:               # gencives en bonbon, dents des deux côtés
+      - "RED_CONCRETE 0 0 0 1.1 0.24 0.5"
+      - "RED_CONCRETE 0 0 0.3 0.8 0.24 0.5"
+      - "PINK_CONCRETE 0 0 -0.05 0.6 0.3 0.4"
+      - "WHITE_CONCRETE 0.13 0 0.56 0.2 0.5 0.12"
+      - "WHITE_CONCRETE -0.13 0 0.56 0.2 0.5 0.12"
+      - "WHITE_CONCRETE 0.42 0 0.4 0.16 0.54 0.18"
+      - "WHITE_CONCRETE -0.42 0 0.4 0.16 0.54 0.18"
+      - "WHITE_CONCRETE 0.5 0 0.1 0.14 0.44 0.22"
+      - "WHITE_CONCRETE -0.5 0 0.1 0.14 0.44 0.22"
+    requin_guimauve:              # requin gélifié, dessous blanc
+      - "LIGHT_BLUE_CONCRETE 0 0.1 0.2 0.9 0.6 1.6"
+      - "WHITE_WOOL 0 -0.2 0.2 0.86 0.26 1.5"
+      - "LIGHT_BLUE_CONCRETE 0 0.1 1.2 0.7 0.44 0.6"
+      - "RED_CONCRETE 0 -0.15 1.1 0.6 0.12 0.66"
+      - "WHITE_CONCRETE 0 -0.23 1.36 0.56 0.1 0.12"
+      - "LIGHT_BLUE_CONCRETE 0 0.65 0.1 0.14 0.7 0.5 -30"
+      - "LIGHT_BLUE_CONCRETE 0.7 -0.1 0.3 0.7 0.12 0.4"
+      - "LIGHT_BLUE_CONCRETE -0.7 -0.1 0.3 0.7 0.12 0.4"
+      - "LIGHT_BLUE_CONCRETE 0 0.1 -0.85 0.4 0.36 0.7"
+      - "LIGHT_BLUE_CONCRETE 0 0.45 -1.3 0.14 0.9 0.3 -30"
+      - "BLACK_CONCRETE 0.44 0.22 0.85 0.06 0.14 0.14"
+      - "BLACK_CONCRETE -0.44 0.22 0.85 0.06 0.14 0.14"
+  p:
+    effets:
+      - {quand: touche, anim: envole, modele: poisson_gelifie, taille: 0.35}
+  q:
+    effets:
+      - {quand: ruee, anim: traine, modele: poisson_gelifie, n: 5, taille: 0.7}
+      - {quand: impact, anim: eclate, modele: guimauve_etoile, taille: 1.2}
+  w:
+    remplace: {RED_NETHER_BRICKSx7-e004: dentier_bonbon}
+    effets:
+      - {quand: lancer, anim: ronde, modele: poisson_gelifie, n: 4, taille: 0.5, duree: 40}
+  e:
+    effets:
+      - {quand: lancer, anim: porte, modele: huitre_nougat, taille: 0.9, duree: 24}
+      - {quand: coup, anim: jaillit, modele: corail_orge, n: 2, taille: 0.8, duree: 14}
+  r:
+    remplace: {REDSTONE_BLOCKx8-48ef: requin_guimauve, RED_NETHER_BRICKSx7-e004: dentier_bonbon}
+    effets:
+      - {quand: zone, anim: tourne, modele: huitre_nougat, taille: 1}
+      - {quand: impact, anim: couronne, modele: corail_orge, n: 7, taille: 1, duree: 26}

@@ -1,0 +1,175 @@
+# Talon : le fil tendu entre les étoiles et le numéro de jonglage en verre
+nuit:
+  idee: "Funambule de la nuit étoilée : il marche sur un fil tendu entre les étoiles, chapiteau au clair de lune"
+  base:
+    verre: [BLUE_STAINED_GLASS, PURPLE_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [BLUE_CONCRETE, LAPIS_BLOCK, WHITE_CONCRETE]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [LAPIS_BLOCK, WHITE_WOOL]
+    objets: [GLOWSTONE_DUST, FIREWORK_STAR]
+    arme: IRON
+    son: "block.note_block.xylophone 1.1"
+  modeles:
+    etoile_filante:           # à plat, tourne comme un disque, avec sa queue
+      - "YELLOW_CONCRETE 0 0.3 0.3 0.34 0.16 0.34"
+      - "YELLOW_CONCRETE 0 0.3 0.6 0.16 0.14 0.34"
+      - "YELLOW_CONCRETE 0.32 0.3 0.34 0.34 0.14 0.16"
+      - "YELLOW_CONCRETE -0.32 0.3 0.34 0.34 0.14 0.16"
+      - "YELLOW_CONCRETE 0.2 0.3 0.06 0.16 0.14 0.3"
+      - "YELLOW_CONCRETE -0.2 0.3 0.06 0.16 0.14 0.3"
+      - "OCHRE_FROGLIGHT 0 0.32 0.3 0.2 0.2 0.2"
+      - "LIGHT_BLUE_CONCRETE 0 0.3 -0.35 0.1 0.08 0.6"
+      - "PURPLE_CONCRETE 0.18 0.3 -0.45 0.08 0.07 0.5"
+      - "PURPLE_CONCRETE -0.18 0.3 -0.45 0.08 0.07 0.5"
+    monocycle:
+      - "BLACK_CONCRETE 0 0.72 0 0.12 0.12 0.32"
+      - "BLACK_CONCRETE 0 0.62 0.24 0.12 0.12 0.32 45"
+      - "BLACK_CONCRETE 0 0.38 0.34 0.12 0.12 0.32 90"
+      - "BLACK_CONCRETE 0 0.14 0.24 0.12 0.12 0.32 -45"
+      - "BLACK_CONCRETE 0 0.05 0 0.12 0.12 0.32"
+      - "BLACK_CONCRETE 0 0.14 -0.24 0.12 0.12 0.32 45"
+      - "BLACK_CONCRETE 0 0.38 -0.34 0.12 0.12 0.32 90"
+      - "BLACK_CONCRETE 0 0.62 -0.24 0.12 0.12 0.32 -45"
+      - "YELLOW_CONCRETE 0 0.38 0 0.24 0.16 0.16"
+      - "WHITE_CONCRETE 0.13 0.8 0 0.06 0.9 0.1"
+      - "WHITE_CONCRETE -0.13 0.8 0 0.06 0.9 0.1"
+      - "WHITE_CONCRETE 0 1.28 0 0.32 0.08 0.12"
+      - "PURPLE_CONCRETE 0 1.4 0 0.3 0.16 0.54"
+      - "BLUE_CONCRETE 0.28 0.38 0.12 0.24 0.07 0.16"
+      - "BLUE_CONCRETE -0.28 0.38 -0.12 0.24 0.07 0.16"
+    trapeze_lune:             # la lune sert de balançoire
+      - "YELLOW_CONCRETE 0 0.2 0 0.9 0.24 0.2"
+      - "YELLOW_CONCRETE 0.5 0.42 0 0.26 0.4 0.2"
+      - "YELLOW_CONCRETE -0.5 0.42 0 0.26 0.4 0.2"
+      - "YELLOW_CONCRETE 0.62 0.76 0 0.16 0.4 0.18"
+      - "YELLOW_CONCRETE -0.62 0.76 0 0.16 0.4 0.18"
+      - "WHITE_CONCRETE 0.62 1.3 0 0.05 0.8 0.05"
+      - "WHITE_CONCRETE -0.62 1.3 0 0.05 0.8 0.05"
+      - "SPRUCE_PLANKS 0 1.7 0 1.5 0.1 0.1"
+      - "PURPLE_WOOL 0 0.36 0 0.6 0.1 0.34"
+    projecteur:
+      - "GRAY_CONCRETE 0 0.05 0 0.7 0.1 0.7"
+      - "GRAY_CONCRETE 0.34 0.4 0 0.08 0.66 0.14"
+      - "GRAY_CONCRETE -0.34 0.4 0 0.08 0.66 0.14"
+      - "BLUE_CONCRETE 0 0.66 -0.05 0.54 0.54 0.6 -30"
+      - "OCHRE_FROGLIGHT 0 0.84 0.24 0.44 0.44 0.1 -30"
+      - "YELLOW_STAINED_GLASS 0 1.06 0.62 0.6 0.6 0.7 -30"
+    chapiteau:
+      - "WHITE_WOOL 0 0.4 0 1.4 0.76 1.4"
+      - "BLUE_WOOL 0 0.4 0 0.4 0.75 1.46"
+      - "BLUE_WOOL 0 0.4 0 1.46 0.75 0.4"
+      - "PURPLE_WOOL 0 0.86 0 1.66 0.18 1.66"
+      - "WHITE_WOOL 0 1.04 0 1.2 0.2 1.2"
+      - "PURPLE_WOOL 0 1.24 0 0.76 0.22 0.76"
+      - "WHITE_WOOL 0 1.44 0 0.36 0.22 0.36"
+      - "SPRUCE_PLANKS 0 1.74 0 0.07 0.46 0.07"
+      - "YELLOW_CONCRETE 0.18 1.86 0 0.32 0.2 0.05"
+      - "BLACK_CONCRETE 0 0.3 0.72 0.24 0.58 0.05"
+    balancier:                # longue perche du funambule, une étoile à chaque bout
+      - "WHITE_CONCRETE 0 0.4 0 2.6 0.1 0.1"
+      - "PURPLE_CONCRETE 0 0.4 0 0.6 0.14 0.14"
+      - "YELLOW_CONCRETE 1.36 0.4 0 0.44 0.16 0.14"
+      - "YELLOW_CONCRETE 1.36 0.4 0 0.16 0.44 0.15"
+      - "YELLOW_CONCRETE -1.36 0.4 0 0.44 0.16 0.14"
+      - "YELLOW_CONCRETE -1.36 0.4 0 0.16 0.44 0.15"
+      - "BLUE_WOOL 0.9 0.22 0 0.12 0.3 0.06"
+      - "BLUE_WOOL -0.9 0.22 0 0.12 0.3 0.06"
+  q:
+    effets:
+      - {quand: lancer, anim: porte, modele: balancier, taille: 0.8, duree: 20}
+      - {quand: touche, anim: eclate, modele: projecteur, taille: 0.9}
+  w:
+    projectile: {modele: etoile_filante, taille: 1}
+    effets:
+      - {quand: lancer, anim: ronde, modele: trapeze_lune, n: 2, taille: 0.5}
+  e:
+    effets:
+      - {quand: lancer, anim: traine, modele: monocycle, n: 3, taille: 0.8}
+  r:
+    projectile: {modele: etoile_filante, taille: 1.1}
+    effets:
+      - {quand: zone, anim: couronne, modele: projecteur, n: 8, taille: 0.8, duree: 50}
+      - {quand: impact, anim: tombe, modele: chapiteau, taille: 1.2, duree: 14}
+
+cristal:
+  idee: "Funambule de cristal : jonglage en équilibre, quilles et diabolos de verre qu'il ne faut pas casser"
+  base:
+    verre: [PURPLE_STAINED_GLASS, MAGENTA_STAINED_GLASS, PINK_STAINED_GLASS]
+    blocs: [PURPLE_CONCRETE, AMETHYST_BLOCK, CALCITE]
+    lumiere: PEARLESCENT_FROGLIGHT
+    debris: [AMETHYST_BLOCK, CALCITE]
+    objets: [AMETHYST_SHARD, PINK_DYE]
+    arme: DIAMOND
+    son: "block.glass.hit 1.3"
+  modeles:
+    quille:                   # couchée, la tête vers l'avant : elle tourne en vol
+      - "PINK_CONCRETE 0 0.4 -0.55 0.2 0.2 0.12"
+      - "PINK_CONCRETE 0 0.4 -0.3 0.34 0.34 0.4"
+      - "WHITE_CONCRETE 0 0.4 -0.06 0.38 0.38 0.12"
+      - "MAGENTA_CONCRETE 0 0.4 0.12 0.28 0.28 0.26"
+      - "WHITE_CONCRETE 0 0.4 0.36 0.14 0.14 0.3"
+      - "PURPLE_CONCRETE 0 0.4 0.58 0.22 0.22 0.2"
+    diabolo:                  # deux coupes dos à dos
+      - "MAGENTA_CONCRETE 0.44 0.45 0 0.14 0.8 0.8"
+      - "PINK_CONCRETE 0.3 0.45 0 0.16 0.56 0.56"
+      - "WHITE_CONCRETE 0.17 0.45 0 0.14 0.32 0.32"
+      - "GOLD_BLOCK 0 0.45 0 0.24 0.16 0.16"
+      - "WHITE_CONCRETE -0.17 0.45 0 0.14 0.32 0.32"
+      - "PINK_CONCRETE -0.3 0.45 0 0.16 0.56 0.56"
+      - "MAGENTA_CONCRETE -0.44 0.45 0 0.14 0.8 0.8"
+    ombrelle:
+      - "GOLD_BLOCK 0 0.6 0 0.07 1.2 0.07"
+      - "GOLD_BLOCK 0 0.06 0.08 0.07 0.08 0.22"
+      - "PINK_CONCRETE 0 1.1 0 1.2 0.1 0.8"
+      - "PINK_CONCRETE 0 1.1 0 0.8 0.101 1.2"
+      - "WHITE_CONCRETE 0 1.2 0 0.84 0.12 0.84"
+      - "MAGENTA_CONCRETE 0 1.31 0 0.44 0.12 0.44"
+      - "GOLD_BLOCK 0 1.43 0 0.12 0.16 0.12"
+      - "WHITE_WOOL 0.52 1.02 0 0.1 0.12 0.5"
+      - "WHITE_WOOL -0.52 1.02 0 0.1 0.12 0.5"
+    fil_tendu:                # le fil entre deux poteaux, un chausson dessus
+      - "PURPLE_CONCRETE 0.9 0.4 0 0.12 0.8 0.12"
+      - "PURPLE_CONCRETE -0.9 0.4 0 0.12 0.8 0.12"
+      - "GOLD_BLOCK 0.9 0.86 0 0.2 0.14 0.2"
+      - "GOLD_BLOCK -0.9 0.86 0 0.2 0.14 0.2"
+      - "WHITE_CONCRETE 0 0.74 0 1.7 0.05 0.05"
+      - "PINK_CONCRETE 0.1 0.84 0 0.5 0.14 0.18"
+      - "PINK_CONCRETE -0.12 0.95 0 0.14 0.16 0.17"
+      - "MAGENTA_CONCRETE -0.12 1.14 0 0.06 0.26 0.2"
+    assiette_tournante:
+      - "GOLD_BLOCK 0 0.55 0 0.07 1.1 0.07"
+      - "PURPLE_CONCRETE 0 0.05 0 0.5 0.1 0.5"
+      - "WHITE_CONCRETE 0 1.14 0 0.5 0.08 0.5"
+      - "WHITE_CONCRETE 0 1.2 0 1.1 0.08 0.7"
+      - "WHITE_CONCRETE 0 1.2 0 0.7 0.081 1.1"
+      - "PINK_CONCRETE 0 1.25 0 0.6 0.06 0.6"
+      - "MAGENTA_CONCRETE 0 1.29 0 0.26 0.06 0.26"
+    podium_etoile:
+      - "PURPLE_CONCRETE 0 0.16 0 1.5 0.32 1.5"
+      - "PINK_STAINED_GLASS 0 0.5 0 1.1 0.4 1.1"
+      - "GOLD_BLOCK 0 0.74 0 1.2 0.08 1.2"
+      - "MAGENTA_CONCRETE 0 0.9 0 0.7 0.24 0.7"
+      - "PEARLESCENT_FROGLIGHT 0 1.3 0 0.3 0.3 0.3"
+      - "PINK_CONCRETE 0 1.3 0 0.9 0.14 0.14"
+      - "PINK_CONCRETE 0 1.3 0 0.14 0.9 0.14"
+      - "PINK_CONCRETE 0 1.3 0 0.14 0.14 0.9"
+      - "AMETHYST_BLOCK 0.6 0.46 0.6 0.16 0.3 0.16"
+      - "AMETHYST_BLOCK -0.6 0.46 0.6 0.16 0.3 0.16"
+      - "AMETHYST_BLOCK 0.6 0.46 -0.6 0.16 0.3 0.16"
+      - "AMETHYST_BLOCK -0.6 0.46 -0.6 0.16 0.3 0.16"
+  q:
+    effets:
+      - {quand: coup, anim: envole, modele: assiette_tournante, n: 3, taille: 0.6}
+  w:
+    projectile: {modele: quille, taille: 1, roule: true}
+    effets:
+      - {quand: touche, anim: eclate, modele: diabolo, taille: 0.8}
+  e:
+    effets:
+      - {quand: lancer, anim: porte, modele: ombrelle, taille: 1, duree: 24}
+      - {quand: lancer, anim: jaillit, modele: fil_tendu, taille: 0.8, duree: 14}
+  r:
+    projectile: {modele: diabolo, taille: 0.9, roule: true}
+    effets:
+      - {quand: impact, anim: jaillit, modele: podium_etoile, taille: 1.1, duree: 14}
+      - {quand: zone, anim: couronne, modele: assiette_tournante, n: 9, taille: 0.9, duree: 50}

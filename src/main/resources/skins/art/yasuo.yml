@@ -1,0 +1,204 @@
+# Yasuo : un cerf-voliste sous l'orage, un cerf-voliste de nuit
+true_damage:
+  idee: "Cerf-voliste de la tempête : cerfs-volants lâchés dans l'orage, manche à air et grande voile"
+  base:
+    verre: [BLUE_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [BLUE_CONCRETE, LIGHT_BLUE_CONCRETE, YELLOW_CONCRETE]
+    lumiere: SEA_LANTERN
+    debris: [GRAY_WOOL, LIGHT_BLUE_CONCRETE]
+    objets: [WIND_CHARGE, STRING]
+    arme: IRON
+    son: "entity.breeze.shoot 1.3"
+  modeles:
+    losange:
+      - "RED_CONCRETE 0 0.95 0 0.9 0.24 0.07"
+      - "RED_CONCRETE 0 1.17 0 0.6 0.2 0.07"
+      - "RED_CONCRETE 0 1.35 0 0.3 0.16 0.07"
+      - "YELLOW_CONCRETE 0 0.73 0 0.64 0.2 0.07"
+      - "YELLOW_CONCRETE 0 0.54 0 0.42 0.18 0.07"
+      - "YELLOW_CONCRETE 0 0.38 0 0.2 0.14 0.07"
+      - "WHITE_CONCRETE 0 0.86 0.02 0.06 1.14 0.07"
+      - "WHITE_CONCRETE 0 0.18 0 0.04 0.28 0.04"
+      - "LIGHT_BLUE_CONCRETE 0 0.2 0 0.28 0.09 0.06"
+      - "LIGHT_BLUE_CONCRETE 0 0.02 0 0.22 0.09 0.06"
+    spirale:
+      - "WHITE_WOOL 0 1.6 0 0.06 3 0.06"
+      - "RED_CONCRETE 0.35 0.3 0 0.5 0.36 0.07"
+      - "YELLOW_CONCRETE 0.35 0.3 0.02 0.24 0.6 0.07"
+      - "LIGHT_BLUE_CONCRETE 0 0.9 0.5 0.07 0.4 0.6"
+      - "YELLOW_CONCRETE 0.02 0.9 0.5 0.07 0.7 0.28"
+      - "RED_CONCRETE -0.65 1.5 0 0.7 0.46 0.07"
+      - "YELLOW_CONCRETE -0.65 1.5 0.02 0.32 0.8 0.07"
+      - "LIGHT_BLUE_CONCRETE 0 2.1 -0.8 0.07 0.5 0.8"
+      - "YELLOW_CONCRETE 0.02 2.1 -0.8 0.07 0.9 0.36"
+      - "RED_CONCRETE 0.95 2.6 0 0.9 0.56 0.07"
+      - "YELLOW_CONCRETE 0.95 2.6 0.02 0.4 1 0.07"
+      - "LIGHT_BLUE_STAINED_GLASS 0 0.6 0 0.5 0.12 0.5"
+      - "LIGHT_BLUE_STAINED_GLASS 0 1.7 0 0.9 0.12 0.9"
+      - "LIGHT_BLUE_STAINED_GLASS 0 2.9 0 1.2 0.12 1.2"
+    voile:
+      - "LIGHT_BLUE_STAINED_GLASS -1.45 1.5 0 1.4 2.6 0.1"
+      - "BLUE_STAINED_GLASS 0 1.5 0 1.44 2.6 0.1"
+      - "LIGHT_BLUE_STAINED_GLASS 1.45 1.5 0 1.4 2.6 0.1"
+      - "SPRUCE_PLANKS -1.1 2.86 0 2.2 0.12 0.16"
+      - "SPRUCE_PLANKS 1.1 2.86 0 2.2 0.12 0.16"
+      - "SPRUCE_PLANKS -1.1 0.12 0 2.2 0.12 0.16"
+      - "SPRUCE_PLANKS 1.1 0.12 0 2.2 0.12 0.16"
+      - "SPRUCE_PLANKS -2.17 1.5 0 0.12 2.7 0.16"
+      - "SPRUCE_PLANKS 2.17 1.5 0 0.12 2.7 0.16"
+      - "YELLOW_CONCRETE 0.16 2.1 0 0.36 0.8 0.18"
+      - "YELLOW_CONCRETE 0 1.6 0 0.9 0.26 0.18"
+      - "YELLOW_CONCRETE -0.16 1.05 0 0.36 0.86 0.18"
+      - "RED_CONCRETE 1.45 1.5 0 0.5 0.5 0.16"
+      - "RED_CONCRETE -1.45 1.5 0 0.5 0.5 0.16"
+    aile_delta:
+      - "RED_CONCRETE 0 1.5 -0.45 0.3 1.1 0.08"
+      - "YELLOW_CONCRETE 0.36 1.42 -0.45 0.42 0.8 0.07"
+      - "YELLOW_CONCRETE -0.36 1.42 -0.45 0.42 0.8 0.07"
+      - "RED_CONCRETE 0.76 1.3 -0.45 0.4 0.5 0.06"
+      - "RED_CONCRETE -0.76 1.3 -0.45 0.4 0.5 0.06"
+      - "LIGHT_BLUE_CONCRETE 1.1 1.18 -0.45 0.3 0.24 0.07"
+      - "LIGHT_BLUE_CONCRETE -1.1 1.18 -0.45 0.3 0.24 0.07"
+      - "YELLOW_CONCRETE 0.12 0.7 -0.5 0.1 0.6 0.05"
+      - "LIGHT_BLUE_CONCRETE -0.12 0.6 -0.5 0.1 0.8 0.05"
+    pique:
+      - "WHITE_CONCRETE 0 0.1 0 0.16 0.24 0.12"
+      - "RED_CONCRETE 0 0.34 0 0.4 0.26 0.12"
+      - "RED_CONCRETE 0 0.6 0 0.8 0.28 0.11"
+      - "YELLOW_CONCRETE 0 0.88 0 1.2 0.3 0.12"
+      - "BLUE_CONCRETE 0 1.14 0 0.8 0.24 0.11"
+      - "BLUE_CONCRETE 0 1.36 0 0.4 0.22 0.12"
+      - "WHITE_CONCRETE 0 0.75 0.03 0.08 1.3 0.12"
+      - "WHITE_CONCRETE 0 2.1 0 0.05 1.3 0.05"
+      - "YELLOW_CONCRETE 0 1.75 0 0.44 0.12 0.1"
+      - "RED_CONCRETE 0 2.1 0 0.4 0.12 0.1"
+      - "YELLOW_CONCRETE 0 2.45 0 0.36 0.12 0.1"
+      - "RED_CONCRETE 0 2.76 0 0.32 0.12 0.1"
+    manche_air:
+      - "IRON_BLOCK 0 0.8 0 0.09 1.6 0.09"
+      - "RED_CONCRETE 0 1.5 0.3 0.5 0.5 0.36"
+      - "WHITE_CONCRETE 0 1.49 0.64 0.44 0.44 0.34"
+      - "RED_CONCRETE 0 1.47 0.96 0.38 0.38 0.32"
+      - "WHITE_CONCRETE 0 1.44 1.26 0.31 0.31 0.3"
+      - "RED_CONCRETE 0 1.4 1.52 0.24 0.24 0.26"
+  q:
+    remplace: {LIGHT_GRAY_STAINED_GLASSx17-48a4: spirale}
+    effets:
+      - {quand: touche, anim: envole, modele: losange, taille: 0.7}
+  w:
+    son: "item.elytra.flying 1.4"
+    remplace: {WHITE_STAINED_GLASSx21-c133: voile}
+    effets:
+      - {quand: lancer, anim: tourne, modele: manche_air, taille: 0.9, duree: 40}
+  e:
+    son: "entity.breeze.jump 1.4"
+    effets:
+      - {quand: ruee, anim: dos, modele: aile_delta, taille: 1.1, duree: 16}
+  r:
+    son: "entity.lightning_bolt.thunder 1.3"
+    remplace: {IRON_BLOCKx6-c9c5: pique}
+    effets:
+      - {quand: zone, anim: ronde, modele: losange, n: 6, taille: 0.9, duree: 28}
+      - {quand: impact, anim: fonce, modele: manche_air, n: 6, taille: 0.8}
+
+blood_moon:
+  idee: "Cerf-voliste de la nuit étoilée : lanternes volantes, papillon de nuit, voile de constellations et comète"
+  base:
+    verre: [PURPLE_STAINED_GLASS, BLUE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [PURPLE_CONCRETE, BLUE_CONCRETE, YELLOW_CONCRETE]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [PURPLE_CONCRETE, YELLOW_CONCRETE]
+    objets: [NETHER_STAR, GLOWSTONE_DUST]
+    arme: GOLDEN
+    son: "block.note_block.chime 0.9"
+  modeles:
+    lampion:
+      - "BLACK_CONCRETE 0 0.14 0 0.4 0.1 0.4"
+      - "ORANGE_CONCRETE 0 0.32 0 0.6 0.26 0.6"
+      - "YELLOW_CONCRETE 0 0.6 0 0.76 0.32 0.76"
+      - "ORANGE_CONCRETE 0 0.88 0 0.6 0.26 0.6"
+      - "BLACK_CONCRETE 0 1.05 0 0.4 0.1 0.4"
+      - "BLACK_CONCRETE 0 1.2 0 0.05 0.24 0.05"
+      - "PURPLE_CONCRETE 0 -0.05 0 0.12 0.3 0.12"
+    colonne_lanternes:
+      - "WHITE_WOOL 0 1.6 0 0.06 3 0.06"
+      - "ORANGE_CONCRETE 0 0.3 0 0.4 0.4 0.4"
+      - "BLACK_CONCRETE 0 0.54 0 0.3 0.08 0.3"
+      - "YELLOW_CONCRETE 0.4 0.95 0.2 0.5 0.5 0.5"
+      - "BLACK_CONCRETE 0.4 1.24 0.2 0.36 0.08 0.36"
+      - "ORANGE_CONCRETE -0.55 1.6 0.1 0.6 0.6 0.6"
+      - "BLACK_CONCRETE -0.55 1.94 0.1 0.44 0.08 0.44"
+      - "YELLOW_CONCRETE 0.3 2.25 -0.7 0.7 0.7 0.7"
+      - "BLACK_CONCRETE 0.3 2.64 -0.7 0.5 0.08 0.5"
+      - "ORANGE_CONCRETE 0.7 2.6 0.7 0.7 0.7 0.7"
+      - "BLACK_CONCRETE 0.7 2.98 0.7 0.5 0.08 0.5"
+      - "PURPLE_STAINED_GLASS 0 0.75 0 0.5 0.12 0.5"
+      - "PURPLE_STAINED_GLASS 0 1.9 0 0.86 0.12 0.86"
+      - "PURPLE_STAINED_GLASS 0 2.95 0 1.1 0.12 1.1"
+    ciel_etoile:
+      - "PURPLE_STAINED_GLASS -1.45 1.5 0 1.4 2.8 0.1"
+      - "BLUE_STAINED_GLASS 0 1.5 0 1.44 2.8 0.1"
+      - "PURPLE_STAINED_GLASS 1.45 1.5 0 1.4 2.8 0.1"
+      - "GOLD_BLOCK -1.1 0.08 0 2.2 0.12 0.16"
+      - "GOLD_BLOCK 1.1 0.08 0 2.2 0.12 0.16"
+      - "YELLOW_CONCRETE -0.3 1.7 0 0.26 0.8 0.18"
+      - "YELLOW_CONCRETE -0.08 1.22 0 0.44 0.24 0.18"
+      - "YELLOW_CONCRETE -0.08 2.18 0 0.44 0.24 0.18"
+      - "WHITE_CONCRETE 1.2 2.4 0 0.16 0.16 0.16"
+      - "WHITE_CONCRETE 1.8 1.9 0 0.2 0.2 0.16"
+      - "WHITE_CONCRETE 1.35 1.1 0 0.14 0.14 0.16"
+      - "WHITE_CONCRETE -1.3 2.2 0 0.2 0.2 0.16"
+      - "WHITE_CONCRETE -1.85 1.5 0 0.14 0.14 0.16"
+      - "WHITE_CONCRETE -1.4 0.7 0 0.16 0.16 0.16"
+      - "WHITE_CONCRETE 0.45 0.6 0 0.14 0.14 0.16"
+    papillon_nuit:
+      - "BLACK_CONCRETE 0 1.3 -0.4 0.16 0.8 0.16"
+      - "PURPLE_CONCRETE 0.5 1.6 -0.45 0.8 0.6 0.07"
+      - "PURPLE_CONCRETE -0.5 1.6 -0.45 0.8 0.6 0.07"
+      - "PURPLE_CONCRETE 0.98 1.8 -0.45 0.24 0.36 0.07"
+      - "PURPLE_CONCRETE -0.98 1.8 -0.45 0.24 0.36 0.07"
+      - "BLUE_CONCRETE 0.4 1.08 -0.45 0.56 0.46 0.065"
+      - "BLUE_CONCRETE -0.4 1.08 -0.45 0.56 0.46 0.065"
+      - "YELLOW_CONCRETE 0.55 1.64 -0.45 0.24 0.24 0.12"
+      - "YELLOW_CONCRETE -0.55 1.64 -0.45 0.24 0.24 0.12"
+      - "YELLOW_CONCRETE 0.12 1.82 -0.4 0.05 0.3 0.05"
+      - "YELLOW_CONCRETE -0.12 1.82 -0.4 0.05 0.3 0.05"
+    comete:
+      - "YELLOW_CONCRETE 0 0.4 0 0.8 0.5 0.5"
+      - "YELLOW_CONCRETE 0 0.4 0 0.5 0.8 0.5"
+      - "YELLOW_CONCRETE 0 0.4 0 0.5 0.5 0.8"
+      - "WHITE_CONCRETE 0 0.4 0 0.6 0.6 0.6"
+      - "ORANGE_CONCRETE 0 0.95 0 0.46 0.4 0.4"
+      - "ORANGE_CONCRETE 0.12 1.4 0 0.24 0.6 0.24"
+      - "ORANGE_CONCRETE -0.16 1.3 0.05 0.2 0.5 0.2"
+      - "PURPLE_CONCRETE 0.12 1.95 0 0.18 0.6 0.18"
+      - "PURPLE_CONCRETE -0.16 1.8 0.05 0.15 0.6 0.15"
+      - "BLUE_CONCRETE 0.12 2.5 0 0.12 0.6 0.12"
+      - "BLUE_CONCRETE -0.16 2.3 0.05 0.1 0.5 0.1"
+    etoile_filante:
+      - "YELLOW_CONCRETE 0 0.5 0.5 0.7 0.24 0.2"
+      - "YELLOW_CONCRETE 0 0.5 0.5 0.24 0.7 0.19"
+      - "WHITE_CONCRETE 0 0.5 0.5 0.36 0.36 0.24"
+      - "ORANGE_CONCRETE 0 0.5 0.1 0.24 0.24 0.6"
+      - "PURPLE_CONCRETE 0 0.5 -0.4 0.16 0.16 0.5"
+      - "BLUE_CONCRETE 0 0.5 -0.8 0.1 0.1 0.4"
+  q:
+    remplace: {LIGHT_GRAY_STAINED_GLASSx17-48a4: colonne_lanternes}
+    effets:
+      - {quand: coup, anim: envole, modele: lampion, taille: 0.6}
+  w:
+    son: "block.wool.place 0.6"
+    remplace: {WHITE_STAINED_GLASSx21-c133: ciel_etoile}
+    effets:
+      - {quand: lancer, anim: ronde, modele: lampion, n: 4, taille: 0.5, duree: 40}
+  e:
+    son: "item.armor.equip_elytra 1.5"
+    effets:
+      - {quand: ruee, anim: dos, modele: papillon_nuit, taille: 1.1, duree: 16}
+      - {quand: touche, anim: eclate, modele: etoile_filante, taille: 0.8}
+  r:
+    son: "entity.firework_rocket.twinkle 0.7"
+    remplace: {IRON_BLOCKx6-c9c5: comete}
+    effets:
+      - {quand: impact, anim: fonce, modele: etoile_filante, n: 10, taille: 0.9}
+      - {quand: zone, anim: tombe, modele: colonne_lanternes, n: 3, taille: 0.7, duree: 24}

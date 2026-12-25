@@ -1,0 +1,191 @@
+# Singed : deux ramoneurs, deux toits
+hiver:
+  idee: "Ramoneur d'hiver : la nuit du réveillon, un gros visiteur est resté coincé dans la cheminée"
+  base:
+    verre: [BLACK_STAINED_GLASS, GRAY_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [BLACK_CONCRETE, RED_CONCRETE, WHITE_CONCRETE]
+    lumiere: SHROOMLIGHT
+    debris: [COAL_BLOCK, SNOW_BLOCK]
+    objets: [COAL, SNOWBALL]
+    arme: IRON
+    son: "block.powder_snow.break 0.7"
+  modeles:
+    nappe_de_suie:
+      - "GRAY_STAINED_GLASS 0 0.05 0 3 0.08 3"
+      - "GRAY_CONCRETE 0.7 0.3 -0.6 0.5 0.4 0.5"
+      - "BLACK_CONCRETE 0.45 0.2 -0.35 0.4 0.3 0.4"
+      - "GRAY_CONCRETE -0.75 0.36 0.5 0.44 0.4 0.44"
+      - "BLACK_CONCRETE -0.95 0.2 0.8 0.36 0.24 0.36"
+      - "WHITE_CONCRETE 0.6 0.14 0.8 0.3 0.12 0.3"
+    herisson_de_ramoneur:
+      - "SPRUCE_PLANKS 0 1.05 -0.4 0.08 1.3 0.08"
+      - "IRON_BLOCK 0 1.76 -0.4 0.18 0.16 0.18"
+      - "BLACK_CONCRETE 0 1.92 -0.4 1.1 0.12 0.16"
+      - "BLACK_CONCRETE 0 1.92 -0.4 0.16 0.12 1.1"
+      - "GRAY_CONCRETE 0 1.94 -0.4 0.8 0.1 0.8"
+      - "BLACK_CONCRETE 0 2.08 -0.4 0.5 0.2 0.5"
+      - "RED_CONCRETE 0 0.7 -0.4 0.14 0.24 0.14"
+    seau_de_charbon:
+      - "RED_CONCRETE 0 0.26 0 0.6 0.5 0.6"
+      - "IRON_BLOCK 0 0.5 0 0.7 0.08 0.7"
+      - "COAL_BLOCK 0.12 0.6 0.1 0.3 0.24 0.3"
+      - "COAL_BLOCK -0.16 0.6 -0.04 0.28 0.22 0.3"
+      - "COAL_BLOCK 0.04 0.74 -0.1 0.24 0.2 0.24"
+      - "IRON_BLOCK 0.36 0.74 0 0.05 0.5 0.05"
+      - "IRON_BLOCK -0.36 0.74 0 0.05 0.5 0.05"
+      - "IRON_BLOCK 0 1 0 0.77 0.05 0.05"
+      - "WHITE_CONCRETE 0 0.26 0.31 0.3 0.12 0.03"
+    bonhomme_de_suie:
+      - "BLACK_CONCRETE 0 0.32 0 0.76 0.64 0.7"
+      - "BLACK_CONCRETE 0 0.84 0 0.56 0.46 0.52"
+      - "BLACK_CONCRETE 0 1.24 0 0.42 0.4 0.4"
+      - "RED_CONCRETE 0 1.05 0 0.52 0.1 0.5"
+      - "RED_CONCRETE 0.18 0.86 0.28 0.12 0.4 0.06"
+      - "WHITE_CONCRETE 0.1 1.32 0.21 0.09 0.1 0.04"
+      - "WHITE_CONCRETE -0.1 1.32 0.21 0.09 0.1 0.04"
+      - "ORANGE_CONCRETE 0 1.22 0.32 0.08 0.08 0.28"
+      - "WHITE_CONCRETE 0 0.5 0.36 0.09 0.09 0.05"
+      - "WHITE_CONCRETE 0 0.28 0.36 0.09 0.09 0.05"
+      - "SPRUCE_PLANKS 0.46 0.95 0 0.44 0.06 0.06"
+      - "SPRUCE_PLANKS -0.46 0.95 0 0.44 0.06 0.06"
+      - "IRON_BLOCK 0 1.52 0 0.4 0.2 0.38"
+    cadeau_noirci:
+      - "RED_CONCRETE 0 0.3 0 0.7 0.6 0.7"
+      - "WHITE_CONCRETE 0 0.3 0 0.16 0.62 0.73"
+      - "WHITE_CONCRETE 0 0.3 0 0.73 0.62 0.16"
+      - "WHITE_CONCRETE 0.16 0.7 0 0.28 0.18 0.14"
+      - "WHITE_CONCRETE -0.16 0.7 0 0.28 0.18 0.14"
+      - "BLACK_CONCRETE 0.28 0.52 0.3 0.24 0.24 0.18"
+      - "BLACK_CONCRETE -0.3 0.14 0.32 0.2 0.22 0.12"
+    visiteur_coince:
+      - "BRICKS 0 0.55 0 1.1 1.1 1.1"
+      - "BRICKS 0 1.12 0 1.3 0.2 1.3"
+      - "WHITE_CONCRETE 0 1.25 0 1.24 0.08 1.24"
+      - "RED_CONCRETE 0 1.4 0 0.8 0.3 0.7"
+      - "RED_CONCRETE 0.24 1.75 0 0.3 0.5 0.3"
+      - "RED_CONCRETE -0.24 1.7 0.08 0.3 0.5 0.3 -20"
+      - "WHITE_CONCRETE 0.24 2.02 0 0.36 0.12 0.36"
+      - "WHITE_CONCRETE -0.24 1.97 0.02 0.36 0.12 0.36 -20"
+      - "BLACK_CONCRETE 0.24 2.2 0.06 0.3 0.26 0.46"
+      - "BLACK_CONCRETE -0.24 2.16 0.1 0.3 0.26 0.46 -20"
+      - "WHITE_CONCRETE 0.45 0.3 0.56 0.2 0.12 0.05"
+  p:
+    remplace: {LIME_STAINED_GLASSx3-fde2: nappe_de_suie}
+  q:
+    effets:
+      - {quand: lancer, anim: dos, modele: herisson_de_ramoneur, taille: 1, duree: 60}
+  w:
+    remplace: {HONEY_BLOCKx4-d6b5: seau_de_charbon}
+    effets:
+      - {quand: zone, anim: couronne, modele: bonhomme_de_suie, n: 5, taille: 0.6, duree: 58}
+  e:
+    effets:
+      - {quand: coup, anim: eclate, modele: herisson_de_ramoneur, taille: 0.8}
+      - {quand: impact, anim: fonce, modele: cadeau_noirci, n: 5, taille: 0.5}
+  r:
+    verre: [GRAY_STAINED_GLASS, RED_STAINED_GLASS, WHITE_STAINED_GLASS]
+    effets:
+      - {quand: impact, anim: jaillit, modele: visiteur_coince, taille: 1.1, duree: 24}
+      - {quand: lancer, anim: ronde, modele: cadeau_noirci, n: 4, taille: 0.45, duree: 60}
+
+automne:
+  idee: "Ramoneur d'automne : nids de corneilles, haut-de-forme et marrons grillés sur le poêle"
+  base:
+    verre: [BROWN_STAINED_GLASS, ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [BROWN_TERRACOTTA, ORANGE_TERRACOTTA, BRICKS]
+    lumiere: SHROOMLIGHT
+    debris: [ORANGE_TERRACOTTA, BROWN_CONCRETE]
+    objets: [CHARCOAL, FEATHER]
+    arme: COPPER
+    son: "block.campfire.crackle 0.8"
+  modeles:
+    fumee_de_feuilles:
+      - "ORANGE_STAINED_GLASS 0 0.05 0 3 0.08 3"
+      - "BROWN_CONCRETE -0.6 0.14 -0.5 0.6 0.14 0.5"
+      - "ORANGE_CONCRETE -0.55 0.25 -0.45 0.3 0.12 0.3"
+      - "RED_CONCRETE 0.7 0.12 0.6 0.4 0.08 0.24"
+      - "YELLOW_CONCRETE 0.5 0.12 -0.8 0.24 0.08 0.36"
+      - "LIGHT_GRAY_CONCRETE -0.5 0.55 -0.4 0.3 0.3 0.3"
+      - "LIGHT_GRAY_CONCRETE -0.36 0.84 -0.46 0.2 0.22 0.2"
+    haut_de_forme:
+      - "BLACK_CONCRETE 0 0.06 0 1 0.1 0.9"
+      - "BLACK_CONCRETE 0 0.42 0 0.6 0.64 0.56"
+      - "BLACK_CONCRETE 0 0.76 0 0.66 0.08 0.62"
+      - "ORANGE_CONCRETE 0 0.2 0 0.64 0.16 0.6"
+      - "GOLD_BLOCK 0.16 0.2 0.3 0.16 0.18 0.04"
+      - "RED_CONCRETE -0.34 0.4 0.06 0.06 0.44 0.16"
+    poele_a_marrons:
+      - "BLACK_CONCRETE 0 0.1 0 0.9 0.14 0.6"
+      - "BLACK_CONCRETE 0 0.1 0 0.6 0.14 0.9"
+      - "GRAY_CONCRETE 0 0.16 0 0.72 0.08 0.72"
+      - "SPRUCE_PLANKS 0 0.16 -0.82 0.14 0.1 0.8"
+      - "BROWN_CONCRETE 0.18 0.28 0.14 0.24 0.2 0.24"
+      - "BROWN_CONCRETE -0.18 0.28 0.18 0.24 0.2 0.24"
+      - "BROWN_CONCRETE 0 0.28 -0.18 0.24 0.2 0.24"
+      - "SMOOTH_SANDSTONE 0.18 0.39 0.14 0.14 0.05 0.06"
+      - "SMOOTH_SANDSTONE -0.18 0.39 0.18 0.06 0.05 0.14"
+      - "SMOOTH_SANDSTONE 0 0.39 -0.18 0.14 0.05 0.06"
+      - "ORANGE_CONCRETE 0 0.02 0 0.5 0.06 0.5"
+    corneille:
+      - "BLACK_CONCRETE 0 0.4 -0.04 0.4 0.4 0.62"
+      - "BLACK_CONCRETE 0 0.74 0.2 0.32 0.32 0.32"
+      - "YELLOW_CONCRETE 0 0.7 0.48 0.12 0.1 0.28"
+      - "WHITE_CONCRETE 0.17 0.8 0.26 0.03 0.09 0.09"
+      - "WHITE_CONCRETE -0.17 0.8 0.26 0.03 0.09 0.09"
+      - "GRAY_CONCRETE 0.23 0.42 -0.1 0.08 0.3 0.6 -12"
+      - "GRAY_CONCRETE -0.23 0.42 -0.1 0.08 0.3 0.6 -12"
+      - "BLACK_CONCRETE 0 0.44 -0.5 0.24 0.08 0.4 -15"
+      - "ORANGE_CONCRETE 0.1 0.1 0.02 0.05 0.22 0.05"
+      - "ORANGE_CONCRETE -0.1 0.1 0.02 0.05 0.22 0.05"
+    echelle_de_toit:
+      - "SPRUCE_PLANKS 0.28 0.85 0 0.1 1.7 0.1"
+      - "SPRUCE_PLANKS -0.28 0.85 0 0.1 1.7 0.1"
+      - "BIRCH_PLANKS 0 0.25 0 0.48 0.09 0.08"
+      - "BIRCH_PLANKS 0 0.6 0 0.48 0.09 0.08"
+      - "BIRCH_PLANKS 0 0.95 0 0.48 0.09 0.08"
+      - "BIRCH_PLANKS 0 1.3 0 0.48 0.09 0.08"
+      - "IRON_BLOCK 0.28 1.74 0.1 0.12 0.1 0.34"
+      - "IRON_BLOCK -0.28 1.74 0.1 0.12 0.1 0.34"
+    nid_sur_cheminee:
+      - "BRICKS 0 0.5 0 0.9 1 0.9"
+      - "BRICKS 0 1.02 0 1.06 0.16 1.06"
+      - "HAY_BLOCK 0 1.2 0.4 1 0.24 0.24"
+      - "HAY_BLOCK 0 1.2 -0.4 1 0.24 0.24"
+      - "HAY_BLOCK 0.42 1.2 0 0.24 0.24 0.6"
+      - "HAY_BLOCK -0.42 1.2 0 0.24 0.24 0.6"
+      - "LIGHT_BLUE_CONCRETE 0.12 1.28 0.1 0.22 0.3 0.22"
+      - "LIGHT_BLUE_CONCRETE -0.14 1.28 -0.02 0.22 0.3 0.22"
+      - "LIGHT_BLUE_CONCRETE 0.08 1.28 -0.18 0.22 0.3 0.22"
+      - "SPRUCE_PLANKS 0.4 1.3 0.46 0.5 0.05 0.05"
+    poele_a_bois:
+      - "GRAY_CONCRETE 0 0.72 0 1.1 0.9 0.8"
+      - "BLACK_CONCRETE 0 1.2 0 1.24 0.1 0.94"
+      - "BLACK_CONCRETE 0 0.72 0.4 0.76 0.6 0.06"
+      - "ORANGE_CONCRETE 0 0.68 0.44 0.6 0.44 0.05"
+      - "YELLOW_CONCRETE 0 0.6 0.47 0.34 0.26 0.05"
+      - "GRAY_CONCRETE 0.2 1.7 -0.15 0.26 0.95 0.26"
+      - "BLACK_CONCRETE 0.2 2.2 -0.15 0.4 0.1 0.4"
+      - "GOLD_BLOCK 0.42 0.72 0.46 0.07 0.2 0.08"
+      - "BLACK_CONCRETE 0.42 0.14 0.28 0.14 0.28 0.14"
+      - "BLACK_CONCRETE -0.42 0.14 0.28 0.14 0.28 0.14"
+      - "BLACK_CONCRETE 0.42 0.14 -0.28 0.14 0.28 0.14"
+      - "BLACK_CONCRETE -0.42 0.14 -0.28 0.14 0.28 0.14"
+      - "BROWN_CONCRETE -0.3 1.33 0.1 0.24 0.18 0.24"
+  p:
+    remplace: {LIME_STAINED_GLASSx3-fde2: fumee_de_feuilles}
+  q:
+    effets:
+      - {quand: lancer, anim: porte, modele: haut_de_forme, taille: 0.8, duree: 60}
+      - {quand: lancer, anim: ronde, modele: corneille, n: 2, taille: 0.6, duree: 60}
+  w:
+    remplace: {HONEY_BLOCKx4-d6b5: poele_a_marrons}
+    effets:
+      - {quand: zone, anim: couronne, modele: nid_sur_cheminee, n: 5, taille: 0.55, duree: 58}
+  e:
+    effets:
+      - {quand: coup, anim: eclate, modele: echelle_de_toit, taille: 0.9}
+      - {quand: impact, anim: envole, modele: corneille, n: 4, taille: 0.7}
+  r:
+    effets:
+      - {quand: impact, anim: jaillit, modele: poele_a_bois, taille: 1.1, duree: 24}
+      - {quand: impact, anim: fonce, modele: haut_de_forme, n: 6, taille: 0.6}

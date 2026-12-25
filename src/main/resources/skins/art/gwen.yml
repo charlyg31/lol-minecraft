@@ -1,0 +1,185 @@
+# Gwen : deux modistes, deux collections de chapeaux
+nuit:
+  idee: "Modiste de la nuit étoilée : haut-de-forme lunaire, chapeau planète et bonnets de nuit"
+  base:
+    verre: [BLUE_STAINED_GLASS, PURPLE_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [BLUE_CONCRETE, PURPLE_CONCRETE, YELLOW_CONCRETE]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [PURPLE_WOOL, OCHRE_FROGLIGHT]
+    objets: [GLOWSTONE_DUST, CLOCK]
+    arme: GOLDEN
+    son: "block.amethyst_block.chime 0.8"
+  modeles:
+    lame_etoilee:   # une branche des ciseaux, pointe vers l'avant
+      - "BLUE_CONCRETE 0 0 0.35 0.2 0.06 1.9"
+      - "WHITE_CONCRETE 0 0 1.42 0.11 0.05 0.3"
+      - "YELLOW_CONCRETE 0 0.02 0.1 0.1 0.07 0.1"
+      - "YELLOW_CONCRETE 0 0.02 0.55 0.1 0.07 0.1"
+      - "YELLOW_CONCRETE 0 0.02 1 0.1 0.07 0.1"
+      - "YELLOW_CONCRETE 0 0 -0.7 0.12 0.08 0.36"
+      - "YELLOW_CONCRETE 0 0 -0.9 0.36 0.09 0.1"
+      - "YELLOW_CONCRETE 0 0 -1.3 0.36 0.09 0.1"
+      - "YELLOW_CONCRETE 0.14 0 -1.1 0.09 0.085 0.34"
+      - "YELLOW_CONCRETE -0.14 0 -1.1 0.09 0.085 0.34"
+    haut_de_forme:
+      - "BLUE_CONCRETE 0 0.05 0 1.1 0.1 0.8"
+      - "BLUE_CONCRETE 0 0.05 0 0.8 0.11 1.1"
+      - "BLUE_CONCRETE 0 0.5 0 0.62 0.84 0.62"
+      - "BLUE_CONCRETE 0 0.95 0 0.72 0.1 0.72"
+      - "PURPLE_CONCRETE 0 0.2 0 0.67 0.18 0.67"
+      - "YELLOW_CONCRETE 0.06 0.6 0.32 0.12 0.4 0.05"
+      - "YELLOW_CONCRETE -0.05 0.76 0.32 0.14 0.1 0.05"
+      - "YELLOW_CONCRETE -0.05 0.44 0.32 0.14 0.1 0.05"
+      - "WHITE_CONCRETE -0.2 0.62 0.32 0.07 0.07 0.04"
+    chapeau_planete:   # la planète fait la calotte, l'anneau fait le bord
+      - "ORANGE_CONCRETE 0 0.4 0 0.56 0.7 0.56"
+      - "ORANGE_CONCRETE 0 0.4 0 0.72 0.5 0.56"
+      - "ORANGE_CONCRETE 0 0.4 0 0.56 0.5 0.72"
+      - "YELLOW_CONCRETE 0 0.56 0 0.74 0.1 0.6"
+      - "YELLOW_CONCRETE 0 0.56 0 0.6 0.1 0.74"
+      - "MAGENTA_CONCRETE 0 0.3 0 1.5 0.07 0.9"
+      - "MAGENTA_CONCRETE 0 0.3 0 0.9 0.07 1.5"
+      - "PINK_CONCRETE 0 0.3 0 1.2 0.09 1.2"
+      - "WHITE_CONCRETE 0.14 0.78 0.06 0.14 0.1 0.14"
+    bonnet_de_nuit:
+      - "WHITE_CONCRETE 0 0.1 0 0.72 0.2 0.72"
+      - "PURPLE_CONCRETE 0 0.32 0 0.62 0.3 0.62"
+      - "PURPLE_CONCRETE 0.06 0.56 0 0.46 0.26 0.46"
+      - "PURPLE_CONCRETE 0.2 0.74 0 0.4 0.2 0.3"
+      - "PURPLE_CONCRETE 0.42 0.66 0 0.2 0.3 0.22"
+      - "YELLOW_CONCRETE 0.44 0.42 0 0.24 0.24 0.24 45"
+      - "YELLOW_CONCRETE -0.12 0.34 0.31 0.14 0.14 0.05"
+      - "YELLOW_CONCRETE 0.18 0.28 0.31 0.09 0.09 0.05"
+    boite_a_chapeau:
+      - "PINK_CONCRETE 0 0.28 0 1 0.56 0.7"
+      - "PINK_CONCRETE 0 0.28 0 0.7 0.55 1"
+      - "PURPLE_CONCRETE 0 0.62 0 1.08 0.18 0.76"
+      - "PURPLE_CONCRETE 0 0.62 0 0.76 0.17 1.08"
+      - "YELLOW_CONCRETE 0 0.36 0 0.14 0.73 1.12"
+      - "YELLOW_CONCRETE 0.18 0.8 0 0.26 0.2 0.16"
+      - "YELLOW_CONCRETE -0.18 0.8 0 0.26 0.2 0.16"
+      - "ORANGE_CONCRETE 0 0.79 0 0.14 0.14 0.18"
+    epingle_comete:
+      - "WHITE_CONCRETE 0 0 0.75 0.07 0.07 1.3"
+      - "YELLOW_CONCRETE 0 0 0 0.2 0.2 0.2 45"
+      - "YELLOW_CONCRETE 0 0 0 0.42 0.08 0.1"
+      - "YELLOW_CONCRETE 0 0 0 0.1 0.42 0.09"
+      - "BLUE_STAINED_GLASS 0 0 -0.5 0.18 0.18 0.8"
+      - "PURPLE_CONCRETE 0 0 -0.9 0.06 0.06 1.6"
+      - "WHITE_CONCRETE 0 0.05 -1.2 0.05 0.05 0.5"
+  p:
+    effets:
+      - {quand: touche, anim: envole, modele: bonnet_de_nuit, taille: 0.5}
+  q:
+    remplace: {SMOOTH_QUARTZx4-d48b: lame_etoilee}
+    effets:
+      - {quand: touche, anim: eclate, modele: haut_de_forme, taille: 0.8}
+  w:
+    effets:
+      - {quand: impact, anim: couronne, modele: bonnet_de_nuit, n: 7, taille: 0.9, duree: 60}
+      - {quand: lancer, anim: porte, modele: chapeau_planete, taille: 0.8, duree: 60}
+  e:
+    effets:
+      - {quand: ruee, anim: traine, modele: boite_a_chapeau, n: 4, taille: 0.6}
+  r:
+    remplace: {SMOOTH_QUARTZx4-24c2: epingle_comete}
+    effets:
+      - {quand: touche, anim: tombe, modele: haut_de_forme, taille: 1.3, duree: 24}
+      - {quand: lancer, anim: ronde, modele: chapeau_planete, n: 3, taille: 0.6, duree: 30}
+
+cristal:
+  idee: "Modiste de cristal : diadèmes, boutons taillés, bobine de fil de verre et miroir d'essayage"
+  base:
+    verre: [CYAN_STAINED_GLASS, PINK_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [DIAMOND_BLOCK, PINK_CONCRETE, WHITE_CONCRETE]
+    lumiere: PEARLESCENT_FROGLIGHT
+    debris: [AMETHYST_BLOCK, DIAMOND_BLOCK]
+    objets: [DIAMOND, AMETHYST_SHARD]
+    arme: DIAMOND
+    son: "block.glass.hit 1.6"
+  modeles:
+    lame_cristal:
+      - "DIAMOND_BLOCK 0 0 0.2 0.18 0.08 1.5"
+      - "WHITE_STAINED_GLASS 0 0 0.3 0.28 0.05 1.7"
+      - "WHITE_CONCRETE 0 0 1.25 0.12 0.06 0.4"
+      - "PINK_CONCRETE 0 0.02 -0.6 0.2 0.12 0.2"
+      - "MAGENTA_CONCRETE 0 0 -0.8 0.12 0.09 0.24"
+      - "MAGENTA_CONCRETE 0.13 0 -1.1 0.1 0.1 0.4"
+      - "MAGENTA_CONCRETE -0.13 0 -1.1 0.1 0.1 0.4"
+      - "MAGENTA_CONCRETE 0 0 -0.93 0.3 0.11 0.1"
+      - "MAGENTA_CONCRETE 0 0 -1.32 0.3 0.11 0.1"
+    diademe:
+      - "LIGHT_GRAY_CONCRETE 0 0.1 0.4 0.9 0.14 0.1"
+      - "LIGHT_GRAY_CONCRETE 0.44 0.1 0.05 0.1 0.13 0.72"
+      - "LIGHT_GRAY_CONCRETE -0.44 0.1 0.05 0.1 0.13 0.72"
+      - "DIAMOND_BLOCK 0 0.45 0.4 0.2 0.6 0.12"
+      - "DIAMOND_BLOCK 0.24 0.34 0.4 0.15 0.38 0.12"
+      - "DIAMOND_BLOCK -0.24 0.34 0.4 0.15 0.38 0.12"
+      - "DIAMOND_BLOCK 0.42 0.26 0.4 0.12 0.22 0.12"
+      - "DIAMOND_BLOCK -0.42 0.26 0.4 0.12 0.22 0.12"
+      - "MAGENTA_CONCRETE 0 0.38 0.47 0.14 0.2 0.08"
+      - "WHITE_CONCRETE 0 0.79 0.4 0.13 0.13 0.13"
+    bouton:
+      - "CYAN_CONCRETE 0 0.4 0 0.8 0.5 0.14"
+      - "CYAN_CONCRETE 0 0.4 0 0.5 0.8 0.13"
+      - "CYAN_CONCRETE 0 0.4 0 0.68 0.68 0.12"
+      - "WHITE_CONCRETE 0 0.4 0.03 0.5 0.5 0.12"
+      - "BLACK_CONCRETE 0.12 0.52 0.08 0.11 0.11 0.05"
+      - "BLACK_CONCRETE -0.12 0.52 0.08 0.11 0.11 0.05"
+      - "BLACK_CONCRETE 0.12 0.28 0.08 0.11 0.11 0.05"
+      - "BLACK_CONCRETE -0.12 0.28 0.08 0.11 0.11 0.05"
+    bobine:
+      - "BIRCH_PLANKS 0 0.07 0 0.7 0.14 0.5"
+      - "BIRCH_PLANKS 0 0.07 0 0.5 0.13 0.7"
+      - "PINK_CONCRETE 0 0.25 0 0.46 0.22 0.46"
+      - "MAGENTA_CONCRETE 0 0.45 0 0.5 0.2 0.5"
+      - "PINK_CONCRETE 0 0.65 0 0.46 0.22 0.46"
+      - "BIRCH_PLANKS 0 0.83 0 0.7 0.14 0.5"
+      - "BIRCH_PLANKS 0 0.83 0 0.5 0.13 0.7"
+      - "LIGHT_GRAY_CONCRETE 0.12 0.55 0.32 0.06 0.9 0.06"
+    miroir:
+      - "MAGENTA_CONCRETE 0 0.24 0 0.15 0.5 0.13"
+      - "MAGENTA_CONCRETE 0 0.05 0 0.24 0.13 0.18"
+      - "PINK_CONCRETE 0 0.92 0 0.62 0.96 0.12"
+      - "PINK_CONCRETE 0 0.92 0 0.86 0.68 0.11"
+      - "LIGHT_BLUE_CONCRETE 0 0.92 0.03 0.46 0.76 0.12"
+      - "LIGHT_BLUE_CONCRETE 0 0.92 0.03 0.68 0.5 0.11"
+      - "WHITE_CONCRETE 0.12 1.02 0.08 0.1 0.34 0.05"
+      - "DIAMOND_BLOCK 0 1.46 0 0.2 0.18 0.16"
+    aiguille_de_verre:
+      - "WHITE_CONCRETE 0 0 0.9 0.07 0.07 1"
+      - "LIGHT_BLUE_STAINED_GLASS 0 0 0.7 0.14 0.14 1.1"
+      - "DIAMOND_BLOCK 0 0 0.08 0.24 0.12 0.12"
+      - "DIAMOND_BLOCK 0.09 0 -0.08 0.07 0.12 0.24"
+      - "DIAMOND_BLOCK -0.09 0 -0.08 0.07 0.12 0.24"
+      - "DIAMOND_BLOCK 0 0 -0.24 0.24 0.12 0.12"
+      - "MAGENTA_CONCRETE 0.05 0 -0.55 0.06 0.06 0.8"
+      - "MAGENTA_CONCRETE -0.05 0 -1.2 0.06 0.06 0.8"
+    capeline:
+      - "WHITE_CONCRETE 0 0.05 0 1.3 0.08 0.8"
+      - "WHITE_CONCRETE 0 0.05 0 0.8 0.09 1.3"
+      - "WHITE_CONCRETE 0 0.05 0 1.1 0.07 1.1"
+      - "WHITE_CONCRETE 0 0.27 0 0.6 0.4 0.6"
+      - "CYAN_CONCRETE 0 0.16 0 0.65 0.15 0.65"
+      - "PINK_CONCRETE 0.2 0.26 0.36 0.32 0.13 0.1"
+      - "PINK_CONCRETE 0.2 0.26 0.36 0.13 0.32 0.11"
+      - "YELLOW_CONCRETE 0.2 0.26 0.4 0.12 0.12 0.1"
+  p:
+    effets:
+      - {quand: touche, anim: eclate, modele: bouton, taille: 0.5}
+  q:
+    remplace: {SMOOTH_QUARTZx4-d48b: lame_cristal}
+    effets:
+      - {quand: touche, anim: eclate, modele: bouton, taille: 0.9}
+  w:
+    effets:
+      - {quand: impact, anim: couronne, modele: miroir, n: 7, taille: 0.8, duree: 60}
+  e:
+    effets:
+      - {quand: ruee, anim: traine, modele: bobine, n: 4, taille: 0.6}
+      - {quand: lancer, anim: porte, modele: capeline, taille: 0.8, duree: 40}
+  r:
+    remplace: {SMOOTH_QUARTZx4-24c2: aiguille_de_verre}
+    effets:
+      - {quand: touche, anim: tombe, modele: diademe, taille: 1.4, duree: 24}
+      - {quand: lancer, anim: envole, modele: bouton, n: 5, taille: 0.6}

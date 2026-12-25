@@ -1,0 +1,192 @@
+# Elise : deux dentellières, deux ateliers
+corail:
+  idee: "Dentellière des coraux : oursin à épingles, crabe pelote et bobine géante au fond de l'eau"
+  base:
+    verre: [CYAN_STAINED_GLASS, PINK_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [CYAN_CONCRETE, PINK_CONCRETE, WHITE_WOOL]
+    lumiere: SEA_LANTERN
+    debris: [BRAIN_CORAL_BLOCK, WHITE_WOOL]
+    objets: [STRING, NAUTILUS_SHELL]
+    arme: COPPER
+    son: "entity.sheep.shear 1.3"
+  modeles:
+    oursin_epingles:
+      - "PURPLE_CONCRETE 0 0.5 0 0.6 0.4 0.4"
+      - "PURPLE_CONCRETE 0 0.5 0 0.4 0.6 0.42"
+      - "PURPLE_CONCRETE 0 0.5 0 0.42 0.42 0.6"
+      - "IRON_BLOCK 0 0.5 0 1 0.05 0.05"
+      - "IRON_BLOCK 0 0.5 0 0.05 1 0.05"
+      - "IRON_BLOCK 0 0.5 0 0.06 0.06 1"
+      - "RED_CONCRETE 0.52 0.5 0 0.14 0.14 0.14"
+      - "YELLOW_CONCRETE -0.52 0.5 0 0.14 0.14 0.14"
+      - "WHITE_CONCRETE 0 1.02 0 0.14 0.14 0.14"
+      - "PINK_CONCRETE 0 -0.02 0 0.14 0.14 0.14"
+      - "LIME_CONCRETE 0 0.5 0.52 0.14 0.14 0.14"
+      - "ORANGE_CONCRETE 0 0.5 -0.52 0.14 0.14 0.14"
+    crabe_pelote:
+      - "ORANGE_CONCRETE 0 0.3 0 0.8 0.28 0.55"
+      - "RED_WOOL 0 0.55 -0.03 0.6 0.3 0.46"
+      - "IRON_BLOCK 0.15 0.78 0 0.04 0.24 0.04"
+      - "IRON_BLOCK -0.15 0.78 -0.08 0.04 0.24 0.04"
+      - "YELLOW_CONCRETE 0.15 0.92 0 0.12 0.12 0.12"
+      - "CYAN_CONCRETE -0.15 0.92 -0.08 0.12 0.12 0.12"
+      - "BLACK_CONCRETE 0.18 0.4 0.29 0.09 0.13 0.05"
+      - "BLACK_CONCRETE -0.18 0.4 0.29 0.09 0.13 0.05"
+      - "ORANGE_CONCRETE 0.6 0.4 0.32 0.3 0.28 0.36"
+      - "ORANGE_CONCRETE -0.6 0.4 0.32 0.3 0.28 0.36"
+      - "ORANGE_TERRACOTTA 0 0.1 0.1 1.3 0.08 0.09"
+      - "ORANGE_TERRACOTTA 0 0.1 -0.14 1.3 0.08 0.09"
+    napperon:
+      - "WHITE_WOOL 0 0.7 0 0.44 0.44 0.08"
+      - "PINK_CONCRETE 0 0.7 0.02 0.2 0.2 0.08"
+      - "WHITE_WOOL 0 0.7 0 1.4 0.08 0.05"
+      - "WHITE_WOOL 0 0.7 0 0.08 1.4 0.05"
+      - "WHITE_WOOL 0 1.18 0.01 0.8 0.1 0.05"
+      - "WHITE_WOOL 0 0.22 0.01 0.8 0.1 0.05"
+      - "WHITE_WOOL 0.48 0.7 0.01 0.1 0.8 0.05"
+      - "WHITE_WOOL -0.48 0.7 0.01 0.1 0.8 0.05"
+      - "PINK_CONCRETE 0.42 1.12 0.02 0.18 0.18 0.06"
+      - "PINK_CONCRETE -0.42 1.12 0.02 0.18 0.18 0.06"
+      - "PINK_CONCRETE 0.42 0.28 0.02 0.18 0.18 0.06"
+      - "PINK_CONCRETE -0.42 0.28 0.02 0.18 0.18 0.06"
+      - "WHITE_WOOL 0 0.7 -0.6 0.05 0.05 1.1"
+    bobine:
+      - "BIRCH_PLANKS 0 0.1 0 1.4 0.2 1.4"
+      - "BIRCH_PLANKS 0 2.1 0 1.4 0.2 1.4"
+      - "PINK_STAINED_GLASS 0 1.1 0 1 1.8 1"
+      - "PINK_WOOL 0 0.45 0 1.1 0.18 1.1"
+      - "WHITE_WOOL 0 0.85 0 1.12 0.18 1.12"
+      - "PINK_WOOL 0 1.25 0 1.1 0.18 1.1"
+      - "WHITE_WOOL 0 1.65 0 1.12 0.18 1.12"
+      - "BIRCH_PLANKS 0 2.26 0 0.4 0.12 0.4"
+    poisson_aiguille:
+      - "LIGHT_GRAY_CONCRETE 0 0.3 0 0.16 0.2 0.8"
+      - "IRON_BLOCK 0 0.3 0.6 0.07 0.07 0.5"
+      - "CYAN_CONCRETE 0 0.42 -0.05 0.06 0.1 0.4"
+      - "CYAN_CONCRETE 0 0.3 -0.5 0.06 0.36 0.24"
+      - "BLACK_CONCRETE 0.09 0.34 0.26 0.03 0.07 0.07"
+      - "BLACK_CONCRETE -0.09 0.34 0.26 0.03 0.07 0.07"
+      - "RED_WOOL 0 0.3 -0.85 0.05 0.05 0.5"
+    etoile_boutons:
+      - "ORANGE_CONCRETE 0 0.12 0 0.42 0.2 0.42"
+      - "ORANGE_CONCRETE 0 0.1 0.4 0.22 0.16 0.5"
+      - "ORANGE_CONCRETE 0.42 0.1 0.1 0.5 0.16 0.2"
+      - "ORANGE_CONCRETE -0.42 0.1 0.1 0.5 0.16 0.2"
+      - "ORANGE_CONCRETE 0.24 0.1 -0.4 0.2 0.16 0.46"
+      - "ORANGE_CONCRETE -0.24 0.1 -0.4 0.2 0.16 0.46"
+      - "WHITE_CONCRETE 0 0.24 0 0.24 0.06 0.24"
+      - "WHITE_CONCRETE 0 0.2 0.44 0.11 0.05 0.11"
+      - "WHITE_CONCRETE 0.46 0.2 0.1 0.11 0.05 0.11"
+      - "WHITE_CONCRETE -0.46 0.2 0.1 0.11 0.05 0.11"
+  q:
+    projectile: {modele: oursin_epingles, taille: 0.9, roule: true}
+    effets:
+      - {quand: impact, anim: fonce, modele: poisson_aiguille, n: 5, taille: 0.6}
+  w:
+    remplace: {BLACK_WOOLx8-4497: crabe_pelote}
+    effets:
+      - {quand: impact, anim: fonce, modele: oursin_epingles, n: 5, taille: 0.7}
+      - {quand: touche, anim: eclate, modele: etoile_boutons, taille: 0.9}
+  e:
+    remplace: {COBWEBx4-d74: napperon, WHITE_STAINED_GLASSx5-52b7: bobine}
+  r:
+    remplace: {BLACK_WOOLx8-4497: crabe_pelote}
+    effets:
+      - {quand: impact, anim: couronne, modele: etoile_boutons, n: 6, taille: 0.8, duree: 24}
+      - {quand: lancer, anim: ronde, modele: poisson_aiguille, n: 5, taille: 0.7}
+
+cristal:
+  idee: "Dentellière de cristal : aiguilles d'améthyste, machine à coudre qui trotte et cloche de verre"
+  base:
+    verre: [PURPLE_STAINED_GLASS, MAGENTA_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [PURPLE_CONCRETE, AMETHYST_BLOCK, CALCITE]
+    lumiere: PEARLESCENT_FROGLIGHT
+    debris: [AMETHYST_BLOCK, CALCITE]
+    objets: [AMETHYST_SHARD, STRING]
+    arme: DIAMOND
+    son: "block.amethyst_block.chime 1.5"
+  modeles:
+    aiguille:
+      - "AMETHYST_BLOCK 0 0 0.2 0.12 0.12 1.2"
+      - "WHITE_CONCRETE 0 0 0.95 0.06 0.06 0.34"
+      - "AMETHYST_BLOCK 0.1 0 -0.6 0.08 0.12 0.44"
+      - "AMETHYST_BLOCK -0.1 0 -0.6 0.08 0.12 0.44"
+      - "AMETHYST_BLOCK 0 0 -0.84 0.24 0.13 0.1"
+      - "WHITE_WOOL 0 0.02 -0.62 0.06 0.4 0.06"
+      - "WHITE_WOOL 0 0.2 -0.95 0.05 0.05 0.7"
+    machine_a_coudre:
+      - "PURPLE_CONCRETE 0 0.4 0 0.7 0.14 1.3"
+      - "PURPLE_CONCRETE 0 0.75 -0.42 0.3 0.6 0.3"
+      - "PURPLE_CONCRETE 0 1.02 0.05 0.32 0.26 1.1"
+      - "PURPLE_CONCRETE 0 0.86 0.48 0.26 0.3 0.24"
+      - "WHITE_CONCRETE 0 0.6 0.48 0.05 0.3 0.05"
+      - "GOLD_BLOCK 0 0.95 -0.66 0.44 0.44 0.12"
+      - "GOLD_BLOCK 0 1.2 -0.2 0.06 0.2 0.06"
+      - "PINK_WOOL 0 1.3 -0.2 0.2 0.24 0.2"
+      - "GOLD_BLOCK 0.3 0.17 0.5 0.1 0.34 0.1"
+      - "GOLD_BLOCK -0.3 0.17 0.5 0.1 0.34 0.1"
+      - "GOLD_BLOCK 0.3 0.17 -0.5 0.1 0.34 0.1"
+      - "GOLD_BLOCK -0.3 0.17 -0.5 0.1 0.34 0.1"
+      - "WHITE_WOOL 0 0.49 0.6 0.5 0.05 0.5"
+    flocon_dentelle:
+      - "WHITE_CONCRETE 0 0.7 0 0.3 0.3 0.12"
+      - "MAGENTA_CONCRETE 0 0.7 0.03 0.14 0.14 0.12"
+      - "WHITE_CONCRETE 0 0.7 0 0.1 1.4 0.06"
+      - "WHITE_CONCRETE 0 0.7 0 1.4 0.1 0.06"
+      - "WHITE_CONCRETE 0 1.15 0.01 0.44 0.09 0.06"
+      - "WHITE_CONCRETE 0 0.25 0.01 0.44 0.09 0.06"
+      - "WHITE_CONCRETE 0.45 0.7 0.01 0.09 0.44 0.06"
+      - "WHITE_CONCRETE -0.45 0.7 0.01 0.09 0.44 0.06"
+      - "PINK_CONCRETE 0.3 1 0 0.2 0.2 0.06"
+      - "PINK_CONCRETE -0.3 1 0 0.2 0.2 0.06"
+      - "PINK_CONCRETE 0.3 0.4 0 0.2 0.2 0.06"
+      - "PINK_CONCRETE -0.3 0.4 0 0.2 0.2 0.06"
+      - "WHITE_WOOL 0 0.7 -0.6 0.05 0.05 1.1"
+    cloche_verre:
+      - "DARK_OAK_PLANKS 0 0.08 0 1.5 0.16 1.5"
+      - "GOLD_BLOCK 0 0.2 0 1.36 0.08 1.36"
+      - "WHITE_STAINED_GLASS 0 1.05 0 1.2 1.6 1.2"
+      - "WHITE_STAINED_GLASS 0 2 0 0.8 0.28 0.8"
+      - "GOLD_BLOCK 0 2.24 0 0.2 0.2 0.2"
+      - "MAGENTA_CONCRETE 0 0.3 0.6 0.5 0.12 0.1"
+    ciseaux:
+      - "IRON_BLOCK 0.05 1.05 0.13 0.08 1 0.16 15"
+      - "IRON_BLOCK -0.05 1.05 -0.13 0.08 1 0.16 -15"
+      - "GOLD_BLOCK 0 0.58 0 0.22 0.16 0.16"
+      - "AMETHYST_BLOCK 0.05 0.4 0.26 0.12 0.1 0.44"
+      - "AMETHYST_BLOCK 0.05 0.05 0.26 0.12 0.1 0.44"
+      - "AMETHYST_BLOCK 0.05 0.22 0.45 0.13 0.4 0.1"
+      - "AMETHYST_BLOCK 0.05 0.22 0.07 0.13 0.4 0.1"
+      - "AMETHYST_BLOCK -0.05 0.4 -0.26 0.12 0.1 0.44"
+      - "AMETHYST_BLOCK -0.05 0.05 -0.26 0.12 0.1 0.44"
+      - "AMETHYST_BLOCK -0.05 0.22 -0.45 0.13 0.4 0.1"
+      - "AMETHYST_BLOCK -0.05 0.22 -0.07 0.13 0.4 0.1"
+    lustre:
+      - "GOLD_BLOCK 0 1.1 0 0.08 0.5 0.08"
+      - "GOLD_BLOCK 0 0.8 0 1.2 0.1 0.1"
+      - "GOLD_BLOCK 0 0.8 0 0.1 0.11 1.2"
+      - "WHITE_CONCRETE 0.55 0.98 0 0.12 0.26 0.12"
+      - "WHITE_CONCRETE -0.55 0.98 0 0.12 0.26 0.12"
+      - "WHITE_CONCRETE 0 0.98 0.55 0.12 0.26 0.12"
+      - "WHITE_CONCRETE 0 0.98 -0.55 0.12 0.26 0.12"
+      - "MAGENTA_STAINED_GLASS 0 0.56 0 0.6 0.36 0.6"
+      - "AMETHYST_BLOCK 0 0.28 0 0.26 0.3 0.26"
+      - "PINK_CONCRETE 0.55 0.6 0 0.12 0.24 0.12"
+      - "PINK_CONCRETE -0.55 0.6 0 0.12 0.24 0.12"
+      - "PINK_CONCRETE 0 0.6 0.55 0.12 0.24 0.12"
+      - "PINK_CONCRETE 0 0.6 -0.55 0.12 0.24 0.12"
+  q:
+    projectile: {modele: aiguille, taille: 1.4}
+    effets:
+      - {quand: touche, anim: ronde, modele: aiguille, n: 3, taille: 0.5, duree: 18}
+  w:
+    remplace: {BLACK_WOOLx8-4497: machine_a_coudre}
+    effets:
+      - {quand: impact, anim: eclate, modele: ciseaux, n: 3, taille: 0.9}
+  e:
+    remplace: {COBWEBx4-d74: flocon_dentelle, WHITE_STAINED_GLASSx5-52b7: cloche_verre}
+  r:
+    remplace: {BLACK_WOOLx8-4497: machine_a_coudre}
+    effets:
+      - {quand: impact, anim: tombe, modele: lustre, taille: 1.2, duree: 16}
+      - {quand: touche, anim: eclate, modele: ciseaux, taille: 0.8}

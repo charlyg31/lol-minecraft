@@ -1,0 +1,193 @@
+# Nocturne : un veilleur qui ne laisse jamais mourir le poêle, un autre qui garde le potager
+braise:
+  idee: "Veilleur de braise : le vieux poêle se réveille la nuit, avec ses tisonniers et ses allumettes"
+  base:
+    verre: [BLACK_STAINED_GLASS, RED_STAINED_GLASS, ORANGE_STAINED_GLASS]
+    blocs: [BLACK_CONCRETE, RED_CONCRETE, ORANGE_CONCRETE]
+    lumiere: SHROOMLIGHT
+    debris: [COAL_BLOCK, MAGMA_BLOCK]
+    objets: [CHARCOAL, FIRE_CHARGE]
+    arme: NETHERITE
+    son: "block.blastfurnace.fire_crackle 0.7"
+  modeles:
+    allumette:
+      - "SMOOTH_SANDSTONE 0 0.2 -0.2 0.14 0.14 1.1"
+      - "BLACK_CONCRETE 0 0.2 0.32 0.16 0.16 0.14"
+      - "RED_CONCRETE 0 0.2 0.48 0.26 0.26 0.28"
+      - "ORANGE_CONCRETE 0 0.34 0.56 0.36 0.4 0.36"
+      - "YELLOW_CONCRETE 0 0.6 0.5 0.2 0.3 0.2"
+    seau_charbon:
+      - "GRAY_CONCRETE 0 0.3 0 0.66 0.6 0.66"
+      - "LIGHT_GRAY_CONCRETE 0 0.58 0 0.76 0.1 0.76"
+      - "BLACK_CONCRETE 0.12 0.7 0.1 0.34 0.22 0.34"
+      - "BLACK_CONCRETE -0.18 0.68 -0.12 0.3 0.2 0.3"
+      - "ORANGE_CONCRETE -0.12 0.72 0.18 0.2 0.18 0.2"
+      - "RED_CONCRETE 0.18 0.7 -0.2 0.18 0.18 0.18"
+      - "LIGHT_GRAY_CONCRETE 0.38 0.86 0 0.05 0.5 0.05"
+      - "LIGHT_GRAY_CONCRETE -0.38 0.86 0 0.05 0.5 0.05"
+      - "SPRUCE_PLANKS 0 1.12 0 0.8 0.08 0.09"
+    grille_foyer:
+      - "BLACK_CONCRETE 0 0.05 0 0.9 0.1 0.2"
+      - "BLACK_CONCRETE 0 0.75 0 0.9 0.1 0.14"
+      - "BLACK_CONCRETE 0.38 0.5 0 0.1 0.9 0.13"
+      - "BLACK_CONCRETE 0.13 0.5 0 0.1 0.9 0.13"
+      - "BLACK_CONCRETE -0.13 0.5 0 0.1 0.9 0.13"
+      - "BLACK_CONCRETE -0.38 0.5 0 0.1 0.9 0.13"
+      - "GOLD_BLOCK 0.38 1 0 0.15 0.14 0.15"
+      - "GOLD_BLOCK -0.38 1 0 0.15 0.14 0.15"
+      - "ORANGE_CONCRETE 0 0.3 -0.12 0.7 0.34 0.08"
+    reveil_alarme:
+      - "RED_CONCRETE 0 0.6 0 0.9 0.66 0.36"
+      - "RED_CONCRETE 0 0.6 0 0.66 0.9 0.35"
+      - "WHITE_CONCRETE 0 0.6 0.2 0.6 0.6 0.06"
+      - "BLACK_CONCRETE 0 0.7 0.25 0.07 0.26 0.05"
+      - "BLACK_CONCRETE 0.09 0.6 0.25 0.22 0.07 0.051"
+      - "GOLD_BLOCK 0.3 1.12 0 0.3 0.22 0.3"
+      - "GOLD_BLOCK -0.3 1.12 0 0.3 0.22 0.3"
+      - "BLACK_CONCRETE 0 1.2 0 0.1 0.24 0.1"
+      - "BLACK_CONCRETE 0.28 0.08 0 0.13 0.2 0.16"
+      - "BLACK_CONCRETE -0.28 0.08 0 0.13 0.2 0.16"
+    chat_cendre:
+      - "GRAY_CONCRETE 0 0.42 -0.1 0.32 0.32 0.8"
+      - "GRAY_CONCRETE 0 0.72 0.38 0.4 0.36 0.36"
+      - "GRAY_CONCRETE 0.13 0.95 0.36 0.12 0.16 0.1"
+      - "GRAY_CONCRETE -0.13 0.95 0.36 0.12 0.16 0.1"
+      - "ORANGE_CONCRETE 0.1 0.76 0.57 0.1 0.1 0.05"
+      - "ORANGE_CONCRETE -0.1 0.76 0.57 0.1 0.1 0.05"
+      - "BLACK_CONCRETE 0 0.14 0.2 0.3 0.28 0.12"
+      - "BLACK_CONCRETE 0 0.14 -0.4 0.3 0.28 0.12"
+      - "GRAY_CONCRETE 0 0.75 -0.52 0.1 0.6 0.1 -15"
+      - "ORANGE_CONCRETE 0 1.08 -0.6 0.14 0.2 0.14"
+    poele_vivant:
+      - "GRAY_CONCRETE 0 1.3 0 1.1 1.4 0.9"
+      - "BLACK_CONCRETE 0 2.05 0 1.25 0.14 1.05"
+      - "BLACK_CONCRETE 0 0.55 0 1.25 0.14 1.05"
+      - "ORANGE_CONCRETE 0 1.05 0.46 0.8 0.44 0.08"
+      - "BLACK_CONCRETE 0.16 1.05 0.51 0.07 0.46 0.06"
+      - "BLACK_CONCRETE -0.16 1.05 0.51 0.07 0.46 0.06"
+      - "YELLOW_CONCRETE 0.26 1.62 0.46 0.24 0.18 0.08"
+      - "YELLOW_CONCRETE -0.26 1.62 0.46 0.24 0.18 0.08"
+      - "BLACK_CONCRETE 0.2 2.55 -0.2 0.32 0.9 0.32"
+      - "BLACK_CONCRETE 0.4 0.24 0 0.2 0.48 0.4"
+      - "BLACK_CONCRETE -0.4 0.24 0 0.2 0.48 0.4"
+      - "GRAY_CONCRETE 0.7 1.5 0.4 0.26 0.26 0.9"
+      - "GRAY_CONCRETE -0.7 1.5 0.4 0.26 0.26 0.9"
+      - "IRON_BLOCK 0.75 1.65 1.5 0.1 0.1 1.4 -20"
+      - "IRON_BLOCK -0.75 1.65 1.5 0.1 0.1 1.4 -20"
+      - "ORANGE_CONCRETE 0.75 1.9 2.25 0.16 0.3 0.24"
+  p:
+    effets:
+      - {quand: touche, anim: eclate, modele: allumette, taille: 0.3}
+  q:
+    effets:
+      - {quand: lancer, anim: fonce, modele: allumette, n: 3, taille: 0.8}
+      - {quand: touche, anim: eclate, modele: allumette, taille: 0.8}
+  w:
+    effets:
+      - {quand: bouclier, anim: ronde, modele: grille_foyer, n: 5, taille: 0.7, duree: 30}
+  e:
+    effets:
+      - {quand: lancer, anim: porte, modele: seau_charbon, taille: 0.7, duree: 40}
+      - {quand: impact, anim: eclate, modele: reveil_alarme, taille: 1.3}
+      - {quand: impact, anim: fonce, modele: chat_cendre, n: 4, taille: 0.7}
+  r:
+    remplace: {BLACK_CONCRETEx11-5162: poele_vivant}
+    effets:
+      - {quand: impact, anim: pluie, modele: seau_charbon, n: 8, taille: 0.8, duree: 60}
+      - {quand: ruee, anim: traine, modele: reveil_alarme, n: 5, taille: 0.6}
+
+automne:
+  idee: "Veilleur d'automne : l'épouvantail du potager fait sa ronde, corbeaux et citrouille grimaçante"
+  base:
+    verre: [BLACK_STAINED_GLASS, BROWN_STAINED_GLASS, ORANGE_STAINED_GLASS]
+    blocs: [BROWN_CONCRETE, ORANGE_TERRACOTTA, HAY_BLOCK]
+    lumiere: SHROOMLIGHT
+    debris: [HAY_BLOCK, DARK_OAK_LEAVES]
+    objets: [WHEAT, FEATHER]
+    arme: WOODEN
+    son: "block.leaf_litter.step 0.6"
+  modeles:
+    corbeau:
+      - "BLACK_CONCRETE 0 0.45 0 0.34 0.34 0.7"
+      - "BLACK_CONCRETE 0 0.7 0.36 0.3 0.3 0.32"
+      - "ORANGE_CONCRETE 0 0.66 0.62 0.1 0.1 0.26"
+      - "WHITE_CONCRETE 0.16 0.76 0.4 0.03 0.08 0.08"
+      - "WHITE_CONCRETE -0.16 0.76 0.4 0.03 0.08 0.08"
+      - "BLACK_CONCRETE 0.48 0.6 -0.04 0.66 0.07 0.42"
+      - "BLACK_CONCRETE -0.48 0.6 -0.04 0.66 0.07 0.42"
+      - "GRAY_CONCRETE 0.86 0.66 -0.14 0.3 0.06 0.3"
+      - "GRAY_CONCRETE -0.86 0.66 -0.14 0.3 0.06 0.3"
+      - "BLACK_CONCRETE 0 0.44 -0.5 0.26 0.07 0.4"
+    tas_feuilles:
+      - "ORANGE_TERRACOTTA 0 0.12 0 1 0.24 0.8"
+      - "RED_TERRACOTTA 0.1 0.32 0 0.66 0.2 0.6"
+      - "YELLOW_TERRACOTTA -0.05 0.48 0.02 0.36 0.16 0.34"
+      - "YELLOW_CONCRETE 0.3 0.27 0.34 0.24 0.06 0.24 25"
+      - "RED_CONCRETE -0.34 0.28 0.26 0.26 0.06 0.24 15"
+      - "SPRUCE_PLANKS 0.3 0.8 -0.2 0.07 1.3 0.07 12"
+      - "GREEN_CONCRETE 0.3 0.22 -0.08 0.5 0.24 0.08 12"
+    citrouille_grimace:
+      - "ORANGE_CONCRETE 0 0.45 0 1 0.8 0.8"
+      - "ORANGE_CONCRETE 0 0.45 0 0.8 0.86 0.98"
+      - "GREEN_CONCRETE 0 0.98 0 0.18 0.24 0.18"
+      - "BLACK_CONCRETE 0.22 0.62 0.48 0.22 0.18 0.06"
+      - "BLACK_CONCRETE -0.22 0.62 0.48 0.22 0.18 0.06"
+      - "BLACK_CONCRETE 0 0.28 0.48 0.62 0.16 0.06"
+      - "ORANGE_CONCRETE 0.12 0.33 0.5 0.1 0.08 0.06"
+      - "ORANGE_CONCRETE -0.12 0.23 0.5 0.1 0.08 0.06"
+      - "YELLOW_CONCRETE 0.22 0.6 0.5 0.09 0.09 0.05"
+      - "YELLOW_CONCRETE -0.22 0.6 0.5 0.09 0.09 0.05"
+    champignon:
+      - "WHITE_TERRACOTTA 0 0.25 0 0.24 0.5 0.24"
+      - "RED_CONCRETE 0 0.56 0 0.8 0.22 0.8"
+      - "RED_CONCRETE 0 0.72 0 0.54 0.16 0.54"
+      - "WHITE_CONCRETE 0.24 0.66 0.24 0.14 0.08 0.14"
+      - "WHITE_CONCRETE -0.26 0.66 0.1 0.12 0.08 0.12"
+      - "WHITE_CONCRETE 0.05 0.8 -0.05 0.16 0.06 0.16"
+      - "WHITE_CONCRETE 0 0.55 0.4 0.16 0.12 0.04"
+    epi_mais:
+      - "YELLOW_CONCRETE 0 0.6 0 0.28 0.8 0.28"
+      - "ORANGE_CONCRETE 0 0.55 0 0.3 0.07 0.3"
+      - "ORANGE_CONCRETE 0 0.75 0 0.3 0.07 0.3"
+      - "ORANGE_CONCRETE 0 0.92 0 0.29 0.06 0.29"
+      - "YELLOW_CONCRETE 0 1.05 0 0.18 0.14 0.18"
+      - "LIME_CONCRETE 0.2 0.38 0 0.1 0.6 0.3"
+      - "LIME_CONCRETE -0.2 0.38 0 0.1 0.6 0.3"
+      - "GREEN_CONCRETE 0 0.1 0 0.3 0.2 0.3"
+    epouvantail:
+      - "SPRUCE_PLANKS 0 0.6 0 0.16 1.2 0.16"
+      - "RED_CONCRETE 0 1.55 0 0.9 1 0.5"
+      - "BLUE_CONCRETE 0.22 0.9 0 0.36 0.6 0.42"
+      - "BLUE_CONCRETE -0.22 0.9 0 0.36 0.6 0.42"
+      - "HAY_BLOCK 0 2.08 0 0.6 0.14 0.5"
+      - "ORANGE_CONCRETE 0 2.4 0 0.7 0.56 0.6"
+      - "BLACK_CONCRETE 0.17 2.48 0.31 0.15 0.12 0.04"
+      - "BLACK_CONCRETE -0.17 2.48 0.31 0.15 0.12 0.04"
+      - "BLACK_CONCRETE 0 2.27 0.31 0.4 0.09 0.04"
+      - "BROWN_TERRACOTTA 0 2.72 0 1.1 0.1 1"
+      - "BROWN_TERRACOTTA 0 2.92 0 0.56 0.36 0.54"
+      - "RED_CONCRETE 0.62 1.8 0.6 0.28 0.28 1.3"
+      - "RED_CONCRETE -0.62 1.8 0.6 0.28 0.28 1.3"
+      - "HAY_BLOCK 0.62 1.8 1.4 0.24 0.24 0.4"
+      - "HAY_BLOCK -0.62 1.8 1.4 0.24 0.24 0.4"
+      - "YELLOW_CONCRETE 0 1.6 0.26 0.24 0.24 0.05"
+  p:
+    effets:
+      - {quand: touche, anim: envole, modele: epi_mais, taille: 0.35}
+  q:
+    effets:
+      - {quand: lancer, anim: fonce, modele: corbeau, n: 4, taille: 0.7}
+      - {quand: touche, anim: eclate, modele: tas_feuilles, taille: 0.8}
+  w:
+    effets:
+      - {quand: bouclier, anim: couronne, modele: champignon, n: 7, taille: 0.6, duree: 30}
+  e:
+    effets:
+      - {quand: touche, anim: envole, modele: corbeau, n: 2, taille: 0.6}
+      - {quand: impact, anim: tombe, modele: citrouille_grimace, taille: 1.2, duree: 18}
+  r:
+    remplace: {BLACK_CONCRETEx11-5162: epouvantail}
+    effets:
+      - {quand: impact, anim: pluie, modele: tas_feuilles, n: 9, taille: 0.8, duree: 60}
+      - {quand: lancer, anim: porte, modele: citrouille_grimace, taille: 0.8, duree: 40}
+      - {quand: touche, anim: envole, modele: epi_mais, n: 5, taille: 0.7}

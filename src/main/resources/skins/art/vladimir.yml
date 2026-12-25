@@ -1,0 +1,191 @@
+# Vladimir : deux vignerons, deux millésimes
+royal:
+  idee: "Vigneron royal : raisin noir de la cour, fûts couronnés, bouchons qui sautent et grand pressoir"
+  base:
+    verre: [PURPLE_STAINED_GLASS, MAGENTA_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [PURPLE_CONCRETE, MAGENTA_CONCRETE, GOLD_BLOCK]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [PURPLE_CONCRETE, SPRUCE_PLANKS]
+    objets: [CHORUS_FRUIT, GLOW_BERRIES]
+    arme: GOLDEN
+    son: "item.bottle.empty 0.8"
+  modeles:
+    grappe_noire:
+      - "PURPLE_CONCRETE 0 0.14 0 0.26 0.26 0.26"
+      - "MAGENTA_CONCRETE 0.15 0.36 0.04 0.28 0.28 0.28"
+      - "PURPLE_CONCRETE -0.15 0.36 -0.02 0.28 0.28 0.28"
+      - "PURPLE_CONCRETE 0.02 0.42 0.24 0.27 0.27 0.27"
+      - "PURPLE_CONCRETE 0.29 0.62 0 0.28 0.28 0.28"
+      - "MAGENTA_CONCRETE 0 0.64 0.06 0.3 0.3 0.4"
+      - "PURPLE_CONCRETE -0.29 0.62 0.04 0.28 0.28 0.28"
+      - "PURPLE_CONCRETE 0.12 0.6 -0.25 0.27 0.27 0.27"
+      - "BROWN_CONCRETE 0 0.92 0 0.09 0.32 0.09"
+      - "GREEN_CONCRETE 0.24 0.88 0.06 0.44 0.09 0.36"
+      - "GREEN_CONCRETE 0.24 0.89 0.06 0.24 0.08 0.5"
+    fut_couronne:
+      - "SPRUCE_PLANKS 0 0.45 0 0.9 0.72 1"
+      - "SPRUCE_PLANKS 0 0.45 0 0.7 0.9 0.98"
+      - "GOLD_BLOCK 0 0.45 0.32 0.94 0.74 0.09"
+      - "GOLD_BLOCK 0 0.45 0.32 0.74 0.94 0.085"
+      - "GOLD_BLOCK 0 0.45 -0.32 0.94 0.74 0.09"
+      - "GOLD_BLOCK 0 0.45 -0.32 0.74 0.94 0.085"
+      - "GOLD_BLOCK 0 0.3 0.56 0.13 0.13 0.2"
+      - "PURPLE_CONCRETE 0 0.14 0.62 0.09 0.24 0.09"
+      - "GOLD_BLOCK 0 1 0 0.42 0.16 0.42"
+      - "GOLD_BLOCK 0.15 1.14 0 0.1 0.18 0.4"
+      - "GOLD_BLOCK -0.15 1.14 0 0.1 0.18 0.4"
+      - "RED_CONCRETE 0 1.13 0 0.12 0.16 0.16"
+    coupe_doree:   # verre d'apparat plein de jus de raisin
+      - "GOLD_BLOCK 0 0.05 0 0.56 0.1 0.56"
+      - "GOLD_BLOCK 0 0.3 0 0.13 0.44 0.13"
+      - "RED_CONCRETE 0 0.32 0 0.2 0.12 0.2"
+      - "GOLD_BLOCK 0 0.56 0 0.5 0.14 0.5"
+      - "GOLD_BLOCK 0 0.82 0 0.66 0.42 0.66"
+      - "PURPLE_CONCRETE 0 1.02 0 0.54 0.08 0.54"
+      - "MAGENTA_CONCRETE 0.1 1.2 0.05 0.14 0.14 0.14"
+      - "RED_CONCRETE 0 0.82 0.32 0.16 0.18 0.06"
+    bouchon:
+      - "YELLOW_TERRACOTTA 0 0 -0.12 0.32 0.32 0.5"
+      - "WHITE_TERRACOTTA 0 0 0.18 0.42 0.42 0.16"
+      - "WHITE_TERRACOTTA 0 0 0.3 0.46 0.3 0.16"
+      - "WHITE_TERRACOTTA 0 0 0.3 0.3 0.46 0.15"
+      - "GOLD_BLOCK 0 0 0.4 0.3 0.3 0.07"
+      - "WHITE_CONCRETE 0.14 0.05 -0.5 0.11 0.11 0.11"
+      - "WHITE_CONCRETE -0.1 -0.08 -0.62 0.14 0.14 0.14"
+      - "WHITE_CONCRETE 0.03 0.12 -0.74 0.09 0.09 0.09"
+    grain_roi:   # le grain de raisin couronné qui gonfle au-dessus de l'ennemi
+      - "PURPLE_CONCRETE 0 0 0 1.2 0.9 0.9"
+      - "PURPLE_CONCRETE 0 0 0 0.9 1.2 0.89"
+      - "PURPLE_CONCRETE 0 0 0 0.89 0.88 1.2"
+      - "MAGENTA_CONCRETE 0.2 0.26 0.56 0.24 0.24 0.13"
+      - "GOLD_BLOCK 0 0.68 0 0.8 0.2 0.8"
+      - "GOLD_BLOCK 0.32 0.9 0.32 0.16 0.28 0.16"
+      - "GOLD_BLOCK -0.32 0.9 0.32 0.16 0.28 0.16"
+      - "GOLD_BLOCK 0.32 0.9 -0.32 0.16 0.28 0.16"
+      - "GOLD_BLOCK -0.32 0.9 -0.32 0.16 0.28 0.16"
+      - "RED_CONCRETE 0 0.68 0.42 0.17 0.14 0.05"
+      - "GREEN_CONCRETE 0 0.84 0 0.12 0.4 0.12"
+    pressoir:
+      - "BROWN_CONCRETE 0 0.1 0 1.5 0.2 1.1"
+      - "MAGENTA_CONCRETE 0 0.21 0 1.2 0.06 0.96"
+      - "SPRUCE_PLANKS 0 0.56 0 0.9 0.66 0.7"
+      - "SPRUCE_PLANKS 0 0.56 0 0.7 0.65 0.9"
+      - "GOLD_BLOCK 0 0.4 0 0.94 0.09 0.74"
+      - "GOLD_BLOCK 0 0.4 0 0.74 0.09 0.94"
+      - "PURPLE_CONCRETE 0 0.92 0 0.7 0.12 0.7"
+      - "BROWN_CONCRETE 0 1.05 0 0.64 0.13 0.64"
+      - "BROWN_CONCRETE 0.64 0.95 0 0.17 1.54 0.2"
+      - "BROWN_CONCRETE -0.64 0.95 0 0.17 1.54 0.2"
+      - "BROWN_CONCRETE 0 1.62 0 1.6 0.2 0.24"
+      - "LIGHT_GRAY_CONCRETE 0 1.52 0 0.17 0.86 0.17"
+      - "GOLD_BLOCK 0 1.95 0 0.9 0.1 0.12"
+  q:
+    projectile: {modele: grappe_noire, taille: 0.9}
+    effets:
+      - {quand: touche, anim: eclate, modele: coupe_doree, taille: 0.8}
+  w:
+    effets:
+      - {quand: zone, anim: ronde, modele: fut_couronne, n: 5, taille: 0.6, duree: 40}
+  e:
+    effets:
+      - {quand: lancer, anim: ronde, modele: bouchon, n: 6, taille: 0.6, duree: 30}
+      - {quand: touche, anim: envole, modele: bouchon, n: 3, taille: 0.6}
+  r:
+    remplace: {NETHER_WART_BLOCKx8-9828: grain_roi}
+    projectile: {modele: coupe_doree, taille: 1}
+    effets:
+      - {quand: impact, anim: jaillit, modele: pressoir, taille: 1.6, duree: 30}
+
+tempete:
+  idee: "Vigneron de la tempête : vendange sous l'orage, tonneau à voile, bouteille à la mer et tire-bouchon tornade"
+  base:
+    verre: [GREEN_STAINED_GLASS, LIME_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [GREEN_CONCRETE, LIME_CONCRETE, LIGHT_GRAY_CONCRETE]
+    lumiere: VERDANT_FROGLIGHT
+    debris: [LIME_CONCRETE, OAK_LEAVES]
+    objets: [SLIME_BALL, VINE]
+    arme: IRON
+    son: "entity.generic.splash 0.8"
+  modeles:
+    bouteille_a_la_mer:   # bouteille avec un message roulé dedans
+      - "LIME_STAINED_GLASS 0 0 -0.15 0.46 0.46 0.8"
+      - "LIME_STAINED_GLASS 0 0 0.34 0.3 0.3 0.2"
+      - "LIME_STAINED_GLASS 0 0 0.56 0.18 0.18 0.3"
+      - "BROWN_TERRACOTTA 0 0 0.76 0.15 0.15 0.18"
+      - "WHITE_CONCRETE 0 0 -0.15 0.22 0.22 0.56"
+      - "RED_CONCRETE 0 0 -0.15 0.25 0.25 0.1"
+      - "GREEN_CONCRETE 0 0 -0.56 0.48 0.48 0.06"
+    tonneau_voilier:
+      - "BROWN_TERRACOTTA 0 0.3 0 0.7 0.5 1.2"
+      - "BROWN_TERRACOTTA 0 0.3 0 0.5 0.62 1.18"
+      - "GRAY_CONCRETE 0 0.3 0.36 0.74 0.52 0.09"
+      - "GRAY_CONCRETE 0 0.3 0.36 0.52 0.66 0.085"
+      - "GRAY_CONCRETE 0 0.3 -0.36 0.74 0.52 0.09"
+      - "GRAY_CONCRETE 0 0.3 -0.36 0.52 0.66 0.085"
+      - "BROWN_CONCRETE 0 1.15 0 0.1 1.2 0.1"
+      - "WHITE_CONCRETE 0 0.92 0.08 1.1 0.36 0.07"
+      - "WHITE_CONCRETE 0 1.26 0.12 0.9 0.34 0.07"
+      - "LIME_CONCRETE 0 1.1 0.16 0.3 0.26 0.06"
+      - "RED_CONCRETE 0.18 1.7 0 0.32 0.16 0.05"
+    botte_de_foulage:   # botte de pluie pour fouler le raisin
+      - "YELLOW_CONCRETE 0 0.7 -0.08 0.4 0.7 0.42"
+      - "YELLOW_CONCRETE 0 0.28 0.08 0.4 0.3 0.74"
+      - "GREEN_CONCRETE 0 0.07 0.08 0.46 0.14 0.82"
+      - "GREEN_CONCRETE 0 1.04 -0.08 0.46 0.12 0.48"
+      - "LIME_CONCRETE 0.24 0.12 0.44 0.2 0.2 0.2"
+      - "LIME_CONCRETE -0.2 0.1 0.52 0.18 0.18 0.18"
+      - "LIME_CONCRETE 0.04 0.1 0.6 0.16 0.16 0.16"
+    girouette:   # le coq de la cave qui s'affole
+      - "GRAY_CONCRETE 0 0.4 0 0.1 0.8 0.1"
+      - "GRAY_CONCRETE 0 0.72 0 0.08 0.08 1.3"
+      - "RED_CONCRETE 0 0.72 0.66 0.08 0.26 0.13"
+      - "RED_CONCRETE 0 0.72 0.76 0.075 0.13 0.13"
+      - "GRAY_CONCRETE 0 1.06 -0.02 0.13 0.36 0.56"
+      - "GRAY_CONCRETE 0 1.36 0.24 0.12 0.4 0.2"
+      - "YELLOW_CONCRETE 0 1.44 0.42 0.1 0.1 0.18"
+      - "RED_CONCRETE 0 1.62 0.24 0.09 0.16 0.24"
+      - "GREEN_CONCRETE 0 1.32 -0.36 0.1 0.6 0.18 -25"
+      - "LIME_CONCRETE 0 1.16 -0.46 0.09 0.4 0.17 -45"
+    tire_bouchon:
+      - "BROWN_CONCRETE 0 1.75 0 1.1 0.26 0.28"
+      - "LIGHT_GRAY_CONCRETE 0 1.5 0 0.17 0.3 0.17"
+      - "LIGHT_GRAY_CONCRETE 0.12 1.28 0 0.38 0.13 0.14"
+      - "LIGHT_GRAY_CONCRETE 0.24 1.12 0.1 0.14 0.13 0.32"
+      - "LIGHT_GRAY_CONCRETE 0 0.96 0.2 0.5 0.13 0.14"
+      - "LIGHT_GRAY_CONCRETE -0.22 0.8 0.06 0.14 0.13 0.38"
+      - "LIGHT_GRAY_CONCRETE 0 0.64 -0.1 0.5 0.13 0.14"
+      - "LIGHT_GRAY_CONCRETE 0.2 0.48 0.03 0.13 0.13 0.34"
+      - "LIGHT_GRAY_CONCRETE 0.04 0.34 0.14 0.38 0.12 0.13"
+      - "LIGHT_GRAY_CONCRETE -0.06 0.16 0.08 0.11 0.32 0.11"
+    nuage_de_raisin:   # grappe blanche pendue à un nuage d'orage
+      - "GRAY_CONCRETE 0 0.62 0 1.3 0.36 0.9"
+      - "LIGHT_GRAY_CONCRETE 0.26 0.86 0.04 0.6 0.34 0.7"
+      - "GRAY_CONCRETE -0.26 0.84 -0.06 0.56 0.3 0.7"
+      - "LIME_CONCRETE 0.28 0.32 0.1 0.32 0.32 0.32"
+      - "LIME_CONCRETE -0.26 0.32 0.1 0.32 0.32 0.32"
+      - "LIME_CONCRETE 0.02 0.3 -0.18 0.32 0.32 0.32"
+      - "GREEN_CONCRETE 0.01 0.26 0.24 0.3 0.3 0.3"
+      - "LIME_CONCRETE 0.14 0.04 0 0.3 0.3 0.3"
+      - "GREEN_CONCRETE -0.14 0.04 0.06 0.28 0.28 0.28"
+      - "LIME_CONCRETE 0 -0.2 0.03 0.28 0.28 0.28"
+      - "YELLOW_CONCRETE 0.54 0.3 0 0.13 0.3 0.12"
+      - "YELLOW_CONCRETE 0.46 0.14 0 0.28 0.1 0.12"
+      - "YELLOW_CONCRETE 0.38 -0.04 0 0.12 0.3 0.12"
+  q:
+    projectile: {modele: bouteille_a_la_mer, taille: 1}
+    effets:
+      - {quand: touche, anim: eclate, modele: tire_bouchon, taille: 0.6}
+  w:
+    effets:
+      - {quand: zone, anim: couronne, modele: botte_de_foulage, n: 7, taille: 0.7, duree: 40}
+      - {quand: lancer, anim: ronde, modele: tonneau_voilier, n: 3, taille: 0.6, duree: 40}
+  e:
+    verre: [GREEN_STAINED_GLASS, YELLOW_STAINED_GLASS, WHITE_STAINED_GLASS]
+    effets:
+      - {quand: lancer, anim: porte, modele: girouette, taille: 0.8, duree: 30}
+      - {quand: touche, anim: eclate, modele: botte_de_foulage, taille: 0.8}
+  r:
+    remplace: {NETHER_WART_BLOCKx8-9828: nuage_de_raisin}
+    projectile: {modele: bouteille_a_la_mer, taille: 1}
+    effets:
+      - {quand: impact, anim: tourne, modele: tire_bouchon, taille: 1.7, duree: 30}

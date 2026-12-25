@@ -1,0 +1,182 @@
+# Samira : cascades sur la piste de ski, ou grand numéro au fond du jardin
+hiver:
+  idee: "Cascadeuse d'hiver : skis lancés à fond, saut en luge et canons à neige qui tournoient"
+  base:
+    verre: [BLUE_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [RED_CONCRETE, LIGHT_BLUE_CONCRETE, SNOW_BLOCK]
+    lumiere: SEA_LANTERN
+    debris: [SNOW_BLOCK, SPRUCE_PLANKS]
+    objets: [SNOWBALL, LEATHER_BOOTS]
+    arme: IRON
+    son: "block.snow.break 0.7"
+  modeles:
+    paire_skis:
+      - "RED_CONCRETE 0.16 0.1 0 0.2 0.08 2.6"
+      - "RED_CONCRETE -0.16 0.1 0 0.2 0.08 2.6"
+      - "RED_CONCRETE 0.16 0.22 1.42 0.2 0.08 0.4 -40"
+      - "RED_CONCRETE -0.16 0.22 1.42 0.2 0.08 0.4 -40"
+      - "WHITE_CONCRETE 0.16 0.12 0.7 0.21 0.08 0.4"
+      - "WHITE_CONCRETE -0.16 0.12 0.7 0.21 0.08 0.4"
+      - "BLACK_CONCRETE 0.16 0.22 -0.1 0.18 0.2 0.44"
+      - "BLACK_CONCRETE -0.16 0.22 -0.1 0.18 0.2 0.44"
+    boule_neige:
+      - "SNOW_BLOCK 0 0.5 0 0.76 0.94 0.76"
+      - "SNOW_BLOCK 0 0.5 0 0.95 0.7 0.77"
+      - "SNOW_BLOCK 0 0.5 0 0.75 0.71 0.95"
+      - "RED_CONCRETE 0.5 0.62 0.1 0.44 0.14 0.14"
+      - "BLACK_CONCRETE 0.74 0.62 0.1 0.12 0.18 0.24"
+      - "BROWN_CONCRETE -0.4 0.9 0.1 0.1 0.5 0.1"
+      - "GREEN_CONCRETE -0.4 1.14 0.1 0.24 0.16 0.16"
+    drapeau_slalom:
+      - "BLUE_CONCRETE 0.45 0.75 0 0.08 1.5 0.08"
+      - "BLUE_CONCRETE -0.45 0.75 0 0.08 1.5 0.08"
+      - "BLUE_CONCRETE 0 1.15 0 0.84 0.56 0.05"
+      - "WHITE_CONCRETE 0 1.15 0.03 0.84 0.14 0.05"
+      - "SNOW_BLOCK 0.45 0.08 0 0.36 0.16 0.36"
+      - "SNOW_BLOCK -0.45 0.08 0 0.36 0.16 0.36"
+    luge:
+      - "SPRUCE_PLANKS 0 0.4 0 0.7 0.1 1.3"
+      - "RED_CONCRETE 0.3 0.1 0 0.09 0.09 1.4"
+      - "RED_CONCRETE -0.3 0.1 0 0.09 0.09 1.4"
+      - "RED_CONCRETE 0.3 0.28 0.78 0.09 0.44 0.09 -20"
+      - "RED_CONCRETE -0.3 0.28 0.78 0.09 0.44 0.09 -20"
+      - "RED_CONCRETE 0 0.5 0.7 0.7 0.09 0.09"
+      - "SPRUCE_PLANKS 0.3 0.24 0.3 0.08 0.24 0.08"
+      - "SPRUCE_PLANKS -0.3 0.24 0.3 0.08 0.24 0.08"
+      - "SPRUCE_PLANKS 0.3 0.24 -0.4 0.08 0.24 0.08"
+      - "SPRUCE_PLANKS -0.3 0.24 -0.4 0.08 0.24 0.08"
+      - "LIGHT_BLUE_WOOL 0 0.5 -0.15 0.6 0.12 0.7"
+    bonnet:
+      - "RED_WOOL 0 0.3 0 0.8 0.36 0.8"
+      - "RED_WOOL 0 0.56 0 0.56 0.24 0.56"
+      - "WHITE_WOOL 0 0.1 0 0.92 0.2 0.92"
+      - "WHITE_WOOL 0 0.8 0 0.3 0.28 0.3"
+      - "LIGHT_BLUE_CONCRETE 0 0.34 0.38 0.7 0.24 0.12"
+      - "BLACK_CONCRETE 0 0.34 0.36 0.82 0.3 0.1"
+    double_canon_neige:
+      - "GRAY_CONCRETE 0 0.6 0 0.4 0.5 0.6"
+      - "RED_CONCRETE 0 0.65 0.9 0.4 0.4 1.3"
+      - "RED_CONCRETE 0 0.65 -0.9 0.4 0.4 1.3"
+      - "WHITE_CONCRETE 0 0.65 1.6 0.56 0.56 0.3"
+      - "WHITE_CONCRETE 0 0.65 -1.6 0.56 0.56 0.3"
+      - "BLACK_CONCRETE 0 0.65 1.74 0.4 0.4 0.06"
+      - "BLACK_CONCRETE 0 0.65 -1.74 0.4 0.4 0.06"
+      - "SNOW_BLOCK 0 0.65 2.1 0.3 0.3 0.3"
+      - "SNOW_BLOCK 0 0.65 -2.1 0.3 0.3 0.3"
+      - "SNOW_BLOCK 0.14 0.8 2.42 0.18 0.18 0.18"
+      - "SNOW_BLOCK -0.14 0.8 -2.42 0.18 0.18 0.18"
+      - "LIGHT_BLUE_CONCRETE 0 0.65 0.9 0.42 0.42 0.2"
+      - "LIGHT_BLUE_CONCRETE 0 0.65 -0.9 0.42 0.42 0.2"
+  q:
+    remplace: {GOLD_BLOCKx4-9592: paire_skis}
+    effets:
+      - {quand: touche, anim: eclate, modele: boule_neige, taille: 0.7}
+  w:
+    effets:
+      - {quand: zone, anim: couronne, modele: drapeau_slalom, n: 7, taille: 0.6}
+      - {quand: lancer, anim: porte, modele: bonnet, taille: 0.7}
+  e:
+    effets:
+      - {quand: ruee, anim: traine, modele: luge, n: 4, taille: 0.7}
+      - {quand: touche, anim: tombe, modele: luge, taille: 0.9}
+  r:
+    remplace: {POLISHED_BLACKSTONEx8-6133: double_canon_neige}
+    effets:
+      - {quand: zone, anim: fonce, modele: boule_neige, n: 8, taille: 0.8}
+      - {quand: touche, anim: eclate, modele: bonnet, taille: 0.6}
+
+printemps:
+  idee: "Cascadeuse du printemps : tondeuse en roue libre, trampoline à marguerites et arroseur géant"
+  base:
+    verre: [GREEN_STAINED_GLASS, LIME_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [GREEN_CONCRETE, ORANGE_CONCRETE, YELLOW_CONCRETE]
+    lumiere: VERDANT_FROGLIGHT
+    debris: [MOSS_BLOCK, OAK_LEAVES]
+    objets: [WHEAT_SEEDS, DANDELION]
+    arme: COPPER
+    son: "block.grass.break 0.8"
+  modeles:
+    carotte_fusee:
+      - "ORANGE_CONCRETE 0 0.4 -0.3 0.5 0.5 0.8"
+      - "ORANGE_CONCRETE 0 0.4 0.35 0.38 0.38 0.6"
+      - "ORANGE_CONCRETE 0 0.4 0.85 0.24 0.24 0.5"
+      - "ORANGE_CONCRETE 0 0.4 1.2 0.11 0.11 0.3"
+      - "GREEN_CONCRETE 0 0.55 -0.95 0.1 0.14 0.7 15"
+      - "LIME_CONCRETE 0.16 0.4 -0.95 0.14 0.1 0.6"
+      - "LIME_CONCRETE -0.16 0.4 -0.95 0.14 0.1 0.6"
+      - "YELLOW_CONCRETE 0 0.4 -1.35 0.3 0.3 0.5"
+      - "RED_CONCRETE 0 0.4 -1.7 0.18 0.18 0.5"
+      - "BROWN_CONCRETE 0 0.64 0 0.24 0.05 0.06"
+      - "BROWN_CONCRETE 0 0.66 -0.4 0.3 0.05 0.06"
+    marguerite:
+      - "YELLOW_CONCRETE 0 0.9 0.03 0.28 0.28 0.18"
+      - "WHITE_CONCRETE 0 1.2 0 0.24 0.36 0.1"
+      - "WHITE_CONCRETE 0 0.6 0 0.24 0.36 0.1"
+      - "WHITE_CONCRETE 0.3 0.9 0 0.36 0.24 0.1"
+      - "WHITE_CONCRETE -0.3 0.9 0 0.36 0.24 0.1"
+      - "WHITE_CONCRETE 0 0.9 -0.02 0.6 0.6 0.06"
+      - "GREEN_CONCRETE 0 0.22 0 0.08 0.44 0.08"
+      - "LIME_CONCRETE 0.16 0.24 0 0.28 0.1 0.14"
+    trampoline:
+      - "BLACK_CONCRETE 0 0.5 0 1.1 0.06 1.1"
+      - "ORANGE_CONCRETE 0 0.52 0.66 1.4 0.12 0.24"
+      - "ORANGE_CONCRETE 0 0.52 -0.66 1.4 0.12 0.24"
+      - "YELLOW_CONCRETE 0.66 0.51 0 0.24 0.12 1.1"
+      - "YELLOW_CONCRETE -0.66 0.51 0 0.24 0.12 1.1"
+      - "LIGHT_GRAY_CONCRETE 0.6 0.22 0.6 0.1 0.46 0.1"
+      - "LIGHT_GRAY_CONCRETE -0.6 0.22 0.6 0.1 0.46 0.1"
+      - "LIGHT_GRAY_CONCRETE 0.6 0.22 -0.6 0.1 0.46 0.1"
+      - "LIGHT_GRAY_CONCRETE -0.6 0.22 -0.6 0.1 0.46 0.1"
+      - "WHITE_CONCRETE 0 0.54 0 0.4 0.05 0.4"
+    tondeuse:
+      - "RED_CONCRETE 0 0.35 0.2 0.9 0.3 1"
+      - "BLACK_CONCRETE 0 0.6 0.2 0.44 0.26 0.44"
+      - "YELLOW_CONCRETE 0 0.76 0.2 0.2 0.1 0.2"
+      - "BLACK_CONCRETE 0.5 0.18 0.56 0.14 0.36 0.36"
+      - "BLACK_CONCRETE -0.5 0.18 0.56 0.14 0.36 0.36"
+      - "BLACK_CONCRETE 0.5 0.18 -0.2 0.14 0.36 0.36"
+      - "BLACK_CONCRETE -0.5 0.18 -0.2 0.14 0.36 0.36"
+      - "LIGHT_GRAY_CONCRETE 0.3 0.8 -0.65 0.07 1.1 0.07 -40"
+      - "LIGHT_GRAY_CONCRETE -0.3 0.8 -0.65 0.07 1.1 0.07 -40"
+      - "ORANGE_CONCRETE 0 1.22 -1 0.8 0.12 0.12"
+      - "LIME_CONCRETE 0 0.55 -0.45 0.6 0.4 0.3"
+    papillon:
+      - "BLACK_CONCRETE 0 0.6 0 0.1 0.6 0.12"
+      - "ORANGE_CONCRETE 0.36 0.8 0 0.6 0.46 0.06"
+      - "ORANGE_CONCRETE -0.36 0.8 0 0.6 0.46 0.06"
+      - "YELLOW_CONCRETE 0.28 0.42 0 0.44 0.34 0.05"
+      - "YELLOW_CONCRETE -0.28 0.42 0 0.44 0.34 0.05"
+      - "BLACK_CONCRETE 0.44 0.84 0.02 0.18 0.18 0.06"
+      - "BLACK_CONCRETE -0.44 0.84 0.02 0.18 0.18 0.06"
+      - "BLACK_CONCRETE 0.09 1 0 0.04 0.24 0.04"
+      - "BLACK_CONCRETE -0.09 1 0 0.04 0.24 0.04"
+    arroseur:
+      - "GREEN_CONCRETE 0 0.45 0 0.5 0.5 0.5"
+      - "YELLOW_CONCRETE 0 0.76 0 0.3 0.16 0.3"
+      - "YELLOW_CONCRETE 0 0.55 0.7 0.18 0.18 1"
+      - "YELLOW_CONCRETE 0 0.55 -0.7 0.18 0.18 1"
+      - "GREEN_CONCRETE 0 0.55 1.24 0.36 0.36 0.2"
+      - "GREEN_CONCRETE 0 0.55 -1.24 0.36 0.36 0.2"
+      - "LIGHT_BLUE_CONCRETE 0 0.62 1.6 0.12 0.12 0.4"
+      - "LIGHT_BLUE_CONCRETE 0 0.62 -1.6 0.12 0.12 0.4"
+      - "LIGHT_BLUE_CONCRETE 0.14 0.7 1.98 0.15 0.15 0.24"
+      - "LIGHT_BLUE_CONCRETE -0.14 0.7 -1.98 0.15 0.15 0.24"
+      - "WHITE_CONCRETE -0.08 0.55 2.24 0.12 0.12 0.16"
+      - "WHITE_CONCRETE 0.08 0.55 -2.24 0.12 0.12 0.16"
+  q:
+    remplace: {GOLD_BLOCKx4-9592: carotte_fusee}
+    effets:
+      - {quand: touche, anim: envole, modele: papillon, taille: 0.7}
+  w:
+    effets:
+      - {quand: lancer, anim: jaillit, modele: trampoline, taille: 1.2, duree: 20}
+      - {quand: zone, anim: ronde, modele: marguerite, n: 6, taille: 0.6}
+  e:
+    effets:
+      - {quand: ruee, anim: traine, modele: marguerite, n: 5, taille: 0.6}
+      - {quand: touche, anim: eclate, modele: tondeuse, taille: 0.9}
+  r:
+    remplace: {POLISHED_BLACKSTONEx8-6133: arroseur}
+    effets:
+      - {quand: zone, anim: fonce, modele: tondeuse, n: 6, taille: 0.8}
+      - {quand: zone, anim: pluie, modele: papillon, n: 7, taille: 0.6}

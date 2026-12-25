@@ -1,0 +1,191 @@
+# Lissandra : la marchande de marrons chauds, ou la poissonnière du récif
+braise:
+  idee: "Marchande de braise : piments qui éclatent, marrons chauds et poêle en fonte pour les clients pressés"
+  base:
+    verre: [RED_STAINED_GLASS, ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [RED_CONCRETE, MAGMA_BLOCK, ORANGE_CONCRETE]
+    lumiere: SHROOMLIGHT
+    debris: [COAL_BLOCK, MAGMA_BLOCK]
+    objets: [CHARCOAL, BLAZE_POWDER]
+    arme: COPPER
+    son: "block.furnace.fire_crackle 0.8"
+  modeles:
+    piment:
+      - "RED_CONCRETE 0 0.4 -0.3 0.5 0.46 0.6"
+      - "RED_CONCRETE 0 0.38 0.2 0.38 0.36 0.6 8"
+      - "RED_CONCRETE 0 0.28 0.68 0.24 0.24 0.5 18"
+      - "ORANGE_CONCRETE 0 0.16 1 0.12 0.12 0.3 28"
+      - "GREEN_CONCRETE 0 0.42 -0.64 0.56 0.5 0.14"
+      - "GREEN_CONCRETE 0 0.52 -0.84 0.14 0.14 0.4 25"
+      - "WHITE_CONCRETE 0.12 0.62 -0.3 0.1 0.05 0.4"
+    marrons:
+      - "BROWN_TERRACOTTA 0 0.2 0.3 0.36 0.32 0.36"
+      - "WHITE_TERRACOTTA 0 0.2 0.1 0.24 0.2 0.1"
+      - "BROWN_TERRACOTTA 0.55 0.3 0 0.32 0.28 0.32"
+      - "WHITE_TERRACOTTA 0.55 0.3 -0.18 0.2 0.18 0.1"
+      - "BROWN_TERRACOTTA -0.55 0.3 0 0.32 0.28 0.32"
+      - "WHITE_TERRACOTTA -0.55 0.3 -0.18 0.2 0.18 0.1"
+      - "ORANGE_CONCRETE 0 0.4 0.3 0.24 0.12 0.05"
+      - "ORANGE_CONCRETE 0.86 0.2 -0.2 0.16 0.16 0.3"
+      - "ORANGE_CONCRETE -0.86 0.2 -0.2 0.16 0.16 0.3"
+    cornet:
+      - "WHITE_CONCRETE 0 0.72 0 0.8 0.3 0.8"
+      - "RED_CONCRETE 0 0.5 0 0.64 0.2 0.64"
+      - "WHITE_CONCRETE 0 0.32 0 0.46 0.2 0.46"
+      - "RED_CONCRETE 0 0.14 0 0.26 0.2 0.26"
+      - "BROWN_TERRACOTTA 0.18 0.95 0.18 0.32 0.26 0.32"
+      - "BROWN_TERRACOTTA -0.2 0.93 0.14 0.3 0.26 0.3"
+      - "BROWN_TERRACOTTA 0 0.94 -0.2 0.34 0.28 0.32"
+      - "BROWN_TERRACOTTA 0 1.14 0 0.28 0.24 0.28"
+      - "WHITE_TERRACOTTA 0 1.28 0 0.14 0.06 0.14"
+    brasero:
+      - "BLACK_CONCRETE 0 0.5 0 0.8 0.3 0.8"
+      - "BLACK_CONCRETE 0 0.3 0 0.5 0.14 0.5"
+      - "ORANGE_CONCRETE 0 0.66 0 0.68 0.1 0.68"
+      - "RED_CONCRETE 0 0.85 0 0.44 0.36 0.44"
+      - "ORANGE_CONCRETE 0.05 1.05 0 0.28 0.4 0.28"
+      - "YELLOW_CONCRETE 0 1.25 0.04 0.14 0.36 0.14"
+      - "BLACK_CONCRETE 0.3 0.15 0.3 0.1 0.34 0.1"
+      - "BLACK_CONCRETE -0.3 0.15 0.3 0.1 0.34 0.1"
+      - "BLACK_CONCRETE 0 0.15 -0.32 0.1 0.34 0.1"
+    charrette:
+      - "SPRUCE_PLANKS 0 0.62 0 1.2 0.4 1.7"
+      - "BLACK_CONCRETE 0 0.88 0.1 1 0.14 1.1"
+      - "ORANGE_CONCRETE 0 0.95 0.1 0.8 0.08 0.9"
+      - "BROWN_TERRACOTTA 0.2 1.05 0.3 0.28 0.2 0.28"
+      - "BROWN_TERRACOTTA -0.2 1.05 0 0.28 0.2 0.28"
+      - "BLACK_CONCRETE 0.7 0.4 0.4 0.14 0.8 0.8"
+      - "BLACK_CONCRETE -0.7 0.4 0.4 0.14 0.8 0.8"
+      - "GOLD_BLOCK 0.76 0.4 0.4 0.08 0.26 0.26"
+      - "GOLD_BLOCK -0.76 0.4 0.4 0.08 0.26 0.26"
+      - "SPRUCE_PLANKS 0.5 0.7 -1.2 0.1 0.1 0.9"
+      - "SPRUCE_PLANKS -0.5 0.7 -1.2 0.1 0.1 0.9"
+      - "RED_CONCRETE 0 0.62 0.87 1.1 0.3 0.06"
+      - "YELLOW_CONCRETE 0 0.62 1.02 0.3 0.36 0.26"
+    poele_fonte:
+      - "BLACK_CONCRETE 0 1.05 0 1.6 1.5 1.5"
+      - "GRAY_CONCRETE 0 1.86 0 1.8 0.16 1.7"
+      - "GRAY_CONCRETE 0 0.26 0 1.76 0.14 1.66"
+      - "GRAY_CONCRETE 0 1.05 0.76 1.1 0.94 0.08"
+      - "ORANGE_CONCRETE 0 1.05 0.8 0.84 0.68 0.08"
+      - "YELLOW_CONCRETE 0 0.9 0.84 0.4 0.34 0.06"
+      - "GRAY_CONCRETE 0 1.05 0.86 0.08 0.72 0.06"
+      - "GOLD_BLOCK 0.6 1.05 0.84 0.1 0.3 0.12"
+      - "BLACK_CONCRETE 0 2.35 -0.4 0.4 0.9 0.4"
+      - "GRAY_CONCRETE 0 2.84 -0.4 0.56 0.14 0.56"
+      - "GRAY_CONCRETE 0.66 0.1 0.6 0.2 0.22 0.2"
+      - "GRAY_CONCRETE -0.66 0.1 0.6 0.2 0.22 0.2"
+      - "GRAY_CONCRETE 0 0.1 -0.6 0.2 0.22 0.2"
+  q:
+    remplace: {BLUE_ICEx4-6c45: piment, PACKED_ICEx5-de9d: marrons}
+    effets:
+      - {quand: touche, anim: eclate, modele: marrons, taille: 0.8}
+  w:
+    effets:
+      - {quand: impact, anim: jaillit, modele: brasero, taille: 1.2}
+      - {quand: impact, anim: fonce, modele: cornet, n: 6, taille: 0.6}
+  e:
+    remplace: {BLUE_ICEx10-5f13: charrette}
+    effets:
+      - {quand: impact, anim: envole, modele: cornet, taille: 0.7}
+  r:
+    remplace: {ICEx8-8282: poele_fonte}
+    effets:
+      - {quand: zone, anim: couronne, modele: brasero, n: 6, taille: 0.6}
+      - {quand: touche, anim: eclate, modele: piment, taille: 0.9}
+
+corail:
+  idee: "Marchande des coraux : poissonnière du récif, espadon en vitrine et huître géante à perle"
+  base:
+    verre: [BLUE_STAINED_GLASS, CYAN_STAINED_GLASS, PINK_STAINED_GLASS]
+    blocs: [BLUE_CONCRETE, CYAN_CONCRETE, PINK_CONCRETE]
+    lumiere: SEA_LANTERN
+    debris: [TUBE_CORAL_BLOCK, FIRE_CORAL_BLOCK]
+    objets: [TROPICAL_FISH, NAUTILUS_SHELL]
+    arme: COPPER
+    son: "block.bubble_column.upwards_ambient 1.1"
+  modeles:
+    espadon:
+      - "BLUE_CONCRETE 0 0.4 -0.2 0.34 0.34 1.1"
+      - "WHITE_CONCRETE 0 0.27 -0.18 0.3 0.16 1"
+      - "BLUE_CONCRETE 0 0.38 0.46 0.26 0.26 0.3"
+      - "LIGHT_GRAY_CONCRETE 0 0.42 0.98 0.09 0.09 0.8"
+      - "BLUE_CONCRETE 0 0.68 -0.05 0.07 0.4 0.36 -20"
+      - "BLUE_CONCRETE 0 0.6 -0.88 0.08 0.5 0.18 -30"
+      - "BLUE_CONCRETE 0 0.2 -0.88 0.08 0.5 0.18 30"
+      - "BLACK_CONCRETE 0 0.43 0.46 0.28 0.09 0.09"
+      - "CYAN_CONCRETE 0 0.3 0.12 0.8 0.06 0.24"
+    sardines:
+      - "LIGHT_GRAY_CONCRETE 0 0.25 0.2 0.2 0.22 0.8"
+      - "BLUE_CONCRETE 0 0.38 0.2 0.18 0.08 0.76"
+      - "BLUE_CONCRETE 0 0.28 -0.28 0.08 0.34 0.18"
+      - "LIGHT_GRAY_CONCRETE 0.62 0.25 0 0.2 0.22 0.8"
+      - "BLUE_CONCRETE 0.62 0.38 0 0.18 0.08 0.76"
+      - "BLUE_CONCRETE 0.62 0.28 -0.48 0.08 0.34 0.18"
+      - "LIGHT_GRAY_CONCRETE -0.62 0.25 0 0.2 0.22 0.8"
+      - "BLUE_CONCRETE -0.62 0.38 0 0.18 0.08 0.76"
+      - "BLUE_CONCRETE -0.62 0.28 -0.48 0.08 0.34 0.18"
+    corail_eventail:
+      - "PINK_CONCRETE 0 0.3 0 0.2 0.6 0.2"
+      - "PINK_CONCRETE 0 0.7 0 1 0.16 0.14"
+      - "PINK_CONCRETE 0.44 0.98 0 0.14 0.5 0.13"
+      - "PINK_CONCRETE -0.44 0.98 0 0.14 0.5 0.13"
+      - "PINK_CONCRETE 0.22 1.08 0 0.14 0.66 0.12"
+      - "PINK_CONCRETE -0.22 1.08 0 0.14 0.66 0.12"
+      - "PINK_CONCRETE 0 1.15 0 0.15 0.8 0.13"
+      - "MAGENTA_CONCRETE 0 1.05 0 0.8 0.1 0.09"
+      - "MAGENTA_CONCRETE 0 0.05 0 0.5 0.1 0.44"
+    balance:
+      - "GOLD_BLOCK 0 0.06 0 0.6 0.12 0.44"
+      - "GOLD_BLOCK 0 0.6 0 0.12 1 0.12"
+      - "GOLD_BLOCK 0 1.12 0 1.4 0.1 0.1"
+      - "GOLD_BLOCK 0 1.24 0 0.2 0.16 0.16"
+      - "WHITE_CONCRETE 0.62 0.86 0 0.05 0.44 0.05"
+      - "WHITE_CONCRETE -0.62 0.8 0 0.05 0.56 0.05"
+      - "CYAN_CONCRETE 0.62 0.6 0 0.5 0.1 0.5"
+      - "CYAN_CONCRETE -0.62 0.48 0 0.5 0.1 0.5"
+      - "PINK_CONCRETE 0.62 0.74 0 0.26 0.2 0.26"
+      - "WHITE_CONCRETE -0.62 0.62 0 0.24 0.2 0.24"
+    tortue_livreuse:
+      - "GREEN_CONCRETE 0 0.5 0 1.5 0.4 1.6"
+      - "LIME_CONCRETE 0 0.36 0 1.6 0.14 1.7"
+      - "GREEN_CONCRETE 0 0.5 1.05 0.5 0.4 0.6"
+      - "BLACK_CONCRETE 0.26 0.58 1.2 0.05 0.12 0.12"
+      - "BLACK_CONCRETE -0.26 0.58 1.2 0.05 0.12 0.12"
+      - "LIME_CONCRETE 0.95 0.24 0.6 0.9 0.12 0.4"
+      - "LIME_CONCRETE -0.95 0.24 0.6 0.9 0.12 0.4"
+      - "LIME_CONCRETE 0.8 0.24 -0.8 0.5 0.12 0.4"
+      - "LIME_CONCRETE -0.8 0.24 -0.8 0.5 0.12 0.4"
+      - "OAK_PLANKS 0 0.88 -0.1 0.9 0.4 0.9"
+      - "WHITE_CONCRETE 0 1.08 -0.1 0.78 0.08 0.78"
+      - "LIGHT_GRAY_CONCRETE 0.18 1.16 0 0.18 0.14 0.6"
+      - "ORANGE_CONCRETE -0.16 1.16 -0.15 0.18 0.14 0.6"
+    huitre:
+      - "PURPLE_CONCRETE 0 0.2 0 2 0.3 1.6"
+      - "PURPLE_CONCRETE 0 0.08 0 1.6 0.2 2"
+      - "PINK_CONCRETE 0 0.4 0.05 1.7 0.14 1.4"
+      - "WHITE_CONCRETE 0 0.95 0.1 0.9 0.9 0.9"
+      - "WHITE_CONCRETE 0 0.95 0.1 0.7 1.1 0.7"
+      - "WHITE_CONCRETE 0 0.95 0.1 1.08 0.7 0.7"
+      - "PURPLE_CONCRETE 0 1.5 -0.75 2 2 0.3 -20"
+      - "PURPLE_CONCRETE 0 1.55 -0.85 1.4 2.4 0.24 -20"
+      - "PINK_CONCRETE 0 1.45 -0.6 1.7 1.7 0.12 -20"
+      - "MAGENTA_CONCRETE 0.55 1.5 -0.94 0.16 2 0.24 -20"
+      - "MAGENTA_CONCRETE -0.55 1.5 -0.94 0.16 2 0.24 -20"
+  q:
+    remplace: {BLUE_ICEx4-6c45: espadon, PACKED_ICEx5-de9d: sardines}
+    effets:
+      - {quand: touche, anim: envole, modele: sardines, taille: 0.6}
+  w:
+    effets:
+      - {quand: impact, anim: fonce, modele: corail_eventail, n: 6, taille: 0.8}
+      - {quand: lancer, anim: porte, modele: balance, taille: 0.8}
+  e:
+    remplace: {BLUE_ICEx10-5f13: tortue_livreuse}
+    effets:
+      - {quand: impact, anim: jaillit, modele: corail_eventail, taille: 1}
+  r:
+    remplace: {ICEx8-8282: huitre}
+    effets:
+      - {quand: zone, anim: couronne, modele: balance, n: 5, taille: 0.6}
+      - {quand: impact, anim: fonce, modele: espadon, n: 6, taille: 0.8}

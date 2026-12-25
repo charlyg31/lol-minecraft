@@ -1,0 +1,201 @@
+# Rammus : une course de caisses au jardin, une piste taillée dans le cristal
+printemps:
+  idee: "Pilote de bobsleigh du printemps : la neige a fondu, course dans l'herbe, coccinelle boule et escargot rival"
+  base:
+    verre: [GREEN_STAINED_GLASS, LIME_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [GREEN_CONCRETE, LIME_CONCRETE, YELLOW_CONCRETE]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [LIME_CONCRETE, PINK_WOOL]
+    objets: [DANDELION, OXEYE_DAISY]
+    arme: WOODEN
+    son: "block.note_block.cow_bell 1.2"
+  modeles:
+    coccinelle:
+      - "RED_CONCRETE 0 0 0 1.4 1.5 1.5"
+      - "RED_CONCRETE 0 0 0 1.38 1.48 1.48 45"
+      - "BLACK_CONCRETE 0 0 0 0.14 1.62 1.62"
+      - "BLACK_CONCRETE 0 0 0 0.13 1.6 1.6 45"
+      - "BLACK_CONCRETE 0.42 0.76 0.2 0.34 0.1 0.34"
+      - "BLACK_CONCRETE -0.42 0.76 -0.2 0.34 0.1 0.34"
+      - "BLACK_CONCRETE 0.42 -0.76 -0.2 0.34 0.1 0.34"
+      - "BLACK_CONCRETE -0.42 -0.76 0.2 0.34 0.1 0.34"
+      - "BLACK_CONCRETE 0.42 -0.2 0.76 0.34 0.34 0.1"
+      - "BLACK_CONCRETE -0.42 0.2 0.76 0.34 0.34 0.1"
+      - "BLACK_CONCRETE 0.72 0 0 0.1 0.5 0.5"
+      - "BLACK_CONCRETE -0.72 0 0 0.1 0.5 0.5"
+    bob_fleuri:
+      - "LIME_CONCRETE 0.6 0.6 0 0.16 0.6 1.9"
+      - "LIME_CONCRETE -0.6 0.6 0 0.16 0.6 1.9"
+      - "LIME_CONCRETE 0 0.34 0 1.1 0.14 1.9"
+      - "LIME_CONCRETE 0 0.66 1.1 1 0.54 0.4"
+      - "LIME_CONCRETE 0 0.56 1.42 0.6 0.36 0.3"
+      - "GREEN_CONCRETE 0 0.7 -0.96 1.36 0.8 0.16"
+      - "BROWN_CONCRETE 0.5 0.1 0.1 0.12 0.12 2.4"
+      - "BROWN_CONCRETE -0.5 0.1 0.1 0.12 0.12 2.4"
+      - "SNOW_BLOCK 0.7 0.64 0.3 0.06 0.4 0.4"
+      - "SNOW_BLOCK -0.7 0.64 0.3 0.06 0.4 0.4"
+      - "YELLOW_CONCRETE 0.74 0.64 0.3 0.06 0.18 0.18"
+      - "YELLOW_CONCRETE -0.74 0.64 0.3 0.06 0.18 0.18"
+      - "PINK_WOOL 0 1.02 1.1 0.3 0.24 0.3"
+    cloche:
+      - "GOLD_BLOCK 0 0.3 0 0.9 0.18 0.7"
+      - "GOLD_BLOCK 0 0.58 0 0.74 0.44 0.56"
+      - "GOLD_BLOCK 0 0.88 0 0.54 0.2 0.42"
+      - "BLACK_CONCRETE 0 0.14 0 0.2 0.22 0.2"
+      - "RED_CONCRETE 0 1.16 0 0.66 0.14 0.16"
+      - "RED_CONCRETE 0.3 1.02 0 0.12 0.24 0.16"
+      - "RED_CONCRETE -0.3 1.02 0 0.12 0.24 0.16"
+      - "PINK_CONCRETE 0 0.6 0.28 0.26 0.26 0.06"
+    escargot:
+      - "SMOOTH_SANDSTONE 0 0.14 0.1 0.4 0.24 1.5"
+      - "SMOOTH_SANDSTONE 0 0.46 0.7 0.34 0.6 0.3"
+      - "SMOOTH_SANDSTONE 0.1 0.9 0.76 0.07 0.34 0.07"
+      - "SMOOTH_SANDSTONE -0.1 0.9 0.76 0.07 0.34 0.07"
+      - "BLACK_CONCRETE 0.1 1.08 0.76 0.12 0.1 0.12"
+      - "BLACK_CONCRETE -0.1 1.08 0.76 0.12 0.1 0.12"
+      - "ORANGE_TERRACOTTA 0 0.66 -0.1 0.5 0.84 0.84"
+      - "BROWN_CONCRETE 0 0.68 -0.08 0.56 0.54 0.54"
+      - "ORANGE_CONCRETE 0 0.68 -0.08 0.62 0.24 0.24"
+      - "SNOW_BLOCK 0 1.12 -0.1 0.4 0.1 0.34"
+    marguerite:
+      - "GREEN_CONCRETE 0 0.36 0 0.1 0.72 0.1"
+      - "SNOW_BLOCK 0 1 0 1 0.3 0.1"
+      - "SNOW_BLOCK 0 1 0 0.3 1 0.11"
+      - "SNOW_BLOCK 0 1 -0.01 0.76 0.76 0.08"
+      - "YELLOW_CONCRETE 0 1 0.06 0.36 0.36 0.14"
+      - "LIME_CONCRETE 0.2 0.3 0 0.36 0.1 0.16"
+    damier:
+      - "SPRUCE_PLANKS -0.5 0.8 0 0.1 1.6 0.1"
+      - "SNOW_BLOCK -0.28 1.42 0 0.28 0.28 0.06"
+      - "BLACK_CONCRETE 0 1.42 0 0.28 0.28 0.06"
+      - "SNOW_BLOCK 0.28 1.42 0 0.28 0.28 0.06"
+      - "BLACK_CONCRETE -0.28 1.14 0 0.28 0.28 0.06"
+      - "SNOW_BLOCK 0 1.14 0 0.28 0.28 0.06"
+      - "BLACK_CONCRETE 0.28 1.14 0 0.28 0.28 0.06"
+      - "SNOW_BLOCK -0.28 0.86 0 0.28 0.28 0.06"
+      - "BLACK_CONCRETE 0 0.86 0 0.28 0.28 0.06"
+      - "SNOW_BLOCK 0.28 0.86 0 0.28 0.28 0.06"
+    pneu_paille:
+      - "HAY_BLOCK 0 0 0 0.9 1.6 1.1"
+      - "HAY_BLOCK 0 0 0 0.89 1.1 1.6"
+      - "HAY_BLOCK 0 0 0 0.88 1.34 1.34"
+      - "RED_CONCRETE 0 0 0 0.94 0.5 0.5"
+      - "YELLOW_CONCRETE 0 0 0 0.98 0.24 0.24"
+      - "RED_CONCRETE 0 0.8 0 0.3 0.08 0.6"
+      - "RED_CONCRETE 0 -0.8 0 0.3 0.08 0.6"
+      - "RED_CONCRETE 0 0 0.8 0.3 0.6 0.08"
+      - "RED_CONCRETE 0 0 -0.8 0.3 0.6 0.08"
+  q:
+    remplace: {GREEN_TERRACOTTAx8-17a7: coccinelle}
+    effets:
+      - {quand: lancer, anim: porte, modele: damier, taille: 0.8, duree: 30}
+  w:
+    remplace: {GREEN_TERRACOTTAx9-69dc: bob_fleuri}
+    effets:
+      - {quand: lancer, anim: ronde, modele: marguerite, n: 5, taille: 0.45, duree: 40}
+  e:
+    effets:
+      - {quand: touche, anim: envole, modele: cloche, taille: 0.8}
+      - {quand: lancer, anim: porte, modele: cloche, taille: 0.6, duree: 24}
+  r:
+    remplace: {GREEN_TERRACOTTAx8-17a7: pneu_paille}
+    effets:
+      - {quand: impact, anim: fonce, modele: escargot, n: 6, taille: 0.9}
+      - {quand: impact, anim: couronne, modele: damier, n: 7, taille: 0.8, duree: 40}
+
+cristal:
+  idee: "Pilote de bobsleigh de cristal : piste de glace, géode roulante, pingouins supporters et coupe géante"
+  base:
+    verre: [BLUE_STAINED_GLASS, PURPLE_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [BLUE_CONCRETE, AMETHYST_BLOCK, PACKED_ICE]
+    lumiere: SEA_LANTERN
+    debris: [AMETHYST_BLOCK, PACKED_ICE]
+    objets: [AMETHYST_SHARD, PRISMARINE_CRYSTALS]
+    arme: DIAMOND
+    son: "block.amethyst_cluster.break 0.7"
+  modeles:
+    geode:
+      - "GRAY_CONCRETE 0 0 0 1.3 1.5 1.1"
+      - "GRAY_CONCRETE 0 0 0 1.28 1.1 1.5"
+      - "GRAY_CONCRETE 0 0 0 1.26 1.32 1.32"
+      - "SNOW_BLOCK 0.62 0 0 0.12 1.1 1.1"
+      - "SNOW_BLOCK -0.62 0 0 0.12 1.1 1.1"
+      - "PURPLE_CONCRETE 0.68 0 0 0.1 0.8 0.8"
+      - "PURPLE_CONCRETE -0.68 0 0 0.1 0.8 0.8"
+      - "AMETHYST_BLOCK 0.8 0.14 0.1 0.24 0.3 0.3"
+      - "AMETHYST_BLOCK -0.8 0.14 0.1 0.24 0.3 0.3"
+      - "MAGENTA_CONCRETE 0.76 -0.2 -0.16 0.2 0.2 0.2"
+      - "MAGENTA_CONCRETE -0.76 -0.2 -0.16 0.2 0.2 0.2"
+    bob_cristal:
+      - "BLUE_CONCRETE 0.6 0.56 0 0.14 0.5 2"
+      - "BLUE_CONCRETE -0.6 0.56 0 0.14 0.5 2"
+      - "BLUE_CONCRETE 0 0.34 0 1.1 0.14 2"
+      - "BLUE_CONCRETE 0 0.6 1.16 0.96 0.5 0.5"
+      - "PACKED_ICE 0 0.56 1.6 0.56 0.32 0.44"
+      - "YELLOW_CONCRETE 0.68 0.62 0.2 0.05 0.14 1.6"
+      - "YELLOW_CONCRETE -0.68 0.62 0.2 0.05 0.14 1.6"
+      - "IRON_BLOCK 0.5 0.08 0.2 0.08 0.14 2.6"
+      - "IRON_BLOCK -0.5 0.08 0.2 0.08 0.14 2.6"
+      - "AMETHYST_BLOCK 0.5 1.1 -0.95 0.2 0.8 0.2 -15"
+      - "AMETHYST_BLOCK -0.5 1.1 -0.95 0.2 0.8 0.2 -15"
+      - "PACKED_ICE 0 1.2 -0.95 0.26 1 0.26 -15"
+    pingouin:
+      - "BLACK_CONCRETE 0 0.55 0 0.6 0.8 0.5"
+      - "SNOW_BLOCK 0 0.5 0.24 0.42 0.62 0.08"
+      - "BLACK_CONCRETE 0 1.12 0 0.48 0.4 0.44"
+      - "SNOW_BLOCK 0.13 1.16 0.22 0.14 0.16 0.06"
+      - "SNOW_BLOCK -0.13 1.16 0.22 0.14 0.16 0.06"
+      - "ORANGE_CONCRETE 0 1.06 0.3 0.16 0.1 0.2"
+      - "BLACK_CONCRETE 0.38 0.6 0 0.1 0.6 0.3"
+      - "BLACK_CONCRETE -0.38 0.6 0 0.1 0.6 0.3"
+      - "ORANGE_CONCRETE 0.16 0.07 0.12 0.22 0.12 0.36"
+      - "ORANGE_CONCRETE -0.16 0.07 0.12 0.22 0.12 0.36"
+      - "BLUE_WOOL 0 0.9 0 0.56 0.12 0.54"
+    coupe:
+      - "GOLD_BLOCK 0 1.2 0 0.9 0.5 0.7"
+      - "GOLD_BLOCK 0 0.88 0 0.6 0.2 0.5"
+      - "GOLD_BLOCK 0 0.62 0 0.2 0.4 0.2"
+      - "GOLD_BLOCK 0 0.4 0 0.5 0.12 0.5"
+      - "BLUE_CONCRETE 0 0.18 0 0.76 0.34 0.7"
+      - "GOLD_BLOCK 0.6 1.4 0 0.3 0.1 0.12"
+      - "GOLD_BLOCK -0.6 1.4 0 0.3 0.1 0.12"
+      - "GOLD_BLOCK 0.72 1.22 0 0.1 0.44 0.12"
+      - "GOLD_BLOCK -0.72 1.22 0 0.1 0.44 0.12"
+      - "GOLD_BLOCK 0.58 1.02 0 0.3 0.1 0.12"
+      - "GOLD_BLOCK -0.58 1.02 0 0.3 0.1 0.12"
+      - "AMETHYST_BLOCK 0 1.62 0 0.4 0.5 0.4"
+      - "PACKED_ICE 0.2 1.5 0.1 0.2 0.4 0.2"
+    medaille:
+      - "GOLD_BLOCK 0 0.4 0 0.7 0.5 0.12"
+      - "GOLD_BLOCK 0 0.4 0 0.5 0.7 0.12"
+      - "PACKED_ICE 0 0.4 0.05 0.34 0.34 0.1"
+      - "BLUE_CONCRETE 0.2 1.02 0 0.2 0.6 0.06"
+      - "RED_CONCRETE -0.2 1.02 -0.02 0.2 0.6 0.06"
+      - "SNOW_BLOCK 0 1.02 -0.03 0.24 0.6 0.05"
+      - "GOLD_BLOCK 0 0.76 0 0.2 0.1 0.12"
+    cristaux:
+      - "PACKED_ICE 0 0.8 0 0.36 1.6 0.36"
+      - "SNOW_BLOCK 0 1.68 0 0.2 0.24 0.2"
+      - "AMETHYST_BLOCK 0 0.5 0.36 0.28 1.1 0.28 22"
+      - "AMETHYST_BLOCK 0 0.5 -0.36 0.28 1.1 0.28 -22"
+      - "BLUE_ICE 0.38 0.45 0 0.26 0.9 0.26"
+      - "BLUE_ICE -0.38 0.36 0.04 0.26 0.72 0.26"
+      - "GRAY_CONCRETE 0 0.06 0 1.1 0.14 1"
+  q:
+    remplace: {GREEN_TERRACOTTAx8-17a7: geode}
+    effets:
+      - {quand: lancer, anim: traine, modele: cristaux, n: 4, taille: 0.5}
+  w:
+    remplace: {GREEN_TERRACOTTAx9-69dc: bob_cristal}
+    effets:
+      - {quand: lancer, anim: envole, modele: medaille, n: 2, taille: 0.6}
+  e:
+    effets:
+      - {quand: touche, anim: eclate, modele: medaille, taille: 1}
+      - {quand: lancer, anim: ronde, modele: pingouin, n: 4, taille: 0.55, duree: 36}
+  r:
+    remplace: {GREEN_TERRACOTTAx8-17a7: geode}
+    effets:
+      - {quand: impact, anim: jaillit, modele: coupe, taille: 1.6, duree: 30}
+      - {quand: impact, anim: couronne, modele: cristaux, n: 9, taille: 1, duree: 40}
+      - {quand: impact, anim: fonce, modele: pingouin, n: 5, taille: 0.7}

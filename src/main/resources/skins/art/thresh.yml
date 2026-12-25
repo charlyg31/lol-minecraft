@@ -1,0 +1,193 @@
+# Thresh : deux allumeurs de lampes, le village enneigé et la salle de bal
+hiver:
+  idee: "Lampiste d'hiver : il décore le village, moufle grappin, guirlandes et boule à neige lumineuse"
+  base:
+    verre: [BLUE_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [BLUE_CONCRETE, RED_CONCRETE, SNOW_BLOCK]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [SNOW_BLOCK, YELLOW_CONCRETE]
+    objets: [SNOWBALL, GLOWSTONE_DUST]
+    arme: IRON
+    son: "block.snow.step 0.8"
+  modeles:
+    moufle:
+      - "RED_WOOL 0 0.4 0.3 0.7 0.36 0.8"
+      - "RED_WOOL 0 0.4 0.76 0.54 0.32 0.2"
+      - "RED_WOOL 0.46 0.4 0.26 0.28 0.28 0.3"
+      - "RED_WOOL 0.54 0.4 0.5 0.22 0.26 0.4"
+      - "WHITE_WOOL 0 0.4 -0.22 0.82 0.48 0.3"
+      - "WHITE_CONCRETE 0 0.59 0.18 0.6 0.04 0.08"
+      - "WHITE_CONCRETE 0 0.59 0.42 0.6 0.04 0.08"
+      - "GREEN_CONCRETE 0 0.4 -0.46 0.14 0.14 0.24"
+    guirlande:
+      - "GREEN_CONCRETE 0 0.4 0 0.07 0.07 0.9"
+      - "YELLOW_CONCRETE 0 0.28 0.32 0.13 0.2 0.13"
+      - "RED_CONCRETE 0 0.28 0 0.13 0.2 0.13"
+      - "LIGHT_BLUE_CONCRETE 0 0.28 -0.32 0.13 0.2 0.13"
+    boule_a_neige:
+      - "SPRUCE_PLANKS 0 0.1 0 0.9 0.2 0.9"
+      - "GOLD_BLOCK 0 0.23 0 0.78 0.08 0.78"
+      - "SNOW_BLOCK 0 0.33 0 0.66 0.14 0.66"
+      - "WHITE_STAINED_GLASS 0 0.68 0 0.88 0.84 0.88"
+      - "LIME_CONCRETE 0 0.55 0 0.46 0.24 0.46"
+      - "LIME_CONCRETE 0 0.75 0 0.32 0.2 0.32"
+      - "LIME_CONCRETE 0 0.92 0 0.18 0.18 0.18"
+      - "GLOWSTONE 0 1.05 0 0.14 0.12 0.14"
+      - "WHITE_CONCRETE 0.28 0.85 0.2 0.08 0.08 0.08"
+      - "WHITE_CONCRETE -0.26 0.95 -0.1 0.08 0.08 0.08"
+      - "GOLD_BLOCK 0 1.16 0 0.44 0.12 0.44"
+      - "GOLD_BLOCK 0.18 1.32 0 0.07 0.24 0.07"
+      - "GOLD_BLOCK -0.18 1.32 0 0.07 0.24 0.07"
+      - "GOLD_BLOCK 0 1.46 0 0.43 0.07 0.08"
+    pelle_neige:
+      - "LIGHT_BLUE_CONCRETE 0 0.35 0.5 2.2 0.56 0.12 20"
+      - "LIGHT_GRAY_CONCRETE 0 0.1 0.62 2.24 0.1 0.12"
+      - "SNOW_BLOCK 0.3 0.4 0.75 1.3 0.4 0.4"
+      - "SNOW_BLOCK -0.6 0.32 0.76 0.8 0.28 0.36"
+      - "SPRUCE_PLANKS 0 0.5 -0.25 0.14 0.14 1.4 14"
+      - "RED_CONCRETE 0 0.68 -0.98 0.6 0.14 0.14"
+    reverbere:
+      - "SNOW_BLOCK 0 0.1 0 0.8 0.2 0.8"
+      - "BLACK_CONCRETE 0 0.28 0 0.3 0.2 0.3"
+      - "BLACK_CONCRETE 0 0.95 0 0.13 1.3 0.13"
+      - "RED_CONCRETE 0 1.1 0 0.24 0.24 0.24"
+      - "BLACK_CONCRETE 0 1.6 0 0.44 0.09 0.44"
+      - "GLOWSTONE 0 1.82 0 0.34 0.36 0.34"
+      - "BLACK_CONCRETE 0 2.04 0 0.5 0.1 0.5"
+      - "SNOW_BLOCK 0 2.14 0 0.46 0.12 0.46"
+    mur_guirlandes:
+      - "ICE 0 0.51 0 2.64 1.02 0.096"
+      - "SNOW_BLOCK 0 0.06 0 2.7 0.12 0.216"
+      - "SPRUCE_PLANKS 1.35 0.66 0 0.144 1.32 0.144"
+      - "SPRUCE_PLANKS -1.35 0.66 0 0.144 1.32 0.144"
+      - "SNOW_BLOCK 1.35 1.356 0 0.204 0.096 0.204"
+      - "SNOW_BLOCK -1.35 1.356 0 0.204 0.096 0.204"
+      - "GREEN_CONCRETE 0.96 1.14 0.06 0.66 0.042 0.042"
+      - "GREEN_CONCRETE 0 1.05 0.06 1.32 0.042 0.042"
+      - "GREEN_CONCRETE -0.96 1.14 0.06 0.66 0.042 0.042"
+      - "RED_CONCRETE 0.96 1.032 0.06 0.12 0.18 0.12"
+      - "YELLOW_CONCRETE 0.48 0.942 0.06 0.12 0.18 0.12"
+      - "LIME_CONCRETE 0 0.942 0.06 0.12 0.18 0.12"
+      - "RED_CONCRETE -0.48 0.942 0.06 0.12 0.18 0.12"
+      - "YELLOW_CONCRETE -0.96 1.032 0.06 0.12 0.18 0.12"
+  q:
+    remplace: {IRON_BLOCKx5-bd2f: moufle, GRAY_CONCRETEx2-c47d: guirlande}
+    effets:
+      - {quand: touche, anim: eclate, modele: moufle, taille: 0.9}
+  w:
+    remplace: {SEA_LANTERNx6-e572: boule_a_neige}
+  e:
+    remplace: {GRAY_CONCRETEx5-ba5a: pelle_neige}
+    effets:
+      - {quand: touche, anim: envole, modele: guirlande, n: 3, taille: 0.8}
+  r:
+    remplace: {LIME_STAINED_GLASSx6-b447: mur_guirlandes}
+    effets:
+      - {quand: impact, anim: couronne, modele: reverbere, n: 5, taille: 1, duree: 40}
+
+royal:
+  idee: "Lampiste royal : il éclaire le grand bal, perche à crochet, lustre, rideaux de velours et papillon de nuit"
+  base:
+    verre: [PURPLE_STAINED_GLASS, YELLOW_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [PURPLE_CONCRETE, GOLD_BLOCK, WHITE_CONCRETE]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [GOLD_BLOCK, PURPLE_WOOL]
+    objets: [GOLD_NUGGET, CANDLE]
+    arme: GOLDEN
+    son: "block.candle.place 0.7"
+  modeles:
+    perche_crochet:
+      - "PURPLE_CONCRETE 0 0 -0.25 0.16 0.16 1.1"
+      - "GOLD_BLOCK 0 0 -0.82 0.24 0.24 0.14"
+      - "GOLD_BLOCK 0 0 0.34 0.24 0.24 0.16"
+      - "GOLD_BLOCK 0 0 0.6 0.18 0.16 0.44"
+      - "GOLD_BLOCK 0.36 0 0.74 0.62 0.17 0.18"
+      - "GOLD_BLOCK 0.66 0 0.45 0.18 0.16 0.5"
+      - "GOLD_BLOCK 0.52 0 0.2 0.16 0.14 0.14"
+      - "ORANGE_CONCRETE 0 0.17 0.6 0.24 0.22 0.24"
+      - "YELLOW_CONCRETE 0 0.32 0.6 0.14 0.16 0.14"
+    chaine_doree:
+      - "GOLD_BLOCK 0.09 0 0.22 0.05 0.06 0.4"
+      - "GOLD_BLOCK -0.09 0 0.22 0.05 0.06 0.4"
+      - "GOLD_BLOCK 0 0 0.4 0.22 0.065 0.06"
+      - "GOLD_BLOCK 0 0 0.04 0.22 0.065 0.06"
+      - "PURPLE_CONCRETE 0 0 -0.22 0.06 0.2 0.44"
+    lampe_couronnee:
+      - "PURPLE_CONCRETE 0 0.08 0 0.9 0.16 0.9"
+      - "GOLD_BLOCK 0 0.2 0 0.7 0.1 0.7"
+      - "YELLOW_STAINED_GLASS 0 0.62 0 0.72 0.74 0.72"
+      - "WHITE_CONCRETE 0 0.42 0 0.2 0.36 0.2"
+      - "GLOWSTONE 0 0.72 0 0.24 0.26 0.24"
+      - "GOLD_BLOCK 0 1.06 0 0.84 0.16 0.84"
+      - "PURPLE_WOOL 0 1.2 0 0.56 0.2 0.56"
+      - "GOLD_BLOCK 0.34 1.24 0.34 0.14 0.24 0.14"
+      - "GOLD_BLOCK -0.34 1.24 0.34 0.14 0.24 0.14"
+      - "GOLD_BLOCK 0.34 1.24 -0.34 0.14 0.24 0.14"
+      - "GOLD_BLOCK -0.34 1.24 -0.34 0.14 0.24 0.14"
+      - "GOLD_BLOCK 0 1.45 0 0.1 0.36 0.24"
+    candelabre:
+      - "GOLD_BLOCK 0 0.1 0 0.7 0.18 0.6"
+      - "GOLD_BLOCK 0 0.42 0 0.18 0.5 0.18"
+      - "GOLD_BLOCK 0 0.55 0 2 0.12 0.16"
+      - "GOLD_BLOCK 0.95 0.68 0 0.34 0.16 0.34"
+      - "GOLD_BLOCK -0.95 0.68 0 0.34 0.16 0.34"
+      - "GOLD_BLOCK 0 0.72 0 0.34 0.12 0.34"
+      - "WHITE_CONCRETE 0.95 0.95 0 0.18 0.4 0.18"
+      - "WHITE_CONCRETE -0.95 0.95 0 0.18 0.4 0.18"
+      - "WHITE_CONCRETE 0 1.02 0 0.18 0.5 0.18"
+      - "ORANGE_CONCRETE 0.95 1.25 0 0.14 0.24 0.14"
+      - "ORANGE_CONCRETE -0.95 1.25 0 0.14 0.24 0.14"
+      - "ORANGE_CONCRETE 0 1.38 0 0.14 0.24 0.14"
+    lustre:
+      - "GOLD_BLOCK 0 1.3 0 0.1 0.6 0.1"
+      - "GOLD_BLOCK 0 0.75 0 0.3 0.56 0.3"
+      - "GOLD_BLOCK 0 0.7 0 1.5 0.1 0.12"
+      - "GOLD_BLOCK 0 0.71 0 0.12 0.1 1.5"
+      - "WHITE_CONCRETE 0.7 0.9 0 0.14 0.32 0.14"
+      - "WHITE_CONCRETE -0.7 0.9 0 0.14 0.32 0.14"
+      - "WHITE_CONCRETE 0 0.9 0.7 0.14 0.32 0.14"
+      - "WHITE_CONCRETE 0 0.9 -0.7 0.14 0.32 0.14"
+      - "ORANGE_CONCRETE 0.7 1.13 0 0.12 0.16 0.12"
+      - "ORANGE_CONCRETE -0.7 1.13 0 0.12 0.16 0.12"
+      - "ORANGE_CONCRETE 0 1.13 0.7 0.12 0.16 0.12"
+      - "ORANGE_CONCRETE 0 1.13 -0.7 0.12 0.16 0.12"
+      - "LIGHT_BLUE_CONCRETE 0 0.38 0 0.18 0.22 0.18"
+    papillon_nuit:
+      - "WHITE_WOOL 0 0.5 0 0.2 0.22 0.7"
+      - "PURPLE_CONCRETE 0.44 0.56 0.14 0.7 0.07 0.5"
+      - "PURPLE_CONCRETE -0.44 0.56 0.14 0.7 0.07 0.5"
+      - "MAGENTA_CONCRETE 0.36 0.54 -0.3 0.5 0.06 0.4"
+      - "MAGENTA_CONCRETE -0.36 0.54 -0.3 0.5 0.06 0.4"
+      - "YELLOW_CONCRETE 0.5 0.58 0.14 0.22 0.08 0.22"
+      - "YELLOW_CONCRETE -0.5 0.58 0.14 0.22 0.08 0.22"
+      - "GOLD_BLOCK 0.12 0.66 0.44 0.05 0.05 0.3 -30"
+      - "GOLD_BLOCK -0.12 0.66 0.44 0.05 0.05 0.3 -30"
+    rideau_velours:
+      - "GOLD_BLOCK 0 1.38 0 2.82 0.072 0.084"
+      - "GOLD_BLOCK 1.44 1.38 0 0.144 0.156 0.156"
+      - "GOLD_BLOCK -1.44 1.38 0 0.144 0.156 0.156"
+      - "RED_WOOL 1.08 0.69 0 0.6 1.26 0.144"
+      - "RED_WOOL -1.08 0.69 0 0.6 1.26 0.144"
+      - "RED_CONCRETE 0.57 0.708 0 0.42 1.224 0.072"
+      - "RED_CONCRETE -0.57 0.708 0 0.42 1.224 0.072"
+      - "RED_WOOL 0 0.69 0 0.72 1.26 0.144"
+      - "GOLD_BLOCK 0 0.072 0 2.784 0.072 0.168"
+      - "GOLD_BLOCK 1.08 0.48 0 0.624 0.072 0.168"
+      - "GOLD_BLOCK -1.08 0.48 0 0.624 0.072 0.168"
+      - "PURPLE_CONCRETE 0 1.248 0 2.7 0.216 0.192"
+      - "GOLD_BLOCK 0 0.78 0.078 0.24 0.24 0.036"
+  q:
+    remplace: {IRON_BLOCKx5-bd2f: perche_crochet, GRAY_CONCRETEx2-c47d: chaine_doree}
+    effets:
+      - {quand: ruee, anim: traine, modele: papillon_nuit, n: 4, taille: 0.6}
+  w:
+    remplace: {SEA_LANTERNx6-e572: lampe_couronnee}
+    effets:
+      - {quand: lancer, anim: envole, modele: papillon_nuit, n: 2, taille: 0.6}
+  e:
+    remplace: {GRAY_CONCRETEx5-ba5a: candelabre}
+  r:
+    remplace: {LIME_STAINED_GLASSx6-b447: rideau_velours}
+    effets:
+      - {quand: lancer, anim: tombe, modele: lustre, taille: 1.5, duree: 16}
+      - {quand: touche, anim: eclate, modele: candelabre, taille: 0.8}

@@ -1,0 +1,217 @@
+# Smolder : deux cracheurs, le feu et l'eau
+nuit:
+  idee: "Cracheur de feu d'un cirque de nuit : torches jonglées, cerceau enflammé, chapiteau et dragonne d'étoiles"
+  base:
+    verre: [BLUE_STAINED_GLASS, PURPLE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [BLUE_CONCRETE, PURPLE_CONCRETE, YELLOW_CONCRETE]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [BLUE_CONCRETE, YELLOW_CONCRETE]
+    objets: [FIREWORK_STAR, GLOWSTONE_DUST]
+    arme: GOLDEN
+    son: "item.firecharge.use 1.3"
+  modeles:
+    torche_jonglee:
+      - "SPRUCE_PLANKS 0 0.3 0 0.14 0.7 0.14"
+      - "WHITE_CONCRETE 0 0.1 0 0.18 0.12 0.18"
+      - "BLACK_CONCRETE 0 0.7 0 0.3 0.24 0.3"
+      - "ORANGE_CONCRETE 0 0.98 0 0.42 0.38 0.42"
+      - "YELLOW_CONCRETE 0 1.25 0 0.24 0.34 0.24"
+    comete:                        # tête vers l'avant
+      - "YELLOW_CONCRETE 0 0 0.4 0.72 0.5 0.5"
+      - "YELLOW_CONCRETE 0 0 0.4 0.5 0.72 0.5"
+      - "YELLOW_CONCRETE 0 0 0.4 0.5 0.5 0.72"
+      - "ORANGE_CONCRETE 0 0 -0.1 0.4 0.4 0.5"
+      - "PURPLE_CONCRETE 0 0.12 -0.6 0.2 0.16 0.8"
+      - "PURPLE_CONCRETE 0.16 -0.1 -0.5 0.14 0.14 0.7"
+      - "PURPLE_CONCRETE -0.16 -0.1 -0.7 0.14 0.14 1"
+      - "WHITE_CONCRETE 0 0.12 -1.15 0.12 0.12 0.3"
+    cerceau_enflamme:
+      - "RED_CONCRETE 0 1.45 0 0.8 0.12 0.12"
+      - "RED_CONCRETE 0 0.35 0 0.8 0.12 0.12"
+      - "RED_CONCRETE 0.55 0.9 0 0.12 0.8 0.12"
+      - "RED_CONCRETE -0.55 0.9 0 0.12 0.8 0.12"
+      - "ORANGE_CONCRETE 0.44 1.36 0 0.24 0.24 0.18"
+      - "ORANGE_CONCRETE -0.44 1.36 0 0.24 0.24 0.18"
+      - "ORANGE_CONCRETE 0.44 0.44 0 0.24 0.24 0.18"
+      - "ORANGE_CONCRETE -0.44 0.44 0 0.24 0.24 0.18"
+      - "YELLOW_CONCRETE 0 1.62 0 0.24 0.28 0.16"
+      - "YELLOW_CONCRETE 0.7 1 0 0.16 0.3 0.16"
+      - "YELLOW_CONCRETE -0.7 1 0 0.16 0.3 0.16"
+      - "BLUE_CONCRETE 0 0.12 0 0.16 0.36 0.16"
+      - "BLUE_CONCRETE 0 0.04 0 0.7 0.08 0.5"
+    aile_de_nuit:                  # étendue vers l'avant
+      - "PURPLE_CONCRETE 0 0.2 0 0.2 0.18 3"
+      - "BLUE_CONCRETE 0 0.12 -0.6 1.3 0.06 1.5"
+      - "BLUE_CONCRETE 0 0.12 0.6 0.9 0.065 1"
+      - "BLUE_CONCRETE 0 0.12 1.25 0.5 0.06 0.5"
+      - "YELLOW_CONCRETE 0.4 0.17 -0.8 0.18 0.08 0.18"
+      - "YELLOW_CONCRETE -0.36 0.17 -0.3 0.18 0.08 0.18"
+      - "WHITE_CONCRETE 0.3 0.17 0.4 0.14 0.08 0.14"
+      - "WHITE_CONCRETE -0.25 0.17 0.8 0.14 0.08 0.14"
+    chapiteau:
+      - "WHITE_WOOL 0 0.4 0 1.3 0.8 1.3"
+      - "RED_WOOL 0.45 0.4 0 0.26 0.79 1.34"
+      - "RED_WOOL -0.45 0.4 0 0.26 0.79 1.34"
+      - "BLACK_CONCRETE 0 0.32 0.66 0.4 0.64 0.06"
+      - "BLUE_WOOL 0 0.88 0 1.6 0.18 1.6"
+      - "WHITE_WOOL 0 1.05 0 1.2 0.18 1.2"
+      - "BLUE_WOOL 0 1.22 0 0.84 0.18 0.84"
+      - "WHITE_WOOL 0 1.4 0 0.44 0.2 0.44"
+      - "SPRUCE_PLANKS 0 1.65 0 0.07 0.4 0.07"
+      - "YELLOW_CONCRETE 0.18 1.76 0 0.32 0.18 0.06"
+    dragonne_d_etoiles:            # nez vers l'avant, cousue d'étoiles
+      - "BLUE_CONCRETE 0 1 0 0.9 0.8 2.1"
+      - "PURPLE_CONCRETE 0 0.62 0 0.7 0.2 1.9"
+      - "BLUE_CONCRETE 0 1.35 1.3 0.5 0.5 1 -30"
+      - "BLUE_CONCRETE 0 1.65 1.95 0.64 0.52 0.8"
+      - "PURPLE_CONCRETE 0 1.52 2.5 0.44 0.3 0.5"
+      - "YELLOW_CONCRETE 0.33 1.75 2.1 0.06 0.16 0.2"
+      - "YELLOW_CONCRETE -0.33 1.75 2.1 0.06 0.16 0.2"
+      - "WHITE_CONCRETE 0.2 2.05 1.75 0.12 0.12 0.6 30"
+      - "WHITE_CONCRETE -0.2 2.05 1.75 0.12 0.12 0.6 30"
+      - "BLUE_CONCRETE 0 1 -1.5 0.5 0.46 1.1"
+      - "BLUE_CONCRETE 0 1.05 -2.4 0.28 0.28 1"
+      - "YELLOW_CONCRETE 0 1.05 -2.95 0.6 0.5 0.2"
+      - "YELLOW_CONCRETE 0.46 1.1 0.6 0.06 0.24 0.24"
+      - "YELLOW_CONCRETE -0.46 1.1 -0.2 0.06 0.24 0.24"
+      - "WHITE_CONCRETE 0.46 0.95 -0.5 0.06 0.16 0.16"
+      - "YELLOW_CONCRETE 0 1.45 -0.2 0.12 0.24 1.4"
+    rideau_d_etincelles:           # grande gerbe au centre, petites sur les côtés
+      - "ORANGE_STAINED_GLASS 0 0.75 0 1.05 1.4 0.8"
+      - "YELLOW_CONCRETE 0 0.7 0 0.34 1.4 0.34"
+      - "WHITE_CONCRETE 0 1.45 0 0.8 0.12 0.2"
+      - "WHITE_CONCRETE 0.5 1.25 0 0.12 0.3 0.12"
+      - "WHITE_CONCRETE -0.5 1.25 0 0.12 0.3 0.12"
+      - "PURPLE_STAINED_GLASS 1 0.4 0 0.8 0.8 0.6"
+      - "PURPLE_STAINED_GLASS -1 0.4 0 0.8 0.8 0.6"
+      - "MAGENTA_CONCRETE 1 0.45 0 0.2 0.9 0.2"
+      - "MAGENTA_CONCRETE -1 0.45 0 0.2 0.9 0.2"
+      - "YELLOW_CONCRETE 1 0.92 0 0.5 0.1 0.16"
+      - "YELLOW_CONCRETE -1 0.92 0 0.5 0.1 0.16"
+  q:
+    projectile: {modele: torche_jonglee, taille: 1.2, roule: true}
+    effets:
+      - {quand: lancer, anim: ronde, modele: torche_jonglee, n: 3, taille: 0.4, duree: 24}
+  w:
+    remplace: {MAGMA_BLOCKx4-d1c2: comete}
+    effets:
+      - {quand: impact, anim: jaillit, modele: cerceau_enflamme, taille: 1.3, duree: 22}
+  e:
+    remplace: {RED_TERRACOTTAx3-430c: aile_de_nuit}
+    projectile: {modele: comete, taille: 0.9}
+    effets:
+      - {quand: touche, anim: eclate, modele: cerceau_enflamme, taille: 0.6}
+  r:
+    remplace: {RED_TERRACOTTAx12-53dd: dragonne_d_etoiles, RED_TERRACOTTAx3-430c: aile_de_nuit, ORANGE_STAINED_GLASSx9-4e3c: rideau_d_etincelles}
+    effets:
+      - {quand: lancer, anim: jaillit, modele: chapiteau, taille: 1.1, duree: 30}
+
+corail:
+  idee: "Cracheur d'eau du récif : poisson-globe, encre de poulpe, raies et maman baleine"
+  base:
+    verre: [BLUE_STAINED_GLASS, CYAN_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [BLUE_CONCRETE, CYAN_CONCRETE, LIGHT_BLUE_CONCRETE]
+    lumiere: SEA_LANTERN
+    debris: [TUBE_CORAL_BLOCK, SAND]
+    objets: [PUFFERFISH, PRISMARINE_CRYSTALS]
+    arme: DIAMOND
+    son: "entity.generic.splash 1.5"
+  modeles:
+    poisson_globe:                 # bouche vers l'avant
+      - "YELLOW_CONCRETE 0 0.5 0 0.9 0.66 0.66"
+      - "YELLOW_CONCRETE 0 0.5 0 0.66 0.9 0.66"
+      - "YELLOW_CONCRETE 0 0.5 0 0.66 0.66 0.9"
+      - "WHITE_CONCRETE 0 0.26 0 0.76 0.34 0.76"
+      - "WHITE_CONCRETE 0.24 0.66 0.45 0.2 0.2 0.08"
+      - "WHITE_CONCRETE -0.24 0.66 0.45 0.2 0.2 0.08"
+      - "BLACK_CONCRETE 0.24 0.66 0.49 0.1 0.12 0.06"
+      - "BLACK_CONCRETE -0.24 0.66 0.49 0.1 0.12 0.06"
+      - "ORANGE_CONCRETE 0 0.46 0.5 0.2 0.16 0.12"
+      - "ORANGE_CONCRETE 0.54 0.5 0 0.24 0.24 0.07"
+      - "ORANGE_CONCRETE -0.54 0.5 0 0.24 0.24 0.07"
+      - "ORANGE_CONCRETE 0 1.02 0 0.07 0.2 0.3"
+      - "ORANGE_CONCRETE 0 0.5 -0.6 0.07 0.4 0.36"
+    poulpe_lance:                  # tête en avant, tentacules à la traîne
+      - "MAGENTA_CONCRETE 0 0 0.45 0.74 0.66 0.8"
+      - "MAGENTA_CONCRETE 0 0 0.45 0.56 0.76 0.68"
+      - "WHITE_CONCRETE 0.38 0.08 0.35 0.06 0.24 0.24"
+      - "WHITE_CONCRETE -0.38 0.08 0.35 0.06 0.24 0.24"
+      - "BLACK_CONCRETE 0.41 0.08 0.35 0.05 0.12 0.12"
+      - "BLACK_CONCRETE -0.41 0.08 0.35 0.05 0.12 0.12"
+      - "PINK_CONCRETE 0.22 0.2 -0.4 0.14 0.14 1"
+      - "PINK_CONCRETE -0.22 0.2 -0.5 0.14 0.14 1.2"
+      - "PINK_CONCRETE 0.22 -0.18 -0.5 0.14 0.14 1.2"
+      - "PINK_CONCRETE -0.22 -0.18 -0.4 0.14 0.14 1"
+      - "MAGENTA_CONCRETE 0 0 -0.45 0.14 0.14 1.1"
+    raie_nageoire:                 # aile de raie étendue vers l'avant
+      - "BLUE_CONCRETE 0 0.12 -0.9 1.3 0.12 1.1"
+      - "BLUE_CONCRETE 0 0.12 0 0.95 0.1 0.9"
+      - "BLUE_CONCRETE 0 0.12 0.75 0.55 0.09 0.7"
+      - "CYAN_CONCRETE 0 0.12 1.25 0.26 0.08 0.4"
+      - "LIGHT_BLUE_CONCRETE 0.3 0.18 -0.9 0.2 0.06 0.2"
+      - "LIGHT_BLUE_CONCRETE -0.25 0.18 -0.6 0.16 0.06 0.16"
+      - "LIGHT_BLUE_CONCRETE 0.15 0.18 0 0.16 0.06 0.16"
+    bulle:
+      - "LIGHT_BLUE_STAINED_GLASS 0 0.45 0 0.8 0.56 0.56"
+      - "LIGHT_BLUE_STAINED_GLASS 0 0.45 0 0.56 0.8 0.56"
+      - "LIGHT_BLUE_STAINED_GLASS 0 0.45 0 0.56 0.56 0.8"
+      - "WHITE_CONCRETE 0.14 0.62 0.24 0.14 0.14 0.06"
+      - "ORANGE_CONCRETE 0 0.42 0 0.12 0.2 0.3"
+      - "ORANGE_CONCRETE 0 0.42 -0.2 0.07 0.26 0.1"
+    maman_baleine:                 # tête vers l'avant, jet d'eau
+      - "BLUE_CONCRETE 0 1.1 0.9 1.9 1.3 2.4"
+      - "WHITE_CONCRETE 0 0.55 0.95 1.7 0.4 2.36"
+      - "BLUE_CONCRETE 0 1.15 -0.8 1.4 0.9 1.2"
+      - "BLUE_CONCRETE 0 1.25 -1.8 0.7 0.5 1.1"
+      - "BLUE_CONCRETE 0.6 1.4 -2.5 0.9 0.16 0.6"
+      - "BLUE_CONCRETE -0.6 1.4 -2.5 0.9 0.16 0.6"
+      - "BLACK_CONCRETE 0.96 1.05 1.4 0.06 0.24 0.24"
+      - "BLACK_CONCRETE -0.96 1.05 1.4 0.06 0.24 0.24"
+      - "PINK_CONCRETE 0.96 0.82 1.65 0.05 0.14 0.26"
+      - "PINK_CONCRETE -0.96 0.82 1.65 0.05 0.14 0.26"
+      - "LIGHT_BLUE_CONCRETE 0 2.05 0.7 0.2 0.7 0.2"
+      - "WHITE_CONCRETE 0.3 2.4 0.7 0.5 0.16 0.24"
+      - "WHITE_CONCRETE -0.3 2.4 0.7 0.5 0.16 0.24"
+      - "WHITE_CONCRETE 0 0.7 2.12 1.5 0.07 0.06"
+    grande_vague:                  # crête blanche au centre, là où ça frappe le plus fort
+      - "CYAN_STAINED_GLASS 1 0.35 0 0.9 0.7 0.7"
+      - "CYAN_STAINED_GLASS -1 0.35 0 0.9 0.7 0.7"
+      - "WHITE_CONCRETE 1 0.75 0.15 0.88 0.14 0.4"
+      - "WHITE_CONCRETE -1 0.75 0.15 0.88 0.14 0.4"
+      - "BLUE_CONCRETE 0 0.45 -0.1 1.08 0.9 0.6"
+      - "CYAN_CONCRETE 0 1 -0.05 1.07 0.4 0.5"
+      - "WHITE_CONCRETE 0 1.32 0.15 1.06 0.24 0.6 15"
+      - "WHITE_CONCRETE 0 1.08 0.46 0.9 0.26 0.16"
+      - "WHITE_CONCRETE 0.5 1.55 0.1 0.14 0.14 0.14"
+      - "WHITE_CONCRETE -0.3 1.6 0.2 0.14 0.14 0.14"
+    tortue_cracheuse:              # crache un jet d'eau vers l'avant
+      - "GREEN_CONCRETE 0 0.4 -0.1 0.9 0.3 1"
+      - "GREEN_CONCRETE 0 0.6 -0.1 0.64 0.2 0.74"
+      - "BROWN_CONCRETE 0 0.72 -0.1 0.3 0.08 0.34"
+      - "YELLOW_CONCRETE 0 0.22 -0.1 0.8 0.1 0.9"
+      - "LIME_CONCRETE 0 0.55 0.6 0.36 0.36 0.4"
+      - "BLACK_CONCRETE 0.19 0.62 0.66 0.05 0.12 0.12"
+      - "BLACK_CONCRETE -0.19 0.62 0.66 0.05 0.12 0.12"
+      - "LIME_CONCRETE 0.58 0.2 0.3 0.5 0.1 0.26"
+      - "LIME_CONCRETE -0.58 0.2 0.3 0.5 0.1 0.26"
+      - "LIME_CONCRETE 0.46 0.2 -0.5 0.3 0.1 0.24"
+      - "LIME_CONCRETE -0.46 0.2 -0.5 0.3 0.1 0.24"
+      - "LIGHT_BLUE_CONCRETE 0 0.6 1 0.12 0.12 0.5 -25"
+      - "LIGHT_BLUE_CONCRETE 0 0.68 1.35 0.2 0.2 0.2"
+  q:
+    projectile: {modele: poisson_globe, taille: 1.1}
+    effets:
+      - {quand: touche, anim: eclate, modele: poisson_globe, taille: 0.6}
+  w:
+    remplace: {MAGMA_BLOCKx4-d1c2: poulpe_lance}
+    effets:
+      - {quand: impact, anim: fonce, modele: bulle, n: 7, taille: 0.7}
+  e:
+    remplace: {RED_TERRACOTTAx3-430c: raie_nageoire}
+    projectile: {modele: bulle, taille: 0.8}
+    effets:
+      - {quand: impact, anim: jaillit, modele: tortue_cracheuse, taille: 0.7, duree: 20}
+  r:
+    remplace: {RED_TERRACOTTAx12-53dd: maman_baleine, RED_TERRACOTTAx3-430c: raie_nageoire, ORANGE_STAINED_GLASSx9-4e3c: grande_vague}
+    effets:
+      - {quand: lancer, anim: porte, modele: tortue_cracheuse, taille: 0.8, duree: 40}

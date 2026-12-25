@@ -1,0 +1,169 @@
+# Karma : deux professeures, deux sorties scolaires
+hiver:
+  idee: "Professeure en classe de neige : bataille de boules, bonhomme élève et étoile de skis"
+  base:
+    verre: [BLUE_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [BLUE_CONCRETE, LIGHT_BLUE_CONCRETE, SNOW_BLOCK]
+    lumiere: SEA_LANTERN
+    debris: [SNOW_BLOCK, BLUE_ICE]
+    objets: [SNOWBALL, WRITABLE_BOOK]
+    arme: IRON
+    son: "block.snow.break 0.8"
+  modeles:
+    boule_de_neige:                # boule lancée, traînée de poudreuse derrière
+      - "SNOW_BLOCK 0 0 0.4 0.8 0.56 0.56"
+      - "SNOW_BLOCK 0 0 0.4 0.56 0.8 0.56"
+      - "SNOW_BLOCK 0 0 0.4 0.56 0.56 0.8"
+      - "LIGHT_BLUE_CONCRETE 0.2 0.18 0.68 0.12 0.12 0.12"
+      - "WHITE_STAINED_GLASS 0 0 -0.35 0.5 0.5 0.7"
+      - "SNOW_BLOCK 0.2 0.12 -0.4 0.16 0.16 0.16"
+      - "SNOW_BLOCK -0.18 -0.1 -0.65 0.14 0.14 0.14"
+      - "SNOW_BLOCK 0.05 0.05 -1 0.12 0.12 0.12"
+    bonhomme_eleve:                # avec cartable et bonnet
+      - "SNOW_BLOCK 0 0.35 0 0.8 0.7 0.8"
+      - "SNOW_BLOCK 0 0.95 0 0.56 0.52 0.56"
+      - "ORANGE_CONCRETE 0 0.94 0.4 0.1 0.1 0.3"
+      - "BLACK_CONCRETE 0.13 1.05 0.27 0.09 0.09 0.06"
+      - "BLACK_CONCRETE -0.13 1.05 0.27 0.09 0.09 0.06"
+      - "RED_WOOL 0 0.7 0 0.64 0.12 0.64"
+      - "BLUE_WOOL 0 1.27 0 0.6 0.18 0.6"
+      - "BLUE_WOOL 0 1.42 0 0.4 0.16 0.4"
+      - "WHITE_WOOL 0 1.56 0 0.2 0.18 0.2"
+      - "BROWN_CONCRETE 0 0.55 -0.5 0.56 0.5 0.22"
+      - "YELLOW_CONCRETE 0 0.6 -0.62 0.4 0.12 0.06"
+    moufle:
+      - "RED_WOOL 0 0.6 0 0.5 0.6 0.24"
+      - "RED_WOOL 0 0.94 0 0.38 0.14 0.22"
+      - "RED_WOOL 0.33 0.6 0 0.2 0.36 0.22"
+      - "WHITE_WOOL 0 0.22 0 0.56 0.22 0.3"
+      - "WHITE_CONCRETE 0 0.72 0.1 0.44 0.07 0.08"
+      - "WHITE_CONCRETE 0.13 0.55 0.1 0.09 0.09 0.08"
+      - "WHITE_CONCRETE -0.13 0.55 0.1 0.09 0.09 0.08"
+    tasse_de_chocolat:
+      - "LIGHT_BLUE_CONCRETE 0 0.4 0 0.7 0.7 0.7"
+      - "WHITE_CONCRETE 0 0.42 0 0.72 0.16 0.72"
+      - "BROWN_CONCRETE 0 0.73 0 0.58 0.08 0.58"
+      - "LIGHT_BLUE_CONCRETE 0.52 0.58 0 0.3 0.1 0.14"
+      - "LIGHT_BLUE_CONCRETE 0.52 0.24 0 0.3 0.1 0.14"
+      - "LIGHT_BLUE_CONCRETE 0.63 0.41 0 0.1 0.42 0.14"
+      - "PINK_CONCRETE 0.13 0.81 0.1 0.18 0.14 0.18"
+      - "WHITE_CONCRETE -0.13 0.81 -0.08 0.2 0.14 0.2"
+    skis:                          # deux skis bout à bout, spatules relevées
+      - "RED_CONCRETE 0.12 0.1 0.75 0.18 0.07 1.3"
+      - "RED_CONCRETE 0.12 0.2 1.48 0.18 0.07 0.34 -40"
+      - "BLACK_CONCRETE 0.12 0.18 0.6 0.2 0.12 0.36"
+      - "BLUE_CONCRETE -0.12 0.1 -0.75 0.18 0.07 1.3"
+      - "BLUE_CONCRETE -0.12 0.2 -1.48 0.18 0.07 0.34 40"
+      - "BLACK_CONCRETE -0.12 0.18 -0.6 0.2 0.12 0.36"
+    tableau_enneige:
+      - "SPRUCE_PLANKS 0.5 0.45 -0.02 0.1 0.9 0.1"
+      - "SPRUCE_PLANKS -0.5 0.45 -0.02 0.1 0.9 0.1"
+      - "SPRUCE_PLANKS 0 1.05 0 1.5 0.94 0.12"
+      - "GREEN_CONCRETE 0 1.05 0.04 1.34 0.78 0.1"
+      - "WHITE_CONCRETE -0.4 1.1 0.08 0.07 0.34 0.06"
+      - "WHITE_CONCRETE -0.12 1.1 0.08 0.28 0.07 0.06"
+      - "WHITE_CONCRETE -0.12 1.1 0.08 0.07 0.28 0.07"
+      - "WHITE_CONCRETE 0.16 1.1 0.08 0.07 0.34 0.06"
+      - "WHITE_CONCRETE 0.44 1.17 0.08 0.24 0.06 0.06"
+      - "WHITE_CONCRETE 0.44 1.03 0.08 0.24 0.06 0.06"
+      - "SNOW_BLOCK 0 1.58 0 1.56 0.16 0.24"
+  q:
+    remplace: {EMERALD_BLOCKx4-b467: boule_de_neige, GOLD_BLOCKx4-f7c7: boule_de_neige}
+    effets:
+      - {quand: impact, anim: jaillit, modele: bonhomme_eleve, taille: 1.3, duree: 24}
+  w:
+    effets:
+      - {quand: touche, anim: envole, modele: moufle, n: 2, taille: 0.6}
+      - {quand: zone, anim: ronde, modele: moufle, n: 4, taille: 0.45, duree: 30}
+  e:
+    effets:
+      - {quand: bouclier, anim: porte, modele: tasse_de_chocolat, taille: 0.7, duree: 40}
+  r:
+    remplace: {ORANGE_STAINED_GLASSx2-4c47: skis}
+    effets:
+      - {quand: lancer, anim: jaillit, modele: tableau_enneige, taille: 1.2, duree: 22}
+      - {quand: zone, anim: couronne, modele: tasse_de_chocolat, n: 6, taille: 0.3, duree: 40}
+
+automne:
+  idee: "Professeure de la rentrée : crayon géant, cartable, herbier et pomme du premier jour"
+  base:
+    verre: [BROWN_STAINED_GLASS, ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [BROWN_CONCRETE, ORANGE_CONCRETE, YELLOW_CONCRETE]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [ORANGE_WOOL, BROWN_CONCRETE]
+    objets: [APPLE, BOOK]
+    arme: WOODEN
+    son: "item.book.page_turn 0.9"
+  modeles:
+    crayon:                        # mine vers l'avant
+      - "YELLOW_CONCRETE 0 0 0 0.36 0.24 1.6"
+      - "YELLOW_CONCRETE 0 0 0 0.24 0.36 1.6"
+      - "SMOOTH_SANDSTONE 0 0 0.92 0.26 0.26 0.28"
+      - "BLACK_CONCRETE 0 0 1.13 0.13 0.13 0.2"
+      - "IRON_BLOCK 0 0 -0.88 0.38 0.38 0.18"
+      - "PINK_CONCRETE 0 0 -1.06 0.33 0.33 0.22"
+    marron:                        # bogue ouverte
+      - "LIME_CONCRETE 0 0.18 0 0.8 0.3 0.8"
+      - "BROWN_CONCRETE 0 0.42 0 0.52 0.4 0.52"
+      - "SMOOTH_SANDSTONE 0 0.47 0.25 0.26 0.2 0.06"
+      - "GREEN_CONCRETE 0.44 0.22 0 0.2 0.07 0.07"
+      - "GREEN_CONCRETE -0.44 0.22 0 0.2 0.07 0.07"
+      - "GREEN_CONCRETE 0 0.22 0.44 0.07 0.07 0.2"
+      - "GREEN_CONCRETE 0.25 0.2 0.42 0.07 0.07 0.16"
+      - "GREEN_CONCRETE -0.25 0.2 0.42 0.07 0.07 0.16"
+    herbier:                       # livre ouvert, une feuille séchée par page
+      - "BROWN_CONCRETE 0 0.08 0 1.4 0.1 0.95"
+      - "WHITE_CONCRETE 0.35 0.18 0 0.62 0.12 0.84"
+      - "WHITE_CONCRETE -0.35 0.18 0 0.62 0.12 0.84"
+      - "RED_CONCRETE 0.35 0.26 0.02 0.4 0.05 0.2"
+      - "RED_CONCRETE 0.35 0.255 0.04 0.18 0.06 0.46"
+      - "ORANGE_CONCRETE -0.35 0.26 0.02 0.24 0.05 0.44"
+      - "BROWN_CONCRETE -0.35 0.26 0.32 0.05 0.05 0.18"
+      - "RED_CONCRETE 0 0.2 0.54 0.1 0.05 0.3"
+    cartable:                      # sur le dos du joueur
+      - "BROWN_CONCRETE 0 1.15 -0.45 0.8 0.75 0.34"
+      - "ORANGE_CONCRETE 0 1.36 -0.5 0.84 0.38 0.32"
+      - "YELLOW_CONCRETE 0.2 1.14 -0.66 0.12 0.18 0.08"
+      - "YELLOW_CONCRETE -0.2 1.14 -0.66 0.12 0.18 0.08"
+      - "BROWN_CONCRETE 0 1.62 -0.45 0.3 0.1 0.1"
+      - "ORANGE_CONCRETE 0.27 1.2 0.22 0.1 0.66 0.07"
+      - "ORANGE_CONCRETE -0.27 1.2 0.22 0.1 0.66 0.07"
+      - "ORANGE_CONCRETE 0.27 1.54 -0.04 0.1 0.07 0.58"
+      - "ORANGE_CONCRETE -0.27 1.54 -0.04 0.1 0.07 0.58"
+      - "YELLOW_CONCRETE 0.28 1.72 -0.4 0.08 0.36 0.08"
+    feuilles_opposees:             # deux feuilles d'automne, pointes vers l'extérieur
+      - "RED_CONCRETE 0 0.1 0.75 0.62 0.07 0.5"
+      - "RED_CONCRETE 0 0.1 0.85 0.36 0.08 0.9"
+      - "RED_CONCRETE 0 0.1 1.4 0.16 0.07 0.3"
+      - "BROWN_CONCRETE 0 0.12 0.6 0.06 0.08 1.2"
+      - "ORANGE_CONCRETE 0 0.1 -0.75 0.62 0.07 0.5"
+      - "ORANGE_CONCRETE 0 0.1 -0.85 0.36 0.08 0.9"
+      - "ORANGE_CONCRETE 0 0.1 -1.4 0.16 0.07 0.3"
+      - "BROWN_CONCRETE 0 0.12 -0.6 0.06 0.08 1.2"
+    livres_et_pomme:
+      - "BLUE_CONCRETE 0 0.12 0 1 0.2 0.74"
+      - "WHITE_CONCRETE 0 0.12 0.05 0.92 0.12 0.72"
+      - "GREEN_CONCRETE 0.05 0.34 0 0.9 0.2 0.7"
+      - "WHITE_CONCRETE 0.05 0.34 0.05 0.82 0.12 0.68"
+      - "ORANGE_CONCRETE -0.04 0.55 0 0.84 0.18 0.66"
+      - "WHITE_CONCRETE -0.04 0.55 0.05 0.76 0.1 0.64"
+      - "RED_CONCRETE 0 0.86 0 0.46 0.4 0.46"
+      - "RED_CONCRETE 0 0.88 0 0.54 0.26 0.36"
+      - "BROWN_CONCRETE 0 1.13 0 0.06 0.18 0.06"
+      - "LIME_CONCRETE 0.13 1.16 0 0.2 0.06 0.12"
+  q:
+    remplace: {EMERALD_BLOCKx4-b467: crayon, GOLD_BLOCKx4-f7c7: crayon}
+    effets:
+      - {quand: impact, anim: fonce, modele: marron, n: 6, taille: 0.6}
+  w:
+    effets:
+      - {quand: impact, anim: jaillit, modele: herbier, taille: 1, duree: 22}
+      - {quand: touche, anim: eclate, modele: marron, taille: 0.6}
+  e:
+    effets:
+      - {quand: bouclier, anim: dos, modele: cartable, taille: 1, duree: 50}
+  r:
+    remplace: {ORANGE_STAINED_GLASSx2-4c47: feuilles_opposees}
+    effets:
+      - {quand: lancer, anim: porte, modele: livres_et_pomme, taille: 0.8, duree: 60}
+      - {quand: lancer, anim: ronde, modele: herbier, n: 4, taille: 0.4, duree: 50}

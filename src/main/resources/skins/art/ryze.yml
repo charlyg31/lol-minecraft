@@ -1,0 +1,195 @@
+# Ryze : deux archivistes, deux réserves
+nuit:
+  idee: "Archiviste de la nuit étoilée : livres volants, encre de minuit et sphère armillaire pour ranger le ciel"
+  base:
+    verre: [BLUE_STAINED_GLASS, PURPLE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [BLUE_CONCRETE, PURPLE_CONCRETE, WHITE_CONCRETE]
+    lumiere: PEARLESCENT_FROGLIGHT
+    debris: [BLUE_CONCRETE, GOLD_BLOCK]
+    objets: [INK_SAC, WRITTEN_BOOK]
+    arme: GOLDEN
+    son: "item.book.page_turn 0.7"
+  modeles:
+    livre_volant:
+      - "BLUE_CONCRETE 0 0.17 0.42 0.9 0.07 0.84 -25"
+      - "BLUE_CONCRETE 0 0.17 -0.42 0.9 0.07 0.84 25"
+      - "WHITE_CONCRETE 0 0.27 0.38 0.8 0.12 0.72 -25"
+      - "WHITE_CONCRETE 0 0.27 -0.38 0.8 0.12 0.72 25"
+      - "GOLD_BLOCK 0 0.02 0 0.92 0.08 0.14"
+      - "YELLOW_CONCRETE 0 0.75 0 0.46 0.14 0.14"
+      - "YELLOW_CONCRETE 0 0.75 0 0.14 0.46 0.141"
+      - "YELLOW_CONCRETE 0 0.75 0 0.26 0.26 0.18"
+      - "RED_CONCRETE 0.2 0.1 -0.95 0.1 0.05 0.4 25"
+    encrier:
+      - "BLUE_CONCRETE 0 0.25 0 0.7 0.5 0.7"
+      - "BLUE_CONCRETE 0 0.52 0 0.4 0.12 0.4"
+      - "GOLD_BLOCK 0 0.62 0 0.48 0.1 0.48"
+      - "BLACK_CONCRETE 0 0.68 0 0.34 0.05 0.34"
+      - "YELLOW_CONCRETE 0.08 0.26 0.36 0.1 0.34 0.04"
+      - "YELLOW_CONCRETE -0.03 0.39 0.36 0.16 0.08 0.041"
+      - "YELLOW_CONCRETE -0.03 0.13 0.36 0.16 0.08 0.041"
+      - "WHITE_CONCRETE 0.03 0.95 -0.12 0.05 0.7 0.06 -20"
+      - "LIGHT_BLUE_CONCRETE 0.03 1.25 -0.24 0.08 0.6 0.24 -20"
+    sphere_armillaire:
+      - "GOLD_BLOCK 0 2.15 0 1.2 0.1 0.1"
+      - "GOLD_BLOCK 0 0.15 0 1.2 0.1 0.1"
+      - "GOLD_BLOCK 0.95 1.15 0 0.1 1.2 0.1"
+      - "GOLD_BLOCK -0.95 1.15 0 0.1 1.2 0.1"
+      - "GOLD_BLOCK 0.75 1.9 0 0.36 0.44 0.09"
+      - "GOLD_BLOCK -0.75 1.9 0 0.36 0.44 0.09"
+      - "GOLD_BLOCK 0.75 0.4 0 0.36 0.44 0.09"
+      - "GOLD_BLOCK -0.75 0.4 0 0.36 0.44 0.09"
+      - "PURPLE_CONCRETE 0 1.15 0.9 1.7 0.12 0.1"
+      - "PURPLE_CONCRETE 0 1.15 -0.9 1.7 0.12 0.1"
+      - "PURPLE_CONCRETE 0.86 1.15 0 0.1 0.121 1.72"
+      - "PURPLE_CONCRETE -0.86 1.15 0 0.1 0.121 1.72"
+      - "YELLOW_CONCRETE 0 2.38 0 0.26 0.26 0.26"
+      - "LIGHT_BLUE_CONCRETE 0.86 1.15 0.86 0.24 0.24 0.24"
+      - "WHITE_CONCRETE -0.86 1.15 -0.86 0.2 0.2 0.2"
+    telescope:
+      - "SPRUCE_PLANKS 0.24 0.42 0.16 0.08 0.86 0.08 -15"
+      - "SPRUCE_PLANKS -0.24 0.42 0.16 0.08 0.86 0.08 -15"
+      - "SPRUCE_PLANKS 0 0.42 -0.24 0.08 0.86 0.08 20"
+      - "GOLD_BLOCK 0 0.88 0 0.24 0.14 0.24"
+      - "BLUE_CONCRETE 0 1.15 0.1 0.26 0.26 0.9 -30"
+      - "BLUE_CONCRETE 0 1.48 0.66 0.36 0.36 0.4 -30"
+      - "GOLD_BLOCK 0 1.6 0.86 0.42 0.42 0.08 -30"
+      - "LIGHT_BLUE_CONCRETE 0 1.63 0.92 0.28 0.28 0.05 -30"
+      - "GOLD_BLOCK 0 0.87 -0.4 0.16 0.16 0.26 -30"
+    plume:
+      - "WHITE_CONCRETE 0 0.4 -0.2 0.05 0.05 1.3"
+      - "LIGHT_BLUE_CONCRETE 0.1 0.4 -0.4 0.16 0.04 0.8"
+      - "BLUE_CONCRETE -0.1 0.4 -0.4 0.16 0.04 0.7"
+      - "LIGHT_BLUE_CONCRETE 0 0.41 -0.86 0.14 0.04 0.24"
+      - "GOLD_BLOCK 0 0.4 0.5 0.08 0.08 0.2"
+      - "BLACK_CONCRETE 0 0.4 0.66 0.05 0.05 0.16"
+    globe_celeste:
+      - "BLUE_CONCRETE 0 0.95 0 0.9 0.6 0.6"
+      - "BLUE_CONCRETE 0 0.95 0 0.6 0.9 0.6"
+      - "BLUE_CONCRETE 0 0.95 0 0.6 0.6 0.9"
+      - "GOLD_BLOCK 0 0.95 0 1.06 0.07 1.06"
+      - "SPRUCE_PLANKS 0 0.3 0 0.16 0.44 0.16"
+      - "SPRUCE_PLANKS 0 0.06 0 0.7 0.12 0.7"
+      - "YELLOW_CONCRETE 0.15 1.12 0.45 0.12 0.12 0.05"
+      - "WHITE_CONCRETE -0.18 1.16 0.45 0.07 0.07 0.05"
+      - "WHITE_CONCRETE 0 0.76 0.45 0.09 0.09 0.05"
+      - "YELLOW_CONCRETE 0.45 1.1 -0.1 0.05 0.12 0.12"
+      - "YELLOW_CONCRETE -0.45 0.78 0.1 0.05 0.12 0.12"
+      - "WHITE_CONCRETE 0.1 1.4 0.1 0.12 0.05 0.12"
+  q:
+    remplace: {SEA_LANTERNx4-15e4: livre_volant}
+  w:
+    remplace: {LAPIS_BLOCKx8-d8e1: sphere_armillaire}
+    effets:
+      - {quand: touche, anim: ronde, modele: livre_volant, n: 3, taille: 0.5, duree: 26}
+  e:
+    projectile: {modele: encrier, taille: 0.9}
+    effets:
+      - {quand: impact, anim: fonce, modele: plume, n: 7, taille: 0.7}
+  r:
+    effets:
+      - {quand: zone, anim: couronne, modele: telescope, n: 4, taille: 1, duree: 40}
+      - {quand: lancer, anim: porte, modele: globe_celeste, taille: 0.9, duree: 40}
+
+automne:
+  idee: "Archiviste d'automne : herbier sous presse, tampon « classé » et hérisson bibliothécaire"
+  base:
+    verre: [BROWN_STAINED_GLASS, ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [SPRUCE_PLANKS, ORANGE_TERRACOTTA, BIRCH_PLANKS]
+    lumiere: SHROOMLIGHT
+    debris: [BOOKSHELF, ORANGE_CONCRETE]
+    objets: [PAPER, WHEAT_SEEDS]
+    arme: WOODEN
+    son: "ui.cartography_table.take_result 0.9"
+  modeles:
+    parchemin:
+      - "BIRCH_PLANKS 0 0 0.8 1 0.34 0.24"
+      - "BIRCH_PLANKS 0 0 0.8 1 0.24 0.34"
+      - "RED_CONCRETE 0 0 0.8 1.24 0.14 0.14"
+      - "BIRCH_PLANKS 0 -0.1 0.35 0.9 0.05 0.8 12"
+      - "BIRCH_PLANKS 0 -0.1 -0.35 0.9 0.05 0.7 -12"
+      - "BIRCH_PLANKS 0 -0.1 -0.95 0.9 0.05 0.6 12"
+      - "BROWN_CONCRETE 0 -0.05 0.35 0.6 0.05 0.07 12"
+      - "BROWN_CONCRETE 0.1 -0.05 -0.2 0.5 0.05 0.07 -12"
+      - "BROWN_CONCRETE 0 -0.07 -0.45 0.6 0.05 0.07 -12"
+      - "ORANGE_CONCRETE 0 0 -0.95 0.4 0.06 0.24 12"
+      - "ORANGE_CONCRETE 0 0 -0.95 0.2 0.061 0.44 12"
+    presse_herbier:
+      - "SPRUCE_PLANKS 0 0.1 0 1.8 0.2 1.8"
+      - "SPRUCE_PLANKS 0 2.15 0 1.8 0.2 1.8"
+      - "IRON_BLOCK 0.75 1.2 0.75 0.11 2.4 0.11"
+      - "IRON_BLOCK -0.75 1.2 0.75 0.11 2.4 0.11"
+      - "IRON_BLOCK 0.75 1.2 -0.75 0.11 2.4 0.11"
+      - "IRON_BLOCK -0.75 1.2 -0.75 0.11 2.4 0.11"
+      - "GOLD_BLOCK 0.75 2.36 0.75 0.4 0.1 0.12"
+      - "GOLD_BLOCK -0.75 2.36 0.75 0.4 0.1 0.12"
+      - "GOLD_BLOCK 0.75 2.36 -0.75 0.4 0.1 0.12"
+      - "GOLD_BLOCK -0.75 2.36 -0.75 0.4 0.1 0.12"
+      - "WHITE_CONCRETE 0 2.02 0 1.66 0.08 1.66"
+      - "ORANGE_CONCRETE 0 2.28 0 0.9 0.06 0.4"
+      - "ORANGE_CONCRETE 0 2.28 0 0.4 0.061 0.9"
+      - "BROWN_CONCRETE 0 2.31 0.2 0.08 0.05 1.1"
+    tampon:
+      - "RED_CONCRETE 0 0.06 0 1 0.1 0.7"
+      - "SPRUCE_PLANKS 0 0.24 0 1.06 0.28 0.76"
+      - "SPRUCE_PLANKS 0 0.5 0 0.3 0.3 0.3"
+      - "SPRUCE_PLANKS 0 0.7 0 0.2 0.2 0.2"
+      - "SPRUCE_PLANKS 0 0.95 0 0.44 0.36 0.44"
+      - "SPRUCE_PLANKS 0 0.95 0 0.34 0.46 0.34"
+      - "WHITE_CONCRETE 0 0.24 0.39 0.7 0.18 0.04"
+      - "RED_CONCRETE 0.04 0.24 0.42 0.44 0.06 0.03"
+      - "GOLD_BLOCK 0 0.4 0 0.4 0.06 0.4"
+    dossier:
+      - "YELLOW_TERRACOTTA 0 0.45 -0.1 1.1 0.8 0.06"
+      - "YELLOW_TERRACOTTA 0.3 0.9 -0.1 0.4 0.14 0.06"
+      - "WHITE_CONCRETE 0.06 0.52 0 0.96 0.76 0.08"
+      - "YELLOW_TERRACOTTA 0 0.38 0.1 1.1 0.7 0.06"
+      - "WHITE_CONCRETE 0.24 0.56 0.14 0.4 0.16 0.04"
+      - "RED_CONCRETE -0.26 0.32 0.14 0.3 0.24 0.04"
+      - "BROWN_CONCRETE 0.24 0.56 0.165 0.28 0.05 0.02"
+      - "ORANGE_CONCRETE -0.35 0.94 0 0.2 0.24 0.05"
+    armoire_tiroirs:
+      - "SPRUCE_PLANKS 0 0.75 0 0.9 1.5 0.7"
+      - "ORANGE_TERRACOTTA 0 1.24 0.36 0.76 0.36 0.06"
+      - "ORANGE_TERRACOTTA 0 0.76 0.6 0.76 0.36 0.5"
+      - "ORANGE_TERRACOTTA 0 0.28 0.36 0.76 0.36 0.06"
+      - "WHITE_CONCRETE 0.12 0.96 0.5 0.4 0.3 0.05"
+      - "YELLOW_CONCRETE -0.08 0.98 0.66 0.4 0.3 0.05"
+      - "GOLD_BLOCK 0 1.24 0.42 0.24 0.07 0.06"
+      - "GOLD_BLOCK 0 0.76 0.88 0.24 0.07 0.06"
+      - "GOLD_BLOCK 0 0.28 0.42 0.24 0.07 0.06"
+      - "RED_CONCRETE 0.2 1.6 0 0.12 0.24 0.34"
+      - "GREEN_CONCRETE 0.06 1.62 0 0.12 0.28 0.34"
+      - "ORANGE_CONCRETE -0.24 1.53 0.05 0.3 0.05 0.24"
+    herisson:
+      - "BROWN_CONCRETE 0 0.4 -0.1 0.7 0.5 0.8"
+      - "BROWN_TERRACOTTA 0 0.68 -0.14 0.5 0.2 0.6"
+      - "BROWN_CONCRETE 0.2 0.84 0 0.07 0.2 0.07 -25"
+      - "BROWN_CONCRETE -0.2 0.84 -0.1 0.07 0.2 0.07 -25"
+      - "BROWN_CONCRETE 0 0.86 -0.3 0.07 0.2 0.07 -25"
+      - "BIRCH_PLANKS 0 0.32 0.4 0.44 0.36 0.36"
+      - "BIRCH_PLANKS 0 0.27 0.62 0.2 0.18 0.2"
+      - "BLACK_CONCRETE 0 0.3 0.74 0.1 0.1 0.08"
+      - "GOLD_BLOCK 0.12 0.42 0.59 0.18 0.16 0.04"
+      - "GOLD_BLOCK -0.12 0.42 0.59 0.18 0.16 0.04"
+      - "BLACK_CONCRETE 0.12 0.42 0.62 0.08 0.08 0.03"
+      - "BLACK_CONCRETE -0.12 0.42 0.62 0.08 0.08 0.03"
+      - "ORANGE_CONCRETE 0.05 0.95 -0.1 0.4 0.05 0.24"
+      - "RED_CONCRETE -0.1 0.82 -0.44 0.3 0.05 0.2"
+  q:
+    remplace: {SEA_LANTERNx4-15e4: parchemin}
+    effets:
+      - {quand: touche, anim: eclate, modele: dossier, taille: 0.9}
+  w:
+    remplace: {LAPIS_BLOCKx8-d8e1: presse_herbier}
+    effets:
+      - {quand: touche, anim: envole, modele: parchemin, taille: 0.5}
+  e:
+    projectile: {modele: dossier, taille: 0.8, roule: true}
+    effets:
+      - {quand: impact, anim: tombe, modele: tampon, taille: 1.2, duree: 14}
+  r:
+    effets:
+      - {quand: zone, anim: couronne, modele: armoire_tiroirs, n: 5, taille: 1, duree: 40}
+      - {quand: lancer, anim: porte, modele: herisson, taille: 0.9, duree: 40}
+      - {quand: impact, anim: tombe, modele: tampon, n: 3, taille: 1.3, duree: 16}

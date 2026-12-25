@@ -1,0 +1,192 @@
+# Olaf : deux bûcherons, la forêt enneigée et la forêt sous la mer
+hiver:
+  idee: "Bûcheron d'hiver : hache de givre, soupe bien chaude, bûches et bonnet à pompon"
+  base:
+    verre: [BLUE_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [SPRUCE_PLANKS, RED_WOOL, SNOW_BLOCK]
+    lumiere: SEA_LANTERN
+    debris: [SNOW_BLOCK, SPRUCE_LEAVES]
+    objets: [SNOWBALL, STICK]
+    arme: IRON
+    son: "item.axe.strip 0.7"
+  modeles:
+    hache_givre:
+      - "SPRUCE_PLANKS 0 0 -0.05 0.12 0.12 1.5"
+      - "RED_WOOL 0 0 -0.55 0.17 0.17 0.36"
+      - "SNOW_BLOCK 0 0 -0.82 0.24 0.24 0.2"
+      - "IRON_BLOCK 0 -0.12 0.52 0.18 0.44 0.3"
+      - "PACKED_ICE 0 -0.45 0.52 0.12 0.4 0.55"
+      - "PACKED_ICE 0 -0.72 0.52 0.1 0.2 0.85"
+      - "SNOW_BLOCK 0 -0.84 0.52 0.06 0.08 0.95"
+      - "PACKED_ICE 0 0.26 0.52 0.1 0.34 0.14"
+    buche:
+      - "BROWN_TERRACOTTA 0 0.3 0 0.6 0.44 1.3"
+      - "BROWN_TERRACOTTA 0 0.3 0 0.44 0.6 1.3"
+      - "BIRCH_PLANKS 0 0.3 0.04 0.4 0.4 1.3"
+      - "SPRUCE_PLANKS 0 0.3 0.06 0.16 0.16 1.3"
+      - "SNOW_BLOCK 0 0.62 -0.05 0.46 0.1 1.05"
+      - "BROWN_TERRACOTTA 0.36 0.42 -0.2 0.24 0.16 0.16"
+    soupe:
+      - "SPRUCE_PLANKS 0 0.08 0 0.5 0.16 0.5"
+      - "RED_CONCRETE 0 0.32 0 0.9 0.34 0.9"
+      - "ORANGE_CONCRETE 0 0.5 0 0.74 0.05 0.74"
+      - "GREEN_CONCRETE 0.18 0.55 0.15 0.14 0.07 0.14"
+      - "YELLOW_CONCRETE -0.2 0.55 0.1 0.14 0.07 0.14"
+      - "OAK_PLANKS -0.1 0.75 -0.25 0.09 0.8 0.09 -30"
+      - "WHITE_WOOL 0.1 0.95 0.05 0.16 0.3 0.1"
+      - "WHITE_WOOL -0.12 1.15 0.1 0.14 0.24 0.1"
+    souche_fendue:
+      - "BROWN_TERRACOTTA 0.36 0.4 0 0.44 0.8 0.8"
+      - "BROWN_TERRACOTTA -0.36 0.4 0 0.44 0.8 0.8"
+      - "BIRCH_PLANKS 0.36 0.82 0 0.36 0.06 0.7"
+      - "BIRCH_PLANKS -0.36 0.82 0 0.36 0.06 0.7"
+      - "BIRCH_PLANKS 0 0.1 0 0.3 0.2 0.6"
+      - "IRON_BLOCK 0 0.75 0 0.14 0.5 0.5"
+      - "SPRUCE_PLANKS 0 1.05 -0.5 0.1 0.12 1 25"
+    sapin:
+      - "SPRUCE_PLANKS 0 0.2 0 0.26 0.4 0.26"
+      - "GREEN_CONCRETE 0 0.55 0 1.2 0.34 1.2"
+      - "SNOW_BLOCK 0 0.75 0 1 0.08 1"
+      - "GREEN_CONCRETE 0 0.95 0 0.9 0.34 0.9"
+      - "SNOW_BLOCK 0 1.15 0 0.7 0.08 0.7"
+      - "GREEN_CONCRETE 0 1.35 0 0.6 0.34 0.6"
+      - "SNOW_BLOCK 0 1.55 0 0.4 0.08 0.4"
+      - "GREEN_CONCRETE 0 1.7 0 0.3 0.26 0.3"
+      - "SNOW_BLOCK 0 1.88 0 0.16 0.12 0.16"
+    bonnet:
+      - "WHITE_WOOL 0 1.98 0 0.8 0.2 0.8"
+      - "RED_WOOL 0 2.18 0 0.72 0.24 0.72"
+      - "WHITE_WOOL 0 2.32 0 0.64 0.1 0.64"
+      - "RED_WOOL 0 2.45 0 0.52 0.2 0.52"
+      - "WHITE_WOOL 0 2.68 0 0.32 0.32 0.32"
+      - "RED_WOOL 0.42 1.75 0 0.1 0.44 0.3"
+      - "RED_WOOL -0.42 1.75 0 0.1 0.44 0.3"
+      - "WHITE_WOOL 0.42 1.44 0 0.16 0.18 0.16"
+      - "WHITE_WOOL -0.42 1.44 0 0.16 0.18 0.16"
+    luge:
+      - "OAK_PLANKS 0.22 0.3 0 0.18 0.08 1.3"
+      - "OAK_PLANKS 0 0.3 0 0.18 0.08 1.3"
+      - "OAK_PLANKS -0.22 0.3 0 0.18 0.08 1.3"
+      - "RED_CONCRETE 0.3 0.06 0.05 0.08 0.1 1.6"
+      - "RED_CONCRETE -0.3 0.06 0.05 0.08 0.1 1.6"
+      - "RED_CONCRETE 0.3 0.24 0.82 0.08 0.44 0.1"
+      - "RED_CONCRETE -0.3 0.24 0.82 0.08 0.44 0.1"
+      - "RED_CONCRETE 0 0.44 0.82 0.6 0.09 0.09"
+      - "BROWN_TERRACOTTA 0 0.48 -0.2 0.5 0.28 0.7"
+  q:
+    remplace: {SPRUCE_PLANKSx5-f61f: hache_givre}
+    effets:
+      - {quand: touche, anim: eclate, modele: buche, taille: 0.7}
+  w:
+    son: "item.honey_bottle.drink 0.8"
+    effets:
+      - {quand: lancer, anim: porte, modele: soupe, taille: 0.8, duree: 40}
+      - {quand: bouclier, anim: ronde, modele: buche, n: 4, taille: 0.55, duree: 50}
+  e:
+    effets:
+      - {quand: touche, anim: tombe, modele: souche_fendue, taille: 1.1, duree: 14}
+  r:
+    son: "item.goat_horn.sound.1 0.9"
+    remplace: {IRON_BLOCKx8-163f: bonnet}
+    effets:
+      - {quand: impact, anim: jaillit, modele: sapin, n: 5, taille: 1, duree: 30}
+      - {quand: impact, anim: fonce, modele: luge, n: 5, taille: 0.7}
+
+corail:
+  idee: "Bûcheron des coraux : poisson-scie, troncs de corail, poulpe apprenti et crabe sur la tête"
+  base:
+    verre: [CYAN_STAINED_GLASS, ORANGE_STAINED_GLASS, PINK_STAINED_GLASS]
+    blocs: [FIRE_CORAL_BLOCK, TUBE_CORAL_BLOCK, HORN_CORAL_BLOCK]
+    lumiere: SEA_LANTERN
+    debris: [FIRE_CORAL_BLOCK, TUBE_CORAL_BLOCK]
+    objets: [NAUTILUS_SHELL, KELP]
+    arme: COPPER
+    son: "block.coral_block.break 0.7"
+  modeles:
+    poisson_scie:
+      - "CYAN_CONCRETE 0 0 -0.35 0.22 0.42 1"
+      - "WHITE_CONCRETE 0 -0.16 -0.3 0.2 0.18 0.92"
+      - "IRON_BLOCK 0 0.02 0.6 0.08 0.16 1"
+      - "WHITE_CONCRETE 0 0.15 0.35 0.05 0.12 0.1"
+      - "WHITE_CONCRETE 0 0.15 0.65 0.05 0.12 0.1"
+      - "WHITE_CONCRETE 0 0.15 0.95 0.05 0.12 0.1"
+      - "WHITE_CONCRETE 0 -0.11 0.35 0.05 0.12 0.1"
+      - "WHITE_CONCRETE 0 -0.11 0.65 0.05 0.12 0.1"
+      - "WHITE_CONCRETE 0 -0.11 0.95 0.05 0.12 0.1"
+      - "CYAN_CONCRETE 0 0.35 -0.35 0.08 0.35 0.3 -20"
+      - "CYAN_CONCRETE 0 0.05 -1 0.08 0.75 0.3"
+      - "BLACK_CONCRETE 0 0.08 0 0.25 0.1 0.1"
+    corail_coupe:
+      - "FIRE_CORAL_BLOCK 0 0.3 0 0.5 0.6 0.5"
+      - "PINK_CONCRETE 0 0.62 0 0.4 0.06 0.4"
+      - "FIRE_CORAL_BLOCK 0.75 0.25 0.1 0.8 0.4 0.4"
+      - "PINK_CONCRETE 0.33 0.25 0.1 0.05 0.3 0.3"
+      - "FIRE_CORAL_BLOCK 0.95 0.6 0.1 0.2 0.5 0.2"
+      - "ORANGE_CONCRETE 0.95 0.9 0.1 0.26 0.14 0.26"
+      - "FIRE_CORAL_BLOCK -0.35 0.45 0 0.3 0.18 0.18"
+      - "ORANGE_CONCRETE -0.52 0.5 0 0.14 0.26 0.24"
+    poulpe:
+      - "PURPLE_CONCRETE 0 0.95 0 0.8 0.8 0.7"
+      - "PURPLE_CONCRETE 0 1.35 0 0.6 0.16 0.54"
+      - "WHITE_CONCRETE 0.2 0.9 0.35 0.22 0.26 0.08"
+      - "WHITE_CONCRETE -0.2 0.9 0.35 0.22 0.26 0.08"
+      - "BLACK_CONCRETE 0.2 0.88 0.4 0.1 0.14 0.06"
+      - "BLACK_CONCRETE -0.2 0.88 0.4 0.1 0.14 0.06"
+      - "MAGENTA_CONCRETE 0.3 0.3 0.25 0.16 0.6 0.16"
+      - "MAGENTA_CONCRETE -0.3 0.3 0.25 0.16 0.6 0.16"
+      - "MAGENTA_CONCRETE 0.3 0.3 -0.25 0.16 0.6 0.16"
+      - "MAGENTA_CONCRETE -0.3 0.3 -0.25 0.16 0.6 0.16"
+      - "MAGENTA_CONCRETE 0.6 0.65 0 0.5 0.16 0.16"
+      - "MAGENTA_CONCRETE -0.6 0.65 0 0.5 0.16 0.16"
+      - "ORANGE_CONCRETE 0.85 0.95 0 0.08 0.7 0.08"
+      - "IRON_BLOCK 0.95 1.2 0 0.34 0.3 0.1"
+    crabe_casque:
+      - "FIRE_CORAL_BLOCK 0 2.05 0 0.9 0.3 0.7"
+      - "ORANGE_CONCRETE 0 2.22 0 0.66 0.14 0.5"
+      - "RED_CONCRETE 0.56 2.12 0.05 0.3 0.18 0.16"
+      - "RED_CONCRETE -0.56 2.12 0.05 0.3 0.18 0.16"
+      - "RED_CONCRETE 0.72 2.4 0.05 0.24 0.44 0.22"
+      - "RED_CONCRETE -0.72 2.4 0.05 0.24 0.44 0.22"
+      - "ORANGE_CONCRETE 0.6 2.68 0.05 0.12 0.24 0.18"
+      - "ORANGE_CONCRETE 0.82 2.7 0.05 0.12 0.28 0.18"
+      - "ORANGE_CONCRETE -0.6 2.68 0.05 0.12 0.24 0.18"
+      - "ORANGE_CONCRETE -0.82 2.7 0.05 0.12 0.28 0.18"
+      - "WHITE_CONCRETE 0.16 2.4 0.25 0.14 0.26 0.14"
+      - "WHITE_CONCRETE -0.16 2.4 0.25 0.14 0.26 0.14"
+      - "BLACK_CONCRETE 0.16 2.44 0.33 0.08 0.1 0.05"
+      - "BLACK_CONCRETE -0.16 2.44 0.33 0.08 0.1 0.05"
+    arbre_corail:
+      - "TUBE_CORAL_BLOCK 0 0.5 0 0.3 1 0.3"
+      - "TUBE_CORAL_BLOCK 0.35 0.9 0 0.5 0.18 0.2"
+      - "TUBE_CORAL_BLOCK 0.52 1.25 0 0.2 0.6 0.2"
+      - "TUBE_CORAL_BLOCK -0.32 0.65 0 0.45 0.18 0.2"
+      - "TUBE_CORAL_BLOCK -0.48 1 0 0.2 0.6 0.2"
+      - "TUBE_CORAL_BLOCK 0 1.3 0.05 0.2 0.7 0.2"
+      - "HORN_CORAL_BLOCK 0.52 1.62 0 0.34 0.2 0.34"
+      - "HORN_CORAL_BLOCK -0.48 1.38 0 0.34 0.2 0.34"
+      - "BRAIN_CORAL_BLOCK 0 1.72 0.05 0.4 0.24 0.4"
+    algue:
+      - "GREEN_CONCRETE 0 0.3 0 0.16 0.6 0.16"
+      - "LIME_CONCRETE 0.1 0.8 0 0.16 0.5 0.18"
+      - "GREEN_CONCRETE 0 1.2 0 0.15 0.4 0.15"
+      - "LIME_CONCRETE 0.25 0.55 0 0.3 0.1 0.14"
+      - "LIME_CONCRETE -0.2 0.9 0 0.36 0.1 0.14"
+      - "GREEN_CONCRETE -0.2 0.35 0 0.3 0.1 0.14"
+  q:
+    remplace: {SPRUCE_PLANKSx5-f61f: poisson_scie}
+    effets:
+      - {quand: zone, anim: couronne, modele: algue, n: 5, taille: 0.6, duree: 60}
+  w:
+    effets:
+      - {quand: lancer, anim: porte, modele: poulpe, taille: 0.8, duree: 45}
+      - {quand: bouclier, anim: tourne, modele: algue, n: 4, taille: 0.8, duree: 40}
+  e:
+    effets:
+      - {quand: impact, anim: eclate, modele: corail_coupe, taille: 1.1}
+      - {quand: coup, anim: fonce, modele: corail_coupe, n: 3, taille: 0.4}
+  r:
+    son: "item.trident.thunder 1.2"
+    remplace: {IRON_BLOCKx8-163f: crabe_casque}
+    effets:
+      - {quand: impact, anim: jaillit, modele: arbre_corail, n: 6, taille: 1.1, duree: 30}
+      - {quand: impact, anim: envole, modele: poulpe, n: 2, taille: 0.6}

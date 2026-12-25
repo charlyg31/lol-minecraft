@@ -1,0 +1,190 @@
+# Azir : deux sableurs, la plage du roi et la météo du désert
+royal:
+  idee: "Sableur royal : bâtisseur officiel des châteaux de sable du roi, avec seau, pelle et parasol"
+  base:
+    verre: [RED_STAINED_GLASS, YELLOW_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [RED_CONCRETE, SMOOTH_SANDSTONE, WHITE_CONCRETE]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [SAND, SMOOTH_SANDSTONE]
+    objets: [GOLDEN_SHOVEL, BUCKET]
+    arme: GOLDEN
+    son: "block.sand.place 0.8"
+  modeles:
+    tour_sable:
+      - "SMOOTH_SANDSTONE 0 0.15 0 1.1 0.3 1.1"
+      - "SANDSTONE 0 0.6 0 0.8 0.7 0.8"
+      - "SMOOTH_SANDSTONE 0 1 0 0.96 0.14 0.96"
+      - "SMOOTH_SANDSTONE 0.36 1.17 0.36 0.22 0.22 0.22"
+      - "SMOOTH_SANDSTONE -0.36 1.17 0.36 0.22 0.22 0.22"
+      - "SMOOTH_SANDSTONE 0.36 1.17 -0.36 0.22 0.22 0.22"
+      - "SMOOTH_SANDSTONE -0.36 1.17 -0.36 0.22 0.22 0.22"
+      - "BROWN_TERRACOTTA 0 0.5 0.38 0.3 0.46 0.1"
+      - "STRIPPED_OAK_LOG 0 1.4 0 0.07 0.8 0.07"
+      - "RED_CONCRETE 0.24 1.66 0 0.42 0.26 0.05"
+    seau:
+      - "BLUE_CONCRETE 0 0.12 0 0.5 0.24 0.5"
+      - "BLUE_CONCRETE 0 0.36 0 0.62 0.26 0.62"
+      - "LIGHT_BLUE_CONCRETE 0 0.54 0 0.76 0.12 0.76"
+      - "SAND 0 0.64 0 0.58 0.14 0.58"
+      - "YELLOW_CONCRETE 0.36 0.78 0 0.06 0.44 0.08"
+      - "YELLOW_CONCRETE -0.36 0.78 0 0.06 0.44 0.08"
+      - "YELLOW_CONCRETE 0 1 0 0.78 0.07 0.08"
+      - "GOLD_BLOCK 0 0.32 0.32 0.24 0.12 0.05"
+      - "GOLD_BLOCK 0.09 0.42 0.32 0.07 0.1 0.05"
+      - "GOLD_BLOCK -0.09 0.42 0.32 0.07 0.1 0.05"
+    pelle:
+      - "RED_CONCRETE 0 0.4 0 0.56 0.5 0.09"
+      - "RED_CONCRETE 0 0.1 0 0.34 0.2 0.08"
+      - "PINK_CONCRETE 0 0.42 0.06 0.1 0.4 0.05"
+      - "YELLOW_CONCRETE 0 0.98 0 0.12 0.7 0.12"
+      - "YELLOW_CONCRETE 0 1.32 0 0.46 0.09 0.13"
+      - "YELLOW_CONCRETE 0.19 1.46 0 0.09 0.22 0.13"
+      - "YELLOW_CONCRETE -0.19 1.46 0 0.09 0.22 0.13"
+      - "YELLOW_CONCRETE 0 1.58 0 0.46 0.09 0.12"
+    brouette:
+      - "GREEN_CONCRETE 0 0.55 0 0.8 0.34 1"
+      - "GREEN_CONCRETE 0 0.72 0.5 0.8 0.12 0.24"
+      - "SAND 0 0.8 -0.02 0.66 0.24 0.8"
+      - "SAND 0 0.96 0 0.4 0.16 0.45"
+      - "BLACK_CONCRETE 0 0.24 0.66 0.14 0.48 0.48"
+      - "GOLD_BLOCK 0 0.24 0.66 0.18 0.16 0.16"
+      - "STRIPPED_OAK_LOG 0.34 0.5 -0.75 0.09 0.09 0.7 14"
+      - "STRIPPED_OAK_LOG -0.34 0.5 -0.75 0.09 0.09 0.7 14"
+      - "GRAY_CONCRETE 0.3 0.19 -0.36 0.09 0.38 0.09"
+      - "GRAY_CONCRETE -0.3 0.19 -0.36 0.09 0.38 0.09"
+    parasol:
+      - "WHITE_CONCRETE 0 0.6 0 0.08 1.2 0.08"
+      - "RED_CONCRETE 0 1.16 0 1.3 0.14 0.44"
+      - "RED_CONCRETE 0 1.155 0 0.44 0.14 1.3"
+      - "WHITE_CONCRETE 0 1.18 0 0.96 0.14 0.96"
+      - "RED_CONCRETE 0 1.32 0 0.66 0.16 0.66"
+      - "WHITE_CONCRETE 0 1.44 0 0.34 0.1 0.34"
+      - "GOLD_BLOCK 0 1.56 0 0.14 0.16 0.14"
+    rempart:
+      - "SANDSTONE 1.35 0.55 0 2.2 1.1 0.45"
+      - "SANDSTONE -1.35 0.55 0 2.2 1.1 0.45"
+      - "SMOOTH_SANDSTONE 2.55 0.8 0.02 0.75 1.6 0.7"
+      - "SMOOTH_SANDSTONE -2.55 0.8 0.02 0.75 1.6 0.7"
+      - "SMOOTH_SANDSTONE 0 0.85 0.02 1.1 1.7 0.7"
+      - "BROWN_TERRACOTTA 0 0.45 0.36 0.6 0.9 0.1"
+      - "SMOOTH_SANDSTONE 0.95 1.22 0 0.34 0.26 0.44"
+      - "SMOOTH_SANDSTONE 1.75 1.22 0 0.34 0.26 0.44"
+      - "SMOOTH_SANDSTONE -0.95 1.22 0 0.34 0.26 0.44"
+      - "SMOOTH_SANDSTONE -1.75 1.22 0 0.34 0.26 0.44"
+      - "RED_CONCRETE 2.55 1.75 0 0.55 0.3 0.5"
+      - "RED_CONCRETE -2.55 1.75 0 0.55 0.3 0.5"
+      - "RED_CONCRETE 0 1.85 0 0.8 0.3 0.55"
+      - "GOLD_BLOCK 0 2.1 0 0.3 0.24 0.3"
+      - "LIGHT_BLUE_CONCRETE 1.35 0.65 0.24 0.4 0.4 0.08"
+      - "LIGHT_BLUE_CONCRETE -1.35 0.65 0.24 0.4 0.4 0.08"
+  q:
+    effets:
+      - {quand: ruee, anim: traine, modele: brouette, n: 3, taille: 0.8}
+      - {quand: touche, anim: envole, modele: seau, taille: 0.7}
+  w:
+    effets:
+      - {quand: impact, anim: jaillit, modele: tour_sable, taille: 0.8, duree: 24}
+      - {quand: lancer, anim: porte, modele: seau, taille: 0.6}
+  e:
+    effets:
+      - {quand: bouclier, anim: porte, modele: parasol, taille: 1}
+      - {quand: touche, anim: eclate, modele: pelle, taille: 0.8}
+  r:
+    remplace: {CHISELED_SANDSTONEx30-afc7: rempart, CHISELED_SANDSTONEx35-37e9: rempart, CHISELED_SANDSTONEx40-7507: rempart}
+    effets:
+      - {quand: lancer, anim: ronde, modele: pelle, n: 4, taille: 0.6}
+      - {quand: touche, anim: tombe, modele: tour_sable, taille: 0.7, duree: 16}
+
+tempete:
+  idee: "Sableur de la tempête : il règle les vents du désert avec des sabliers et de gros ventilateurs"
+  base:
+    verre: [GRAY_STAINED_GLASS, ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [GRAY_CONCRETE, RED_SANDSTONE, SAND]
+    lumiere: PEARLESCENT_FROGLIGHT
+    debris: [RED_SAND, SAND]
+    objets: [WIND_CHARGE, DEAD_BUSH]
+    arme: COPPER
+    son: "entity.breeze.idle_air 0.7"
+  modeles:
+    sablier:
+      - "DARK_OAK_PLANKS 0 0.08 0 0.9 0.16 0.9"
+      - "DARK_OAK_PLANKS 0 1.42 0 0.9 0.16 0.9"
+      - "GOLD_BLOCK 0.37 0.75 0.37 0.08 1.2 0.08"
+      - "GOLD_BLOCK -0.37 0.75 0.37 0.08 1.2 0.08"
+      - "GOLD_BLOCK 0.37 0.75 -0.37 0.08 1.2 0.08"
+      - "GOLD_BLOCK -0.37 0.75 -0.37 0.08 1.2 0.08"
+      - "WHITE_STAINED_GLASS 0 0.4 0 0.56 0.46 0.56"
+      - "WHITE_STAINED_GLASS 0 1.1 0 0.56 0.46 0.56"
+      - "ORANGE_CONCRETE 0 0.3 0 0.44 0.24 0.44"
+      - "ORANGE_CONCRETE 0 1.02 0 0.44 0.2 0.44"
+      - "ORANGE_CONCRETE 0 0.72 0 0.1 0.44 0.1"
+    tornade:
+      - "RED_SAND 0.02 0.12 0 0.24 0.22 0.24"
+      - "SAND 0.08 0.34 0.04 0.44 0.18 0.42"
+      - "ORANGE_TERRACOTTA -0.04 0.56 -0.03 0.62 0.18 0.64"
+      - "SAND -0.1 0.79 0.05 0.86 0.2 0.8"
+      - "RED_SAND 0.05 1.03 0 1.04 0.2 1.06"
+      - "SAND 0.12 1.28 -0.05 1.3 0.2 1.24"
+      - "BROWN_TERRACOTTA 0.55 0.72 0.4 0.14 0.14 0.14"
+      - "BROWN_TERRACOTTA -0.62 0.5 -0.2 0.14 0.14 0.14"
+    ventilateurs:
+      - "GRAY_CONCRETE 0 1 -0.12 1.7 1.7 0.12"
+      - "GRAY_CONCRETE 1.95 1 -0.12 1.7 1.7 0.12"
+      - "GRAY_CONCRETE -1.95 1 -0.12 1.7 1.7 0.12"
+      - "LIGHT_BLUE_CONCRETE 0 1 0.06 1.45 0.4 0.08"
+      - "LIGHT_BLUE_CONCRETE 0 1 0.08 0.4 1.45 0.08"
+      - "LIGHT_BLUE_CONCRETE 1.95 1 0.06 1.45 0.4 0.08"
+      - "LIGHT_BLUE_CONCRETE 1.95 1 0.08 0.4 1.45 0.08"
+      - "LIGHT_BLUE_CONCRETE -1.95 1 0.06 1.45 0.4 0.08"
+      - "LIGHT_BLUE_CONCRETE -1.95 1 0.08 0.4 1.45 0.08"
+      - "RED_CONCRETE 0 1 0.18 0.36 0.36 0.2"
+      - "RED_CONCRETE 1.95 1 0.18 0.36 0.36 0.2"
+      - "RED_CONCRETE -1.95 1 0.18 0.36 0.36 0.2"
+      - "ORANGE_CONCRETE 0 0.07 0 1.1 0.14 0.7"
+      - "ORANGE_CONCRETE 1.95 0.07 0 1.1 0.14 0.7"
+      - "ORANGE_CONCRETE -1.95 0.07 0 1.1 0.14 0.7"
+    lunettes_sable:
+      - "BROWN_TERRACOTTA 0 1.68 0 0.64 0.12 0.64"
+      - "COPPER_BLOCK 0.16 1.68 0.33 0.3 0.28 0.1"
+      - "COPPER_BLOCK -0.16 1.68 0.33 0.3 0.28 0.1"
+      - "LIGHT_BLUE_CONCRETE 0.16 1.68 0.38 0.2 0.18 0.06"
+      - "LIGHT_BLUE_CONCRETE -0.16 1.68 0.38 0.2 0.18 0.06"
+      - "RED_CONCRETE 0 1.4 0 0.66 0.16 0.66"
+      - "RED_CONCRETE 0.12 1.2 -0.5 0.2 0.12 0.6 -20"
+    virevoltant:
+      - "BROWN_TERRACOTTA 0 0.45 0 0.7 0.12 0.72 30"
+      - "SPRUCE_PLANKS 0 0.45 0 0.12 0.72 0.7 15"
+      - "BROWN_TERRACOTTA 0 0.45 0 0.7 0.12 0.72 -40"
+      - "SPRUCE_PLANKS 0.22 0.45 0 0.1 0.62 0.6 50"
+      - "SPRUCE_PLANKS -0.22 0.45 0 0.1 0.62 0.6 35"
+      - "BROWN_TERRACOTTA 0 0.45 0 0.84 0.1 0.12"
+      - "BROWN_TERRACOTTA 0.1 0.45 0 0.11 0.8 0.1 70"
+      - "SPRUCE_PLANKS -0.1 0.62 0.05 0.7 0.1 0.1"
+      - "SPRUCE_PLANKS 0.05 0.26 -0.05 0.72 0.1 0.1"
+      - "GREEN_TERRACOTTA 0.3 0.72 0.2 0.14 0.14 0.14"
+      - "GREEN_TERRACOTTA -0.32 0.24 0.26 0.14 0.14 0.14"
+    girouette:
+      - "GRAY_CONCRETE 0 0.6 0 0.1 1.2 0.1"
+      - "GRAY_CONCRETE 0 0.05 0 0.6 0.1 0.6"
+      - "WHITE_CONCRETE 0 0.75 0 0.8 0.07 0.07"
+      - "RED_CONCRETE 0 1.15 0 0.08 0.12 1.1"
+      - "RED_CONCRETE 0 1.15 0.55 0.09 0.42 0.14"
+      - "RED_CONCRETE 0 1.15 0.7 0.09 0.24 0.18"
+      - "YELLOW_CONCRETE 0 1.15 -0.52 0.09 0.44 0.3"
+      - "GOLD_BLOCK 0 1.32 0 0.2 0.2 0.2"
+  q:
+    effets:
+      - {quand: ruee, anim: traine, modele: tornade, n: 4, taille: 0.9}
+      - {quand: touche, anim: eclate, modele: virevoltant, taille: 0.9}
+  w:
+    effets:
+      - {quand: impact, anim: tombe, modele: sablier, taille: 0.8, duree: 14}
+  e:
+    effets:
+      - {quand: bouclier, anim: dos, modele: lunettes_sable, taille: 1}
+      - {quand: ruee, anim: traine, modele: virevoltant, n: 4, taille: 0.7}
+  r:
+    remplace: {CHISELED_SANDSTONEx30-afc7: ventilateurs, CHISELED_SANDSTONEx35-37e9: ventilateurs, CHISELED_SANDSTONEx40-7507: ventilateurs}
+    effets:
+      - {quand: lancer, anim: porte, modele: girouette, taille: 0.9}
+      - {quand: touche, anim: envole, modele: tornade, taille: 0.9}

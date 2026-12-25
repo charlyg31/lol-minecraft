@@ -1,0 +1,194 @@
+# Leona : deux gardiennes, l'observatoire et le récif
+solar_eclipse:
+  idee: "Gardienne de nuit de l'observatoire : hibou de garde, lampe torche, planète à anneaux et télescope"
+  base:
+    verre: [BLUE_STAINED_GLASS, PURPLE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [BLUE_CONCRETE, PURPLE_CONCRETE, YELLOW_CONCRETE]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [BLUE_CONCRETE, YELLOW_CONCRETE]
+    objets: [SPYGLASS, CLOCK]
+    arme: IRON
+    son: "block.amethyst_block.chime 0.8"
+  modeles:
+    hibou:
+      - "BROWN_CONCRETE 0 0.45 0 0.6 0.7 0.5"
+      - "SMOOTH_SANDSTONE 0 0.4 0.24 0.4 0.5 0.08"
+      - "BROWN_CONCRETE 0 0.97 0 0.66 0.44 0.54"
+      - "YELLOW_CONCRETE 0.16 1 0.27 0.22 0.22 0.07"
+      - "YELLOW_CONCRETE -0.16 1 0.27 0.22 0.22 0.07"
+      - "BLACK_CONCRETE 0.16 1 0.31 0.1 0.1 0.05"
+      - "BLACK_CONCRETE -0.16 1 0.31 0.1 0.1 0.05"
+      - "ORANGE_CONCRETE 0 0.88 0.32 0.1 0.12 0.12"
+      - "BROWN_CONCRETE 0.24 1.26 0.05 0.14 0.18 0.14"
+      - "BROWN_CONCRETE -0.24 1.26 0.05 0.14 0.18 0.14"
+      - "DARK_OAK_PLANKS 0.36 0.48 0 0.12 0.56 0.4"
+      - "DARK_OAK_PLANKS -0.36 0.48 0 0.12 0.56 0.4"
+      - "BLUE_CONCRETE 0 1.24 0.02 0.36 0.14 0.4"
+    croissant_de_lune:
+      - "YELLOW_CONCRETE -0.3 0.65 0 0.28 0.7 0.18"
+      - "YELLOW_CONCRETE -0.12 1.05 0 0.36 0.24 0.18"
+      - "YELLOW_CONCRETE -0.12 0.25 0 0.36 0.24 0.18"
+      - "YELLOW_CONCRETE 0.17 1.18 0 0.3 0.14 0.17"
+      - "YELLOW_CONCRETE 0.17 0.12 0 0.3 0.14 0.17"
+      - "BLUE_CONCRETE -0.26 0.78 0.07 0.08 0.08 0.08"
+      - "PINK_CONCRETE -0.22 0.5 0.07 0.1 0.06 0.08"
+    etoile:
+      - "YELLOW_CONCRETE 0 0.55 0 0.44 0.4 0.2"
+      - "YELLOW_CONCRETE 0 0.9 0 0.18 0.36 0.17"
+      - "YELLOW_CONCRETE 0 0.62 0 1.1 0.18 0.18"
+      - "YELLOW_CONCRETE 0.24 0.24 0 0.2 0.32 0.17"
+      - "YELLOW_CONCRETE -0.24 0.24 0 0.2 0.32 0.17"
+      - "WHITE_CONCRETE 0 0.58 0.08 0.2 0.2 0.1"
+    lampe_torche:                  # faisceau vers l'avant
+      - "GRAY_CONCRETE 0 0 -1.1 0.3 0.3 1.1"
+      - "YELLOW_CONCRETE 0 0.17 -0.9 0.12 0.08 0.24"
+      - "BLACK_CONCRETE 0 0 -0.45 0.48 0.48 0.3"
+      - "WHITE_CONCRETE 0 0 -0.28 0.38 0.38 0.08"
+      - "YELLOW_STAINED_GLASS 0 0 0.15 0.5 0.34 0.8"
+      - "YELLOW_STAINED_GLASS 0 0 0.85 0.72 0.4 0.62"
+      - "YELLOW_STAINED_GLASS 0 0 1.45 0.96 0.46 0.6"
+    dome_observatoire:             # petite coupole ouverte
+      - "WHITE_CONCRETE 0 0.35 0 1.2 0.7 1.2"
+      - "BLUE_CONCRETE 0 0.72 0 1.3 0.1 1.3"
+      - "LIGHT_BLUE_CONCRETE 0 0.92 0 1.12 0.32 1.12"
+      - "LIGHT_BLUE_CONCRETE 0 1.18 0 0.8 0.22 0.8"
+      - "BLACK_CONCRETE 0 1.05 0.42 0.26 0.52 0.36"
+      - "YELLOW_CONCRETE 0 1.18 0.6 0.18 0.18 0.6 -35"
+      - "SPRUCE_PLANKS 0 0.24 0.6 0.28 0.48 0.06"
+    planete_a_anneaux:
+      - "ORANGE_CONCRETE 0 0 0 1.5 1.1 1.1"
+      - "ORANGE_CONCRETE 0 0 0 1.1 1.5 1.1"
+      - "ORANGE_CONCRETE 0 0 0 1.1 1.1 1.5"
+      - "YELLOW_CONCRETE 0 0.3 0 1.52 0.16 1.13"
+      - "YELLOW_CONCRETE 0 0.3 0 1.13 0.16 1.52"
+      - "PURPLE_CONCRETE 0 0 1.35 2.4 0.12 0.34"
+      - "PURPLE_CONCRETE 0 0 -1.35 2.4 0.12 0.34"
+      - "PURPLE_CONCRETE 1.35 0 0 0.34 0.12 2.9"
+      - "PURPLE_CONCRETE -1.35 0 0 0.34 0.12 2.9"
+    telescope:
+      - "SPRUCE_PLANKS 0.25 0.4 0.15 0.08 0.85 0.08 -15"
+      - "SPRUCE_PLANKS -0.25 0.4 0.15 0.08 0.85 0.08 -15"
+      - "SPRUCE_PLANKS 0 0.4 -0.25 0.08 0.85 0.08 25"
+      - "GOLD_BLOCK 0 0.85 0 0.2 0.16 0.2"
+      - "BLUE_CONCRETE 0 1.15 0.2 0.36 0.36 0.9 -35"
+      - "GOLD_BLOCK 0 1.45 0.62 0.46 0.46 0.16 -35"
+      - "GOLD_BLOCK 0 0.8 -0.3 0.22 0.22 0.4 -35"
+  q:
+    effets:
+      - {quand: lancer, anim: porte, modele: hibou, taille: 0.8, duree: 60}
+  w:
+    effets:
+      - {quand: bouclier, anim: ronde, modele: croissant_de_lune, n: 4, taille: 0.5, duree: 60}
+      - {quand: impact, anim: fonce, modele: etoile, n: 8, taille: 0.7}
+  e:
+    remplace: {GOLD_BLOCKx5-312f: lampe_torche}
+    effets:
+      - {quand: zone, anim: jaillit, modele: dome_observatoire, taille: 0.9, duree: 18}
+  r:
+    remplace: {SHROOMLIGHTx8-6685: planete_a_anneaux}
+    effets:
+      - {quand: impact, anim: pluie, modele: etoile, n: 8, taille: 0.6}
+      - {quand: impact, anim: jaillit, modele: telescope, taille: 1.6, duree: 28}
+
+pool_party:
+  idee: "Gardienne du récif : sifflet, bouée à la taille, planche de sauvetage et oursin géant"
+  base:
+    verre: [BLUE_STAINED_GLASS, CYAN_STAINED_GLASS, ORANGE_STAINED_GLASS]
+    blocs: [CYAN_CONCRETE, ORANGE_CONCRETE, WHITE_CONCRETE]
+    lumiere: SEA_LANTERN
+    debris: [BRAIN_CORAL_BLOCK, SAND]
+    objets: [NAUTILUS_SHELL, TROPICAL_FISH]
+    arme: GOLDEN
+    son: "entity.generic.splash 1.2"
+  modeles:
+    sifflet:
+      - "RED_CONCRETE 0 0.4 0 0.56 0.56 0.3"
+      - "RED_CONCRETE 0 0.4 0 0.72 0.36 0.31"
+      - "RED_CONCRETE 0.5 0.57 0 0.6 0.24 0.28"
+      - "BLACK_CONCRETE 0.24 0.7 0 0.14 0.06 0.2"
+      - "WHITE_CONCRETE 0 0.4 0.14 0.24 0.24 0.08"
+      - "YELLOW_CONCRETE -0.42 0.4 0 0.16 0.14 0.1"
+      - "YELLOW_CONCRETE -0.6 0.24 0 0.08 0.5 0.06"
+    bouee_a_la_taille:             # anneau autour du joueur
+      - "ORANGE_CONCRETE 0 0.95 0.55 0.7 0.24 0.26"
+      - "ORANGE_CONCRETE 0 0.95 -0.55 0.7 0.24 0.26"
+      - "ORANGE_CONCRETE 0.55 0.95 0 0.26 0.24 0.7"
+      - "ORANGE_CONCRETE -0.55 0.95 0 0.26 0.24 0.7"
+      - "WHITE_CONCRETE 0.45 0.95 0.45 0.32 0.26 0.32"
+      - "WHITE_CONCRETE -0.45 0.95 0.45 0.32 0.26 0.32"
+      - "WHITE_CONCRETE 0.45 0.95 -0.45 0.32 0.26 0.32"
+      - "WHITE_CONCRETE -0.45 0.95 -0.45 0.32 0.26 0.32"
+    branche_de_corail:
+      - "FIRE_CORAL_BLOCK 0 0.45 0 0.2 0.9 0.2"
+      - "FIRE_CORAL_BLOCK 0.25 0.5 0 0.34 0.15 0.15"
+      - "FIRE_CORAL_BLOCK 0.4 0.75 0 0.15 0.6 0.15"
+      - "FIRE_CORAL_BLOCK -0.25 0.35 0 0.34 0.15 0.15"
+      - "FIRE_CORAL_BLOCK -0.4 0.65 0 0.15 0.7 0.15"
+      - "PINK_CONCRETE 0 0.95 0 0.24 0.14 0.24"
+      - "PINK_CONCRETE 0.4 1.08 0 0.19 0.12 0.19"
+      - "PINK_CONCRETE -0.4 1.03 0 0.19 0.12 0.19"
+    planche_de_sauvetage:          # pointe vers l'avant
+      - "YELLOW_CONCRETE 0 0 -0.2 0.86 0.14 2.4"
+      - "YELLOW_CONCRETE 0 0.02 1.2 0.6 0.14 0.5"
+      - "RED_CONCRETE 0 0.05 1.6 0.32 0.14 0.4 -10"
+      - "RED_CONCRETE 0 0.03 0.5 0.88 0.15 0.24"
+      - "WHITE_CONCRETE 0 0.04 -0.4 0.14 0.15 1.5"
+      - "BLUE_CONCRETE 0 -0.2 -1.2 0.07 0.3 0.34"
+      - "BLACK_CONCRETE 0.34 0.12 -0.3 0.06 0.1 0.6"
+      - "BLACK_CONCRETE -0.34 0.12 -0.3 0.06 0.1 0.6"
+    oursin:                        # boule violette couverte de piquants
+      - "PURPLE_CONCRETE 0 0 0 1.5 1.1 1.1"
+      - "PURPLE_CONCRETE 0 0 0 1.1 1.5 1.1"
+      - "PURPLE_CONCRETE 0 0 0 1.1 1.1 1.5"
+      - "BLACK_CONCRETE 0 0 0 0.14 2.9 0.14"
+      - "BLACK_CONCRETE 0 0 0 2.9 0.14 0.14"
+      - "BLACK_CONCRETE 0 0 0 0.14 0.14 2.9"
+      - "BLACK_CONCRETE 0.3 0 0 0.13 0.13 2.7 45"
+      - "BLACK_CONCRETE -0.3 0 0 0.13 0.13 2.7 -45"
+      - "BLACK_CONCRETE 0.35 0 0 0.13 0.13 2.5 -20"
+      - "BLACK_CONCRETE -0.35 0 0 0.13 0.13 2.5 70"
+      - "WHITE_CONCRETE 0.3 0.2 0.72 0.26 0.26 0.12"
+      - "WHITE_CONCRETE -0.3 0.2 0.72 0.26 0.26 0.12"
+      - "BLACK_CONCRETE 0.3 0.2 0.78 0.12 0.12 0.08"
+      - "BLACK_CONCRETE -0.3 0.2 0.78 0.12 0.12 0.08"
+    chaise_de_garde:
+      - "WHITE_CONCRETE 0.4 0.55 0.35 0.1 1.1 0.1"
+      - "WHITE_CONCRETE -0.4 0.55 0.35 0.1 1.1 0.1"
+      - "WHITE_CONCRETE 0.4 0.55 -0.35 0.1 1.1 0.1"
+      - "WHITE_CONCRETE -0.4 0.55 -0.35 0.1 1.1 0.1"
+      - "WHITE_CONCRETE 0 0.35 0.36 0.7 0.08 0.08"
+      - "WHITE_CONCRETE 0 0.7 0.36 0.7 0.08 0.08"
+      - "RED_CONCRETE 0 1.12 0 1 0.12 0.9"
+      - "RED_CONCRETE 0 1.5 -0.4 1 0.64 0.1"
+      - "SPRUCE_PLANKS 0 1.7 -0.5 0.07 1.3 0.07"
+      - "ORANGE_WOOL 0 2.3 -0.1 1.5 0.12 1"
+      - "WHITE_WOOL 0 2.32 -0.1 0.5 0.14 1.04"
+      - "ORANGE_WOOL 0 2.44 -0.1 0.8 0.14 0.6"
+    crabe:
+      - "RED_CONCRETE 0 0.32 0 0.7 0.3 0.5"
+      - "RED_CONCRETE 0.52 0.5 0.2 0.28 0.26 0.24"
+      - "RED_CONCRETE -0.52 0.5 0.2 0.28 0.26 0.24"
+      - "WHITE_CONCRETE 0.14 0.55 0.18 0.14 0.18 0.14"
+      - "WHITE_CONCRETE -0.14 0.55 0.18 0.14 0.18 0.14"
+      - "BLACK_CONCRETE 0.14 0.57 0.25 0.07 0.09 0.05"
+      - "BLACK_CONCRETE -0.14 0.57 0.25 0.07 0.09 0.05"
+      - "ORANGE_CONCRETE 0.42 0.12 0.05 0.24 0.24 0.08"
+      - "ORANGE_CONCRETE -0.42 0.12 0.05 0.24 0.24 0.08"
+      - "ORANGE_CONCRETE 0.42 0.12 -0.16 0.24 0.24 0.08"
+      - "ORANGE_CONCRETE -0.42 0.12 -0.16 0.24 0.24 0.08"
+  q:
+    effets:
+      - {quand: lancer, anim: porte, modele: sifflet, taille: 0.8, duree: 60}
+  w:
+    effets:
+      - {quand: bouclier, anim: dos, modele: bouee_a_la_taille, taille: 1, duree: 60}
+      - {quand: zone, anim: couronne, modele: branche_de_corail, n: 8, taille: 0.6}
+  e:
+    remplace: {GOLD_BLOCKx5-312f: planche_de_sauvetage}
+    effets:
+      - {quand: touche, anim: envole, modele: crabe, taille: 0.7}
+  r:
+    remplace: {SHROOMLIGHTx8-6685: oursin}
+    effets:
+      - {quand: impact, anim: jaillit, modele: chaise_de_garde, taille: 1.3, duree: 28}
+      - {quand: impact, anim: fonce, modele: crabe, n: 6, taille: 0.7}

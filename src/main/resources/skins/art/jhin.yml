@@ -1,0 +1,203 @@
+# Jhin : deux décorateurs, deux chantiers
+hiver:
+  idee: "Décorateur d'hiver : vitrine de fêtes, boules, sapins et boîtes à surprise"
+  base:
+    verre: [GREEN_STAINED_GLASS, RED_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [GREEN_CONCRETE, RED_CONCRETE, WHITE_CONCRETE]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [SPRUCE_LEAVES, SNOW_BLOCK]
+    objets: [SNOWBALL, GOLD_NUGGET]
+    arme: GOLDEN
+    son: "block.note_block.bell 1.2"
+  modeles:
+    boule_de_verre:
+      - "RED_CONCRETE 0 0.45 0 0.6 0.6 0.6"
+      - "RED_CONCRETE 0 0.45 0 0.76 0.4 0.4"
+      - "RED_CONCRETE 0 0.45 0 0.4 0.4 0.76"
+      - "RED_CONCRETE 0 0.45 0 0.4 0.76 0.4"
+      - "WHITE_CONCRETE 0 0.45 0 0.68 0.12 0.68"
+      - "GOLD_BLOCK 0 0.88 0 0.2 0.16 0.2"
+      - "GOLD_BLOCK 0 1.02 0 0.08 0.14 0.05"
+    sucre_d_orge:
+      - "WHITE_CONCRETE 0 0.12 0 0.18 0.24 0.18"
+      - "RED_CONCRETE 0 0.32 0 0.18 0.16 0.18"
+      - "WHITE_CONCRETE 0 0.48 0 0.18 0.16 0.18"
+      - "RED_CONCRETE 0 0.64 0 0.18 0.16 0.18"
+      - "WHITE_CONCRETE 0 0.8 0 0.18 0.16 0.18"
+      - "RED_CONCRETE 0 0.97 0 0.18 0.18 0.18"
+      - "WHITE_CONCRETE 0.12 1.13 0 0.28 0.16 0.18"
+      - "RED_CONCRETE 0.33 1.13 0 0.16 0.16 0.18"
+      - "WHITE_CONCRETE 0.4 0.98 0 0.17 0.16 0.18"
+      - "GREEN_CONCRETE 0 0.44 0.12 0.4 0.14 0.06"
+    branche_decoree:
+      - "SPRUCE_PLANKS 0 1.05 0 0.07 2.1 0.06"
+      - "GREEN_CONCRETE 0 0.4 0.02 0.6 0.34 0.09"
+      - "GREEN_CONCRETE 0 0.82 0.02 0.5 0.32 0.09"
+      - "GREEN_CONCRETE 0 1.22 0.02 0.38 0.3 0.09"
+      - "GREEN_CONCRETE 0 1.6 0.02 0.26 0.28 0.09"
+      - "GOLD_BLOCK 0 1.95 0.03 0.18 0.18 0.1"
+      - "RED_CONCRETE 0.18 0.3 0.08 0.12 0.12 0.06"
+      - "GOLD_BLOCK -0.14 0.74 0.08 0.11 0.11 0.06"
+      - "RED_CONCRETE 0.08 1.16 0.08 0.1 0.1 0.06"
+    boite_a_surprise:
+      - "RED_CONCRETE 0 0.26 0 0.6 0.5 0.6"
+      - "GOLD_BLOCK 0 0.26 0 0.14 0.52 0.63"
+      - "GOLD_BLOCK 0 0.26 0 0.63 0.52 0.14"
+      - "RED_CONCRETE 0 0.72 -0.32 0.62 0.5 0.08"
+      - "IRON_BLOCK 0 0.6 0 0.2 0.08 0.2"
+      - "IRON_BLOCK 0 0.74 0 0.26 0.07 0.26"
+      - "IRON_BLOCK 0 0.88 0 0.2 0.07 0.2"
+      - "WHITE_CONCRETE 0 1.08 0 0.34 0.32 0.32"
+      - "GREEN_CONCRETE 0 1.3 0 0.3 0.14 0.28"
+      - "GOLD_BLOCK 0 1.42 0 0.12 0.12 0.12"
+      - "RED_CONCRETE 0 1.06 0.18 0.1 0.1 0.08"
+    agrafeuse_a_guirlandes:
+      - "RED_CONCRETE 0.5 1.3 0.7 0.24 0.28 2.4"
+      - "IRON_BLOCK 0.5 1.12 0.8 0.2 0.1 2.5"
+      - "WHITE_CONCRETE 0.5 1.46 0.4 0.26 0.06 0.3"
+      - "WHITE_CONCRETE 0.5 1.46 1 0.26 0.06 0.3"
+      - "WHITE_CONCRETE 0.5 1.46 1.6 0.26 0.06 0.3"
+      - "RED_CONCRETE 0.5 0.95 -0.3 0.2 0.5 0.3 20"
+      - "GOLD_BLOCK 0.5 1.24 1.98 0.34 0.36 0.18"
+    etoile_filante_de_cimier:
+      - "GOLD_BLOCK 0 0 0.6 0.24 1 0.24"
+      - "GOLD_BLOCK 0 0 0.6 1 0.24 0.24"
+      - "YELLOW_CONCRETE 0 0 0.6 0.56 0.56 0.3"
+      - "WHITE_CONCRETE 0 0 0.75 0.2 0.2 0.3"
+      - "RED_CONCRETE 0 0.12 -0.4 0.14 0.14 1.6"
+      - "GREEN_CONCRETE 0.18 -0.06 -0.6 0.14 0.14 1.9"
+      - "WHITE_CONCRETE -0.18 -0.06 -0.3 0.14 0.14 1.4"
+    sapin_de_vitrine:
+      - "SPRUCE_PLANKS 0 0.15 0 0.2 0.3 0.2"
+      - "GREEN_CONCRETE 0 0.44 0 1.1 0.32 1.1"
+      - "WHITE_CONCRETE 0 0.62 0 1 0.06 1"
+      - "GREEN_CONCRETE 0 0.8 0 0.8 0.32 0.8"
+      - "WHITE_CONCRETE 0 0.98 0 0.7 0.06 0.7"
+      - "GREEN_CONCRETE 0 1.16 0 0.5 0.32 0.5"
+      - "GREEN_CONCRETE 0 1.42 0 0.24 0.26 0.24"
+      - "GOLD_BLOCK 0 1.66 0 0.24 0.24 0.12"
+      - "RED_CONCRETE 0.36 0.4 0.56 0.18 0.18 0.1"
+      - "GOLD_BLOCK -0.3 0.44 0.56 0.16 0.16 0.1"
+      - "RED_CONCRETE -0.18 0.82 0.42 0.15 0.15 0.1"
+      - "GOLD_BLOCK 0.22 0.8 0.42 0.14 0.14 0.1"
+      - "RED_CONCRETE 0.06 1.14 0.27 0.13 0.13 0.1"
+  p:
+    effets:
+      - {quand: touche, anim: eclate, modele: sucre_d_orge, taille: 0.6}
+  q:
+    projectile: {modele: boule_de_verre, taille: 0.9, roule: true}
+    effets:
+      - {quand: impact, anim: fonce, modele: boule_de_verre, n: 5, taille: 0.4}
+  w:
+    effets:
+      - {quand: touche, anim: envole, modele: sucre_d_orge, n: 3, taille: 0.8}
+      - {quand: impact, anim: eclate, modele: boule_de_verre, taille: 0.8}
+  e:
+    remplace: {PINK_CONCRETEx2-dad4: branche_decoree, MAGENTA_CONCRETEx2-ca27: sucre_d_orge, SHROOMLIGHTx1-db1f: boite_a_surprise}
+    effets:
+      - {quand: impact, anim: jaillit, modele: boite_a_surprise, taille: 1.5, duree: 20}
+  r:
+    remplace: {IRON_BLOCKx5-3a46: agrafeuse_a_guirlandes, GOLD_BLOCKx3-56d8: etoile_filante_de_cimier, GOLD_BLOCKx3-2eb7: etoile_filante_de_cimier}
+    effets:
+      - {quand: impact, anim: jaillit, modele: sapin_de_vitrine, taille: 1.2, duree: 20}
+
+printemps:
+  idee: "Décorateur du printemps : grand relooking, pots de peinture, papier peint à fleurs et lampadaires"
+  base:
+    verre: [LIGHT_BLUE_STAINED_GLASS, YELLOW_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [LIGHT_BLUE_CONCRETE, YELLOW_CONCRETE, WHITE_CONCRETE]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [LIGHT_BLUE_WOOL, YELLOW_WOOL]
+    objets: [BRUSH, YELLOW_DYE]
+    arme: COPPER
+    son: "block.slime_block.place 1.3"
+  modeles:
+    pot_de_peinture:
+      - "IRON_BLOCK 0 0.35 0 0.6 0.7 0.6"
+      - "WHITE_CONCRETE 0 0.34 0 0.63 0.36 0.63"
+      - "LIGHT_BLUE_CONCRETE 0 0.34 0.02 0.3 0.24 0.64"
+      - "IRON_BLOCK 0 0.71 0 0.68 0.06 0.68"
+      - "LIGHT_BLUE_CONCRETE 0 0.74 0 0.54 0.06 0.54"
+      - "LIGHT_BLUE_CONCRETE 0.2 0.58 0.33 0.12 0.36 0.06"
+      - "LIGHT_BLUE_CONCRETE -0.12 0.66 0.33 0.1 0.2 0.06"
+      - "GRAY_CONCRETE 0.38 0.86 0 0.05 0.44 0.05"
+      - "GRAY_CONCRETE -0.38 0.86 0 0.05 0.44 0.05"
+      - "GRAY_CONCRETE 0 1.08 0 0.8 0.05 0.05"
+    rouleau_a_peinture:
+      - "YELLOW_WOOL 0 1.1 0 0.9 0.32 0.32"
+      - "WHITE_CONCRETE 0.47 1.1 0 0.06 0.24 0.24"
+      - "IRON_BLOCK 0.6 1.1 0 0.24 0.06 0.06"
+      - "IRON_BLOCK 0.7 0.92 0 0.06 0.4 0.06"
+      - "IRON_BLOCK 0.35 0.74 0 0.76 0.06 0.06"
+      - "RED_CONCRETE 0 0.36 0 0.16 0.7 0.16"
+      - "YELLOW_CONCRETE -0.2 0.86 0.12 0.1 0.24 0.08"
+    le_de_papier_peint:
+      - "LIGHT_BLUE_CONCRETE 0 1.02 0 0.6 1.9 0.05"
+      - "WHITE_CONCRETE 0 2 0 0.66 0.18 0.16"
+      - "PINK_CONCRETE 0.14 1.6 0.04 0.2 0.2 0.05"
+      - "YELLOW_CONCRETE 0.14 1.6 0.05 0.08 0.08 0.06"
+      - "PINK_CONCRETE -0.14 1.12 0.04 0.2 0.2 0.05"
+      - "YELLOW_CONCRETE -0.14 1.12 0.05 0.08 0.08 0.06"
+      - "PINK_CONCRETE 0.14 0.64 0.04 0.2 0.2 0.05"
+      - "YELLOW_CONCRETE 0.14 0.64 0.05 0.08 0.08 0.06"
+      - "GREEN_CONCRETE 0.14 1.36 0.04 0.06 0.24 0.05"
+      - "GREEN_CONCRETE -0.14 0.88 0.04 0.06 0.24 0.05"
+      - "WHITE_CONCRETE 0 0.12 0.04 0.6 0.14 0.05"
+    vase_de_tulipes:
+      - "LIGHT_BLUE_CONCRETE 0 0.12 0 0.32 0.24 0.32"
+      - "LIGHT_BLUE_CONCRETE 0 0.34 0 0.44 0.24 0.44"
+      - "WHITE_CONCRETE 0 0.35 0 0.46 0.07 0.46"
+      - "LIGHT_BLUE_CONCRETE 0 0.52 0 0.26 0.14 0.26"
+      - "GREEN_CONCRETE 0 0.8 0 0.06 0.44 0.06"
+      - "GREEN_CONCRETE 0.18 0.74 0 0.06 0.36 0.06"
+      - "GREEN_CONCRETE -0.18 0.74 0 0.06 0.36 0.06"
+      - "RED_CONCRETE 0 1.12 0 0.22 0.26 0.22"
+      - "YELLOW_CONCRETE 0.24 0.98 0 0.2 0.24 0.2"
+      - "PINK_CONCRETE -0.24 0.98 0 0.2 0.24 0.2"
+    pinceau_canon:
+      - "WHITE_WOOL 0.5 1.25 2.2 0.44 0.16 0.6"
+      - "YELLOW_CONCRETE 0.5 1.25 2.6 0.46 0.18 0.3"
+      - "IRON_BLOCK 0.5 1.25 1.75 0.5 0.22 0.36"
+      - "ORANGE_TERRACOTTA 0.5 1.25 1.2 0.36 0.2 0.76"
+      - "ORANGE_TERRACOTTA 0.5 1.25 0.3 0.22 0.18 1.2"
+      - "RED_CONCRETE 0.5 1.25 -0.4 0.28 0.22 0.3"
+    lampe_volante:
+      - "YELLOW_CONCRETE 0 0 0.6 1 1 0.2"
+      - "YELLOW_CONCRETE 0 0 0.4 0.8 0.8 0.24"
+      - "YELLOW_CONCRETE 0 0 0.18 0.56 0.56 0.24"
+      - "OCHRE_FROGLIGHT 0 0 0.75 0.36 0.36 0.3"
+      - "WHITE_CONCRETE 0 0 0.66 1.06 0.12 0.12"
+      - "IRON_BLOCK 0 0 -0.5 0.1 0.1 1.2"
+      - "LIGHT_BLUE_CONCRETE 0 0 -1.15 0.6 0.6 0.12"
+      - "BLACK_CONCRETE 0.12 0 -1.5 0.05 0.05 0.7"
+    canape_coussins:
+      - "LIGHT_BLUE_CONCRETE 0 0.32 0 1.7 0.32 0.76"
+      - "LIGHT_BLUE_CONCRETE 0 0.72 -0.32 1.7 0.66 0.22"
+      - "CYAN_CONCRETE 0.86 0.5 0 0.24 0.5 0.8"
+      - "CYAN_CONCRETE -0.86 0.5 0 0.24 0.5 0.8"
+      - "WHITE_CONCRETE 0.38 0.53 0.06 0.68 0.14 0.62"
+      - "WHITE_CONCRETE -0.38 0.53 0.06 0.68 0.14 0.62"
+      - "YELLOW_CONCRETE 0.48 0.76 -0.06 0.38 0.38 0.14 -15"
+      - "PINK_CONCRETE -0.48 0.76 -0.06 0.38 0.38 0.14 -15"
+      - "SPRUCE_PLANKS 0.72 0.08 0.26 0.1 0.16 0.1"
+      - "SPRUCE_PLANKS -0.72 0.08 0.26 0.1 0.16 0.1"
+  p:
+    effets:
+      - {quand: touche, anim: eclate, modele: rouleau_a_peinture, taille: 0.6}
+  q:
+    projectile: {modele: pot_de_peinture, taille: 0.9, roule: true}
+    effets:
+      - {quand: impact, anim: eclate, modele: pot_de_peinture, taille: 1}
+  w:
+    effets:
+      - {quand: lancer, anim: porte, modele: rouleau_a_peinture, taille: 0.8, duree: 20}
+      - {quand: touche, anim: jaillit, modele: vase_de_tulipes, taille: 1, duree: 24}
+  e:
+    verre: [LIGHT_BLUE_STAINED_GLASS, PINK_STAINED_GLASS, WHITE_STAINED_GLASS]
+    remplace: {PINK_CONCRETEx2-dad4: le_de_papier_peint, MAGENTA_CONCRETEx2-ca27: le_de_papier_peint, SHROOMLIGHTx1-db1f: vase_de_tulipes}
+    effets:
+      - {quand: impact, anim: fonce, modele: rouleau_a_peinture, n: 6, taille: 0.7}
+  r:
+    remplace: {IRON_BLOCKx5-3a46: pinceau_canon, GOLD_BLOCKx3-56d8: lampe_volante, GOLD_BLOCKx3-2eb7: lampe_volante}
+    effets:
+      - {quand: impact, anim: tombe, modele: canape_coussins, taille: 1.3, duree: 16}

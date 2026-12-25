@@ -1,0 +1,193 @@
+# Viego : deux récitals, le lac gelé et le kiosque du jardin
+hiver:
+  idee: "Pianiste d'hiver : récital sur le lac gelé, piano à queue glouton, manchot en queue-de-pie et diapason de glace"
+  base:
+    verre: [BLACK_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [BLACK_CONCRETE, LIGHT_BLUE_CONCRETE, WHITE_CONCRETE]
+    lumiere: PEARLESCENT_FROGLIGHT
+    debris: [PACKED_ICE, BLACK_CONCRETE]
+    objets: [NOTE_BLOCK, SNOWBALL]
+    arme: IRON
+    son: "block.note_block.harp 0.6"
+  modeles:
+    touches_glacees:
+      - "WHITE_CONCRETE 0.39 0.12 0 0.24 0.24 1.1"
+      - "WHITE_CONCRETE 0.13 0.12 0 0.24 0.24 1.1"
+      - "WHITE_CONCRETE -0.13 0.12 0 0.24 0.24 1.1"
+      - "WHITE_CONCRETE -0.39 0.12 0 0.24 0.24 1.1"
+      - "BLACK_CONCRETE 0.26 0.28 -0.2 0.15 0.14 0.68"
+      - "BLACK_CONCRETE 0 0.28 -0.2 0.15 0.14 0.68"
+      - "BLACK_CONCRETE -0.26 0.28 -0.2 0.15 0.14 0.68"
+      - "LIGHT_BLUE_CONCRETE 0 0.15 -0.6 1.08 0.34 0.14"
+    piano_glouton:
+      - "BLACK_CONCRETE 0 -0.2 -0.2 1 0.34 1.5"
+      - "BLACK_CONCRETE 0.12 -0.2 -1.1 0.7 0.33 0.4"
+      - "BLACK_CONCRETE 0 0.32 -0.35 0.96 0.1 1.6 -28"
+      - "GOLD_BLOCK 0 -0.01 -0.35 0.8 0.05 1.1"
+      - "WHITE_CONCRETE 0 -0.12 0.66 0.96 0.16 0.3"
+      - "BLACK_CONCRETE 0.3 -0.02 0.62 0.1 0.08 0.2"
+      - "BLACK_CONCRETE 0.1 -0.02 0.62 0.1 0.08 0.2"
+      - "BLACK_CONCRETE -0.1 -0.02 0.62 0.1 0.08 0.2"
+      - "BLACK_CONCRETE -0.3 -0.02 0.62 0.1 0.08 0.2"
+      - "WHITE_CONCRETE 0 0.52 0.3 0.8 0.2 0.08"
+      - "LIGHT_BLUE_CONCRETE 0.3 0.78 0.18 0.18 0.16 0.12"
+      - "LIGHT_BLUE_CONCRETE -0.3 0.78 0.18 0.18 0.16 0.12"
+    manchot_chanteur:
+      - "BLACK_CONCRETE 0 0.75 -0.05 0.76 1.1 0.6"
+      - "WHITE_CONCRETE 0 0.72 0.27 0.5 0.9 0.08"
+      - "BLACK_CONCRETE 0 1.5 0 0.6 0.44 0.56"
+      - "ORANGE_CONCRETE 0 1.52 0.36 0.24 0.09 0.24 -20"
+      - "ORANGE_CONCRETE 0 1.38 0.34 0.22 0.08 0.2 18"
+      - "WHITE_CONCRETE 0.17 1.62 0.29 0.13 0.13 0.05"
+      - "WHITE_CONCRETE -0.17 1.62 0.29 0.13 0.13 0.05"
+      - "RED_CONCRETE 0 1.2 0.34 0.36 0.14 0.09"
+      - "ORANGE_CONCRETE 0.2 0.08 0.14 0.26 0.16 0.44"
+      - "ORANGE_CONCRETE -0.2 0.08 0.14 0.26 0.16 0.44"
+      - "BLACK_CONCRETE 0.52 1.05 0.12 0.18 0.18 0.66 -25"
+      - "BLACK_CONCRETE -0.52 1.05 0.12 0.18 0.18 0.66 -25"
+      - "BLACK_CONCRETE 0.2 0.4 -0.5 0.24 0.5 0.34"
+      - "BLACK_CONCRETE -0.2 0.4 -0.5 0.24 0.5 0.34"
+    diapason:
+      - "BLUE_ICE 0 2.35 0 0.24 0.9 0.24"
+      - "LIGHT_BLUE_CONCRETE 0 2.85 0 0.42 0.3 0.36"
+      - "WHITE_CONCRETE 0 1.86 0 1.1 0.24 0.26"
+      - "PACKED_ICE 0.45 1 0 0.24 1.6 0.24"
+      - "PACKED_ICE -0.45 1 0 0.24 1.6 0.24"
+      - "WHITE_CONCRETE 0.45 0.12 0 0.18 0.24 0.18"
+      - "WHITE_CONCRETE -0.45 0.12 0 0.18 0.24 0.18"
+      - "LIGHT_BLUE_CONCRETE 0.72 0.9 0 0.07 0.6 0.1"
+      - "LIGHT_BLUE_CONCRETE -0.72 0.9 0 0.07 0.6 0.1"
+    note_givree:
+      - "BLUE_CONCRETE 0.3 0.16 0 0.36 0.26 0.24"
+      - "BLUE_CONCRETE -0.3 0.16 0 0.36 0.26 0.24"
+      - "BLUE_CONCRETE 0.16 0.62 0 0.09 0.8 0.12"
+      - "BLUE_CONCRETE -0.44 0.62 0 0.09 0.8 0.12"
+      - "BLUE_CONCRETE -0.14 1 0 0.69 0.18 0.13"
+      - "SNOW_BLOCK -0.14 1.12 0 0.6 0.08 0.16"
+    metronome:
+      - "SPRUCE_PLANKS 0 0.12 0 0.8 0.24 0.6"
+      - "SPRUCE_PLANKS 0 0.45 0 0.64 0.44 0.48"
+      - "SPRUCE_PLANKS 0 0.85 0 0.48 0.4 0.36"
+      - "SPRUCE_PLANKS 0 1.15 0 0.32 0.24 0.26"
+      - "WHITE_CONCRETE 0 0.72 0.25 0.24 0.8 0.05"
+      - "LIGHT_GRAY_CONCRETE 0 0.95 0.3 0.05 1.1 0.04"
+      - "GOLD_BLOCK 0 1.2 0.31 0.18 0.16 0.08"
+  q:
+    effets:
+      - {quand: lancer, anim: tourne, modele: metronome, n: 2, taille: 0.5, duree: 16}
+      - {quand: touche, anim: jaillit, modele: touches_glacees, taille: 0.9, duree: 16}
+  w:
+    remplace: {CYAN_STAINED_GLASSx9-6ccd: piano_glouton}
+    effets:
+      - {quand: ruee, anim: traine, modele: touches_glacees, n: 4, taille: 0.7}
+  e:
+    remplace: {CYAN_STAINED_GLASSx8-7463: manchot_chanteur}
+    effets:
+      - {quand: zone, anim: couronne, modele: note_givree, n: 6, taille: 0.5, duree: 60}
+  r:
+    remplace: {DARK_PRISMARINEx8-94d6: diapason}
+    effets:
+      - {quand: impact, anim: envole, modele: note_givree, n: 6, taille: 0.9}
+      - {quand: lancer, anim: porte, modele: metronome, taille: 0.7}
+
+printemps:
+  idee: "Pianiste du printemps : concert au kiosque, grenouille soprano, phonographe en fleur et note géante fleurie"
+  base:
+    verre: [GREEN_STAINED_GLASS, PINK_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [GREEN_CONCRETE, PINK_CONCRETE, WHITE_CONCRETE]
+    lumiere: VERDANT_FROGLIGHT
+    debris: [CHERRY_LEAVES, PINK_CONCRETE]
+    objets: [PINK_TULIP, NOTE_BLOCK]
+    arme: COPPER
+    son: "block.note_block.flute 1.2"
+  modeles:
+    piano_jardin:
+      - "OAK_PLANKS 0 0.6 -0.15 1.3 1.1 0.4"
+      - "OAK_PLANKS 0 0.5 0.18 1.3 0.18 0.44"
+      - "WHITE_CONCRETE 0 0.62 0.22 1.14 0.08 0.34"
+      - "BLACK_CONCRETE 0.3 0.68 0.14 0.4 0.07 0.16"
+      - "BLACK_CONCRETE -0.3 0.68 0.14 0.3 0.07 0.16"
+      - "OAK_PLANKS 0.56 0.2 0.3 0.12 0.42 0.12"
+      - "OAK_PLANKS -0.56 0.2 0.3 0.12 0.42 0.12"
+      - "MOSS_BLOCK 0 1.2 -0.15 1.36 0.14 0.46"
+      - "PINK_CONCRETE 0.42 1.36 -0.1 0.22 0.22 0.22"
+      - "YELLOW_CONCRETE 0.02 1.35 -0.2 0.2 0.2 0.2"
+      - "MAGENTA_CONCRETE -0.4 1.37 -0.12 0.22 0.24 0.22"
+    grenouille_soprano:
+      - "LIME_CONCRETE 0 0.34 -0.15 1 0.26 1.2 -24"
+      - "LIME_CONCRETE 0 -0.3 0 0.96 0.24 1.4"
+      - "GREEN_CONCRETE 0 -0.05 -0.75 1.04 0.7 0.6"
+      - "RED_CONCRETE 0 0 -0.4 0.8 0.36 0.2"
+      - "PINK_CONCRETE 0 -0.12 0.35 0.4 0.12 1.2"
+      - "WHITE_CONCRETE 0.32 0.78 0.1 0.3 0.3 0.3"
+      - "WHITE_CONCRETE -0.32 0.78 0.1 0.3 0.3 0.3"
+      - "BLACK_CONCRETE 0.32 0.8 0.27 0.14 0.16 0.06"
+      - "BLACK_CONCRETE -0.32 0.8 0.27 0.14 0.16 0.06"
+      - "GREEN_CONCRETE 0.6 -0.32 -0.7 0.24 0.26 0.8"
+      - "GREEN_CONCRETE -0.6 -0.32 -0.7 0.24 0.26 0.8"
+      - "PURPLE_CONCRETE 0 -0.38 0.68 0.5 0.2 0.1"
+    phonographe_fleur:
+      - "SPRUCE_PLANKS 0 0.25 -0.1 0.9 0.5 0.9"
+      - "GOLD_BLOCK 0 0.1 -0.1 0.96 0.1 0.96"
+      - "BLACK_CONCRETE 0 0.53 -0.1 0.72 0.07 0.72"
+      - "RED_CONCRETE 0 0.58 -0.1 0.2 0.06 0.2"
+      - "GREEN_CONCRETE 0 0.95 -0.45 0.12 0.9 0.12"
+      - "GREEN_CONCRETE 0 1.36 -0.28 0.14 0.14 0.4"
+      - "PINK_CONCRETE 0 1.38 0 0.4 0.4 0.26"
+      - "PINK_CONCRETE 0 1.38 0.22 0.7 0.7 0.22"
+      - "MAGENTA_CONCRETE 0 1.38 0.4 1.1 0.46 0.16"
+      - "MAGENTA_CONCRETE 0 1.38 0.405 0.46 1.1 0.16"
+      - "YELLOW_CONCRETE 0 1.38 0.46 0.28 0.28 0.12"
+      - "LIME_CONCRETE 0.22 0.85 -0.45 0.36 0.07 0.2"
+    note_fleurie:
+      - "GREEN_CONCRETE 0.55 0.45 0 1.2 0.66 0.44"
+      - "GREEN_CONCRETE 0.55 0.45 0 0.9 0.88 0.43"
+      - "GREEN_CONCRETE 0 1.7 0 0.24 2.6 0.26"
+      - "GREEN_CONCRETE -0.3 2.76 0 0.5 0.46 0.25"
+      - "GREEN_CONCRETE -0.66 2.44 0 0.36 0.5 0.24"
+      - "GREEN_CONCRETE -0.86 2 0 0.26 0.6 0.23"
+      - "PINK_CONCRETE 0.55 0.46 0.25 0.5 0.5 0.12"
+      - "YELLOW_CONCRETE 0.55 0.46 0.33 0.2 0.2 0.06"
+      - "PINK_CONCRETE 0.05 1.4 0.14 0.32 0.32 0.14"
+      - "WHITE_CONCRETE -0.05 1.95 0.14 0.3 0.3 0.14"
+      - "PINK_CONCRETE -0.34 2.72 0.14 0.32 0.32 0.12"
+      - "YELLOW_CONCRETE -0.66 2.4 0.13 0.22 0.22 0.1"
+    oiseau_choriste:
+      - "YELLOW_CONCRETE 0 0.35 0 0.44 0.44 0.56"
+      - "WHITE_CONCRETE 0 0.3 0.26 0.3 0.28 0.07"
+      - "YELLOW_CONCRETE 0 0.68 0.16 0.36 0.34 0.36"
+      - "ORANGE_CONCRETE 0 0.72 0.42 0.12 0.07 0.2 -20"
+      - "ORANGE_CONCRETE 0 0.6 0.4 0.12 0.06 0.16 18"
+      - "BLACK_CONCRETE 0.19 0.74 0.24 0.04 0.09 0.09"
+      - "BLACK_CONCRETE -0.19 0.74 0.24 0.04 0.09 0.09"
+      - "GREEN_CONCRETE 0.27 0.4 -0.05 0.1 0.24 0.44"
+      - "GREEN_CONCRETE -0.27 0.4 -0.05 0.1 0.24 0.44"
+      - "GREEN_CONCRETE 0 0.42 -0.42 0.24 0.09 0.4 15"
+      - "RED_CONCRETE 0 0.92 0.1 0.08 0.18 0.2"
+      - "ORANGE_CONCRETE 0 0.07 0.04 0.28 0.14 0.08"
+    kiosque:
+      - "WHITE_CONCRETE 0 0.1 0 1.4 0.2 1.4"
+      - "WHITE_CONCRETE 0.55 0.7 0.55 0.1 1 0.1"
+      - "WHITE_CONCRETE -0.55 0.7 0.55 0.1 1 0.1"
+      - "WHITE_CONCRETE 0.55 0.7 -0.55 0.1 1 0.1"
+      - "WHITE_CONCRETE -0.55 0.7 -0.55 0.1 1 0.1"
+      - "PINK_CONCRETE 0 1.26 0 1.5 0.14 1.5"
+      - "WHITE_CONCRETE 0 1.4 0 1.1 0.16 1.1"
+      - "PINK_CONCRETE 0 1.55 0 0.7 0.16 0.7"
+      - "YELLOW_CONCRETE 0 1.72 0 0.18 0.2 0.18"
+      - "GREEN_CONCRETE 0 0.4 -0.56 1 0.4 0.07"
+  q:
+    effets:
+      - {quand: lancer, anim: envole, modele: oiseau_choriste, n: 3, taille: 0.6}
+      - {quand: touche, anim: eclate, modele: piano_jardin, taille: 0.8}
+  w:
+    remplace: {CYAN_STAINED_GLASSx9-6ccd: grenouille_soprano}
+    effets:
+      - {quand: impact, anim: ronde, modele: oiseau_choriste, n: 4, taille: 0.5, duree: 30}
+  e:
+    remplace: {CYAN_STAINED_GLASSx8-7463: phonographe_fleur}
+  r:
+    remplace: {DARK_PRISMARINEx8-94d6: note_fleurie}
+    effets:
+      - {quand: impact, anim: jaillit, modele: kiosque, taille: 1.7, duree: 24}
+      - {quand: touche, anim: tombe, modele: piano_jardin, taille: 1.1, duree: 18}

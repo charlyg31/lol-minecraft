@@ -1,0 +1,178 @@
+# Rek'Sai : la mission polaire et la mine des bijoux de la couronne
+hiver:
+  idee: "Géologue d'hiver : carottes de glace, foreuse polaire et mammouth dégelé un peu trop vite"
+  base:
+    verre: [BLUE_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [BLUE_ICE, PACKED_ICE, SNOW_BLOCK]
+    lumiere: SEA_LANTERN
+    debris: [PACKED_ICE, SNOW_BLOCK]
+    objets: [PRISMARINE_CRYSTALS, COMPASS]
+    arme: IRON
+    son: "block.glass.break 0.6"
+  modeles:
+    carotte_glace:            # échantillon foré : des couches bien rangées, tourné vers l'avant
+      - "WHITE_CONCRETE 0 0.4 0.6 0.44 0.44 0.3"
+      - "LIGHT_BLUE_CONCRETE 0 0.4 0.32 0.42 0.42 0.26"
+      - "PACKED_ICE 0 0.4 0.02 0.44 0.44 0.34"
+      - "BROWN_TERRACOTTA 0 0.4 -0.22 0.42 0.42 0.14"
+      - "BLUE_CONCRETE 0 0.4 -0.44 0.44 0.44 0.3"
+      - "ORANGE_CONCRETE 0 0.4 -0.68 0.52 0.52 0.18"
+      - "IRON_BLOCK 0 0.4 -0.86 0.2 0.2 0.2"
+    foreuse:
+      - "ORANGE_CONCRETE 0 1.3 0 0.7 0.44 0.6"
+      - "BLACK_CONCRETE 0 1.32 0.29 0.4 0.24 0.06"
+      - "YELLOW_CONCRETE 0.62 1.3 0 0.56 0.12 0.12"
+      - "YELLOW_CONCRETE -0.62 1.3 0 0.56 0.12 0.12"
+      - "IRON_BLOCK 0 0.6 0 0.18 1.1 0.18"
+      - "GRAY_CONCRETE 0 0.9 0 0.5 0.12 0.5"
+      - "GRAY_CONCRETE 0 0.6 0 0.4 0.12 0.4"
+      - "GRAY_CONCRETE 0 0.32 0 0.3 0.12 0.3"
+      - "LIGHT_BLUE_CONCRETE 0 0.06 0 0.34 0.12 0.34"
+      - "RED_CONCRETE 0 1.6 0 0.16 0.18 0.16"
+    machoire_glace:           # une rangée de stalactites, pareille en haut et en bas
+      - "BLUE_CONCRETE 0 0 -0.1 1.4 0.24 0.7"
+      - "WHITE_CONCRETE 0 0 0.24 1.2 0.18 0.16"
+      - "LIGHT_BLUE_CONCRETE 0.52 0 0.36 0.2 0.66 0.2"
+      - "LIGHT_BLUE_CONCRETE 0 0 0.42 0.22 0.7 0.22"
+      - "LIGHT_BLUE_CONCRETE -0.52 0 0.36 0.2 0.66 0.2"
+      - "PACKED_ICE 0.26 0 0.4 0.16 0.46 0.16"
+      - "PACKED_ICE -0.26 0 0.4 0.16 0.46 0.16"
+    trou_peche:               # trou rond dans la glace
+      - "BLUE_CONCRETE 0 0.03 0 1.1 0.05 1.1"
+      - "WHITE_CONCRETE 0 0.1 0.66 1.5 0.24 0.26"
+      - "WHITE_CONCRETE 0 0.1 -0.66 1.5 0.24 0.26"
+      - "PACKED_ICE 0.66 0.1 0 0.26 0.22 1.08"
+      - "PACKED_ICE -0.66 0.1 0 0.26 0.22 1.08"
+      - "LIGHT_BLUE_CONCRETE 0.62 0.2 0.62 0.3 0.24 0.3"
+    mammouth:                 # il charge, défenses en avant
+      - "BROWN_WOOL 0 1.05 -0.55 1.1 1.1 1.5"
+      - "BROWN_CONCRETE 0 1.68 -0.35 0.86 0.3 0.9"
+      - "BROWN_WOOL 0 1.4 0.55 0.86 0.84 0.7"
+      - "BROWN_CONCRETE 0 1.9 0.5 0.54 0.24 0.5"
+      - "BROWN_WOOL 0 1 1.06 0.28 0.7 0.28 -20"
+      - "BROWN_WOOL 0 0.62 1.3 0.22 0.22 0.4 -20"
+      - "WHITE_CONCRETE 0.36 0.9 1.15 0.14 0.14 0.8 20"
+      - "WHITE_CONCRETE -0.36 0.9 1.15 0.14 0.14 0.8 20"
+      - "WHITE_CONCRETE 0.36 0.86 1.6 0.12 0.12 0.4 -40"
+      - "WHITE_CONCRETE -0.36 0.86 1.6 0.12 0.12 0.4 -40"
+      - "BROWN_CONCRETE 0.56 1.4 0.5 0.14 0.6 0.44"
+      - "BROWN_CONCRETE -0.56 1.4 0.5 0.14 0.6 0.44"
+      - "BROWN_CONCRETE 0 0.28 0 1 0.56 0.32"
+      - "BROWN_CONCRETE 0 0.28 -1.05 1 0.56 0.32"
+      - "PACKED_ICE 0.24 1.84 -0.5 0.4 0.3 0.4"
+      - "BLACK_CONCRETE 0 1.52 0.9 0.64 0.16 0.08"
+    tente_polaire:
+      - "RED_CONCRETE 0 0.44 0.32 1.2 0.09 0.95 48"
+      - "RED_CONCRETE 0 0.44 -0.32 1.2 0.09 0.95 -48"
+      - "ORANGE_CONCRETE 0.3 0.48 0.35 0.2 0.09 0.98 48"
+      - "ORANGE_CONCRETE 0.3 0.48 -0.35 0.2 0.09 0.98 -48"
+      - "SPRUCE_PLANKS 0 0.8 0 1.4 0.08 0.08"
+      - "BLACK_CONCRETE 0.56 0.26 0 0.04 0.5 0.5"
+      - "SNOW_BLOCK 0 0.05 0 1.6 0.1 1.6"
+  q:
+    remplace: {CRYING_OBSIDIANx4-9eb6: carotte_glace}
+    effets:
+      - {quand: lancer, anim: ronde, modele: carotte_glace, n: 3, taille: 0.5, duree: 40}
+  w:
+    effets:
+      - {quand: impact, anim: jaillit, modele: foreuse, taille: 1.1, duree: 24}
+      - {quand: lancer, anim: fonce, modele: trou_peche, n: 4, taille: 0.3}
+  e:
+    remplace: {RED_CONCRETEx4-d7af: machoire_glace, PURPLE_CONCRETEx4-18d1: machoire_glace, BLACK_CONCRETEx5-743e: trou_peche}
+    effets:
+      - {quand: touche, anim: eclate, modele: foreuse, taille: 0.7}
+  r:
+    remplace: {PURPLE_TERRACOTTAx10-aea1: mammouth}
+    effets:
+      - {quand: lancer, anim: porte, modele: tente_polaire, taille: 0.8, duree: 26}
+
+royal:
+  idee: "Géologue royale : elle creuse pour les bijoux de la couronne avec sa taupe apprivoisée"
+  base:
+    verre: [PURPLE_STAINED_GLASS, YELLOW_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [PURPLE_CONCRETE, GOLD_BLOCK, QUARTZ_BLOCK]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [GOLD_BLOCK, AMETHYST_BLOCK]
+    objets: [EMERALD, GOLD_NUGGET]
+    arme: GOLDEN
+    son: "block.amethyst_block.break 0.8"
+  modeles:
+    diamant:                  # pierre taillée, la pointe vers l'avant
+      - "DIAMOND_BLOCK 0 0.5 -0.34 0.72 0.72 0.16"
+      - "LIGHT_BLUE_CONCRETE 0 0.5 -0.16 0.96 0.96 0.2"
+      - "DIAMOND_BLOCK 0 0.5 0.03 0.8 0.8 0.2"
+      - "LIGHT_BLUE_CONCRETE 0 0.5 0.22 0.58 0.58 0.2"
+      - "DIAMOND_BLOCK 0 0.5 0.41 0.36 0.36 0.2"
+      - "WHITE_CONCRETE 0 0.5 0.58 0.16 0.16 0.18"
+      - "WHITE_CONCRETE 0.2 0.68 -0.42 0.2 0.12 0.05"
+    couronne_joyaux:
+      - "GOLD_BLOCK 0 0.2 0.5 1.1 0.34 0.12"
+      - "GOLD_BLOCK 0 0.2 -0.5 1.1 0.34 0.12"
+      - "GOLD_BLOCK 0.5 0.2 0 0.12 0.33 0.9"
+      - "GOLD_BLOCK -0.5 0.2 0 0.12 0.33 0.9"
+      - "GOLD_BLOCK 0.48 0.52 0.48 0.16 0.34 0.16"
+      - "GOLD_BLOCK -0.48 0.52 0.48 0.16 0.34 0.16"
+      - "GOLD_BLOCK 0.48 0.52 -0.48 0.16 0.34 0.16"
+      - "GOLD_BLOCK -0.48 0.52 -0.48 0.16 0.34 0.16"
+      - "GOLD_BLOCK 0 0.55 0.5 0.18 0.4 0.12"
+      - "RED_CONCRETE 0 0.2 0.57 0.24 0.22 0.08"
+      - "EMERALD_BLOCK 0.36 0.2 0.57 0.16 0.16 0.06"
+      - "EMERALD_BLOCK -0.36 0.2 0.57 0.16 0.16 0.06"
+      - "PURPLE_WOOL 0 0.4 0 0.8 0.44 0.8"
+    machoire_or:              # pince à sertir : crocs en rubis, pareille en haut et en bas
+      - "GOLD_BLOCK 0 0 -0.1 1.4 0.26 0.7"
+      - "PURPLE_CONCRETE 0 0 -0.12 1 0.3 0.4"
+      - "RED_CONCRETE 0.5 0 0.32 0.22 0.64 0.22"
+      - "EMERALD_BLOCK 0 0 0.36 0.24 0.7 0.24"
+      - "RED_CONCRETE -0.5 0 0.32 0.22 0.64 0.22"
+    puits_dore:
+      - "BLACK_CONCRETE 0 0.03 0 1.1 0.05 1.1"
+      - "GOLD_BLOCK 0 0.12 0.64 1.5 0.24 0.22"
+      - "GOLD_BLOCK 0 0.12 -0.64 1.5 0.24 0.22"
+      - "PURPLE_CONCRETE 0.64 0.12 0 0.22 0.22 1.06"
+      - "PURPLE_CONCRETE -0.64 0.12 0 0.22 0.22 1.06"
+      - "RED_CONCRETE 0 0.14 0.76 0.24 0.16 0.05"
+    wagonnet:
+      - "GRAY_CONCRETE 0 0.3 0 0.9 0.1 1.2"
+      - "GRAY_CONCRETE 0.45 0.55 0 0.1 0.5 1.2"
+      - "GRAY_CONCRETE -0.45 0.55 0 0.1 0.5 1.2"
+      - "GRAY_CONCRETE 0 0.55 0.6 0.98 0.5 0.1"
+      - "GRAY_CONCRETE 0 0.55 -0.6 0.98 0.5 0.1"
+      - "GOLD_BLOCK 0 0.55 0.65 0.4 0.24 0.06"
+      - "BLACK_CONCRETE 0 0.14 0.36 1 0.28 0.28"
+      - "BLACK_CONCRETE 0 0.14 -0.36 1 0.28 0.28"
+      - "EMERALD_BLOCK 0.2 0.8 0.28 0.38 0.38 0.38"
+      - "DIAMOND_BLOCK -0.18 0.82 -0.02 0.38 0.38 0.38"
+      - "RED_CONCRETE 0.18 0.8 -0.3 0.36 0.36 0.36"
+      - "AMETHYST_BLOCK -0.18 0.78 0.36 0.3 0.3 0.3"
+    taupe_royale:             # taupe couronnée, nez en diamant, griffes d'or
+      - "BLACK_WOOL 0 0.7 -0.4 1.1 1 1.6"
+      - "GRAY_WOOL 0 0.68 0.6 0.86 0.76 0.6"
+      - "PINK_CONCRETE 0 0.6 1 0.5 0.4 0.3"
+      - "LIGHT_BLUE_CONCRETE 0 0.6 1.24 0.36 0.36 0.24"
+      - "DIAMOND_BLOCK 0 0.6 1.45 0.2 0.2 0.24"
+      - "BLACK_CONCRETE 0.24 0.86 0.91 0.12 0.12 0.05"
+      - "BLACK_CONCRETE -0.24 0.86 0.91 0.12 0.12 0.05"
+      - "PINK_CONCRETE 0.74 0.45 0.6 0.4 0.2 0.5"
+      - "PINK_CONCRETE -0.74 0.45 0.6 0.4 0.2 0.5"
+      - "GOLD_BLOCK 0.78 0.42 1.02 0.4 0.12 0.4 15"
+      - "GOLD_BLOCK -0.78 0.42 1.02 0.4 0.12 0.4 15"
+      - "GOLD_BLOCK 0 1.16 0.5 0.66 0.2 0.56"
+      - "GOLD_BLOCK 0.26 1.36 0.7 0.12 0.24 0.12"
+      - "GOLD_BLOCK -0.26 1.36 0.7 0.12 0.24 0.12"
+      - "RED_CONCRETE 0 1.36 0.7 0.18 0.24 0.18"
+      - "PURPLE_WOOL 0 1.2 -0.5 1.16 0.12 1.3"
+  q:
+    remplace: {CRYING_OBSIDIANx4-9eb6: diamant}
+    effets:
+      - {quand: lancer, anim: envole, modele: diamant, n: 4, taille: 0.4}
+  w:
+    effets:
+      - {quand: impact, anim: jaillit, modele: wagonnet, taille: 1.1, duree: 26}
+      - {quand: touche, anim: eclate, modele: couronne_joyaux, taille: 0.8}
+  e:
+    remplace: {RED_CONCRETEx4-d7af: machoire_or, PURPLE_CONCRETEx4-18d1: machoire_or, BLACK_CONCRETEx5-743e: puits_dore}
+  r:
+    remplace: {PURPLE_TERRACOTTAx10-aea1: taupe_royale}
+    effets:
+      - {quand: lancer, anim: porte, modele: couronne_joyaux, taille: 0.8, duree: 26}

@@ -1,0 +1,184 @@
+# Janna : une aéronaute aux machines de cristal, une aéronaute de la cour
+hextech:
+  idee: "Aéronaute de cristal : toupie de verre, libellule mécanique et hélices taillées"
+  base:
+    verre: [PURPLE_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [PURPLE_CONCRETE, AMETHYST_BLOCK, DIAMOND_BLOCK]
+    lumiere: PEARLESCENT_FROGLIGHT
+    debris: [AMETHYST_BLOCK, DIAMOND_BLOCK]
+    objets: [AMETHYST_SHARD, PRISMARINE_CRYSTALS]
+    arme: DIAMOND
+    son: "block.amethyst_block.chime 1.2"
+  modeles:
+    toupie:
+      - "GOLD_BLOCK 0 0.12 0 0.14 0.24 0.14"
+      - "PURPLE_CONCRETE 0 0.34 0 0.5 0.22 0.5"
+      - "AMETHYST_BLOCK 0 0.58 0 0.9 0.26 0.9"
+      - "DIAMOND_BLOCK 0 0.84 0 1.3 0.26 1.3"
+      - "WHITE_CONCRETE 0 1.02 0 1.45 0.1 1.45"
+      - "AMETHYST_BLOCK 0 1.16 0 1 0.18 1"
+      - "PURPLE_CONCRETE 0 1.32 0 0.5 0.16 0.5"
+      - "GOLD_BLOCK 0 1.65 0 0.16 0.54 0.16"
+      - "DIAMOND_BLOCK 0 1.98 0 0.32 0.16 0.32"
+    libellule:
+      - "PURPLE_CONCRETE 0 0.1 0.3 0.24 0.24 0.5"
+      - "DIAMOND_BLOCK 0 0.12 0.62 0.34 0.24 0.22"
+      - "GOLD_BLOCK 0 0.08 -0.1 0.14 0.14 0.4"
+      - "PURPLE_CONCRETE 0 0.07 -0.45 0.12 0.12 0.34"
+      - "GOLD_BLOCK 0 0.06 -0.74 0.1 0.1 0.28"
+      - "LIGHT_BLUE_STAINED_GLASS 0.6 0.18 0.36 0.96 0.05 0.24"
+      - "LIGHT_BLUE_STAINED_GLASS -0.6 0.18 0.36 0.96 0.05 0.24"
+      - "WHITE_STAINED_GLASS 0.52 0.16 0.08 0.8 0.05 0.22"
+      - "WHITE_STAINED_GLASS -0.52 0.16 0.08 0.8 0.05 0.22"
+      - "GOLD_BLOCK 0.6 0.19 0.48 0.96 0.05 0.05"
+      - "GOLD_BLOCK -0.6 0.19 0.48 0.96 0.05 0.05"
+    helice:
+      - "GOLD_BLOCK 0 0.6 0 0.24 0.24 0.3"
+      - "DIAMOND_BLOCK 0.42 0.64 0 0.64 0.2 0.07"
+      - "DIAMOND_BLOCK -0.42 0.56 0 0.64 0.2 0.07"
+      - "AMETHYST_BLOCK 0.04 1.02 0 0.2 0.64 0.06"
+      - "AMETHYST_BLOCK -0.04 0.18 0 0.2 0.64 0.06"
+      - "PURPLE_CONCRETE 0 0.6 0.18 0.14 0.14 0.1"
+    casque_vol:
+      - "PURPLE_CONCRETE 0 0.4 0 0.7 0.5 0.7"
+      - "PURPLE_CONCRETE 0 0.7 0 0.5 0.14 0.5"
+      - "GOLD_BLOCK 0 0.45 0.02 0.74 0.12 0.7"
+      - "DIAMOND_BLOCK 0.17 0.45 0.38 0.26 0.24 0.12"
+      - "DIAMOND_BLOCK -0.17 0.45 0.38 0.26 0.24 0.12"
+      - "AMETHYST_BLOCK 0.38 0.22 0 0.12 0.4 0.3"
+      - "AMETHYST_BLOCK -0.38 0.22 0 0.12 0.4 0.3"
+    anneau_cristaux:
+      - "AMETHYST_BLOCK 2.5 0.6 0 0.4 1.2 0.4"
+      - "DIAMOND_BLOCK 2.5 1.35 0 0.24 0.34 0.24"
+      - "AMETHYST_BLOCK -2.5 0.6 0 0.4 1.2 0.4"
+      - "DIAMOND_BLOCK -2.5 1.35 0 0.24 0.34 0.24"
+      - "AMETHYST_BLOCK 0 0.6 2.5 0.4 1.2 0.4"
+      - "DIAMOND_BLOCK 0 1.35 2.5 0.24 0.34 0.24"
+      - "AMETHYST_BLOCK 0 0.6 -2.5 0.4 1.2 0.4"
+      - "DIAMOND_BLOCK 0 1.35 -2.5 0.24 0.34 0.24"
+      - "LIGHT_BLUE_STAINED_GLASS 1.8 0.9 1.8 0.5 1 0.5"
+      - "LIGHT_BLUE_STAINED_GLASS -1.8 0.9 1.8 0.5 1 0.5"
+      - "LIGHT_BLUE_STAINED_GLASS 1.8 0.9 -1.8 0.5 1 0.5"
+      - "LIGHT_BLUE_STAINED_GLASS -1.8 0.9 -1.8 0.5 1 0.5"
+    moulin:
+      - "GOLD_BLOCK 0 0.75 0 0.12 1.5 0.12"
+      - "PURPLE_CONCRETE 0 0.06 0 0.6 0.12 0.6"
+      - "DIAMOND_BLOCK 0.36 1.5 0 0.6 0.08 0.26 25"
+      - "DIAMOND_BLOCK -0.36 1.5 0 0.6 0.08 0.26 -25"
+      - "AMETHYST_BLOCK 0 1.52 0.36 0.26 0.08 0.6"
+      - "AMETHYST_BLOCK 0 1.52 -0.36 0.26 0.08 0.6"
+      - "GOLD_BLOCK 0 1.6 0 0.22 0.2 0.22"
+  q:
+    remplace: {WHITE_STAINED_GLASSx8-396f: toupie}
+    effets:
+      - {quand: touche, anim: envole, modele: helice, n: 3, taille: 0.6}
+  w:
+    remplace: {WHITE_WOOLx6-ea7c: libellule}
+    effets:
+      - {quand: impact, anim: fonce, modele: helice, n: 4, taille: 0.6}
+  e:
+    effets:
+      - {quand: bouclier, anim: porte, modele: casque_vol, taille: 0.8, duree: 50}
+  r:
+    son: "block.amethyst_block.resonate 0.7"
+    remplace: {WHITE_STAINED_GLASSx12-b447: anneau_cristaux}
+    effets:
+      - {quand: impact, anim: jaillit, modele: moulin, taille: 1.6, duree: 60}
+      - {quand: zone, anim: ronde, modele: libellule, n: 5, taille: 0.8, duree: 60}
+
+medieval:
+  idee: "Aéronaute royale : montgolfière couronnée, pigeon messager et bannières de tournoi"
+  base:
+    verre: [RED_STAINED_GLASS, YELLOW_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [RED_CONCRETE, GOLD_BLOCK, WHITE_CONCRETE]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [RED_WOOL, GOLD_BLOCK]
+    objets: [GOLDEN_HELMET, FEATHER]
+    arme: GOLDEN
+    son: "item.goat_horn.sound.0 1.4"
+  modeles:
+    montgolfiere:
+      - "SPRUCE_PLANKS 0 0.2 0 0.5 0.36 0.5"
+      - "GOLD_BLOCK 0 0.4 0 0.56 0.07 0.56"
+      - "WHITE_WOOL 0.24 0.62 0 0.04 0.44 0.04"
+      - "WHITE_WOOL -0.24 0.62 0 0.04 0.44 0.04"
+      - "RED_CONCRETE 0 0.94 0 0.8 0.24 0.8"
+      - "GOLD_BLOCK 0 1.16 0 1.16 0.22 1.16"
+      - "RED_CONCRETE 0 1.52 0 1.44 0.52 1.44"
+      - "WHITE_CONCRETE 0 1.52 0 0.5 0.54 1.48"
+      - "WHITE_CONCRETE 0 1.525 0 1.48 0.53 0.5"
+      - "GOLD_BLOCK 0 1.87 0 1.16 0.2 1.16"
+      - "RED_CONCRETE 0 2.04 0 0.8 0.16 0.8"
+      - "GOLD_BLOCK 0.2 2.24 0.2 0.12 0.28 0.12"
+      - "GOLD_BLOCK -0.2 2.24 0.2 0.12 0.28 0.12"
+      - "GOLD_BLOCK 0.2 2.24 -0.2 0.12 0.28 0.12"
+      - "GOLD_BLOCK -0.2 2.24 -0.2 0.12 0.28 0.12"
+    pigeon:
+      - "LIGHT_GRAY_CONCRETE 0 0.1 0 0.36 0.32 0.7"
+      - "LIGHT_GRAY_CONCRETE 0 0.34 0.38 0.26 0.28 0.26"
+      - "ORANGE_CONCRETE 0 0.32 0.56 0.08 0.08 0.16"
+      - "WHITE_CONCRETE 0.55 0.16 0 0.8 0.07 0.42"
+      - "WHITE_CONCRETE -0.55 0.16 0 0.8 0.07 0.42"
+      - "GRAY_CONCRETE 0.6 0.15 -0.24 0.7 0.06 0.12"
+      - "GRAY_CONCRETE -0.6 0.15 -0.24 0.7 0.06 0.12"
+      - "WHITE_CONCRETE 0 0.1 -0.5 0.4 0.07 0.36"
+      - "GOLD_BLOCK 0 0.53 0.38 0.22 0.12 0.22"
+      - "RED_CONCRETE 0 -0.14 0.05 0.16 0.16 0.44"
+    parchemin:
+      - "BIRCH_PLANKS 0 0.6 0 0.6 0.8 0.06"
+      - "SMOOTH_SANDSTONE 0 1.04 0 0.74 0.16 0.16"
+      - "SMOOTH_SANDSTONE 0 0.16 0 0.74 0.16 0.16"
+      - "BROWN_CONCRETE 0 0.8 0.04 0.44 0.05 0.04"
+      - "BROWN_CONCRETE 0 0.65 0.04 0.44 0.05 0.04"
+      - "RED_CONCRETE 0.14 0.4 0.05 0.18 0.18 0.06"
+    ecu:
+      - "GOLD_BLOCK 0 0.8 0 0.9 0.64 0.12"
+      - "GOLD_BLOCK 0 0.4 0 0.66 0.26 0.115"
+      - "GOLD_BLOCK 0 0.18 0 0.36 0.22 0.11"
+      - "RED_CONCRETE 0.2 0.82 0.05 0.36 0.52 0.08"
+      - "WHITE_CONCRETE -0.2 0.82 0.05 0.36 0.52 0.08"
+      - "WHITE_CONCRETE 0.13 0.42 0.05 0.24 0.26 0.075"
+      - "RED_CONCRETE -0.13 0.42 0.05 0.24 0.26 0.075"
+    couronne:
+      - "GOLD_BLOCK 0 0.2 0.32 0.72 0.28 0.1"
+      - "GOLD_BLOCK 0 0.2 -0.32 0.72 0.28 0.1"
+      - "GOLD_BLOCK 0.32 0.2 0 0.1 0.27 0.6"
+      - "GOLD_BLOCK -0.32 0.2 0 0.1 0.27 0.6"
+      - "GOLD_BLOCK 0.3 0.45 0.32 0.13 0.24 0.09"
+      - "GOLD_BLOCK -0.3 0.45 0.32 0.13 0.24 0.09"
+      - "GOLD_BLOCK 0 0.48 0.32 0.13 0.3 0.09"
+      - "GOLD_BLOCK 0.3 0.45 -0.32 0.13 0.24 0.09"
+      - "GOLD_BLOCK -0.3 0.45 -0.32 0.13 0.24 0.09"
+      - "RED_CONCRETE 0 0.2 0.38 0.14 0.14 0.05"
+      - "RED_WOOL 0 0.26 0 0.54 0.3 0.54"
+    bannieres:
+      - "SPRUCE_PLANKS 2.6 1 0 0.12 2 0.12"
+      - "RED_CONCRETE 2.6 1.4 0.4 0.08 1.1 0.66"
+      - "GOLD_BLOCK 2.6 2.08 0 0.24 0.2 0.24"
+      - "SPRUCE_PLANKS -2.6 1 0 0.12 2 0.12"
+      - "RED_CONCRETE -2.6 1.4 -0.4 0.08 1.1 0.66"
+      - "GOLD_BLOCK -2.6 2.08 0 0.24 0.2 0.24"
+      - "SPRUCE_PLANKS 0 1 2.6 0.12 2 0.12"
+      - "WHITE_CONCRETE -0.4 1.4 2.6 0.66 1.1 0.08"
+      - "GOLD_BLOCK 0 2.08 2.6 0.24 0.2 0.24"
+      - "SPRUCE_PLANKS 0 1 -2.6 0.12 2 0.12"
+      - "WHITE_CONCRETE 0.4 1.4 -2.6 0.66 1.1 0.08"
+      - "GOLD_BLOCK 0 2.08 -2.6 0.24 0.2 0.24"
+  q:
+    remplace: {WHITE_STAINED_GLASSx8-396f: montgolfiere}
+    effets:
+      - {quand: impact, anim: fonce, modele: couronne, n: 3, taille: 0.6}
+  w:
+    son: "entity.parrot.fly 0.9"
+    remplace: {WHITE_WOOLx6-ea7c: pigeon}
+    effets:
+      - {quand: touche, anim: envole, modele: parchemin, taille: 0.8}
+  e:
+    effets:
+      - {quand: bouclier, anim: ronde, modele: ecu, n: 4, taille: 0.6, duree: 60}
+  r:
+    son: "item.goat_horn.sound.1 1.1"
+    remplace: {WHITE_STAINED_GLASSx12-b447: bannieres}
+    effets:
+      - {quand: impact, anim: tombe, modele: couronne, taille: 2, duree: 40}
+      - {quand: zone, anim: couronne, modele: parchemin, n: 8, taille: 0.8, duree: 60}

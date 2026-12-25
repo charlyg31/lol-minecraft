@@ -1,0 +1,192 @@
+# Kennen : un livreur de plats trop pimentés, un facteur à vélo
+braise:
+  idee: "Coursier de braise : livraison express de pizzas brûlantes et de piments"
+  base:
+    verre: [RED_STAINED_GLASS, ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [RED_CONCRETE, ORANGE_CONCRETE, YELLOW_CONCRETE]
+    lumiere: SHROOMLIGHT
+    debris: [MAGMA_BLOCK, ORANGE_CONCRETE]
+    objets: [BLAZE_POWDER, FIRE_CHARGE]
+    arme: COPPER
+    son: "block.campfire.crackle 1.5"
+  modeles:
+    pizza:
+      - "ORANGE_TERRACOTTA 0 0.6 0 1.2 0.7 0.12"
+      - "ORANGE_TERRACOTTA 0 0.6 0 0.7 1.2 0.12"
+      - "ORANGE_TERRACOTTA 0 0.6 0 1 1 0.11"
+      - "YELLOW_CONCRETE 0 0.6 0.05 0.96 0.6 0.08"
+      - "YELLOW_CONCRETE 0 0.6 0.05 0.6 0.96 0.075"
+      - "RED_CONCRETE 0.24 0.8 0.1 0.2 0.2 0.05"
+      - "RED_CONCRETE -0.26 0.68 0.1 0.2 0.2 0.05"
+      - "RED_CONCRETE 0.08 0.34 0.1 0.2 0.2 0.05"
+      - "GREEN_CONCRETE -0.06 0.88 0.1 0.12 0.08 0.05"
+      - "GREEN_CONCRETE 0.32 0.5 0.1 0.08 0.12 0.05"
+    piment:
+      - "GREEN_CONCRETE 0 1.3 0 0.09 0.26 0.09"
+      - "LIME_CONCRETE 0 1.14 0 0.4 0.12 0.4"
+      - "RED_CONCRETE 0 0.92 0 0.36 0.36 0.36"
+      - "RED_CONCRETE 0 0.64 0.05 0.3 0.28 0.3"
+      - "RED_CONCRETE 0 0.4 0.13 0.22 0.26 0.22"
+      - "RED_CONCRETE 0 0.2 0.24 0.14 0.2 0.18"
+      - "ORANGE_CONCRETE 0.1 0.92 0.17 0.08 0.3 0.06"
+    colis_chaud:
+      - "BROWN_TERRACOTTA 0 0.35 0 0.9 0.7 0.9"
+      - "RED_CONCRETE 0 0.36 0 0.2 0.72 0.94"
+      - "RED_CONCRETE 0 0.355 0 0.94 0.72 0.2"
+      - "WHITE_WOOL 0.24 0.95 0.1 0.12 0.34 0.12"
+      - "WHITE_WOOL 0.24 1.2 0.02 0.1 0.24 0.1"
+      - "WHITE_WOOL -0.2 0.9 -0.1 0.12 0.26 0.12"
+      - "WHITE_WOOL -0.2 1.14 -0.02 0.1 0.26 0.1"
+    roue_feu:
+      - "BLACK_CONCRETE 0 1.8 0 0.9 0.22 0.3"
+      - "BLACK_CONCRETE 0 0.2 0 0.9 0.22 0.3"
+      - "BLACK_CONCRETE 0.8 1 0 0.22 0.9 0.3"
+      - "BLACK_CONCRETE -0.8 1 0 0.22 0.9 0.3"
+      - "BLACK_CONCRETE 0.56 1.56 0 0.34 0.34 0.29"
+      - "BLACK_CONCRETE -0.56 1.56 0 0.34 0.34 0.29"
+      - "BLACK_CONCRETE 0.56 0.44 0 0.34 0.34 0.29"
+      - "BLACK_CONCRETE -0.56 0.44 0 0.34 0.34 0.29"
+      - "ORANGE_CONCRETE 0.3 2.02 0 0.24 0.3 0.2"
+      - "YELLOW_CONCRETE -0.2 2.06 0 0.2 0.4 0.18"
+      - "ORANGE_CONCRETE 0.98 1.32 0 0.24 0.32 0.2"
+      - "ORANGE_CONCRETE -0.98 0.8 0 0.24 0.3 0.2"
+    flamme:
+      - "RED_CONCRETE 0 0.2 0 0.6 0.4 0.6"
+      - "ORANGE_CONCRETE 0 0.5 0 0.44 0.4 0.44"
+      - "ORANGE_CONCRETE 0.16 0.72 0 0.18 0.26 0.18"
+      - "YELLOW_CONCRETE 0 0.28 0.16 0.3 0.36 0.34"
+      - "YELLOW_CONCRETE -0.05 0.86 0 0.16 0.36 0.16"
+    braseros:
+      - "BLACK_CONCRETE 2.6 0.15 0 0.7 0.3 0.7"
+      - "ORANGE_CONCRETE 2.6 0.45 0 0.5 0.4 0.5"
+      - "YELLOW_CONCRETE 2.6 0.78 0 0.24 0.36 0.24"
+      - "BLACK_CONCRETE -2.6 0.15 0 0.7 0.3 0.7"
+      - "ORANGE_CONCRETE -2.6 0.45 0 0.5 0.4 0.5"
+      - "YELLOW_CONCRETE -2.6 0.78 0 0.24 0.36 0.24"
+      - "BLACK_CONCRETE 0 0.15 2.6 0.7 0.3 0.7"
+      - "ORANGE_CONCRETE 0 0.45 2.6 0.5 0.4 0.5"
+      - "YELLOW_CONCRETE 0 0.78 2.6 0.24 0.36 0.24"
+      - "BLACK_CONCRETE 0 0.15 -2.6 0.7 0.3 0.7"
+      - "ORANGE_CONCRETE 0 0.45 -2.6 0.5 0.4 0.5"
+      - "YELLOW_CONCRETE 0 0.78 -2.6 0.24 0.36 0.24"
+    four:
+      - "BRICKS 0 0.2 0 1.4 0.4 1.3"
+      - "BRICKS 0.52 0.65 0 0.36 0.5 1.3"
+      - "BRICKS -0.52 0.65 0 0.36 0.5 1.3"
+      - "BRICKS 0 1.05 0 1.4 0.3 1.3"
+      - "BRICKS 0 1.28 0 1 0.2 1"
+      - "BLACK_CONCRETE 0 0.64 -0.2 0.69 0.5 0.8"
+      - "ORANGE_CONCRETE 0 0.55 0.24 0.6 0.24 0.2"
+      - "YELLOW_CONCRETE 0.1 0.72 0.24 0.24 0.2 0.16"
+      - "GRAY_CONCRETE 0 1.6 -0.3 0.3 0.6 0.3"
+  q:
+    effets:
+      - {quand: lancer, anim: fonce, modele: piment, n: 1, taille: 0.6}
+      - {quand: touche, anim: eclate, modele: pizza, taille: 1}
+  w:
+    effets:
+      - {quand: impact, anim: tombe, modele: colis_chaud, taille: 0.9}
+      - {quand: lancer, anim: envole, modele: flamme, n: 3, taille: 0.5}
+  e:
+    son: "entity.blaze.shoot 1.4"
+    remplace: {YELLOW_STAINED_GLASSx6-bcd6: roue_feu}
+    effets:
+      - {quand: ruee, anim: traine, modele: flamme, n: 6, taille: 0.8}
+  r:
+    son: "item.firecharge.use 0.7"
+    remplace: {GRAY_WOOLx10-aec3: braseros}
+    effets:
+      - {quand: zone, anim: pluie, modele: piment, n: 9, taille: 1, duree: 60}
+      - {quand: lancer, anim: jaillit, modele: four, taille: 1.5, duree: 24}
+
+automne:
+  idee: "Coursier d'automne : facteur à vélo, lettres et boîtes aux lettres dans le vent"
+  base:
+    verre: [BROWN_STAINED_GLASS, ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [BLUE_CONCRETE, YELLOW_CONCRETE, WHITE_CONCRETE]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [ORANGE_CONCRETE, WHITE_WOOL]
+    objets: [PAPER, WRITTEN_BOOK]
+    arme: WOODEN
+    son: "item.book.page_turn 1.4"
+  modeles:
+    lettre:
+      - "WHITE_CONCRETE 0 0.4 0 1 0.7 0.08"
+      - "LIGHT_GRAY_CONCRETE 0.33 0.62 0.03 0.3 0.1 0.06"
+      - "LIGHT_GRAY_CONCRETE -0.33 0.62 0.03 0.3 0.1 0.06"
+      - "LIGHT_GRAY_CONCRETE 0.18 0.52 0.03 0.2 0.1 0.06"
+      - "LIGHT_GRAY_CONCRETE -0.18 0.52 0.03 0.2 0.1 0.06"
+      - "RED_CONCRETE 0 0.44 0.04 0.2 0.2 0.08"
+    tampon:
+      - "BROWN_CONCRETE 0 0.9 0 0.3 0.3 0.3"
+      - "BROWN_CONCRETE 0 0.6 0 0.16 0.4 0.16"
+      - "BROWN_CONCRETE 0 0.32 0 0.7 0.2 0.7"
+      - "RED_CONCRETE 0 0.17 0 0.76 0.12 0.76"
+      - "BLUE_CONCRETE 0 0.05 0 1.1 0.06 1.1"
+    tourbillon:
+      - "ORANGE_CONCRETE 0.9 0.3 0 0.08 0.44 0.36"
+      - "YELLOW_CONCRETE -0.9 0.5 0.1 0.08 0.4 0.4"
+      - "RED_CONCRETE 0.1 0.4 0.9 0.4 0.4 0.08"
+      - "ORANGE_CONCRETE -0.1 0.7 -0.9 0.36 0.44 0.08"
+      - "YELLOW_CONCRETE 0.85 1.2 0.3 0.08 0.36 0.4"
+      - "RED_CONCRETE -0.85 1.4 -0.3 0.08 0.44 0.36"
+      - "ORANGE_CONCRETE -0.3 1.3 0.85 0.44 0.36 0.08"
+      - "WHITE_CONCRETE 0.3 1.5 -0.85 0.5 0.34 0.06"
+      - "WHITE_CONCRETE 0.6 0.8 0.65 0.5 0.34 0.06"
+      - "WHITE_CONCRETE -0.6 0.95 -0.65 0.5 0.34 0.06"
+      - "YELLOW_CONCRETE 0 1.95 0.4 0.4 0.08 0.34"
+      - "RED_CONCRETE 0.2 1.85 -0.4 0.34 0.08 0.4"
+    sacoche:
+      - "BROWN_CONCRETE 0 0.9 -0.48 0.8 0.6 0.3"
+      - "BROWN_TERRACOTTA 0 1.08 -0.65 0.84 0.3 0.06"
+      - "GOLD_BLOCK 0 0.94 -0.7 0.14 0.14 0.05"
+      - "WHITE_CONCRETE 0.18 1.28 -0.46 0.36 0.24 0.05"
+      - "WHITE_CONCRETE -0.16 1.25 -0.5 0.36 0.24 0.05"
+      - "BROWN_TERRACOTTA 0 1.45 -0.1 0.12 0.08 0.72"
+      - "BROWN_TERRACOTTA 0 1.1 0.24 0.12 0.7 0.05"
+    boites:
+      - "BROWN_CONCRETE 2.6 0.35 0 0.14 0.7 0.14"
+      - "BLUE_CONCRETE 2.6 0.9 0 0.7 0.5 0.5"
+      - "RED_CONCRETE 2.6 1.3 0.28 0.24 0.3 0.06"
+      - "BROWN_CONCRETE -2.6 0.35 0 0.14 0.7 0.14"
+      - "BLUE_CONCRETE -2.6 0.9 0 0.7 0.5 0.5"
+      - "RED_CONCRETE -2.6 1.3 0.28 0.24 0.3 0.06"
+      - "BROWN_CONCRETE 0 0.35 2.6 0.14 0.7 0.14"
+      - "YELLOW_CONCRETE 0 0.9 2.6 0.5 0.5 0.7"
+      - "RED_CONCRETE 0.28 1.3 2.6 0.06 0.3 0.24"
+      - "BROWN_CONCRETE 0 0.35 -2.6 0.14 0.7 0.14"
+      - "YELLOW_CONCRETE 0 0.9 -2.6 0.5 0.5 0.7"
+      - "RED_CONCRETE 0.28 1.3 -2.6 0.06 0.3 0.24"
+    velo:
+      - "BLACK_CONCRETE 0 0.45 0.8 0.1 0.9 0.4"
+      - "BLACK_CONCRETE 0 0.45 0.8 0.09 0.4 0.9"
+      - "LIGHT_GRAY_CONCRETE 0 0.45 0.8 0.12 0.44 0.44"
+      - "BLACK_CONCRETE 0 0.45 -0.8 0.1 0.9 0.4"
+      - "BLACK_CONCRETE 0 0.45 -0.8 0.09 0.4 0.9"
+      - "LIGHT_GRAY_CONCRETE 0 0.45 -0.8 0.12 0.44 0.44"
+      - "YELLOW_CONCRETE 0 0.9 0.05 0.1 0.1 1.1"
+      - "YELLOW_CONCRETE 0 0.62 -0.05 0.1 0.8 0.1 -35"
+      - "YELLOW_CONCRETE 0 0.85 0.66 0.15 0.9 0.1 -14"
+      - "BROWN_CONCRETE 0 1.1 -0.4 0.24 0.12 0.4"
+      - "BLACK_CONCRETE 0 1.32 0.55 0.8 0.09 0.09"
+      - "BROWN_CONCRETE 0 1.12 0.86 0.44 0.26 0.34"
+      - "WHITE_CONCRETE 0.06 1.32 0.86 0.3 0.24 0.05"
+  q:
+    effets:
+      - {quand: lancer, anim: dos, modele: sacoche, taille: 1, duree: 24}
+      - {quand: touche, anim: eclate, modele: lettre, taille: 1}
+  w:
+    son: "block.wood.hit 0.8"
+    effets:
+      - {quand: impact, anim: tombe, modele: tampon, taille: 1.1}
+  e:
+    son: "block.bell.use 1.8"
+    remplace: {YELLOW_STAINED_GLASSx6-bcd6: tourbillon}
+    effets:
+      - {quand: ruee, anim: traine, modele: lettre, n: 5, taille: 0.6}
+  r:
+    son: "item.elytra.flying 1.6"
+    remplace: {GRAY_WOOLx10-aec3: boites}
+    effets:
+      - {quand: zone, anim: ronde, modele: velo, n: 3, taille: 1.1, duree: 60}
+      - {quand: impact, anim: envole, modele: tampon, taille: 0.8}

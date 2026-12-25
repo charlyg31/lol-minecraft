@@ -1,0 +1,184 @@
+# Kai'Sa : deux apnéistes, deux plongées
+braise:
+  idee: "Apnéiste de braise : plongée sans bouteille dans un lac de lave, raie ardente et poissons-braises"
+  base:
+    verre: [RED_STAINED_GLASS, ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [BLACK_CONCRETE, RED_CONCRETE, ORANGE_CONCRETE]
+    lumiere: SHROOMLIGHT
+    debris: [MAGMA_BLOCK, BLACK_CONCRETE]
+    objets: [MAGMA_CREAM, BLAZE_POWDER]
+    arme: NETHERITE
+    son: "block.lava.pop 0.8"
+  modeles:
+    poisson_braise:
+      - "ORANGE_CONCRETE 0 0.4 0 0.36 0.5 0.8"
+      - "RED_CONCRETE 0 0.4 -0.05 0.38 0.3 1"
+      - "YELLOW_CONCRETE 0 0.4 0.2 0.4 0.52 0.1"
+      - "YELLOW_CONCRETE 0 0.4 -0.1 0.4 0.52 0.1"
+      - "RED_CONCRETE 0 0.4 -0.62 0.1 0.6 0.3"
+      - "RED_CONCRETE 0 0.75 -0.05 0.1 0.24 0.4"
+      - "WHITE_CONCRETE 0 0.48 0.36 0.42 0.16 0.14"
+      - "BLACK_CONCRETE 0 0.48 0.38 0.44 0.08 0.08"
+    raie_lave:
+      - "BLACK_CONCRETE 0 0 0.2 0.8 0.3 1.4"
+      - "RED_CONCRETE 0.65 0.05 0.2 0.6 0.14 1"
+      - "RED_CONCRETE -0.65 0.05 0.2 0.6 0.14 1"
+      - "ORANGE_CONCRETE 1.1 0.1 0.05 0.4 0.1 0.6"
+      - "ORANGE_CONCRETE -1.1 0.1 0.05 0.4 0.1 0.6"
+      - "SHROOMLIGHT 0 0.16 0.2 0.16 0.06 1.2"
+      - "SHROOMLIGHT 0.62 0.13 0.2 0.5 0.06 0.12"
+      - "SHROOMLIGHT -0.62 0.13 0.2 0.5 0.06 0.12"
+      - "BLACK_CONCRETE 0.3 0 1.05 0.14 0.2 0.4"
+      - "BLACK_CONCRETE -0.3 0 1.05 0.14 0.2 0.4"
+      - "YELLOW_CONCRETE 0.36 0.14 0.75 0.14 0.14 0.14"
+      - "YELLOW_CONCRETE -0.36 0.14 0.75 0.14 0.14 0.14"
+      - "ORANGE_CONCRETE 0 0 -1.1 0.12 0.1 1.3"
+    masque_tuba:
+      - "BLACK_CONCRETE 0 0.4 0 1 0.6 0.24"
+      - "ORANGE_STAINED_GLASS 0.24 0.42 0.12 0.4 0.4 0.12"
+      - "ORANGE_STAINED_GLASS -0.24 0.42 0.12 0.4 0.4 0.12"
+      - "RED_CONCRETE 0 0.12 0.14 0.24 0.2 0.2"
+      - "RED_CONCRETE 0.62 0.6 0 0.14 1.1 0.14"
+      - "YELLOW_CONCRETE 0.62 1.2 0 0.16 0.24 0.16"
+      - "RED_CONCRETE 0.45 0.02 0.08 0.44 0.13 0.14"
+    bulle_magma:
+      - "ORANGE_STAINED_GLASS 0 0.45 0 0.8 0.5 0.5"
+      - "ORANGE_STAINED_GLASS 0 0.45 0 0.5 0.8 0.52"
+      - "ORANGE_STAINED_GLASS 0 0.45 0 0.52 0.48 0.8"
+      - "SHROOMLIGHT 0 0.42 0 0.3 0.3 0.3"
+      - "WHITE_CONCRETE 0.2 0.68 0.22 0.14 0.14 0.1"
+    monopalme:
+      - "BLACK_CONCRETE 0 1.35 -0.3 0.7 0.7 0.2"
+      - "RED_CONCRETE 0 1.35 -0.5 0.24 0.5 0.4"
+      - "RED_CONCRETE 0 1.4 -0.85 0.8 0.14 0.6"
+      - "ORANGE_CONCRETE 0.6 1.45 -1.2 0.9 0.12 0.6"
+      - "ORANGE_CONCRETE -0.6 1.45 -1.2 0.9 0.12 0.6"
+      - "YELLOW_CONCRETE 1.1 1.5 -1.6 0.7 0.1 0.6"
+      - "YELLOW_CONCRETE -1.1 1.5 -1.6 0.7 0.1 0.6"
+      - "SHROOMLIGHT 0.6 1.53 -1.2 0.08 0.06 0.62"
+      - "SHROOMLIGHT -0.6 1.53 -1.2 0.08 0.06 0.62"
+    geyser:
+      - "BLACK_CONCRETE 0 0.15 0 1.2 0.3 1.2"
+      - "BLACK_CONCRETE 0 0.42 0 0.84 0.28 0.84"
+      - "SHROOMLIGHT 0 0.57 0 0.5 0.08 0.5"
+      - "ORANGE_CONCRETE 0 1 0 0.3 0.9 0.3"
+      - "ORANGE_CONCRETE 0.3 1.35 0 0.24 0.3 0.24"
+      - "ORANGE_CONCRETE -0.3 1.25 0.05 0.22 0.26 0.22"
+      - "YELLOW_CONCRETE 0 1.55 0 0.4 0.3 0.4"
+      - "MAGMA_BLOCK 0.45 0.32 0.45 0.24 0.2 0.24"
+  q:
+    projectile: {modele: poisson_braise, taille: 1}
+    effets:
+      - {quand: touche, anim: eclate, modele: bulle_magma, taille: 0.7}
+  w:
+    remplace: {WHITE_CONCRETEx6-6a84: raie_lave}
+    effets:
+      - {quand: impact, anim: jaillit, modele: geyser, taille: 1, duree: 20}
+  e:
+    son: "block.bubble_column.upwards_inside 0.6"
+    effets:
+      - {quand: lancer, anim: porte, modele: masque_tuba, taille: 0.8, duree: 30}
+      - {quand: zone, anim: envole, modele: bulle_magma, n: 5, taille: 0.5}
+  r:
+    remplace: {PURPLE_CONCRETEx8-b767: monopalme}
+    effets:
+      - {quand: ruee, anim: traine, modele: geyser, n: 4, taille: 0.6}
+      - {quand: impact, anim: fonce, modele: poisson_braise, n: 8, taille: 0.6}
+
+royal:
+  idee: "Apnéiste royale : chasse au trésor de la couronne, espadon, perles et hippocampes"
+  base:
+    verre: [BLUE_STAINED_GLASS, CYAN_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [BLUE_CONCRETE, PRISMARINE_BRICKS, GOLD_BLOCK]
+    lumiere: SEA_LANTERN
+    debris: [GOLD_BLOCK, PRISMARINE_BRICKS]
+    objets: [NAUTILUS_SHELL, GOLD_NUGGET]
+    arme: GOLDEN
+    son: "block.bubble_column.upwards_inside 1.4"
+  modeles:
+    huitre_perle:
+      - "PURPLE_CONCRETE 0 0.1 0 1 0.2 0.7"
+      - "PURPLE_CONCRETE 0 0.12 0.1 0.7 0.18 0.9"
+      - "PINK_CONCRETE 0 0.22 0.05 0.8 0.06 0.64"
+      - "SNOW_BLOCK 0 0.42 0.1 0.36 0.36 0.36"
+      - "PURPLE_CONCRETE 0 0.6 -0.42 1 0.8 0.16 -20"
+      - "PINK_CONCRETE 0 0.6 -0.32 0.8 0.62 0.08 -20"
+      - "GOLD_BLOCK 0 1 -0.56 0.6 0.14 0.18 -20"
+    espadon:
+      - "BLUE_CONCRETE 0 0 0 0.5 0.6 1.4"
+      - "LIGHT_GRAY_CONCRETE 0 -0.22 0.05 0.44 0.3 1.36"
+      - "BLUE_CONCRETE 0 0 0.85 0.36 0.4 0.4"
+      - "GOLD_BLOCK 0 0.04 1.6 0.12 0.1 1.2"
+      - "BLUE_CONCRETE 0 0.5 0.15 0.1 0.6 0.5 -20"
+      - "CYAN_CONCRETE 0.5 -0.05 0.2 0.6 0.08 0.36"
+      - "CYAN_CONCRETE -0.5 -0.05 0.2 0.6 0.08 0.36"
+      - "BLUE_CONCRETE 0 0 -0.8 0.22 0.3 0.4"
+      - "CYAN_CONCRETE 0 0 -1.1 0.1 1.1 0.3"
+      - "WHITE_CONCRETE 0 0.08 0.85 0.4 0.12 0.12"
+      - "BLACK_CONCRETE 0 0.08 0.87 0.42 0.07 0.07"
+    hippocampe:
+      - "ORANGE_CONCRETE 0 0.95 0 0.3 0.6 0.36"
+      - "ORANGE_CONCRETE 0 0.6 -0.05 0.28 0.3 0.3"
+      - "ORANGE_CONCRETE 0 0.35 -0.02 0.22 0.3 0.22"
+      - "ORANGE_CONCRETE 0 0.15 0.12 0.18 0.16 0.36"
+      - "ORANGE_CONCRETE 0 1.38 0.08 0.28 0.32 0.36"
+      - "ORANGE_CONCRETE 0 1.34 0.4 0.16 0.16 0.36"
+      - "YELLOW_CONCRETE 0 0.95 0.18 0.24 0.5 0.06"
+      - "YELLOW_CONCRETE 0 0.95 -0.28 0.06 0.4 0.24"
+      - "BLACK_CONCRETE 0 1.42 0.14 0.3 0.09 0.09"
+      - "GOLD_BLOCK 0 1.6 0.05 0.32 0.12 0.32"
+      - "GOLD_BLOCK 0 1.72 0.16 0.08 0.14 0.08"
+    coffre:
+      - "SPRUCE_PLANKS 0 0.3 0 1.1 0.6 0.7"
+      - "GOLD_BLOCK 0.4 0.3 0 0.12 0.62 0.74"
+      - "GOLD_BLOCK -0.4 0.3 0 0.12 0.62 0.74"
+      - "GOLD_BLOCK 0 0.64 0.02 0.9 0.16 0.5"
+      - "RED_CONCRETE 0.2 0.76 0.1 0.16 0.14 0.16"
+      - "EMERALD_BLOCK -0.15 0.76 0.05 0.16 0.14 0.16"
+      - "SPRUCE_PLANKS 0 0.95 -0.42 1.1 0.6 0.16 -15"
+      - "GOLD_BLOCK 0 0.45 0.37 0.2 0.24 0.06"
+    couronne:
+      - "GOLD_BLOCK 0 0.15 0.35 0.8 0.3 0.1"
+      - "GOLD_BLOCK 0 0.15 -0.35 0.8 0.3 0.1"
+      - "GOLD_BLOCK 0.35 0.15 0 0.1 0.29 0.62"
+      - "GOLD_BLOCK -0.35 0.15 0 0.1 0.29 0.62"
+      - "GOLD_BLOCK 0 0.42 0.35 0.16 0.3 0.09"
+      - "GOLD_BLOCK 0.33 0.42 0.33 0.14 0.26 0.14"
+      - "GOLD_BLOCK -0.33 0.42 0.33 0.14 0.26 0.14"
+      - "GOLD_BLOCK 0.33 0.42 -0.33 0.14 0.26 0.14"
+      - "GOLD_BLOCK -0.33 0.42 -0.33 0.14 0.26 0.14"
+      - "SNOW_BLOCK 0 0.62 0.35 0.18 0.16 0.16"
+      - "RED_CONCRETE 0 0.16 0.41 0.16 0.16 0.06"
+    eventails:
+      - "PINK_CONCRETE 0.42 1.6 -0.4 0.24 0.8 0.12"
+      - "MAGENTA_CONCRETE 0.66 1.72 -0.4 0.24 1.2 0.18"
+      - "PINK_CONCRETE 0.9 1.78 -0.4 0.24 1.35 0.12"
+      - "MAGENTA_CONCRETE 1.14 1.72 -0.4 0.24 1.2 0.18"
+      - "PINK_CONCRETE 1.38 1.6 -0.4 0.24 0.8 0.12"
+      - "GOLD_BLOCK 0.9 0.98 -0.4 0.6 0.22 0.24"
+      - "GOLD_BLOCK 0.9 2.5 -0.4 0.3 0.14 0.2"
+      - "PINK_CONCRETE -0.42 1.6 -0.4 0.24 0.8 0.12"
+      - "MAGENTA_CONCRETE -0.66 1.72 -0.4 0.24 1.2 0.18"
+      - "PINK_CONCRETE -0.9 1.78 -0.4 0.24 1.35 0.12"
+      - "MAGENTA_CONCRETE -1.14 1.72 -0.4 0.24 1.2 0.18"
+      - "PINK_CONCRETE -1.38 1.6 -0.4 0.24 0.8 0.12"
+      - "GOLD_BLOCK -0.9 0.98 -0.4 0.6 0.22 0.24"
+      - "GOLD_BLOCK -0.9 2.5 -0.4 0.3 0.14 0.2"
+      - "GOLD_BLOCK 0 1.2 -0.35 1.4 0.18 0.14"
+  q:
+    projectile: {modele: huitre_perle, taille: 0.9, roule: true}
+    effets:
+      - {quand: touche, anim: envole, modele: couronne, taille: 0.5}
+  w:
+    remplace: {WHITE_CONCRETEx6-6a84: espadon}
+    effets:
+      - {quand: impact, anim: fonce, modele: huitre_perle, n: 5, taille: 0.5}
+  e:
+    son: "block.conduit.ambient.short 1.6"
+    effets:
+      - {quand: lancer, anim: ronde, modele: hippocampe, n: 3, taille: 0.6, duree: 30}
+  r:
+    remplace: {PURPLE_CONCRETEx8-b767: eventails}
+    effets:
+      - {quand: impact, anim: jaillit, modele: coffre, taille: 1.2, duree: 24}
+      - {quand: impact, anim: couronne, modele: couronne, n: 6, taille: 0.6, duree: 30}

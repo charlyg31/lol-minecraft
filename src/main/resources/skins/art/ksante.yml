@@ -1,0 +1,186 @@
+# K'Sante : un couturier de la cour et un tailleur de pierres précieuses
+royal:
+  idee: "Tailleur royal : couturier du palais, ciseaux géants, fer à repasser et machine à coudre d'or"
+  base:
+    verre: [PURPLE_STAINED_GLASS, MAGENTA_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [PURPLE_WOOL, RED_WOOL, GOLD_BLOCK]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [PURPLE_WOOL, RED_WOOL]
+    objets: [SHEARS, STRING]
+    arme: GOLDEN
+    son: "item.shears.snip 0.7"
+  modeles:
+    ciseaux:
+      - "IRON_BLOCK 0.12 0.06 1.9 0.2 0.1 2.2"
+      - "IRON_BLOCK -0.12 -0.06 1.9 0.2 0.1 2.2"
+      - "IRON_BLOCK 0.03 0 3 0.14 0.12 0.3"
+      - "GOLD_BLOCK 0 0 0.85 0.26 0.3 0.26"
+      - "PURPLE_CONCRETE 0.22 0.05 0.5 0.14 0.14 0.5"
+      - "PURPLE_CONCRETE -0.22 -0.05 0.5 0.14 0.14 0.5"
+      - "PURPLE_CONCRETE 0.52 0.05 0.2 0.14 0.14 0.6"
+      - "PURPLE_CONCRETE -0.52 -0.05 0.2 0.14 0.14 0.6"
+      - "PURPLE_CONCRETE 0.36 0.05 -0.1 0.42 0.13 0.14"
+      - "PURPLE_CONCRETE -0.36 -0.05 -0.1 0.42 0.13 0.14"
+      - "PURPLE_CONCRETE 0.2 0.05 0.12 0.12 0.12 0.4"
+      - "PURPLE_CONCRETE -0.2 -0.05 0.12 0.12 0.12 0.4"
+    manteau_royal:
+      - "RED_WOOL 0 1.05 0 0.9 1.3 0.2"
+      - "RED_WOOL 0 0.45 0 1.3 0.6 0.22"
+      - "RED_WOOL 0.6 1.4 0 0.34 0.6 0.2"
+      - "RED_WOOL -0.6 1.4 0 0.34 0.6 0.2"
+      - "WHITE_WOOL 0 1.75 0.02 0.8 0.24 0.26"
+      - "WHITE_WOOL 0 0.1 0.01 1.36 0.18 0.26"
+      - "WHITE_WOOL 0 0.95 0.06 0.2 1.52 0.18"
+      - "BLACK_WOOL 0 1.4 0.13 0.08 0.1 0.08"
+      - "BLACK_WOOL 0 0.95 0.13 0.08 0.1 0.08"
+      - "BLACK_WOOL 0 0.5 0.13 0.08 0.1 0.08"
+      - "GOLD_BLOCK 0.26 0.85 0.08 0.36 0.12 0.1"
+      - "GOLD_BLOCK -0.26 0.85 0.08 0.36 0.12 0.1"
+      - "OAK_PLANKS 0 1.98 0 0.1 0.24 0.1"
+    bobine:
+      - "SPRUCE_PLANKS 0 0.08 0 0.7 0.16 0.7"
+      - "RED_WOOL 0 0.45 0 0.5 0.6 0.5"
+      - "RED_CONCRETE 0 0.35 0 0.54 0.07 0.54"
+      - "RED_CONCRETE 0 0.55 0 0.54 0.07 0.54"
+      - "SPRUCE_PLANKS 0 0.82 0 0.7 0.16 0.7"
+      - "IRON_BLOCK 0.32 0.55 0.32 0.08 1 0.06 20"
+    fer_a_repasser:
+      - "IRON_BLOCK 0 0.08 -0.1 0.8 0.16 1.1"
+      - "IRON_BLOCK 0 0.08 0.55 0.5 0.15 0.4"
+      - "IRON_BLOCK 0 0.08 0.8 0.24 0.14 0.24"
+      - "PURPLE_CONCRETE 0 0.3 -0.1 0.64 0.3 0.9"
+      - "GOLD_BLOCK 0 0.55 0.25 0.16 0.3 0.16"
+      - "GOLD_BLOCK 0 0.55 -0.45 0.16 0.3 0.16"
+      - "SPRUCE_PLANKS 0 0.76 -0.1 0.2 0.18 1"
+      - "WHITE_WOOL 0.5 0.3 0.1 0.24 0.24 0.24"
+      - "WHITE_WOOL -0.52 0.45 -0.2 0.2 0.2 0.2"
+    pelote:
+      - "RED_WOOL 0 0.3 0 0.8 0.44 0.8"
+      - "RED_WOOL 0 0.3 0 0.6 0.6 0.6"
+      - "GREEN_CONCRETE 0 0.62 0 0.4 0.1 0.4"
+      - "IRON_BLOCK 0.2 0.8 0.1 0.05 0.5 0.05"
+      - "IRON_BLOCK -0.2 0.75 0.15 0.05 0.5 0.05 20"
+      - "IRON_BLOCK 0 0.8 -0.2 0.05 0.5 0.05 -20"
+      - "GOLD_BLOCK 0.2 1.08 0.1 0.14 0.14 0.14"
+      - "PURPLE_CONCRETE -0.2 1 0.24 0.14 0.14 0.14"
+      - "WHITE_CONCRETE 0 1.05 -0.29 0.14 0.14 0.14"
+    machine_a_coudre:
+      - "SPRUCE_PLANKS 0 0.1 0 1.8 0.2 0.8"
+      - "PURPLE_CONCRETE 0.55 0.6 0 0.36 0.9 0.44"
+      - "PURPLE_CONCRETE 0 1.05 0 1.46 0.34 0.42"
+      - "PURPLE_CONCRETE -0.6 0.8 0 0.3 0.4 0.4"
+      - "IRON_BLOCK -0.6 0.45 0 0.07 0.45 0.07"
+      - "GOLD_BLOCK 0.85 0.95 0 0.16 0.6 0.36"
+      - "GOLD_BLOCK 0.86 0.95 0 0.15 0.36 0.6"
+      - "RED_WOOL 0.3 1.36 0 0.24 0.3 0.24"
+      - "GOLD_BLOCK 0 1.06 0.2 0.7 0.1 0.06"
+      - "RED_WOOL -0.5 0.23 0.3 0.7 0.06 0.8"
+    aiguille:
+      - "IRON_BLOCK 0 0 1.4 0.14 0.14 2.2"
+      - "IRON_BLOCK 0 0 2.6 0.08 0.08 0.4"
+      - "IRON_BLOCK 0.12 0 0.1 0.08 0.14 0.6"
+      - "IRON_BLOCK -0.12 0 0.1 0.08 0.14 0.6"
+      - "IRON_BLOCK 0 0 -0.22 0.3 0.13 0.1"
+      - "RED_WOOL 0 0 0 0.1 0.5 0.12"
+      - "RED_WOOL 0 -0.22 0.6 0.09 0.09 1.2 10"
+  q:
+    remplace: {POLISHED_BLACKSTONEx6-f849: ciseaux, GOLD_BLOCKx4-7eaf: fer_a_repasser}
+    effets:
+      - {quand: touche, anim: eclate, modele: pelote, taille: 0.6}
+  w:
+    remplace: {POLISHED_BLACKSTONEx6-d0e7: manteau_royal}
+    effets:
+      - {quand: impact, anim: eclate, modele: fer_a_repasser, taille: 0.9}
+  e:
+    son: "block.wool.break 1.2"
+    effets:
+      - {quand: ruee, anim: traine, modele: bobine, n: 4, taille: 0.7}
+      - {quand: bouclier, anim: couronne, modele: pelote, n: 5, taille: 0.5, duree: 36}
+  r:
+    remplace: {POLISHED_BLACKSTONEx6-f849: aiguille}
+    effets:
+      - {quand: impact, anim: tombe, modele: machine_a_coudre, taille: 1.4, duree: 30}
+      - {quand: lancer, anim: ronde, modele: bobine, n: 4, taille: 0.6, duree: 60}
+
+cristal:
+  idee: "Tailleur de cristal : lapidaire, pointe de diamant, maillet de bronze, meule et géodes"
+  base:
+    verre: [BLUE_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [CYAN_CONCRETE, DIAMOND_BLOCK, SNOW_BLOCK]
+    lumiere: SEA_LANTERN
+    debris: [DIAMOND_BLOCK, PACKED_ICE]
+    objets: [DIAMOND, PRISMARINE_CRYSTALS]
+    arme: DIAMOND
+    son: "block.amethyst_cluster.break 1.2"
+  modeles:
+    pointe_diamant:
+      - "SPRUCE_PLANKS 0 0 0.3 0.4 0.4 0.8"
+      - "COPPER_BLOCK 0 0 -0.12 0.5 0.5 0.16"
+      - "COPPER_BLOCK 0 0 0.78 0.46 0.46 0.2"
+      - "IRON_BLOCK 0 0 1.6 0.28 0.28 1.5"
+      - "DIAMOND_BLOCK 0 0 2.4 0.6 0.3 0.36"
+      - "DIAMOND_BLOCK 0 0 2.65 0.4 0.24 0.3"
+      - "SNOW_BLOCK 0 0 2.85 0.18 0.16 0.24"
+    diamant_taille:
+      - "DIAMOND_BLOCK 0 1.75 0 0.9 0.24 0.28"
+      - "SNOW_BLOCK 0 1.88 0 0.6 0.1 0.24"
+      - "DIAMOND_BLOCK 0 1.45 0 1.4 0.38 0.3"
+      - "LIGHT_BLUE_CONCRETE 0 1.12 0 1.1 0.3 0.28"
+      - "DIAMOND_BLOCK 0 0.84 0 0.8 0.28 0.26"
+      - "LIGHT_BLUE_CONCRETE 0 0.57 0 0.5 0.28 0.24"
+      - "DIAMOND_BLOCK 0 0.3 0 0.22 0.28 0.22"
+      - "SNOW_BLOCK 0.3 1.45 0.14 0.12 0.3 0.06"
+      - "SNOW_BLOCK -0.35 1.5 0.14 0.3 0.12 0.06"
+    loupe_oeil:
+      - "COPPER_BLOCK 0 0.4 0 0.7 0.44 0.2"
+      - "COPPER_BLOCK 0 0.4 0 0.44 0.7 0.21"
+      - "BLACK_CONCRETE 0 0.4 0.22 0.5 0.5 0.3"
+      - "BLACK_CONCRETE 0 0.4 0.45 0.4 0.4 0.24"
+      - "LIGHT_BLUE_CONCRETE 0 0.4 0.58 0.3 0.3 0.06"
+      - "SNOW_BLOCK 0.07 0.47 0.61 0.1 0.1 0.04"
+      - "COPPER_BLOCK 0.5 0.4 0 0.34 0.1 0.08"
+    maillet:
+      - "SPRUCE_PLANKS 0 0 1.1 0.2 0.2 2.2"
+      - "CYAN_CONCRETE 0 0 0.2 0.26 0.26 0.5"
+      - "COPPER_BLOCK 0 0 2.4 0.5 1.1 0.6"
+      - "CUT_COPPER 0 0.6 2.4 0.62 0.2 0.72"
+      - "CUT_COPPER 0 -0.6 2.4 0.62 0.2 0.72"
+      - "DIAMOND_BLOCK 0 0 2.4 0.56 0.3 0.3"
+      - "SPRUCE_PLANKS 0 0 2.76 0.24 0.24 0.16"
+    meule:
+      - "LIGHT_GRAY_CONCRETE 0 0.75 0 0.3 1.2 0.7"
+      - "LIGHT_GRAY_CONCRETE 0 0.75 0 0.29 0.7 1.2"
+      - "LIGHT_GRAY_CONCRETE 0 0.75 0 0.28 1 1"
+      - "COPPER_BLOCK 0 0.75 0 0.8 0.14 0.14"
+      - "SPRUCE_PLANKS 0.32 0.38 0 0.12 0.76 0.24"
+      - "SPRUCE_PLANKS -0.32 0.38 0 0.12 0.76 0.24"
+      - "SPRUCE_PLANKS 0 0.06 0 0.9 0.12 0.9"
+      - "COPPER_BLOCK 0.46 0.6 0 0.08 0.4 0.1"
+      - "DIAMOND_BLOCK 0 1.42 0.2 0.22 0.2 0.22"
+    geode:
+      - "GRAY_CONCRETE 0 0.25 0 1.2 0.5 0.9"
+      - "GRAY_CONCRETE 0 0.25 0 0.9 0.48 1.2"
+      - "PACKED_ICE 0 0.48 0 0.84 0.1 0.84"
+      - "DIAMOND_BLOCK 0 0.95 0 0.26 0.9 0.26"
+      - "DIAMOND_BLOCK 0.26 0.8 0.05 0.2 0.6 0.2 15"
+      - "LIGHT_BLUE_CONCRETE -0.26 0.78 0 0.2 0.6 0.2 -15"
+      - "LIGHT_BLUE_CONCRETE 0.02 0.72 0.28 0.18 0.5 0.18 25"
+      - "SNOW_BLOCK 0 1.44 0 0.14 0.14 0.14"
+  q:
+    remplace: {POLISHED_BLACKSTONEx6-f849: pointe_diamant, GOLD_BLOCKx4-7eaf: meule}
+    effets:
+      - {quand: touche, anim: envole, modele: diamant_taille, taille: 0.4}
+  w:
+    remplace: {POLISHED_BLACKSTONEx6-d0e7: diamant_taille}
+    effets:
+      - {quand: ruee, anim: traine, modele: meule, n: 4, taille: 0.7}
+  e:
+    son: "item.spyglass.use 1.2"
+    effets:
+      - {quand: bouclier, anim: porte, modele: loupe_oeil, taille: 0.8, duree: 36}
+      - {quand: lancer, anim: fonce, modele: loupe_oeil, n: 4, taille: 0.4}
+  r:
+    remplace: {POLISHED_BLACKSTONEx6-f849: maillet}
+    effets:
+      - {quand: impact, anim: jaillit, modele: geode, taille: 1.4, duree: 28}
+      - {quand: zone, anim: couronne, modele: geode, n: 5, taille: 0.4, duree: 50}

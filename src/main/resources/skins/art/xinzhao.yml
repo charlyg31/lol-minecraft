@@ -1,0 +1,202 @@
+# Xin Zhao : deux danseurs, un bal sous les étoiles et une fête sur la plage de corail
+nuit:
+  idee: "Danseur de la nuit étoilée : boule à facettes, canne-comète, lampions étoiles et tambourin de lune"
+  base:
+    verre: [PURPLE_STAINED_GLASS, BLUE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [PURPLE_CONCRETE, BLUE_CONCRETE, YELLOW_CONCRETE]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [YELLOW_CONCRETE, PURPLE_CONCRETE]
+    objets: [FIREWORK_STAR, GLOWSTONE_DUST]
+    arme: GOLDEN
+    son: "block.note_block.pling 1.4"
+  modeles:
+    canne_comete:                 # canne de bal, comète au bout, rubans derrière
+      - "BLUE_CONCRETE 0 0 1.1 0.13 0.13 2.6"
+      - "WHITE_CONCRETE 0 0 0.4 0.15 0.15 0.2"
+      - "WHITE_CONCRETE 0 0 1.2 0.15 0.15 0.2"
+      - "WHITE_CONCRETE 0 0 2 0.15 0.15 0.2"
+      - "YELLOW_CONCRETE 0 0 2.6 0.44 0.4 0.44"
+      - "WHITE_CONCRETE 0 0 2.86 0.22 0.22 0.2"
+      - "ORANGE_CONCRETE 0.18 0.1 2.2 0.09 0.09 0.6"
+      - "ORANGE_CONCRETE -0.18 0.1 2.2 0.09 0.09 0.6"
+      - "ORANGE_CONCRETE 0 -0.18 2.2 0.09 0.09 0.6"
+      - "PURPLE_CONCRETE 0.1 0 -0.5 0.12 0.05 0.7"
+      - "PURPLE_CONCRETE -0.08 -0.02 -0.4 0.12 0.05 0.6"
+    boule_facettes:               # boule à facettes pendue à son fil
+      - "IRON_BLOCK 0 1.2 0 0.05 0.4 0.05"
+      - "IRON_BLOCK 0 1 0 0.2 0.1 0.2"
+      - "LIGHT_GRAY_CONCRETE 0 0.5 0 0.76 0.56 0.76"
+      - "IRON_BLOCK 0 0.5 0 0.54 0.9 0.54"
+      - "WHITE_CONCRETE 0.2 0.62 0.37 0.16 0.16 0.05"
+      - "MAGENTA_CONCRETE 0 0.44 0.37 0.16 0.16 0.05"
+      - "LIGHT_BLUE_CONCRETE -0.2 0.62 0.37 0.16 0.16 0.05"
+      - "YELLOW_CONCRETE -0.24 0.34 0.37 0.16 0.16 0.05"
+      - "LIGHT_BLUE_CONCRETE 0.37 0.62 0.16 0.05 0.16 0.16"
+      - "YELLOW_CONCRETE 0.37 0.42 -0.06 0.05 0.16 0.16"
+      - "MAGENTA_CONCRETE -0.37 0.6 0.1 0.05 0.16 0.16"
+      - "WHITE_CONCRETE -0.37 0.4 -0.12 0.05 0.16 0.16"
+      - "YELLOW_CONCRETE 0.1 0.6 -0.37 0.16 0.16 0.05"
+    tambourin_lune:               # tambourin, croissant peint et cymbalettes
+      - "PURPLE_CONCRETE 0 0.55 0 0.76 0.76 0.2"
+      - "PURPLE_CONCRETE 0 0.55 0 0.5 1 0.19"
+      - "PURPLE_CONCRETE 0 0.55 0 1 0.5 0.18"
+      - "BLUE_CONCRETE 0 0.55 0.08 0.64 0.64 0.08"
+      - "YELLOW_CONCRETE -0.12 0.55 0.11 0.14 0.4 0.06"
+      - "YELLOW_CONCRETE 0.04 0.74 0.11 0.24 0.12 0.06"
+      - "YELLOW_CONCRETE 0.04 0.36 0.11 0.24 0.12 0.06"
+      - "GOLD_BLOCK 0.5 0.55 0 0.12 0.2 0.24"
+      - "GOLD_BLOCK -0.5 0.55 0 0.12 0.2 0.24"
+      - "GOLD_BLOCK 0 1.05 0 0.2 0.12 0.24"
+      - "GOLD_BLOCK 0 0.05 0 0.2 0.12 0.24"
+    lampion_etoile:               # lampion rond, étoile dorée, pompon
+      - "YELLOW_CONCRETE 0 1.16 0 0.05 0.26 0.05"
+      - "GOLD_BLOCK 0 1 0 0.34 0.08 0.34"
+      - "PURPLE_CONCRETE 0 0.68 0 0.62 0.56 0.62"
+      - "PURPLE_CONCRETE 0 0.68 0 0.7 0.32 0.7"
+      - "GOLD_BLOCK 0 0.36 0 0.34 0.08 0.34"
+      - "YELLOW_CONCRETE 0 0.14 0 0.1 0.36 0.1"
+      - "YELLOW_CONCRETE 0 0.68 0.36 0.22 0.2 0.05"
+      - "YELLOW_CONCRETE 0 0.84 0.36 0.09 0.14 0.04"
+      - "YELLOW_CONCRETE 0.16 0.73 0.36 0.14 0.09 0.04"
+      - "YELLOW_CONCRETE -0.16 0.73 0.36 0.14 0.09 0.04"
+      - "YELLOW_CONCRETE 0.1 0.54 0.36 0.09 0.14 0.04"
+      - "YELLOW_CONCRETE -0.1 0.54 0.36 0.09 0.14 0.04"
+    haut_forme:                   # haut-de-forme de magicien du bal, ruban d'étoiles
+      - "BLUE_CONCRETE 0 0.05 0 0.96 0.1 0.96"
+      - "BLUE_CONCRETE 0 0.44 0 0.56 0.7 0.56"
+      - "BLUE_CONCRETE 0 0.8 0 0.64 0.1 0.64"
+      - "YELLOW_CONCRETE 0 0.18 0 0.6 0.14 0.6"
+      - "WHITE_CONCRETE 0.12 0.56 0.285 0.09 0.09 0.03"
+      - "WHITE_CONCRETE -0.14 0.42 0.285 0.07 0.07 0.03"
+      - "WHITE_CONCRETE -0.06 0.66 0.285 0.06 0.06 0.03"
+    ronde_lampions:               # piste de bal : huit mâts à lampions
+      - "BLUE_CONCRETE 2.8 0.42 0 0.08 0.84 0.08"
+      - "YELLOW_CONCRETE 2.8 0.86 0 0.3 0.3 0.3"
+      - "BLUE_CONCRETE 1.98 0.42 1.98 0.08 0.84 0.08"
+      - "PURPLE_CONCRETE 1.98 0.86 1.98 0.3 0.3 0.3"
+      - "BLUE_CONCRETE 0 0.42 2.8 0.08 0.84 0.08"
+      - "YELLOW_CONCRETE 0 0.86 2.8 0.3 0.3 0.3"
+      - "BLUE_CONCRETE -1.98 0.42 1.98 0.08 0.84 0.08"
+      - "PURPLE_CONCRETE -1.98 0.86 1.98 0.3 0.3 0.3"
+      - "BLUE_CONCRETE -2.8 0.42 0 0.08 0.84 0.08"
+      - "YELLOW_CONCRETE -2.8 0.86 0 0.3 0.3 0.3"
+      - "BLUE_CONCRETE -1.98 0.42 -1.98 0.08 0.84 0.08"
+      - "PURPLE_CONCRETE -1.98 0.86 -1.98 0.3 0.3 0.3"
+      - "BLUE_CONCRETE 0 0.42 -2.8 0.08 0.84 0.08"
+      - "YELLOW_CONCRETE 0 0.86 -2.8 0.3 0.3 0.3"
+      - "BLUE_CONCRETE 1.98 0.42 -1.98 0.08 0.84 0.08"
+      - "PURPLE_CONCRETE 1.98 0.86 -1.98 0.3 0.3 0.3"
+  q:
+    effets:
+      - {quand: lancer, anim: porte, modele: haut_forme, taille: 0.8, duree: 60}
+      - {quand: lancer, anim: ronde, modele: tambourin_lune, n: 3, taille: 0.5, duree: 40}
+  w:
+    remplace: {DARK_OAK_PLANKSx5-b29e: canne_comete}
+    effets:
+      - {quand: touche, anim: eclate, modele: tambourin_lune, taille: 0.8}
+  e:
+    effets:
+      - {quand: ruee, anim: traine, modele: lampion_etoile, n: 4, taille: 0.7}
+      - {quand: impact, anim: fonce, modele: lampion_etoile, n: 6, taille: 0.6}
+  r:
+    remplace: {DARK_OAK_PLANKSx5-b29e: canne_comete, DARK_OAK_PLANKSx16-4677: ronde_lampions}
+    effets:
+      - {quand: lancer, anim: porte, modele: boule_facettes, taille: 1.2, duree: 80}
+
+corail:
+  idee: "Danseur des coraux : fête de plage, perche-narval, maracas, crabe danseur et ronde d'anémones"
+  base:
+    verre: [CYAN_STAINED_GLASS, ORANGE_STAINED_GLASS, PINK_STAINED_GLASS]
+    blocs: [CYAN_CONCRETE, ORANGE_CONCRETE, SMOOTH_SANDSTONE]
+    lumiere: SEA_LANTERN
+    debris: [FIRE_CORAL_BLOCK, HORN_CORAL_BLOCK]
+    objets: [NAUTILUS_SHELL, TROPICAL_FISH]
+    arme: COPPER
+    son: "block.note_block.xylophone 1.3"
+  modeles:
+    perche_narval:                # perche de danse au bout en corne torsadée
+      - "SMOOTH_SANDSTONE 0 0 0.6 0.14 0.14 2.2"
+      - "ORANGE_CONCRETE 0 0 0 0.17 0.17 0.24"
+      - "ORANGE_CONCRETE 0 0 0.8 0.17 0.17 0.24"
+      - "LIGHT_BLUE_CONCRETE 0 0.02 1.9 0.4 0.4 0.6"
+      - "WHITE_CONCRETE 0 -0.12 1.92 0.42 0.16 0.58"
+      - "WHITE_CONCRETE 0 0.02 2.4 0.16 0.16 0.44"
+      - "PINK_CONCRETE 0 0.02 2.62 0.18 0.18 0.1"
+      - "WHITE_CONCRETE 0 0.02 2.82 0.09 0.09 0.34"
+      - "LIGHT_BLUE_CONCRETE 0.3 -0.04 1.8 0.26 0.06 0.24"
+      - "LIGHT_BLUE_CONCRETE -0.3 -0.04 1.8 0.26 0.06 0.24"
+      - "BLACK_CONCRETE 0 0.08 2.06 0.43 0.09 0.09"
+    maracas:                      # deux maracas en coquillage
+      - "SPRUCE_PLANKS 0.24 0.28 0 0.09 0.56 0.09"
+      - "ORANGE_CONCRETE 0.24 0.78 0 0.36 0.46 0.36"
+      - "WHITE_CONCRETE 0.24 0.78 0 0.38 0.1 0.38"
+      - "ORANGE_CONCRETE 0.24 1.05 0 0.2 0.12 0.2"
+      - "SPRUCE_PLANKS -0.24 0.44 0.1 0.09 0.56 0.09"
+      - "PINK_CONCRETE -0.24 0.94 0.1 0.36 0.46 0.36"
+      - "WHITE_CONCRETE -0.24 0.94 0.1 0.38 0.1 0.38"
+      - "PINK_CONCRETE -0.24 1.21 0.1 0.2 0.12 0.2"
+    crabe_danseur:                # crabe pinces en l'air, noeud papillon
+      - "ORANGE_CONCRETE 0 0.5 0 0.8 0.36 0.46"
+      - "SMOOTH_SANDSTONE 0 0.36 0.02 0.6 0.14 0.44"
+      - "BLACK_CONCRETE 0.16 0.76 0.14 0.12 0.18 0.12"
+      - "BLACK_CONCRETE -0.16 0.76 0.14 0.12 0.18 0.12"
+      - "ORANGE_CONCRETE 0.48 0.8 0 0.12 0.44 0.12"
+      - "ORANGE_CONCRETE -0.48 0.8 0 0.12 0.44 0.12"
+      - "RED_CONCRETE 0.48 1.14 0 0.34 0.26 0.2"
+      - "RED_CONCRETE -0.48 1.14 0 0.34 0.26 0.2"
+      - "RED_CONCRETE 0.6 1.34 0 0.1 0.2 0.16"
+      - "RED_CONCRETE -0.6 1.34 0 0.1 0.2 0.16"
+      - "ORANGE_CONCRETE 0.28 0.16 0 0.1 0.32 0.1"
+      - "ORANGE_CONCRETE -0.28 0.16 0 0.1 0.32 0.1"
+      - "PURPLE_CONCRETE 0.1 0.42 0.25 0.14 0.14 0.06"
+      - "PURPLE_CONCRETE -0.1 0.42 0.25 0.14 0.14 0.06"
+    collier_fleurs:               # collier de fleurs et de coquillages
+      - "PINK_CONCRETE 0 0.1 0.44 0.26 0.2 0.22"
+      - "YELLOW_CONCRETE 0.32 0.1 0.32 0.24 0.18 0.24"
+      - "WHITE_CONCRETE 0.44 0.1 0 0.22 0.2 0.26"
+      - "PINK_CONCRETE 0.32 0.1 -0.32 0.24 0.18 0.24"
+      - "YELLOW_CONCRETE 0 0.1 -0.44 0.26 0.2 0.22"
+      - "WHITE_CONCRETE -0.32 0.1 -0.32 0.24 0.18 0.24"
+      - "PINK_CONCRETE -0.44 0.1 0 0.22 0.2 0.26"
+      - "ORANGE_CONCRETE -0.32 0.1 0.32 0.24 0.18 0.24"
+    noix_coco:                    # noix de coco à paille et petit parasol
+      - "BROWN_CONCRETE 0 0.3 0 0.62 0.5 0.62"
+      - "BROWN_CONCRETE 0 0.3 0 0.5 0.6 0.5"
+      - "WHITE_CONCRETE 0 0.62 0 0.46 0.08 0.46"
+      - "LIGHT_BLUE_CONCRETE 0 0.65 0 0.34 0.06 0.34"
+      - "RED_CONCRETE 0.12 0.84 0.05 0.07 0.5 0.07 15"
+      - "SPRUCE_PLANKS -0.14 0.86 0 0.04 0.5 0.04"
+      - "PINK_CONCRETE -0.14 1.08 0 0.5 0.07 0.5"
+      - "YELLOW_CONCRETE -0.14 1.15 0 0.28 0.07 0.28"
+    ronde_anemones:               # huit anémones, tentacules levés
+      - "PINK_CONCRETE 2.8 0.35 0 0.4 0.7 0.4"
+      - "ORANGE_CONCRETE 2.8 0.8 0 0.2 0.36 0.2"
+      - "MAGENTA_CONCRETE 1.98 0.3 1.98 0.4 0.6 0.4"
+      - "YELLOW_CONCRETE 1.98 0.7 1.98 0.2 0.36 0.2"
+      - "PINK_CONCRETE 0 0.35 2.8 0.4 0.7 0.4"
+      - "ORANGE_CONCRETE 0 0.8 2.8 0.2 0.36 0.2"
+      - "MAGENTA_CONCRETE -1.98 0.3 1.98 0.4 0.6 0.4"
+      - "YELLOW_CONCRETE -1.98 0.7 1.98 0.2 0.36 0.2"
+      - "PINK_CONCRETE -2.8 0.35 0 0.4 0.7 0.4"
+      - "ORANGE_CONCRETE -2.8 0.8 0 0.2 0.36 0.2"
+      - "MAGENTA_CONCRETE -1.98 0.3 -1.98 0.4 0.6 0.4"
+      - "YELLOW_CONCRETE -1.98 0.7 -1.98 0.2 0.36 0.2"
+      - "PINK_CONCRETE 0 0.35 -2.8 0.4 0.7 0.4"
+      - "ORANGE_CONCRETE 0 0.8 -2.8 0.2 0.36 0.2"
+      - "MAGENTA_CONCRETE 1.98 0.3 -1.98 0.4 0.6 0.4"
+      - "YELLOW_CONCRETE 1.98 0.7 -1.98 0.2 0.36 0.2"
+  q:
+    effets:
+      - {quand: lancer, anim: ronde, modele: maracas, n: 3, taille: 0.6, duree: 50}
+  w:
+    remplace: {DARK_OAK_PLANKSx5-b29e: perche_narval}
+    effets:
+      - {quand: touche, anim: envole, modele: collier_fleurs, taille: 0.8}
+  e:
+    effets:
+      - {quand: ruee, anim: traine, modele: collier_fleurs, n: 4, taille: 0.8}
+      - {quand: impact, anim: tombe, modele: noix_coco, n: 4, taille: 0.9, duree: 18}
+  r:
+    remplace: {DARK_OAK_PLANKSx5-b29e: perche_narval, DARK_OAK_PLANKSx16-4677: ronde_anemones}
+    effets:
+      - {quand: impact, anim: jaillit, modele: crabe_danseur, n: 4, taille: 1, duree: 40}

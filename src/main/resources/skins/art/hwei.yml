@@ -1,0 +1,199 @@
+# Hwei : l'encre du ciel, ou l'encre des sous-bois
+# Ses couleurs disent quel sujet est ouvert : le verre et les blocs ne changent pas en jeu, tout passe par les modèles.
+nuit:
+  idee: "Calligraphe de la nuit étoilée : il trempe sa plume dans la lune et écrit des constellations"
+  base:
+    verre: [BLACK_STAINED_GLASS, BLUE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [BLACK_CONCRETE, BLUE_CONCRETE, YELLOW_CONCRETE]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [LAPIS_BLOCK, BLUE_CONCRETE]
+    objets: [GLOW_INK_SAC, GLOWSTONE_DUST]
+    arme: GOLDEN
+    son: "item.book.page_turn 0.7"
+  modeles:
+    comete:
+      - "YELLOW_CONCRETE 0 0.4 0.45 0.62 0.62 0.62"
+      - "WHITE_CONCRETE 0 0.4 0.5 0.44 0.72 0.44"
+      - "WHITE_CONCRETE 0 0.4 0.5 0.72 0.44 0.43"
+      - "ORANGE_CONCRETE 0 0.4 -0.05 0.44 0.44 0.5"
+      - "BLUE_CONCRETE 0 0.4 -0.5 0.3 0.3 0.5"
+      - "LIGHT_BLUE_CONCRETE 0.2 0.52 -0.5 0.1 0.1 0.8"
+      - "LIGHT_BLUE_CONCRETE -0.2 0.3 -0.5 0.1 0.1 0.8"
+      - "LIGHT_BLUE_CONCRETE 0 0.4 -0.95 0.14 0.14 0.5"
+    plume:
+      - "BLACK_CONCRETE 0 0.12 -0.3 0.06 0.24 0.06 25"
+      - "GOLD_BLOCK 0 0.3 -0.21 0.12 0.24 0.12 25"
+      - "BLUE_CONCRETE 0 0.85 0.05 0.07 1.1 0.07 25"
+      - "WHITE_CONCRETE 0 0.9 -0.06 0.05 0.7 0.24 25"
+      - "WHITE_CONCRETE 0 0.94 0.24 0.05 0.8 0.26 25"
+      - "LIGHT_BLUE_CONCRETE 0 1.34 0.24 0.06 0.3 0.36 25"
+      - "WHITE_CONCRETE 0 1.52 0.34 0.05 0.2 0.18 25"
+    lune_encrier:
+      - "YELLOW_CONCRETE 0 0.16 0 0.8 0.24 0.3"
+      - "YELLOW_CONCRETE 0.42 0.42 0 0.28 0.46 0.3"
+      - "YELLOW_CONCRETE 0.36 0.76 0 0.2 0.36 0.28"
+      - "YELLOW_CONCRETE -0.42 0.36 0 0.24 0.3 0.28"
+      - "BLUE_CONCRETE -0.06 0.46 0 0.42 0.36 0.4"
+      - "BLACK_CONCRETE -0.06 0.67 0 0.3 0.1 0.3"
+      - "WHITE_CONCRETE -0.02 0.95 0 0.08 0.56 0.08 20"
+      - "WHITE_CONCRETE 0.24 1.02 0 0.2 0.16 0.24"
+    oeil_lune:
+      - "WHITE_CONCRETE 0 0.6 0 0.8 1 0.8"
+      - "WHITE_CONCRETE 0 0.6 0 1 0.8 0.79"
+      - "LIGHT_GRAY_CONCRETE 0.32 0.96 0.3 0.2 0.16 0.24"
+      - "LIGHT_GRAY_CONCRETE -0.36 0.28 0.32 0.24 0.18 0.18"
+      - "BLUE_CONCRETE 0 0.6 0.42 0.5 0.5 0.1"
+      - "BLACK_CONCRETE 0 0.6 0.47 0.22 0.36 0.1"
+      - "YELLOW_CONCRETE 0.1 0.7 0.53 0.09 0.09 0.05"
+      - "BLUE_CONCRETE 0 1.04 0.1 1.06 0.14 0.8 -10"
+    masque_nuit:
+      - "BLUE_CONCRETE 0 0.6 0 1 1.1 0.24"
+      - "BLUE_CONCRETE 0 0.6 0.02 1.2 0.7 0.2"
+      - "YELLOW_CONCRETE 0.28 0.75 0.13 0.3 0.12 0.08"
+      - "YELLOW_CONCRETE -0.28 0.75 0.13 0.3 0.12 0.08"
+      - "YELLOW_CONCRETE 0.2 0.86 0.13 0.12 0.12 0.07"
+      - "YELLOW_CONCRETE -0.2 0.86 0.13 0.12 0.12 0.07"
+      - "BLACK_CONCRETE 0 0.34 0.13 0.56 0.26 0.08"
+      - "WHITE_CONCRETE 0.16 0.42 0.17 0.12 0.12 0.05"
+      - "WHITE_CONCRETE -0.16 0.42 0.17 0.12 0.12 0.05"
+      - "BLACK_CONCRETE 0 0.6 -0.4 0.8 0.8 0.6"
+      - "BLACK_CONCRETE 0 0.6 -0.9 0.4 0.4 0.5"
+    parchemin:
+      - "WHITE_CONCRETE 0 0.65 0 0.9 1 0.08"
+      - "SMOOTH_SANDSTONE 0 1.2 0 1.06 0.18 0.2"
+      - "SMOOTH_SANDSTONE 0 0.1 0 1.06 0.18 0.2"
+      - "GOLD_BLOCK 0.6 1.2 0 0.14 0.24 0.24"
+      - "GOLD_BLOCK -0.6 1.2 0 0.14 0.24 0.24"
+      - "GOLD_BLOCK 0.6 0.1 0 0.14 0.24 0.24"
+      - "GOLD_BLOCK -0.6 0.1 0 0.14 0.24 0.24"
+      - "BLUE_CONCRETE 0 0.65 0.05 0.72 0.8 0.04"
+      - "YELLOW_CONCRETE 0.2 0.9 0.08 0.12 0.12 0.04"
+      - "YELLOW_CONCRETE -0.16 0.76 0.08 0.12 0.12 0.04"
+      - "YELLOW_CONCRETE 0.04 0.5 0.08 0.12 0.12 0.04"
+      - "YELLOW_CONCRETE -0.22 0.36 0.08 0.12 0.12 0.04"
+    telescope:
+      - "BLUE_CONCRETE 0 1.15 0.3 0.4 0.4 0.8 -30"
+      - "GOLD_BLOCK 0 1.38 0.7 0.48 0.48 0.14 -30"
+      - "LIGHT_BLUE_CONCRETE 0 1.42 0.78 0.34 0.34 0.08 -30"
+      - "GOLD_BLOCK 0 0.88 -0.17 0.28 0.28 0.5 -30"
+      - "BLACK_CONCRETE 0 0.72 -0.46 0.18 0.18 0.2 -30"
+      - "SPRUCE_PLANKS 0 0.45 0.32 0.1 0.95 0.1 -28"
+      - "SPRUCE_PLANKS 0.22 0.45 -0.05 0.1 0.92 0.1 20"
+      - "SPRUCE_PLANKS -0.22 0.45 -0.05 0.1 0.92 0.1 20"
+  q:
+    remplace: {SHROOMLIGHTx5-2cca: comete, BLACK_CONCRETEx8-75d4: masque_nuit}
+    effets:
+      - {quand: lancer, anim: ronde, modele: plume, n: 3, taille: 0.45}
+  w:
+    remplace: {WHITE_CONCRETEx7-eb5a: oeil_lune}
+    effets:
+      - {quand: lancer, anim: porte, modele: lune_encrier, taille: 0.7}
+  e:
+    effets:
+      - {quand: lancer, anim: envole, modele: plume, n: 2, taille: 0.7}
+      - {quand: lancer, anim: jaillit, modele: telescope, taille: 0.7}
+  r:
+    remplace: {BLACK_CONCRETEx5-83cd: comete}
+    effets:
+      - {quand: lancer, anim: porte, modele: parchemin, taille: 0.9}
+      - {quand: impact, anim: fonce, modele: parchemin, n: 6, taille: 0.8}
+      - {quand: impact, anim: tombe, modele: lune_encrier, taille: 2, duree: 24}
+
+automne:
+  idee: "Calligraphe d'automne : hérisson porte-plumes, encre de noix et grand livre des feuilles"
+  base:
+    verre: [BROWN_STAINED_GLASS, ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [BROWN_CONCRETE, ORANGE_CONCRETE, YELLOW_CONCRETE]
+    lumiere: SHROOMLIGHT
+    debris: [ORANGE_TERRACOTTA, OAK_PLANKS]
+    objets: [WRITABLE_BOOK, INK_SAC]
+    arme: WOODEN
+    son: "block.azalea_leaves.break 0.9"
+  modeles:
+    herisson:
+      - "BROWN_CONCRETE 0 0.34 -0.12 0.7 0.56 0.8"
+      - "SMOOTH_SANDSTONE 0 0.28 0.38 0.46 0.36 0.3"
+      - "BLACK_CONCRETE 0 0.28 0.56 0.12 0.12 0.1"
+      - "BLACK_CONCRETE 0.14 0.4 0.53 0.08 0.08 0.04"
+      - "BLACK_CONCRETE -0.14 0.4 0.53 0.08 0.08 0.04"
+      - "WHITE_CONCRETE 0 0.82 -0.1 0.08 0.6 0.16 -25"
+      - "ORANGE_CONCRETE 0.24 0.78 -0.1 0.08 0.6 0.16 -25"
+      - "RED_CONCRETE -0.24 0.78 -0.1 0.08 0.6 0.16 -25"
+      - "YELLOW_CONCRETE 0.12 0.7 -0.4 0.08 0.6 0.16 -45"
+      - "WHITE_CONCRETE -0.12 0.7 -0.4 0.08 0.6 0.16 -45"
+      - "SMOOTH_SANDSTONE 0 0.05 0 0.5 0.1 0.6"
+    encrier_gland:
+      - "ORANGE_TERRACOTTA 0 0.34 0 0.56 0.5 0.56"
+      - "ORANGE_TERRACOTTA 0 0.08 0 0.3 0.14 0.3"
+      - "BROWN_CONCRETE 0 0.66 0 0.74 0.2 0.74"
+      - "BLACK_CONCRETE 0 0.75 0 0.5 0.08 0.5"
+      - "BROWN_CONCRETE 0.31 0.86 0 0.09 0.24 0.12"
+      - "WHITE_CONCRETE -0.05 1.05 0 0.09 0.6 0.09 -20"
+      - "RED_CONCRETE -0.05 1.36 -0.12 0.1 0.44 0.24 -20"
+    pinceau_feu:
+      - "OAK_PLANKS 0 0.3 -0.65 0.16 0.16 1"
+      - "GOLD_BLOCK 0 0.3 -0.06 0.26 0.26 0.24"
+      - "RED_CONCRETE 0 0.3 0.22 0.4 0.4 0.4"
+      - "ORANGE_CONCRETE 0 0.3 0.52 0.32 0.32 0.32"
+      - "YELLOW_CONCRETE 0 0.3 0.76 0.18 0.18 0.24"
+      - "RED_CONCRETE 0 0.3 -1.2 0.2 0.2 0.12"
+    epouvantail:
+      - "HAY_BLOCK 0 0.55 0 0.8 0.74 0.4"
+      - "BLACK_CONCRETE 0.2 0.64 0.21 0.18 0.18 0.06"
+      - "BLACK_CONCRETE -0.2 0.64 0.21 0.18 0.18 0.06"
+      - "BLACK_CONCRETE 0 0.36 0.21 0.5 0.07 0.06"
+      - "BLACK_CONCRETE 0.16 0.36 0.22 0.05 0.16 0.06"
+      - "BLACK_CONCRETE -0.16 0.36 0.22 0.05 0.16 0.06"
+      - "ORANGE_CONCRETE 0 0.5 0.28 0.12 0.12 0.2"
+      - "BROWN_CONCRETE 0 0.96 0 1.24 0.1 0.8"
+      - "BROWN_CONCRETE 0 1.14 0 0.66 0.3 0.5"
+      - "BROWN_CONCRETE 0 1.36 -0.06 0.36 0.2 0.3"
+      - "RED_CONCRETE 0 1.05 0 0.7 0.1 0.54"
+      - "RED_CONCRETE 0 0.14 -0.05 0.9 0.14 0.5"
+    livre_machoire:
+      - "RED_CONCRETE 0 0.2 0 3 0.12 1"
+      - "WHITE_CONCRETE 0 0.09 0.06 2.8 0.14 0.84"
+      - "SMOOTH_SANDSTONE 0 0.0 0.1 2.6 0.08 0.7"
+      - "GOLD_BLOCK 1.38 0.2 0.38 0.3 0.16 0.3"
+      - "GOLD_BLOCK -1.38 0.2 0.38 0.3 0.16 0.3"
+      - "GOLD_BLOCK 0 0.27 0 0.9 0.06 0.4"
+      - "ORANGE_CONCRETE 0.4 0.1 0.55 0.16 0.08 0.4"
+    loupe:
+      - "GOLD_BLOCK 0 1.36 0 0.7 0.14 0.16"
+      - "GOLD_BLOCK 0 0.62 0 0.7 0.14 0.16"
+      - "GOLD_BLOCK 0.4 0.99 0 0.14 0.66 0.16"
+      - "GOLD_BLOCK -0.4 0.99 0 0.14 0.66 0.16"
+      - "LIGHT_BLUE_STAINED_GLASS 0 0.99 0 0.7 0.64 0.06"
+      - "BLACK_CONCRETE 0 0.99 0.02 0.3 0.3 0.08"
+      - "WHITE_CONCRETE 0.07 1.07 0.07 0.1 0.1 0.03"
+      - "BROWN_CONCRETE 0 0.26 0 0.18 0.6 0.18"
+    grand_livre:
+      - "BROWN_CONCRETE 0 0.08 0 1.7 0.1 1.2"
+      - "WHITE_CONCRETE 0.4 0.2 0 0.74 0.16 1.06"
+      - "WHITE_CONCRETE -0.4 0.2 0 0.74 0.16 1.06"
+      - "RED_CONCRETE 0 0.17 0 0.08 0.12 1.24"
+      - "ORANGE_CONCRETE 0.4 0.3 0.05 0.4 0.06 0.3"
+      - "ORANGE_CONCRETE 0.4 0.3 0.05 0.18 0.07 0.62"
+      - "BROWN_CONCRETE 0.4 0.3 -0.34 0.06 0.06 0.24"
+      - "BLACK_CONCRETE -0.4 0.3 0.3 0.5 0.05 0.07"
+      - "BLACK_CONCRETE -0.4 0.3 0.1 0.5 0.05 0.07"
+      - "BLACK_CONCRETE -0.4 0.3 -0.1 0.5 0.05 0.07"
+      - "BLACK_CONCRETE -0.45 0.3 -0.3 0.4 0.05 0.07"
+  q:
+    remplace: {SHROOMLIGHTx5-2cca: pinceau_feu, BLACK_CONCRETEx8-75d4: epouvantail}
+    effets:
+      - {quand: lancer, anim: jaillit, modele: encrier_gland, taille: 0.8}
+  w:
+    remplace: {WHITE_CONCRETEx7-eb5a: loupe}
+    effets:
+      - {quand: lancer, anim: tourne, modele: herisson, taille: 0.7}
+  e:
+    remplace: {BLACK_CONCRETEx7-1412: livre_machoire}
+    effets:
+      - {quand: lancer, anim: porte, modele: encrier_gland, taille: 0.7}
+  r:
+    remplace: {BLACK_CONCRETEx5-83cd: epouvantail}
+    effets:
+      - {quand: impact, anim: jaillit, modele: grand_livre, taille: 2.4, duree: 26}
+      - {quand: impact, anim: couronne, modele: herisson, n: 6, taille: 0.8}
+      - {quand: lancer, anim: porte, modele: grand_livre, taille: 0.6}

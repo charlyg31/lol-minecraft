@@ -1,0 +1,196 @@
+# Gragas : deux sommeliers, deux caves
+nuit:
+  idee: "Sommelier de la nuit étoilée : cave à ciel ouvert, raisins-planètes et bouchons-comètes"
+  base:
+    verre: [BLUE_STAINED_GLASS, PURPLE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [BLUE_CONCRETE, PURPLE_CONCRETE, YELLOW_CONCRETE]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [PURPLE_WOOL, BLUE_CONCRETE]
+    objets: [POTION, GLOWSTONE_DUST]
+    arme: GOLDEN
+    son: "item.bottle.empty 0.8"
+  modeles:
+    fut_de_lune:
+      - "BLUE_CONCRETE 0 0.5 0 0.8 0.8 1.2"
+      - "BLUE_CONCRETE 0 0.5 0 1 0.6 1"
+      - "BLUE_CONCRETE 0 0.5 0 0.6 1 1"
+      - "GOLD_BLOCK 0 0.5 0.4 0.94 0.94 0.1"
+      - "GOLD_BLOCK 0 0.5 -0.4 0.94 0.94 0.1"
+      - "YELLOW_CONCRETE -0.14 0.5 0.62 0.12 0.44 0.06"
+      - "YELLOW_CONCRETE 0 0.68 0.62 0.2 0.12 0.06"
+      - "YELLOW_CONCRETE 0 0.32 0.62 0.2 0.12 0.06"
+      - "WHITE_CONCRETE 0.18 0.56 0.62 0.08 0.08 0.06"
+      - "SPRUCE_PLANKS 0 1.04 0 0.2 0.12 0.2"
+    verre_de_nuit:
+      - "WHITE_CONCRETE 0 0.04 0 0.5 0.08 0.5"
+      - "WHITE_CONCRETE 0 0.34 0 0.08 0.56 0.08"
+      - "PURPLE_CONCRETE 0 0.8 0 0.46 0.36 0.46"
+      - "WHITE_STAINED_GLASS 0 0.92 0 0.56 0.66 0.56"
+      - "YELLOW_CONCRETE 0.1 0.9 0.3 0.08 0.08 0.04"
+      - "YELLOW_CONCRETE -0.12 0.76 0.3 0.07 0.07 0.04"
+      - "YELLOW_CONCRETE 0.14 1.3 0 0.12 0.12 0.12"
+      - "YELLOW_CONCRETE -0.1 1.45 0.05 0.08 0.08 0.08"
+    bouchon_comete:
+      - "STRIPPED_OAK_WOOD 0 0.3 0.3 0.4 0.4 0.4"
+      - "STRIPPED_OAK_WOOD 0 0.3 0.6 0.54 0.54 0.3"
+      - "GOLD_BLOCK 0 0.3 0.42 0.44 0.1 0.44"
+      - "YELLOW_CONCRETE 0 0.3 -0.1 0.28 0.28 0.5"
+      - "ORANGE_CONCRETE 0.12 0.36 -0.5 0.12 0.12 0.5"
+      - "ORANGE_CONCRETE -0.12 0.24 -0.45 0.12 0.12 0.5"
+      - "WHITE_CONCRETE 0 0.32 -0.85 0.08 0.08 0.4"
+    tire_bouchon:
+      - "SPRUCE_PLANKS 0 1.2 0 0.8 0.2 0.2"
+      - "GOLD_BLOCK 0.36 1.2 0 0.08 0.24 0.24"
+      - "GOLD_BLOCK -0.36 1.2 0 0.08 0.24 0.24"
+      - "IRON_BLOCK 0 0.98 0 0.1 0.3 0.1"
+      - "IRON_BLOCK 0.09 0.8 0 0.2 0.09 0.09"
+      - "IRON_BLOCK -0.09 0.67 0 0.2 0.09 0.09"
+      - "IRON_BLOCK 0.09 0.54 0 0.2 0.09 0.09"
+      - "IRON_BLOCK -0.09 0.41 0 0.2 0.09 0.09"
+      - "IRON_BLOCK 0.09 0.28 0 0.2 0.09 0.09"
+      - "IRON_BLOCK 0 0.14 0 0.07 0.24 0.07"
+    raisin_planetes:
+      - "GREEN_CONCRETE 0 1.25 0 0.08 0.3 0.08"
+      - "LIME_CONCRETE 0.2 1.2 0 0.4 0.06 0.3"
+      - "PURPLE_CONCRETE 0.24 0.95 0 0.34 0.34 0.34"
+      - "BLUE_CONCRETE -0.24 0.95 0 0.34 0.34 0.34"
+      - "MAGENTA_CONCRETE 0 0.93 0.26 0.32 0.32 0.32"
+      - "PURPLE_CONCRETE 0.14 0.62 0.1 0.34 0.34 0.34"
+      - "MAGENTA_CONCRETE -0.18 0.62 0.05 0.32 0.32 0.32"
+      - "BLUE_CONCRETE 0 0.3 0.08 0.32 0.32 0.32"
+      - "YELLOW_CONCRETE 0 0.93 0.26 0.56 0.05 0.44"
+      - "WHITE_CONCRETE 0 0.3 0.08 0.52 0.05 0.44"
+    magnum_etoile:
+      - "GREEN_CONCRETE 0 0.6 0 0.7 1.2 0.7"
+      - "GREEN_CONCRETE 0 1.3 0 0.5 0.24 0.5"
+      - "GREEN_CONCRETE 0 1.6 0 0.28 0.5 0.28"
+      - "GOLD_BLOCK 0 1.84 0 0.34 0.36 0.34"
+      - "BLUE_CONCRETE 0 0.62 0 0.73 0.62 0.73"
+      - "YELLOW_CONCRETE 0 0.64 0.36 0.14 0.42 0.05"
+      - "YELLOW_CONCRETE 0 0.64 0.36 0.42 0.14 0.05"
+      - "YELLOW_CONCRETE 0 0.64 0.36 0.26 0.26 0.06"
+      - "STRIPPED_OAK_WOOD 0 2.1 0 0.24 0.2 0.24"
+  q:
+    remplace: {BARRELx6-6e9e: fut_de_lune}
+    effets:
+      - {quand: impact, anim: fonce, modele: raisin_planetes, n: 5, taille: 0.6}
+  w:
+    effets:
+      - {quand: lancer, anim: porte, modele: verre_de_nuit, taille: 0.9, duree: 30}
+      - {quand: zone, anim: ronde, modele: raisin_planetes, n: 3, taille: 0.45, duree: 50}
+  e:
+    effets:
+      - {quand: ruee, anim: traine, modele: tire_bouchon, n: 4, taille: 0.8}
+      - {quand: impact, anim: eclate, modele: verre_de_nuit, n: 3, taille: 0.7}
+  r:
+    remplace: {BARRELx6-6e9e: magnum_etoile}
+    effets:
+      - {quand: impact, anim: fonce, modele: bouchon_comete, n: 9, taille: 1}
+      - {quand: impact, anim: jaillit, modele: magnum_etoile, taille: 1.3, duree: 24}
+
+cristal:
+  idee: "Sommelier de cristal : vin de glace, carafes taillées et lustre qui dégringole"
+  base:
+    verre: [CYAN_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [CYAN_CONCRETE, LIGHT_BLUE_CONCRETE, QUARTZ_BLOCK]
+    lumiere: SEA_LANTERN
+    debris: [PACKED_ICE, DIAMOND_BLOCK]
+    objets: [GLASS_BOTTLE, DIAMOND]
+    arme: DIAMOND
+    son: "block.glass.break 1.4"
+  modeles:
+    carafe_taillee:
+      - "RED_CONCRETE 0 0.3 0 0.9 0.42 0.9"
+      - "LIGHT_BLUE_STAINED_GLASS 0 0.34 0 1.06 0.66 1.06"
+      - "PACKED_ICE 0 0.82 0 0.5 0.32 0.5"
+      - "PACKED_ICE 0 1.1 0 0.28 0.36 0.28"
+      - "WHITE_CONCRETE 0 1.28 0 0.44 0.08 0.44"
+      - "DIAMOND_BLOCK 0 1.45 0 0.3 0.26 0.3"
+      - "WHITE_CONCRETE 0.5 0.34 0.5 0.1 0.6 0.1"
+      - "WHITE_CONCRETE -0.5 0.34 0.5 0.1 0.6 0.1"
+      - "WHITE_CONCRETE 0.5 0.34 -0.5 0.1 0.6 0.1"
+      - "WHITE_CONCRETE -0.5 0.34 -0.5 0.1 0.6 0.1"
+    coupes_empilees:
+      - "PACKED_ICE 0.32 0.18 0 0.1 0.36 0.1"
+      - "WHITE_CONCRETE 0.32 0.42 0 0.52 0.14 0.42"
+      - "PINK_CONCRETE 0.32 0.5 0 0.42 0.04 0.32"
+      - "PACKED_ICE -0.32 0.18 0 0.1 0.36 0.1"
+      - "WHITE_CONCRETE -0.32 0.42 0 0.52 0.14 0.42"
+      - "PINK_CONCRETE -0.32 0.5 0 0.42 0.04 0.32"
+      - "WHITE_CONCRETE 0 0.55 0 0.4 0.05 0.34"
+      - "PACKED_ICE 0 0.72 0 0.1 0.32 0.1"
+      - "WHITE_CONCRETE 0 0.94 0 0.56 0.14 0.44"
+      - "PINK_CONCRETE 0 1.02 0 0.46 0.04 0.34"
+      - "RED_CONCRETE 0.08 1.1 0 0.14 0.14 0.14"
+    plateau_argent:
+      - "IRON_BLOCK 0 0.1 0 1.3 0.08 0.8"
+      - "IRON_BLOCK 0.7 0.16 0 0.12 0.1 0.36"
+      - "IRON_BLOCK -0.7 0.16 0 0.12 0.1 0.36"
+      - "IRON_BLOCK 0 0.32 0 0.86 0.36 0.66"
+      - "IRON_BLOCK 0 0.56 0 0.6 0.16 0.44"
+      - "DIAMOND_BLOCK 0 0.72 0 0.16 0.18 0.16"
+      - "WHITE_CONCRETE 0.24 0.38 0.34 0.12 0.24 0.03"
+    grappe_de_givre:
+      - "SPRUCE_PLANKS 0 1.3 0 0.08 0.28 0.08"
+      - "CYAN_CONCRETE 0.18 1.18 0 0.38 0.07 0.28"
+      - "DIAMOND_BLOCK 0.22 0.95 0 0.32 0.32 0.32"
+      - "BLUE_ICE -0.22 0.95 0 0.32 0.32 0.32"
+      - "WHITE_CONCRETE 0 0.92 0.24 0.3 0.3 0.3"
+      - "BLUE_ICE 0.14 0.64 0.08 0.3 0.3 0.3"
+      - "DIAMOND_BLOCK -0.16 0.64 0.06 0.3 0.3 0.3"
+      - "WHITE_CONCRETE 0 0.38 0.06 0.26 0.26 0.26"
+      - "PACKED_ICE 0 0.14 0.06 0.1 0.26 0.1"
+    seau_a_glace:
+      - "IRON_BLOCK 0 0.3 0 0.7 0.6 0.7"
+      - "WHITE_CONCRETE 0 0.6 0 0.84 0.1 0.84"
+      - "BLUE_ICE 0.2 0.7 0.2 0.24 0.22 0.24"
+      - "PACKED_ICE -0.2 0.72 0.2 0.22 0.22 0.22"
+      - "BLUE_ICE 0.2 0.7 -0.2 0.22 0.2 0.22"
+      - "GREEN_CONCRETE -0.08 0.9 -0.1 0.26 0.5 0.26 -15"
+      - "GREEN_CONCRETE -0.08 1.25 -0.2 0.13 0.3 0.13 -15"
+      - "GOLD_BLOCK -0.08 1.42 -0.24 0.16 0.18 0.16 -15"
+      - "GOLD_BLOCK 0.4 0.46 0 0.08 0.2 0.24"
+      - "GOLD_BLOCK -0.4 0.46 0 0.08 0.2 0.24"
+    lustre_de_cave:
+      - "GOLD_BLOCK 0 1.5 0 0.1 0.7 0.1"
+      - "GOLD_BLOCK 0 1.12 0 1.5 0.1 0.12"
+      - "GOLD_BLOCK 0 1.12 0 0.12 0.1 1.5"
+      - "OCHRE_FROGLIGHT 0.7 1.3 0 0.16 0.28 0.16"
+      - "OCHRE_FROGLIGHT -0.7 1.3 0 0.16 0.28 0.16"
+      - "OCHRE_FROGLIGHT 0 1.3 0.7 0.16 0.28 0.16"
+      - "OCHRE_FROGLIGHT 0 1.3 -0.7 0.16 0.28 0.16"
+      - "DIAMOND_BLOCK 0.7 0.88 0 0.12 0.36 0.12"
+      - "DIAMOND_BLOCK -0.7 0.88 0 0.12 0.36 0.12"
+      - "DIAMOND_BLOCK 0 0.88 0.7 0.12 0.36 0.12"
+      - "DIAMOND_BLOCK 0 0.88 -0.7 0.12 0.36 0.12"
+      - "PACKED_ICE 0 0.86 0 0.6 0.36 0.6"
+      - "DIAMOND_BLOCK 0 0.58 0 0.36 0.24 0.36"
+      - "WHITE_CONCRETE 0 0.36 0 0.16 0.24 0.16"
+    fontaine_a_vin:
+      - "QUARTZ_BLOCK 0 0.1 0 1.2 0.2 1.2"
+      - "RED_CONCRETE 0 0.21 0 1 0.05 1"
+      - "PACKED_ICE 0 0.45 0 0.24 0.5 0.24"
+      - "QUARTZ_BLOCK 0 0.72 0 0.8 0.14 0.8"
+      - "RED_CONCRETE 0 0.8 0 0.64 0.05 0.64"
+      - "PACKED_ICE 0 0.98 0 0.16 0.34 0.16"
+      - "QUARTZ_BLOCK 0 1.16 0 0.46 0.12 0.46"
+      - "RED_CONCRETE 0 1.3 0 0.14 0.24 0.14"
+      - "RED_CONCRETE 0.38 0.48 0.3 0.07 0.52 0.07"
+      - "RED_CONCRETE -0.38 0.48 0.3 0.07 0.52 0.07"
+  q:
+    verre: [RED_STAINED_GLASS, PINK_STAINED_GLASS, WHITE_STAINED_GLASS]
+    remplace: {BARRELx6-6e9e: carafe_taillee}
+    effets:
+      - {quand: impact, anim: envole, modele: grappe_de_givre, n: 3, taille: 0.8}
+  w:
+    effets:
+      - {quand: lancer, anim: porte, modele: coupes_empilees, taille: 1, duree: 40}
+  e:
+    effets:
+      - {quand: ruee, anim: traine, modele: grappe_de_givre, n: 4, taille: 0.7}
+      - {quand: impact, anim: eclate, modele: plateau_argent, taille: 1.2}
+  r:
+    remplace: {BARRELx6-6e9e: seau_a_glace}
+    effets:
+      - {quand: impact, anim: tombe, modele: lustre_de_cave, taille: 2, duree: 26}
+      - {quand: zone, anim: couronne, modele: fontaine_a_vin, n: 6, taille: 0.6, duree: 30}

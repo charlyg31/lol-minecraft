@@ -1,0 +1,185 @@
+# Aphelios : deux imprimeurs, deux ateliers
+royal:
+  idee: "Imprimeur royal : la gazette du palais, plume d'or, édits scellés et grande presse"
+  base:
+    verre: [RED_STAINED_GLASS, YELLOW_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [DARK_OAK_PLANKS, RED_CONCRETE, WHITE_CONCRETE]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [WHITE_WOOL, RED_WOOL]
+    objets: [PAPER, WRITABLE_BOOK]
+    arme: GOLDEN
+    son: "item.book.page_turn 0.8"
+  modeles:
+    plume:
+      - "BONE_BLOCK 0 0 0 0.07 0.07 2.5"
+      - "GOLD_BLOCK 0 0 1.35 0.16 0.12 0.4"
+      - "BLACK_CONCRETE 0 0 1.62 0.08 0.07 0.2"
+      - "WHITE_WOOL 0.17 0 -0.35 0.28 0.05 1.1"
+      - "WHITE_WOOL -0.17 0 -0.35 0.28 0.05 1.1"
+      - "WHITE_WOOL 0.13 0.01 -1.1 0.24 0.07 0.5"
+      - "WHITE_WOOL -0.13 0.01 -1.1 0.24 0.07 0.5"
+      - "RED_WOOL 0 0.02 -1.35 0.3 0.06 0.4"
+    cachet:
+      - "RED_CONCRETE 0 0.8 0 1.6 0.8 0.3"
+      - "RED_CONCRETE 0 0.8 0 0.8 1.6 0.28"
+      - "RED_CONCRETE 0 0.8 0 1.3 1.3 0.26"
+      - "GOLD_BLOCK 0 0.55 0 0.84 0.18 0.44"
+      - "GOLD_BLOCK 0 0.8 0 0.18 0.5 0.42"
+      - "GOLD_BLOCK 0.32 0.75 0 0.18 0.34 0.42"
+      - "GOLD_BLOCK -0.32 0.75 0 0.18 0.34 0.42"
+      - "LIGHT_BLUE_CONCRETE 0 1.12 0 0.16 0.18 0.46"
+      - "LIGHT_BLUE_CONCRETE 0.32 0.98 0 0.14 0.14 0.46"
+      - "LIGHT_BLUE_CONCRETE -0.32 0.98 0 0.14 0.14 0.46"
+    presse:
+      - "DARK_OAK_PLANKS 0 0.15 0 1.5 0.3 1"
+      - "SPRUCE_PLANKS 0.62 1 0 0.2 1.5 0.3"
+      - "SPRUCE_PLANKS -0.62 1 0 0.2 1.5 0.3"
+      - "DARK_OAK_PLANKS 0 1.75 0 1.6 0.25 0.4"
+      - "IRON_BLOCK 0 1.3 0 0.18 0.8 0.18"
+      - "GOLD_BLOCK 0.1 1.25 0.3 0.1 0.1 0.8"
+      - "IRON_BLOCK 0 0.85 0 0.9 0.16 0.8"
+      - "WHITE_CONCRETE 0 0.34 0.1 0.8 0.06 1"
+      - "RED_CONCRETE 0 0.38 0.45 0.4 0.04 0.12"
+      - "GOLD_BLOCK 0 1.97 0 0.3 0.2 0.3"
+    edit:
+      - "SMOOTH_SANDSTONE 0 0.65 0 0.8 1 0.06"
+      - "BONE_BLOCK 0 1.2 0 0.94 0.18 0.18"
+      - "BONE_BLOCK 0 0.1 0 0.94 0.18 0.18"
+      - "BLACK_CONCRETE 0 0.98 0.02 0.55 0.06 0.06"
+      - "BLACK_CONCRETE 0 0.82 0.02 0.55 0.06 0.06"
+      - "BLACK_CONCRETE -0.1 0.66 0.02 0.35 0.06 0.06"
+      - "RED_CONCRETE 0.18 0.4 0.04 0.26 0.26 0.1"
+      - "RED_WOOL 0.18 0.22 0.02 0.1 0.24 0.08"
+    gazettes:
+      - "WHITE_CONCRETE 0 0.1 0 0.9 0.18 0.7"
+      - "LIGHT_GRAY_CONCRETE 0 0.22 0 0.86 0.06 0.66"
+      - "WHITE_CONCRETE 0.03 0.34 0 0.9 0.18 0.7"
+      - "RED_WOOL 0 0.26 0 0.12 0.4 0.76"
+      - "RED_WOOL 0 0.25 0 0.98 0.38 0.12"
+      - "GOLD_BLOCK 0 0.5 0 0.22 0.12 0.22"
+    tampon:
+      - "RED_CONCRETE 0 0.05 0 0.66 0.1 0.44"
+      - "DARK_OAK_PLANKS 0 0.2 0 0.7 0.2 0.48"
+      - "GOLD_BLOCK 0 0.35 0 0.3 0.1 0.3"
+      - "SPRUCE_PLANKS 0 0.58 0 0.16 0.4 0.16"
+      - "SPRUCE_PLANKS 0 0.88 0 0.34 0.3 0.34"
+    pupitre:
+      - "DARK_OAK_PLANKS 0 0.08 0 0.7 0.16 0.7"
+      - "SPRUCE_PLANKS 0 0.6 0 0.2 0.95 0.2"
+      - "DARK_OAK_PLANKS 0 1.15 0 0.95 0.1 0.7 35"
+      - "WHITE_CONCRETE 0.21 1.22 0.03 0.38 0.05 0.55 35"
+      - "WHITE_CONCRETE -0.21 1.22 0.03 0.38 0.05 0.55 35"
+      - "RED_WOOL 0 1.24 0.03 0.05 0.06 0.6 35"
+      - "GOLD_BLOCK 0 1.5 -0.32 0.2 0.2 0.16"
+  p:
+    projectile: {modele: edit, taille: 1, roule: true}
+  q:
+    remplace: {SEA_LANTERNx4-5909: plume, QUARTZ_BLOCKx7-920f: pupitre}
+    effets:
+      - {quand: impact, anim: tombe, modele: tampon, taille: 1.2, duree: 14}
+      - {quand: touche, anim: envole, modele: edit, taille: 0.6}
+  w:
+    effets:
+      - {quand: lancer, anim: ronde, modele: gazettes, n: 3, taille: 0.6}
+  e:
+    son: "block.wooden_button.click_on 0.8"
+    effets:
+      - {quand: lancer, anim: porte, modele: gazettes, taille: 0.8}
+      - {quand: lancer, anim: fonce, modele: tampon, n: 4, taille: 0.5}
+  r:
+    remplace: {SEA_LANTERNx6-d959: cachet}
+    effets:
+      - {quand: impact, anim: tombe, modele: presse, taille: 1.4, duree: 30}
+      - {quand: zone, anim: pluie, modele: edit, n: 8, taille: 0.6, duree: 50}
+
+cristal:
+  idee: "Imprimeur de cristal : lettres taillées dans la glace, encre bleue et rotative gelée"
+  base:
+    verre: [BLUE_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [LAPIS_BLOCK, DIAMOND_BLOCK, SNOW_BLOCK]
+    lumiere: SEA_LANTERN
+    debris: [PACKED_ICE, DIAMOND_BLOCK]
+    objets: [DIAMOND, INK_SAC]
+    arme: DIAMOND
+    son: "block.amethyst_block.chime 1.3"
+  modeles:
+    burin:
+      - "BLUE_CONCRETE 0 0 -1.15 0.34 0.34 0.7"
+      - "LAPIS_BLOCK 0 0 -1.55 0.24 0.24 0.16"
+      - "IRON_BLOCK 0 0 -0.7 0.26 0.26 0.24"
+      - "PACKED_ICE 0 0 0.1 0.2 0.2 1.5"
+      - "DIAMOND_BLOCK 0 0 1.05 0.4 0.1 0.6"
+      - "SNOW_BLOCK 0 0 1.42 0.24 0.07 0.24"
+      - "LIGHT_BLUE_STAINED_GLASS 0 0 0.4 0.44 0.4 1.2"
+    lettre_a:
+      - "PACKED_ICE 0.32 0.45 0 0.2 0.9 0.26"
+      - "PACKED_ICE -0.32 0.45 0 0.2 0.9 0.26"
+      - "PACKED_ICE 0.2 0.98 0 0.2 0.24 0.25"
+      - "PACKED_ICE -0.2 0.98 0 0.2 0.24 0.25"
+      - "DIAMOND_BLOCK 0 1.12 0 0.34 0.2 0.28"
+      - "DIAMOND_BLOCK 0 0.5 0 0.46 0.17 0.22"
+    lettre_e:
+      - "DIAMOND_BLOCK 0.3 0.6 0 0.22 1.2 0.26"
+      - "PACKED_ICE -0.12 1.1 0 0.64 0.2 0.24"
+      - "PACKED_ICE -0.05 0.6 0 0.5 0.18 0.24"
+      - "PACKED_ICE -0.12 0.1 0 0.64 0.2 0.24"
+      - "SNOW_BLOCK -0.42 1.16 0 0.12 0.14 0.28"
+    encrier:
+      - "BLUE_CONCRETE 0 0.24 0 0.6 0.4 0.6"
+      - "LIGHT_BLUE_STAINED_GLASS 0 0.34 0 0.8 0.66 0.8"
+      - "DIAMOND_BLOCK 0 0.72 0 0.44 0.12 0.44"
+      - "OAK_PLANKS 0 0.86 0 0.28 0.2 0.28"
+      - "SNOW_BLOCK 0 0.36 0.4 0.46 0.3 0.05"
+      - "BLUE_CONCRETE 0 0.36 0.43 0.2 0.12 0.04"
+    loupe:
+      - "LIGHT_BLUE_STAINED_GLASS 0 1.3 0 1.05 1.05 0.1"
+      - "IRON_BLOCK 0 1.95 0 0.7 0.18 0.24"
+      - "IRON_BLOCK 0 0.65 0 0.7 0.18 0.24"
+      - "IRON_BLOCK 0.65 1.3 0 0.18 0.7 0.24"
+      - "IRON_BLOCK -0.65 1.3 0 0.18 0.7 0.24"
+      - "DIAMOND_BLOCK 0.48 1.78 0 0.24 0.24 0.22"
+      - "DIAMOND_BLOCK -0.48 1.78 0 0.24 0.24 0.22"
+      - "DIAMOND_BLOCK 0.48 0.82 0 0.24 0.24 0.22"
+      - "DIAMOND_BLOCK -0.48 0.82 0 0.24 0.24 0.22"
+      - "BLUE_CONCRETE 0 0.25 0 0.22 0.66 0.22"
+      - "SNOW_BLOCK -0.2 1.5 0.06 0.3 0.12 0.05"
+    rotative:
+      - "PACKED_ICE 0 0.5 0 1.3 0.6 0.4"
+      - "PACKED_ICE 0 0.5 0 1.3 0.4 0.62"
+      - "DIAMOND_BLOCK 0 1.15 0 1.28 0.6 0.4"
+      - "DIAMOND_BLOCK 0 1.15 0 1.28 0.4 0.62"
+      - "BLUE_CONCRETE 0.75 0.75 0 0.18 1.5 0.8"
+      - "BLUE_CONCRETE -0.75 0.75 0 0.18 1.5 0.8"
+      - "SNOW_BLOCK 0 0.6 0.7 1.05 0.06 0.9 25"
+      - "BLUE_CONCRETE 0.1 0.62 0.72 0.6 0.06 0.1 25"
+      - "BLUE_CONCRETE 0 0.52 0.95 0.8 0.06 0.1 25"
+      - "SNOW_BLOCK 0 1.72 -0.3 1.05 0.5 0.06 -20"
+    gravure:
+      - "LAPIS_BLOCK 0 0.55 0 1.3 1.1 0.12"
+      - "SNOW_BLOCK 0 0.14 0.05 1.1 0.16 0.12"
+      - "PACKED_ICE -0.2 0.32 0.05 0.7 0.2 0.12"
+      - "PACKED_ICE -0.2 0.52 0.05 0.44 0.2 0.12"
+      - "SNOW_BLOCK -0.2 0.71 0.05 0.2 0.18 0.12"
+      - "PACKED_ICE 0.36 0.3 0.04 0.36 0.16 0.12"
+      - "SNOW_BLOCK 0.36 0.44 0.04 0.18 0.12 0.12"
+      - "YELLOW_CONCRETE 0.38 0.86 0.05 0.2 0.2 0.12"
+  p:
+    projectile: {modele: lettre_e, taille: 1, roule: true}
+  q:
+    remplace: {SEA_LANTERNx4-5909: burin}
+    effets:
+      - {quand: impact, anim: eclate, modele: gravure, taille: 1.1}
+      - {quand: lancer, anim: envole, modele: lettre_a, n: 2, taille: 0.45}
+  w:
+    effets:
+      - {quand: lancer, anim: tourne, modele: encrier, n: 2, taille: 0.8}
+  e:
+    son: "item.bottle.fill 1.4"
+    effets:
+      - {quand: lancer, anim: porte, modele: encrier, taille: 0.7}
+      - {quand: lancer, anim: ronde, modele: lettre_e, n: 4, taille: 0.45}
+  r:
+    remplace: {SEA_LANTERNx6-d959: loupe}
+    effets:
+      - {quand: impact, anim: jaillit, modele: rotative, taille: 1.4, duree: 30}
+      - {quand: zone, anim: couronne, modele: lettre_a, n: 8, taille: 0.7, duree: 34}

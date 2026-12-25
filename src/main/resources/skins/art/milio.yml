@@ -1,0 +1,208 @@
+# Milio : deux crêpiers, deux goûters
+hiver:
+  idee: "Crêpier d'hiver : crêpe sautée dans la poêle, bonhomme de neige cuistot et chocolat chaud géant"
+  base:
+    verre: [BLUE_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [BROWN_CONCRETE, ORANGE_TERRACOTTA, SNOW_BLOCK]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [SNOW_BLOCK, ORANGE_TERRACOTTA]
+    objets: [SUGAR, COCOA_BEANS]
+    arme: IRON
+    son: "block.snow.break 1.2"
+  modeles:
+    poele_et_crepe:
+      - "BLACK_CONCRETE 0 0.05 0.5 1.1 0.1 0.8"
+      - "BLACK_CONCRETE 0 0.05 0.5 0.8 0.11 1.1"
+      - "GRAY_CONCRETE 0 0.12 0.5 0.86 0.05 0.86"
+      - "BROWN_CONCRETE 0 0.08 -0.6 0.16 0.12 1.1"
+      - "GRAY_CONCRETE 0 0.08 -1.18 0.22 0.14 0.12"
+      - "YELLOW_TERRACOTTA 0 0.62 0.45 0.9 0.09 0.6 -18"
+      - "YELLOW_TERRACOTTA 0 0.62 0.45 0.6 0.1 0.9 -18"
+      - "ORANGE_TERRACOTTA 0.18 0.7 0.5 0.18 0.06 0.18 -18"
+      - "YELLOW_CONCRETE -0.12 0.72 0.35 0.2 0.12 0.2 -18"
+      - "WHITE_CONCRETE 0.38 1.02 0.4 0.1 0.1 0.1"
+      - "WHITE_CONCRETE -0.36 1.12 0.6 0.1 0.1 0.1"
+    bonhomme_cuistot:
+      - "WHITE_CONCRETE 0 0.36 0 0.9 0.72 0.8"
+      - "WHITE_CONCRETE 0 0.98 0 0.62 0.56 0.6"
+      - "RED_CONCRETE 0 0.76 0 0.68 0.13 0.68"
+      - "RED_CONCRETE 0.2 0.55 0.41 0.16 0.36 0.07"
+      - "BLACK_CONCRETE 0.14 1.08 0.3 0.09 0.1 0.05"
+      - "BLACK_CONCRETE -0.14 1.08 0.3 0.09 0.1 0.05"
+      - "ORANGE_CONCRETE 0 0.98 0.44 0.1 0.1 0.32"
+      - "WHITE_CONCRETE 0 1.36 0 0.46 0.22 0.46"
+      - "WHITE_CONCRETE 0 1.6 0 0.64 0.3 0.6"
+      - "LIGHT_BLUE_CONCRETE 0 1.3 0 0.5 0.08 0.5"
+      - "BROWN_CONCRETE 0.55 0.6 0.16 0.34 0.08 0.08"
+      - "BLACK_CONCRETE 0.72 0.66 0.3 0.42 0.07 0.42"
+      - "YELLOW_TERRACOTTA 0.72 0.72 0.3 0.34 0.06 0.34"
+      - "BROWN_CONCRETE -0.56 0.75 0.05 0.34 0.08 0.08"
+    echarpe:   # écharpe tricotée enroulée autour de l'allié
+      - "RED_CONCRETE 0 0 0.95 0.6 0.3 0.13"
+      - "WHITE_CONCRETE 0.5 0 0.84 0.42 0.28 0.13"
+      - "WHITE_CONCRETE -0.5 0 0.84 0.42 0.28 0.13"
+      - "RED_CONCRETE 0.8 0 0.42 0.13 0.3 0.8"
+      - "RED_CONCRETE -0.8 0 0.42 0.13 0.3 0.8"
+      - "WHITE_CONCRETE 0.8 0 -0.38 0.13 0.28 0.8"
+      - "WHITE_CONCRETE -0.8 0 -0.38 0.13 0.28 0.8"
+      - "RED_CONCRETE 0 0 -0.84 1.6 0.3 0.13"
+      - "RED_CONCRETE 0.3 -0.22 1.04 0.3 0.44 0.1"
+      - "WHITE_CONCRETE 0.3 -0.42 1.05 0.32 0.1 0.11"
+    crepe_flocon:   # crêpe découpée en flocon, sucre glace dessus
+      - "YELLOW_TERRACOTTA 0 0.05 0 1 0.08 0.64"
+      - "YELLOW_TERRACOTTA 0 0.05 0 0.64 0.09 1"
+      - "WHITE_CONCRETE 0 0.1 0 0.92 0.06 0.1"
+      - "WHITE_CONCRETE 0 0.1 0 0.1 0.065 0.92"
+      - "WHITE_CONCRETE 0.3 0.1 0 0.08 0.06 0.34"
+      - "WHITE_CONCRETE -0.3 0.1 0 0.08 0.06 0.34"
+      - "WHITE_CONCRETE 0 0.1 0.3 0.34 0.06 0.08"
+      - "WHITE_CONCRETE 0 0.1 -0.3 0.34 0.06 0.08"
+    chocolat_chaud:
+      - "RED_CONCRETE 0 0.5 0 0.9 1 0.8"
+      - "WHITE_CONCRETE 0 0.5 0 0.94 0.13 0.84"
+      - "WHITE_CONCRETE 0 0.5 0.41 0.13 0.6 0.05"
+      - "BROWN_CONCRETE 0 1.01 0 0.76 0.06 0.66"
+      - "RED_CONCRETE 0.6 0.74 0 0.34 0.13 0.16"
+      - "RED_CONCRETE 0.72 0.5 0 0.13 0.5 0.16"
+      - "RED_CONCRETE 0.6 0.26 0 0.34 0.13 0.16"
+      - "WHITE_CONCRETE 0.18 1.1 0.12 0.24 0.18 0.24"
+      - "PINK_CONCRETE -0.16 1.1 -0.1 0.24 0.18 0.24"
+      - "WHITE_CONCRETE -0.2 1.08 0.2 0.18 0.14 0.18"
+      - "WHITE_STAINED_GLASS 0.1 1.42 -0.05 0.16 0.36 0.16"
+      - "WHITE_STAINED_GLASS -0.08 1.62 0 0.14 0.28 0.14"
+    louche:
+      - "LIGHT_GRAY_CONCRETE 0 0.85 0 0.1 1 0.1"
+      - "LIGHT_GRAY_CONCRETE 0 1.36 0.08 0.12 0.1 0.26"
+      - "LIGHT_GRAY_CONCRETE 0 0.2 0.12 0.5 0.32 0.44"
+      - "LIGHT_GRAY_CONCRETE 0 0.2 0.12 0.4 0.3 0.54"
+      - "YELLOW_CONCRETE 0 0.37 0.12 0.36 0.06 0.36"
+      - "YELLOW_CONCRETE 0.2 0.1 0.38 0.09 0.34 0.09"
+  p:
+    effets:
+      - {quand: touche, anim: eclate, modele: crepe_flocon, taille: 0.6}
+  q:
+    remplace: {SHROOMLIGHTx5-a7d4: poele_et_crepe}
+    effets:
+      - {quand: impact, anim: fonce, modele: crepe_flocon, n: 6, taille: 0.8}
+  w:
+    remplace: {ORANGE_STAINED_GLASSx11-9049: bonhomme_cuistot}
+    effets:
+      - {quand: zone, anim: couronne, modele: crepe_flocon, n: 8, taille: 0.7, duree: 120}
+  e:
+    remplace: {SHROOMLIGHTx6-ef11: echarpe}
+    effets:
+      - {quand: bouclier, anim: porte, modele: louche, taille: 0.7, duree: 30}
+  r:
+    remplace: {ORANGE_STAINED_GLASSx8-4bd7: chocolat_chaud}
+    effets:
+      - {quand: impact, anim: couronne, modele: chocolat_chaud, n: 6, taille: 0.9, duree: 40}
+      - {quand: lancer, anim: ronde, modele: louche, n: 4, taille: 0.7, duree: 30}
+
+royal:
+  idee: "Crêpier royal : aumônière à la fraise, chariot rayé et pièce montée de crêpes couronnée"
+  base:
+    verre: [RED_STAINED_GLASS, ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [RED_CONCRETE, YELLOW_TERRACOTTA, GOLD_BLOCK]
+    lumiere: SHROOMLIGHT
+    debris: [YELLOW_TERRACOTTA, RED_CONCRETE]
+    objets: [SWEET_BERRIES, HONEY_BOTTLE]
+    arme: GOLDEN
+    son: "block.honey_block.place 1.2"
+  modeles:
+    aumoniere:   # crêpe nouée en bourse, ruban d'or qui flotte derrière
+      - "YELLOW_TERRACOTTA 0 0.32 0 1 0.46 0.74"
+      - "YELLOW_TERRACOTTA 0 0.32 0 0.74 0.45 1"
+      - "YELLOW_TERRACOTTA 0 0.62 0 0.7 0.26 0.7"
+      - "ORANGE_TERRACOTTA 0.2 0.32 0.49 0.07 0.4 0.06"
+      - "ORANGE_TERRACOTTA -0.2 0.32 0.49 0.07 0.4 0.06"
+      - "ORANGE_TERRACOTTA 0 0.1 0 0.6 0.2 0.6"
+      - "GOLD_BLOCK 0 0.8 0 0.42 0.13 0.42"
+      - "YELLOW_TERRACOTTA 0 0.98 0 0.66 0.2 0.66"
+      - "RED_CONCRETE 0 1.14 0 0.3 0.26 0.3"
+      - "GREEN_CONCRETE 0 1.29 0 0.22 0.07 0.22"
+      - "GOLD_BLOCK 0.14 0.82 -0.6 0.11 0.05 0.9 -8"
+      - "GOLD_BLOCK -0.14 0.76 -0.62 0.11 0.05 0.9 8"
+      - "GOLD_BLOCK 0.18 0.9 -1.2 0.11 0.05 0.5 10"
+      - "GOLD_BLOCK -0.18 0.7 -1.2 0.11 0.05 0.5 -10"
+    chariot_a_crepes:
+      - "RED_CONCRETE 0 0.62 0 1.3 0.46 0.8"
+      - "GOLD_BLOCK 0 0.87 0 1.36 0.07 0.88"
+      - "BLACK_CONCRETE 0.3 0.95 0.05 0.5 0.1 0.5"
+      - "YELLOW_TERRACOTTA 0.3 1.02 0.05 0.42 0.05 0.42"
+      - "RED_CONCRETE -0.35 1.02 0.1 0.24 0.24 0.24"
+      - "GOLD_BLOCK 0.44 0.24 0.45 0.44 0.44 0.09"
+      - "GOLD_BLOCK -0.44 0.24 0.45 0.44 0.44 0.09"
+      - "WHITE_CONCRETE 0.6 1.4 -0.3 0.08 1 0.08"
+      - "WHITE_CONCRETE -0.6 1.4 -0.3 0.08 1 0.08"
+      - "RED_CONCRETE 0.54 1.95 0 0.27 0.14 1 12"
+      - "WHITE_CONCRETE 0.27 1.95 0 0.27 0.13 1 12"
+      - "RED_CONCRETE 0 1.95 0 0.27 0.14 1 12"
+      - "WHITE_CONCRETE -0.27 1.95 0 0.27 0.13 1 12"
+      - "RED_CONCRETE -0.54 1.95 0 0.27 0.14 1 12"
+    couronne_de_fraises:   # anneau d'or garni de fraises
+      - "GOLD_BLOCK 0 0 0.9 1.2 0.13 0.13"
+      - "GOLD_BLOCK 0 0 -0.9 1.2 0.13 0.13"
+      - "GOLD_BLOCK 0.9 0 0 0.13 0.13 1.2"
+      - "GOLD_BLOCK -0.9 0 0 0.13 0.13 1.2"
+      - "RED_CONCRETE 0 0.02 0.94 0.28 0.3 0.28"
+      - "RED_CONCRETE 0 0.02 -0.94 0.28 0.3 0.28"
+      - "RED_CONCRETE 0.94 0.02 0 0.28 0.3 0.28"
+      - "RED_CONCRETE -0.94 0.02 0 0.28 0.3 0.28"
+      - "LIME_CONCRETE 0 0.19 0.94 0.22 0.07 0.22"
+      - "LIME_CONCRETE 0 0.19 -0.94 0.22 0.07 0.22"
+      - "LIME_CONCRETE 0.94 0.19 0 0.22 0.07 0.22"
+      - "LIME_CONCRETE -0.94 0.19 0 0.22 0.07 0.22"
+      - "PINK_CONCRETE 0.66 0 0.66 0.22 0.22 0.22"
+      - "PINK_CONCRETE -0.66 0 0.66 0.22 0.22 0.22"
+      - "PINK_CONCRETE 0.66 0 -0.66 0.22 0.22 0.22"
+      - "PINK_CONCRETE -0.66 0 -0.66 0.22 0.22 0.22"
+    pile_de_crepes:
+      - "WHITE_CONCRETE 0 0.05 0 1.4 0.1 1.2"
+      - "YELLOW_TERRACOTTA 0 0.19 0 1.2 0.16 1"
+      - "ORANGE_TERRACOTTA 0.04 0.34 0 1.1 0.14 0.94"
+      - "YELLOW_TERRACOTTA -0.03 0.49 0 1.08 0.16 0.92"
+      - "ORANGE_TERRACOTTA 0.03 0.64 0 1 0.14 0.86"
+      - "YELLOW_TERRACOTTA 0 0.79 0 0.98 0.16 0.84"
+      - "MAGENTA_CONCRETE 0 0.89 0 0.72 0.06 0.62"
+      - "MAGENTA_CONCRETE 0.26 0.72 0.43 0.16 0.36 0.06"
+      - "MAGENTA_CONCRETE -0.2 0.62 0.43 0.14 0.56 0.06"
+      - "GOLD_BLOCK 0 1.03 0 0.6 0.22 0.5"
+      - "GOLD_BLOCK 0.24 1.24 0 0.13 0.22 0.46"
+      - "GOLD_BLOCK -0.24 1.24 0 0.13 0.22 0.46"
+      - "GOLD_BLOCK 0 1.3 0 0.13 0.34 0.46"
+      - "RED_CONCRETE 0 1.03 0.26 0.14 0.13 0.05"
+    pot_de_confiture:
+      - "RED_CONCRETE 0 0.3 0 0.56 0.5 0.56"
+      - "WHITE_STAINED_GLASS 0 0.32 0 0.64 0.62 0.64"
+      - "WHITE_CONCRETE 0 0.3 0.32 0.36 0.26 0.05"
+      - "RED_CONCRETE 0 0.3 0.35 0.13 0.13 0.05"
+      - "RED_CONCRETE 0 0.7 0 0.7 0.14 0.7"
+      - "WHITE_CONCRETE 0 0.71 0 0.2 0.15 0.72"
+      - "WHITE_CONCRETE 0 0.71 0 0.72 0.145 0.2"
+      - "GOLD_BLOCK 0 0.62 0 0.67 0.06 0.67"
+    spatule_sceptre:
+      - "BIRCH_PLANKS 0 1.15 0 0.4 0.5 0.08"
+      - "BIRCH_PLANKS 0 1.44 0 0.28 0.12 0.075"
+      - "BIRCH_PLANKS 0 0.5 0 0.13 0.86 0.09"
+      - "GOLD_BLOCK 0 0.86 0 0.26 0.12 0.17"
+      - "RED_CONCRETE 0 1.15 0.04 0.14 0.14 0.07"
+      - "GOLD_BLOCK 0 0.05 0 0.24 0.18 0.2"
+      - "GOLD_BLOCK 0 0.45 0 0.18 0.08 0.14"
+  p:
+    effets:
+      - {quand: touche, anim: eclate, modele: pot_de_confiture, taille: 0.5}
+  q:
+    remplace: {SHROOMLIGHTx5-a7d4: aumoniere}
+    effets:
+      - {quand: impact, anim: fonce, modele: pot_de_confiture, n: 5, taille: 0.7}
+  w:
+    remplace: {ORANGE_STAINED_GLASSx11-9049: chariot_a_crepes}
+    effets:
+      - {quand: zone, anim: couronne, modele: pot_de_confiture, n: 6, taille: 0.6, duree: 120}
+  e:
+    remplace: {SHROOMLIGHTx6-ef11: couronne_de_fraises}
+  r:
+    remplace: {ORANGE_STAINED_GLASSx8-4bd7: pile_de_crepes}
+    effets:
+      - {quand: impact, anim: couronne, modele: spatule_sceptre, n: 8, taille: 1, duree: 40}
+      - {quand: lancer, anim: envole, modele: spatule_sceptre, n: 3, taille: 0.8}

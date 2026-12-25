@@ -1,0 +1,180 @@
+# Gnar : une veillée au feu de camp, et une nuit de camping sous l'orage
+braise:
+  idee: "Petit campeur de braise : poêle volante, chamallow géant grillé et brochette de deux mètres"
+  base:
+    verre: [RED_STAINED_GLASS, ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [BROWN_TERRACOTTA, ORANGE_CONCRETE, WHITE_WOOL]
+    lumiere: SHROOMLIGHT
+    debris: [ORANGE_CONCRETE, SPRUCE_LOG]
+    objets: [CAMPFIRE, BAKED_POTATO]
+    arme: WOODEN
+    son: "block.campfire.crackle 1.2"
+  modeles:
+    poele:
+      - "GRAY_CONCRETE 0 0.06 0.35 0.9 0.1 0.66"
+      - "GRAY_CONCRETE 0 0.06 0.35 0.66 0.11 0.9"
+      - "BLACK_CONCRETE 0 0.12 0.35 0.62 0.06 0.62"
+      - "WHITE_CONCRETE 0.02 0.17 0.36 0.48 0.06 0.42"
+      - "YELLOW_CONCRETE 0.05 0.23 0.38 0.2 0.1 0.2"
+      - "SPRUCE_PLANKS 0 0.1 -0.45 0.14 0.1 0.8"
+      - "RED_CONCRETE 0 0.1 -0.85 0.16 0.12 0.14"
+    chamallow_grille:
+      - "WHITE_WOOL 0 0.6 0 1 1.1 1"
+      - "WHITE_WOOL 0 0.6 0 1.15 0.95 0.8"
+      - "WHITE_WOOL 0 0.6 0 0.8 0.94 1.15"
+      - "ORANGE_TERRACOTTA 0 1.13 0 0.9 0.14 0.9"
+      - "BROWN_TERRACOTTA 0.1 1.2 0.05 0.5 0.08 0.5"
+      - "ORANGE_TERRACOTTA 0.2 0.95 0.55 0.3 0.4 0.1"
+      - "ORANGE_TERRACOTTA -0.55 0.98 0.15 0.1 0.34 0.3"
+    brochette:
+      - "IRON_BLOCK 0 0 -0.35 0.12 0.12 2"
+      - "SPRUCE_PLANKS 0 0 -1.35 0.26 0.26 0.4"
+      - "RED_CONCRETE 0 0 -0.1 0.62 0.62 0.32"
+      - "BROWN_TERRACOTTA 0 0 0.24 0.66 0.56 0.3"
+      - "LIME_CONCRETE 0 0 0.54 0.7 0.6 0.22"
+      - "WHITE_WOOL 0 0 0.82 0.62 0.62 0.3"
+      - "BROWN_TERRACOTTA 0 0 1.13 0.66 0.56 0.28"
+      - "YELLOW_CONCRETE 0 0 1.42 0.6 0.62 0.24"
+      - "IRON_BLOCK 0 0 1.75 0.12 0.12 0.45"
+    feu_de_camp:
+      - "STONE 0.55 0.1 0.35 0.3 0.22 0.3"
+      - "STONE -0.55 0.1 0.35 0.3 0.22 0.3"
+      - "STONE 0.55 0.1 -0.35 0.3 0.22 0.3"
+      - "STONE -0.55 0.1 -0.35 0.3 0.22 0.3"
+      - "STONE 0 0.1 0.64 0.32 0.22 0.3"
+      - "STONE 0 0.1 -0.64 0.32 0.22 0.3"
+      - "SPRUCE_LOG 0 0.18 0 0.9 0.2 0.2"
+      - "SPRUCE_LOG 0 0.24 0 0.2 0.2 0.9"
+      - "ORANGE_CONCRETE 0 0.5 0 0.5 0.4 0.5"
+      - "YELLOW_CONCRETE 0.05 0.75 0.02 0.3 0.4 0.3"
+      - "ORANGE_CONCRETE -0.12 0.95 0 0.18 0.36 0.18"
+      - "RED_CONCRETE 0.2 0.72 -0.12 0.2 0.44 0.2"
+    marmite:
+      - "GRAY_CONCRETE 0 0.4 0 0.9 0.6 0.9"
+      - "GRAY_CONCRETE 0 0.1 0 0.66 0.14 0.66"
+      - "BLACK_CONCRETE 0 0.72 0 1 0.1 1"
+      - "ORANGE_CONCRETE 0 0.76 0 0.8 0.08 0.8"
+      - "RED_CONCRETE 0.2 0.82 0.15 0.18 0.12 0.18"
+      - "LIME_CONCRETE -0.18 0.82 -0.1 0.18 0.12 0.18"
+      - "IRON_BLOCK 0.52 0.95 0 0.06 0.5 0.06"
+      - "IRON_BLOCK -0.52 0.95 0 0.06 0.5 0.06"
+      - "IRON_BLOCK 0 1.2 0 1.1 0.06 0.06"
+      - "SPRUCE_PLANKS 0.05 1.05 0.2 0.09 0.8 0.09 -20"
+    saucisse:
+      - "BROWN_TERRACOTTA 0 0.2 0 0.24 0.24 0.8"
+      - "RED_TERRACOTTA 0 0.27 0.42 0.2 0.2 0.22 -25"
+      - "RED_TERRACOTTA 0 0.27 -0.42 0.2 0.2 0.22 25"
+      - "BLACK_TERRACOTTA 0 0.32 0.2 0.2 0.04 0.07"
+      - "BLACK_TERRACOTTA 0 0.32 0 0.2 0.04 0.07"
+      - "BLACK_TERRACOTTA 0 0.32 -0.2 0.2 0.04 0.07"
+  p:
+    projectile: {modele: saucisse, taille: 0.8, roule: true}
+  q:
+    remplace: {BONE_BLOCKx4-cd27: poele, COBBLESTONEx5-f944: chamallow_grille}
+    effets:
+      - {quand: touche, anim: envole, modele: saucisse, n: 2, taille: 0.6}
+  w:
+    projectile: {modele: chamallow_grille, taille: 0.8, roule: true}
+    remplace: {ORANGE_TERRACOTTAx6-63d0: brochette}
+    effets:
+      - {quand: impact, anim: fonce, modele: saucisse, n: 5, taille: 0.8}
+  e:
+    effets:
+      - {quand: impact, anim: jaillit, modele: feu_de_camp, taille: 1, duree: 24}
+      - {quand: lancer, anim: eclate, modele: poele, taille: 0.9}
+  r:
+    remplace: {ORANGE_TERRACOTTAx6-63d0: brochette}
+    effets:
+      - {quand: lancer, anim: porte, modele: marmite, taille: 1.1, duree: 40}
+      - {quand: lancer, anim: ronde, modele: feu_de_camp, n: 4, taille: 0.6, duree: 40}
+
+tempete:
+  idee: "Petit campeur de la tempête : parapluie-boomerang, duvet roulé et tente qui s'envole"
+  base:
+    verre: [BLUE_STAINED_GLASS, CYAN_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [BLUE_CONCRETE, CYAN_CONCRETE, YELLOW_CONCRETE]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [YELLOW_CONCRETE, OAK_LEAVES]
+    objets: [LANTERN, WATER_BUCKET]
+    arme: STONE
+    son: "block.wet_grass.step 0.8"
+  modeles:
+    parapluie_plie:
+      - "RED_CONCRETE 0 0.12 0.3 0.24 0.24 0.8"
+      - "RED_CONCRETE 0 0.12 -0.05 0.32 0.32 0.4"
+      - "YELLOW_CONCRETE 0 0.12 0.1 0.34 0.34 0.08"
+      - "IRON_BLOCK 0 0.12 0.82 0.08 0.08 0.3"
+      - "SPRUCE_PLANKS 0 0.12 -0.5 0.1 0.1 0.6"
+      - "SPRUCE_PLANKS 0.2 0.12 -0.82 0.5 0.12 0.12"
+      - "SPRUCE_PLANKS 0.4 0.12 -0.66 0.12 0.12 0.24"
+    duvet_roule:
+      - "CYAN_CONCRETE 0 0.55 0 1.5 0.75 1.05"
+      - "CYAN_CONCRETE 0 0.55 0 1.48 1.05 0.75"
+      - "YELLOW_CONCRETE 0.4 0.55 0 0.14 1.12 1.12"
+      - "YELLOW_CONCRETE -0.4 0.55 0 0.14 1.12 1.12"
+      - "ORANGE_CONCRETE 0 0.55 0 1.56 0.55 0.55"
+      - "CYAN_CONCRETE 0 0.55 0 1.6 0.28 0.28"
+      - "BLACK_CONCRETE 0.4 1.08 0.4 0.2 0.16 0.16"
+      - "BLACK_CONCRETE -0.4 1.08 0.4 0.2 0.16 0.16"
+    lampe_torche:
+      - "RED_CONCRETE 0 0 -1 0.42 0.42 1.3"
+      - "BLACK_CONCRETE 0 0 -1.7 0.46 0.46 0.16"
+      - "YELLOW_CONCRETE 0 0.24 -0.8 0.16 0.1 0.3"
+      - "GRAY_CONCRETE 0 0 -0.25 0.62 0.62 0.36"
+      - "WHITE_CONCRETE 0 0 -0.04 0.5 0.5 0.1"
+      - "YELLOW_STAINED_GLASS 0 0 0.3 0.6 0.6 0.6"
+      - "YELLOW_STAINED_GLASS 0 0 0.95 0.85 0.85 0.7"
+      - "YELLOW_STAINED_GLASS 0 0 1.65 1.1 1.1 0.7"
+    botte:
+      - "YELLOW_CONCRETE 0 0.6 -0.15 0.42 0.8 0.42"
+      - "YELLOW_CONCRETE 0 0.22 0.1 0.42 0.3 0.9"
+      - "ORANGE_CONCRETE 0 0.95 -0.15 0.48 0.14 0.48"
+      - "GRAY_CONCRETE 0 0.05 0.1 0.46 0.1 0.96"
+      - "BLACK_CONCRETE 0 0.8 -0.15 0.32 0.44 0.32"
+      - "LIGHT_BLUE_STAINED_GLASS 0 0.03 0.1 1 0.05 1.4"
+    tente:
+      - "GREEN_CONCRETE 0 0.62 0.36 1.5 0.1 1.4 60"
+      - "GREEN_CONCRETE 0 0.62 -0.36 1.5 0.1 1.4 -60"
+      - "YELLOW_CONCRETE 0 1.2 0 1.6 0.12 0.16"
+      - "ORANGE_CONCRETE 0.72 0.35 0 0.06 0.7 0.7"
+      - "ORANGE_CONCRETE 0.72 0.8 0 0.06 0.34 0.34"
+      - "ORANGE_CONCRETE -0.72 0.35 0 0.06 0.7 0.7"
+      - "ORANGE_CONCRETE -0.72 0.8 0 0.06 0.34 0.34"
+      - "BLACK_CONCRETE 0.76 0.3 0 0.05 0.58 0.26"
+      - "SPRUCE_PLANKS 0 0.05 0.9 0.1 0.24 0.1 30"
+      - "SPRUCE_PLANKS 0 0.05 -0.9 0.1 0.24 0.1 -30"
+    gourde:
+      - "LIGHT_BLUE_CONCRETE 0 0.4 0 0.4 0.66 0.4"
+      - "WHITE_CONCRETE 0 0.42 0 0.42 0.16 0.42"
+      - "GRAY_CONCRETE 0 0.8 0 0.24 0.16 0.24"
+      - "RED_CONCRETE 0 0.93 0 0.32 0.14 0.32"
+      - "RED_CONCRETE 0.27 0.5 0 0.08 0.4 0.12"
+    nuage_pluie:
+      - "GRAY_WOOL 0 1 0 1.2 0.4 0.7"
+      - "GRAY_WOOL 0.2 1.28 0 0.6 0.36 0.5"
+      - "LIGHT_GRAY_WOOL -0.3 1.22 0.05 0.44 0.3 0.5"
+      - "LIGHT_BLUE_CONCRETE 0.4 0.55 0.1 0.07 0.3 0.07"
+      - "LIGHT_BLUE_CONCRETE 0 0.35 0 0.07 0.3 0.07"
+      - "LIGHT_BLUE_CONCRETE -0.4 0.6 -0.1 0.07 0.3 0.07"
+      - "YELLOW_CONCRETE 0.18 0.68 0.12 0.16 0.3 0.08"
+      - "YELLOW_CONCRETE 0.08 0.45 0.12 0.14 0.26 0.08"
+  p:
+    projectile: {modele: gourde, taille: 0.7, roule: true}
+  q:
+    remplace: {BONE_BLOCKx4-cd27: parapluie_plie, COBBLESTONEx5-f944: duvet_roule}
+    effets:
+      - {quand: impact, anim: fonce, modele: gourde, n: 5, taille: 0.6}
+  w:
+    projectile: {modele: gourde, taille: 0.8, roule: true}
+    remplace: {ORANGE_TERRACOTTAx6-63d0: lampe_torche}
+    effets:
+      - {quand: touche, anim: eclate, modele: botte, taille: 0.8}
+  e:
+    effets:
+      - {quand: ruee, anim: traine, modele: botte, n: 6, taille: 0.6}
+      - {quand: impact, anim: tombe, modele: nuage_pluie, taille: 1.1, duree: 18}
+  r:
+    remplace: {ORANGE_TERRACOTTAx6-63d0: lampe_torche}
+    effets:
+      - {quand: lancer, anim: envole, modele: tente, taille: 1.6}
+      - {quand: lancer, anim: ronde, modele: nuage_pluie, n: 5, taille: 0.6, duree: 45}

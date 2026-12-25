@@ -1,0 +1,209 @@
+# Xerath : la météo marine, puis la station météo du grand froid
+corail:
+  idee: "Météorologue des coraux : bulletin de la mer, manches à air, grenouille à parapluie, baromètre et trombe pleine de poissons"
+  base:
+    verre: [CYAN_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [CYAN_CONCRETE, LIGHT_BLUE_CONCRETE, WHITE_CONCRETE]
+    lumiere: SEA_LANTERN
+    debris: [TUBE_CORAL_BLOCK, SAND]
+    objets: [NAUTILUS_SHELL, PRISMARINE_CRYSTALS]
+    arme: COPPER
+    son: "entity.breeze.shoot 0.8"
+  modeles:
+    manches_a_air:
+      - "WHITE_CONCRETE 1.7 0.95 1.7 0.12 1.9 0.12"
+      - "ORANGE_CONCRETE 1.45 1.8 1.7 0.4 0.4 0.4"
+      - "WHITE_CONCRETE 1.1 1.78 1.7 0.34 0.32 0.32"
+      - "ORANGE_CONCRETE 0.78 1.76 1.7 0.34 0.24 0.24"
+      - "WHITE_CONCRETE -1.7 0.95 1.7 0.12 1.9 0.12"
+      - "ORANGE_CONCRETE -1.7 1.8 1.45 0.4 0.4 0.4"
+      - "WHITE_CONCRETE -1.7 1.78 1.1 0.32 0.32 0.34"
+      - "ORANGE_CONCRETE -1.7 1.76 0.78 0.24 0.24 0.34"
+      - "WHITE_CONCRETE -1.7 0.95 -1.7 0.12 1.9 0.12"
+      - "ORANGE_CONCRETE -1.45 1.8 -1.7 0.4 0.4 0.4"
+      - "WHITE_CONCRETE -1.1 1.78 -1.7 0.34 0.32 0.32"
+      - "ORANGE_CONCRETE -0.78 1.76 -1.7 0.34 0.24 0.24"
+      - "WHITE_CONCRETE 1.7 0.95 -1.7 0.12 1.9 0.12"
+      - "ORANGE_CONCRETE 1.7 1.8 -1.45 0.4 0.4 0.4"
+      - "WHITE_CONCRETE 1.7 1.78 -1.1 0.32 0.32 0.34"
+      - "ORANGE_CONCRETE 1.7 1.76 -0.78 0.24 0.24 0.34"
+    trombe:
+      - "CYAN_CONCRETE 0 0.15 0 0.22 0.3 0.22"
+      - "LIGHT_BLUE_CONCRETE 0.03 0.45 0.02 0.32 0.32 0.32"
+      - "CYAN_CONCRETE -0.03 0.8 0 0.42 0.4 0.42"
+      - "LIGHT_BLUE_CONCRETE 0.04 1.2 -0.02 0.52 0.42 0.52"
+      - "CYAN_CONCRETE -0.02 1.62 0.02 0.64 0.44 0.64"
+      - "LIGHT_BLUE_CONCRETE 0.02 2.05 0 0.76 0.44 0.76"
+      - "WHITE_CONCRETE 0 2.45 0 0.92 0.4 0.92"
+      - "WHITE_WOOL 0 2.72 0 0.7 0.2 0.7"
+      - "ORANGE_CONCRETE 0.3 1.25 0.2 0.14 0.18 0.3"
+      - "ORANGE_CONCRETE 0.3 1.25 0 0.07 0.24 0.12"
+      - "YELLOW_CONCRETE -0.36 1.7 0.24 0.14 0.18 0.3"
+      - "YELLOW_CONCRETE -0.36 1.7 0.04 0.07 0.24 0.12"
+      - "PINK_CONCRETE 0.1 2.1 0.42 0.3 0.18 0.14"
+    grenouille:
+      - "LIME_CONCRETE 0 0.4 -0.1 0.8 0.46 0.9"
+      - "LIME_CONCRETE 0 0.62 0.24 0.76 0.36 0.5"
+      - "WHITE_CONCRETE 0 0.36 0.3 0.6 0.3 0.4"
+      - "LIME_CONCRETE 0.26 0.88 0.26 0.24 0.24 0.24"
+      - "LIME_CONCRETE -0.26 0.88 0.26 0.24 0.24 0.24"
+      - "WHITE_CONCRETE 0.26 0.9 0.38 0.18 0.18 0.06"
+      - "WHITE_CONCRETE -0.26 0.9 0.38 0.18 0.18 0.06"
+      - "BLACK_CONCRETE 0.26 0.9 0.41 0.09 0.11 0.05"
+      - "BLACK_CONCRETE -0.26 0.9 0.41 0.09 0.11 0.05"
+      - "RED_CONCRETE 0 0.56 0.5 0.5 0.06 0.04"
+      - "GREEN_CONCRETE 0.5 0.25 -0.4 0.24 0.3 0.6"
+      - "GREEN_CONCRETE -0.5 0.25 -0.4 0.24 0.3 0.6"
+      - "OAK_PLANKS 0 1.12 -0.15 0.06 0.8 0.06"
+      - "YELLOW_CONCRETE 0 1.5 -0.15 0.9 0.1 0.9"
+      - "YELLOW_CONCRETE 0 1.6 -0.15 0.5 0.12 0.5"
+    anemometre:
+      - "GRAY_CONCRETE 0 0.4 0 0.1 0.8 0.1"
+      - "GRAY_CONCRETE 0 0.05 0 0.44 0.1 0.44"
+      - "GRAY_CONCRETE 0 0.84 0 0.18 0.18 0.18"
+      - "LIGHT_GRAY_CONCRETE 0 0.84 0 1.2 0.06 0.06"
+      - "LIGHT_GRAY_CONCRETE 0 0.85 0 0.06 0.06 1.2"
+      - "RED_CONCRETE 0.62 0.84 0.05 0.24 0.26 0.24"
+      - "WHITE_CONCRETE -0.62 0.84 -0.05 0.24 0.26 0.24"
+      - "RED_CONCRETE -0.05 0.84 0.62 0.24 0.26 0.24"
+      - "WHITE_CONCRETE 0.05 0.84 -0.62 0.24 0.26 0.24"
+    barometre:
+      - "SPRUCE_PLANKS 0 0.62 0 0.9 1.1 0.18"
+      - "SPRUCE_PLANKS 0 0.62 0 1.1 0.9 0.178"
+      - "GOLD_BLOCK 0 0.62 0.03 0.84 0.84 0.16"
+      - "WHITE_CONCRETE 0 0.62 0.05 0.7 0.7 0.16"
+      - "BLUE_CONCRETE -0.24 0.72 0.1 0.14 0.24 0.08"
+      - "YELLOW_CONCRETE 0.24 0.72 0.1 0.14 0.24 0.08"
+      - "LIGHT_BLUE_CONCRETE 0 0.88 0.1 0.24 0.12 0.08"
+      - "RED_CONCRETE 0.02 0.7 0.13 0.06 0.32 0.06"
+      - "BLACK_CONCRETE 0.02 0.55 0.13 0.12 0.12 0.08"
+      - "SPRUCE_PLANKS 0 1.28 0 0.3 0.24 0.14"
+      - "GOLD_BLOCK 0 1.44 0 0.14 0.12 0.1"
+    goutte:
+      - "LIGHT_BLUE_CONCRETE 0 0.3 0 0.52 0.36 0.52"
+      - "LIGHT_BLUE_CONCRETE 0 0.12 0 0.36 0.14 0.36"
+      - "LIGHT_BLUE_CONCRETE 0 0.55 0 0.36 0.2 0.36"
+      - "LIGHT_BLUE_CONCRETE 0 0.72 0 0.22 0.2 0.22"
+      - "LIGHT_BLUE_CONCRETE 0 0.88 0 0.1 0.18 0.1"
+      - "WHITE_CONCRETE 0.14 0.36 0.25 0.1 0.16 0.05"
+  q:
+    effets:
+      - {quand: lancer, anim: porte, modele: anemometre, taille: 0.8, duree: 60}
+      - {quand: touche, anim: envole, modele: goutte, n: 3, taille: 0.5}
+  w:
+    effets:
+      - {quand: impact, anim: jaillit, modele: barometre, taille: 1.5, duree: 24}
+      - {quand: zone, anim: pluie, modele: goutte, n: 8, taille: 0.5, duree: 30}
+  e:
+    remplace: {SEA_LANTERNx5-32f8: grenouille}
+    son: "entity.frog.ambient 0.8"
+    effets:
+      - {quand: impact, anim: tourne, modele: grenouille, taille: 0.6, duree: 24}
+  r:
+    remplace: {BLUE_CONCRETEx8-5107: manches_a_air, SEA_LANTERNx5-4eaf: trombe}
+    son: "entity.breeze.wind_burst 0.6"
+    effets:
+      - {quand: impact, anim: eclate, modele: trombe, taille: 0.7}
+
+cristal:
+  idee: "Météorologue de cristal : station polaire, ballon-sonde, thermomètre gelé, grêlons grincheux et manchot présentateur"
+  base:
+    verre: [BLUE_STAINED_GLASS, WHITE_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [BLUE_ICE, PACKED_ICE, SNOW_BLOCK]
+    lumiere: PEARLESCENT_FROGLIGHT
+    debris: [PACKED_ICE, AMETHYST_BLOCK]
+    objets: [SNOWBALL, AMETHYST_SHARD]
+    arme: IRON
+    son: "block.powder_snow.step 0.6"
+  modeles:
+    balises:
+      - "RED_CONCRETE 1.7 0.3 1.7 0.24 0.6 0.24"
+      - "WHITE_CONCRETE 1.7 0.9 1.7 0.2 0.6 0.2"
+      - "RED_CONCRETE 1.7 1.45 1.7 0.16 0.5 0.16"
+      - "LIGHT_BLUE_CONCRETE 1.7 1.86 1.7 0.32 0.32 0.32"
+      - "RED_CONCRETE -1.7 0.3 1.7 0.24 0.6 0.24"
+      - "WHITE_CONCRETE -1.7 0.9 1.7 0.2 0.6 0.2"
+      - "RED_CONCRETE -1.7 1.45 1.7 0.16 0.5 0.16"
+      - "PURPLE_CONCRETE -1.7 1.86 1.7 0.32 0.32 0.32"
+      - "RED_CONCRETE 1.7 0.3 -1.7 0.24 0.6 0.24"
+      - "WHITE_CONCRETE 1.7 0.9 -1.7 0.2 0.6 0.2"
+      - "RED_CONCRETE 1.7 1.45 -1.7 0.16 0.5 0.16"
+      - "PURPLE_CONCRETE 1.7 1.86 -1.7 0.32 0.32 0.32"
+      - "RED_CONCRETE -1.7 0.3 -1.7 0.24 0.6 0.24"
+      - "WHITE_CONCRETE -1.7 0.9 -1.7 0.2 0.6 0.2"
+      - "RED_CONCRETE -1.7 1.45 -1.7 0.16 0.5 0.16"
+      - "LIGHT_BLUE_CONCRETE -1.7 1.86 -1.7 0.32 0.32 0.32"
+    ballon_sonde:
+      - "ORANGE_CONCRETE 0 0.2 0 0.4 0.4 0.4"
+      - "BLACK_CONCRETE 0 0.2 0.2 0.2 0.2 0.05"
+      - "GRAY_CONCRETE 0.25 0.32 0 0.2 0.05 0.05"
+      - "LIGHT_GRAY_CONCRETE 0 0.85 0 0.05 0.9 0.05"
+      - "RED_CONCRETE 0 1.05 0 0.3 0.12 0.06"
+      - "WHITE_CONCRETE 0 1.38 0 0.24 0.18 0.24"
+      - "WHITE_CONCRETE 0 1.6 0 0.52 0.26 0.52"
+      - "WHITE_CONCRETE 0 2.1 0 0.8 0.76 0.6"
+      - "WHITE_CONCRETE 0 2.1 0 0.6 0.755 0.8"
+      - "WHITE_CONCRETE 0 2.55 0 0.5 0.18 0.5"
+      - "LIGHT_BLUE_CONCRETE 0 2.1 0 0.83 0.16 0.62"
+      - "LIGHT_BLUE_CONCRETE 0 2.1 0 0.62 0.158 0.83"
+    parabole:
+      - "GRAY_CONCRETE 0 0.05 0 0.6 0.1 0.6"
+      - "GRAY_CONCRETE 0 0.35 -0.05 0.14 0.6 0.14"
+      - "WHITE_CONCRETE 0 0.85 0 0.5 0.5 0.1 -25"
+      - "WHITE_CONCRETE 0 1.17 0.02 0.7 0.24 0.12 0"
+      - "WHITE_CONCRETE 0 0.52 0.28 0.7 0.24 0.12 -50"
+      - "WHITE_CONCRETE 0.38 0.85 0.08 0.24 0.7 0.12 -25"
+      - "WHITE_CONCRETE -0.38 0.85 0.08 0.24 0.7 0.12 -25"
+      - "GRAY_CONCRETE 0 1 0.28 0.06 0.06 0.6 -25"
+      - "RED_CONCRETE 0 1.13 0.55 0.16 0.16 0.16"
+    thermometre:
+      - "WHITE_CONCRETE 0 0.95 0 0.5 1.24 0.12"
+      - "LIGHT_BLUE_CONCRETE 0 0.95 0.03 0.18 1.1 0.13"
+      - "BLUE_CONCRETE 0 0.55 0.07 0.1 0.5 0.12"
+      - "BLUE_CONCRETE 0 0.22 0.02 0.44 0.44 0.3"
+      - "BLACK_CONCRETE 0.17 1.35 0.05 0.12 0.05 0.06"
+      - "BLACK_CONCRETE 0.17 1.1 0.05 0.12 0.05 0.06"
+      - "BLACK_CONCRETE 0.17 0.85 0.05 0.12 0.05 0.06"
+      - "SNOW_BLOCK 0 1.64 0 0.6 0.16 0.24"
+      - "PACKED_ICE 0.2 1.48 0.06 0.09 0.24 0.09"
+      - "PACKED_ICE -0.18 1.46 0.06 0.09 0.3 0.09"
+    grelon:
+      - "PACKED_ICE 0 0.35 0 0.6 0.5 0.5"
+      - "PACKED_ICE 0 0.35 0 0.46 0.64 0.46"
+      - "PACKED_ICE 0 0.35 0 0.45 0.45 0.62"
+      - "BLACK_CONCRETE 0.13 0.42 0.31 0.09 0.09 0.04"
+      - "BLACK_CONCRETE -0.13 0.42 0.31 0.09 0.09 0.04"
+      - "BLACK_CONCRETE 0.13 0.52 0.31 0.16 0.05 0.05"
+      - "BLACK_CONCRETE -0.13 0.52 0.31 0.16 0.05 0.05"
+      - "BLACK_CONCRETE 0 0.24 0.31 0.18 0.05 0.04"
+    manchot:
+      - "BLACK_CONCRETE 0 0.32 -0.1 0.6 0.44 1.1"
+      - "WHITE_CONCRETE 0 0.2 -0.06 0.5 0.3 1.14"
+      - "BLACK_CONCRETE 0 0.5 0.62 0.44 0.44 0.4"
+      - "WHITE_CONCRETE 0 0.44 0.78 0.34 0.28 0.12"
+      - "ORANGE_CONCRETE 0 0.46 0.92 0.16 0.1 0.24"
+      - "BLACK_CONCRETE 0.11 0.54 0.83 0.07 0.09 0.05"
+      - "BLACK_CONCRETE -0.11 0.54 0.83 0.07 0.09 0.05"
+      - "BLACK_CONCRETE 0.48 0.3 0 0.46 0.08 0.3"
+      - "BLACK_CONCRETE -0.48 0.3 0 0.46 0.08 0.3"
+      - "ORANGE_CONCRETE 0.16 0.2 -0.76 0.18 0.09 0.3"
+      - "ORANGE_CONCRETE -0.16 0.2 -0.76 0.18 0.09 0.3"
+      - "RED_CONCRETE 0 0.32 0.42 0.66 0.48 0.14"
+      - "RED_CONCRETE 0.16 0.6 0.2 0.16 0.1 0.44"
+  q:
+    effets:
+      - {quand: lancer, anim: porte, modele: parabole, taille: 0.8, duree: 60}
+      - {quand: touche, anim: eclate, modele: grelon, taille: 0.9}
+  w:
+    effets:
+      - {quand: impact, anim: tombe, modele: thermometre, taille: 1.4, duree: 20}
+      - {quand: zone, anim: couronne, modele: grelon, n: 7, taille: 0.6, duree: 24}
+  e:
+    remplace: {SEA_LANTERNx5-32f8: manchot}
+    effets:
+      - {quand: touche, anim: ronde, modele: manchot, n: 3, taille: 0.4, duree: 30}
+  r:
+    remplace: {BLUE_CONCRETEx8-5107: balises, SEA_LANTERNx5-4eaf: ballon_sonde}
+    son: "block.note_block.bit 0.6"
+    effets:
+      - {quand: impact, anim: jaillit, modele: thermometre, n: 3, taille: 0.9, duree: 16}

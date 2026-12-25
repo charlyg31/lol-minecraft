@@ -1,0 +1,207 @@
+# Viktor : deux horticulteurs, le jardin en fleurs et le potager d'automne
+printemps:
+  idee: "Horticulteur du printemps : abeilles postées, arrosoir, ruche piège, liane géante et fleur volante"
+  base:
+    verre: [GREEN_STAINED_GLASS, PINK_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [GREEN_CONCRETE, PINK_CONCRETE, YELLOW_CONCRETE]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [CHERRY_LEAVES, LIME_CONCRETE]
+    objets: [PINK_TULIP, HONEYCOMB]
+    arme: COPPER
+    son: "item.bone_meal.use 1.2"
+  modeles:
+    pot_semis:
+      - "ORANGE_TERRACOTTA 0 0.25 0 0.5 0.5 0.5"
+      - "ORANGE_TERRACOTTA 0 0.52 0 0.64 0.14 0.64"
+      - "BROWN_CONCRETE 0 0.58 0 0.5 0.06 0.5"
+      - "LIME_CONCRETE 0 0.8 0 0.1 0.4 0.1"
+      - "LIME_CONCRETE 0.2 1.02 0 0.34 0.1 0.2"
+      - "LIME_CONCRETE -0.2 1.05 0 0.34 0.1 0.2"
+    abeille:
+      - "YELLOW_CONCRETE 0 0.4 0 0.5 0.5 0.8"
+      - "BLACK_CONCRETE 0 0.4 -0.05 0.52 0.52 0.14"
+      - "BLACK_CONCRETE 0 0.4 -0.32 0.52 0.52 0.14"
+      - "BLACK_CONCRETE 0.16 0.48 0.4 0.12 0.18 0.05"
+      - "BLACK_CONCRETE -0.16 0.48 0.4 0.12 0.18 0.05"
+      - "BLACK_CONCRETE 0 0.4 -0.48 0.1 0.1 0.2"
+      - "WHITE_STAINED_GLASS 0.35 0.75 0 0.6 0.06 0.4"
+      - "WHITE_STAINED_GLASS -0.35 0.75 0 0.6 0.06 0.4"
+      - "BLACK_CONCRETE 0.12 0.72 0.4 0.06 0.2 0.06"
+      - "BLACK_CONCRETE -0.12 0.72 0.4 0.06 0.2 0.06"
+    ruche:
+      - "SPRUCE_PLANKS 0 0.12 0 1.2 0.12 1.2"
+      - "HAY_BLOCK 0 0.4 0 1.1 0.44 1.1"
+      - "HONEYCOMB_BLOCK 0 0.75 0 1 0.3 1"
+      - "HAY_BLOCK 0 1.03 0 0.84 0.3 0.84"
+      - "HONEYCOMB_BLOCK 0 1.28 0 0.6 0.24 0.6"
+      - "HAY_BLOCK 0 1.46 0 0.34 0.18 0.34"
+      - "BLACK_CONCRETE 0 0.42 0.56 0.34 0.3 0.05"
+      - "YELLOW_CONCRETE 0.38 0.85 0.55 0.18 0.16 0.2"
+      - "BLACK_CONCRETE 0.38 0.85 0.55 0.19 0.17 0.06"
+    liane:
+      - "GREEN_CONCRETE 0 0.5 0 0.1 1 0.1"
+      - "LIME_CONCRETE 0.04 1.45 0.02 0.09 0.95 0.09"
+      - "GREEN_CONCRETE 0 2.35 0 0.08 0.95 0.08"
+      - "LIME_CONCRETE 0.13 0.6 0 0.2 0.05 0.12"
+      - "LIME_CONCRETE -0.12 1.05 0 0.2 0.05 0.12"
+      - "GREEN_CONCRETE 0.15 1.6 0 0.2 0.05 0.12"
+      - "GREEN_CONCRETE -0.12 2.1 0 0.2 0.05 0.12"
+      - "PINK_CONCRETE 0 2.86 0 0.3 0.14 0.3"
+      - "YELLOW_CONCRETE 0 2.95 0 0.14 0.1 0.14"
+      - "BROWN_CONCRETE 0 0.04 0 0.34 0.1 0.34"
+    arrosoir:
+      - "CYAN_CONCRETE 0 0.4 -0.1 0.6 0.6 0.7"
+      - "LIGHT_BLUE_CONCRETE 0 0.7 -0.1 0.5 0.04 0.6"
+      - "CYAN_CONCRETE 0 0.5 0.5 0.14 0.14 0.7 -30"
+      - "CYAN_CONCRETE 0 0.72 0.82 0.34 0.3 0.12 -30"
+      - "CYAN_CONCRETE 0 1.02 -0.1 0.12 0.1 0.6"
+      - "CYAN_CONCRETE 0 0.86 0.16 0.12 0.32 0.1"
+      - "CYAN_CONCRETE 0 0.86 -0.36 0.12 0.32 0.1"
+      - "LIGHT_BLUE_CONCRETE 0.1 0.5 1 0.07 0.2 0.07"
+      - "LIGHT_BLUE_CONCRETE -0.1 0.35 1.05 0.07 0.2 0.07"
+    fleur_geante:
+      - "YELLOW_CONCRETE 0 1 0 0.8 0.5 0.8"
+      - "ORANGE_CONCRETE 0 1.26 0 0.5 0.06 0.5"
+      - "PINK_CONCRETE 0 1 0.9 0.8 0.16 1"
+      - "PINK_CONCRETE 0 1 -0.9 0.8 0.16 1"
+      - "PINK_CONCRETE 0.9 1 0 1 0.16 0.8"
+      - "PINK_CONCRETE -0.9 1 0 1 0.16 0.8"
+      - "MAGENTA_CONCRETE 0.75 0.94 0.75 0.7 0.14 0.7"
+      - "MAGENTA_CONCRETE -0.75 0.94 0.75 0.7 0.14 0.7"
+      - "MAGENTA_CONCRETE 0.75 0.94 -0.75 0.7 0.14 0.7"
+      - "MAGENTA_CONCRETE -0.75 0.94 -0.75 0.7 0.14 0.7"
+      - "GREEN_CONCRETE 0 0.4 0 0.2 0.8 0.2"
+      - "LIME_CONCRETE 0.3 0.3 0 0.5 0.1 0.3"
+    papillon:
+      - "BLACK_CONCRETE 0 0.4 0 0.12 0.14 0.7"
+      - "MAGENTA_CONCRETE 0.36 0.45 0.15 0.56 0.06 0.44"
+      - "MAGENTA_CONCRETE -0.36 0.45 0.15 0.56 0.06 0.44"
+      - "YELLOW_CONCRETE 0.28 0.44 -0.24 0.4 0.06 0.3"
+      - "YELLOW_CONCRETE -0.28 0.44 -0.24 0.4 0.06 0.3"
+      - "WHITE_CONCRETE 0.44 0.49 0.18 0.16 0.05 0.16"
+      - "WHITE_CONCRETE -0.44 0.49 0.18 0.16 0.05 0.16"
+      - "BLACK_CONCRETE 0.08 0.5 0.42 0.04 0.16 0.04"
+      - "BLACK_CONCRETE -0.08 0.5 0.42 0.04 0.16 0.04"
+  p:
+    projectile: {modele: pot_semis, taille: 1, roule: true}
+  q:
+    projectile: {modele: abeille, taille: 1}
+    effets:
+      - {quand: bouclier, anim: ronde, modele: papillon, n: 4, taille: 0.6, duree: 40}
+  w:
+    son: "block.beehive.enter 0.8"
+    remplace: {LODESTONEx6-f80e: ruche}
+    effets:
+      - {quand: zone, anim: ronde, modele: abeille, n: 5, taille: 0.45, duree: 60}
+  e:
+    son: "item.bottle.empty 1"
+    remplace: {WHITE_CONCRETEx3-d9b7: liane}
+    effets:
+      - {quand: lancer, anim: porte, modele: arrosoir, taille: 0.8, duree: 28}
+  r:
+    remplace: {PURPLE_CONCRETEx11-7c1a: fleur_geante}
+    effets:
+      - {quand: impact, anim: jaillit, modele: pot_semis, n: 6, taille: 0.8, duree: 26}
+      - {quand: zone, anim: envole, modele: papillon, n: 6, taille: 0.7}
+
+automne:
+  idee: "Horticulteur d'automne : potager des récoltes, citrouille lancée, épouvantail, pied de maïs et champignon volant"
+  base:
+    verre: [BROWN_STAINED_GLASS, ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [BROWN_CONCRETE, ORANGE_CONCRETE, HAY_BLOCK]
+    lumiere: SHROOMLIGHT
+    debris: [HAY_BLOCK, ORANGE_CONCRETE]
+    objets: [CARROT, WHEAT]
+    arme: WOODEN
+    son: "item.hoe.till 0.8"
+  modeles:
+    carotte:
+      - "ORANGE_CONCRETE 0 0 -0.2 0.4 0.4 0.4"
+      - "ORANGE_CONCRETE 0 0 0.15 0.3 0.3 0.4"
+      - "ORANGE_CONCRETE 0 0 0.45 0.2 0.2 0.3"
+      - "ORANGE_CONCRETE 0 0 0.65 0.1 0.1 0.2"
+      - "GREEN_CONCRETE 0 0 -0.6 0.1 0.1 0.5"
+      - "LIME_CONCRETE 0.14 0 -0.55 0.1 0.1 0.4"
+      - "LIME_CONCRETE -0.14 0 -0.55 0.1 0.1 0.4"
+    citrouille:
+      - "ORANGE_CONCRETE 0 0.4 0 0.6 0.8 0.96"
+      - "ORANGE_CONCRETE 0 0.4 0 0.96 0.74 0.6"
+      - "ORANGE_TERRACOTTA 0 0.4 0 0.84 0.7 0.84"
+      - "GREEN_CONCRETE 0 0.88 0 0.16 0.24 0.16"
+      - "LIME_CONCRETE 0.2 0.82 0.1 0.34 0.06 0.24"
+      - "LIME_CONCRETE 0.36 0.88 0.18 0.08 0.14 0.08"
+    parasol_feuilles:
+      - "SPRUCE_PLANKS 0 0.6 0 0.1 1.2 0.1"
+      - "ORANGE_CONCRETE 0 1.2 0 1.4 0.12 0.9"
+      - "ORANGE_CONCRETE 0 1.19 0 0.9 0.12 1.4"
+      - "RED_CONCRETE 0 1.32 0 0.9 0.14 0.9"
+      - "YELLOW_CONCRETE 0 1.44 0 0.44 0.12 0.44"
+      - "SPRUCE_PLANKS 0 0.04 0.1 0.1 0.1 0.26"
+    epouvantail:
+      - "SPRUCE_PLANKS 0 0.35 0 0.14 0.7 0.14"
+      - "BLUE_CONCRETE 0 0.9 0 0.6 0.56 0.34"
+      - "SPRUCE_PLANKS 0 1.1 0 1.36 0.1 0.1"
+      - "RED_CONCRETE 0.42 1.08 0 0.34 0.24 0.26"
+      - "RED_CONCRETE -0.42 1.08 0 0.34 0.24 0.26"
+      - "HAY_BLOCK 0.64 1.08 0 0.14 0.3 0.3"
+      - "HAY_BLOCK -0.64 1.08 0 0.14 0.3 0.3"
+      - "SMOOTH_SANDSTONE 0 1.38 0 0.44 0.4 0.4"
+      - "BLACK_CONCRETE 0.11 1.44 0.2 0.08 0.08 0.04"
+      - "BLACK_CONCRETE -0.11 1.44 0.2 0.08 0.08 0.04"
+      - "BLACK_CONCRETE 0 1.28 0.2 0.24 0.05 0.04"
+      - "BROWN_CONCRETE 0 1.6 0 0.8 0.07 0.74"
+      - "BROWN_CONCRETE 0 1.74 0 0.4 0.24 0.38"
+      - "HAY_BLOCK 0 0.58 0 0.5 0.14 0.3"
+    pied_mais:
+      - "GREEN_CONCRETE 0 1.4 0 0.09 2.8 0.09"
+      - "YELLOW_CONCRETE 0.12 1.1 0 0.14 0.5 0.14"
+      - "LIME_CONCRETE 0.13 0.84 0 0.18 0.2 0.17"
+      - "YELLOW_CONCRETE -0.12 1.75 0 0.14 0.5 0.14"
+      - "LIME_CONCRETE -0.13 1.49 0 0.18 0.2 0.17"
+      - "LIME_CONCRETE -0.14 0.6 0 0.24 0.05 0.12"
+      - "LIME_CONCRETE 0.14 2.2 0 0.24 0.05 0.12"
+      - "HAY_BLOCK 0 2.85 0 0.16 0.3 0.16"
+      - "BROWN_CONCRETE 0 0.04 0 0.34 0.1 0.34"
+    champignon_volant:
+      - "RED_CONCRETE 0 1.3 0 2.6 0.4 2"
+      - "RED_CONCRETE 0 1.29 0 2 0.4 2.6"
+      - "RED_CONCRETE 0 1.6 0 1.7 0.36 1.7"
+      - "SMOOTH_SANDSTONE 0 1.04 0 1.9 0.14 1.9"
+      - "WHITE_CONCRETE 0 0.6 0 0.7 0.9 0.7"
+      - "WHITE_CONCRETE 0.7 1.5 0.7 0.44 0.18 0.44"
+      - "WHITE_CONCRETE -0.75 1.5 0.5 0.36 0.18 0.36"
+      - "WHITE_CONCRETE 0.2 1.78 -0.1 0.5 0.12 0.5"
+      - "WHITE_CONCRETE -0.6 1.5 -0.8 0.44 0.18 0.44"
+      - "WHITE_CONCRETE 0.8 1.5 -0.6 0.36 0.18 0.36"
+      - "WHITE_CONCRETE 0.3 1.3 1.31 0.4 0.24 0.06"
+    brouette:
+      - "GREEN_CONCRETE 0 0.5 0 0.7 0.4 0.9"
+      - "BROWN_CONCRETE 0 0.72 0 0.56 0.1 0.76"
+      - "BLACK_CONCRETE 0 0.2 0.62 0.14 0.4 0.28"
+      - "BLACK_CONCRETE 0 0.2 0.62 0.13 0.28 0.4"
+      - "SPRUCE_PLANKS 0.3 0.5 -0.75 0.09 0.09 0.7"
+      - "SPRUCE_PLANKS -0.3 0.5 -0.75 0.09 0.09 0.7"
+      - "SPRUCE_PLANKS 0.26 0.16 -0.35 0.09 0.32 0.09"
+      - "SPRUCE_PLANKS -0.26 0.16 -0.35 0.09 0.32 0.09"
+      - "ORANGE_CONCRETE 0.12 0.88 0.12 0.34 0.3 0.34"
+      - "PURPLE_CONCRETE -0.16 0.84 -0.14 0.26 0.24 0.3"
+  p:
+    projectile: {modele: carotte, taille: 1.1}
+  q:
+    projectile: {modele: citrouille, taille: 1, roule: true}
+    effets:
+      - {quand: bouclier, anim: porte, modele: parasol_feuilles, taille: 0.9, duree: 40}
+  w:
+    son: "block.crop.break 0.6"
+    remplace: {LODESTONEx6-f80e: epouvantail}
+    effets:
+      - {quand: zone, anim: couronne, modele: carotte, n: 7, taille: 0.6, duree: 60}
+  e:
+    remplace: {WHITE_CONCRETEx3-d9b7: pied_mais}
+    effets:
+      - {quand: touche, anim: eclate, modele: brouette, taille: 0.8}
+  r:
+    remplace: {PURPLE_CONCRETEx11-7c1a: champignon_volant}
+    effets:
+      - {quand: zone, anim: pluie, modele: citrouille, n: 8, taille: 0.6, duree: 60}
+      - {quand: impact, anim: fonce, modele: brouette, n: 5, taille: 0.7}

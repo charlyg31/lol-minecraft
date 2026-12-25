@@ -1,0 +1,209 @@
+# Alistar : la tournée du lait au printemps, la cave à fromages en automne
+printemps:
+  idee: "Laitier du printemps : tournée du matin, bidons, bouteilles fraîches et vache à marguerites"
+  base:
+    verre: [LIGHT_BLUE_STAINED_GLASS, WHITE_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [LIGHT_BLUE_CONCRETE, WHITE_CONCRETE, SNOW_BLOCK]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [WHITE_CONCRETE, MOSS_BLOCK]
+    objets: [MILK_BUCKET, OXEYE_DAISY]
+    arme: IRON
+    son: "entity.cow.milk 0.9"
+  modeles:
+    bidon:
+      - "IRON_BLOCK 0 0.4 0 0.7 0.8 0.7"
+      - "LIGHT_BLUE_CONCRETE 0 0.16 0 0.76 0.1 0.76"
+      - "LIGHT_BLUE_CONCRETE 0 0.68 0 0.76 0.1 0.76"
+      - "IRON_BLOCK 0 0.9 0 0.46 0.24 0.46"
+      - "LIGHT_GRAY_CONCRETE 0 1.08 0 0.64 0.14 0.64"
+      - "GRAY_CONCRETE 0 1.21 0 0.22 0.14 0.22"
+      - "GRAY_CONCRETE 0.44 0.88 0 0.1 0.34 0.16"
+      - "GRAY_CONCRETE -0.44 0.88 0 0.1 0.34 0.16"
+    bouteille:
+      - "WHITE_CONCRETE 0 0.35 0 0.44 0.7 0.44"
+      - "WHITE_CONCRETE 0 0.78 0 0.32 0.18 0.32"
+      - "WHITE_CONCRETE 0 0.95 0 0.2 0.2 0.2"
+      - "LIGHT_BLUE_CONCRETE 0 1.08 0 0.27 0.1 0.27"
+      - "LIGHT_BLUE_CONCRETE 0 0.35 0.02 0.47 0.24 0.44"
+      - "BLACK_CONCRETE 0.08 0.36 0.22 0.12 0.12 0.06"
+      - "BLACK_CONCRETE -0.09 0.31 0.22 0.1 0.08 0.06"
+    beurre:
+      - "LIGHT_BLUE_CONCRETE 0 0.05 0 1.2 0.1 0.8"
+      - "YELLOW_CONCRETE -0.12 0.3 0 0.7 0.4 0.5"
+      - "YELLOW_CONCRETE 0.38 0.27 0.03 0.1 0.36 0.5 20"
+      - "WHITE_CONCRETE -0.12 0.55 0 0.44 0.08 0.14"
+      - "WHITE_CONCRETE -0.12 0.55 0 0.14 0.09 0.44"
+      - "ORANGE_CONCRETE -0.12 0.6 0 0.13 0.1 0.13"
+    cloche:
+      - "GOLD_BLOCK 0 0.16 0 0.8 0.22 0.56"
+      - "GOLD_BLOCK 0 0.4 0 0.66 0.3 0.46"
+      - "GOLD_BLOCK 0 0.65 0 0.5 0.22 0.36"
+      - "GRAY_CONCRETE 0 0.03 0 0.18 0.2 0.18"
+      - "RED_CONCRETE 0.22 0.88 0 0.1 0.3 0.16"
+      - "RED_CONCRETE -0.22 0.88 0 0.1 0.3 0.16"
+      - "RED_CONCRETE 0 1.06 0 0.54 0.1 0.17"
+    caisse:
+      - "OAK_PLANKS 0 0.8 0.8 1.5 0.7 0.7"
+      - "SPRUCE_PLANKS 0 0.62 0.82 1.56 0.12 0.72"
+      - "SPRUCE_PLANKS 0 0.98 0.82 1.56 0.12 0.72"
+      - "WHITE_CONCRETE 0.48 1.32 0.8 0.32 0.4 0.32"
+      - "WHITE_CONCRETE 0 1.32 0.8 0.32 0.4 0.32"
+      - "WHITE_CONCRETE -0.48 1.32 0.8 0.32 0.4 0.32"
+      - "WHITE_CONCRETE 0.48 1.6 0.8 0.17 0.2 0.17"
+      - "WHITE_CONCRETE 0 1.6 0.8 0.17 0.2 0.17"
+      - "WHITE_CONCRETE -0.48 1.6 0.8 0.17 0.2 0.17"
+      - "RED_CONCRETE 0.48 1.73 0.8 0.23 0.09 0.23"
+      - "LIGHT_BLUE_CONCRETE 0 1.73 0.8 0.23 0.09 0.23"
+      - "YELLOW_CONCRETE -0.48 1.73 0.8 0.23 0.09 0.23"
+    ronde_bouteilles:
+      - "WHITE_CONCRETE 1.1 0.8 0 0.34 0.55 0.34"
+      - "WHITE_CONCRETE 1.1 1.17 0 0.18 0.24 0.18"
+      - "RED_CONCRETE 1.1 1.32 0 0.24 0.1 0.24"
+      - "WHITE_CONCRETE -1.1 0.8 0 0.34 0.55 0.34"
+      - "WHITE_CONCRETE -1.1 1.17 0 0.18 0.24 0.18"
+      - "YELLOW_CONCRETE -1.1 1.32 0 0.24 0.1 0.24"
+      - "WHITE_CONCRETE 0 0.8 1.1 0.34 0.55 0.34"
+      - "WHITE_CONCRETE 0 1.17 1.1 0.18 0.24 0.18"
+      - "LIGHT_BLUE_CONCRETE 0 1.32 1.1 0.24 0.1 0.24"
+      - "WHITE_CONCRETE 0 0.8 -1.1 0.34 0.55 0.34"
+      - "WHITE_CONCRETE 0 1.17 -1.1 0.18 0.24 0.18"
+      - "LIME_CONCRETE 0 1.32 -1.1 0.24 0.1 0.24"
+    vache:
+      - "WHITE_CONCRETE 0 0.1 0 1.2 1.3 1"
+      - "PINK_CONCRETE 0 -0.4 0.6 1 0.56 0.5"
+      - "BLACK_CONCRETE 0.24 -0.34 0.86 0.16 0.14 0.06"
+      - "BLACK_CONCRETE -0.24 -0.34 0.86 0.16 0.14 0.06"
+      - "BLACK_CONCRETE 0.38 0.36 0.05 0.5 0.6 1.02"
+      - "WHITE_CONCRETE 0.36 0.2 0.57 0.22 0.24 0.06"
+      - "BLACK_CONCRETE -0.36 0.2 0.52 0.2 0.24 0.06"
+      - "WHITE_CONCRETE 0.95 0.4 0 0.7 0.3 0.24"
+      - "BLACK_CONCRETE -0.95 0.4 0 0.7 0.3 0.24"
+      - "SMOOTH_SANDSTONE 0.42 0.92 0 0.2 0.4 0.2"
+      - "SMOOTH_SANDSTONE -0.42 0.92 0 0.2 0.4 0.2"
+      - "GREEN_CONCRETE 0.72 -0.62 0.8 0.5 0.08 0.08"
+      - "WHITE_CONCRETE 1.06 -0.62 0.8 0.34 0.34 0.12"
+      - "YELLOW_CONCRETE 1.06 -0.62 0.86 0.15 0.15 0.12"
+  q:
+    effets:
+      - {quand: impact, anim: tombe, modele: bidon, taille: 1.6, duree: 20}
+      - {quand: zone, anim: fonce, modele: beurre, n: 5, taille: 0.6}
+  w:
+    remplace: {BONE_BLOCKx5-fb97: caisse}
+    effets:
+      - {quand: touche, anim: envole, modele: bouteille, n: 3, taille: 0.7}
+  e:
+    son: "block.note_block.cow_bell 0.8"
+    effets:
+      - {quand: lancer, anim: ronde, modele: cloche, n: 4, taille: 0.6, duree: 80}
+      - {quand: touche, anim: eclate, modele: beurre, taille: 0.5}
+  r:
+    remplace: {PURPLE_STAINED_GLASSx4-cf07: ronde_bouteilles, PURPLE_STAINED_GLASSx9-13d: vache}
+    effets:
+      - {quand: impact, anim: couronne, modele: bidon, n: 6, taille: 0.8, duree: 36}
+
+automne:
+  idee: "Laitier d'automne : la cave à fromages, meules affinées, fondue et souris gourmandes"
+  base:
+    verre: [BROWN_STAINED_GLASS, ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [BROWN_TERRACOTTA, ORANGE_TERRACOTTA, YELLOW_CONCRETE]
+    lumiere: SHROOMLIGHT
+    debris: [YELLOW_CONCRETE, OAK_LEAVES]
+    objets: [HONEYCOMB, BREAD]
+    arme: WOODEN
+    son: "block.barrel.close 0.7"
+  modeles:
+    meule:
+      - "ORANGE_TERRACOTTA -0.32 0.24 0.32 0.62 0.46 0.62"
+      - "ORANGE_TERRACOTTA -0.32 0.24 -0.32 0.62 0.46 0.62"
+      - "ORANGE_TERRACOTTA 0.32 0.24 -0.32 0.62 0.46 0.62"
+      - "YELLOW_CONCRETE -0.24 0.25 0.27 0.6 0.38 0.6"
+      - "YELLOW_CONCRETE 0.27 0.25 -0.24 0.6 0.38 0.6"
+      - "ORANGE_CONCRETE 0.06 0.32 0.4 0.05 0.12 0.12"
+      - "ORANGE_CONCRETE 0.06 0.18 0.22 0.05 0.09 0.09"
+      - "ORANGE_CONCRETE 0.4 0.28 0.06 0.12 0.12 0.05"
+      - "RED_CONCRETE -0.32 0.48 -0.32 0.4 0.06 0.4"
+    pointe:
+      - "ORANGE_TERRACOTTA 0 1.1 0.2 1.5 0.9 0.14"
+      - "YELLOW_CONCRETE 0 1.1 0.4 1.36 0.84 0.3"
+      - "YELLOW_CONCRETE 0 1.1 0.68 1.04 0.83 0.28"
+      - "YELLOW_CONCRETE 0 1.1 0.95 0.7 0.82 0.28"
+      - "YELLOW_CONCRETE 0 1.1 1.2 0.36 0.81 0.26"
+      - "ORANGE_CONCRETE 0.3 1.53 0.5 0.26 0.04 0.26"
+      - "ORANGE_CONCRETE -0.2 1.525 0.85 0.2 0.04 0.2"
+      - "ORANGE_CONCRETE -0.42 1.53 0.45 0.16 0.04 0.16"
+      - "ORANGE_CONCRETE 0.5 1.15 0.7 0.08 0.24 0.2"
+      - "ORANGE_CONCRETE 0.32 0.95 0.97 0.1 0.18 0.18"
+      - "ORANGE_CONCRETE -0.5 1.05 0.69 0.08 0.2 0.2"
+    crottin:
+      - "WHITE_CONCRETE 0 0.2 0 0.6 0.34 0.44"
+      - "WHITE_CONCRETE 0 0.2 0 0.44 0.335 0.6"
+      - "GREEN_TERRACOTTA 0 0.03 0 0.86 0.06 0.5"
+      - "GREEN_TERRACOTTA 0 0.03 0 0.4 0.07 0.86"
+      - "ORANGE_TERRACOTTA 0 0.2 0 0.63 0.37 0.08"
+      - "ORANGE_TERRACOTTA 0 0.21 0 0.08 0.375 0.63"
+    souris:
+      - "GRAY_CONCRETE 0 0.24 -0.1 0.44 0.42 0.66"
+      - "GRAY_CONCRETE 0 0.32 0.32 0.32 0.32 0.3"
+      - "PINK_CONCRETE 0 0.28 0.5 0.09 0.09 0.09"
+      - "PINK_CONCRETE 0.2 0.58 0.22 0.26 0.28 0.07"
+      - "PINK_CONCRETE -0.2 0.58 0.22 0.26 0.28 0.07"
+      - "BLACK_CONCRETE 0.12 0.38 0.48 0.06 0.08 0.03"
+      - "BLACK_CONCRETE -0.12 0.38 0.48 0.06 0.08 0.03"
+      - "PINK_CONCRETE 0 0.1 -0.7 0.07 0.07 0.6"
+      - "YELLOW_CONCRETE 0 0.1 0.62 0.36 0.2 0.22"
+    fondue:
+      - "BLACK_CONCRETE 0 0.08 0 0.5 0.16 0.5"
+      - "RED_CONCRETE 0 0.4 0 1 0.44 0.8"
+      - "RED_CONCRETE 0 0.4 0 0.8 0.43 1"
+      - "YELLOW_CONCRETE 0 0.62 0 0.78 0.08 0.78"
+      - "YELLOW_CONCRETE 0.3 0.42 0.5 0.16 0.42 0.06"
+      - "RED_CONCRETE 0.72 0.48 0 0.5 0.12 0.16"
+      - "IRON_BLOCK -0.15 0.95 0.1 0.05 0.7 0.05 20"
+      - "IRON_BLOCK 0.2 0.95 -0.1 0.05 0.7 0.05 -25"
+      - "ORANGE_TERRACOTTA -0.15 1.3 0.22 0.22 0.2 0.22"
+      - "ORANGE_TERRACOTTA 0.2 1.3 -0.24 0.22 0.2 0.22"
+    ronde_meules:
+      - "ORANGE_TERRACOTTA 1 1 0 0.2 0.8 0.8"
+      - "YELLOW_CONCRETE 1 1 0 0.24 0.6 0.6"
+      - "ORANGE_CONCRETE 1.03 1.1 0.12 0.24 0.16 0.16"
+      - "ORANGE_TERRACOTTA -1 1 0 0.2 0.8 0.8"
+      - "YELLOW_CONCRETE -1 1 0 0.24 0.6 0.6"
+      - "ORANGE_CONCRETE -1.03 1.1 0.12 0.24 0.16 0.16"
+      - "ORANGE_TERRACOTTA 0 1 1 0.8 0.8 0.2"
+      - "YELLOW_CONCRETE 0 1 1 0.6 0.6 0.24"
+      - "ORANGE_CONCRETE 0.12 1.1 1.03 0.16 0.16 0.24"
+      - "ORANGE_TERRACOTTA 0 1 -1 0.8 0.8 0.2"
+      - "YELLOW_CONCRETE 0 1 -1 0.6 0.6 0.24"
+      - "ORANGE_CONCRETE 0.12 1.1 -1.03 0.16 0.16 0.24"
+    chevre:
+      - "BROWN_TERRACOTTA 0 0.1 0 0.9 1 0.8"
+      - "WHITE_TERRACOTTA 0 -0.15 0.55 0.6 0.6 0.6"
+      - "WHITE_TERRACOTTA 0 0.33 0.41 0.24 0.5 0.06"
+      - "BLACK_CONCRETE 0 0.02 0.86 0.34 0.16 0.06"
+      - "WHITE_WOOL 0 -0.7 0.6 0.32 0.6 0.24"
+      - "WHITE_WOOL 0 -1.05 0.6 0.18 0.24 0.16"
+      - "YELLOW_CONCRETE 0.3 0.28 0.41 0.2 0.16 0.05"
+      - "YELLOW_CONCRETE -0.3 0.28 0.41 0.2 0.16 0.05"
+      - "BLACK_CONCRETE 0.3 0.28 0.44 0.18 0.05 0.04"
+      - "BLACK_CONCRETE -0.3 0.28 0.44 0.18 0.05 0.04"
+      - "BROWN_TERRACOTTA 0.8 0.15 0 0.76 0.24 0.3"
+      - "BROWN_TERRACOTTA -0.8 0.15 0 0.76 0.24 0.3"
+      - "GRAY_CONCRETE 0.28 0.9 -0.1 0.2 0.7 0.24 -20"
+      - "GRAY_CONCRETE -0.28 0.9 -0.1 0.2 0.7 0.24 -20"
+      - "GRAY_CONCRETE 0.28 1.25 -0.45 0.17 0.6 0.2 -70"
+      - "GRAY_CONCRETE -0.28 1.25 -0.45 0.17 0.6 0.2 -70"
+  q:
+    effets:
+      - {quand: impact, anim: jaillit, modele: meule, n: 3, taille: 1.2, duree: 24}
+  w:
+    remplace: {BONE_BLOCKx5-fb97: pointe}
+    effets:
+      - {quand: impact, anim: fonce, modele: crottin, n: 6, taille: 0.6}
+  e:
+    effets:
+      - {quand: lancer, anim: couronne, modele: souris, n: 6, taille: 0.7, duree: 90}
+      - {quand: touche, anim: eclate, modele: crottin, taille: 0.6}
+  r:
+    remplace: {PURPLE_STAINED_GLASSx4-cf07: ronde_meules, PURPLE_STAINED_GLASSx9-13d: chevre}
+    effets:
+      - {quand: impact, anim: tombe, modele: fondue, n: 4, taille: 0.9, duree: 30}

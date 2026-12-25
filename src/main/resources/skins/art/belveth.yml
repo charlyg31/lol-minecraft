@@ -1,0 +1,199 @@
+# Bel'Veth : deux océanographes, deux expéditions
+braise:
+  idee: "Océanographe de braise : plongée vers les volcans sous-marins, robots et crabes de lave"
+  base:
+    verre: [BROWN_STAINED_GLASS, ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [BLACK_CONCRETE, ORANGE_CONCRETE, YELLOW_CONCRETE]
+    lumiere: SHROOMLIGHT
+    debris: [MAGMA_BLOCK, SMOOTH_BASALT]
+    objets: [MAGMA_CREAM, SPYGLASS]
+    arme: IRON
+    son: "block.bubble_column.upwards_inside 0.7"
+  modeles:
+    fumeur_noir:
+      - "SMOOTH_BASALT 0 0.2 0 0.9 0.4 0.9"
+      - "SMOOTH_BASALT 0 0.55 0 0.6 0.5 0.6"
+      - "SMOOTH_BASALT 0.05 0.95 0 0.42 0.5 0.42"
+      - "ORANGE_CONCRETE 0.05 1.21 0 0.3 0.08 0.3"
+      - "ORANGE_CONCRETE 0.3 0.45 0.2 0.08 0.4 0.24"
+      - "ORANGE_CONCRETE -0.1 0.3 0.42 0.1 0.44 0.1"
+      - "GRAY_WOOL 0.1 1.45 0 0.34 0.3 0.34"
+      - "BLACK_WOOL -0.02 1.75 0.05 0.44 0.34 0.44"
+      - "GRAY_WOOL 0.14 2.05 -0.04 0.54 0.34 0.5"
+    bras_robot:
+      - "YELLOW_CONCRETE 0 0 -2.6 0.7 0.6 0.7"
+      - "GRAY_CONCRETE 0 0 -1.4 0.3 0.3 1.8"
+      - "YELLOW_CONCRETE 0 0 -0.4 0.5 0.5 0.4"
+      - "GRAY_CONCRETE 0 0 0.6 0.26 0.26 1.7"
+      - "YELLOW_CONCRETE 0 0 1.5 0.46 0.46 0.36"
+      - "IRON_BLOCK 0 0 1.85 0.9 0.2 0.3"
+      - "IRON_BLOCK 0.4 0 2.35 0.16 0.2 0.8"
+      - "IRON_BLOCK -0.4 0 2.35 0.16 0.2 0.8"
+      - "IRON_BLOCK 0.26 0 2.75 0.24 0.2 0.14"
+      - "IRON_BLOCK -0.26 0 2.75 0.24 0.2 0.14"
+      - "ORANGE_CONCRETE 0 0.2 0.6 0.08 0.14 1.5"
+    crabe_lave:
+      - "RED_CONCRETE 0 0.35 0 0.9 0.35 0.6"
+      - "ORANGE_CONCRETE 0 0.54 -0.02 0.6 0.08 0.4"
+      - "WHITE_CONCRETE 0.16 0.66 0.24 0.12 0.24 0.12"
+      - "WHITE_CONCRETE -0.16 0.66 0.24 0.12 0.24 0.12"
+      - "BLACK_CONCRETE 0.16 0.7 0.31 0.07 0.09 0.04"
+      - "BLACK_CONCRETE -0.16 0.7 0.31 0.07 0.09 0.04"
+      - "RED_CONCRETE 0.62 0.5 0.4 0.32 0.34 0.4"
+      - "RED_CONCRETE -0.62 0.5 0.4 0.32 0.34 0.4"
+      - "RED_TERRACOTTA 0.5 0.12 0 0.5 0.1 0.1"
+      - "RED_TERRACOTTA -0.5 0.12 0 0.5 0.1 0.1"
+      - "RED_TERRACOTTA 0.46 0.12 -0.22 0.5 0.1 0.1"
+      - "RED_TERRACOTTA -0.46 0.12 -0.22 0.5 0.1 0.1"
+    eprouvette:
+      - "WHITE_STAINED_GLASS 0 0.55 0 0.36 0.9 0.36"
+      - "ORANGE_CONCRETE 0 0.38 0 0.26 0.5 0.26"
+      - "YELLOW_CONCRETE 0 0.66 0 0.24 0.08 0.24"
+      - "BROWN_TERRACOTTA 0 1.05 0 0.28 0.18 0.28"
+      - "WHITE_CONCRETE 0 0.97 0 0.44 0.06 0.44"
+    sous_marin:
+      - "YELLOW_CONCRETE 0 0.8 0 1.3 1 2.4"
+      - "YELLOW_CONCRETE 0 0.8 0 1 1.3 2.2"
+      - "YELLOW_CONCRETE 0 0.8 1.3 0.8 0.8 0.4"
+      - "LIGHT_BLUE_CONCRETE 0 0.85 1.48 0.55 0.55 0.12"
+      - "GRAY_CONCRETE 0 1.65 0 0.6 0.5 0.8"
+      - "GRAY_CONCRETE 0 2.1 0.1 0.12 0.6 0.12"
+      - "GRAY_CONCRETE 0 2.36 0.24 0.12 0.12 0.4"
+      - "LIGHT_BLUE_CONCRETE 0.64 0.9 0.5 0.1 0.34 0.34"
+      - "LIGHT_BLUE_CONCRETE -0.64 0.9 0.5 0.1 0.34 0.34"
+      - "LIGHT_BLUE_CONCRETE 0.64 0.9 -0.3 0.1 0.34 0.34"
+      - "LIGHT_BLUE_CONCRETE -0.64 0.9 -0.3 0.1 0.34 0.34"
+      - "ORANGE_CONCRETE 0 0.8 -1.35 1.5 0.14 0.4"
+      - "ORANGE_CONCRETE 0 0.8 -1.34 0.14 1.5 0.4"
+      - "SHROOMLIGHT 0.45 0.2 1.2 0.24 0.24 0.24"
+      - "SHROOMLIGHT -0.45 0.2 1.2 0.24 0.24 0.24"
+    poisson_lanterne:
+      - "BROWN_TERRACOTTA 0 0.45 0 0.55 0.6 0.7"
+      - "BLACK_CONCRETE 0 0.35 0.34 0.46 0.2 0.06"
+      - "WHITE_CONCRETE 0.14 0.42 0.37 0.06 0.12 0.05"
+      - "WHITE_CONCRETE -0.14 0.42 0.37 0.06 0.12 0.05"
+      - "WHITE_CONCRETE 0 0.29 0.37 0.06 0.12 0.05"
+      - "YELLOW_CONCRETE 0.29 0.6 0.18 0.05 0.14 0.14"
+      - "YELLOW_CONCRETE -0.29 0.6 0.18 0.05 0.14 0.14"
+      - "BROWN_TERRACOTTA 0 0.45 -0.45 0.08 0.5 0.26"
+      - "BROWN_TERRACOTTA 0 0.95 0.2 0.06 0.4 0.06 30"
+      - "SHROOMLIGHT 0 1.1 0.42 0.2 0.2 0.2"
+  q:
+    effets:
+      - {quand: ruee, anim: traine, modele: fumeur_noir, n: 4, taille: 0.6}
+      - {quand: touche, anim: eclate, modele: crabe_lave, taille: 0.8}
+  w:
+    remplace: {PURPLE_TERRACOTTAx8-a4f7: bras_robot}
+    effets:
+      - {quand: touche, anim: envole, modele: eprouvette, n: 3, taille: 0.7}
+  e:
+    effets:
+      - {quand: zone, anim: ronde, modele: poisson_lanterne, n: 4, taille: 0.6}
+      - {quand: impact, anim: fonce, modele: crabe_lave, n: 6, taille: 0.6}
+  r:
+    remplace: {PURPLE_TERRACOTTAx10-1aad: sous_marin}
+    effets:
+      - {quand: zone, anim: couronne, modele: fumeur_noir, n: 6, taille: 0.8}
+      - {quand: impact, anim: envole, modele: poisson_lanterne, n: 5, taille: 0.8}
+
+royal:
+  idee: "Océanographe royale : les joyaux vivants de l'océan, de l'hippocampe à l'huître perlière"
+  base:
+    verre: [PURPLE_STAINED_GLASS, CYAN_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [PURPLE_CONCRETE, GOLD_BLOCK, SMOOTH_QUARTZ]
+    lumiere: PEARLESCENT_FROGLIGHT
+    debris: [GOLD_BLOCK, PRISMARINE]
+    objets: [NAUTILUS_SHELL, GOLD_NUGGET]
+    arme: GOLDEN
+    son: "entity.dolphin.splash 0.9"
+  modeles:
+    nautile:
+      - "WHITE_CONCRETE 0 0.62 -0.1 0.36 0.56 1.04"
+      - "WHITE_CONCRETE 0 0.62 -0.1 0.35 1.04 0.56"
+      - "WHITE_CONCRETE 0 0.62 -0.1 0.38 0.84 0.84"
+      - "ORANGE_CONCRETE 0 1.02 -0.12 0.42 0.14 0.6"
+      - "ORANGE_CONCRETE 0 0.66 -0.5 0.42 0.6 0.14"
+      - "ORANGE_CONCRETE 0 0.34 -0.2 0.42 0.12 0.46"
+      - "ORANGE_CONCRETE 0 0.52 0.08 0.42 0.26 0.12"
+      - "ORANGE_CONCRETE 0 0.7 -0.08 0.43 0.12 0.4"
+      - "PINK_CONCRETE 0 0.34 0.42 0.3 0.34 0.3"
+      - "BLACK_CONCRETE 0.17 0.44 0.42 0.05 0.12 0.12"
+      - "BLACK_CONCRETE -0.17 0.44 0.42 0.05 0.12 0.12"
+      - "PINK_CONCRETE 0.1 0.24 0.7 0.06 0.06 0.34"
+      - "PINK_CONCRETE -0.1 0.24 0.7 0.06 0.06 0.34"
+      - "PINK_CONCRETE 0 0.4 0.68 0.06 0.06 0.3"
+    ancre_chaine:
+      - "GOLD_BLOCK 0 0 -2.6 0.5 0.14 0.6"
+      - "GRAY_CONCRETE 0 0 -2.05 0.14 0.4 0.6"
+      - "GOLD_BLOCK 0 0 -1.5 0.5 0.14 0.6"
+      - "GRAY_CONCRETE 0 0 -0.95 0.14 0.4 0.6"
+      - "GOLD_BLOCK 0 0 -0.4 0.5 0.14 0.6"
+      - "GOLD_BLOCK 0 0 1.1 0.24 0.24 2.6"
+      - "PURPLE_CONCRETE 0 0 0.3 1.3 0.2 0.24"
+      - "GOLD_BLOCK 0 0 2.4 1.5 0.24 0.28"
+      - "GOLD_BLOCK 0.75 0 2.1 0.24 0.24 0.6"
+      - "GOLD_BLOCK -0.75 0 2.1 0.24 0.24 0.6"
+      - "GOLD_BLOCK 0 0 2.7 0.4 0.2 0.4"
+    hippocampe:
+      - "YELLOW_CONCRETE 0 1.1 0.02 0.26 0.3 0.32"
+      - "YELLOW_CONCRETE 0 1.05 0.3 0.12 0.12 0.32"
+      - "YELLOW_CONCRETE 0 0.75 -0.06 0.28 0.5 0.3"
+      - "ORANGE_CONCRETE 0 0.68 0.08 0.2 0.4 0.16"
+      - "YELLOW_CONCRETE 0 0.42 -0.04 0.2 0.3 0.22"
+      - "YELLOW_CONCRETE 0 0.2 0.02 0.14 0.22 0.16"
+      - "YELLOW_CONCRETE 0 0.08 0.14 0.12 0.12 0.24"
+      - "PURPLE_CONCRETE 0 0.78 -0.28 0.06 0.36 0.2"
+      - "GOLD_BLOCK 0 1.31 0 0.2 0.12 0.2"
+      - "BLACK_CONCRETE 0.14 1.14 0.08 0.04 0.09 0.09"
+      - "BLACK_CONCRETE -0.14 1.14 0.08 0.04 0.09 0.09"
+    huitre:
+      - "PURPLE_TERRACOTTA 0 0.18 0 1.8 0.3 1.3"
+      - "PURPLE_TERRACOTTA 0 0.18 0 1.4 0.32 1.7"
+      - "PINK_CONCRETE 0 0.36 0.05 1.5 0.08 1.2"
+      - "PURPLE_TERRACOTTA 0 1 -0.75 1.8 1.2 0.24 -25"
+      - "PURPLE_TERRACOTTA 0 1.05 -0.79 1.3 1.6 0.22 -25"
+      - "PINK_CONCRETE 0 1 -0.6 1.5 1 0.1 -25"
+      - "WHITE_CONCRETE 0 0.68 0.15 0.6 0.44 0.44"
+      - "WHITE_CONCRETE 0 0.68 0.15 0.44 0.6 0.46"
+      - "WHITE_CONCRETE 0 0.68 0.15 0.45 0.45 0.6"
+      - "GOLD_BLOCK 0 1.06 0.15 0.4 0.1 0.4"
+      - "GOLD_BLOCK 0 1.18 0.3 0.1 0.2 0.1"
+      - "GOLD_BLOCK 0.15 1.18 0.05 0.1 0.2 0.1"
+      - "GOLD_BLOCK -0.15 1.18 0.05 0.1 0.2 0.1"
+    meduse:
+      - "MAGENTA_STAINED_GLASS 0 0.95 0 0.8 0.36 0.8"
+      - "PINK_CONCRETE 0 0.95 0 0.56 0.22 0.56"
+      - "GOLD_BLOCK 0 0.76 0 0.84 0.06 0.84"
+      - "PINK_CONCRETE 0.26 0.42 0.26 0.07 0.6 0.07"
+      - "PINK_CONCRETE -0.26 0.36 0.26 0.07 0.7 0.07"
+      - "PINK_CONCRETE 0.26 0.36 -0.26 0.07 0.7 0.07"
+      - "PINK_CONCRETE -0.26 0.42 -0.26 0.07 0.6 0.07"
+      - "WHITE_CONCRETE 0 0.4 0 0.18 0.66 0.18"
+      - "GOLD_BLOCK 0 1.18 0 0.3 0.12 0.3"
+    collier_perles:
+      - "WHITE_CONCRETE 0 0.12 0.42 0.24 0.24 0.24"
+      - "PINK_CONCRETE 0.28 0.12 0.3 0.2 0.2 0.2"
+      - "PINK_CONCRETE -0.28 0.12 0.3 0.2 0.2 0.2"
+      - "WHITE_CONCRETE 0.42 0.12 0 0.2 0.2 0.2"
+      - "WHITE_CONCRETE -0.42 0.12 0 0.2 0.2 0.2"
+      - "PINK_CONCRETE 0.28 0.12 -0.3 0.2 0.2 0.2"
+      - "PINK_CONCRETE -0.28 0.12 -0.3 0.2 0.2 0.2"
+      - "WHITE_CONCRETE 0 0.12 -0.42 0.2 0.2 0.2"
+      - "GOLD_BLOCK 0 0.12 0 0.78 0.05 0.05"
+      - "GOLD_BLOCK 0 0.12 0 0.05 0.06 0.7"
+  q:
+    effets:
+      - {quand: ruee, anim: traine, modele: nautile, n: 4, taille: 0.8}
+  w:
+    remplace: {PURPLE_TERRACOTTAx8-a4f7: ancre_chaine}
+    effets:
+      - {quand: lancer, anim: ronde, modele: nautile, n: 2, taille: 0.6}
+  e:
+    effets:
+      - {quand: zone, anim: couronne, modele: hippocampe, n: 6, taille: 0.8}
+      - {quand: impact, anim: envole, modele: meduse, n: 3, taille: 0.7}
+  r:
+    remplace: {PURPLE_TERRACOTTAx10-1aad: huitre}
+    effets:
+      - {quand: lancer, anim: porte, modele: collier_perles, taille: 0.9}
+      - {quand: impact, anim: fonce, modele: meduse, n: 7, taille: 0.8}

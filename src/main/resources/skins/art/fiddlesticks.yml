@@ -1,0 +1,181 @@
+# Fiddlesticks : le fermier du piment brûlant, puis la ferme emportée par la tempête
+braise:
+  idee: "Fermier de braise : champ de piments, maïs qui éclate en pop-corn et coq à la queue en flammes"
+  base:
+    verre: [RED_STAINED_GLASS, ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [NETHER_WART_BLOCK, RED_CONCRETE, ORANGE_CONCRETE]
+    lumiere: SHROOMLIGHT
+    debris: [HAY_BLOCK, RED_CONCRETE]
+    objets: [BAKED_POTATO, HAY_BLOCK]
+    arme: COPPER
+    son: "entity.chicken.ambient 0.6"
+  modeles:
+    coq:
+      - "RED_CONCRETE 0 0 0 0.36 0.36 0.6"
+      - "ORANGE_CONCRETE 0 0.28 0.3 0.26 0.44 0.24"
+      - "RED_CONCRETE 0 0.56 0.28 0.08 0.18 0.26"
+      - "YELLOW_CONCRETE 0 0.34 0.48 0.1 0.1 0.16"
+      - "RED_CONCRETE 0 0.18 0.46 0.08 0.14 0.08"
+      - "BLACK_CONCRETE 0 0.42 0.36 0.28 0.07 0.07"
+      - "ORANGE_CONCRETE 0.42 0.08 -0.02 0.5 0.08 0.36"
+      - "ORANGE_CONCRETE -0.42 0.08 -0.02 0.5 0.08 0.36"
+      - "YELLOW_CONCRETE 0 0.34 -0.42 0.1 0.6 0.14 -30"
+      - "ORANGE_CONCRETE 0.1 0.24 -0.5 0.1 0.5 0.14 -55"
+      - "ORANGE_CONCRETE -0.1 0.24 -0.5 0.1 0.5 0.14 -55"
+    piment:
+      - "RED_CONCRETE 0 0.75 0 0.36 0.4 0.36"
+      - "RED_CONCRETE 0 0.46 0.04 0.28 0.3 0.28"
+      - "RED_CONCRETE 0 0.24 0.12 0.19 0.26 0.19 -25"
+      - "RED_CONCRETE 0 0.09 0.24 0.11 0.2 0.11 -50"
+      - "GREEN_CONCRETE 0 0.97 0 0.42 0.1 0.42"
+      - "GREEN_CONCRETE 0 1.12 -0.03 0.1 0.26 0.1 -20"
+    epi:
+      - "YELLOW_CONCRETE 0 0.7 0 0.34 1 0.34"
+      - "YELLOW_CONCRETE 0 1.25 0 0.22 0.16 0.22"
+      - "ORANGE_CONCRETE 0 0.9 0 0.36 0.06 0.36"
+      - "ORANGE_CONCRETE 0 0.7 0 0.36 0.06 0.36"
+      - "ORANGE_CONCRETE 0 1.08 0 0.36 0.06 0.36"
+      - "LIME_CONCRETE 0.24 0.4 0 0.12 0.7 0.36"
+      - "LIME_CONCRETE -0.24 0.4 0 0.12 0.7 0.36"
+      - "GREEN_CONCRETE 0 0.36 0.24 0.36 0.6 0.12"
+      - "GREEN_CONCRETE 0 0.05 0 0.16 0.16 0.16"
+    popcorn:
+      - "WHITE_CONCRETE 0 0.35 0 0.36 0.36 0.36"
+      - "WHITE_WOOL 0.2 0.5 0.06 0.3 0.28 0.3"
+      - "WHITE_WOOL -0.18 0.48 -0.08 0.32 0.3 0.28"
+      - "WHITE_WOOL 0.02 0.42 0.22 0.26 0.28 0.26"
+      - "YELLOW_CONCRETE 0.02 0.62 0.02 0.2 0.14 0.2"
+      - "ORANGE_CONCRETE 0 0.16 0 0.18 0.12 0.18"
+    fourche:
+      - "SPRUCE_PLANKS 0 1.5 0 0.12 1.5 0.12"
+      - "IRON_BLOCK 0 0.75 0 0.8 0.12 0.13"
+      - "IRON_BLOCK 0.35 0.38 0 0.1 0.7 0.1"
+      - "IRON_BLOCK 0 0.38 0 0.1 0.7 0.1"
+      - "IRON_BLOCK -0.35 0.38 0 0.1 0.7 0.1"
+      - "RED_CONCRETE 0 2.2 0 0.16 0.24 0.16"
+    seau_popcorn:
+      - "RED_CONCRETE 0 0.4 0 0.8 0.81 0.8"
+      - "WHITE_CONCRETE 0.2 0.41 0 0.16 0.78 0.84"
+      - "WHITE_CONCRETE -0.2 0.41 0 0.16 0.78 0.84"
+      - "WHITE_CONCRETE 0 0.41 0.2 0.84 0.77 0.16"
+      - "WHITE_CONCRETE 0 0.41 -0.2 0.84 0.77 0.16"
+      - "WHITE_WOOL 0 0.9 0 0.7 0.26 0.7"
+      - "WHITE_WOOL 0.2 1.08 0.16 0.3 0.24 0.3"
+      - "YELLOW_CONCRETE -0.18 1.06 0.16 0.26 0.2 0.26"
+      - "WHITE_WOOL -0.05 1.12 -0.15 0.34 0.28 0.3"
+      - "WHITE_WOOL 0.5 0.98 0.4 0.22 0.2 0.22"
+  q:
+    remplace: {BLACK_CONCRETEx4-8b52: coq}
+    effets:
+      - {quand: touche, anim: eclate, modele: piment, taille: 1}
+  w:
+    verre: [RED_STAINED_GLASS, RED_STAINED_GLASS, ORANGE_STAINED_GLASS]
+    effets:
+      - {quand: zone, anim: couronne, modele: epi, n: 7, taille: 0.8, duree: 40}
+      - {quand: touche, anim: envole, modele: popcorn, taille: 0.6}
+  e:
+    effets:
+      - {quand: impact, anim: tombe, modele: fourche, n: 3, taille: 1, duree: 20}
+      - {quand: touche, anim: envole, modele: piment, n: 2, taille: 0.6}
+  r:
+    remplace: {BLACK_CONCRETEx4-8b52: coq}
+    son: "entity.firework_rocket.twinkle 0.6"
+    effets:
+      - {quand: impact, anim: jaillit, modele: seau_popcorn, taille: 1.7, duree: 30}
+      - {quand: zone, anim: pluie, modele: popcorn, n: 10, taille: 0.8, duree: 90}
+
+tempete:
+  idee: "Fermier de la tempête : oie en ciré, girouette affolée, tracteur et vache emportés par le vent"
+  base:
+    verre: [GRAY_STAINED_GLASS, LIGHT_GRAY_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [GRAY_CONCRETE, CYAN_TERRACOTTA, LIGHT_GRAY_CONCRETE]
+    lumiere: PEARLESCENT_FROGLIGHT
+    debris: [HAY_BLOCK, OAK_PLANKS]
+    objets: [WHEAT, WATER_BUCKET]
+    arme: IRON
+    son: "item.trident.thunder 1.4"
+  modeles:
+    oie:
+      - "WHITE_CONCRETE 0 0 0 0.36 0.32 0.66"
+      - "YELLOW_CONCRETE 0 0.04 0 0.42 0.3 0.4"
+      - "WHITE_CONCRETE 0 0.28 0.34 0.14 0.46 0.14"
+      - "WHITE_CONCRETE 0 0.52 0.4 0.22 0.2 0.28"
+      - "ORANGE_CONCRETE 0 0.49 0.6 0.14 0.08 0.2"
+      - "YELLOW_CONCRETE 0 0.64 0.38 0.42 0.06 0.44"
+      - "YELLOW_CONCRETE 0 0.72 0.36 0.24 0.12 0.26"
+      - "BLACK_CONCRETE 0 0.55 0.47 0.24 0.06 0.06"
+      - "WHITE_CONCRETE 0.45 0.08 -0.02 0.5 0.08 0.34"
+      - "WHITE_CONCRETE -0.45 0.08 -0.02 0.5 0.08 0.34"
+    girouette:
+      - "GRAY_CONCRETE 0 0.65 0 0.1 1.3 0.1"
+      - "GRAY_CONCRETE 0 0.75 0 0.9 0.07 0.07"
+      - "GRAY_CONCRETE 0 0.76 0 0.07 0.07 0.9"
+      - "RED_CONCRETE 0 1.35 0 0.09 0.1 1.3"
+      - "RED_CONCRETE 0 1.35 0.7 0.1 0.34 0.12"
+      - "RED_CONCRETE 0 1.35 0.82 0.1 0.18 0.14"
+      - "RED_CONCRETE 0 1.35 -0.66 0.1 0.36 0.24"
+      - "GOLD_BLOCK 0 1.62 0 0.12 0.4 0.5"
+      - "GOLD_BLOCK 0 1.9 0.22 0.12 0.34 0.2"
+      - "GOLD_BLOCK 0 1.84 -0.28 0.12 0.4 0.16"
+      - "RED_CONCRETE 0 2.12 0.22 0.09 0.12 0.24"
+    botte:
+      - "HAY_BLOCK 0 0.5 0 0.8 0.96 0.6"
+      - "HAY_BLOCK 0 0.5 0 0.79 0.6 0.96"
+      - "ORANGE_TERRACOTTA 0.41 0.5 0 0.05 0.5 0.5"
+      - "ORANGE_TERRACOTTA -0.41 0.5 0 0.05 0.5 0.5"
+      - "RED_CONCRETE 0.2 0.5 0 0.06 1 0.64"
+      - "RED_CONCRETE -0.2 0.5 0 0.06 1 0.64"
+    tracteur:
+      - "GREEN_CONCRETE 0 0.62 0.35 0.56 0.44 0.9"
+      - "GREEN_CONCRETE 0 0.6 -0.4 0.8 0.4 0.6"
+      - "LIGHT_BLUE_STAINED_GLASS 0 1.08 -0.38 0.66 0.56 0.54"
+      - "GREEN_CONCRETE 0 1.4 -0.38 0.82 0.1 0.7"
+      - "BLACK_CONCRETE 0.52 0.46 -0.45 0.24 0.92 0.92"
+      - "BLACK_CONCRETE -0.52 0.46 -0.45 0.24 0.92 0.92"
+      - "YELLOW_CONCRETE 0.52 0.46 -0.45 0.28 0.44 0.44"
+      - "YELLOW_CONCRETE -0.52 0.46 -0.45 0.28 0.44 0.44"
+      - "BLACK_CONCRETE 0.4 0.26 0.55 0.2 0.52 0.52"
+      - "BLACK_CONCRETE -0.4 0.26 0.55 0.2 0.52 0.52"
+      - "GRAY_CONCRETE 0.16 1.06 0.5 0.1 0.5 0.1"
+      - "YELLOW_CONCRETE 0 0.68 0.8 0.44 0.14 0.06"
+    vache_volante:
+      - "WHITE_CONCRETE 0 0.6 -0.1 0.62 0.6 1.1"
+      - "BLACK_CONCRETE 0.1 0.76 -0.3 0.58 0.42 0.44"
+      - "BLACK_CONCRETE -0.12 0.8 0.2 0.56 0.34 0.28"
+      - "WHITE_CONCRETE 0 0.92 0.62 0.44 0.44 0.4"
+      - "PINK_CONCRETE 0 0.8 0.84 0.4 0.2 0.12"
+      - "BLACK_CONCRETE 0.13 0.99 0.82 0.1 0.14 0.05"
+      - "BLACK_CONCRETE -0.13 0.99 0.82 0.1 0.14 0.05"
+      - "WHITE_CONCRETE 0.4 0.32 0.25 0.36 0.14 0.14"
+      - "WHITE_CONCRETE -0.4 0.32 0.25 0.36 0.14 0.14"
+      - "WHITE_CONCRETE 0.4 0.32 -0.5 0.36 0.14 0.14"
+      - "WHITE_CONCRETE -0.4 0.32 -0.5 0.36 0.14 0.14"
+      - "PINK_CONCRETE 0 0.27 -0.25 0.26 0.14 0.26"
+    parapluie:
+      - "OAK_PLANKS 0 0.65 0 0.08 1.3 0.08"
+      - "OAK_PLANKS 0 0.05 0.1 0.08 0.08 0.26"
+      - "RED_CONCRETE 0 1.15 0 1.3 0.1 0.9"
+      - "RED_CONCRETE 0 1.16 0 0.9 0.1 1.3"
+      - "WHITE_CONCRETE 0 1.25 0 0.86 0.12 0.86"
+      - "RED_CONCRETE 0 1.35 0 0.46 0.12 0.46"
+      - "OAK_PLANKS 0 1.46 0 0.07 0.16 0.07"
+  q:
+    remplace: {BLACK_CONCRETEx4-8b52: oie}
+    son: "entity.chicken.hurt 0.6"
+    effets:
+      - {quand: touche, anim: tourne, modele: oie, n: 1, taille: 0.7, duree: 24}
+  w:
+    verre: [CYAN_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS, WHITE_STAINED_GLASS]
+    effets:
+      - {quand: lancer, anim: porte, modele: parapluie, taille: 0.9, duree: 40}
+      - {quand: touche, anim: envole, modele: botte, taille: 0.5}
+  e:
+    effets:
+      - {quand: impact, anim: tourne, modele: girouette, taille: 1.1, duree: 24}
+      - {quand: coup, anim: fonce, modele: botte, n: 5, taille: 0.6}
+  r:
+    remplace: {BLACK_CONCRETEx4-8b52: oie}
+    son: "item.trident.thunder 0.8"
+    effets:
+      - {quand: impact, anim: tombe, modele: tracteur, taille: 1.6, duree: 30}
+      - {quand: zone, anim: ronde, modele: vache_volante, n: 4, taille: 0.9, duree: 90}

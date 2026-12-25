@@ -1,0 +1,198 @@
+# Xayah : le tricot d'hiver, puis l'atelier de rapiéçage d'automne
+hiver:
+  idee: "Tricoteuse d'hiver : aiguilles qui tirent la laine, moufles, chaussette au grelot et pull géant déployé"
+  base:
+    verre: [RED_STAINED_GLASS, PINK_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [RED_WOOL, PINK_WOOL, WHITE_WOOL]
+    lumiere: PEARLESCENT_FROGLIGHT
+    debris: [RED_WOOL, WHITE_WOOL]
+    objets: [STRING, WHITE_WOOL]
+    arme: WOODEN
+    son: "block.wool.place 1.2"
+  modeles:
+    aiguille_tricot:
+      - BIRCH_PLANKS 0 0 0 0.09 0.09 1.5 45
+      - BIRCH_PLANKS 0 -0.57 0.57 0.05 0.05 0.16 45
+      - RED_CONCRETE 0 0.55 -0.55 0.22 0.22 0.2 45
+      - RED_WOOL 0 0.3 -0.3 0.24 0.24 0.13 45
+      - WHITE_WOOL 0 0.19 -0.19 0.26 0.26 0.13 45
+      - RED_WOOL 0 0.08 -0.08 0.24 0.24 0.13 45
+      - WHITE_WOOL 0 -0.03 0.03 0.22 0.22 0.13 45
+    moufle:
+      - LIGHT_BLUE_WOOL 0 0.72 0 0.56 0.6 0.26
+      - LIGHT_BLUE_WOOL 0 1.06 0 0.42 0.16 0.25
+      - LIGHT_BLUE_WOOL 0.36 0.62 0 0.2 0.36 0.22
+      - LIGHT_BLUE_WOOL 0.27 0.48 0 0.24 0.16 0.23
+      - WHITE_WOOL 0 0.3 0 0.62 0.26 0.32
+      - WHITE_CONCRETE 0 0.76 0.13 0.34 0.07 0.05
+      - WHITE_CONCRETE 0.1 0.76 0.13 0.06 0.24 0.045
+      - WHITE_CONCRETE -0.1 0.76 0.13 0.06 0.24 0.045
+    pelote:
+      - PINK_WOOL 0 0.45 0 0.86 0.6 0.6
+      - PINK_WOOL 0 0.45 0 0.6 0.86 0.6
+      - PINK_WOOL 0 0.45 0 0.6 0.6 0.86
+      - MAGENTA_WOOL 0 0.46 0 0.88 0.1 0.62
+      - MAGENTA_WOOL 0 0.46 0.02 0.1 0.88 0.62
+      - MAGENTA_WOOL 0.02 0.46 0 0.62 0.12 0.88
+      - BIRCH_PLANKS 0.16 0.85 0 0.07 1.1 0.07 32
+      - BIRCH_PLANKS -0.16 0.85 0 0.07 1.1 0.07 -32
+      - PINK_WOOL 0.5 0.05 0.3 0.5 0.09 0.09
+      - PINK_WOOL 0.74 0.05 0.5 0.09 0.09 0.46
+    chaussette:
+      - RED_WOOL 0 0.75 -0.1 0.4 0.7 0.4
+      - RED_WOOL 0 0.3 0.1 0.4 0.4 0.8
+      - WHITE_WOOL 0 1.18 -0.1 0.52 0.26 0.52
+      - WHITE_WOOL 0 0.28 0.52 0.42 0.42 0.17
+      - WHITE_WOOL 0 0.22 -0.24 0.42 0.26 0.2
+      - LIME_CONCRETE 0 0.72 -0.1 0.42 0.12 0.42
+      - GOLD_BLOCK 0 1.02 0.2 0.16 0.16 0.16
+      - RED_CONCRETE 0 1.4 -0.3 0.08 0.24 0.12
+    pull_geant:
+      - RED_WOOL 0 1.35 -0.4 1.1 1.2 0.24
+      - WHITE_WOOL 0 0.7 -0.4 1.14 0.18 0.28
+      - WHITE_WOOL 0 2 -0.4 0.5 0.16 0.28
+      - RED_WOOL 0.95 1.75 -0.4 0.9 0.42 0.22
+      - RED_WOOL -0.95 1.75 -0.4 0.9 0.42 0.22
+      - PINK_WOOL 1.5 1.85 -0.42 0.34 0.42 0.22
+      - PINK_WOOL -1.5 1.85 -0.42 0.34 0.42 0.22
+      - WHITE_WOOL 1.85 1.92 -0.44 0.38 0.48 0.26
+      - WHITE_WOOL -1.85 1.92 -0.44 0.38 0.48 0.26
+      - WHITE_WOOL 0 1.45 -0.4 1.13 0.12 0.28
+      - LIME_WOOL 0 1.18 -0.53 0.5 0.18 0.06
+      - LIME_WOOL 0 1.05 -0.53 0.7 0.12 0.05
+      - LIME_WOOL 0 1.3 -0.53 0.26 0.1 0.05
+      - YELLOW_CONCRETE 0 1.4 -0.55 0.12 0.12 0.06
+    mannequin:
+      - SPRUCE_PLANKS 0 0.05 0 0.7 0.1 0.7
+      - SPRUCE_PLANKS 0 0.4 0 0.1 0.7 0.1
+      - WHITE_CONCRETE 0 0.95 0 0.5 0.44 0.34
+      - WHITE_CONCRETE 0 1.2 0 0.4 0.2 0.3
+      - WHITE_CONCRETE 0 1.44 0 0.62 0.36 0.38
+      - WHITE_CONCRETE 0 1.7 0 0.18 0.22 0.18
+      - GOLD_BLOCK 0 1.86 0 0.14 0.12 0.14
+      - RED_WOOL 0 1.68 0 0.36 0.14 0.36
+      - RED_WOOL 0.14 1.36 0.24 0.16 0.6 0.08
+      - WHITE_WOOL 0.14 1.1 0.245 0.17 0.12 0.085
+      - RED_WOOL 0 0.72 0 0.76 0.2 0.6
+  q:
+    remplace: {PURPLE_CONCRETEx2-144a: aiguille_tricot}
+    effets:
+      - {quand: touche, anim: eclate, modele: pelote, taille: 0.6}
+  w:
+    effets:
+      - {quand: lancer, anim: ronde, modele: moufle, n: 5, taille: 0.6, duree: 80}
+  e:
+    effets:
+      - {quand: impact, anim: jaillit, modele: chaussette, taille: 1, duree: 20}
+      - {quand: lancer, anim: envole, modele: pelote, n: 3, taille: 0.5}
+  r:
+    remplace: {PURPLE_CONCRETEx8-8487: pull_geant, PURPLE_CONCRETEx2-144a: aiguille_tricot}
+    effets:
+      - {quand: impact, anim: jaillit, modele: mannequin, taille: 1, duree: 24}
+      - {quand: impact, anim: fonce, modele: moufle, n: 7, taille: 0.6}
+
+automne:
+  idee: "Couturière du champ de citrouilles : épingles, bobines, citrouille pique-aiguilles et cape d'épouvantail en patchwork"
+  base:
+    verre: [BROWN_STAINED_GLASS, ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [BROWN_WOOL, ORANGE_WOOL, YELLOW_WOOL]
+    lumiere: SHROOMLIGHT
+    debris: [HAY_BLOCK, ORANGE_WOOL]
+    objets: [SHEARS, STRING]
+    arme: IRON
+    son: "entity.sheep.shear 1.1"
+  modeles:
+    epingle:
+      - IRON_BLOCK 0 0 0 0.07 0.07 1.4 45
+      - ORANGE_CONCRETE 0 0.5 -0.5 0.34 0.26 0.26 45
+      - ORANGE_CONCRETE 0 0.5 -0.5 0.26 0.34 0.26 45
+      - ORANGE_CONCRETE 0 0.5 -0.5 0.255 0.255 0.34 45
+      - YELLOW_WOOL 0 0.05 -0.05 0.5 0.07 0.36 15
+      - BROWN_WOOL 0 -0.1 0.1 0.44 0.07 0.34 -20
+    bobine:
+      - BIRCH_PLANKS 0 0.08 0 0.76 0.16 0.76
+      - BIRCH_PLANKS 0 0.94 0 0.76 0.16 0.76
+      - ORANGE_WOOL 0 0.51 0 0.56 0.7 0.56
+      - ORANGE_CONCRETE 0 0.36 0 0.6 0.08 0.6
+      - ORANGE_CONCRETE 0 0.62 0 0.6 0.08 0.6
+      - BLACK_CONCRETE 0 1.01 0 0.2 0.05 0.2
+      - ORANGE_WOOL 0.42 0.24 0.28 0.4 0.06 0.06
+      - IRON_BLOCK 0.62 0.3 0.28 0.06 0.56 0.06
+    ciseaux:
+      - IRON_BLOCK 0.05 0 0.42 0.07 0.16 0.9 14
+      - IRON_BLOCK -0.05 0 0.42 0.07 0.16 0.9 -14
+      - YELLOW_CONCRETE 0 0 0 0.24 0.13 0.13
+      - RED_CONCRETE 0.05 0.12 -0.2 0.1 0.12 0.4 25
+      - RED_CONCRETE -0.05 -0.12 -0.2 0.1 0.12 0.4 -25
+      - RED_CONCRETE 0.05 0.46 -0.55 0.12 0.1 0.5
+      - RED_CONCRETE 0.05 0.16 -0.55 0.12 0.1 0.5
+      - RED_CONCRETE 0.05 0.31 -0.8 0.12 0.4 0.1
+      - RED_CONCRETE -0.05 -0.46 -0.55 0.12 0.1 0.5
+      - RED_CONCRETE -0.05 -0.16 -0.55 0.12 0.1 0.5
+      - RED_CONCRETE -0.05 -0.31 -0.8 0.12 0.4 0.1
+    citrouille_aiguilles:
+      - ORANGE_WOOL 0 0.36 0 1 0.6 0.72
+      - ORANGE_CONCRETE 0 0.36 0 0.72 0.68 0.96
+      - GREEN_WOOL 0 0.78 0 0.16 0.24 0.16
+      - GREEN_WOOL 0 0.71 0 0.44 0.07 0.44
+      - IRON_BLOCK 0.3 0.86 0.2 0.05 0.5 0.05 20
+      - RED_CONCRETE 0.3 1.12 0.29 0.15 0.15 0.15 20
+      - IRON_BLOCK -0.3 0.86 0.14 0.05 0.5 0.05 -15
+      - YELLOW_CONCRETE -0.3 1.12 0.07 0.15 0.15 0.15 -15
+      - IRON_BLOCK 0.2 0.86 -0.28 0.05 0.5 0.05 -25
+      - LIGHT_BLUE_CONCRETE 0.2 1.12 -0.4 0.15 0.15 0.15 -25
+      - WHITE_CONCRETE 0 0.4 0.49 0.5 0.06 0.04
+      - WHITE_CONCRETE 0.12 0.4 0.49 0.05 0.2 0.05
+      - WHITE_CONCRETE -0.12 0.4 0.49 0.05 0.2 0.05
+    bouton:
+      - RED_CONCRETE 0 0.5 0 0.9 0.6 0.14
+      - RED_CONCRETE 0 0.5 0 0.6 0.9 0.15
+      - RED_TERRACOTTA 0 0.5 0.03 0.56 0.56 0.13
+      - BLACK_CONCRETE 0.12 0.62 0.09 0.12 0.12 0.05
+      - BLACK_CONCRETE -0.12 0.62 0.09 0.12 0.12 0.05
+      - BLACK_CONCRETE 0.12 0.38 0.09 0.12 0.12 0.05
+      - BLACK_CONCRETE -0.12 0.38 0.09 0.12 0.12 0.05
+      - YELLOW_WOOL 0 0.5 0.1 0.09 0.36 0.05
+    cape_patchwork:
+      - ORANGE_WOOL 0.45 1.6 -0.4 0.7 0.8 0.1
+      - BROWN_WOOL -0.45 1.6 -0.4 0.7 0.8 0.1
+      - YELLOW_WOOL 1.1 1.8 -0.43 0.7 0.7 0.1
+      - RED_WOOL -1.1 1.8 -0.43 0.7 0.7 0.1
+      - GREEN_WOOL 1.7 2 -0.46 0.6 0.5 0.1
+      - ORANGE_WOOL -1.7 2 -0.46 0.6 0.5 0.1
+      - RED_WOOL 0.6 1.05 -0.41 0.6 0.4 0.09
+      - YELLOW_WOOL -0.6 1.05 -0.41 0.6 0.4 0.09
+      - WHITE_CONCRETE 0.78 1.7 -0.45 0.05 0.6 0.18
+      - WHITE_CONCRETE -0.78 1.7 -0.45 0.05 0.6 0.18
+      - WHITE_CONCRETE 1.42 1.92 -0.48 0.05 0.4 0.18
+      - WHITE_CONCRETE -1.42 1.92 -0.48 0.05 0.4 0.18
+      - HAY_BLOCK 2.1 2.05 -0.46 0.24 0.36 0.12
+      - HAY_BLOCK -2.1 2.05 -0.46 0.24 0.36 0.12
+    machine_a_coudre:
+      - SPRUCE_PLANKS 0 0.1 0 1.4 0.2 0.6
+      - BLACK_CONCRETE 0.46 0.55 0 0.34 0.74 0.36
+      - BLACK_CONCRETE -0.05 0.9 0 1 0.26 0.34
+      - BLACK_CONCRETE -0.46 0.7 0 0.26 0.34 0.3
+      - IRON_BLOCK -0.46 0.38 0 0.06 0.4 0.06
+      - GOLD_BLOCK 0.7 0.72 0 0.12 0.44 0.44
+      - GOLD_BLOCK 0 0.9 0.18 0.5 0.08 0.05
+      - ORANGE_WOOL 0.3 1.16 0 0.2 0.26 0.2
+      - YELLOW_WOOL -0.4 0.22 0.12 0.6 0.06 0.7
+      - RED_WOOL -0.4 0.23 0.4 0.24 0.07 0.24
+  q:
+    remplace: {PURPLE_CONCRETEx2-144a: epingle}
+    effets:
+      - {quand: touche, anim: envole, modele: bouton, taille: 0.5}
+  w:
+    effets:
+      - {quand: lancer, anim: ronde, modele: bobine, n: 4, taille: 0.5, duree: 80}
+      - {quand: lancer, anim: porte, modele: ciseaux, taille: 0.8, duree: 40}
+  e:
+    effets:
+      - {quand: impact, anim: tombe, modele: citrouille_aiguilles, taille: 1.1, duree: 20}
+      - {quand: touche, anim: eclate, modele: ciseaux, taille: 0.7}
+  r:
+    remplace: {PURPLE_CONCRETEx8-8487: cape_patchwork, PURPLE_CONCRETEx2-144a: epingle}
+    effets:
+      - {quand: impact, anim: jaillit, modele: machine_a_coudre, taille: 1.1, duree: 24}
+      - {quand: lancer, anim: envole, modele: bouton, n: 5, taille: 0.6}

@@ -1,0 +1,204 @@
+# Cassiopeia : l'écharpe charmée et la courge charmée
+hiver:
+  idee: "Charmeuse d'hiver : au son de sa flûte, les écharpes tricotées se dressent comme des serpents"
+  base:
+    verre: [BLUE_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [BLUE_WOOL, LIGHT_BLUE_WOOL, WHITE_WOOL]
+    lumiere: SEA_LANTERN
+    debris: [WHITE_WOOL, SNOW_BLOCK]
+    objets: [STRING, SNOWBALL]
+    arme: IRON
+    son: "block.note_block.flute 0.9"
+  modeles:
+    pelote:
+      - "RED_WOOL 0 0.42 0 0.62 0.62 0.62"
+      - "RED_WOOL 0 0.42 0 0.8 0.4 0.4"
+      - "RED_WOOL 0 0.42 0 0.4 0.8 0.4"
+      - "RED_WOOL 0 0.42 0 0.4 0.4 0.8"
+      - "PINK_WOOL 0 0.42 0 0.84 0.08 0.44"
+      - "PINK_WOOL 0 0.42 0 0.1 0.84 0.44"
+      - "RED_WOOL 0.5 0.05 0.3 0.6 0.08 0.08"
+      - "RED_WOOL 0.8 0.05 0.5 0.08 0.08 0.46"
+    panier_echarpe:
+      - "SPRUCE_PLANKS 0 0.25 0 0.9 0.5 0.9"
+      - "BIRCH_PLANKS 0 0.5 0 1 0.12 1"
+      - "BIRCH_PLANKS 0 0.2 0 0.94 0.1 0.94"
+      - "BLUE_WOOL 0 0.75 0 0.34 0.4 0.24"
+      - "WHITE_WOOL 0 1.05 0 0.34 0.2 0.24"
+      - "BLUE_WOOL 0 1.3 0.05 0.34 0.3 0.24"
+      - "WHITE_WOOL 0 1.5 0.12 0.44 0.2 0.44"
+      - "BLACK_CONCRETE 0.14 1.56 0.34 0.1 0.1 0.05"
+      - "BLACK_CONCRETE -0.14 1.56 0.34 0.1 0.1 0.05"
+      - "RED_WOOL 0 1.45 0.44 0.08 0.05 0.3"
+    tapis_tricot:             # nappe au sol, basse pour rester lisible
+      - "LIGHT_BLUE_STAINED_GLASS 0 0.05 0 2 0.06 2"
+      - "WHITE_WOOL 0 0.08 0 1.5 0.08 0.2"
+      - "BLUE_WOOL 0 0.08 0.45 1.5 0.08 0.2"
+      - "BLUE_WOOL 0 0.08 -0.45 1.5 0.08 0.2"
+      - "RED_WOOL 0.5 0.28 0.3 0.36 0.36 0.36"
+      - "WHITE_WOOL -0.5 0.24 -0.35 0.3 0.3 0.3"
+      - "BIRCH_PLANKS 0.5 0.45 0.3 0.05 0.7 0.05 35"
+      - "BIRCH_PLANKS 0.46 0.45 0.3 0.05 0.7 0.05 -35"
+    aiguilles:
+      - "BIRCH_PLANKS 0.14 0.3 0 0.08 0.08 1.3 8"
+      - "BIRCH_PLANKS -0.14 0.3 0 0.08 0.08 1.3 -8"
+      - "RED_CONCRETE 0.14 0.4 -0.7 0.2 0.2 0.2"
+      - "RED_CONCRETE -0.14 0.2 -0.7 0.2 0.2 0.2"
+      - "LIGHT_BLUE_WOOL 0 0.3 -0.2 0.42 0.3 0.4"
+      - "WHITE_WOOL 0 0.3 -0.2 0.44 0.32 0.12"
+    flute_givre:
+      - "PACKED_ICE 0 0.75 0 0.16 1.3 0.16"
+      - "WHITE_CONCRETE 0 1.42 0 0.24 0.12 0.24"
+      - "WHITE_CONCRETE 0 0.35 0 0.36 0.4 0.36"
+      - "BLUE_CONCRETE 0 0.12 0 0.24 0.14 0.24"
+      - "BLUE_CONCRETE 0 1.1 0.08 0.08 0.08 0.04"
+      - "BLUE_CONCRETE 0 0.9 0.08 0.08 0.08 0.04"
+      - "BLUE_CONCRETE 0 0.7 0.08 0.08 0.08 0.04"
+      - "RED_WOOL 0.2 0.45 0.1 0.08 0.5 0.08"
+    cobra_echarpe:
+      - "BLUE_WOOL 0 0.25 -0.2 0.8 0.5 0.4 10"
+      - "WHITE_WOOL 0 0.62 -0.16 0.84 0.3 0.4"
+      - "BLUE_WOOL 0 1.2 -0.12 1.7 0.85 0.24"
+      - "WHITE_WOOL 0 1.72 -0.14 2 0.22 0.26"
+      - "BLUE_WOOL 0 2.05 -0.12 1.5 0.45 0.24"
+      - "LIGHT_BLUE_WOOL 0 1.35 0.05 0.9 1.4 0.12"
+      - "BLUE_WOOL 0 2.1 0.45 1 0.55 0.9"
+      - "BLACK_CONCRETE 0.28 2.2 0.92 0.24 0.24 0.06"
+      - "BLACK_CONCRETE -0.28 2.2 0.92 0.24 0.24 0.06"
+      - "RED_WOOL 0 1.94 1.05 0.12 0.06 0.5 20"
+      - "RED_WOOL 0 2.48 0.4 1.1 0.26 1"
+      - "RED_WOOL 0 2.7 0.4 0.75 0.24 0.7"
+      - "WHITE_WOOL 0 2.98 0.4 0.36 0.36 0.36"
+    bonhomme_neige:
+      - "SNOW_BLOCK 0 0.35 0 1 0.7 1"
+      - "SNOW_BLOCK 0 1 0 0.8 0.65 0.7"
+      - "SNOW_BLOCK 0 1.55 0 0.56 0.5 0.54"
+      - "BLACK_CONCRETE 0.13 1.64 0.28 0.09 0.09 0.05"
+      - "BLACK_CONCRETE -0.13 1.64 0.28 0.09 0.09 0.05"
+      - "ORANGE_CONCRETE 0 1.5 0.38 0.1 0.1 0.26"
+      - "BLACK_CONCRETE 0 1.1 0.36 0.1 0.1 0.05"
+      - "BLACK_CONCRETE 0 0.88 0.36 0.1 0.1 0.05"
+      - "RED_WOOL 0 1.32 0 0.66 0.12 0.62"
+      - "BLUE_WOOL 0 1.88 0 0.6 0.2 0.58"
+      - "WHITE_WOOL 0 2.02 0 0.22 0.18 0.22"
+      - "SPRUCE_PLANKS 0.55 1.1 0 0.4 0.07 0.07"
+      - "SPRUCE_PLANKS -0.55 1.1 0 0.4 0.07 0.07"
+  q:
+    effets:
+      - {quand: zone, anim: couronne, modele: pelote, n: 6, taille: 0.45, duree: 16}
+      - {quand: impact, anim: jaillit, modele: panier_echarpe, taille: 1, duree: 24}
+  w:
+    remplace: {SLIME_BLOCKx2-3e8: pelote, GREEN_STAINED_GLASSx3-fc4c: tapis_tricot}
+    effets:
+      - {quand: lancer, anim: porte, modele: flute_givre, taille: 0.8}
+  e:
+    projectile: {modele: aiguilles, taille: 1.2}
+    effets:
+      - {quand: touche, anim: eclate, modele: aiguilles, taille: 0.8}
+  r:
+    remplace: {LIME_TERRACOTTAx11-bfd: cobra_echarpe, STONEx7-a2e3: bonhomme_neige}
+    effets:
+      - {quand: lancer, anim: ronde, modele: flute_givre, n: 3, taille: 0.6}
+
+automne:
+  idee: "Charmeuse d'automne : elle charme les lianes du potager, courge-cobra et épouvantails"
+  base:
+    verre: [BROWN_STAINED_GLASS, ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [BROWN_TERRACOTTA, ORANGE_CONCRETE, HAY_BLOCK]
+    lumiere: SHROOMLIGHT
+    debris: [PUMPKIN, HAY_BLOCK]
+    objets: [PUMPKIN_SEEDS, WHEAT]
+    arme: WOODEN
+    son: "block.note_block.didgeridoo 1.4"
+  modeles:
+    coloquinte:
+      - "ORANGE_CONCRETE 0 0.32 0 0.8 0.6 0.8"
+      - "YELLOW_CONCRETE 0 0.32 0 0.86 0.5 0.3"
+      - "YELLOW_CONCRETE 0 0.32 0 0.3 0.51 0.86"
+      - "YELLOW_CONCRETE 0 0.75 0 0.46 0.34 0.46"
+      - "GREEN_CONCRETE 0 1 0.04 0.22 0.24 0.22"
+      - "GREEN_CONCRETE 0 1.16 0.18 0.14 0.14 0.4"
+    liane:
+      - "GREEN_CONCRETE 0 0.4 0 0.16 0.8 0.16 15"
+      - "GREEN_CONCRETE 0 1 0.02 0.15 0.6 0.15 -25"
+      - "GREEN_CONCRETE 0 1.35 0.2 0.14 0.14 0.5 -20"
+      - "LIME_CONCRETE 0.26 0.55 0 0.44 0.06 0.34"
+      - "LIME_CONCRETE -0.26 0.85 0 0.44 0.06 0.34"
+      - "ORANGE_CONCRETE 0 1.4 0.5 0.3 0.24 0.3"
+      - "YELLOW_CONCRETE 0 1.4 0.68 0.16 0.14 0.1"
+    grappe:
+      - "PURPLE_CONCRETE 0.18 0.6 0 0.32 0.32 0.32"
+      - "PURPLE_CONCRETE -0.18 0.6 0.02 0.32 0.32 0.32"
+      - "MAGENTA_CONCRETE 0 0.62 0.24 0.3 0.3 0.3"
+      - "PURPLE_CONCRETE 0 0.6 -0.24 0.3 0.3 0.3"
+      - "MAGENTA_CONCRETE 0.06 0.34 0.06 0.32 0.32 0.32"
+      - "PURPLE_CONCRETE 0 0.1 0 0.24 0.24 0.24"
+      - "SPRUCE_PLANKS 0 0.9 0 0.08 0.36 0.08"
+      - "LIME_CONCRETE 0.2 0.92 0 0.4 0.06 0.34"
+    flaque_mout:              # flaque de jus de raisin et ses grains
+      - "PURPLE_STAINED_GLASS 0 0.05 0 2 0.06 1.5"
+      - "PURPLE_STAINED_GLASS 0 0.06 0 1.5 0.06 2"
+      - "MAGENTA_STAINED_GLASS 0 0.09 0 1.1 0.06 1.1"
+      - "PURPLE_CONCRETE 0.5 0.2 0.35 0.26 0.26 0.26"
+      - "MAGENTA_CONCRETE 0.7 0.18 0.1 0.22 0.22 0.22"
+      - "PURPLE_CONCRETE -0.55 0.2 -0.35 0.26 0.26 0.26"
+      - "PURPLE_CONCRETE -0.3 0.18 0.6 0.22 0.22 0.22"
+      - "LIME_CONCRETE 0.45 0.14 -0.5 0.44 0.05 0.34"
+    bogue:                    # châtaigne dans sa bogue piquante
+      - "LIME_TERRACOTTA 0 0.5 0 0.5 0.5 0.5"
+      - "BROWN_CONCRETE 0 0.5 0.22 0.34 0.38 0.2"
+      - "WHITE_TERRACOTTA 0 0.38 0.3 0.24 0.1 0.16"
+      - "LIME_CONCRETE 0 0.5 -0.05 1.1 0.08 0.08"
+      - "LIME_CONCRETE 0 0.5 -0.05 0.08 1.1 0.08"
+      - "LIME_CONCRETE 0.18 0.5 -0.05 0.08 0.08 1.05 45"
+      - "LIME_CONCRETE -0.18 0.5 -0.05 0.08 0.08 1.05 -45"
+      - "LIME_CONCRETE 0.2 0.5 -0.1 0.08 1.05 0.08 20"
+      - "LIME_CONCRETE -0.2 0.5 -0.1 0.08 1.05 0.08 -20"
+    cobra_courge:
+      - "GREEN_CONCRETE 0 0.4 -0.2 0.46 0.9 0.42 12"
+      - "GREEN_CONCRETE 0 1.05 -0.16 0.42 0.8 0.36"
+      - "LIME_CONCRETE 0 1.5 -0.2 2 0.7 0.12"
+      - "LIME_CONCRETE 0 2 -0.21 1.5 0.5 0.12"
+      - "GREEN_CONCRETE 0 1.6 -0.1 1.8 0.1 0.14"
+      - "ORANGE_CONCRETE 0 2.3 0.35 1.1 0.56 1.1"
+      - "ORANGE_TERRACOTTA 0.3 2.31 0.35 0.12 0.58 1.14"
+      - "ORANGE_TERRACOTTA -0.3 2.31 0.35 0.12 0.58 1.14"
+      - "ORANGE_CONCRETE 0 1.8 0.3 0.9 0.2 1 20"
+      - "BLACK_CONCRETE 0 1.98 0.35 0.8 0.24 0.9"
+      - "SHROOMLIGHT 0.34 2.36 0.9 0.24 0.2 0.08"
+      - "SHROOMLIGHT -0.34 2.36 0.9 0.24 0.2 0.08"
+      - "YELLOW_CONCRETE 0.25 1.95 0.86 0.12 0.26 0.1"
+      - "YELLOW_CONCRETE -0.25 1.95 0.86 0.12 0.26 0.1"
+      - "GREEN_CONCRETE 0 2.72 0.2 0.2 0.4 0.2 -20"
+    epouvantail:
+      - "SPRUCE_PLANKS 0 0.4 0 0.14 0.8 0.14"
+      - "BLUE_WOOL 0 1.05 0 0.62 0.62 0.4"
+      - "RED_WOOL 0.14 1 0.2 0.2 0.22 0.05"
+      - "BLUE_WOOL 0.52 1.22 0 0.46 0.24 0.26"
+      - "BLUE_WOOL -0.52 1.22 0 0.46 0.24 0.26"
+      - "HAY_BLOCK 0.82 1.22 0 0.2 0.18 0.2"
+      - "HAY_BLOCK -0.82 1.22 0 0.2 0.18 0.2"
+      - "HAY_BLOCK 0 0.7 0 0.66 0.14 0.44"
+      - "SMOOTH_SANDSTONE 0 1.6 0 0.46 0.44 0.44"
+      - "BLACK_CONCRETE 0.11 1.66 0.22 0.08 0.1 0.05"
+      - "BLACK_CONCRETE -0.11 1.66 0.22 0.08 0.1 0.05"
+      - "BLACK_CONCRETE 0 1.48 0.22 0.24 0.05 0.05"
+      - "ORANGE_TERRACOTTA 0 1.84 0 0.9 0.07 0.9"
+      - "ORANGE_TERRACOTTA 0 2 0 0.46 0.28 0.46"
+  q:
+    effets:
+      - {quand: impact, anim: jaillit, modele: liane, n: 5, taille: 0.9, duree: 22}
+      - {quand: impact, anim: eclate, modele: coloquinte, taille: 1.2}
+  w:
+    remplace: {SLIME_BLOCKx2-3e8: grappe, GREEN_STAINED_GLASSx3-fc4c: flaque_mout}
+    verre: [PURPLE_STAINED_GLASS, MAGENTA_STAINED_GLASS, PINK_STAINED_GLASS]
+    effets:
+      - {quand: lancer, anim: envole, modele: grappe, n: 3, taille: 0.6}
+  e:
+    projectile: {modele: bogue, taille: 1, roule: true}
+    effets:
+      - {quand: touche, anim: envole, modele: bogue, n: 2, taille: 0.5}
+  r:
+    remplace: {LIME_TERRACOTTAx11-bfd: cobra_courge, STONEx7-a2e3: epouvantail}
+    effets:
+      - {quand: coup, anim: jaillit, modele: coloquinte, n: 4, taille: 0.7, duree: 20}

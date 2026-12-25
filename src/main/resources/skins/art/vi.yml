@@ -1,0 +1,199 @@
+# Vi : deux boxeuses, deux combats
+nuit:
+  idee: "Boxeuse de la nuit étoilée : combat en orbite, gants-fusées et adversaires qui voient des étoiles"
+  base:
+    verre: [BLUE_STAINED_GLASS, MAGENTA_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [BLUE_CONCRETE, MAGENTA_CONCRETE, YELLOW_CONCRETE]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [BLUE_CONCRETE, YELLOW_CONCRETE]
+    objets: [CLOCK, GLOWSTONE_DUST]
+    arme: GOLDEN
+    son: "block.bell.use 1.5"
+  modeles:
+    gant_fusee:
+      - "MAGENTA_CONCRETE 0 0.04 0.4 0.72 0.66 0.56"
+      - "MAGENTA_CONCRETE 0 0 0 0.6 0.56 0.4"
+      - "MAGENTA_CONCRETE 0.42 0.02 0.22 0.22 0.3 0.5"
+      - "WHITE_CONCRETE 0 0 -0.28 0.66 0.6 0.24"
+      - "YELLOW_CONCRETE 0 0.38 0.4 0.16 0.05 0.4"
+      - "YELLOW_CONCRETE 0 0.38 0.4 0.4 0.05 0.16"
+      - "GRAY_CONCRETE 0 0 -0.46 0.44 0.44 0.16"
+      - "ORANGE_CONCRETE 0 0 -0.66 0.32 0.32 0.3"
+      - "YELLOW_CONCRETE 0 0 -0.92 0.18 0.18 0.3"
+    lune_de_frappe:
+      - "GRAY_CONCRETE 0 1.9 0 0.06 0.5 0.06"
+      - "YELLOW_CONCRETE -0.2 0.95 0 0.36 1 0.34"
+      - "YELLOW_CONCRETE 0.02 1.5 0 0.5 0.26 0.32"
+      - "YELLOW_CONCRETE 0.02 0.4 0 0.5 0.26 0.32"
+      - "YELLOW_CONCRETE 0.32 1.62 0 0.24 0.14 0.26"
+      - "YELLOW_CONCRETE 0.32 0.28 0 0.24 0.14 0.26"
+      - "BLACK_CONCRETE -0.12 1.14 0.18 0.1 0.14 0.04"
+      - "MAGENTA_CONCRETE -0.34 0.9 0.18 0.2 0.24 0.06"
+      - "WHITE_CONCRETE -0.12 0.78 0.18 0.14 0.07 0.04"
+    etoile_sonnee:
+      - "YELLOW_CONCRETE 0 0.72 0 0.24 0.4 0.16"
+      - "YELLOW_CONCRETE 0 0.55 0 0.9 0.2 0.16"
+      - "YELLOW_CONCRETE 0 0.42 0 0.5 0.24 0.18"
+      - "YELLOW_CONCRETE 0.24 0.2 0 0.2 0.32 0.16"
+      - "YELLOW_CONCRETE -0.24 0.2 0 0.2 0.32 0.16"
+      - "BLACK_CONCRETE 0.13 0.55 0.09 0.13 0.05 0.04"
+      - "BLACK_CONCRETE 0.13 0.55 0.1 0.05 0.13 0.04"
+      - "BLACK_CONCRETE -0.13 0.55 0.09 0.13 0.05 0.04"
+      - "BLACK_CONCRETE -0.13 0.55 0.1 0.05 0.13 0.04"
+      - "RED_CONCRETE 0 0.38 0.1 0.12 0.08 0.04"
+    cloche_du_round:
+      - "SPRUCE_PLANKS 0 0.6 -0.2 1 1.1 0.1"
+      - "GOLD_BLOCK 0 0.6 0 0.8 0.46 0.2"
+      - "GOLD_BLOCK 0 0.6 0 0.46 0.8 0.2"
+      - "GOLD_BLOCK 0 0.6 0.02 0.64 0.64 0.24"
+      - "GRAY_CONCRETE 0 0.6 0.16 0.14 0.14 0.1"
+      - "GRAY_CONCRETE 0.42 0.9 0.16 0.24 0.08 0.08"
+      - "RED_CONCRETE 0.34 0.8 0.16 0.13 0.16 0.1"
+    ceinture_des_etoiles:
+      - "BLUE_CONCRETE 0 0.4 0 2 0.36 0.1"
+      - "GOLD_BLOCK 0 0.4 0.05 0.7 0.7 0.12"
+      - "GOLD_BLOCK 0 0.4 0.04 0.9 0.44 0.12"
+      - "BLUE_CONCRETE 0 0.4 0.12 0.5 0.5 0.05"
+      - "YELLOW_CONCRETE 0 0.42 0.16 0.13 0.4 0.04"
+      - "YELLOW_CONCRETE 0 0.42 0.16 0.4 0.13 0.04"
+      - "GOLD_BLOCK 0.7 0.4 0.05 0.24 0.3 0.08"
+      - "GOLD_BLOCK -0.7 0.4 0.05 0.24 0.3 0.08"
+      - "MAGENTA_CONCRETE 0.7 0.4 0.1 0.1 0.12 0.05"
+      - "MAGENTA_CONCRETE -0.7 0.4 0.1 0.1 0.12 0.05"
+    ring_en_orbite:
+      - "BLUE_CONCRETE 0 0.15 0 1.6 0.3 1.6"
+      - "WHITE_CONCRETE 0 0.32 0 1.4 0.05 1.4"
+      - "MAGENTA_CONCRETE 0.72 0.65 0.72 0.12 0.8 0.12"
+      - "YELLOW_CONCRETE -0.72 0.65 0.72 0.12 0.8 0.12"
+      - "YELLOW_CONCRETE 0.72 0.65 -0.72 0.12 0.8 0.12"
+      - "MAGENTA_CONCRETE -0.72 0.65 -0.72 0.12 0.8 0.12"
+      - "RED_CONCRETE 0 0.9 0.72 1.34 0.05 0.05"
+      - "RED_CONCRETE 0 0.9 -0.72 1.34 0.05 0.05"
+      - "RED_CONCRETE 0.72 0.9 0 0.05 0.05 1.34"
+      - "RED_CONCRETE -0.72 0.9 0 0.05 0.05 1.34"
+      - "WHITE_CONCRETE 0 0.62 0.72 1.34 0.05 0.05"
+      - "WHITE_CONCRETE 0 0.62 -0.72 1.34 0.05 0.05"
+      - "WHITE_CONCRETE 0.72 0.62 0 0.05 0.05 1.34"
+      - "WHITE_CONCRETE -0.72 0.62 0 0.05 0.05 1.34"
+  p:
+    effets:
+      - {quand: touche, anim: eclate, modele: etoile_sonnee, taille: 0.6}
+      - {quand: bouclier, anim: porte, modele: ceinture_des_etoiles, taille: 0.6, duree: 30}
+  q:
+    remplace: {POLISHED_DEEPSLATEx5-2ab1: gant_fusee}
+    effets:
+      - {quand: impact, anim: fonce, modele: etoile_sonnee, n: 5, taille: 0.6}
+  w:
+    effets:
+      - {quand: touche, anim: eclate, modele: lune_de_frappe, taille: 0.8}
+  e:
+    effets:
+      - {quand: lancer, anim: porte, modele: cloche_du_round, taille: 0.7, duree: 40}
+  r:
+    remplace: {POLISHED_DEEPSLATEx5-2ab1: gant_fusee}
+    effets:
+      - {quand: impact, anim: jaillit, modele: ring_en_orbite, taille: 1.5, duree: 26}
+      - {quand: impact, anim: envole, modele: ceinture_des_etoiles, taille: 1.1}
+      - {quand: touche, anim: ronde, modele: etoile_sonnee, n: 5, taille: 0.45, duree: 40}
+
+cristal:
+  idee: "Boxeuse de cristal : gants en géode, vitrines brisées et coupe taillée pour la gagnante"
+  base:
+    verre: [PURPLE_STAINED_GLASS, PINK_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [AMETHYST_BLOCK, PINK_CONCRETE, QUARTZ_BLOCK]
+    lumiere: PEARLESCENT_FROGLIGHT
+    debris: [AMETHYST_BLOCK, QUARTZ_BLOCK]
+    objets: [AMETHYST_SHARD, DIAMOND]
+    arme: DIAMOND
+    son: "block.amethyst_block.break 0.7"
+  modeles:
+    poing_de_geode:
+      - "SMOOTH_BASALT 0 0 0 0.7 0.6 0.66"
+      - "CALCITE 0 0 0.35 0.74 0.56 0.1"
+      - "PURPLE_CONCRETE 0 0 0.42 0.6 0.44 0.1"
+      - "AMETHYST_BLOCK 0.2 0.1 0.56 0.14 0.16 0.3"
+      - "AMETHYST_BLOCK 0 0.12 0.6 0.14 0.16 0.38"
+      - "AMETHYST_BLOCK -0.2 0.1 0.56 0.14 0.16 0.3"
+      - "PINK_CONCRETE 0.1 -0.1 0.52 0.12 0.12 0.24"
+      - "PINK_CONCRETE -0.12 -0.1 0.52 0.12 0.12 0.24"
+      - "SMOOTH_BASALT 0.42 -0.02 0.12 0.18 0.26 0.46"
+      - "QUARTZ_BLOCK 0 0 -0.45 0.74 0.66 0.3"
+      - "GOLD_BLOCK 0 0 -0.45 0.78 0.12 0.32"
+    vitrine_brisee:
+      - "SPRUCE_PLANKS 0 0.06 0 1.2 0.12 0.3"
+      - "SPRUCE_PLANKS 0 1.3 0 1.2 0.12 0.2"
+      - "SPRUCE_PLANKS 0.55 0.68 0 0.1 1.14 0.2"
+      - "SPRUCE_PLANKS -0.55 0.68 0 0.1 1.14 0.2"
+      - "LIGHT_BLUE_STAINED_GLASS 0.36 0.7 0 0.28 1.1 0.05"
+      - "LIGHT_BLUE_STAINED_GLASS -0.4 0.55 0 0.2 0.8 0.05"
+      - "WHITE_CONCRETE 0 0.7 0.05 0.7 0.05 0.04"
+      - "WHITE_CONCRETE 0.02 0.72 0.05 0.05 0.7 0.04"
+      - "WHITE_CONCRETE 0.2 0.92 0.05 0.24 0.05 0.04"
+      - "WHITE_CONCRETE -0.2 0.46 0.05 0.24 0.05 0.04"
+      - "LIGHT_BLUE_CONCRETE 0.24 0.2 0.3 0.24 0.12 0.14"
+      - "LIGHT_BLUE_CONCRETE -0.2 0.18 0.36 0.16 0.12 0.2"
+    haltere_de_quartz:
+      - "IRON_BLOCK 0 0.4 0 1 0.12 0.12"
+      - "AMETHYST_BLOCK 0.46 0.4 0 0.2 0.72 0.5"
+      - "AMETHYST_BLOCK 0.46 0.4 0 0.18 0.5 0.72"
+      - "PINK_CONCRETE 0.66 0.4 0 0.16 0.46 0.46"
+      - "AMETHYST_BLOCK -0.46 0.4 0 0.2 0.72 0.5"
+      - "AMETHYST_BLOCK -0.46 0.4 0 0.18 0.5 0.72"
+      - "PINK_CONCRETE -0.66 0.4 0 0.16 0.46 0.46"
+      - "WHITE_CONCRETE 0.79 0.4 0 0.12 0.18 0.18"
+      - "WHITE_CONCRETE -0.79 0.4 0 0.12 0.18 0.18"
+    casque_a_facettes:
+      - "PINK_CONCRETE 0 0.72 0 0.7 0.2 0.7"
+      - "PINK_CONCRETE 0.3 0.4 -0.05 0.14 0.5 0.6"
+      - "PINK_CONCRETE -0.3 0.4 -0.05 0.14 0.5 0.6"
+      - "PINK_CONCRETE 0 0.4 -0.3 0.6 0.5 0.12"
+      - "WHITE_CONCRETE 0 0.64 0.36 0.6 0.18 0.1"
+      - "WHITE_CONCRETE 0.29 0.3 0.28 0.18 0.24 0.16"
+      - "WHITE_CONCRETE -0.29 0.3 0.28 0.18 0.24 0.16"
+      - "BLACK_CONCRETE 0 0.12 0.18 0.62 0.07 0.1"
+      - "DIAMOND_BLOCK 0 0.88 0 0.24 0.18 0.24"
+      - "AMETHYST_BLOCK 0.24 0.86 0.16 0.14 0.18 0.14"
+      - "AMETHYST_BLOCK -0.24 0.86 0.16 0.14 0.18 0.14"
+    coupe_de_la_gagnante:
+      - "POLISHED_BLACKSTONE 0 0.12 0 0.7 0.24 0.7"
+      - "GOLD_BLOCK 0 0.12 0.35 0.4 0.12 0.04"
+      - "DIAMOND_BLOCK 0 0.32 0 0.4 0.16 0.4"
+      - "DIAMOND_BLOCK 0 0.55 0 0.16 0.36 0.16"
+      - "DIAMOND_BLOCK 0 0.82 0 0.5 0.22 0.5"
+      - "DIAMOND_BLOCK 0 1.12 0 0.74 0.44 0.74"
+      - "WHITE_CONCRETE 0 1.36 0 0.84 0.08 0.84"
+      - "AMETHYST_BLOCK 0 1.44 0 0.5 0.12 0.5"
+      - "WHITE_CONCRETE 0.5 1.26 0 0.3 0.09 0.1"
+      - "WHITE_CONCRETE -0.5 1.26 0 0.3 0.09 0.1"
+      - "WHITE_CONCRETE 0.62 1.04 0 0.09 0.4 0.1"
+      - "WHITE_CONCRETE -0.62 1.04 0 0.09 0.4 0.1"
+      - "WHITE_CONCRETE 0.46 0.86 0 0.3 0.09 0.1"
+      - "WHITE_CONCRETE -0.46 0.86 0 0.3 0.09 0.1"
+    gant_solitaire:
+      - "PINK_CONCRETE 0 0 0.2 0.72 0.64 0.62"
+      - "PINK_CONCRETE 0 0 -0.2 0.58 0.52 0.4"
+      - "PINK_CONCRETE 0.42 0.02 0.08 0.2 0.28 0.46"
+      - "QUARTZ_BLOCK 0 0 -0.48 0.68 0.6 0.24"
+      - "GOLD_BLOCK 0 0 0.42 0.78 0.7 0.14"
+      - "WHITE_CONCRETE 0 0 0.56 0.4 0.4 0.14"
+      - "DIAMOND_BLOCK 0 0 0.7 0.5 0.5 0.18"
+      - "DIAMOND_BLOCK 0 0 0.86 0.3 0.3 0.18"
+  p:
+    effets:
+      - {quand: touche, anim: eclate, modele: vitrine_brisee, taille: 0.6}
+      - {quand: bouclier, anim: porte, modele: casque_a_facettes, taille: 0.7, duree: 30}
+  q:
+    remplace: {POLISHED_DEEPSLATEx5-2ab1: poing_de_geode}
+    effets:
+      - {quand: impact, anim: eclate, modele: vitrine_brisee, taille: 1.2}
+  w:
+    effets:
+      - {quand: touche, anim: envole, modele: casque_a_facettes, taille: 0.8}
+  e:
+    effets:
+      - {quand: lancer, anim: ronde, modele: haltere_de_quartz, n: 2, taille: 0.6, duree: 50}
+  r:
+    remplace: {POLISHED_DEEPSLATEx5-2ab1: gant_solitaire}
+    effets:
+      - {quand: impact, anim: tombe, modele: coupe_de_la_gagnante, taille: 1.7, duree: 26}
+      - {quand: impact, anim: fonce, modele: haltere_de_quartz, n: 6, taille: 0.6}

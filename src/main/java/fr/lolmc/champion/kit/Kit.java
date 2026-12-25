@@ -430,6 +430,7 @@ public final class Kit {
     /** Zone persistante : {@code onTick} reçoit les ennemis présents tous les {@code period} ticks. */
     public static BukkitTask zone(Player c, Location center, double radius, int ticks, int period, Material block, Consumer<List<LivingEntity>> onTick) {
         Location at = center.clone();
+        SkinFx.moment(SkinArt.When.ZONE, at, radius, ticks, null);
         return repeat(0, period, Math.max(1, ticks / period), i -> {
             if (!c.isOnline() || !hasChampion(c)) return;
             if (i % Math.max(1, 20 / period) == 0) { // redessinée chaque seconde, sans clignoter
@@ -462,6 +463,7 @@ public final class Kit {
     public static void burst(Location at, Material block, double radius) {
         Fx.scatter(at, Math.max(0.8, radius), block, (int) Math.clamp(8 + radius * 3, 8, 18));
         if (radius >= 1.5) Fx.wave(at, radius, block, 8);
+        else SkinFx.moment(SkinArt.When.IMPACT, at, radius, 16, null);
     }
     public static void impact(LivingEntity t, Material block) {
         Fx.counted();
@@ -480,6 +482,7 @@ public final class Kit {
         Vector v = dest.toVector().subtract(c.getLocation().toVector()).setY(0);
         double dist = v.length();
         LolPlugin.getInstance().getRuneManager().onDash(c);
+        SkinFx.moment(SkinArt.When.RUEE, c.getLocation(), 1, (int) (dist / speed * 20) + 2, c);
         if (dist < 0.05) { if (onArrive != null) onArrive.run(); return; }
         glide(c, () -> flat(v), dist, speed, 60, blocked -> { if (onArrive != null) onArrive.run(); });
     }
@@ -489,6 +492,7 @@ public final class Kit {
     }
     /** Ruée jusqu'au contact de la cible, même si elle bouge. */
     public static void dashTo(Player c, LivingEntity t, double speed, Runnable onArrive) {
+        SkinFx.moment(SkinArt.When.RUEE, c.getLocation(), 1, 12, c);
         LolPlugin.getInstance().getRuneManager().onDash(c);
         new EffectTask() { int n = 0; @Override public void run() {
             if (!alive(c) || !alive(t) || !c.getWorld().equals(t.getWorld()) || n++ > 40) { cancel(); return; }
@@ -506,6 +510,7 @@ public final class Kit {
     public static void dashThrough(Player c, Vector dir, double dist, double speed, double width,
                                    java.util.function.Predicate<LivingEntity> stopOnHit, Runnable onArrive) {
         LolPlugin.getInstance().getRuneManager().onDash(c);
+        SkinFx.moment(SkinArt.When.RUEE, c.getLocation(), 1, (int) (dist / speed * 20) + 2, c);
         Vector d = flat(dir);
         Set<UUID> hit = new HashSet<>();
         new EffectTask() { double done = 0; @Override public void run() {

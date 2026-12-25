@@ -1,0 +1,212 @@
+# Zyra : un jardin qui pousse sous les étoiles, puis un sous-bois d'automne
+nuit:
+  idee: "Botaniste de la nuit étoilée : graines d'étoiles, fleur-lune, liane-comète, lucioles en bocal et arbre à lampions"
+  base:
+    verre: [BLUE_STAINED_GLASS, PURPLE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [BLUE_CONCRETE, PURPLE_CONCRETE, YELLOW_CONCRETE]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [BLUE_CONCRETE, DARK_OAK_LEAVES]
+    objets: [GLOW_BERRIES, AMETHYST_SHARD]
+    arme: DIAMOND
+    son: "block.note_block.chime 0.8"
+  modeles:
+    graine_etoile:
+      - "PURPLE_CONCRETE 0 0.05 0 0.9 0.08 0.24"
+      - "PURPLE_CONCRETE 0 0.05 0 0.24 0.081 0.9"
+      - "BLUE_CONCRETE 0 0.12 0 0.42 0.16 0.42"
+      - "YELLOW_CONCRETE 0 0.4 0 0.24 0.24 0.14"
+      - "YELLOW_CONCRETE 0 0.4 0 0.5 0.12 0.12"
+      - "YELLOW_CONCRETE 0 0.42 0 0.12 0.44 0.12"
+    fleur_lune:
+      - "BLUE_CONCRETE 0 0.4 -0.04 0.12 0.8 0.12"
+      - "PURPLE_CONCRETE 0 0.1 0 1 0.08 0.26"
+      - "PURPLE_CONCRETE 0 0.1 0 0.26 0.081 1"
+      - "PURPLE_CONCRETE 0 1.25 -0.14 1.2 0.36 0.1"
+      - "PURPLE_CONCRETE 0 1.25 -0.14 0.36 1.2 0.101"
+      - "BLUE_CONCRETE 0 1.25 -0.12 0.8 0.8 0.12"
+      - "YELLOW_CONCRETE -0.24 1.25 0.06 0.26 0.56 0.3"
+      - "YELLOW_CONCRETE -0.12 1.53 0.06 0.3 0.2 0.28"
+      - "YELLOW_CONCRETE -0.12 0.97 0.06 0.3 0.2 0.28"
+      - "YELLOW_CONCRETE 0.1 1.62 0.06 0.24 0.14 0.24"
+      - "YELLOW_CONCRETE 0.1 0.88 0.06 0.24 0.14 0.24"
+      - "BLACK_CONCRETE -0.2 1.34 0.21 0.1 0.1 0.05"
+      - "WHITE_CONCRETE 0.18 1.25 0 0.16 0.16 0.16"
+    liane_comete:
+      - "PURPLE_CONCRETE 0 0.12 0 1.1 0.1 0.36"
+      - "PURPLE_CONCRETE 0 0.12 0 0.36 0.101 1.1"
+      - "BLUE_CONCRETE 0 0.6 0 0.24 1 0.24 -10"
+      - "BLUE_CONCRETE 0 1.35 0.06 0.2 0.8 0.2 25"
+      - "LIGHT_BLUE_CONCRETE 0 1.75 0.45 0.18 0.18 0.6"
+      - "LIGHT_BLUE_CONCRETE 0.12 1.86 0.55 0.08 0.08 0.7"
+      - "LIGHT_BLUE_CONCRETE -0.12 1.86 0.55 0.08 0.08 0.7"
+      - "YELLOW_CONCRETE 0 1.76 0.95 0.36 0.36 0.36"
+      - "WHITE_CONCRETE 0 1.76 0.98 0.2 0.5 0.2"
+      - "WHITE_CONCRETE 0 1.76 0.98 0.5 0.2 0.2"
+    arbre_lampions:
+      - "PURPLE_CONCRETE 0 0.6 0.05 0.36 1.3 0.36 8"
+      - "PURPLE_CONCRETE 0 1.65 0.28 0.28 1.1 0.28 20"
+      - "BLUE_CONCRETE 0 2.45 0.7 0.22 0.9 0.22 50"
+      - "BLUE_CONCRETE 0 2.78 1.35 0.16 0.16 0.8"
+      - "GRAY_CONCRETE 0 2.55 1.7 0.05 0.4 0.05"
+      - "YELLOW_CONCRETE 0 2.15 1.7 0.38 0.44 0.38"
+      - "ORANGE_CONCRETE 0 2.4 1.7 0.3 0.08 0.3"
+      - "ORANGE_CONCRETE 0 1.9 1.7 0.3 0.08 0.3"
+      - "GRAY_CONCRETE 0 2.45 1.05 0.05 0.5 0.05"
+      - "PINK_CONCRETE 0 2.05 1.05 0.32 0.36 0.32"
+      - "MAGENTA_CONCRETE 0 1.84 1.05 0.24 0.08 0.24"
+      - "MAGENTA_CONCRETE 0 2.26 1.05 0.24 0.08 0.24"
+    bocal:
+      - "LIGHT_BLUE_STAINED_GLASS 0 0.42 0 0.7 0.8 0.7"
+      - "SPRUCE_PLANKS 0 0.88 0 0.54 0.14 0.54"
+      - "GREEN_CONCRETE 0 0.07 0 0.6 0.1 0.6"
+      - "LIME_CONCRETE 0.1 0.26 0.05 0.07 0.34 0.07"
+      - "YELLOW_CONCRETE 0.16 0.6 0.12 0.12 0.12 0.12"
+      - "YELLOW_CONCRETE -0.16 0.44 0.16 0.12 0.12 0.12"
+      - "YELLOW_CONCRETE -0.06 0.66 -0.15 0.12 0.12 0.12"
+      - "YELLOW_CONCRETE 0.18 0.36 -0.12 0.12 0.12 0.12"
+    papillon_lune:
+      - "BLUE_CONCRETE 0 0.4 0 0.12 0.14 0.8"
+      - "PURPLE_CONCRETE 0.38 0.44 0.2 0.6 0.06 0.44"
+      - "PURPLE_CONCRETE -0.38 0.44 0.2 0.6 0.06 0.44"
+      - "MAGENTA_CONCRETE 0.3 0.43 -0.24 0.44 0.06 0.4"
+      - "MAGENTA_CONCRETE -0.3 0.43 -0.24 0.44 0.06 0.4"
+      - "YELLOW_CONCRETE 0.44 0.46 0.22 0.2 0.07 0.2"
+      - "YELLOW_CONCRETE -0.44 0.46 0.22 0.2 0.07 0.2"
+      - "BLUE_CONCRETE 0.09 0.56 0.46 0.04 0.24 0.05 30"
+      - "BLUE_CONCRETE -0.09 0.56 0.46 0.04 0.24 0.05 30"
+    telescope:
+      - "SPRUCE_PLANKS 0 0.4 -0.24 0.1 0.9 0.1 25"
+      - "SPRUCE_PLANKS 0.26 0.4 0.1 0.1 0.86 0.1 -15"
+      - "SPRUCE_PLANKS -0.26 0.4 0.1 0.1 0.86 0.1 -15"
+      - "BLUE_CONCRETE 0 1.05 0.1 0.3 0.3 0.9 -30"
+      - "GOLD_BLOCK 0 1.3 0.52 0.38 0.38 0.14 -30"
+      - "LIGHT_BLUE_CONCRETE 0 1.34 0.59 0.28 0.28 0.06 -30"
+      - "GOLD_BLOCK 0 0.77 -0.38 0.18 0.18 0.3 -30"
+      - "YELLOW_CONCRETE 0 1.05 0.1 0.33 0.33 0.12 -30"
+  p:
+    remplace: {MOSS_BLOCKx4-c24a: graine_etoile}
+  q:
+    remplace: {GREEN_CONCRETEx6-39f6: fleur_lune}
+    effets:
+      - {quand: impact, anim: jaillit, modele: fleur_lune, taille: 0.8, duree: 16}
+      - {quand: touche, anim: envole, modele: papillon_lune, n: 2, taille: 0.7}
+  w:
+    remplace: {MOSS_BLOCKx4-c24a: graine_etoile}
+    effets:
+      - {quand: lancer, anim: porte, modele: telescope, taille: 0.8, duree: 24}
+  e:
+    remplace: {GREEN_CONCRETEx6-ca0b: liane_comete}
+    effets:
+      - {quand: touche, anim: ronde, modele: bocal, n: 3, taille: 0.5, duree: 30}
+  r:
+    remplace: {DARK_OAK_WOODx5-f74c: arbre_lampions}
+    son: "block.amethyst_block.resonate 0.6"
+    effets:
+      - {quand: zone, anim: couronne, modele: bocal, n: 8, taille: 0.8, duree: 50}
+      - {quand: impact, anim: envole, modele: papillon_lune, n: 6, taille: 1}
+
+automne:
+  idee: "Botaniste d'automne : glands semés, champignon cracheur, ronce à mûres, citrouille grimpante et hérisson jardinier"
+  base:
+    verre: [BROWN_STAINED_GLASS, ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [BROWN_TERRACOTTA, ORANGE_CONCRETE, YELLOW_CONCRETE]
+    lumiere: SHROOMLIGHT
+    debris: [OAK_LEAVES, ORANGE_TERRACOTTA]
+    objets: [SWEET_BERRIES, BROWN_MUSHROOM]
+    arme: WOODEN
+    son: "block.azalea_leaves.break 0.7"
+  modeles:
+    gland:
+      - "ORANGE_CONCRETE 0 0.05 0 0.86 0.07 0.3"
+      - "RED_CONCRETE 0 0.04 0 0.3 0.07 0.86"
+      - "ORANGE_TERRACOTTA 0 0.26 0 0.36 0.32 0.36"
+      - "ORANGE_TERRACOTTA 0 0.11 0 0.18 0.1 0.18"
+      - "BROWN_TERRACOTTA 0 0.46 0 0.46 0.14 0.46"
+      - "BROWN_TERRACOTTA 0 0.56 0 0.3 0.1 0.3"
+      - "BROWN_TERRACOTTA 0 0.66 0 0.07 0.14 0.07"
+    champignon:
+      - "WHITE_TERRACOTTA 0 0.4 0 0.34 0.8 0.34"
+      - "RED_CONCRETE 0 0.95 0 1.1 0.3 0.84"
+      - "RED_CONCRETE 0 0.95 0 0.84 0.299 1.1"
+      - "RED_CONCRETE 0 1.2 0 0.76 0.24 0.76"
+      - "WHITE_CONCRETE 0.2 1.32 0.15 0.22 0.06 0.22"
+      - "WHITE_CONCRETE -0.2 1.32 -0.1 0.18 0.06 0.18"
+      - "WHITE_CONCRETE 0.3 0.98 0.55 0.2 0.16 0.05"
+      - "WHITE_CONCRETE -0.55 0.98 0.1 0.05 0.16 0.2"
+      - "BLACK_CONCRETE 0 0.4 0.18 0.18 0.2 0.05"
+      - "BLACK_CONCRETE 0.1 0.62 0.18 0.07 0.1 0.05"
+      - "BLACK_CONCRETE -0.1 0.62 0.18 0.07 0.1 0.05"
+      - "ORANGE_CONCRETE 0 0.05 0 0.9 0.08 0.7"
+    ronce:
+      - "ORANGE_CONCRETE 0 0.1 0 1.1 0.1 0.36"
+      - "ORANGE_CONCRETE 0 0.1 0 0.36 0.1 1.1"
+      - "GREEN_CONCRETE 0 0.6 0 0.22 1 0.22 -10"
+      - "GREEN_CONCRETE 0 1.35 0.1 0.18 0.8 0.18 30"
+      - "GREEN_CONCRETE 0 1.72 0.6 0.15 0.15 0.8"
+      - "PURPLE_CONCRETE 0 1.55 1.05 0.36 0.4 0.36"
+      - "MAGENTA_CONCRETE 0.12 1.6 1.2 0.16 0.16 0.12"
+      - "MAGENTA_CONCRETE -0.1 1.46 1.2 0.16 0.16 0.12"
+      - "LIME_CONCRETE 0 1.78 1.05 0.3 0.08 0.3"
+      - "BROWN_TERRACOTTA 0.15 0.7 0 0.18 0.07 0.07"
+      - "BROWN_TERRACOTTA -0.15 1.2 0.05 0.16 0.07 0.07"
+      - "BROWN_TERRACOTTA 0.13 1.5 0.2 0.16 0.07 0.07"
+    citrouille_grimpante:
+      - "BROWN_TERRACOTTA 0 0.6 0.05 0.36 1.3 0.36 8"
+      - "BROWN_TERRACOTTA 0 1.65 0.28 0.28 1.1 0.28 20"
+      - "GREEN_CONCRETE 0 2.45 0.7 0.22 0.9 0.22 50"
+      - "GREEN_CONCRETE 0 2.76 1.25 0.18 0.18 0.6"
+      - "GREEN_CONCRETE 0 2.6 1.55 0.14 0.4 0.14"
+      - "ORANGE_CONCRETE 0 2.12 1.55 0.4 0.62 0.72"
+      - "ORANGE_CONCRETE 0 2.12 1.55 0.4 0.52 0.86"
+      - "ORANGE_TERRACOTTA 0 2.12 1.55 0.44 0.5 0.3"
+      - "YELLOW_CONCRETE 0.12 2.2 1.96 0.1 0.1 0.06"
+      - "YELLOW_CONCRETE -0.12 2.2 1.96 0.1 0.1 0.06"
+      - "YELLOW_CONCRETE 0 1.99 1.96 0.26 0.08 0.06"
+      - "LIME_CONCRETE 0 1.1 0.35 0.42 0.07 0.36 30"
+    feuille:
+      - "ORANGE_CONCRETE 0 0.66 0 0.62 0.5 0.09"
+      - "ORANGE_CONCRETE 0 1.02 0 0.36 0.34 0.08"
+      - "ORANGE_CONCRETE 0 1.26 0 0.16 0.2 0.075"
+      - "RED_CONCRETE 0.42 0.8 0 0.34 0.34 0.08"
+      - "RED_CONCRETE -0.42 0.8 0 0.34 0.34 0.08"
+      - "RED_CONCRETE 0.62 0.94 0 0.18 0.2 0.075"
+      - "RED_CONCRETE -0.62 0.94 0 0.18 0.2 0.075"
+      - "RED_CONCRETE 0.36 0.44 0 0.26 0.2 0.08"
+      - "RED_CONCRETE -0.36 0.44 0 0.26 0.2 0.08"
+      - "BROWN_CONCRETE 0 0.24 0 0.07 0.44 0.07"
+      - "YELLOW_CONCRETE 0 0.78 0 0.06 0.74 0.12"
+    herisson:
+      - "BROWN_CONCRETE 0 0.42 -0.15 0.7 0.56 0.8"
+      - "BROWN_CONCRETE 0 0.72 -0.15 0.44 0.14 0.56"
+      - "SMOOTH_SANDSTONE 0 0.3 0.34 0.46 0.36 0.4"
+      - "SMOOTH_SANDSTONE 0 0.24 0.6 0.2 0.18 0.2"
+      - "BLACK_CONCRETE 0 0.3 0.72 0.1 0.1 0.08"
+      - "BLACK_CONCRETE 0.13 0.4 0.54 0.08 0.09 0.04"
+      - "BLACK_CONCRETE -0.13 0.4 0.54 0.08 0.09 0.04"
+      - "BLACK_CONCRETE 0.2 0.8 -0.05 0.07 0.24 0.07 -30"
+      - "BLACK_CONCRETE -0.2 0.8 -0.05 0.07 0.24 0.07 -30"
+      - "BLACK_CONCRETE 0 0.85 -0.3 0.07 0.24 0.07 -30"
+      - "BLACK_CONCRETE 0.2 0.65 -0.58 0.07 0.24 0.07 -60"
+      - "BLACK_CONCRETE -0.2 0.65 -0.58 0.07 0.24 0.07 -60"
+      - "RED_CONCRETE 0.05 0.94 -0.05 0.26 0.24 0.26"
+      - "GREEN_CONCRETE 0.05 1.1 -0.05 0.07 0.12 0.07"
+  p:
+    remplace: {MOSS_BLOCKx4-c24a: gland}
+  q:
+    remplace: {GREEN_CONCRETEx6-39f6: champignon}
+    effets:
+      - {quand: impact, anim: jaillit, modele: champignon, n: 2, taille: 0.6, duree: 16}
+      - {quand: touche, anim: eclate, modele: feuille, taille: 0.8}
+  w:
+    remplace: {MOSS_BLOCKx4-c24a: gland}
+    effets:
+      - {quand: lancer, anim: tourne, modele: herisson, n: 2, taille: 0.6, duree: 30}
+  e:
+    remplace: {GREEN_CONCRETEx6-ca0b: ronce}
+    effets:
+      - {quand: touche, anim: jaillit, modele: ronce, n: 3, taille: 0.6, duree: 30}
+  r:
+    remplace: {DARK_OAK_WOODx5-f74c: citrouille_grimpante}
+    effets:
+      - {quand: zone, anim: pluie, modele: feuille, n: 6, taille: 0.8, duree: 60}
+      - {quand: impact, anim: fonce, modele: herisson, n: 5, taille: 0.8}

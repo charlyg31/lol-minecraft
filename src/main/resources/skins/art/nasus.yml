@@ -1,0 +1,182 @@
+# Nasus : les réveils surchauffés de la forge, puis la haute horlogerie de cristal
+infernal:
+  idee: "Horloger de braise : coucou en folie, réveils qui sonnent, engrenages rougis et sablier de lave"
+  base:
+    verre: [RED_STAINED_GLASS, ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [COAL_BLOCK, ORANGE_CONCRETE, COPPER_BLOCK]
+    lumiere: SHROOMLIGHT
+    debris: [COPPER_BLOCK, MAGMA_BLOCK]
+    objets: [CLOCK, COPPER_INGOT]
+    arme: COPPER
+    son: "block.bell.use 1.5"
+  modeles:
+    reveil:
+      - "RED_CONCRETE 0 0.6 0 0.8 0.9 0.4"
+      - "RED_CONCRETE 0 0.6 0 1 0.68 0.39"
+      - "WHITE_CONCRETE 0 0.6 0.18 0.66 0.66 0.1"
+      - "BLACK_CONCRETE 0 0.72 0.24 0.07 0.3 0.05"
+      - "BLACK_CONCRETE 0.12 0.6 0.24 0.26 0.07 0.052"
+      - "GOLD_BLOCK 0.32 1.16 0 0.34 0.2 0.34"
+      - "GOLD_BLOCK -0.32 1.16 0 0.34 0.2 0.34"
+      - "GRAY_CONCRETE 0 1.24 0 0.1 0.34 0.1"
+      - "GRAY_CONCRETE 0 1.4 0 0.24 0.1 0.12"
+      - "GRAY_CONCRETE 0.34 0.08 0 0.14 0.2 0.16"
+      - "GRAY_CONCRETE -0.34 0.08 0 0.14 0.2 0.16"
+    engrenage:
+      - "ORANGE_CONCRETE 0 0.6 0 0.64 0.64 0.18"
+      - "COPPER_BLOCK 0 0.6 0 1.2 0.2 0.16"
+      - "COPPER_BLOCK 0 0.6 0 0.2 1.2 0.16"
+      - "COPPER_BLOCK 0.36 0.96 0 0.24 0.24 0.16"
+      - "COPPER_BLOCK -0.36 0.96 0 0.24 0.24 0.16"
+      - "COPPER_BLOCK 0.36 0.24 0 0.24 0.24 0.16"
+      - "COPPER_BLOCK -0.36 0.24 0 0.24 0.24 0.16"
+      - "YELLOW_CONCRETE 0 0.6 0 0.36 0.36 0.22"
+      - "BLACK_CONCRETE 0 0.6 0 0.18 0.18 0.26"
+    sablier:
+      - "DARK_OAK_PLANKS 0 0.06 0 0.8 0.12 0.8"
+      - "DARK_OAK_PLANKS 0 1.5 0 0.8 0.12 0.8"
+      - "ORANGE_CONCRETE 0 0.26 0 0.5 0.28 0.5"
+      - "ORANGE_STAINED_GLASS 0 0.36 0 0.62 0.48 0.62"
+      - "ORANGE_CONCRETE 0 0.6 0 0.12 0.5 0.12"
+      - "ORANGE_STAINED_GLASS 0 0.78 0 0.26 0.36 0.26"
+      - "ORANGE_STAINED_GLASS 0 1.2 0 0.62 0.48 0.62"
+      - "RED_CONCRETE 0 1.08 0 0.5 0.2 0.5"
+      - "GOLD_BLOCK 0.34 0.78 0.34 0.08 1.32 0.08"
+      - "GOLD_BLOCK -0.34 0.78 0.34 0.08 1.32 0.08"
+      - "GOLD_BLOCK 0.34 0.78 -0.34 0.08 1.32 0.08"
+      - "GOLD_BLOCK -0.34 0.78 -0.34 0.08 1.32 0.08"
+    coucou:
+      - "SPRUCE_PLANKS 0 0.8 0 0.8 0.8 0.4"
+      - "RED_CONCRETE 0 1.25 0 1.1 0.14 0.6"
+      - "RED_CONCRETE 0 1.38 0 0.76 0.14 0.58"
+      - "RED_CONCRETE 0 1.51 0 0.4 0.14 0.56"
+      - "WHITE_CONCRETE 0 0.68 0.2 0.44 0.44 0.06"
+      - "BLACK_CONCRETE 0 0.76 0.24 0.06 0.2 0.04"
+      - "BLACK_CONCRETE 0.07 0.68 0.24 0.18 0.06 0.042"
+      - "IRON_BLOCK 0 1.04 0.42 0.08 0.08 0.5"
+      - "YELLOW_CONCRETE 0 1.13 0.7 0.2 0.22 0.26"
+      - "ORANGE_CONCRETE 0 1.12 0.88 0.08 0.07 0.14"
+      - "GOLD_BLOCK 0.2 0.22 0 0.12 0.24 0.12"
+      - "GOLD_BLOCK -0.2 0.12 0 0.12 0.24 0.12"
+      - "GRAY_CONCRETE 0.2 0.38 0 0.04 0.12 0.04"
+      - "GRAY_CONCRETE -0.2 0.32 0 0.04 0.2 0.04"
+    comtoise:
+      - "DARK_OAK_PLANKS 0 0.2 3 0.6 0.4 0.56"
+      - "SPRUCE_PLANKS 0 1.2 3 0.44 1.7 0.4"
+      - "BLACK_CONCRETE 0 1.25 3 0.28 1.3 0.44"
+      - "GOLD_BLOCK 0 1.35 3 0.05 0.9 0.48"
+      - "GOLD_BLOCK 0 0.85 3 0.22 0.22 0.5"
+      - "DARK_OAK_PLANKS 0 2.35 3 0.6 0.66 0.5"
+      - "WHITE_CONCRETE 0 2.35 3 0.46 0.46 0.55"
+      - "WHITE_CONCRETE 0 2.35 3 0.65 0.46 0.36"
+      - "BLACK_CONCRETE 0 2.42 3 0.06 0.2 0.59"
+      - "DARK_OAK_PLANKS 0 2.75 3 0.68 0.14 0.6"
+      - "ORANGE_CONCRETE 0 2.9 3 0.36 0.18 0.36"
+      - "YELLOW_CONCRETE 0 3 3 0.18 0.2 0.18"
+  p:
+    effets:
+      - {quand: coup, anim: eclate, modele: engrenage, taille: 0.4}
+  q:
+    effets:
+      - {quand: lancer, anim: porte, modele: reveil, taille: 0.8, duree: 60}
+  w:
+    effets:
+      - {quand: zone, anim: tourne, modele: sablier, taille: 0.7, duree: 60}
+      - {quand: lancer, anim: envole, modele: reveil, taille: 0.6}
+  e:
+    son: "block.lava.pop 0.7"
+    effets:
+      - {quand: impact, anim: tombe, modele: engrenage, n: 3, taille: 1.6, duree: 24}
+      - {quand: zone, anim: couronne, modele: engrenage, n: 8, taille: 0.6, duree: 90}
+  r:
+    remplace: {SMOOTH_SANDSTONEx3-150e: comtoise}
+    son: "block.bell.resonate 0.8"
+    effets:
+      - {quand: lancer, anim: jaillit, modele: coucou, n: 4, taille: 1.3, duree: 40}
+
+dreadknight:
+  idee: "Horloger de cristal : montre à gousset, clé de remontoir, boîte à musique, diamants taillés et tour d'horloge"
+  base:
+    verre: [PURPLE_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [AMETHYST_BLOCK, LIGHT_BLUE_CONCRETE, QUARTZ_BLOCK]
+    lumiere: PEARLESCENT_FROGLIGHT
+    debris: [AMETHYST_BLOCK, LIGHT_BLUE_STAINED_GLASS]
+    objets: [CLOCK, AMETHYST_SHARD]
+    arme: DIAMOND
+    son: "block.amethyst_block.chime 0.8"
+  modeles:
+    montre:
+      - "GOLD_BLOCK 0 0.55 0 0.76 1 0.16"
+      - "GOLD_BLOCK 0 0.55 0 1 0.76 0.158"
+      - "LIGHT_BLUE_CONCRETE 0 0.55 0.05 0.72 0.72 0.13"
+      - "WHITE_CONCRETE 0 0.55 0.07 0.56 0.56 0.13"
+      - "BLACK_CONCRETE 0 0.67 0.13 0.06 0.26 0.05"
+      - "BLACK_CONCRETE -0.08 0.55 0.13 0.2 0.06 0.052"
+      - "GOLD_BLOCK 0 1.12 0 0.2 0.16 0.14"
+      - "GOLD_BLOCK 0.14 1.3 0 0.07 0.24 0.07"
+      - "GOLD_BLOCK -0.14 1.3 0 0.07 0.24 0.07"
+      - "GOLD_BLOCK 0 1.43 0 0.35 0.07 0.07"
+    cle:
+      - "LIGHT_GRAY_CONCRETE 0 0.4 0 0.12 0.8 0.12"
+      - "LIGHT_GRAY_CONCRETE 0 0.05 0 0.22 0.12 0.22"
+      - "PURPLE_CONCRETE 0.34 1.2 0 0.14 0.4 0.12"
+      - "PURPLE_CONCRETE -0.34 1.2 0 0.14 0.4 0.12"
+      - "PURPLE_CONCRETE 0 0.92 0 0.72 0.16 0.12"
+      - "PURPLE_CONCRETE 0.24 1.46 0 0.32 0.14 0.12"
+      - "PURPLE_CONCRETE -0.24 1.46 0 0.32 0.14 0.12"
+      - "PURPLE_CONCRETE 0 1.16 0 0.12 0.4 0.12"
+    diamant:
+      - "LIGHT_BLUE_CONCRETE 0 0.78 0 0.7 0.12 0.7"
+      - "WHITE_CONCRETE 0 0.89 0 0.44 0.11 0.44"
+      - "LIGHT_BLUE_STAINED_GLASS 0 0.62 0 0.9 0.22 0.9"
+      - "LIGHT_BLUE_CONCRETE 0 0.42 0 0.6 0.2 0.6"
+      - "CYAN_CONCRETE 0 0.24 0 0.36 0.18 0.36"
+      - "BLUE_CONCRETE 0 0.08 0 0.16 0.16 0.16"
+    boite_a_musique:
+      - "PURPLE_CONCRETE 0 0.2 0 1 0.36 0.8"
+      - "GOLD_BLOCK 0 0.4 0 1.04 0.06 0.84"
+      - "PURPLE_CONCRETE 0 0.75 -0.46 1 0.76 0.1 -15"
+      - "LIGHT_BLUE_CONCRETE 0 0.78 -0.4 0.76 0.52 0.08 -15"
+      - "WHITE_CONCRETE 0 0.55 0.06 0.08 0.28 0.08"
+      - "PINK_CONCRETE 0 0.72 0.06 0.48 0.1 0.48"
+      - "PINK_CONCRETE 0 0.88 0.06 0.16 0.26 0.14"
+      - "WHITE_CONCRETE 0 1.09 0.06 0.17 0.17 0.17"
+      - "BROWN_CONCRETE 0 1.21 0.04 0.13 0.1 0.13"
+      - "WHITE_CONCRETE 0.12 1.16 0.06 0.06 0.36 0.06"
+      - "WHITE_CONCRETE -0.12 1.16 0.06 0.06 0.36 0.06"
+      - "GOLD_BLOCK 0.58 0.2 0 0.18 0.07 0.07"
+      - "GOLD_BLOCK 0.68 0.2 0 0.07 0.26 0.14"
+    tour:
+      - "QUARTZ_BLOCK 0 0.15 3 0.66 0.3 0.66"
+      - "LIGHT_BLUE_CONCRETE 0 1 3 0.46 1.5 0.46"
+      - "QUARTZ_BLOCK 0 1.7 3 0.6 0.12 0.6"
+      - "QUARTZ_BLOCK 0 2.05 3 0.56 0.6 0.56"
+      - "YELLOW_CONCRETE 0 2.05 3 0.42 0.42 0.61"
+      - "YELLOW_CONCRETE 0 2.05 3 0.61 0.42 0.42"
+      - "BLACK_CONCRETE 0 2.1 3 0.06 0.2 0.65"
+      - "BLACK_CONCRETE 0.06 2.05 3 0.16 0.06 0.652"
+      - "PURPLE_CONCRETE 0 2.42 3 0.66 0.14 0.66"
+      - "PURPLE_CONCRETE 0 2.6 3 0.44 0.24 0.44"
+      - "PURPLE_CONCRETE 0 2.82 3 0.24 0.24 0.24"
+      - "GOLD_BLOCK 0 3 3 0.09 0.24 0.09"
+      - "WHITE_CONCRETE 0 1.2 3 0.16 0.4 0.49"
+  p:
+    effets:
+      - {quand: coup, anim: envole, modele: diamant, taille: 0.3}
+  q:
+    effets:
+      - {quand: lancer, anim: ronde, modele: cle, n: 2, taille: 0.7, duree: 60}
+  w:
+    effets:
+      - {quand: zone, anim: couronne, modele: montre, n: 4, taille: 0.5, duree: 80}
+  e:
+    son: "block.amethyst_block.resonate 0.9"
+    effets:
+      - {quand: impact, anim: jaillit, modele: boite_a_musique, taille: 1.4, duree: 36}
+      - {quand: zone, anim: pluie, modele: diamant, n: 10, taille: 0.5, duree: 90}
+  r:
+    remplace: {SMOOTH_SANDSTONEx3-150e: tour}
+    son: "block.bell.resonate 1.4"
+    effets:
+      - {quand: lancer, anim: porte, modele: montre, taille: 1.2, duree: 60}
+      - {quand: zone, anim: couronne, modele: diamant, n: 8, taille: 0.7, duree: 60}

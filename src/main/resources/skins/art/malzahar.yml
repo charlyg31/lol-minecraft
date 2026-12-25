@@ -1,0 +1,188 @@
+# Malzahar : celui qui lit dans les braises et celui qui lit dans le thé
+braise:
+  idee: "Diseur de braise : il lit l'avenir dans la cheminée, chaudron, boule de cristal et chandelles"
+  base:
+    verre: [RED_STAINED_GLASS, ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [BLACK_CONCRETE, RED_CONCRETE, ORANGE_CONCRETE]
+    lumiere: SHROOMLIGHT
+    debris: [MAGMA_BLOCK, COAL_BLOCK]
+    objets: [BLAZE_POWDER, FIRE_CHARGE]
+    arme: GOLDEN
+    son: "block.campfire.crackle 0.8"
+  modeles:
+    cheminee_ligne:           # cheminée et la bande de braises devant elle
+      - "RED_TERRACOTTA 0.33 0.36 0 0.18 0.7 0.18"
+      - "RED_TERRACOTTA -0.33 0.36 0 0.18 0.7 0.18"
+      - "SPRUCE_PLANKS 0 0.76 0.02 0.96 0.12 0.26"
+      - "BLACK_CONCRETE 0 0.38 -0.05 0.5 0.64 0.06"
+      - "ORANGE_CONCRETE 0 0.22 0.02 0.36 0.32 0.08"
+      - "YELLOW_CONCRETE 0 0.4 0.02 0.18 0.24 0.07"
+      - "ORANGE_STAINED_GLASS 0 0.02 1.5 0.62 0.015 2.95"
+    cheminee:
+      - "RED_TERRACOTTA 0.7 0.7 0 0.36 1.4 0.3"
+      - "RED_TERRACOTTA -0.7 0.7 0 0.36 1.4 0.3"
+      - "RED_TERRACOTTA 0 1.36 0 1.76 0.3 0.29"
+      - "SPRUCE_PLANKS 0 1.58 0.03 2 0.16 0.4"
+      - "BLACK_CONCRETE 0 0.65 -0.08 1.1 1.2 0.08"
+      - "SPRUCE_LOG 0 0.12 0.04 0.9 0.2 0.2"
+      - "RED_CONCRETE 0.2 0.45 0.03 0.4 0.5 0.12"
+      - "ORANGE_CONCRETE -0.12 0.55 0.04 0.44 0.7 0.13"
+      - "YELLOW_CONCRETE -0.06 0.5 0.06 0.2 0.44 0.14"
+      - "WHITE_CONCRETE 0.7 1.8 0 0.12 0.3 0.12"
+      - "WHITE_CONCRETE -0.7 1.8 0 0.12 0.3 0.12"
+    chaudron:
+      - "BLACK_CONCRETE 0 0.42 0 0.9 0.56 0.9"
+      - "GRAY_CONCRETE 0 0.72 0 1.04 0.12 1.04"
+      - "ORANGE_CONCRETE 0 0.77 0 0.84 0.06 0.84"
+      - "YELLOW_CONCRETE 0.2 0.85 0.1 0.22 0.18 0.22"
+      - "YELLOW_CONCRETE -0.2 0.84 -0.15 0.16 0.14 0.16"
+      - "BLACK_CONCRETE 0.32 0.08 0.32 0.14 0.18 0.14"
+      - "BLACK_CONCRETE -0.32 0.08 0.32 0.14 0.18 0.14"
+      - "BLACK_CONCRETE 0 0.08 -0.36 0.14 0.18 0.14"
+      - "SPRUCE_PLANKS -0.15 1.12 0.1 0.08 0.8 0.08 20"
+    boule_cristal:
+      - "GOLD_BLOCK 0 0.06 0 0.7 0.12 0.7"
+      - "RED_CONCRETE 0 0.17 0 0.5 0.12 0.5"
+      - "ORANGE_STAINED_GLASS 0 0.62 0 0.76 0.76 0.76"
+      - "RED_STAINED_GLASS 0 0.62 0 0.92 0.46 0.46"
+      - "RED_STAINED_GLASS 0 0.62 0 0.46 0.46 0.92"
+      - "WHITE_CONCRETE 0 0.62 0 0.44 0.3 0.44"
+      - "BLACK_CONCRETE 0 0.62 0.2 0.14 0.2 0.08"
+      - "BLACK_CONCRETE 0 0.62 -0.2 0.14 0.2 0.08"
+    soufflet:                 # soufflet qui ranime le feu
+      - "SPRUCE_PLANKS 0 0.62 -0.1 0.6 0.08 0.8 -12"
+      - "SPRUCE_PLANKS 0 0.28 -0.1 0.6 0.08 0.8 12"
+      - "RED_WOOL 0 0.45 -0.15 0.5 0.28 0.6"
+      - "GOLD_BLOCK 0 0.45 0.45 0.16 0.16 0.5"
+      - "SHROOMLIGHT 0 0.45 0.76 0.2 0.2 0.16"
+      - "SPRUCE_PLANKS 0 0.72 -0.64 0.12 0.09 0.4 -12"
+      - "SPRUCE_PLANKS 0 0.18 -0.64 0.12 0.09 0.4 12"
+    cercle_chandelles:        # quatre grands chandeliers penchés autour de la proie
+      - "GOLD_BLOCK 0.95 0.08 0.95 0.5 0.12 0.5"
+      - "GOLD_BLOCK -0.95 0.08 0.95 0.5 0.12 0.5"
+      - "GOLD_BLOCK 0.95 0.08 -0.95 0.5 0.12 0.5"
+      - "GOLD_BLOCK -0.95 0.08 -0.95 0.5 0.12 0.5"
+      - "RED_CONCRETE 0.95 0.75 0.86 0.26 1.2 0.26 -10"
+      - "RED_CONCRETE -0.95 0.75 0.86 0.26 1.2 0.26 -10"
+      - "RED_CONCRETE 0.95 0.75 -0.86 0.26 1.2 0.26 10"
+      - "RED_CONCRETE -0.95 0.75 -0.86 0.26 1.2 0.26 10"
+      - "ORANGE_CONCRETE 0.95 1.48 0.74 0.24 0.3 0.24"
+      - "ORANGE_CONCRETE -0.95 1.48 0.74 0.24 0.3 0.24"
+      - "ORANGE_CONCRETE 0.95 1.48 -0.74 0.24 0.3 0.24"
+      - "ORANGE_CONCRETE -0.95 1.48 -0.74 0.24 0.3 0.24"
+      - "YELLOW_CONCRETE 0.95 1.72 0.72 0.12 0.26 0.12"
+      - "YELLOW_CONCRETE -0.95 1.72 0.72 0.12 0.26 0.12"
+      - "YELLOW_CONCRETE 0.95 1.72 -0.72 0.12 0.26 0.12"
+      - "YELLOW_CONCRETE -0.95 1.72 -0.72 0.12 0.26 0.12"
+  q:
+    remplace: {CRYING_OBSIDIANx7-d40a: cheminee_ligne, CRYING_OBSIDIANx6-114: cheminee}
+    effets:
+      - {quand: lancer, anim: porte, modele: soufflet, taille: 0.8, duree: 24}
+  w:
+    effets:
+      - {quand: zone, anim: jaillit, modele: chaudron, taille: 1, duree: 26}
+  e:
+    effets:
+      - {quand: coup, anim: eclate, modele: boule_cristal, taille: 0.9}
+      - {quand: lancer, anim: envole, modele: soufflet, n: 2, taille: 0.5}
+  r:
+    remplace: {CRYING_OBSIDIANx15-9fde: cercle_chandelles}
+    effets:
+      - {quand: lancer, anim: porte, modele: boule_cristal, taille: 1, duree: 50}
+      - {quand: zone, anim: couronne, modele: chaudron, n: 6, taille: 0.5}
+
+automne:
+  idee: "Diseur d'automne : il lit la météo au fond de sa tasse, et il annonce toujours de la pluie"
+  base:
+    verre: [BROWN_STAINED_GLASS, ORANGE_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [BROWN_TERRACOTTA, ORANGE_TERRACOTTA, HAY_BLOCK]
+    lumiere: SHROOMLIGHT
+    debris: [HAY_BLOCK, OAK_LEAVES]
+    objets: [FLOWER_POT, PAPER]
+    arme: COPPER
+    son: "block.brewing_stand.brew 1.2"
+  modeles:
+    roulotte_ligne:           # la porte de la roulotte et son tapis de feuilles
+      - "RED_CONCRETE 0.36 0.38 0 0.14 0.76 0.16"
+      - "RED_CONCRETE -0.36 0.38 0 0.14 0.76 0.16"
+      - "GREEN_CONCRETE 0 0.8 0 1 0.14 0.3"
+      - "ORANGE_WOOL 0.2 0.38 0 0.2 0.7 0.08"
+      - "ORANGE_WOOL -0.2 0.38 0 0.2 0.7 0.08"
+      - "YELLOW_CONCRETE 0 0.68 0.05 0.6 0.12 0.08"
+      - "ORANGE_STAINED_GLASS 0 0.02 1.5 0.62 0.015 2.95"
+    roulotte:
+      - "RED_CONCRETE 0.85 0.85 0 0.24 1.4 0.24"
+      - "RED_CONCRETE -0.85 0.85 0 0.24 1.4 0.24"
+      - "GREEN_CONCRETE 0 1.62 0 2.2 0.2 0.5"
+      - "GREEN_CONCRETE 0 1.8 0 1.5 0.2 0.42"
+      - "SPRUCE_PLANKS 0 0.1 0 1.9 0.18 0.4"
+      - "ORANGE_WOOL 0.5 0.85 0 0.48 1.32 0.1"
+      - "ORANGE_WOOL -0.5 0.85 0 0.48 1.32 0.1"
+      - "YELLOW_WOOL 0 1.42 0.06 1.46 0.2 0.12"
+      - "YELLOW_CONCRETE 0.55 0.7 0.05 0.5 0.1 0.08"
+      - "YELLOW_CONCRETE -0.55 0.7 0.05 0.5 0.1 0.08"
+      - "SHROOMLIGHT 0 1.24 0.1 0.2 0.22 0.2"
+    tasse:
+      - "WHITE_CONCRETE 0 0.05 0 1.1 0.08 1.1"
+      - "WHITE_CONCRETE 0 0.4 0 0.7 0.6 0.7"
+      - "ORANGE_CONCRETE 0 0.44 0 0.73 0.14 0.73"
+      - "BROWN_CONCRETE 0 0.71 0 0.58 0.05 0.58"
+      - "WHITE_CONCRETE 0.46 0.54 0 0.24 0.1 0.12"
+      - "WHITE_CONCRETE 0.46 0.26 0 0.24 0.1 0.12"
+      - "WHITE_CONCRETE 0.56 0.4 0 0.1 0.36 0.12"
+      - "LIME_CONCRETE 0.08 0.75 0.05 0.24 0.04 0.14"
+      - "WHITE_STAINED_GLASS -0.1 1.05 0 0.14 0.46 0.14"
+    theiere:
+      - "ORANGE_TERRACOTTA 0 0.44 0 0.7 0.64 0.7"
+      - "ORANGE_TERRACOTTA 0 0.42 0 0.86 0.4 0.5"
+      - "BROWN_CONCRETE 0 0.1 0 0.64 0.12 0.64"
+      - "BROWN_CONCRETE 0 0.8 0 0.5 0.12 0.5"
+      - "YELLOW_CONCRETE 0 0.94 0 0.16 0.16 0.16"
+      - "ORANGE_TERRACOTTA 0 0.5 0.58 0.18 0.18 0.6 -40"
+      - "ORANGE_TERRACOTTA 0 0.74 0.86 0.22 0.14 0.26"
+      - "BROWN_CONCRETE 0 0.72 -0.54 0.14 0.12 0.44"
+      - "BROWN_CONCRETE 0 0.2 -0.54 0.14 0.12 0.44"
+      - "BROWN_CONCRETE 0 0.46 -0.78 0.14 0.64 0.12"
+    nuage_pluie:
+      - "LIGHT_GRAY_CONCRETE 0 1 0 1.1 0.34 0.6"
+      - "WHITE_WOOL -0.2 1.24 0 0.5 0.34 0.5"
+      - "LIGHT_GRAY_WOOL 0.24 1.18 0 0.44 0.28 0.52"
+      - "LIGHT_BLUE_CONCRETE -0.36 0.62 0 0.08 0.26 0.08"
+      - "LIGHT_BLUE_CONCRETE 0.04 0.44 0.1 0.08 0.26 0.08"
+      - "LIGHT_BLUE_CONCRETE 0.38 0.64 0 0.08 0.26 0.08"
+      - "BLUE_CONCRETE -0.16 0.2 -0.1 0.08 0.26 0.08"
+      - "BLUE_CONCRETE 0.26 0.18 -0.05 0.08 0.26 0.08"
+    parapluies:               # quatre parapluies ouverts qui enferment la proie
+      - "SPRUCE_PLANKS 1 0.75 1 0.1 1.5 0.1"
+      - "SPRUCE_PLANKS -1 0.75 1 0.1 1.5 0.1"
+      - "SPRUCE_PLANKS 1 0.75 -1 0.1 1.5 0.1"
+      - "SPRUCE_PLANKS -1 0.75 -1 0.1 1.5 0.1"
+      - "RED_CONCRETE 1 1.5 1 0.96 0.16 0.96"
+      - "YELLOW_CONCRETE -1 1.5 1 0.96 0.16 0.96"
+      - "YELLOW_CONCRETE 1 1.5 -1 0.96 0.16 0.96"
+      - "RED_CONCRETE -1 1.5 -1 0.96 0.16 0.96"
+      - "YELLOW_CONCRETE 1 1.66 1 0.54 0.18 0.54"
+      - "RED_CONCRETE -1 1.66 1 0.54 0.18 0.54"
+      - "RED_CONCRETE 1 1.66 -1 0.54 0.18 0.54"
+      - "YELLOW_CONCRETE -1 1.66 -1 0.54 0.18 0.54"
+      - "BLACK_CONCRETE 1 0.06 1.1 0.12 0.12 0.34"
+      - "BLACK_CONCRETE -1 0.06 1.1 0.12 0.12 0.34"
+      - "BLACK_CONCRETE 1 0.06 -0.9 0.12 0.12 0.34"
+      - "BLACK_CONCRETE -1 0.06 -0.9 0.12 0.12 0.34"
+  q:
+    remplace: {CRYING_OBSIDIANx7-d40a: roulotte_ligne, CRYING_OBSIDIANx6-114: roulotte}
+    effets:
+      - {quand: touche, anim: envole, modele: tasse, taille: 0.7}
+  w:
+    effets:
+      - {quand: zone, anim: tombe, modele: theiere, taille: 0.9, duree: 24}
+      - {quand: impact, anim: fonce, modele: tasse, n: 4, taille: 0.5}
+  e:
+    verre: [BLUE_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS, WHITE_STAINED_GLASS]
+    effets:
+      - {quand: coup, anim: envole, modele: nuage_pluie, taille: 0.9}
+  r:
+    remplace: {CRYING_OBSIDIANx15-9fde: parapluies}
+    effets:
+      - {quand: zone, anim: couronne, modele: nuage_pluie, n: 6, taille: 0.8}
+      - {quand: lancer, anim: porte, modele: theiere, taille: 0.8, duree: 50}

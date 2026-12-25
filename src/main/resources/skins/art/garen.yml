@@ -1,0 +1,278 @@
+# Garen : trois gardiens (de square, de but, de phare)
+commando:
+  idee: "Gardien d'automne : gardien de square, râteau à feuilles, sifflet et « pelouse interdite »"
+  base:
+    verre: [BROWN_STAINED_GLASS, ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [SPRUCE_PLANKS, ORANGE_CONCRETE, YELLOW_CONCRETE]
+    lumiere: SHROOMLIGHT
+    debris: [ORANGE_WOOL, RED_WOOL]
+    objets: [STICK, OAK_SAPLING]
+    arme: WOODEN
+    son: "block.leaf_litter.break 0.8"
+  modeles:
+    sifflet:
+      - "YELLOW_CONCRETE 0 0.4 0 0.36 0.56 0.6"
+      - "YELLOW_CONCRETE 0 0.4 0 0.34 0.7 0.4"
+      - "YELLOW_CONCRETE 0 0.6 0.5 0.32 0.26 0.7"
+      - "BLACK_CONCRETE 0 0.68 0.25 0.24 0.16 0.12"
+      - "BLACK_CONCRETE 0 0.6 0.86 0.22 0.1 0.04"
+      - "RED_WOOL 0 0.82 -0.2 0.08 0.24 0.2"
+      - "RED_WOOL 0 0.7 -0.5 0.06 0.06 0.6 -30"
+      - "GREEN_CONCRETE 0 0.38 0 0.4 0.2 0.2"
+    feuille:
+      - "ORANGE_CONCRETE 0 0.75 0 0.5 0.7 0.1"
+      - "ORANGE_CONCRETE 0 0.7 0 1.1 0.24 0.09"
+      - "RED_CONCRETE 0 1.18 0 0.24 0.3 0.09"
+      - "RED_CONCRETE 0.52 0.88 0 0.2 0.24 0.08"
+      - "RED_CONCRETE -0.52 0.88 0 0.2 0.24 0.08"
+      - "ORANGE_CONCRETE 0.32 0.45 0 0.26 0.24 0.08"
+      - "ORANGE_CONCRETE -0.32 0.45 0 0.26 0.24 0.08"
+      - "YELLOW_CONCRETE 0 0.72 0.01 0.07 0.9 0.14"
+      - "BROWN_CONCRETE 0 0.2 0 0.09 0.44 0.09"
+    rateau:
+      - "SPRUCE_PLANKS 0 1 1.5 0.12 0.12 2"
+      - "GREEN_CONCRETE 0 1 0.65 0.16 0.16 0.35"
+      - "IRON_BLOCK 0 1 2.55 1.2 0.14 0.14"
+      - "IRON_BLOCK 0.52 0.94 2.8 0.08 0.1 0.45 15"
+      - "IRON_BLOCK 0.26 0.94 2.8 0.08 0.1 0.45 15"
+      - "IRON_BLOCK 0 0.94 2.8 0.08 0.1 0.45 15"
+      - "IRON_BLOCK -0.26 0.94 2.8 0.08 0.1 0.45 15"
+      - "IRON_BLOCK -0.52 0.94 2.8 0.08 0.1 0.45 15"
+      - "ORANGE_CONCRETE 0.38 1.02 2.8 0.3 0.06 0.26"
+      - "RED_CONCRETE -0.14 1.03 2.85 0.24 0.06 0.24"
+    panneau:
+      - "SPRUCE_PLANKS 0 1.1 -0.06 0.2 2.2 0.16"
+      - "WHITE_CONCRETE 0 2.2 0.08 1.3 0.8 0.12"
+      - "WHITE_CONCRETE 0 2.2 0.08 0.8 1.3 0.11"
+      - "RED_CONCRETE 0 2.2 0.02 1.46 0.9 0.12"
+      - "RED_CONCRETE 0 2.2 0.02 0.9 1.46 0.11"
+      - "GREEN_CONCRETE 0.2 2.05 0.13 0.1 0.36 0.08"
+      - "GREEN_CONCRETE 0 2.1 0.13 0.1 0.46 0.08"
+      - "GREEN_CONCRETE -0.2 2.05 0.13 0.1 0.36 0.08"
+      - "RED_CONCRETE 0 2.3 0.16 1.1 0.16 0.08"
+      - "ORANGE_CONCRETE 0.3 0.1 0.1 0.5 0.22 0.4"
+      - "YELLOW_CONCRETE -0.25 0.12 0.12 0.4 0.26 0.4"
+    banc:
+      - "GREEN_CONCRETE 0 0.5 0.12 1.5 0.1 0.2"
+      - "GREEN_CONCRETE 0 0.5 -0.12 1.5 0.1 0.2"
+      - "GREEN_CONCRETE 0 0.8 -0.3 1.5 0.16 0.08"
+      - "GREEN_CONCRETE 0 1.05 -0.34 1.5 0.16 0.08"
+      - "BLACK_CONCRETE 0.6 0.24 0 0.1 0.46 0.5"
+      - "BLACK_CONCRETE -0.6 0.24 0 0.1 0.46 0.5"
+      - "BLACK_CONCRETE 0.6 0.8 -0.4 0.1 0.7 0.08"
+      - "BLACK_CONCRETE -0.6 0.8 -0.4 0.1 0.7 0.08"
+      - "ORANGE_CONCRETE 0.3 0.58 0.05 0.26 0.06 0.22"
+    casquette:
+      - "GREEN_CONCRETE 0 1.98 0 0.7 0.24 0.7"
+      - "GREEN_CONCRETE 0 2.12 -0.03 0.82 0.14 0.82"
+      - "BLACK_CONCRETE 0 1.88 0.45 0.6 0.06 0.34 12"
+      - "BLACK_CONCRETE 0 1.9 0 0.74 0.1 0.74"
+      - "YELLOW_CONCRETE 0 2.04 0.38 0.2 0.18 0.06"
+  p:
+    effets:
+      - {quand: touche, anim: envole, modele: feuille, taille: 0.45}
+  q:
+    son: "block.note_block.flute 1.8"
+    effets:
+      - {quand: lancer, anim: porte, modele: sifflet, taille: 0.8, duree: 30}
+      - {quand: ruee, anim: traine, modele: feuille, n: 5, taille: 0.6}
+  w:
+    effets:
+      - {quand: lancer, anim: dos, modele: casquette, duree: 80}
+      - {quand: bouclier, anim: tourne, modele: banc, n: 2, taille: 0.8, duree: 24}
+  e:
+    remplace: {IRON_BLOCKx5-7098: rateau}
+    effets:
+      - {quand: zone, anim: fonce, modele: feuille, n: 6, taille: 0.6}
+  r:
+    remplace: {QUARTZ_BLOCKx10-8350: panneau}
+    effets:
+      - {quand: impact, anim: fonce, modele: banc, n: 5, taille: 0.6}
+      - {quand: lancer, anim: porte, modele: sifflet, taille: 0.7}
+
+steel_legion:
+  idee: "Gardien d'hiver : gardien de but de hockey, crosse, palet, casque à grille et coupe d'argent"
+  base:
+    verre: [BLUE_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [BLUE_CONCRETE, RED_CONCRETE, SNOW_BLOCK]
+    lumiere: SEA_LANTERN
+    debris: [PACKED_ICE, SNOW_BLOCK]
+    objets: [SNOWBALL, ICE]
+    arme: IRON
+    son: "block.glass.break 1.4"
+  modeles:
+    palet:
+      - "BLACK_CONCRETE 0 0.12 0 0.9 0.24 0.5"
+      - "BLACK_CONCRETE 0 0.12 0 0.5 0.23 0.9"
+      - "BLACK_CONCRETE 0 0.12 0 0.74 0.22 0.74"
+      - "RED_CONCRETE 0 0.25 0 0.4 0.04 0.4"
+      - "WHITE_CONCRETE 0 0.27 0 0.2 0.04 0.2"
+    crosse:
+      - "OAK_PLANKS 0 1 1.45 0.16 0.12 2.2"
+      - "RED_CONCRETE 0 1 0.55 0.2 0.16 0.5"
+      - "WHITE_CONCRETE 0 1 1.9 0.18 0.14 0.2"
+      - "OAK_PLANKS 0.05 1 2.6 0.34 0.13 0.3"
+      - "BLUE_CONCRETE 0.45 1 2.75 0.9 0.15 0.3"
+      - "WHITE_CONCRETE 0.45 1 2.76 0.16 0.17 0.34"
+      - "WHITE_CONCRETE 0.7 1 2.76 0.16 0.17 0.34"
+    casque_grille:
+      - "BLUE_CONCRETE 0 0.95 -0.05 0.9 0.5 0.9"
+      - "BLUE_CONCRETE 0 1.24 -0.05 0.66 0.14 0.7"
+      - "BLUE_CONCRETE 0 0.55 -0.2 0.92 0.5 0.6"
+      - "WHITE_CONCRETE 0 1.1 0 0.16 0.44 0.96"
+      - "SMOOTH_SANDSTONE 0 0.5 0.06 0.66 0.46 0.5"
+      - "IRON_BLOCK 0.26 0.52 0.42 0.06 0.5 0.06"
+      - "IRON_BLOCK 0 0.52 0.42 0.06 0.5 0.06"
+      - "IRON_BLOCK -0.26 0.52 0.42 0.06 0.5 0.06"
+      - "IRON_BLOCK 0 0.62 0.43 0.86 0.06 0.05"
+      - "IRON_BLOCK 0 0.42 0.43 0.86 0.06 0.05"
+      - "RED_CONCRETE 0 0.27 0.36 0.7 0.12 0.2"
+    cage:
+      - "RED_CONCRETE 0.85 0.6 0.3 0.12 1.2 0.12"
+      - "RED_CONCRETE -0.85 0.6 0.3 0.12 1.2 0.12"
+      - "RED_CONCRETE 0 1.24 0.3 1.82 0.12 0.13"
+      - "COBWEB 0.42 0.6 -0.25 0.82 1.15 0.4"
+      - "COBWEB -0.42 0.6 -0.25 0.82 1.15 0.4"
+      - "WHITE_CONCRETE 0 1.2 -0.1 1.7 0.05 0.7"
+      - "RED_CONCRETE 0 0.05 -0.45 1.8 0.1 0.1"
+    coupe:
+      - "BLACK_CONCRETE 0 0.15 0 0.9 0.3 0.4"
+      - "IRON_BLOCK 0 0.42 0 0.7 0.25 0.34"
+      - "IRON_BLOCK 0 0.95 0 0.22 0.9 0.22"
+      - "BLUE_CONCRETE 0 0.95 0 0.34 0.16 0.3"
+      - "IRON_BLOCK 0 1.55 0 0.7 0.35 0.36"
+      - "IRON_BLOCK 0 2.1 0 1 0.85 0.4"
+      - "SNOW_BLOCK 0 2.55 0 1.12 0.14 0.44"
+      - "IRON_BLOCK 0.72 2.3 0 0.4 0.12 0.14"
+      - "IRON_BLOCK -0.72 2.3 0 0.4 0.12 0.14"
+      - "IRON_BLOCK 0.86 2 0 0.12 0.6 0.13"
+      - "IRON_BLOCK -0.86 2 0 0.12 0.6 0.13"
+      - "RED_CONCRETE 0 2.1 0.2 0.34 0.4 0.06"
+    sirene:
+      - "BLACK_CONCRETE 0 0.12 0 0.7 0.24 0.7"
+      - "RED_CONCRETE 0 0.5 0 0.5 0.56 0.5"
+      - "RED_STAINED_GLASS 0 0.52 0 0.64 0.62 0.64"
+      - "YELLOW_CONCRETE 0.42 0.55 0 0.24 0.24 0.3"
+      - "YELLOW_CONCRETE -0.42 0.55 0 0.24 0.24 0.3"
+      - "WHITE_CONCRETE 0 0.88 0 0.4 0.12 0.4"
+  p:
+    effets:
+      - {quand: coup, anim: fonce, modele: palet, n: 1, taille: 0.6}
+  q:
+    son: "item.axe.scrape 1.5"
+    effets:
+      - {quand: lancer, anim: ronde, modele: palet, n: 3, taille: 0.6, duree: 40}
+      - {quand: ruee, anim: traine, modele: palet, n: 5, taille: 0.7}
+  w:
+    effets:
+      - {quand: bouclier, anim: tourne, modele: casque_grille, n: 3, taille: 0.7, duree: 40}
+      - {quand: lancer, anim: jaillit, modele: cage, taille: 1, duree: 20}
+  e:
+    remplace: {IRON_BLOCKx5-7098: crosse}
+    effets:
+      - {quand: touche, anim: eclate, modele: casque_grille, taille: 0.7}
+  r:
+    son: "item.goat_horn.sound.2 1.3"
+    remplace: {QUARTZ_BLOCKx10-8350: coupe}
+    effets:
+      - {quand: lancer, anim: porte, modele: sirene, taille: 0.8, duree: 30}
+      - {quand: impact, anim: couronne, modele: sirene, n: 5, taille: 0.6, duree: 28}
+
+demacia_vice:
+  idee: "Gardien des coraux : gardien de phare du récif, ancre, bouée, mouette et crabe"
+  base:
+    verre: [CYAN_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS, PINK_STAINED_GLASS]
+    blocs: [FIRE_CORAL_BLOCK, BRAIN_CORAL_BLOCK, WHITE_CONCRETE]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [BRAIN_CORAL_BLOCK, TUBE_CORAL_BLOCK]
+    objets: [NAUTILUS_SHELL, HEART_OF_THE_SEA]
+    arme: DIAMOND
+    son: "block.bubble_column.upwards_inside 1.2"
+  modeles:
+    mouette:
+      - "WHITE_CONCRETE 0 0.4 0 0.36 0.36 0.8"
+      - "WHITE_CONCRETE 0 0.65 0.42 0.3 0.34 0.32"
+      - "ORANGE_CONCRETE 0 0.6 0.68 0.12 0.1 0.24"
+      - "BLACK_CONCRETE 0 0.72 0.48 0.34 0.08 0.08"
+      - "LIGHT_GRAY_CONCRETE 0.45 0.52 0 0.56 0.08 0.44"
+      - "LIGHT_GRAY_CONCRETE -0.45 0.52 0 0.56 0.08 0.44"
+      - "BLACK_CONCRETE 0.84 0.53 -0.04 0.24 0.07 0.34"
+      - "BLACK_CONCRETE -0.84 0.53 -0.04 0.24 0.07 0.34"
+      - "WHITE_CONCRETE 0 0.42 -0.5 0.3 0.08 0.3"
+    bouee:
+      - "RED_CONCRETE 0 1.35 0 0.5 0.3 0.26"
+      - "RED_CONCRETE 0 0.25 0 0.5 0.3 0.26"
+      - "RED_CONCRETE 0.55 0.8 0 0.3 0.5 0.26"
+      - "RED_CONCRETE -0.55 0.8 0 0.3 0.5 0.26"
+      - "WHITE_CONCRETE 0.4 1.2 0 0.36 0.36 0.24"
+      - "WHITE_CONCRETE -0.4 1.2 0 0.36 0.36 0.24"
+      - "WHITE_CONCRETE 0.4 0.4 0 0.36 0.36 0.24"
+      - "WHITE_CONCRETE -0.4 0.4 0 0.36 0.36 0.24"
+      - "OAK_PLANKS 0 1.55 0 0.66 0.06 0.32"
+    ancre:
+      - "COPPER_BLOCK 0 1 1.7 0.2 0.18 2"
+      - "COPPER_BLOCK 0 1 0.95 0.9 0.17 0.18"
+      - "COPPER_BLOCK 0 1 0.55 0.44 0.16 0.12"
+      - "COPPER_BLOCK 0.18 1 0.72 0.1 0.15 0.3"
+      - "COPPER_BLOCK -0.18 1 0.72 0.1 0.15 0.3"
+      - "COPPER_BLOCK 0 1 2.75 1.1 0.19 0.24"
+      - "COPPER_BLOCK 0.6 1 2.5 0.2 0.18 0.5"
+      - "COPPER_BLOCK -0.6 1 2.5 0.2 0.18 0.5"
+      - "OXIDIZED_COPPER 0.6 1 2.2 0.36 0.2 0.16"
+      - "OXIDIZED_COPPER -0.6 1 2.2 0.36 0.2 0.16"
+      - "BRAIN_CORAL_BLOCK 0.05 1.1 1.9 0.24 0.16 0.24"
+    phare:
+      - "STONE 0 0.12 0 1.3 0.24 0.7"
+      - "WHITE_CONCRETE 0 0.5 0 0.9 0.54 0.6"
+      - "RED_CONCRETE 0 1 0 0.82 0.5 0.56"
+      - "WHITE_CONCRETE 0 1.5 0 0.74 0.5 0.52"
+      - "RED_CONCRETE 0 1.95 0 0.66 0.44 0.48"
+      - "BLACK_CONCRETE 0 2.2 0 1 0.1 0.7"
+      - "OCHRE_FROGLIGHT 0 2.45 0 0.46 0.42 0.4"
+      - "YELLOW_STAINED_GLASS 0 2.46 0 0.62 0.42 0.52"
+      - "RED_CONCRETE 0 2.73 0 0.76 0.14 0.6"
+      - "RED_CONCRETE 0 2.87 0 0.4 0.16 0.36"
+      - "BLACK_CONCRETE 0 0.42 0.31 0.26 0.4 0.06"
+      - "BRAIN_CORAL_BLOCK 0.52 0.3 0.25 0.3 0.24 0.3"
+      - "HORN_CORAL_BLOCK -0.52 0.32 0.2 0.24 0.3 0.24"
+    crabe:
+      - "FIRE_CORAL_BLOCK 0 0.35 0 0.8 0.32 0.5"
+      - "RED_CONCRETE 0.55 0.5 0.3 0.2 0.16 0.3"
+      - "RED_CONCRETE -0.55 0.5 0.3 0.2 0.16 0.3"
+      - "ORANGE_CONCRETE 0.55 0.68 0.5 0.32 0.28 0.26"
+      - "ORANGE_CONCRETE -0.55 0.68 0.5 0.32 0.28 0.26"
+      - "WHITE_CONCRETE 0.16 0.62 0.2 0.14 0.24 0.12"
+      - "WHITE_CONCRETE -0.16 0.62 0.2 0.14 0.24 0.12"
+      - "BLACK_CONCRETE 0.16 0.68 0.26 0.08 0.1 0.06"
+      - "BLACK_CONCRETE -0.16 0.68 0.26 0.08 0.1 0.06"
+      - "RED_CONCRETE 0.4 0.1 0 0.12 0.22 0.4"
+      - "RED_CONCRETE -0.4 0.1 0 0.12 0.22 0.4"
+    lanterne_marine:
+      - "COPPER_BLOCK 0 0.06 0 0.6 0.12 0.6"
+      - "OCHRE_FROGLIGHT 0 0.4 0 0.36 0.5 0.36"
+      - "COPPER_BLOCK 0.24 0.4 0.24 0.07 0.6 0.07"
+      - "COPPER_BLOCK -0.24 0.4 0.24 0.07 0.6 0.07"
+      - "COPPER_BLOCK 0.24 0.4 -0.24 0.07 0.6 0.07"
+      - "COPPER_BLOCK -0.24 0.4 -0.24 0.07 0.6 0.07"
+      - "COPPER_BLOCK 0 0.75 0 0.62 0.12 0.62"
+      - "COPPER_BLOCK 0 0.87 0 0.34 0.14 0.34"
+      - "BLACK_CONCRETE 0 1.05 0 0.3 0.08 0.08"
+  p:
+    effets:
+      - {quand: touche, anim: eclate, modele: crabe, taille: 0.5}
+  q:
+    effets:
+      - {quand: lancer, anim: porte, modele: lanterne_marine, taille: 0.8, duree: 40}
+      - {quand: ruee, anim: ronde, modele: mouette, n: 3, taille: 0.6}
+  w:
+    effets:
+      - {quand: bouclier, anim: couronne, modele: bouee, n: 4, taille: 0.6, duree: 50}
+  e:
+    remplace: {IRON_BLOCKx5-7098: ancre}
+    effets:
+      - {quand: zone, anim: couronne, modele: crabe, n: 5, taille: 0.6, duree: 24}
+  r:
+    remplace: {QUARTZ_BLOCKx10-8350: phare}
+    effets:
+      - {quand: zone, anim: ronde, modele: lanterne_marine, n: 3, taille: 0.5}
+      - {quand: impact, anim: envole, modele: mouette, n: 5, taille: 0.7}

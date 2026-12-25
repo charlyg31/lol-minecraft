@@ -1,0 +1,188 @@
+# Nilah : la plomberie du récif et la grande soirée des carafes
+corail:
+  idee: "Fontainière des coraux : tentacule en guise de tuyau, anguilles d'arrosage et geyser du récif"
+  base:
+    verre: [CYAN_STAINED_GLASS, PINK_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS]
+    blocs: [CYAN_CONCRETE, BRAIN_CORAL_BLOCK, SANDSTONE]
+    lumiere: SEA_LANTERN
+    debris: [TUBE_CORAL_BLOCK, SAND]
+    objets: [NAUTILUS_SHELL, TROPICAL_FISH]
+    arme: COPPER
+    son: "block.bubble_column.upwards_ambient 1.2"
+  modeles:
+    tentacule:                # du départ (z = 0) vers la pointe, il ondule
+      - "RED_CONCRETE 0 0.3 0.3 0.34 0.34 0.7"
+      - "RED_CONCRETE 0.12 0.3 0.85 0.31 0.31 0.6"
+      - "RED_CONCRETE 0 0.3 1.35 0.28 0.28 0.6"
+      - "RED_CONCRETE -0.12 0.3 1.85 0.25 0.25 0.6"
+      - "RED_CONCRETE 0 0.3 2.35 0.21 0.21 0.6"
+      - "RED_CONCRETE 0.1 0.34 2.75 0.17 0.17 0.4 -20"
+      - "PINK_CONCRETE 0.16 0.3 0.3 0.12 0.18 0.2"
+      - "PINK_CONCRETE -0.05 0.3 0.75 0.12 0.18 0.2"
+      - "PINK_CONCRETE 0.24 0.3 0.95 0.12 0.18 0.2"
+      - "PINK_CONCRETE -0.14 0.3 1.35 0.1 0.16 0.18"
+      - "PINK_CONCRETE 0 0.3 1.85 0.1 0.14 0.18"
+      - "PINK_CONCRETE -0.1 0.3 2.35 0.08 0.12 0.16"
+      - "LIGHT_BLUE_STAINED_GLASS 0.1 0.36 2.95 0.4 0.4 0.3"
+    anguille:
+      - "GREEN_CONCRETE 0 0.3 0.25 0.16 0.24 0.6"
+      - "GREEN_CONCRETE 0.12 0.3 0.75 0.22 0.28 0.6"
+      - "GREEN_CONCRETE 0 0.3 1.25 0.26 0.3 0.6"
+      - "GREEN_CONCRETE -0.12 0.3 1.75 0.28 0.32 0.6"
+      - "GREEN_CONCRETE 0 0.32 2.25 0.36 0.36 0.6"
+      - "LIME_CONCRETE 0 0.5 1.25 0.06 0.14 1.8"
+      - "YELLOW_CONCRETE 0 0.16 1.4 0.2 0.06 1.9"
+      - "YELLOW_CONCRETE 0.18 0.42 2.4 0.06 0.12 0.12"
+      - "YELLOW_CONCRETE -0.18 0.42 2.4 0.06 0.12 0.12"
+      - "RED_CONCRETE 0 0.24 2.5 0.3 0.08 0.18"
+    coquillage:
+      - "PINK_CONCRETE 0 0.12 0 1.1 0.16 0.9"
+      - "PINK_CONCRETE 0 0.5 -0.32 1.1 0.16 0.9 -48"
+      - "WHITE_CONCRETE 0.3 0.52 -0.24 0.1 0.14 0.84 -48"
+      - "WHITE_CONCRETE -0.3 0.52 -0.24 0.1 0.14 0.84 -48"
+      - "MAGENTA_CONCRETE 0 0.21 0.02 0.8 0.08 0.6"
+      - "WHITE_CONCRETE 0 0.36 0.1 0.3 0.3 0.3"
+      - "PEARLESCENT_FROGLIGHT 0.04 0.46 0.16 0.16 0.16 0.24"
+      - "PINK_CONCRETE 0 0.14 -0.5 0.5 0.24 0.16"
+    tortue:
+      - "GREEN_CONCRETE 0 0.4 0 0.9 0.24 1"
+      - "LIME_TERRACOTTA 0 0.56 0 0.66 0.16 0.74"
+      - "LIME_CONCRETE 0 0.65 0 0.3 0.06 0.34"
+      - "SMOOTH_SANDSTONE 0 0.27 0 0.76 0.08 0.86"
+      - "LIME_CONCRETE 0 0.44 0.68 0.32 0.28 0.4"
+      - "BLACK_CONCRETE 0.16 0.5 0.76 0.05 0.1 0.1"
+      - "BLACK_CONCRETE -0.16 0.5 0.76 0.05 0.1 0.1"
+      - "LIME_CONCRETE 0.66 0.32 0.32 0.6 0.08 0.26"
+      - "LIME_CONCRETE -0.66 0.32 0.32 0.6 0.08 0.26"
+      - "LIME_CONCRETE 0.5 0.32 -0.5 0.3 0.08 0.22"
+      - "LIME_CONCRETE -0.5 0.32 -0.5 0.3 0.08 0.22"
+    corail_branche:
+      - "SANDSTONE 0 0.08 0 0.7 0.16 0.6"
+      - "BRAIN_CORAL_BLOCK 0 0.5 0 0.2 0.8 0.2"
+      - "BRAIN_CORAL_BLOCK 0.26 0.62 0 0.36 0.16 0.16"
+      - "BRAIN_CORAL_BLOCK 0.38 0.86 0 0.16 0.44 0.16"
+      - "BRAIN_CORAL_BLOCK -0.22 0.42 0 0.3 0.14 0.14"
+      - "BRAIN_CORAL_BLOCK -0.32 0.66 0 0.14 0.46 0.14"
+      - "PINK_WOOL 0 0.95 0 0.26 0.16 0.26"
+      - "PINK_WOOL 0.38 1.12 0 0.22 0.14 0.22"
+      - "PINK_WOOL -0.32 0.94 0 0.2 0.14 0.2"
+    fontaine_recif:
+      - "SANDSTONE 0 0.16 0 1.5 0.3 1.5"
+      - "LIGHT_BLUE_CONCRETE 0 0.3 0 1.26 0.1 1.26"
+      - "SANDSTONE 0 0.7 0 0.3 0.8 0.3"
+      - "PINK_CONCRETE 0 1.12 0 0.9 0.14 0.9"
+      - "LIGHT_BLUE_CONCRETE 0 1.18 0 0.74 0.08 0.74"
+      - "LIGHT_BLUE_STAINED_GLASS 0 1.6 0 0.24 0.9 0.24"
+      - "WHITE_STAINED_GLASS 0 2.08 0 0.6 0.16 0.6"
+      - "LIGHT_BLUE_STAINED_GLASS 0.48 0.72 0 0.1 0.8 0.3"
+      - "LIGHT_BLUE_STAINED_GLASS -0.48 0.72 0 0.1 0.8 0.3"
+      - "ORANGE_CONCRETE 0 0.36 0.76 0.4 0.12 0.12"
+      - "ORANGE_CONCRETE 0 0.36 0.76 0.12 0.4 0.11"
+  q:
+    remplace: {LIGHT_BLUE_STAINED_GLASSx13-aa2f: tentacule}
+    effets:
+      - {quand: impact, anim: jaillit, modele: corail_branche, taille: 0.9, duree: 18}
+  w:
+    effets:
+      - {quand: bouclier, anim: porte, modele: coquillage, taille: 0.8}
+      - {quand: impact, anim: fonce, modele: coquillage, n: 5, taille: 0.45}
+  e:
+    effets:
+      - {quand: ruee, anim: traine, modele: tortue, n: 4, taille: 0.8}
+  r:
+    remplace: {LIGHT_BLUE_STAINED_GLASSx10-2b5f: anguille}
+    effets:
+      - {quand: zone, anim: couronne, modele: corail_branche, n: 7, taille: 0.9, duree: 30}
+      - {quand: lancer, anim: jaillit, modele: fontaine_recif, taille: 1.1, duree: 26}
+
+cristal:
+  idee: "Fontainière de cristal : robinet d'or, pluie de perles, carafes et pyramide de coupes"
+  base:
+    verre: [PURPLE_STAINED_GLASS, MAGENTA_STAINED_GLASS, PINK_STAINED_GLASS]
+    blocs: [PURPLE_CONCRETE, AMETHYST_BLOCK, CALCITE]
+    lumiere: PEARLESCENT_FROGLIGHT
+    debris: [AMETHYST_BLOCK, CALCITE]
+    objets: [AMETHYST_SHARD, GLASS_BOTTLE]
+    arme: GOLDEN
+    son: "item.bottle.fill 1.3"
+  modeles:
+    robinet:                  # robinet au départ, collier de perles vers la pointe
+      - "GOLD_BLOCK 0 0.3 0.24 0.3 0.3 0.5"
+      - "GOLD_BLOCK 0 0.52 0.22 0.12 0.2 0.12"
+      - "GOLD_BLOCK 0 0.64 0.22 0.56 0.1 0.12"
+      - "PINK_STAINED_GLASS 0 0.3 1.7 0.12 0.12 2.4"
+      - "AMETHYST_BLOCK 0.06 0.3 0.68 0.28 0.28 0.28"
+      - "WHITE_CONCRETE -0.06 0.3 1.02 0.22 0.22 0.22"
+      - "MAGENTA_CONCRETE 0.06 0.3 1.34 0.28 0.28 0.28"
+      - "WHITE_CONCRETE -0.06 0.3 1.68 0.22 0.22 0.22"
+      - "AMETHYST_BLOCK 0.06 0.3 2 0.28 0.28 0.28"
+      - "WHITE_CONCRETE -0.06 0.3 2.34 0.22 0.22 0.22"
+      - "PINK_CONCRETE 0 0.3 2.72 0.36 0.36 0.36"
+      - "PEARLESCENT_FROGLIGHT 0 0.3 2.93 0.18 0.18 0.14"
+    arche_de_verres:          # rampe d'arrosage : une tige d'or et ses tulipes de verre
+      - "GOLD_BLOCK 0 0.12 1.5 0.12 0.12 2.9"
+      - "PINK_STAINED_GLASS 0 0.44 0.6 0.4 0.3 0.4"
+      - "PINK_STAINED_GLASS 0 0.44 1.3 0.4 0.3 0.4"
+      - "PINK_STAINED_GLASS 0 0.44 2 0.4 0.3 0.4"
+      - "PURPLE_STAINED_GLASS 0 0.44 2.7 0.4 0.3 0.4"
+      - "WHITE_CONCRETE 0 0.24 0.6 0.1 0.18 0.1"
+      - "WHITE_CONCRETE 0 0.24 1.3 0.1 0.18 0.1"
+      - "WHITE_CONCRETE 0 0.24 2 0.1 0.18 0.1"
+      - "WHITE_CONCRETE 0 0.24 2.7 0.1 0.18 0.1"
+      - "MAGENTA_CONCRETE 0 0.4 0.6 0.28 0.16 0.28"
+      - "MAGENTA_CONCRETE 0 0.4 1.3 0.28 0.16 0.28"
+      - "MAGENTA_CONCRETE 0 0.4 2 0.28 0.16 0.28"
+      - "PURPLE_CONCRETE 0 0.4 2.7 0.28 0.16 0.28"
+    carafe:
+      - "PINK_STAINED_GLASS 0 0.36 0 0.8 0.64 0.8"
+      - "MAGENTA_CONCRETE 0 0.26 0 0.62 0.36 0.62"
+      - "PINK_STAINED_GLASS 0 0.8 0 0.32 0.36 0.32"
+      - "WHITE_CONCRETE 0 1 0 0.46 0.08 0.46"
+      - "AMETHYST_BLOCK 0 1.16 0 0.26 0.28 0.26"
+      - "WHITE_CONCRETE 0.52 0.62 0 0.1 0.5 0.12"
+      - "WHITE_CONCRETE 0.42 0.88 0 0.28 0.1 0.12"
+      - "WHITE_CONCRETE 0.44 0.4 0 0.2 0.1 0.12"
+    cygne:                    # cygne de glace sculptée
+      - "WHITE_CONCRETE 0 0.32 -0.1 0.6 0.4 0.9"
+      - "WHITE_CONCRETE 0 0.62 0.36 0.2 0.6 0.2 -14"
+      - "WHITE_CONCRETE 0 0.98 0.38 0.24 0.24 0.34"
+      - "ORANGE_CONCRETE 0 0.94 0.62 0.12 0.1 0.2"
+      - "BLACK_CONCRETE 0 1.02 0.5 0.25 0.07 0.07"
+      - "PINK_STAINED_GLASS 0.34 0.56 -0.2 0.1 0.5 0.8 -15"
+      - "PINK_STAINED_GLASS -0.34 0.56 -0.2 0.1 0.5 0.8 -15"
+      - "WHITE_CONCRETE 0 0.56 -0.6 0.36 0.14 0.34 25"
+      - "MAGENTA_STAINED_GLASS 0 0.06 0 1.1 0.1 1.4"
+    pyramide_coupes:
+      - "GOLD_BLOCK 0 0.05 0 1.7 0.1 1.7"
+      - "PINK_STAINED_GLASS 0.5 0.36 0.5 0.5 0.44 0.5"
+      - "PINK_STAINED_GLASS -0.5 0.36 0.5 0.5 0.44 0.5"
+      - "PINK_STAINED_GLASS 0.5 0.36 -0.5 0.5 0.44 0.5"
+      - "PINK_STAINED_GLASS -0.5 0.36 -0.5 0.5 0.44 0.5"
+      - "GOLD_BLOCK 0 0.62 0 1.2 0.07 1.2"
+      - "MAGENTA_STAINED_GLASS 0.28 0.86 0 0.44 0.4 0.44"
+      - "MAGENTA_STAINED_GLASS -0.28 0.86 0 0.44 0.4 0.44"
+      - "GOLD_BLOCK 0 1.1 0 0.8 0.07 0.8"
+      - "WHITE_CONCRETE 0 1.24 0 0.12 0.24 0.12"
+      - "PURPLE_STAINED_GLASS 0 1.52 0 0.5 0.36 0.5"
+      - "PEARLESCENT_FROGLIGHT 0 1.5 0 0.3 0.24 0.3"
+    goutte:
+      - "PINK_CONCRETE 0 0.3 0 0.56 0.44 0.56"
+      - "PINK_CONCRETE 0 0.58 0 0.4 0.2 0.4"
+      - "MAGENTA_CONCRETE 0 0.76 0 0.24 0.2 0.24"
+      - "MAGENTA_CONCRETE 0 0.92 0 0.1 0.18 0.1"
+      - "WHITE_CONCRETE 0.12 0.36 0.27 0.12 0.2 0.05"
+  q:
+    remplace: {LIGHT_BLUE_STAINED_GLASSx13-aa2f: robinet}
+    effets:
+      - {quand: impact, anim: envole, modele: goutte, n: 4, taille: 0.45}
+  w:
+    effets:
+      - {quand: bouclier, anim: ronde, modele: carafe, n: 4, taille: 0.55}
+  e:
+    effets:
+      - {quand: ruee, anim: traine, modele: cygne, n: 4, taille: 0.8}
+  r:
+    remplace: {LIGHT_BLUE_STAINED_GLASSx10-2b5f: arche_de_verres}
+    effets:
+      - {quand: impact, anim: tombe, modele: pyramide_coupes, taille: 1.3, duree: 22}
+      - {quand: zone, anim: pluie, modele: goutte, n: 12, taille: 0.5}

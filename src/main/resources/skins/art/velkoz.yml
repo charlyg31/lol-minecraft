@@ -1,0 +1,193 @@
+# Vel'Koz : le souffleur de verres correcteurs et l'examen de la vue du roi
+braise:
+  idee: "Opticien de braise : il souffle ses verres au four, loupe brûlante et phare en pleine puissance"
+  base:
+    verre: [RED_STAINED_GLASS, ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [BLACK_CONCRETE, RED_CONCRETE, ORANGE_CONCRETE]
+    lumiere: SHROOMLIGHT
+    debris: [MAGMA_BLOCK, ORANGE_CONCRETE]
+    objets: [BLAZE_POWDER, SPYGLASS]
+    arme: COPPER
+    son: "block.lava.extinguish 1.4"
+  modeles:
+    verre_en_fusion:          # boule de verre brûlante encore collée à la canne
+      - "ORANGE_STAINED_GLASS 0 0.5 0.3 0.8 0.8 0.8"
+      - "ORANGE_CONCRETE 0 0.5 0.3 0.56 0.56 0.56"
+      - "YELLOW_CONCRETE 0 0.5 0.34 0.36 0.36 0.62"
+      - "RED_CONCRETE 0 0.5 -0.16 0.34 0.34 0.24"
+      - "GRAY_CONCRETE 0 0.5 -0.66 0.12 0.12 0.9"
+      - "SPRUCE_PLANKS 0 0.5 -1.1 0.2 0.2 0.3"
+    lunettes_soleil:
+      - "BLACK_CONCRETE 0.36 0.4 0 0.56 0.44 0.1"
+      - "BLACK_CONCRETE -0.36 0.4 0 0.56 0.44 0.1"
+      - "ORANGE_CONCRETE 0.36 0.4 0.04 0.42 0.3 0.08"
+      - "ORANGE_CONCRETE -0.36 0.4 0.04 0.42 0.3 0.08"
+      - "YELLOW_CONCRETE 0.28 0.46 0.07 0.1 0.12 0.05"
+      - "YELLOW_CONCRETE -0.44 0.46 0.07 0.1 0.12 0.05"
+      - "BLACK_CONCRETE 0 0.5 0 0.2 0.1 0.1"
+      - "BLACK_CONCRETE 0.66 0.5 -0.34 0.08 0.1 0.74"
+      - "BLACK_CONCRETE -0.66 0.5 -0.34 0.08 0.1 0.74"
+      - "BLACK_CONCRETE 0.66 0.4 -0.7 0.08 0.24 0.1"
+      - "BLACK_CONCRETE -0.66 0.4 -0.7 0.08 0.24 0.1"
+    loupe:
+      - "GOLD_BLOCK 0 1.46 0 0.5 0.1 0.12"
+      - "GOLD_BLOCK 0 0.66 0 0.5 0.1 0.12"
+      - "GOLD_BLOCK 0.4 1.06 0 0.1 0.5 0.12"
+      - "GOLD_BLOCK -0.4 1.06 0 0.1 0.5 0.12"
+      - "GOLD_BLOCK 0.31 1.36 0 0.16 0.16 0.12"
+      - "GOLD_BLOCK -0.31 1.36 0 0.16 0.16 0.12"
+      - "GOLD_BLOCK 0.31 0.76 0 0.16 0.16 0.12"
+      - "GOLD_BLOCK -0.31 0.76 0 0.16 0.16 0.12"
+      - "YELLOW_STAINED_GLASS 0 1.06 0 0.72 0.72 0.06"
+      - "WHITE_CONCRETE -0.16 1.22 0.04 0.12 0.16 0.04"
+      - "GOLD_BLOCK 0 0.54 0 0.12 0.18 0.12"
+      - "RED_CONCRETE 0 0.24 0 0.18 0.46 0.18"
+    four_verrier:
+      - "RED_TERRACOTTA 0 0.4 0 1.1 0.8 0.9"
+      - "RED_TERRACOTTA 0 0.9 0 0.84 0.24 0.7"
+      - "RED_TERRACOTTA 0 1.2 -0.1 0.34 0.5 0.34"
+      - "BLACK_CONCRETE 0 0.44 0.44 0.6 0.5 0.06"
+      - "ORANGE_CONCRETE 0 0.36 0.46 0.46 0.3 0.06"
+      - "YELLOW_CONCRETE 0 0.32 0.48 0.24 0.18 0.06"
+      - "GRAY_CONCRETE 0 0.12 0.5 0.9 0.1 0.3"
+      - "GRAY_CONCRETE 0 1.48 -0.1 0.44 0.1 0.44"
+    phare:
+      - "GRAY_CONCRETE 0 0.1 0 1 0.2 1"
+      - "WHITE_CONCRETE 0 0.4 0 0.7 0.42 0.7"
+      - "RED_CONCRETE 0 0.78 0 0.62 0.36 0.62"
+      - "WHITE_CONCRETE 0 1.12 0 0.54 0.34 0.54"
+      - "RED_CONCRETE 0 1.44 0 0.48 0.32 0.48"
+      - "GRAY_CONCRETE 0 1.64 0 0.76 0.08 0.76"
+      - "SHROOMLIGHT 0 1.86 0 0.36 0.36 0.36"
+      - "YELLOW_STAINED_GLASS 0 1.87 0 0.5 0.38 0.5"
+      - "RED_CONCRETE 0 2.12 0 0.6 0.14 0.6"
+      - "RED_CONCRETE 0 2.24 0 0.28 0.14 0.28"
+    rayon_phare:              # grosse lampe au départ, puis le faisceau vers l'avant
+      - "RED_CONCRETE 0 0 -2.94 0.44 0.44 0.12"
+      - "GRAY_CONCRETE 0 0 -2.82 0.56 0.56 0.12"
+      - "SHROOMLIGHT 0 0 -2.74 0.4 0.4 0.08"
+      - "RED_CONCRETE 0 0.32 -2.78 0.2 0.1 0.3"
+      - "RED_CONCRETE 0 -0.32 -2.78 0.2 0.1 0.3"
+      - "YELLOW_CONCRETE 0 0 -1.35 0.13 0.13 2.7"
+      - "YELLOW_CONCRETE 0 0 1.35 0.13 0.13 2.7"
+      - "ORANGE_STAINED_GLASS 0 0 -1.35 0.36 0.24 2.7"
+      - "ORANGE_STAINED_GLASS 0 0 1.35 0.36 0.24 2.7"
+      - "RED_STAINED_GLASS 0 0 -1.35 0.7 0.32 2.69"
+      - "RED_STAINED_GLASS 0 0 1.35 0.7 0.32 2.69"
+      - "YELLOW_CONCRETE 0 0 2.78 0.3 0.3 0.12"
+  q:
+    remplace: {MAGENTA_STAINED_GLASSx4-1026: verre_en_fusion}
+    effets:
+      - {quand: touche, anim: eclate, modele: lunettes_soleil, taille: 0.9}
+  w:
+    effets:
+      - {quand: impact, anim: jaillit, modele: four_verrier, taille: 0.9, duree: 18}
+  e:
+    remplace: {MAGENTA_STAINED_GLASSx4-1026: verre_en_fusion}
+    effets:
+      - {quand: zone, anim: couronne, modele: loupe, n: 5, taille: 0.7}
+  r:
+    remplace: {WHITE_CONCRETEx8-835a: rayon_phare}
+    effets:
+      - {quand: lancer, anim: porte, modele: lunettes_soleil, taille: 1.2, duree: 50}
+      - {quand: touche, anim: jaillit, modele: phare, taille: 0.9, duree: 24}
+
+royal:
+  idee: "Opticien royal : examen de la vue du roi, monocle à chaînette, tableau de lettres et kaléidoscope"
+  base:
+    verre: [PURPLE_STAINED_GLASS, YELLOW_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [PURPLE_CONCRETE, GOLD_BLOCK, QUARTZ_BLOCK]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [GOLD_BLOCK, QUARTZ_BLOCK]
+    objets: [SPYGLASS, GOLD_NUGGET]
+    arme: GOLDEN
+    son: "item.spyglass.use 0.9"
+  modeles:
+    monocle:                  # il vole le verre en avant, sa chaînette derrière
+      - "GOLD_BLOCK 0 0.92 0.4 0.5 0.12 0.16"
+      - "GOLD_BLOCK 0 0.08 0.4 0.5 0.12 0.16"
+      - "GOLD_BLOCK 0.42 0.5 0.4 0.12 0.5 0.16"
+      - "GOLD_BLOCK -0.42 0.5 0.4 0.12 0.5 0.16"
+      - "GOLD_BLOCK 0.32 0.82 0.4 0.17 0.17 0.16"
+      - "GOLD_BLOCK -0.32 0.82 0.4 0.17 0.17 0.16"
+      - "GOLD_BLOCK 0.32 0.18 0.4 0.17 0.17 0.16"
+      - "GOLD_BLOCK -0.32 0.18 0.4 0.17 0.17 0.16"
+      - "LIGHT_BLUE_STAINED_GLASS 0 0.5 0.4 0.74 0.74 0.08"
+      - "PURPLE_CONCRETE 0 0.5 0.42 0.26 0.3 0.1"
+      - "GOLD_BLOCK 0.44 0.42 0.12 0.08 0.08 0.28"
+      - "GOLD_BLOCK 0.44 0.34 -0.22 0.08 0.08 0.28 -20"
+      - "GOLD_BLOCK 0.44 0.3 -0.56 0.08 0.08 0.28 20"
+    tableau_lettres:
+      - "GOLD_BLOCK 0 0.95 0 1.06 1.36 0.08"
+      - "WHITE_CONCRETE 0 0.95 0.03 0.92 1.22 0.08"
+      - "BLACK_CONCRETE 0 1.36 0.07 0.34 0.08 0.04"
+      - "BLACK_CONCRETE 0 1.22 0.07 0.1 0.22 0.04"
+      - "BLACK_CONCRETE 0.22 0.94 0.07 0.18 0.18 0.04"
+      - "BLACK_CONCRETE -0.22 0.94 0.07 0.18 0.18 0.04"
+      - "BLACK_CONCRETE 0.28 0.68 0.07 0.12 0.12 0.04"
+      - "BLACK_CONCRETE 0 0.68 0.07 0.12 0.12 0.04"
+      - "BLACK_CONCRETE -0.28 0.68 0.07 0.12 0.12 0.04"
+      - "RED_CONCRETE 0 0.48 0.07 0.7 0.05 0.04"
+      - "GOLD_BLOCK 0 1.72 0 0.4 0.2 0.1"
+      - "PURPLE_CONCRETE 0 0.14 0 0.16 0.28 0.12"
+      - "PURPLE_CONCRETE 0 0.04 0 0.8 0.08 0.5"
+    face_a_main:              # lunettes à manche des grandes dames
+      - "PURPLE_CONCRETE 0.32 0.9 0 0.5 0.5 0.1"
+      - "PURPLE_CONCRETE -0.32 0.9 0 0.5 0.5 0.1"
+      - "WHITE_CONCRETE 0.32 0.9 0.03 0.34 0.34 0.09"
+      - "WHITE_CONCRETE -0.32 0.9 0.03 0.34 0.34 0.09"
+      - "LIGHT_BLUE_CONCRETE 0.32 0.84 0.05 0.24 0.18 0.08"
+      - "LIGHT_BLUE_CONCRETE -0.32 0.84 0.05 0.24 0.18 0.08"
+      - "GOLD_BLOCK 0 0.96 0 0.16 0.1 0.12"
+      - "GOLD_BLOCK 0.6 0.42 0 0.12 0.66 0.13"
+      - "GOLD_BLOCK 0.58 0.06 0 0.2 0.14 0.14"
+    coffret_verres:           # mallette d'essai ouverte, pleine de verres
+      - "PURPLE_CONCRETE 0 0.12 0 1.2 0.24 0.8"
+      - "PURPLE_CONCRETE 0 0.56 -0.46 1.2 0.8 0.1 -15"
+      - "WHITE_WOOL 0 0.57 -0.4 1.06 0.66 0.06 -15"
+      - "WHITE_WOOL 0 0.25 0 1.06 0.05 0.66"
+      - "LIGHT_BLUE_CONCRETE 0.34 0.4 0.08 0.24 0.3 0.06"
+      - "YELLOW_CONCRETE 0 0.4 0.08 0.24 0.3 0.06"
+      - "PINK_CONCRETE -0.34 0.4 0.08 0.24 0.3 0.06"
+      - "GOLD_BLOCK 0 0.14 0.42 0.2 0.16 0.05"
+    oeil_couronne:            # gros œil de démonstration avec sa couronne
+      - "WHITE_CONCRETE 0 0.6 0 0.8 0.8 0.8"
+      - "PURPLE_CONCRETE 0 0.6 0.4 0.46 0.46 0.06"
+      - "BLACK_CONCRETE 0 0.6 0.44 0.24 0.24 0.05"
+      - "WHITE_CONCRETE 0.1 0.7 0.47 0.08 0.08 0.04"
+      - "GOLD_BLOCK 0 0.1 0 0.5 0.2 0.5"
+      - "GOLD_BLOCK 0 1.08 0 0.66 0.18 0.66"
+      - "GOLD_BLOCK 0.26 1.28 0.26 0.13 0.24 0.13"
+      - "GOLD_BLOCK -0.26 1.28 0.26 0.13 0.24 0.13"
+      - "GOLD_BLOCK 0.26 1.28 -0.26 0.13 0.24 0.13"
+      - "GOLD_BLOCK -0.26 1.28 -0.26 0.13 0.24 0.13"
+      - "RED_CONCRETE 0 1.09 0.34 0.16 0.14 0.05"
+    rayon_kaleidoscope:       # le tube au départ, puis trois rubans de couleur
+      - "PURPLE_CONCRETE 0 0 -2.82 0.44 0.44 0.36"
+      - "GOLD_BLOCK 0 0 -2.98 0.52 0.52 0.08"
+      - "GOLD_BLOCK 0 0 -2.66 0.54 0.54 0.08"
+      - "WHITE_CONCRETE 0 0 -1.3 0.13 0.14 2.7"
+      - "WHITE_CONCRETE 0 0 1.4 0.13 0.14 2.7"
+      - "RED_STAINED_GLASS 0.23 0 -1.3 0.24 0.24 2.7"
+      - "RED_STAINED_GLASS 0.23 0 1.4 0.24 0.24 2.7"
+      - "LIGHT_BLUE_STAINED_GLASS -0.23 0 -1.3 0.24 0.24 2.7"
+      - "LIGHT_BLUE_STAINED_GLASS -0.23 0 1.4 0.24 0.24 2.7"
+      - "YELLOW_STAINED_GLASS 0 0.14 -1.3 0.22 0.12 2.7"
+      - "YELLOW_STAINED_GLASS 0 0.14 1.4 0.22 0.12 2.7"
+      - "GOLD_BLOCK 0 0 2.82 0.34 0.34 0.12"
+  q:
+    remplace: {MAGENTA_STAINED_GLASSx4-1026: monocle}
+    effets:
+      - {quand: touche, anim: envole, modele: face_a_main, taille: 0.7}
+  w:
+    effets:
+      - {quand: impact, anim: tombe, modele: coffret_verres, taille: 0.9, duree: 18}
+      - {quand: touche, anim: eclate, modele: face_a_main, taille: 0.8}
+  e:
+    remplace: {MAGENTA_STAINED_GLASSx4-1026: monocle}
+    effets:
+      - {quand: impact, anim: jaillit, modele: tableau_lettres, taille: 0.9, duree: 24}
+  r:
+    remplace: {WHITE_CONCRETEx8-835a: rayon_kaleidoscope}
+    effets:
+      - {quand: lancer, anim: porte, modele: oeil_couronne, taille: 0.9, duree: 50}

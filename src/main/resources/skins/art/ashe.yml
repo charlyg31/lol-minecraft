@@ -1,0 +1,319 @@
+# Ashe : trois éclaireuses, trois expéditions
+queen:
+  idee: "Éclaireuse royale : elle ouvre la route du carrosse, trompettes, pigeon couronné et parchemins"
+  base:
+    verre: [RED_STAINED_GLASS, YELLOW_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [RED_CONCRETE, GOLD_BLOCK, WHITE_CONCRETE]
+    lumiere: GLOWSTONE
+    debris: [RED_WOOL, GOLD_BLOCK]
+    objets: [PAPER, GOLD_INGOT]
+    arme: GOLDEN
+    son: "block.note_block.trumpet 1.2"
+  modeles:
+    trompettes:   # quatre trompettes à fanion autour d'elle
+      - "GOLD_BLOCK 0.65 0 0 0.7 0.09 0.09"
+      - "GOLD_BLOCK 1.05 0 0 0.14 0.32 0.32"
+      - "RED_CONCRETE 0.6 -0.2 0 0.36 0.3 0.05"
+      - "GOLD_BLOCK -0.65 0 0 0.7 0.09 0.09"
+      - "GOLD_BLOCK -1.05 0 0 0.14 0.32 0.32"
+      - "RED_CONCRETE -0.6 -0.2 0 0.36 0.3 0.05"
+      - "GOLD_BLOCK 0 0 0.65 0.09 0.09 0.7"
+      - "GOLD_BLOCK 0 0 1.05 0.32 0.32 0.14"
+      - "RED_CONCRETE 0 -0.2 0.6 0.05 0.3 0.36"
+      - "GOLD_BLOCK 0 0 -0.65 0.09 0.09 0.7"
+      - "GOLD_BLOCK 0 0 -1.05 0.32 0.32 0.14"
+      - "RED_CONCRETE 0 -0.2 -0.6 0.05 0.3 0.36"
+    parchemin:
+      - "BIRCH_PLANKS 0 0 0 0.28 0.28 1"
+      - "GOLD_BLOCK 0 0 0.56 0.36 0.36 0.1"
+      - "GOLD_BLOCK 0 0 -0.56 0.36 0.36 0.1"
+      - "BROWN_CONCRETE 0 0 0.66 0.14 0.14 0.12"
+      - "BROWN_CONCRETE 0 0 -0.66 0.14 0.14 0.12"
+      - "RED_CONCRETE 0 0 0 0.33 0.33 0.16"
+      - "RED_CONCRETE 0 0.19 0 0.22 0.1 0.24"
+    pigeon_royal:
+      - "LIGHT_GRAY_CONCRETE 0 0 0 0.5 0.4 1.2"
+      - "GRAY_CONCRETE 0 0.2 0.75 0.36 0.36 0.38"
+      - "ORANGE_CONCRETE 0 0.14 1.02 0.12 0.1 0.2"
+      - "BLACK_CONCRETE 0 0.26 0.82 0.39 0.08 0.08"
+      - "GOLD_BLOCK 0 0.45 0.72 0.28 0.16 0.28"
+      - "WHITE_CONCRETE 0.8 0.12 0 1.1 0.08 0.7"
+      - "WHITE_CONCRETE -0.8 0.12 0 1.1 0.08 0.7"
+      - "GRAY_CONCRETE 1.6 0.18 -0.15 0.6 0.07 0.5"
+      - "GRAY_CONCRETE -1.6 0.18 -0.15 0.6 0.07 0.5"
+      - "GRAY_CONCRETE 0 0.04 -0.85 0.5 0.08 0.6"
+      - "WHITE_CONCRETE 0 -0.3 0.5 0.5 0.3 0.06"
+      - "RED_CONCRETE 0 -0.3 0.54 0.14 0.14 0.04"
+    carrosse:
+      - "RED_CONCRETE 0 0.5 -0.8 0.6 0.5 0.9"
+      - "GOLD_BLOCK 0 0.79 -0.8 0.7 0.08 1"
+      - "GOLD_BLOCK 0 0.92 -0.8 0.24 0.18 0.24"
+      - "LIGHT_BLUE_CONCRETE 0 0.55 -0.8 0.64 0.24 0.4"
+      - "YELLOW_CONCRETE 0.36 0.2 -1.12 0.08 0.4 0.4 45"
+      - "YELLOW_CONCRETE -0.36 0.2 -1.12 0.08 0.4 0.4 45"
+      - "YELLOW_CONCRETE 0.36 0.2 -0.48 0.08 0.34 0.34 45"
+      - "YELLOW_CONCRETE -0.36 0.2 -0.48 0.08 0.34 0.34 45"
+      - "BROWN_CONCRETE 0 0.34 0 0.1 0.06 0.9"
+      - "WHITE_CONCRETE 0 0.45 0.65 0.3 0.3 0.75"
+      - "WHITE_CONCRETE 0 0.72 1.05 0.17 0.5 0.2 25"
+      - "WHITE_CONCRETE 0 0.92 1.24 0.2 0.18 0.38"
+      - "RED_CONCRETE 0 1.1 1.1 0.09 0.22 0.09"
+      - "WHITE_CONCRETE 0 0.15 0.92 0.26 0.32 0.1 -20"
+      - "WHITE_CONCRETE 0 0.15 0.38 0.26 0.32 0.1 20"
+    tente_royale:   # l'ennemi étourdi est logé dans la tente du roi
+      - "RED_STAINED_GLASS 0 0.75 0 1.38 1.5 1.38"
+      - "WHITE_CONCRETE 0.7 0.75 0.7 0.16 1.5 0.16"
+      - "WHITE_CONCRETE -0.7 0.75 0.7 0.16 1.5 0.16"
+      - "WHITE_CONCRETE 0.7 0.75 -0.7 0.16 1.5 0.16"
+      - "WHITE_CONCRETE -0.7 0.75 -0.7 0.16 1.5 0.16"
+      - "RED_CONCRETE 0 1.57 0 1.64 0.16 1.64"
+      - "WHITE_CONCRETE 0 1.72 0 1.24 0.16 1.24"
+      - "RED_CONCRETE 0 1.87 0 0.84 0.16 0.84"
+      - "WHITE_CONCRETE 0 2.02 0 0.44 0.16 0.44"
+      - "GOLD_BLOCK 0 2.18 0 0.2 0.2 0.2"
+    longue_vue:
+      - "BROWN_CONCRETE 0 0.2 -0.35 0.24 0.24 0.5"
+      - "GOLD_BLOCK 0 0.2 -0.08 0.3 0.3 0.1"
+      - "RED_CONCRETE 0 0.2 0.2 0.32 0.32 0.5"
+      - "GOLD_BLOCK 0 0.2 0.48 0.42 0.42 0.14"
+      - "LIGHT_BLUE_CONCRETE 0 0.2 0.54 0.3 0.3 0.06"
+      - "GOLD_BLOCK 0 0.2 -0.62 0.3 0.3 0.08"
+    fanion:
+      - "BROWN_CONCRETE 0 0.7 0 0.09 1.4 0.09"
+      - "GOLD_BLOCK 0 1.45 0 0.18 0.18 0.18"
+      - "RED_CONCRETE 0.26 1.2 0 0.44 0.36 0.06"
+      - "RED_CONCRETE 0.58 1.2 0 0.2 0.18 0.06"
+      - "YELLOW_CONCRETE 0.24 1.2 0 0.16 0.16 0.09"
+  p:
+    effets:
+      - {quand: touche, anim: eclate, modele: parchemin, taille: 0.5}
+  q:
+    remplace: {BLUE_ICEx6-38a6: trompettes}
+    effets:
+      - {quand: lancer, anim: couronne, modele: fanion, n: 5, taille: 0.6, duree: 24}
+  w:
+    projectile: {modele: parchemin, taille: 1}
+  e:
+    remplace: {PACKED_ICEx8-eb90: pigeon_royal}
+    effets:
+      - {quand: lancer, anim: porte, modele: longue_vue, taille: 0.9, duree: 40}
+  r:
+    remplace: {PACKED_ICEx11-940c: carrosse, LIGHT_BLUE_STAINED_GLASSx5-53be: tente_royale}
+    effets:
+      - {quand: impact, anim: couronne, modele: fanion, n: 8, taille: 1.1, duree: 40}
+
+project:
+  idee: "Éclaireuse des coraux : plongée de reconnaissance, raie géante, banc de poissons et sous-marin"
+  base:
+    verre: [BLUE_STAINED_GLASS, CYAN_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS]
+    blocs: [TUBE_CORAL_BLOCK, FIRE_CORAL_BLOCK, ORANGE_CONCRETE]
+    lumiere: SEA_LANTERN
+    debris: [HORN_CORAL_BLOCK, BUBBLE_CORAL_BLOCK]
+    objets: [TROPICAL_FISH, NAUTILUS_SHELL]
+    arme: COPPER
+    son: "entity.dolphin.splash 1.2"
+  modeles:
+    banc:   # quatre poissons qui nagent en rond
+      - "YELLOW_CONCRETE 1 0 0 0.14 0.32 0.5"
+      - "BLACK_CONCRETE 1 0 0.06 0.16 0.34 0.1"
+      - "YELLOW_CONCRETE 1 0 0.34 0.08 0.26 0.18"
+      - "YELLOW_CONCRETE -1 0 0 0.14 0.32 0.5"
+      - "BLACK_CONCRETE -1 0 -0.06 0.16 0.34 0.1"
+      - "YELLOW_CONCRETE -1 0 -0.34 0.08 0.26 0.18"
+      - "PINK_CONCRETE 0 0.2 1 0.5 0.32 0.14"
+      - "WHITE_CONCRETE -0.06 0.2 1 0.1 0.34 0.16"
+      - "PINK_CONCRETE -0.34 0.2 1 0.18 0.26 0.08"
+      - "PINK_CONCRETE 0 0.2 -1 0.5 0.32 0.14"
+      - "WHITE_CONCRETE 0.06 0.2 -1 0.1 0.34 0.16"
+      - "PINK_CONCRETE 0.34 0.2 -1 0.18 0.26 0.08"
+    poisson_raye:
+      - "ORANGE_CONCRETE 0 0 0 0.3 0.46 0.7"
+      - "WHITE_CONCRETE 0 0 0.14 0.33 0.49 0.12"
+      - "WHITE_CONCRETE 0 0 -0.16 0.33 0.49 0.12"
+      - "ORANGE_CONCRETE 0 0 0.42 0.22 0.28 0.18"
+      - "ORANGE_CONCRETE 0 0 -0.47 0.09 0.44 0.26"
+      - "ORANGE_CONCRETE 0 0.3 0 0.08 0.18 0.42"
+      - "BLACK_CONCRETE 0 0.08 0.29 0.36 0.11 0.11"
+    raie:
+      - "BLUE_CONCRETE 0 0 0 0.8 0.24 1.3"
+      - "BLUE_CONCRETE 0.75 0.05 0 0.9 0.13 0.95"
+      - "BLUE_CONCRETE -0.75 0.05 0 0.9 0.13 0.95"
+      - "LIGHT_BLUE_CONCRETE 1.42 0.1 -0.12 0.6 0.09 0.5"
+      - "LIGHT_BLUE_CONCRETE -1.42 0.1 -0.12 0.6 0.09 0.5"
+      - "BLUE_CONCRETE 0 0.02 -1.15 0.1 0.09 1.1"
+      - "WHITE_CONCRETE 0 -0.1 0.05 0.6 0.1 1.32"
+      - "BLUE_CONCRETE 0.28 0 0.75 0.13 0.12 0.32"
+      - "BLUE_CONCRETE -0.28 0 0.75 0.13 0.12 0.32"
+      - "WHITE_CONCRETE 0.5 0.12 0.2 0.2 0.06 0.2"
+      - "WHITE_CONCRETE -0.5 0.12 0.2 0.2 0.06 0.2"
+      - "WHITE_CONCRETE 0 0.13 -0.2 0.2 0.06 0.2"
+    sous_marin:
+      - "ORANGE_CONCRETE 0 0.4 0 0.7 0.7 2.1"
+      - "WHITE_CONCRETE 0 0.4 1.18 0.54 0.54 0.4"
+      - "LIGHT_BLUE_CONCRETE 0 0.4 1.42 0.36 0.36 0.14"
+      - "WHITE_CONCRETE 0 0.4 -0.6 0.75 0.75 0.16"
+      - "LIGHT_BLUE_CONCRETE 0 0.46 0.6 0.75 0.24 0.24"
+      - "LIGHT_BLUE_CONCRETE 0 0.46 0.1 0.75 0.24 0.24"
+      - "ORANGE_CONCRETE 0 0.88 0.1 0.36 0.34 0.64"
+      - "GRAY_CONCRETE 0 1.18 0.2 0.09 0.36 0.09"
+      - "GRAY_CONCRETE 0 1.34 0.3 0.12 0.12 0.3"
+      - "GRAY_CONCRETE 0 0.4 -1.18 0.4 0.4 0.34"
+      - "GOLD_BLOCK 0 0.4 -1.4 0.9 0.16 0.08"
+      - "GOLD_BLOCK 0 0.4 -1.4 0.16 0.9 0.1"
+    scaphandre:   # casque de plongeur posé sur la victime
+      - "LIGHT_BLUE_STAINED_GLASS 0 1.1 0 1.3 1.4 1.3"
+      - "COPPER_BLOCK 0 0.2 0 1.7 0.34 1.7"
+      - "COPPER_BLOCK 0 1.88 0 1.36 0.22 1.36"
+      - "COPPER_BLOCK 0.62 1.1 0.62 0.2 1.4 0.2"
+      - "COPPER_BLOCK -0.62 1.1 0.62 0.2 1.4 0.2"
+      - "COPPER_BLOCK 0.62 1.1 -0.62 0.2 1.4 0.2"
+      - "COPPER_BLOCK -0.62 1.1 -0.62 0.2 1.4 0.2"
+      - "GOLD_BLOCK 0 1.1 0.68 1.1 0.09 0.07"
+      - "GOLD_BLOCK 0 1.1 0.69 0.09 1.3 0.07"
+      - "GOLD_BLOCK 0.6 0.22 0.86 0.16 0.16 0.08"
+      - "GOLD_BLOCK -0.6 0.22 0.86 0.16 0.16 0.08"
+      - "GOLD_BLOCK 0 2.08 0 0.4 0.2 0.4"
+    masque_tuba:
+      - "BLACK_CONCRETE 0 0.3 0 0.9 0.5 0.2"
+      - "LIGHT_BLUE_CONCRETE 0.22 0.32 0.07 0.34 0.32 0.12"
+      - "LIGHT_BLUE_CONCRETE -0.22 0.32 0.07 0.34 0.32 0.12"
+      - "BLACK_CONCRETE 0 0.1 0.12 0.2 0.18 0.16"
+      - "ORANGE_CONCRETE 0.55 0.4 0 0.13 1 0.13"
+      - "ORANGE_CONCRETE 0.4 -0.08 0 0.42 0.13 0.13"
+      - "WHITE_CONCRETE 0.55 0.98 0 0.17 0.18 0.17"
+    corail:
+      - "RED_CONCRETE 0 0.35 0 0.2 0.7 0.2"
+      - "RED_CONCRETE 0.24 0.55 0 0.36 0.16 0.16"
+      - "RED_CONCRETE 0.38 0.85 0 0.15 0.6 0.15"
+      - "RED_CONCRETE -0.2 0.38 0 0.32 0.15 0.15"
+      - "RED_CONCRETE -0.34 0.65 0 0.15 0.6 0.15"
+      - "RED_CONCRETE 0.02 0.95 0.02 0.14 0.6 0.14"
+      - "PINK_CONCRETE 0.38 1.18 0 0.2 0.12 0.2"
+      - "PINK_CONCRETE -0.34 0.98 0 0.2 0.12 0.2"
+      - "PINK_CONCRETE 0.02 1.28 0.02 0.2 0.12 0.2"
+  p:
+    effets:
+      - {quand: touche, anim: envole, modele: poisson_raye, taille: 0.4}
+  q:
+    remplace: {BLUE_ICEx6-38a6: banc}
+    effets:
+      - {quand: lancer, anim: jaillit, modele: corail, taille: 0.8, duree: 20}
+  w:
+    projectile: {modele: poisson_raye, taille: 1.1}
+  e:
+    remplace: {PACKED_ICEx8-eb90: raie}
+    effets:
+      - {quand: lancer, anim: porte, modele: masque_tuba, taille: 0.7, duree: 40}
+  r:
+    remplace: {PACKED_ICEx11-940c: sous_marin, LIGHT_BLUE_STAINED_GLASSx5-53be: scaphandre}
+    effets:
+      - {quand: impact, anim: couronne, modele: corail, n: 7, taille: 1.1, duree: 40}
+
+cosmic:
+  idee: "Éclaireuse de la nuit étoilée : veillée au camp, guimauves grillées, chouette et comète"
+  base:
+    verre: [BLUE_STAINED_GLASS, PURPLE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [BLUE_CONCRETE, PURPLE_CONCRETE, YELLOW_CONCRETE]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [OCHRE_FROGLIGHT, BLUE_CONCRETE]
+    objets: [GLOWSTONE_DUST, FIREWORK_STAR]
+    arme: GOLDEN
+    son: "block.campfire.crackle 1.3"
+  modeles:
+    guimauves:   # quatre brochettes qui grillent autour d'elle
+      - "BROWN_CONCRETE 0.55 0 0 0.7 0.07 0.07"
+      - "WHITE_CONCRETE 1 0 0 0.26 0.24 0.24"
+      - "ORANGE_TERRACOTTA 1.15 0 0 0.12 0.26 0.26"
+      - "BROWN_CONCRETE -0.55 0 0 0.7 0.07 0.07"
+      - "WHITE_CONCRETE -1 0 0 0.26 0.24 0.24"
+      - "ORANGE_TERRACOTTA -1.15 0 0 0.12 0.26 0.26"
+      - "BROWN_CONCRETE 0 0 0.55 0.07 0.07 0.7"
+      - "WHITE_CONCRETE 0 0 1 0.24 0.24 0.26"
+      - "ORANGE_TERRACOTTA 0 0 1.15 0.26 0.26 0.12"
+      - "BROWN_CONCRETE 0 0 -0.55 0.07 0.07 0.7"
+      - "WHITE_CONCRETE 0 0 -1 0.24 0.24 0.26"
+      - "ORANGE_TERRACOTTA 0 0 -1.15 0.26 0.26 0.12"
+    feu_de_camp:
+      - "BROWN_CONCRETE 0 0.12 0 1.1 0.2 0.22"
+      - "BROWN_TERRACOTTA 0 0.15 0 0.22 0.22 1.1"
+      - "GRAY_CONCRETE 0.45 0.1 0.45 0.26 0.2 0.26"
+      - "GRAY_CONCRETE -0.45 0.1 0.45 0.26 0.2 0.26"
+      - "GRAY_CONCRETE 0.45 0.1 -0.45 0.26 0.2 0.26"
+      - "GRAY_CONCRETE -0.45 0.1 -0.45 0.26 0.2 0.26"
+      - "ORANGE_CONCRETE 0 0.45 0 0.54 0.5 0.54"
+      - "YELLOW_CONCRETE 0.04 0.78 0 0.34 0.44 0.34"
+      - "WHITE_CONCRETE 0 1.08 0 0.14 0.24 0.14"
+    etoile_filante:
+      - "YELLOW_CONCRETE 0 0 0.3 0.34 0.34 0.34 45"
+      - "YELLOW_CONCRETE 0 0 0.3 0.14 0.84 0.14"
+      - "YELLOW_CONCRETE 0 0 0.3 0.84 0.14 0.14"
+      - "YELLOW_CONCRETE 0 0 0.5 0.13 0.13 0.6"
+      - "LIGHT_BLUE_STAINED_GLASS 0 0 -0.3 0.3 0.3 0.8"
+      - "WHITE_CONCRETE 0.1 0.06 -0.4 0.06 0.06 0.9"
+      - "WHITE_CONCRETE -0.1 -0.06 -0.5 0.06 0.06 0.9"
+    chouette:
+      - "BROWN_TERRACOTTA 0 0 0 0.6 0.5 1"
+      - "BROWN_TERRACOTTA 0 0.15 0.62 0.66 0.56 0.4"
+      - "YELLOW_CONCRETE 0.17 0.2 0.84 0.26 0.26 0.06"
+      - "YELLOW_CONCRETE -0.17 0.2 0.84 0.26 0.26 0.06"
+      - "BLACK_CONCRETE 0.17 0.2 0.88 0.12 0.14 0.05"
+      - "BLACK_CONCRETE -0.17 0.2 0.88 0.12 0.14 0.05"
+      - "ORANGE_CONCRETE 0 0.05 0.88 0.12 0.16 0.12"
+      - "BROWN_CONCRETE 0.27 0.5 0.62 0.14 0.2 0.14"
+      - "BROWN_CONCRETE -0.27 0.5 0.62 0.14 0.2 0.14"
+      - "BROWN_CONCRETE 0.85 0.1 0 1.1 0.1 0.8"
+      - "BROWN_CONCRETE -0.85 0.1 0 1.1 0.1 0.8"
+      - "WHITE_TERRACOTTA 1.6 0.15 -0.15 0.5 0.08 0.6"
+      - "WHITE_TERRACOTTA -1.6 0.15 -0.15 0.5 0.08 0.6"
+      - "WHITE_TERRACOTTA 0 0 -0.75 0.5 0.08 0.6"
+    comete:
+      - "YELLOW_CONCRETE 0 0 1.1 0.5 0.5 0.5"
+      - "OCHRE_FROGLIGHT 0 0 1.1 0.52 0.52 0.52 45"
+      - "YELLOW_CONCRETE 0 0 1.1 0.96 0.18 0.18"
+      - "YELLOW_CONCRETE 0 0 1.1 0.18 0.96 0.18"
+      - "ORANGE_CONCRETE 0 0 0.6 0.44 0.44 0.6"
+      - "PURPLE_STAINED_GLASS 0 0 0.1 0.6 0.5 1.2"
+      - "BLUE_STAINED_GLASS 0 0 -0.7 0.4 0.34 1.2"
+      - "LIGHT_BLUE_STAINED_GLASS 0 0 -1.4 0.22 0.2 0.8"
+      - "WHITE_CONCRETE 0.24 0.14 -0.3 0.08 0.08 1.2"
+      - "WHITE_CONCRETE -0.24 -0.1 -0.5 0.08 0.08 1.2"
+      - "YELLOW_CONCRETE 0.02 0.2 -1 0.14 0.14 0.14 45"
+    lampe_tempete:   # l'ennemi est enfermé dans la lanterne du camp
+      - "YELLOW_STAINED_GLASS 0 1 0 1.2 1.4 1.2"
+      - "BLUE_CONCRETE 0 0.16 0 1.6 0.32 1.6"
+      - "BLUE_CONCRETE 0 1.78 0 1.44 0.18 1.44"
+      - "BLUE_CONCRETE 0 1.94 0 0.9 0.18 0.9"
+      - "GRAY_CONCRETE 0.64 1 0.64 0.12 1.4 0.12"
+      - "GRAY_CONCRETE -0.64 1 0.64 0.12 1.4 0.12"
+      - "GRAY_CONCRETE 0.64 1 -0.64 0.12 1.4 0.12"
+      - "GRAY_CONCRETE -0.64 1 -0.64 0.12 1.4 0.12"
+      - "GRAY_CONCRETE 0.36 2.16 0 0.1 0.34 0.1"
+      - "GRAY_CONCRETE -0.36 2.16 0 0.1 0.34 0.1"
+      - "GRAY_CONCRETE 0 2.36 0 0.82 0.1 0.12"
+      - "GOLD_BLOCK 0.3 0.16 0.84 0.2 0.2 0.12"
+    sac_a_dos:
+      - "PURPLE_CONCRETE 0 1.1 -0.5 0.62 0.8 0.36"
+      - "BLUE_CONCRETE 0 1.35 -0.52 0.66 0.34 0.42"
+      - "BLUE_CONCRETE 0 0.85 -0.74 0.44 0.32 0.14"
+      - "YELLOW_CONCRETE 0 1.18 -0.75 0.12 0.16 0.06"
+      - "RED_CONCRETE 0 1.68 -0.5 0.9 0.28 0.28"
+      - "WHITE_CONCRETE 0.46 1.68 -0.5 0.06 0.2 0.2"
+      - "WHITE_CONCRETE -0.46 1.68 -0.5 0.06 0.2 0.2"
+      - "LIGHT_GRAY_CONCRETE 0.4 0.9 -0.5 0.16 0.3 0.2"
+  p:
+    effets:
+      - {quand: touche, anim: eclate, modele: etoile_filante, taille: 0.5}
+  q:
+    remplace: {BLUE_ICEx6-38a6: guimauves}
+    effets:
+      - {quand: lancer, anim: jaillit, modele: feu_de_camp, taille: 0.9, duree: 24}
+  w:
+    projectile: {modele: etoile_filante, taille: 1}
+  e:
+    remplace: {PACKED_ICEx8-eb90: chouette}
+    effets:
+      - {quand: lancer, anim: dos, modele: sac_a_dos, duree: 60}
+  r:
+    remplace: {PACKED_ICEx11-940c: comete, LIGHT_BLUE_STAINED_GLASSx5-53be: lampe_tempete}
+    effets:
+      - {quand: impact, anim: pluie, modele: etoile_filante, n: 9, taille: 0.8, duree: 36}

@@ -1,0 +1,212 @@
+# Qiyana : les couleurs des éléments restent celles du jeu, l'histoire passe par les modèles
+corail:
+  idee: "Reine du carnaval des coraux : crabe danseur, maracas, noix de coco, canon à confettis et char poisson"
+  base:
+    verre: [MAGENTA_STAINED_GLASS, ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [MAGENTA_CONCRETE, ORANGE_CONCRETE, YELLOW_CONCRETE]
+    lumiere: SEA_LANTERN
+    debris: [PINK_CONCRETE, YELLOW_CONCRETE]
+    objets: [TROPICAL_FISH, PINK_DYE]
+    arme: GOLDEN
+    son: "block.note_block.xylophone 1.2"
+  modeles:
+    maracas:
+      - "RED_CONCRETE 0.3 0.95 0 0.44 0.5 0.44"
+      - "YELLOW_CONCRETE 0.3 0.97 0 0.47 0.12 0.47"
+      - "RED_CONCRETE 0.3 1.24 0 0.28 0.12 0.28"
+      - "OAK_PLANKS 0.3 0.42 0 0.12 0.64 0.12"
+      - "LIME_CONCRETE -0.3 0.8 0 0.44 0.5 0.44"
+      - "MAGENTA_CONCRETE -0.3 0.82 0 0.47 0.12 0.47"
+      - "LIME_CONCRETE -0.3 1.09 0 0.28 0.12 0.28"
+      - "OAK_PLANKS -0.3 0.27 0 0.12 0.64 0.12"
+    masque:
+      - "YELLOW_CONCRETE 0 0.4 0 0.9 0.36 0.14"
+      - "YELLOW_CONCRETE 0 0.18 0.06 0.2 0.24 0.16"
+      - "BLACK_CONCRETE 0.23 0.42 0.06 0.24 0.14 0.05"
+      - "BLACK_CONCRETE -0.23 0.42 0.06 0.24 0.14 0.05"
+      - "MAGENTA_CONCRETE 0 0.62 0 0.94 0.1 0.18"
+      - "CYAN_CONCRETE 0 1 -0.02 0.2 0.8 0.08"
+      - "PINK_CONCRETE 0.26 0.95 -0.02 0.2 0.64 0.08"
+      - "PINK_CONCRETE -0.26 0.95 -0.02 0.2 0.64 0.08"
+      - "ORANGE_CONCRETE 0.5 0.86 -0.04 0.2 0.5 0.08"
+      - "ORANGE_CONCRETE -0.5 0.86 -0.04 0.2 0.5 0.08"
+      - "RED_CONCRETE 0 0.64 0.06 0.16 0.16 0.12"
+    crabe:
+      - "ORANGE_CONCRETE 0 0.34 0 0.8 0.34 0.5"
+      - "RED_CONCRETE 0.6 0.5 0.2 0.3 0.34 0.26"
+      - "RED_CONCRETE -0.6 0.5 0.2 0.3 0.34 0.26"
+      - "RED_CONCRETE 0.55 0.78 0.2 0.12 0.24 0.2"
+      - "RED_CONCRETE -0.55 0.78 0.2 0.12 0.24 0.2"
+      - "WHITE_CONCRETE 0.18 0.64 0.16 0.16 0.24 0.14"
+      - "WHITE_CONCRETE -0.18 0.64 0.16 0.16 0.24 0.14"
+      - "BLACK_CONCRETE 0.18 0.67 0.22 0.09 0.1 0.06"
+      - "BLACK_CONCRETE -0.18 0.67 0.22 0.09 0.1 0.06"
+      - "ORANGE_CONCRETE 0.5 0.1 -0.1 0.3 0.2 0.36"
+      - "ORANGE_CONCRETE -0.5 0.1 -0.1 0.3 0.2 0.36"
+      - "LIME_CONCRETE 0 0.55 -0.1 0.62 0.07 0.4"
+      - "MAGENTA_CONCRETE 0 0.68 -0.12 0.3 0.24 0.26"
+    coco:
+      - "BROWN_TERRACOTTA 0 0.3 0 0.7 0.5 0.7"
+      - "BROWN_TERRACOTTA 0 0.08 0 0.46 0.16 0.46"
+      - "WHITE_CONCRETE 0 0.56 0 0.62 0.08 0.62"
+      - "PINK_CONCRETE 0 0.6 0 0.46 0.07 0.46"
+      - "RED_CONCRETE 0.14 0.85 -0.05 0.08 0.7 0.08 -15"
+      - "OAK_PLANKS -0.16 0.85 0 0.05 0.6 0.05"
+      - "YELLOW_CONCRETE -0.16 1.12 0 0.56 0.08 0.36"
+      - "YELLOW_CONCRETE -0.16 1.125 0 0.36 0.08 0.56"
+      - "CYAN_CONCRETE -0.16 1.2 0 0.26 0.09 0.26"
+    canon_confettis:
+      - "MAGENTA_CONCRETE 0 0.5 0 0.4 0.4 0.9 -35"
+      - "YELLOW_CONCRETE 0 0.75 0.36 0.5 0.5 0.14 -35"
+      - "BLACK_CONCRETE 0.28 0.26 -0.05 0.12 0.52 0.52"
+      - "BLACK_CONCRETE -0.28 0.26 -0.05 0.12 0.52 0.52"
+      - "YELLOW_CONCRETE 0.32 0.26 -0.05 0.1 0.2 0.2"
+      - "YELLOW_CONCRETE -0.32 0.26 -0.05 0.1 0.2 0.2"
+      - "CYAN_CONCRETE 0 1.05 0.7 0.14 0.14 0.14"
+      - "LIME_CONCRETE 0.24 1.2 0.6 0.13 0.13 0.13"
+      - "RED_CONCRETE -0.22 1.15 0.78 0.13 0.13 0.13"
+      - "PINK_CONCRETE 0.06 1.4 0.85 0.13 0.13 0.13"
+    eventail:
+      - "MAGENTA_CONCRETE 0 1.6 -0.36 0.32 1.5 0.07"
+      - "CYAN_CONCRETE 0 2.35 -0.35 0.38 0.3 0.12"
+      - "ORANGE_CONCRETE 0.36 1.45 -0.38 0.32 1.4 0.07"
+      - "ORANGE_CONCRETE -0.36 1.45 -0.38 0.32 1.4 0.07"
+      - "YELLOW_CONCRETE 0.36 2.12 -0.37 0.38 0.28 0.12"
+      - "YELLOW_CONCRETE -0.36 2.12 -0.37 0.38 0.28 0.12"
+      - "PINK_CONCRETE 0.7 1.25 -0.4 0.32 1.2 0.07"
+      - "PINK_CONCRETE -0.7 1.25 -0.4 0.32 1.2 0.07"
+      - "CYAN_CONCRETE 0.7 1.82 -0.39 0.38 0.26 0.12"
+      - "CYAN_CONCRETE -0.7 1.82 -0.39 0.38 0.26 0.12"
+      - "YELLOW_CONCRETE 0 0.95 -0.32 1 0.2 0.12"
+    char_poisson:
+      - "PINK_CONCRETE 0 -1.1 0 1.7 0.36 2.4"
+      - "YELLOW_CONCRETE 0 -0.9 0 1.8 0.1 2.5"
+      - "BLACK_CONCRETE 0.8 -1.3 0.8 0.24 0.5 0.5"
+      - "BLACK_CONCRETE -0.8 -1.3 0.8 0.24 0.5 0.5"
+      - "BLACK_CONCRETE 0.8 -1.3 -0.8 0.24 0.5 0.5"
+      - "BLACK_CONCRETE -0.8 -1.3 -0.8 0.24 0.5 0.5"
+      - "ORANGE_CONCRETE 0 -0.3 0.2 1 1.1 1.4"
+      - "WHITE_CONCRETE 0 -0.3 0.4 1.06 1.14 0.26"
+      - "RED_CONCRETE 0 -0.42 0.96 0.6 0.36 0.2"
+      - "BLACK_CONCRETE 0 0 0.72 1.1 0.2 0.2"
+      - "YELLOW_CONCRETE 0 0.42 0.1 0.16 0.4 0.9"
+      - "YELLOW_CONCRETE 0 -0.05 -0.8 0.16 0.9 0.6"
+      - "CYAN_CONCRETE 0.68 -0.4 0.1 0.4 0.12 0.5"
+      - "CYAN_CONCRETE -0.68 -0.4 0.1 0.4 0.12 0.5"
+  q:
+    effets:
+      - {quand: coup, anim: envole, modele: maracas, taille: 0.7}
+      - {quand: touche, anim: eclate, modele: masque, taille: 0.8}
+  w:
+    effets:
+      - {quand: lancer, anim: porte, modele: masque, taille: 0.9, duree: 40}
+      - {quand: impact, anim: jaillit, modele: coco, taille: 1.1, duree: 24}
+  e:
+    effets:
+      - {quand: ruee, anim: traine, modele: crabe, n: 4, taille: 0.8}
+      - {quand: lancer, anim: dos, modele: eventail, taille: 1, duree: 24}
+  r:
+    remplace: {YELLOW_STAINED_GLASSx18-431a: char_poisson}
+    son: "entity.firework_rocket.launch 0.8"
+    effets:
+      - {quand: lancer, anim: jaillit, modele: canon_confettis, n: 4, taille: 1.2, duree: 40}
+      - {quand: coup, anim: ronde, modele: maracas, n: 4, taille: 0.6, duree: 30}
+
+cristal:
+  idee: "Reine du carnaval de cristal : grand bal masqué, loup à manche, boule à facettes, fusées et gondole cygne"
+  base:
+    verre: [PURPLE_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [PURPLE_CONCRETE, AMETHYST_BLOCK, WHITE_CONCRETE]
+    lumiere: PEARLESCENT_FROGLIGHT
+    debris: [AMETHYST_BLOCK, WHITE_CONCRETE]
+    objets: [AMETHYST_SHARD, FIREWORK_ROCKET]
+    arme: DIAMOND
+    son: "block.amethyst_block.chime 1.4"
+  modeles:
+    loup:
+      - "PURPLE_CONCRETE 0 1.1 0 0.3 0.24 0.1"
+      - "PURPLE_CONCRETE 0.36 1.14 0 0.5 0.4 0.1"
+      - "PURPLE_CONCRETE -0.36 1.14 0 0.5 0.4 0.1"
+      - "PURPLE_CONCRETE 0.66 1.36 0 0.16 0.26 0.1"
+      - "PURPLE_CONCRETE -0.66 1.36 0 0.16 0.26 0.1"
+      - "WHITE_CONCRETE 0.33 1.12 0.03 0.28 0.16 0.08"
+      - "WHITE_CONCRETE -0.33 1.12 0.03 0.28 0.16 0.08"
+      - "GOLD_BLOCK 0 1.29 0.02 0.14 0.14 0.12"
+      - "GOLD_BLOCK 0.64 0.55 0 0.07 1 0.07"
+      - "PINK_CONCRETE 0.64 0.98 0.05 0.2 0.12 0.1"
+    boule_facettes:
+      - "LIGHT_GRAY_CONCRETE 0 0.5 0 0.6 0.9 0.6"
+      - "LIGHT_GRAY_CONCRETE 0 0.5 0 0.9 0.6 0.6"
+      - "LIGHT_GRAY_CONCRETE 0 0.5 0 0.6 0.61 0.9"
+      - "WHITE_CONCRETE 0.18 0.65 0.38 0.2 0.2 0.18"
+      - "MAGENTA_CONCRETE -0.16 0.4 0.38 0.2 0.2 0.18"
+      - "LIGHT_BLUE_CONCRETE 0.38 0.38 0.12 0.18 0.2 0.2"
+      - "YELLOW_CONCRETE 0.38 0.66 -0.14 0.18 0.2 0.2"
+      - "MAGENTA_CONCRETE -0.38 0.6 0.12 0.18 0.2 0.2"
+      - "WHITE_CONCRETE -0.38 0.38 -0.14 0.18 0.2 0.2"
+      - "LIGHT_BLUE_CONCRETE 0.1 0.6 -0.38 0.2 0.2 0.18"
+      - "GOLD_BLOCK 0 1 0 0.2 0.12 0.2"
+      - "GRAY_CONCRETE 0 1.25 0 0.05 0.4 0.05"
+    fusee:
+      - "PURPLE_CONCRETE 0 0.75 0 0.34 0.7 0.34"
+      - "YELLOW_CONCRETE 0 0.62 0 0.36 0.1 0.36"
+      - "YELLOW_CONCRETE 0 0.9 0 0.36 0.1 0.36"
+      - "PINK_CONCRETE 0 1.16 0 0.42 0.14 0.42"
+      - "PINK_CONCRETE 0 1.3 0 0.26 0.14 0.26"
+      - "PINK_CONCRETE 0 1.42 0 0.12 0.12 0.12"
+      - "OAK_PLANKS 0.2 0.45 0 0.06 0.9 0.06"
+      - "ORANGE_CONCRETE 0 0.32 0 0.2 0.2 0.2"
+      - "YELLOW_CONCRETE 0 0.16 0 0.11 0.16 0.11"
+    diademe:
+      - "WHITE_CONCRETE 0 0.12 0.4 0.7 0.14 0.09"
+      - "WHITE_CONCRETE 0.38 0.12 0.14 0.09 0.14 0.6"
+      - "WHITE_CONCRETE -0.38 0.12 0.14 0.09 0.14 0.6"
+      - "WHITE_CONCRETE 0 0.4 0.4 0.12 0.44 0.09"
+      - "WHITE_CONCRETE 0.2 0.32 0.4 0.1 0.3 0.09"
+      - "WHITE_CONCRETE -0.2 0.32 0.4 0.1 0.3 0.09"
+      - "MAGENTA_CONCRETE 0 0.68 0.4 0.2 0.2 0.12"
+      - "LIGHT_BLUE_CONCRETE 0.2 0.52 0.4 0.14 0.14 0.12"
+      - "LIGHT_BLUE_CONCRETE -0.2 0.52 0.4 0.14 0.14 0.12"
+      - "MAGENTA_CONCRETE 0 0.12 0.45 0.14 0.1 0.05"
+    chaussure:
+      - "LIGHT_BLUE_CONCRETE 0 0.1 0.5 0.34 0.14 0.5"
+      - "LIGHT_BLUE_CONCRETE 0 0.24 0.62 0.32 0.16 0.24"
+      - "LIGHT_BLUE_CONCRETE 0 0.27 0.08 0.26 0.1 0.6 30"
+      - "LIGHT_BLUE_CONCRETE 0 0.44 -0.3 0.32 0.12 0.32"
+      - "WHITE_CONCRETE 0 0.62 -0.42 0.28 0.3 0.09"
+      - "WHITE_CONCRETE 0 0.2 -0.36 0.1 0.4 0.1"
+      - "MAGENTA_CONCRETE 0.1 0.37 0.62 0.18 0.14 0.12"
+      - "MAGENTA_CONCRETE -0.1 0.37 0.62 0.18 0.14 0.12"
+      - "YELLOW_CONCRETE 0 0.37 0.64 0.08 0.1 0.12"
+    cygne:
+      - "WHITE_CONCRETE 0 -0.9 0 1.3 0.6 2"
+      - "WHITE_CONCRETE 0 -0.75 -1.05 0.9 0.4 0.4 30"
+      - "WHITE_CONCRETE 0 -0.3 0.95 0.36 1 0.36"
+      - "WHITE_CONCRETE 0 0.3 0.8 0.32 0.5 0.32 -30"
+      - "WHITE_CONCRETE 0 0.62 1 0.4 0.36 0.56"
+      - "ORANGE_CONCRETE 0 0.55 1.38 0.2 0.14 0.34"
+      - "BLACK_CONCRETE 0 0.7 1.12 0.44 0.1 0.12"
+      - "LIGHT_BLUE_CONCRETE 0.72 -0.6 -0.15 0.16 0.9 1.4 -12"
+      - "LIGHT_BLUE_CONCRETE -0.72 -0.6 -0.15 0.16 0.9 1.4 -12"
+      - "WHITE_CONCRETE 0.8 -0.3 -0.4 0.12 0.7 1 -12"
+      - "WHITE_CONCRETE -0.8 -0.3 -0.4 0.12 0.7 1 -12"
+      - "PURPLE_CONCRETE 0 -0.55 -0.2 0.9 0.2 0.8"
+      - "GOLD_BLOCK 0 0.88 0.95 0.3 0.18 0.3"
+  q:
+    effets:
+      - {quand: coup, anim: eclate, modele: loup, taille: 0.7}
+      - {quand: touche, anim: envole, modele: fusee, n: 2, taille: 0.7}
+  w:
+    effets:
+      - {quand: lancer, anim: porte, modele: boule_facettes, taille: 0.8, duree: 40}
+      - {quand: impact, anim: fonce, modele: diademe, n: 4, taille: 0.6}
+  e:
+    effets:
+      - {quand: ruee, anim: traine, modele: chaussure, n: 5, taille: 0.7}
+      - {quand: touche, anim: eclate, modele: diademe, taille: 0.9}
+  r:
+    remplace: {YELLOW_STAINED_GLASSx18-431a: cygne}
+    son: "entity.firework_rocket.twinkle 1"
+    effets:
+      - {quand: lancer, anim: couronne, modele: fusee, n: 6, taille: 1, duree: 40}
+      - {quand: coup, anim: tombe, modele: boule_facettes, taille: 1.2, duree: 24}

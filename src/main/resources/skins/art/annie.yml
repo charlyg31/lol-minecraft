@@ -1,0 +1,187 @@
+# Annie : le cirque de verre et la parade sur la banquise
+hextech:
+  idee: "Dompteuse de cristal : cirque de verre, cerceaux, ballon à facettes et ours porte-lustre"
+  base:
+    verre: [PURPLE_STAINED_GLASS, MAGENTA_STAINED_GLASS, PINK_STAINED_GLASS]
+    blocs: [PURPLE_CONCRETE, AMETHYST_BLOCK, CALCITE]
+    lumiere: PEARLESCENT_FROGLIGHT
+    debris: [AMETHYST_BLOCK, CALCITE]
+    objets: [AMETHYST_SHARD, GOLD_NUGGET]
+    arme: GOLDEN
+    son: "block.amethyst_block.chime 1.1"
+  modeles:
+    ballon_facettes:
+      - "AMETHYST_BLOCK 0 0.5 0 0.78 0.78 0.78"
+      - "PINK_CONCRETE 0 0.5 0 1 0.5 0.5"
+      - "WHITE_CONCRETE 0 0.5 0 0.5 1 0.5"
+      - "MAGENTA_CONCRETE 0 0.5 0 0.5 0.5 1"
+      - "GOLD_BLOCK 0 0.5 0 1.04 0.14 0.14"
+      - "GOLD_BLOCK 0 0.5 0 0.14 1.04 0.14"
+      - "GOLD_BLOCK 0 0.5 0 0.14 0.14 1.04"
+    gerbe_cristal:            # cône : une rangée de pointes de plus en plus grandes
+      - "GOLD_BLOCK 0 0.08 0.15 0.3 0.14 0.3"
+      - "PINK_STAINED_GLASS 0 0.25 0.55 0.2 0.6 0.2 35"
+      - "AMETHYST_BLOCK 0.32 0.28 1 0.2 0.7 0.2 35"
+      - "MAGENTA_STAINED_GLASS 0 0.3 1.1 0.22 0.8 0.22 35"
+      - "AMETHYST_BLOCK -0.32 0.28 1 0.2 0.7 0.2 35"
+      - "WHITE_CONCRETE 0.24 0.34 1.75 0.22 0.8 0.22 35"
+      - "WHITE_CONCRETE -0.24 0.34 1.75 0.22 0.8 0.22 35"
+      - "PINK_STAINED_GLASS 0.72 0.34 1.65 0.24 0.8 0.24 35"
+      - "PINK_STAINED_GLASS -0.72 0.34 1.65 0.24 0.8 0.24 35"
+      - "AMETHYST_BLOCK 0 0.42 2.5 0.28 1 0.28 35"
+      - "MAGENTA_STAINED_GLASS 0.55 0.4 2.42 0.28 0.95 0.28 35"
+      - "MAGENTA_STAINED_GLASS -0.55 0.4 2.42 0.28 0.95 0.28 35"
+      - "PURPLE_CONCRETE 1.1 0.36 2.25 0.26 0.85 0.26 35"
+      - "PURPLE_CONCRETE -1.1 0.36 2.25 0.26 0.85 0.26 35"
+    cerceau:
+      - "GOLD_BLOCK 0 1.3 0 0.14 0.12 0.5"
+      - "PINK_CONCRETE 0 1.124 0.424 0.13 0.12 0.5 45"
+      - "GOLD_BLOCK 0 0.7 0.6 0.14 0.12 0.5 90"
+      - "PINK_CONCRETE 0 0.276 0.424 0.13 0.12 0.5 135"
+      - "GOLD_BLOCK 0 0.1 0 0.14 0.12 0.5"
+      - "PINK_CONCRETE 0 0.276 -0.424 0.13 0.12 0.5 45"
+      - "GOLD_BLOCK 0 0.7 -0.6 0.14 0.12 0.5 90"
+      - "PINK_CONCRETE 0 1.124 -0.424 0.13 0.12 0.5 -45"
+      - "PEARLESCENT_FROGLIGHT 0 1.42 0 0.2 0.16 0.2"
+    tabouret:
+      - "PURPLE_CONCRETE 0 0.1 0 1.2 0.2 1.2"
+      - "WHITE_CONCRETE 0 0.4 0 0.98 0.42 0.98"
+      - "MAGENTA_CONCRETE 0 0.4 0 0.34 0.41 1.04"
+      - "MAGENTA_CONCRETE 0 0.4 0 1.04 0.41 0.34"
+      - "GOLD_BLOCK 0 0.68 0 1.14 0.14 1.14"
+      - "PINK_WOOL 0 0.79 0 0.9 0.1 0.9"
+    haut_de_forme:
+      - "PURPLE_CONCRETE 0 0.06 0 1.05 0.1 1.05"
+      - "PURPLE_CONCRETE 0 0.55 0 0.64 0.9 0.64"
+      - "GOLD_BLOCK 0 0.24 0 0.7 0.18 0.7"
+      - "PURPLE_CONCRETE 0 0.98 0 0.72 0.1 0.72"
+      - "PINK_STAINED_GLASS 0.38 0.5 0 0.1 0.7 0.24"
+      - "AMETHYST_BLOCK 0 0.26 0.38 0.2 0.24 0.1"
+    lustre:                   # posé sur le dos de l'ours, collier à l'avant
+      - "GOLD_BLOCK 0 0.2 1.1 1.3 0.26 0.24"
+      - "AMETHYST_BLOCK 0 0.12 1.24 0.3 0.4 0.16"
+      - "MAGENTA_WOOL 0 0.52 -0.1 1.2 0.1 1.5"
+      - "GOLD_BLOCK 0 0.85 -0.1 0.16 0.7 0.16"
+      - "GOLD_BLOCK 0 0.95 -0.1 1.4 0.1 0.12"
+      - "GOLD_BLOCK 0 0.94 -0.1 0.12 0.1 1.4"
+      - "WHITE_CONCRETE 0.64 1.15 -0.1 0.14 0.3 0.14"
+      - "WHITE_CONCRETE -0.64 1.15 -0.1 0.14 0.3 0.14"
+      - "WHITE_CONCRETE 0 1.15 0.54 0.14 0.3 0.14"
+      - "WHITE_CONCRETE 0 1.15 -0.74 0.14 0.3 0.14"
+      - "SHROOMLIGHT 0.64 1.38 -0.1 0.1 0.16 0.1"
+      - "SHROOMLIGHT -0.64 1.38 -0.1 0.1 0.16 0.1"
+      - "SHROOMLIGHT 0 1.38 0.54 0.1 0.16 0.1"
+      - "SHROOMLIGHT 0 1.38 -0.74 0.1 0.16 0.1"
+      - "PEARLESCENT_FROGLIGHT 0 1.32 -0.1 0.28 0.28 0.28"
+      - "GOLD_BLOCK 0 0.4 -1.2 0.7 0.12 0.4"
+  q:
+    projectile: {modele: ballon_facettes, taille: 1.1, roule: true}
+    effets:
+      - {quand: impact, anim: eclate, modele: ballon_facettes, taille: 1.1}
+  w:
+    remplace: {ORANGE_STAINED_GLASSx18-3af: gerbe_cristal}
+    effets:
+      - {quand: lancer, anim: porte, modele: haut_de_forme, taille: 0.7, duree: 24}
+  e:
+    effets:
+      - {quand: bouclier, anim: ronde, modele: cerceau, n: 4, taille: 0.7, duree: 50}
+  r:
+    remplace: {ORANGE_STAINED_GLASSx6-97fe: lustre}
+    effets:
+      - {quand: lancer, anim: porte, modele: haut_de_forme, taille: 1.1, duree: 40}
+      - {quand: impact, anim: couronne, modele: tabouret, n: 6, taille: 0.6, duree: 26}
+
+frostfire:
+  idee: "Dompteuse d'hiver : numéro de pingouins glisseurs, poissons en récompense, ours en traîneau"
+  base:
+    verre: [BLUE_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [BLUE_ICE, PACKED_ICE, SNOW_BLOCK]
+    lumiere: SEA_LANTERN
+    debris: [SNOW_BLOCK, PACKED_ICE]
+    objets: [COD, SNOWBALL]
+    arme: IRON
+    son: "block.snow.break 0.9"
+  modeles:
+    sardine:
+      - "LIGHT_BLUE_CONCRETE 0 0.4 0 0.24 0.42 0.9"
+      - "WHITE_CONCRETE 0 0.25 0.02 0.26 0.18 0.7"
+      - "CYAN_CONCRETE 0 0.4 0.5 0.2 0.28 0.2"
+      - "BLUE_CONCRETE 0 0.55 -0.6 0.1 0.4 0.24 35"
+      - "BLUE_CONCRETE 0 0.25 -0.6 0.1 0.4 0.24 -35"
+      - "BLUE_CONCRETE 0 0.68 0 0.08 0.2 0.34"
+      - "BLACK_CONCRETE 0.12 0.46 0.42 0.05 0.1 0.1"
+      - "BLACK_CONCRETE -0.12 0.46 0.42 0.05 0.1 0.1"
+    parade_pingouins:         # trois pingouins qui glissent sur le ventre, en éventail
+      - "BLACK_CONCRETE 0 0.34 0.7 0.5 0.34 0.9"
+      - "WHITE_CONCRETE 0 0.14 0.75 0.46 0.14 0.84"
+      - "BLACK_CONCRETE 0 0.44 1.2 0.38 0.36 0.32"
+      - "ORANGE_CONCRETE 0 0.38 1.44 0.14 0.1 0.24"
+      - "BLACK_CONCRETE 0 0.3 0.62 1 0.08 0.26"
+      - "BLACK_CONCRETE 0.85 0.34 2 0.5 0.34 0.9"
+      - "WHITE_CONCRETE 0.85 0.14 2.05 0.46 0.14 0.84"
+      - "BLACK_CONCRETE 0.85 0.44 2.5 0.38 0.36 0.32"
+      - "ORANGE_CONCRETE 0.85 0.38 2.74 0.14 0.1 0.24"
+      - "BLACK_CONCRETE 0.85 0.3 1.92 1 0.08 0.26"
+      - "BLACK_CONCRETE -0.85 0.34 2 0.5 0.34 0.9"
+      - "WHITE_CONCRETE -0.85 0.14 2.05 0.46 0.14 0.84"
+      - "BLACK_CONCRETE -0.85 0.44 2.5 0.38 0.36 0.32"
+      - "ORANGE_CONCRETE -0.85 0.38 2.74 0.14 0.1 0.24"
+      - "BLACK_CONCRETE -0.85 0.3 1.92 1 0.08 0.26"
+    pingouin:
+      - "BLACK_CONCRETE 0 0.5 0 0.56 0.8 0.46"
+      - "WHITE_CONCRETE 0 0.46 0.08 0.42 0.66 0.36"
+      - "BLACK_CONCRETE 0 1.06 0 0.46 0.4 0.42"
+      - "WHITE_CONCRETE 0.11 1.1 0.2 0.12 0.14 0.06"
+      - "WHITE_CONCRETE -0.11 1.1 0.2 0.12 0.14 0.06"
+      - "ORANGE_CONCRETE 0 0.98 0.29 0.14 0.1 0.2"
+      - "BLACK_CONCRETE 0.34 0.56 0 0.1 0.56 0.26"
+      - "BLACK_CONCRETE -0.34 0.56 0 0.1 0.56 0.26"
+      - "ORANGE_CONCRETE 0.15 0.05 0.14 0.2 0.1 0.34"
+      - "ORANGE_CONCRETE -0.15 0.05 0.14 0.2 0.1 0.34"
+      - "RED_WOOL 0 0.86 0 0.52 0.12 0.52"
+    igloo:
+      - "SNOW_BLOCK 0 0.25 -0.1 1.2 0.5 1.1"
+      - "PACKED_ICE 0 0.6 -0.1 0.98 0.24 0.9"
+      - "SNOW_BLOCK 0 0.8 -0.1 0.62 0.2 0.56"
+      - "SNOW_BLOCK 0 0.26 0.55 0.6 0.52 0.36"
+      - "BLUE_CONCRETE 0 0.2 0.72 0.34 0.38 0.06"
+      - "RED_CONCRETE 0.32 1.02 -0.1 0.24 0.16 0.05"
+      - "SPRUCE_PLANKS 0.18 0.98 -0.1 0.05 0.3 0.05"
+    moufle:
+      - "RED_WOOL 0 0.7 0 0.6 0.66 0.26"
+      - "RED_WOOL 0 1.06 0 0.44 0.14 0.24"
+      - "RED_WOOL 0.4 0.62 0 0.24 0.36 0.22"
+      - "WHITE_WOOL 0 0.3 0 0.68 0.24 0.34"
+      - "WHITE_CONCRETE 0 0.75 0.14 0.1 0.36 0.04"
+      - "WHITE_CONCRETE 0 0.75 0.145 0.36 0.1 0.04"
+    traineau:                 # posé sur le dos de l'ours, écharpe au cou
+      - "RED_WOOL 0 0.22 1.1 1.4 0.3 0.28"
+      - "WHITE_WOOL 0.4 0.1 1.27 0.26 0.5 0.1"
+      - "RED_CONCRETE 0.5 0.5 -0.15 0.1 0.12 2"
+      - "RED_CONCRETE -0.5 0.5 -0.15 0.1 0.12 2"
+      - "RED_CONCRETE 0.5 0.66 0.84 0.1 0.36 0.1"
+      - "RED_CONCRETE -0.5 0.66 0.84 0.1 0.36 0.1"
+      - "SPRUCE_PLANKS 0 0.68 -0.25 1.2 0.12 1.7"
+      - "SPRUCE_PLANKS 0 0.95 -1.05 1.2 0.5 0.12"
+      - "LIGHT_BLUE_CONCRETE 0.22 0.95 0 0.5 0.44 0.5"
+      - "WHITE_CONCRETE 0.22 0.96 0 0.52 0.46 0.12"
+      - "SNOW_BLOCK -0.3 0.92 -0.4 0.38 0.38 0.38"
+      - "SNOW_BLOCK 0.12 0.92 -0.7 0.38 0.38 0.38"
+      - "SNOW_BLOCK -0.08 1.22 -0.5 0.34 0.34 0.34"
+  q:
+    projectile: {modele: sardine, taille: 1, roule: false}
+    effets:
+      - {quand: impact, anim: pluie, modele: sardine, n: 5, taille: 0.45}
+  w:
+    remplace: {ORANGE_STAINED_GLASSx18-3af: parade_pingouins}
+    effets:
+      - {quand: touche, anim: envole, modele: moufle, n: 2, taille: 0.6}
+  e:
+    effets:
+      - {quand: bouclier, anim: ronde, modele: moufle, n: 4, taille: 0.6, duree: 50}
+      - {quand: impact, anim: eclate, modele: igloo, taille: 1.4}
+  r:
+    remplace: {ORANGE_STAINED_GLASSx6-97fe: traineau}
+    effets:
+      - {quand: impact, anim: jaillit, modele: pingouin, n: 5, taille: 0.8, duree: 30}
+      - {quand: lancer, anim: porte, modele: igloo, taille: 0.7}

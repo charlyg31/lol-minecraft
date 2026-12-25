@@ -1,0 +1,200 @@
+# Volibear : deux chasseurs qui ne font de mal à personne
+hiver:
+  idee: "Trappeur du grand froid : chasse aux empreintes de yéti, raquettes, igloo et hotte de fourrures"
+  base:
+    verre: [BLUE_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [SPRUCE_PLANKS, LIGHT_BLUE_CONCRETE, SNOW_BLOCK]
+    lumiere: SEA_LANTERN
+    debris: [SNOW_BLOCK, SPRUCE_PLANKS]
+    objets: [RABBIT_HIDE, SNOWBALL]
+    arme: IRON
+    son: "block.snow.step 0.6"
+  modeles:
+    raquettes:                     # une paire, posée à plat
+      - "SPRUCE_PLANKS 0.5 0.08 0 0.09 0.1 0.9"
+      - "SPRUCE_PLANKS 0.1 0.08 0 0.09 0.1 0.9"
+      - "SPRUCE_PLANKS 0.3 0.08 0.5 0.36 0.1 0.12"
+      - "SPRUCE_PLANKS 0.3 0.08 -0.55 0.14 0.1 0.36"
+      - "WHITE_WOOL 0.3 0.07 0 0.34 0.05 0.86"
+      - "RED_CONCRETE 0.3 0.12 0.05 0.36 0.1 0.12"
+      - "SPRUCE_PLANKS -0.5 0.08 0.2 0.09 0.1 0.9"
+      - "SPRUCE_PLANKS -0.1 0.08 0.2 0.09 0.1 0.9"
+      - "SPRUCE_PLANKS -0.3 0.08 0.7 0.36 0.1 0.12"
+      - "SPRUCE_PLANKS -0.3 0.08 -0.35 0.14 0.1 0.36"
+      - "WHITE_WOOL -0.3 0.07 0.2 0.34 0.05 0.86"
+      - "RED_CONCRETE -0.3 0.12 0.25 0.36 0.1 0.12"
+    empreinte_de_yeti:             # énorme trace de pied à quatre orteils
+      - "LIGHT_BLUE_CONCRETE 0 0.05 -0.2 0.6 0.1 0.9"
+      - "LIGHT_BLUE_CONCRETE 0 0.05 0.12 0.8 0.11 0.4"
+      - "LIGHT_BLUE_CONCRETE 0.33 0.05 0.48 0.18 0.1 0.24"
+      - "LIGHT_BLUE_CONCRETE 0.11 0.05 0.54 0.18 0.1 0.26"
+      - "LIGHT_BLUE_CONCRETE -0.11 0.05 0.54 0.18 0.1 0.26"
+      - "LIGHT_BLUE_CONCRETE -0.33 0.05 0.48 0.18 0.1 0.24"
+      - "SNOW_BLOCK 0.5 0.09 0 0.14 0.18 0.6"
+      - "SNOW_BLOCK -0.5 0.09 0 0.14 0.18 0.6"
+    toque_de_trappeur:
+      - "BROWN_WOOL 0 0.35 0 0.8 0.34 0.8"
+      - "SMOOTH_SANDSTONE 0 0.2 0.08 0.86 0.2 0.78"
+      - "BROWN_WOOL 0 0.55 0 0.6 0.16 0.6"
+      - "SMOOTH_SANDSTONE 0.42 0 0 0.14 0.4 0.4"
+      - "SMOOTH_SANDSTONE -0.42 0 0 0.14 0.4 0.4"
+      - "BROWN_WOOL 0 0.05 -0.5 0.2 0.34 0.2"
+      - "BLACK_WOOL 0 -0.18 -0.54 0.21 0.14 0.21"
+      - "BROWN_WOOL 0 -0.36 -0.58 0.2 0.24 0.2"
+    igloo:
+      - "SNOW_BLOCK 0 0.25 0 1.5 0.5 1.2"
+      - "SNOW_BLOCK 0 0.25 0 1.2 0.51 1.5"
+      - "LIGHT_BLUE_CONCRETE 0 0.52 0 1.3 0.06 1.3"
+      - "SNOW_BLOCK 0 0.72 0 1.2 0.4 1.2"
+      - "LIGHT_BLUE_CONCRETE 0 0.93 0 0.94 0.06 0.94"
+      - "SNOW_BLOCK 0 1.06 0 0.8 0.24 0.8"
+      - "SNOW_BLOCK 0 0.32 0.85 0.7 0.64 0.4"
+      - "BLACK_CONCRETE 0 0.24 1.05 0.4 0.46 0.06"
+      - "ORANGE_CONCRETE 0 0.12 1.08 0.2 0.2 0.05"
+    hotte_de_trappeur:             # sac, rouleau de fourrure, raquette et lanterne
+      - "BROWN_CONCRETE 0 1.35 -0.5 0.8 0.9 0.4"
+      - "SPRUCE_PLANKS 0 1.1 -0.72 0.84 0.08 0.08"
+      - "SPRUCE_PLANKS 0 1.55 -0.72 0.84 0.08 0.08"
+      - "WHITE_WOOL 0 1.95 -0.5 1.2 0.32 0.36"
+      - "RED_CONCRETE 0.35 1.95 -0.5 0.1 0.35 0.39"
+      - "RED_CONCRETE -0.35 1.95 -0.5 0.1 0.35 0.39"
+      - "LIGHT_BLUE_CONCRETE 0.2 2.35 -0.55 0.14 0.6 0.14"
+      - "LIGHT_BLUE_CONCRETE -0.15 2.45 -0.55 0.16 0.8 0.16"
+      - "LIGHT_BLUE_CONCRETE -0.42 2.3 -0.55 0.12 0.5 0.12"
+      - "BLACK_CONCRETE 0.55 1.45 -0.5 0.2 0.08 0.2"
+      - "SHROOMLIGHT 0.55 1.28 -0.5 0.18 0.24 0.18"
+      - "SPRUCE_PLANKS -0.52 1.3 -0.5 0.1 0.9 0.34"
+      - "WHITE_WOOL -0.55 1.3 -0.5 0.08 0.7 0.2"
+    yeti:                          # il salue, tout content
+      - "WHITE_WOOL 0 0.95 0 1 0.9 0.7"
+      - "WHITE_WOOL 0 1.65 0.05 0.76 0.6 0.6"
+      - "LIGHT_BLUE_CONCRETE 0 1.62 0.33 0.54 0.4 0.1"
+      - "BLACK_CONCRETE 0.14 1.7 0.38 0.1 0.12 0.06"
+      - "BLACK_CONCRETE -0.14 1.7 0.38 0.1 0.12 0.06"
+      - "WHITE_CONCRETE 0 1.52 0.38 0.3 0.09 0.06"
+      - "WHITE_WOOL 0.64 1.7 0 0.28 0.9 0.3"
+      - "WHITE_WOOL -0.64 0.95 0 0.28 0.9 0.3"
+      - "LIGHT_BLUE_CONCRETE 0.64 2.22 0 0.3 0.2 0.32"
+      - "LIGHT_BLUE_CONCRETE -0.64 0.44 0 0.3 0.2 0.32"
+      - "WHITE_WOOL 0.28 0.26 0 0.36 0.5 0.44"
+      - "WHITE_WOOL -0.28 0.26 0 0.36 0.5 0.44"
+      - "LIGHT_BLUE_CONCRETE 0.28 0.07 0.2 0.4 0.14 0.6"
+      - "LIGHT_BLUE_CONCRETE -0.28 0.07 0.2 0.4 0.14 0.6"
+      - "RED_CONCRETE 0 1.36 0.05 0.84 0.14 0.7"
+  p:
+    effets:
+      - {quand: impact, anim: eclate, modele: empreinte_de_yeti, taille: 0.8}
+  q:
+    effets:
+      - {quand: ruee, anim: traine, modele: raquettes, n: 5, taille: 0.8}
+  w:
+    effets:
+      - {quand: touche, anim: envole, modele: toque_de_trappeur, taille: 0.8}
+      - {quand: coup, anim: eclate, modele: empreinte_de_yeti, taille: 1.1}
+  e:
+    effets:
+      - {quand: impact, anim: tombe, modele: igloo, taille: 1.5, duree: 22}
+      - {quand: bouclier, anim: porte, modele: toque_de_trappeur, taille: 0.8, duree: 50}
+  r:
+    remplace: {BLUE_ICEx8-e9e7: hotte_de_trappeur}
+    effets:
+      - {quand: impact, anim: jaillit, modele: yeti, taille: 1.6, duree: 28}
+      - {quand: zone, anim: couronne, modele: empreinte_de_yeti, n: 8, taille: 0.9}
+
+nuit:
+  idee: "Chasseur d'étoiles filantes : filet à papillons, bocal à lucioles, renard des songes et sac plein d'étoiles"
+  base:
+    verre: [BLUE_STAINED_GLASS, PURPLE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [BLUE_CONCRETE, PURPLE_CONCRETE, YELLOW_CONCRETE]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [BLUE_CONCRETE, YELLOW_CONCRETE]
+    objets: [GLOWSTONE_DUST, SPYGLASS]
+    arme: GOLDEN
+    son: "block.amethyst_block.chime 1.3"
+  modeles:
+    filet_a_papillons:             # manche vertical, poche sur le côté
+      - "SPRUCE_PLANKS 0 0.55 0 0.1 1.1 0.1"
+      - "YELLOW_CONCRETE 0 1.14 0 0.5 0.09 0.12"
+      - "YELLOW_CONCRETE 0.28 1.42 0 0.09 0.5 0.12"
+      - "YELLOW_CONCRETE -0.28 1.42 0 0.09 0.5 0.12"
+      - "YELLOW_CONCRETE 0 1.7 0 0.5 0.09 0.12"
+      - "WHITE_STAINED_GLASS 0 1.42 -0.2 0.48 0.48 0.4"
+      - "WHITE_STAINED_GLASS 0 1.36 -0.52 0.32 0.32 0.3"
+      - "WHITE_CONCRETE 0 1.36 -0.4 0.16 0.16 0.16"
+    papillon_de_nuit:
+      - "WHITE_WOOL 0 0.5 0 0.16 0.6 0.16"
+      - "PURPLE_CONCRETE 0.36 0.62 0 0.58 0.5 0.06"
+      - "PURPLE_CONCRETE -0.36 0.62 0 0.58 0.5 0.06"
+      - "BLUE_CONCRETE 0.26 0.24 0 0.36 0.34 0.055"
+      - "BLUE_CONCRETE -0.26 0.24 0 0.36 0.34 0.055"
+      - "YELLOW_CONCRETE 0.4 0.66 0 0.2 0.2 0.09"
+      - "YELLOW_CONCRETE -0.4 0.66 0 0.2 0.2 0.09"
+      - "WHITE_WOOL 0.1 0.9 0.04 0.05 0.24 0.05"
+      - "WHITE_WOOL -0.1 0.9 0.04 0.05 0.24 0.05"
+    bocal_a_lucioles:
+      - "LIGHT_BLUE_STAINED_GLASS 0 0.45 0 0.8 0.86 0.8"
+      - "SPRUCE_PLANKS 0 0.95 0 0.6 0.16 0.6"
+      - "GREEN_CONCRETE 0 0.1 0 0.7 0.12 0.7"
+      - "YELLOW_CONCRETE 0.18 0.55 0.1 0.13 0.13 0.13"
+      - "YELLOW_CONCRETE -0.2 0.4 -0.1 0.13 0.13 0.13"
+      - "YELLOW_CONCRETE 0.02 0.7 -0.15 0.13 0.13 0.13"
+      - "YELLOW_CONCRETE -0.1 0.66 0.22 0.11 0.11 0.11"
+      - "LIME_CONCRETE 0.12 0.26 0.2 0.06 0.3 0.06"
+    renard_des_songes:             # assis, regard vers l'avant
+      - "ORANGE_CONCRETE 0 0.4 -0.1 0.5 0.7 0.56"
+      - "WHITE_CONCRETE 0 0.42 0.18 0.3 0.46 0.08"
+      - "ORANGE_CONCRETE 0 0.95 0.05 0.6 0.44 0.5"
+      - "WHITE_CONCRETE 0 0.85 0.38 0.3 0.2 0.3"
+      - "BLACK_CONCRETE 0 0.92 0.54 0.1 0.1 0.06"
+      - "BLACK_CONCRETE 0.18 1 0.31 0.08 0.1 0.05"
+      - "BLACK_CONCRETE -0.18 1 0.31 0.08 0.1 0.05"
+      - "ORANGE_CONCRETE 0.2 1.28 0 0.17 0.26 0.12"
+      - "ORANGE_CONCRETE -0.2 1.28 0 0.17 0.26 0.12"
+      - "ORANGE_CONCRETE 0.42 0.4 -0.3 0.28 0.6 0.28"
+      - "WHITE_CONCRETE 0.42 0.76 -0.3 0.26 0.24 0.26"
+      - "YELLOW_CONCRETE 0 1.06 0.32 0.12 0.12 0.05"
+    sac_d_etoiles:                 # filet et étoiles qui dépassent
+      - "PURPLE_CONCRETE 0 1.3 -0.5 0.84 0.9 0.46"
+      - "BLUE_CONCRETE 0 1.2 -0.75 0.5 0.4 0.1"
+      - "YELLOW_CONCRETE 0 1.2 -0.81 0.16 0.16 0.06"
+      - "BLUE_CONCRETE 0 1.78 -0.5 0.9 0.12 0.52"
+      - "YELLOW_CONCRETE 0.2 2.05 -0.5 0.6 0.16 0.16"
+      - "YELLOW_CONCRETE 0.2 2.05 -0.5 0.17 0.56 0.17"
+      - "YELLOW_CONCRETE -0.3 1.95 -0.45 0.36 0.12 0.12"
+      - "YELLOW_CONCRETE -0.3 1.95 -0.45 0.13 0.4 0.13"
+      - "SPRUCE_PLANKS -0.5 1.8 -0.5 0.09 1.5 0.09"
+      - "WHITE_CONCRETE -0.5 2.6 -0.5 0.5 0.08 0.1"
+      - "WHITE_CONCRETE -0.5 3 -0.5 0.5 0.08 0.1"
+      - "WHITE_CONCRETE -0.28 2.8 -0.5 0.08 0.4 0.1"
+      - "WHITE_CONCRETE -0.72 2.8 -0.5 0.08 0.4 0.1"
+    etoile_tombee:                 # plantée dans le sol, queue lumineuse en haut
+      - "GRAY_CONCRETE 0 0.08 0 1.2 0.16 1.2"
+      - "YELLOW_CONCRETE 0 0.6 0 0.56 0.5 0.34"
+      - "YELLOW_CONCRETE 0 0.68 0 1.3 0.24 0.3"
+      - "YELLOW_CONCRETE 0 1.05 0 0.26 0.5 0.3"
+      - "YELLOW_CONCRETE 0.3 0.26 0 0.26 0.4 0.3"
+      - "YELLOW_CONCRETE -0.3 0.26 0 0.26 0.4 0.3"
+      - "BLACK_CONCRETE 0.12 0.68 0.17 0.08 0.14 0.05"
+      - "BLACK_CONCRETE -0.12 0.68 0.17 0.08 0.14 0.05"
+      - "PURPLE_CONCRETE 0.2 1.6 -0.1 0.12 0.7 0.12"
+      - "BLUE_CONCRETE -0.16 1.7 -0.1 0.12 0.9 0.12"
+      - "WHITE_CONCRETE 0.02 1.75 -0.1 0.12 0.8 0.12"
+  p:
+    effets:
+      - {quand: impact, anim: envole, modele: papillon_de_nuit, taille: 0.6}
+  q:
+    effets:
+      - {quand: lancer, anim: porte, modele: filet_a_papillons, taille: 0.8, duree: 60}
+      - {quand: ruee, anim: traine, modele: papillon_de_nuit, n: 4, taille: 0.6}
+  w:
+    effets:
+      - {quand: coup, anim: jaillit, modele: renard_des_songes, taille: 1, duree: 16}
+  e:
+    effets:
+      - {quand: impact, anim: tombe, modele: etoile_tombee, taille: 1.4, duree: 24}
+      - {quand: bouclier, anim: ronde, modele: bocal_a_lucioles, n: 4, taille: 0.45, duree: 60}
+  r:
+    remplace: {BLUE_ICEx8-e9e7: sac_d_etoiles}
+    effets:
+      - {quand: impact, anim: pluie, modele: etoile_tombee, n: 6, taille: 0.8}
+      - {quand: zone, anim: couronne, modele: bocal_a_lucioles, n: 8, taille: 0.7}

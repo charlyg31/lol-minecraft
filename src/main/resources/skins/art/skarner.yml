@@ -1,0 +1,200 @@
+# Skarner : deux joailliers, deux écrins
+corail:
+  idee: "Joaillier des coraux : huître à perle, pinces de homard serties, colliers et tentacule bagué"
+  base:
+    verre: [CYAN_STAINED_GLASS, PINK_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [BRAIN_CORAL_BLOCK, FIRE_CORAL_BLOCK, WHITE_CONCRETE]
+    lumiere: PEARLESCENT_FROGLIGHT
+    debris: [BRAIN_CORAL_BLOCK, WHITE_CONCRETE]
+    objets: [HEART_OF_THE_SEA, NAUTILUS_SHELL]
+    arme: GOLDEN
+    son: "block.coral_block.place 0.8"
+  modeles:
+    huitre_a_perle:
+      - "CYAN_TERRACOTTA 0 0.2 0 1.4 0.3 1"
+      - "CYAN_TERRACOTTA 0 0.2 0.06 1 0.29 1.3"
+      - "PINK_CONCRETE 0 0.38 0.05 1.16 0.1 1"
+      - "CYAN_TERRACOTTA 0 0.92 -0.5 1.4 1 0.24 -24"
+      - "CYAN_TERRACOTTA 0 1.42 -0.72 0.9 0.24 0.23 -24"
+      - "PINK_CONCRETE 0 0.9 -0.37 1.14 0.8 0.1 -24"
+      - "WHITE_CONCRETE 0 0.68 0.14 0.6 0.44 0.44"
+      - "WHITE_CONCRETE 0 0.68 0.14 0.44 0.6 0.45"
+      - "WHITE_CONCRETE 0 0.68 0.14 0.43 0.44 0.6"
+      - "LIGHT_BLUE_CONCRETE 0.14 0.84 0.38 0.11 0.11 0.1"
+    collier_de_perles:   # collier sur son buste de velours
+      - "BLUE_CONCRETE 0 0.1 0 0.8 0.2 0.5"
+      - "BLUE_CONCRETE 0 0.5 0 0.7 0.64 0.3"
+      - "BLUE_CONCRETE 0 0.95 0 0.3 0.34 0.26"
+      - "WHITE_CONCRETE 0.24 0.8 0.17 0.14 0.14 0.14"
+      - "WHITE_CONCRETE -0.24 0.8 0.17 0.14 0.14 0.14"
+      - "WHITE_CONCRETE 0.2 0.62 0.19 0.15 0.15 0.15"
+      - "WHITE_CONCRETE -0.2 0.62 0.19 0.15 0.15 0.15"
+      - "WHITE_CONCRETE 0.1 0.48 0.2 0.15 0.15 0.15"
+      - "WHITE_CONCRETE -0.1 0.48 0.2 0.15 0.15 0.15"
+      - "RED_CONCRETE 0 0.33 0.21 0.2 0.22 0.17"
+    pinces_de_homard:   # deux bras tendus, pinces ouvertes serties d'or
+      - "RED_CONCRETE 0.95 0 -0.7 0.3 0.3 1.2"
+      - "RED_CONCRETE -0.95 0 -0.7 0.3 0.3 1.2"
+      - "GOLD_BLOCK 0.97 0 0 0.42 0.42 0.2"
+      - "GOLD_BLOCK -0.97 0 0 0.42 0.42 0.2"
+      - "RED_CONCRETE 1.05 0.02 0.45 0.66 0.52 0.72"
+      - "RED_CONCRETE -1.05 0.02 0.45 0.66 0.52 0.72"
+      - "RED_CONCRETE 1.26 0.02 1.05 0.24 0.42 0.7"
+      - "RED_CONCRETE -1.26 0.02 1.05 0.24 0.42 0.7"
+      - "ORANGE_CONCRETE 0.82 0.02 1 0.18 0.34 0.56"
+      - "ORANGE_CONCRETE -0.82 0.02 1 0.18 0.34 0.56"
+      - "LIGHT_BLUE_CONCRETE 1.05 0.32 0.45 0.26 0.16 0.26"
+      - "LIGHT_BLUE_CONCRETE -1.05 0.32 0.45 0.26 0.16 0.26"
+    tentacule_bague:   # long tentacule tendu vers l'avant, une bague au bout
+      - "MAGENTA_CONCRETE 0 0 -1.1 0.42 0.34 0.8"
+      - "MAGENTA_CONCRETE 0 0.03 -0.4 0.36 0.3 0.7"
+      - "MAGENTA_CONCRETE 0 0.05 0.25 0.29 0.25 0.7"
+      - "MAGENTA_CONCRETE 0 0.05 0.85 0.22 0.2 0.6"
+      - "MAGENTA_CONCRETE 0 0.03 1.32 0.14 0.14 0.4"
+      - "GOLD_BLOCK 0 0.05 1 0.32 0.3 0.13"
+      - "LIGHT_BLUE_CONCRETE 0 0.25 1 0.2 0.18 0.2"
+      - "PINK_CONCRETE 0.22 -0.04 -1.2 0.09 0.18 0.18"
+      - "PINK_CONCRETE -0.22 -0.04 -0.95 0.09 0.18 0.18"
+      - "PINK_CONCRETE 0.19 0 -0.6 0.09 0.16 0.16"
+      - "PINK_CONCRETE -0.19 0 -0.3 0.09 0.16 0.16"
+      - "PINK_CONCRETE 0.15 0.03 0.1 0.09 0.14 0.14"
+      - "PINK_CONCRETE -0.15 0.03 0.4 0.09 0.14 0.14"
+    bague:
+      - "GOLD_BLOCK 0 0.08 0 0.5 0.13 0.18"
+      - "GOLD_BLOCK 0.3 0.36 0 0.13 0.5 0.18"
+      - "GOLD_BLOCK -0.3 0.36 0 0.13 0.5 0.18"
+      - "GOLD_BLOCK 0 0.64 0 0.5 0.13 0.18"
+      - "WHITE_CONCRETE 0 0.76 0 0.38 0.12 0.32"
+      - "RED_CONCRETE 0 0.94 0 0.32 0.28 0.28"
+      - "PINK_CONCRETE 0.06 1.09 0.04 0.12 0.06 0.12"
+    hippocampe_broche:
+      - "ORANGE_CONCRETE 0 1.16 0 0.24 0.28 0.32"
+      - "ORANGE_CONCRETE 0 1.1 0.28 0.12 0.12 0.32"
+      - "GOLD_BLOCK 0 1.36 -0.04 0.12 0.16 0.24"
+      - "ORANGE_CONCRETE 0 0.9 -0.1 0.2 0.34 0.22 -15"
+      - "ORANGE_CONCRETE 0 0.64 0 0.3 0.4 0.36"
+      - "ORANGE_CONCRETE 0 0.34 -0.08 0.2 0.3 0.2"
+      - "ORANGE_CONCRETE 0 0.14 0.04 0.15 0.14 0.36"
+      - "ORANGE_CONCRETE 0 0.26 0.17 0.14 0.14 0.13"
+      - "GOLD_BLOCK 0 0.66 -0.26 0.08 0.3 0.22"
+      - "LIGHT_BLUE_CONCRETE 0 0.66 0.18 0.14 0.16 0.07"
+      - "BLACK_CONCRETE 0 1.2 0.07 0.26 0.08 0.08"
+  p:
+    effets:
+      - {quand: touche, anim: eclate, modele: bague, taille: 0.5}
+  q:
+    remplace: {DEEPSLATEx6-8b15: huitre_a_perle}
+    effets:
+      - {quand: impact, anim: envole, modele: hippocampe_broche, n: 4, taille: 0.8}
+  w:
+    effets:
+      - {quand: impact, anim: couronne, modele: collier_de_perles, n: 7, taille: 0.9, duree: 24}
+      - {quand: bouclier, anim: ronde, modele: bague, n: 5, taille: 0.6, duree: 50}
+  e:
+    remplace: {PURPLE_TERRACOTTAx8-51c7: pinces_de_homard}
+    effets:
+      - {quand: ruee, anim: traine, modele: hippocampe_broche, n: 3, taille: 0.6}
+  r:
+    remplace: {PURPLE_TERRACOTTAx8-51c7: tentacule_bague}
+    effets:
+      - {quand: touche, anim: tombe, modele: bague, taille: 1.8, duree: 30}
+      - {quand: lancer, anim: porte, modele: collier_de_perles, taille: 0.8, duree: 24}
+
+tempete:
+  idee: "Joaillier de la tempête : diamants tombés du nuage, tenailles électriques, montre baromètre et éclair serti"
+  base:
+    verre: [GRAY_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [GRAY_CONCRETE, LAPIS_BLOCK, YELLOW_CONCRETE]
+    lumiere: SEA_LANTERN
+    debris: [DIAMOND_BLOCK, GRAY_WOOL]
+    objets: [DIAMOND, CLOCK]
+    arme: DIAMOND
+    son: "block.anvil.place 1.7"
+  modeles:
+    nuage_a_diamant:   # nuage d'orage avec un énorme diamant pris dedans
+      - "GRAY_CONCRETE 0 0.4 -0.1 1.4 0.5 1"
+      - "GRAY_CONCRETE -0.3 0.76 -0.2 0.66 0.4 0.7"
+      - "LIGHT_GRAY_CONCRETE 0.36 0.7 -0.12 0.6 0.36 0.7"
+      - "LIGHT_GRAY_CONCRETE -0.46 0.36 0.36 0.5 0.36 0.4"
+      - "LIGHT_GRAY_CONCRETE 0.48 0.3 0.34 0.46 0.34 0.44"
+      - "DIAMOND_BLOCK 0 0.72 0.5 0.5 0.18 0.4"
+      - "DIAMOND_BLOCK 0 0.52 0.5 0.36 0.24 0.32"
+      - "DIAMOND_BLOCK 0 0.33 0.5 0.18 0.2 0.18"
+      - "YELLOW_CONCRETE 0.3 0.08 0 0.14 0.26 0.1"
+      - "YELLOW_CONCRETE 0.2 -0.08 0 0.28 0.1 0.1"
+      - "YELLOW_CONCRETE 0.1 -0.22 0 0.12 0.24 0.1"
+    diamant:
+      - "DIAMOND_BLOCK 0 0.88 0 0.62 0.12 0.62"
+      - "LIGHT_BLUE_CONCRETE 0 0.72 0 0.96 0.2 0.96"
+      - "DIAMOND_BLOCK 0 0.54 0 0.74 0.18 0.74"
+      - "LIGHT_BLUE_CONCRETE 0 0.36 0 0.5 0.18 0.5"
+      - "DIAMOND_BLOCK 0 0.18 0 0.26 0.2 0.26"
+      - "WHITE_CONCRETE 0.24 0.8 0.46 0.16 0.12 0.08"
+    montre_barometre:
+      - "GOLD_BLOCK 0 0.5 0 1 0.66 0.2"
+      - "GOLD_BLOCK 0 0.5 0 0.66 1 0.19"
+      - "WHITE_CONCRETE 0 0.5 0.07 0.8 0.52 0.12"
+      - "WHITE_CONCRETE 0 0.5 0.07 0.52 0.8 0.11"
+      - "BLACK_CONCRETE 0 0.62 0.14 0.07 0.28 0.05"
+      - "RED_CONCRETE 0.13 0.5 0.14 0.32 0.07 0.05"
+      - "LIGHT_BLUE_CONCRETE -0.22 0.44 0.13 0.13 0.13 0.05"
+      - "GOLD_BLOCK 0 1.06 0 0.16 0.18 0.16"
+      - "GOLD_BLOCK 0 1.28 0 0.3 0.09 0.1"
+      - "GOLD_BLOCK 0.13 1.2 0 0.08 0.18 0.1"
+      - "GOLD_BLOCK -0.13 1.2 0 0.08 0.18 0.1"
+    tenailles:   # deux tenailles d'atelier d'où jaillissent des étincelles
+      - "BLUE_CONCRETE 0.8 0 -0.75 0.17 0.2 1.1"
+      - "BLUE_CONCRETE 1.16 0 -0.75 0.17 0.2 1.1"
+      - "BLUE_CONCRETE -0.8 0 -0.75 0.17 0.2 1.1"
+      - "BLUE_CONCRETE -1.16 0 -0.75 0.17 0.2 1.1"
+      - "GRAY_CONCRETE 0.98 0 0 0.5 0.32 0.44"
+      - "GRAY_CONCRETE -0.98 0 0 0.5 0.32 0.44"
+      - "LIGHT_GRAY_CONCRETE 0.76 0 0.55 0.17 0.28 0.8"
+      - "LIGHT_GRAY_CONCRETE 1.2 0 0.55 0.17 0.28 0.8"
+      - "LIGHT_GRAY_CONCRETE -0.76 0 0.55 0.17 0.28 0.8"
+      - "LIGHT_GRAY_CONCRETE -1.2 0 0.55 0.17 0.28 0.8"
+      - "YELLOW_CONCRETE 0.98 0.05 0.8 0.27 0.12 0.12"
+      - "YELLOW_CONCRETE -0.98 0.05 0.8 0.27 0.12 0.12"
+      - "GOLD_BLOCK 0.98 0.17 0 0.18 0.08 0.18"
+      - "GOLD_BLOCK -0.98 0.17 0 0.18 0.08 0.18"
+    eclair_serti:   # éclair allongé, un diamant taillé fait la pointe
+      - "YELLOW_CONCRETE 0.2 0 -1.15 0.22 0.22 0.8"
+      - "YELLOW_CONCRETE 0 0 -0.72 0.6 0.24 0.2"
+      - "YELLOW_CONCRETE -0.2 0 -0.3 0.22 0.22 0.8"
+      - "YELLOW_CONCRETE 0 0 0.12 0.6 0.24 0.2"
+      - "YELLOW_CONCRETE 0.2 0 0.45 0.2 0.2 0.6"
+      - "YELLOW_CONCRETE 0.1 0 0.78 0.36 0.22 0.16"
+      - "GOLD_BLOCK 0 0 0.96 0.36 0.36 0.18"
+      - "DIAMOND_BLOCK 0 0 1.16 0.28 0.28 0.26"
+      - "DIAMOND_BLOCK 0 0 1.4 0.14 0.14 0.26"
+    loupe:
+      - "BROWN_CONCRETE 0 0.2 0 0.16 0.5 0.15"
+      - "GOLD_BLOCK 0 0.48 0 0.18 0.1 0.17"
+      - "BLACK_CONCRETE 0 0.6 0 0.56 0.13 0.15"
+      - "BLACK_CONCRETE 0 1.28 0 0.56 0.13 0.15"
+      - "BLACK_CONCRETE 0.36 0.94 0 0.13 0.58 0.15"
+      - "BLACK_CONCRETE -0.36 0.94 0 0.13 0.58 0.15"
+      - "LIGHT_BLUE_STAINED_GLASS 0 0.94 0 0.6 0.56 0.07"
+      - "DIAMOND_BLOCK 0 0.94 -0.06 0.22 0.22 0.1"
+      - "WHITE_CONCRETE 0.16 1.1 0.05 0.16 0.07 0.04"
+  p:
+    effets:
+      - {quand: touche, anim: eclate, modele: diamant, taille: 0.45}
+  q:
+    remplace: {DEEPSLATEx6-8b15: nuage_a_diamant}
+    effets:
+      - {quand: impact, anim: pluie, modele: diamant, n: 7, taille: 0.7, duree: 20}
+  w:
+    verre: [GRAY_STAINED_GLASS, YELLOW_STAINED_GLASS, WHITE_STAINED_GLASS]
+    effets:
+      - {quand: impact, anim: fonce, modele: diamant, n: 9, taille: 0.8}
+      - {quand: bouclier, anim: porte, modele: montre_barometre, taille: 0.8, duree: 50}
+  e:
+    remplace: {PURPLE_TERRACOTTAx8-51c7: tenailles}
+    effets:
+      - {quand: lancer, anim: envole, modele: loupe, n: 2, taille: 0.8}
+  r:
+    remplace: {PURPLE_TERRACOTTAx8-51c7: eclair_serti}
+    effets:
+      - {quand: touche, anim: eclate, modele: loupe, taille: 1.4, duree: 16}
+      - {quand: lancer, anim: ronde, modele: montre_barometre, n: 4, taille: 0.6, duree: 24}

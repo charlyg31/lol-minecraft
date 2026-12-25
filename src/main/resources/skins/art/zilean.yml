@@ -1,0 +1,193 @@
+# Zilean : le courrier de minuit, ou les lettres qui tombent comme des feuilles
+nuit:
+  idee: "Facteur de la nuit étoilée : colis à retardement, chouette de nuit et boîte aux lettres sur la lune"
+  base:
+    verre: [BLUE_STAINED_GLASS, PURPLE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [BLUE_CONCRETE, LAPIS_BLOCK, YELLOW_CONCRETE]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [BLUE_WOOL, YELLOW_CONCRETE]
+    objets: [PAPER, GLOWSTONE_DUST]
+    arme: GOLDEN
+    son: "item.book.put 0.8"
+  modeles:
+    colis_etoile:
+      - "BLUE_CONCRETE 0 0.4 0 0.8 0.7 0.8"
+      - "YELLOW_CONCRETE 0 0.4 0 0.16 0.74 0.84"
+      - "YELLOW_CONCRETE 0 0.4 0 0.84 0.73 0.16"
+      - "YELLOW_CONCRETE 0.18 0.84 0 0.28 0.18 0.16"
+      - "YELLOW_CONCRETE -0.18 0.84 0 0.28 0.18 0.16"
+      - "WHITE_CONCRETE 0.24 0.5 0.41 0.24 0.24 0.04"
+      - "RED_CONCRETE 0.24 0.5 0.44 0.12 0.12 0.03"
+      - "WHITE_CONCRETE 0 1 0 0.08 0.2 0.08"
+      - "SHROOMLIGHT 0 1.14 0 0.15 0.14 0.15"
+    chouette:
+      - "WHITE_CONCRETE 0 0.55 0 0.56 0.7 0.46"
+      - "WHITE_CONCRETE 0 1.05 0.02 0.6 0.4 0.5"
+      - "LIGHT_GRAY_CONCRETE 0 1.05 0.26 0.5 0.3 0.05"
+      - "YELLOW_CONCRETE 0.13 1.08 0.29 0.15 0.15 0.04"
+      - "YELLOW_CONCRETE -0.13 1.08 0.29 0.15 0.15 0.04"
+      - "BLACK_CONCRETE 0.13 1.08 0.32 0.07 0.08 0.03"
+      - "BLACK_CONCRETE -0.13 1.08 0.32 0.07 0.08 0.03"
+      - "ORANGE_CONCRETE 0 0.98 0.33 0.08 0.12 0.1"
+      - "LIGHT_GRAY_CONCRETE 0.62 0.8 -0.05 0.7 0.14 0.36"
+      - "LIGHT_GRAY_CONCRETE -0.62 0.8 -0.05 0.7 0.14 0.36"
+      - "BLUE_CONCRETE 0 1.32 0 0.64 0.16 0.54"
+      - "BLUE_CONCRETE 0 1.26 0.34 0.5 0.06 0.24"
+      - "WHITE_CONCRETE 0 0.12 0.24 0.5 0.32 0.06"
+      - "RED_CONCRETE 0 0.14 0.28 0.12 0.12 0.04"
+    lettre_ailee:
+      - "WHITE_CONCRETE 0 0.6 0 0.8 0.54 0.1"
+      - "LIGHT_GRAY_CONCRETE 0 0.72 0.05 0.5 0.09 0.05"
+      - "LIGHT_GRAY_CONCRETE 0 0.62 0.05 0.24 0.12 0.05"
+      - "LIGHT_GRAY_CONCRETE 0.33 0.8 0.05 0.16 0.09 0.05"
+      - "LIGHT_GRAY_CONCRETE -0.33 0.8 0.05 0.16 0.09 0.05"
+      - "RED_CONCRETE 0 0.55 0.08 0.16 0.16 0.05"
+      - "LIGHT_BLUE_CONCRETE 0.6 0.84 -0.05 0.44 0.16 0.08"
+      - "LIGHT_BLUE_CONCRETE -0.6 0.84 -0.05 0.44 0.16 0.08"
+      - "LIGHT_BLUE_CONCRETE 0.76 1 -0.05 0.36 0.16 0.08"
+      - "LIGHT_BLUE_CONCRETE -0.76 1 -0.05 0.36 0.16 0.08"
+    avion_papier:
+      - "WHITE_CONCRETE 0 0.3 0 0.1 0.3 1.2"
+      - "WHITE_CONCRETE 0.2 0.44 -0.2 0.36 0.06 0.9"
+      - "WHITE_CONCRETE -0.2 0.44 -0.2 0.36 0.06 0.9"
+      - "WHITE_CONCRETE 0.45 0.44 -0.42 0.2 0.05 0.46"
+      - "WHITE_CONCRETE -0.45 0.44 -0.42 0.2 0.05 0.46"
+      - "WHITE_CONCRETE 0 0.42 0.5 0.24 0.06 0.5"
+      - "BLUE_CONCRETE 0.3 0.48 -0.4 0.1 0.04 0.44"
+      - "RED_CONCRETE -0.3 0.48 -0.4 0.1 0.04 0.44"
+    tampon:
+      - "BLUE_CONCRETE 0 0.14 0 0.8 0.28 0.6"
+      - "BLACK_CONCRETE 0 -0.03 0 0.74 0.08 0.54"
+      - "SPRUCE_PLANKS 0 0.52 0 0.24 0.5 0.24"
+      - "SPRUCE_PLANKS 0 0.88 0 0.44 0.3 0.4"
+      - "YELLOW_CONCRETE 0 0.15 0.31 0.24 0.14 0.03"
+      - "YELLOW_CONCRETE 0 0.34 0 0.36 0.13 0.34"
+    boite_lune:
+      - "YELLOW_CONCRETE 0 0.12 0 1.3 0.24 0.5"
+      - "YELLOW_CONCRETE 0.72 0.36 0 0.36 0.46 0.46"
+      - "YELLOW_CONCRETE 0.7 0.72 0 0.2 0.36 0.4"
+      - "YELLOW_CONCRETE -0.72 0.36 0 0.36 0.46 0.46"
+      - "YELLOW_CONCRETE -0.7 0.72 0 0.2 0.36 0.4"
+      - "SPRUCE_PLANKS 0 0.6 0 0.16 0.8 0.16"
+      - "BLUE_CONCRETE 0 1.26 0 0.7 0.56 0.9"
+      - "BLUE_CONCRETE 0 1.6 0 0.5 0.16 0.88"
+      - "BLACK_CONCRETE 0 1.36 0.45 0.44 0.1 0.04"
+      - "WHITE_CONCRETE 0 1.42 0.5 0.36 0.24 0.1 -20"
+      - "RED_CONCRETE 0.39 1.5 0 0.06 0.5 0.1"
+      - "RED_CONCRETE 0.39 1.7 0.15 0.07 0.18 0.3"
+  q:
+    remplace: {BLACK_CONCRETEx7-b01a: colis_etoile}
+    effets:
+      - {quand: impact, anim: fonce, modele: lettre_ailee, n: 6, taille: 0.7}
+      - {quand: touche, anim: tombe, modele: tampon, taille: 0.8}
+  w:
+    effets:
+      - {quand: lancer, anim: ronde, modele: avion_papier, n: 5, taille: 0.6}
+      - {quand: lancer, anim: porte, modele: tampon, taille: 0.6}
+  e:
+    effets:
+      - {quand: lancer, anim: porte, modele: chouette, taille: 0.8, duree: 40}
+      - {quand: lancer, anim: envole, modele: avion_papier, n: 3, taille: 0.6}
+  r:
+    effets:
+      - {quand: lancer, anim: jaillit, modele: boite_lune, taille: 1.2, duree: 34}
+      - {quand: impact, anim: envole, modele: lettre_ailee, n: 5, taille: 0.8}
+
+automne:
+  idee: "Facteur d'automne : escargot postal, triporteur dans les feuilles et colis ficelé qui fait tic-tac"
+  base:
+    verre: [BROWN_STAINED_GLASS, ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [BROWN_CONCRETE, ORANGE_CONCRETE, YELLOW_CONCRETE]
+    lumiere: SHROOMLIGHT
+    debris: [ORANGE_TERRACOTTA, OAK_PLANKS]
+    objets: [PAPER, MAP]
+    arme: COPPER
+    son: "block.bell.use 1.2"
+  modeles:
+    colis_ficele:
+      - "OAK_PLANKS 0 0.35 0 0.9 0.64 0.8"
+      - "RED_CONCRETE 0 0.35 0 0.08 0.68 0.84"
+      - "RED_CONCRETE 0 0.35 0 0.94 0.08 0.84"
+      - "WHITE_CONCRETE 0.24 0.5 0.41 0.3 0.2 0.05"
+      - "ORANGE_CONCRETE 0.12 0.73 0.1 0.36 0.08 0.24"
+      - "YELLOW_CONCRETE -0.15 0.74 -0.06 0.3 0.09 0.24"
+      - "GOLD_BLOCK 0 0.94 0 0.4 0.36 0.2"
+      - "WHITE_CONCRETE 0 0.94 0.1 0.28 0.25 0.04"
+      - "BLACK_CONCRETE 0 0.98 0.13 0.05 0.14 0.03"
+      - "GOLD_BLOCK 0.16 1.17 0 0.14 0.13 0.14"
+      - "GOLD_BLOCK -0.16 1.17 0 0.14 0.13 0.14"
+    lettre_feuille:
+      - "ORANGE_CONCRETE 0 0.65 -0.03 0.9 0.5 0.06"
+      - "ORANGE_CONCRETE 0 0.65 -0.03 0.6 0.8 0.05"
+      - "ORANGE_CONCRETE 0 1.1 -0.03 0.24 0.24 0.05"
+      - "BROWN_CONCRETE 0 0.16 -0.03 0.08 0.36 0.06"
+      - "WHITE_CONCRETE 0 0.65 0.04 0.6 0.4 0.08"
+      - "LIGHT_GRAY_CONCRETE 0 0.72 0.09 0.36 0.07 0.04"
+      - "RED_CONCRETE 0 0.62 0.1 0.13 0.13 0.05"
+    escargot_postal:
+      - "SMOOTH_SANDSTONE 0 0.12 0 0.44 0.24 1.4"
+      - "SMOOTH_SANDSTONE 0 0.4 0.62 0.36 0.5 0.3"
+      - "SMOOTH_SANDSTONE 0.12 0.78 0.66 0.07 0.36 0.07"
+      - "SMOOTH_SANDSTONE -0.12 0.78 0.66 0.07 0.36 0.07"
+      - "BLACK_CONCRETE 0.12 0.98 0.66 0.12 0.12 0.12"
+      - "BLACK_CONCRETE -0.12 0.98 0.66 0.12 0.12 0.12"
+      - "ORANGE_CONCRETE 0 0.6 -0.12 0.5 0.8 0.64"
+      - "ORANGE_CONCRETE 0 0.6 -0.12 0.48 0.6 0.84"
+      - "BROWN_CONCRETE 0 0.6 -0.12 0.55 0.4 0.4"
+      - "YELLOW_CONCRETE 0 0.6 -0.12 0.6 0.18 0.18"
+      - "WHITE_CONCRETE 0 1.08 -0.12 0.5 0.1 0.34"
+      - "RED_CONCRETE 0 1.14 -0.12 0.12 0.05 0.12"
+    pigeon:
+      - "LIGHT_GRAY_CONCRETE 0 0.5 0 0.4 0.4 0.7"
+      - "GRAY_CONCRETE 0 0.55 -0.5 0.3 0.12 0.44"
+      - "LIGHT_GRAY_CONCRETE 0 0.86 0.36 0.28 0.44 0.28"
+      - "GREEN_CONCRETE 0 0.72 0.36 0.31 0.12 0.31"
+      - "ORANGE_CONCRETE 0 0.9 0.56 0.09 0.08 0.18"
+      - "BLACK_CONCRETE 0.14 0.96 0.42 0.03 0.08 0.08"
+      - "BLACK_CONCRETE -0.14 0.96 0.42 0.03 0.08 0.08"
+      - "GRAY_CONCRETE 0.5 0.7 0 0.64 0.08 0.4"
+      - "GRAY_CONCRETE -0.5 0.7 0 0.64 0.08 0.4"
+      - "BROWN_CONCRETE 0 0.24 0.05 0.36 0.24 0.3"
+      - "WHITE_CONCRETE 0 0.34 0.22 0.24 0.16 0.1"
+      - "ORANGE_CONCRETE 0 0.24 -0.2 0.2 0.2 0.06"
+    casquette:
+      - "ORANGE_CONCRETE 0 0.4 0 0.8 0.3 0.8"
+      - "ORANGE_CONCRETE 0 0.56 -0.03 0.6 0.14 0.6"
+      - "BROWN_CONCRETE 0 0.23 0 0.84 0.12 0.84"
+      - "BLACK_CONCRETE 0 0.16 0.55 0.7 0.07 0.4 8"
+      - "GOLD_BLOCK 0 0.42 0.41 0.24 0.2 0.05"
+      - "GOLD_BLOCK 0 0.66 -0.03 0.13 0.08 0.13"
+    triporteur:
+      - "YELLOW_CONCRETE 0 0.6 0.5 0.9 0.5 0.7"
+      - "BROWN_CONCRETE 0 0.82 0.5 0.76 0.1 0.56"
+      - "WHITE_CONCRETE 0.15 0.94 0.5 0.36 0.2 0.1"
+      - "WHITE_CONCRETE -0.12 0.94 0.36 0.36 0.24 0.1"
+      - "BLACK_CONCRETE 0.52 0.3 0.5 0.1 0.6 0.44"
+      - "BLACK_CONCRETE 0.52 0.3 0.5 0.09 0.44 0.6"
+      - "BLACK_CONCRETE -0.52 0.3 0.5 0.1 0.6 0.44"
+      - "BLACK_CONCRETE -0.52 0.3 0.5 0.09 0.44 0.6"
+      - "BLACK_CONCRETE 0 0.3 -0.8 0.1 0.6 0.44"
+      - "BLACK_CONCRETE 0 0.3 -0.8 0.09 0.44 0.6"
+      - "ORANGE_CONCRETE 0 0.5 -0.3 0.1 0.1 1"
+      - "ORANGE_CONCRETE 0 0.75 -0.55 0.1 0.6 0.1"
+      - "BLACK_CONCRETE 0 1.06 -0.55 0.28 0.1 0.4"
+      - "ORANGE_CONCRETE 0 0.95 0.05 0.1 0.7 0.1 -12"
+      - "BLACK_CONCRETE 0 1.3 -0.02 0.8 0.08 0.1"
+      - "RED_CONCRETE 0 0.6 0.86 0.3 0.2 0.04"
+  q:
+    remplace: {BLACK_CONCRETEx7-b01a: colis_ficele}
+    effets:
+      - {quand: impact, anim: pluie, modele: lettre_feuille, n: 9, taille: 0.7}
+  w:
+    effets:
+      - {quand: lancer, anim: envole, modele: pigeon, n: 3, taille: 0.6}
+      - {quand: lancer, anim: porte, modele: casquette, taille: 0.8}
+  e:
+    effets:
+      - {quand: lancer, anim: ronde, modele: escargot_postal, n: 3, taille: 0.6, duree: 40}
+      - {quand: lancer, anim: eclate, modele: pigeon, taille: 0.8}
+  r:
+    effets:
+      - {quand: lancer, anim: tombe, modele: triporteur, taille: 1.5, duree: 30}
+      - {quand: impact, anim: pluie, modele: lettre_feuille, n: 8, taille: 0.6}
+      - {quand: lancer, anim: ronde, modele: colis_ficele, n: 5, taille: 0.5, duree: 50}

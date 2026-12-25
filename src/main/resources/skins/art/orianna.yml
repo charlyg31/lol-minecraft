@@ -1,0 +1,206 @@
+# Orianna : deux danseuses, deux ballets
+hiver:
+  idee: "Danseuse d'hiver : ballet sur glace, boule à neige, patins, grelots et sapin de gala"
+  base:
+    verre: [LIGHT_BLUE_STAINED_GLASS, CYAN_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [RED_CONCRETE, PACKED_ICE, SNOW_BLOCK]
+    lumiere: SEA_LANTERN
+    debris: [SNOW_BLOCK, PACKED_ICE]
+    objets: [SNOWBALL, GOLD_NUGGET]
+    arme: IRON
+    son: "block.note_block.chime 1.4"
+  modeles:
+    boule_a_neige:
+      - "RED_CONCRETE 0 0.1 0 0.84 0.2 0.84"
+      - "GOLD_BLOCK 0 0.23 0 0.7 0.08 0.7"
+      - "GOLD_BLOCK 0 0.1 0.43 0.3 0.11 0.05"
+      - "WHITE_CONCRETE 0 0.32 0 0.62 0.12 0.62"
+      - "LIGHT_BLUE_STAINED_GLASS 0 0.64 0 0.86 0.7 0.7"
+      - "LIGHT_BLUE_STAINED_GLASS 0 0.64 0 0.7 0.86 0.71"
+      - "GREEN_CONCRETE 0 0.5 0 0.4 0.24 0.4"
+      - "GREEN_CONCRETE 0 0.7 0 0.26 0.2 0.26"
+      - "YELLOW_CONCRETE 0 0.85 0 0.11 0.11 0.11"
+      - "WHITE_CONCRETE 0.24 0.8 0.2 0.07 0.07 0.07"
+      - "WHITE_CONCRETE -0.22 0.68 0.24 0.07 0.07 0.07"
+    patin:
+      - "WHITE_CONCRETE 0 0.72 -0.12 0.3 0.6 0.32"
+      - "WHITE_CONCRETE 0 0.36 0.08 0.3 0.26 0.7"
+      - "PINK_CONCRETE 0 1.04 -0.12 0.38 0.14 0.4"
+      - "RED_CONCRETE 0 0.8 0.05 0.2 0.05 0.05"
+      - "RED_CONCRETE 0 0.65 0.05 0.2 0.05 0.05"
+      - "GRAY_CONCRETE 0 0.17 0.26 0.08 0.16 0.08"
+      - "GRAY_CONCRETE 0 0.17 -0.14 0.08 0.16 0.08"
+      - "LIGHT_BLUE_CONCRETE 0 0.06 0.08 0.07 0.1 0.94"
+      - "LIGHT_BLUE_CONCRETE 0 0.14 0.56 0.07 0.14 0.09"
+    flocon:
+      - "WHITE_CONCRETE 0 0.5 0 0.13 1 0.12"
+      - "WHITE_CONCRETE 0 0.5 0 1 0.13 0.11"
+      - "LIGHT_BLUE_CONCRETE 0 0.5 0 0.34 0.34 0.16"
+      - "WHITE_CONCRETE 0 0.86 0 0.36 0.09 0.1"
+      - "WHITE_CONCRETE 0 0.14 0 0.36 0.09 0.1"
+      - "WHITE_CONCRETE 0.36 0.5 0 0.09 0.36 0.1"
+      - "WHITE_CONCRETE -0.36 0.5 0 0.09 0.36 0.1"
+    bonnet:
+      - "WHITE_CONCRETE 0 0.12 0 0.72 0.24 0.72"
+      - "RED_CONCRETE 0 0.36 0 0.64 0.28 0.64"
+      - "RED_CONCRETE 0 0.58 0 0.46 0.18 0.46"
+      - "WHITE_CONCRETE 0 0.38 0 0.66 0.08 0.66"
+      - "WHITE_CONCRETE 0 0.8 0 0.28 0.28 0.28"
+    sapin:
+      - "BROWN_CONCRETE 0 0.14 0 0.24 0.28 0.24"
+      - "GREEN_CONCRETE 0 0.46 0 1.2 0.38 1.2"
+      - "GREEN_CONCRETE 0 0.84 0 0.9 0.38 0.9"
+      - "GREEN_CONCRETE 0 1.2 0 0.58 0.36 0.58"
+      - "WHITE_CONCRETE 0 0.67 0 0.96 0.06 0.96"
+      - "WHITE_CONCRETE 0 1.05 0 0.66 0.06 0.66"
+      - "WHITE_CONCRETE 0 1.4 0 0.36 0.07 0.36"
+      - "YELLOW_CONCRETE 0 1.56 0 0.24 0.24 0.24 45"
+      - "RED_CONCRETE 0.36 0.46 0.61 0.18 0.18 0.14"
+      - "YELLOW_CONCRETE -0.3 0.4 0.61 0.18 0.18 0.14"
+      - "LIGHT_BLUE_CONCRETE -0.06 0.84 0.46 0.17 0.17 0.14"
+      - "RED_CONCRETE 0.61 0.46 -0.2 0.14 0.18 0.18"
+    grelot:
+      - "GOLD_BLOCK 0 0.35 0 0.6 0.44 0.6"
+      - "GOLD_BLOCK 0 0.35 0 0.46 0.62 0.46"
+      - "BLACK_CONCRETE 0 0.24 0.02 0.09 0.24 0.6"
+      - "BLACK_CONCRETE 0 0.33 0.02 0.36 0.08 0.6"
+      - "RED_CONCRETE 0.17 0.74 0 0.26 0.18 0.14"
+      - "RED_CONCRETE -0.17 0.74 0 0.26 0.18 0.14"
+      - "WHITE_CONCRETE 0 0.74 0 0.12 0.14 0.17"
+    cygne:
+      - "WHITE_CONCRETE 0 0.3 -0.1 0.5 0.36 0.9"
+      - "WHITE_CONCRETE 0.3 0.42 -0.2 0.12 0.36 0.76 10"
+      - "WHITE_CONCRETE -0.3 0.42 -0.2 0.12 0.36 0.76 10"
+      - "WHITE_CONCRETE 0 0.68 0.4 0.16 0.66 0.16 -10"
+      - "WHITE_CONCRETE 0 1.04 0.42 0.22 0.2 0.32"
+      - "ORANGE_CONCRETE 0 1 0.65 0.13 0.09 0.18"
+      - "BLACK_CONCRETE 0 1.08 0.48 0.24 0.07 0.08"
+      - "WHITE_CONCRETE 0 0.5 -0.62 0.26 0.14 0.26 30"
+      - "LIGHT_BLUE_CONCRETE 0 0.05 -0.05 0.9 0.08 1.3"
+  p:
+    remplace: {IRON_BLOCKx6-dae7: boule_a_neige}
+  q:
+    effets:
+      - {quand: impact, anim: fonce, modele: patin, n: 5, taille: 0.7}
+  w:
+    effets:
+      - {quand: impact, anim: envole, modele: flocon, n: 6, taille: 0.8}
+      - {quand: zone, anim: couronne, modele: grelot, n: 6, taille: 0.5, duree: 60}
+  e:
+    effets:
+      - {quand: bouclier, anim: porte, modele: bonnet, taille: 0.9, duree: 50}
+      - {quand: bouclier, anim: ronde, modele: grelot, n: 4, taille: 0.4, duree: 40}
+  r:
+    effets:
+      - {quand: impact, anim: jaillit, modele: sapin, taille: 1.7, duree: 30}
+      - {quand: impact, anim: couronne, modele: cygne, n: 7, taille: 0.9, duree: 40}
+
+royal:
+  idee: "Danseuse royale : soir de bal, boîte à musique, éventails, escarpins et grand lustre"
+  base:
+    verre: [PURPLE_STAINED_GLASS, MAGENTA_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [PURPLE_CONCRETE, MAGENTA_CONCRETE, GOLD_BLOCK]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [GOLD_BLOCK, PINK_WOOL]
+    objets: [MUSIC_DISC_CAT, GOLD_NUGGET]
+    arme: GOLDEN
+    son: "block.note_block.harp 1.2"
+  modeles:
+    boite_a_musique:   # une petite ballerine tourne sur la boîte
+      - "PURPLE_CONCRETE 0 0.2 0 0.9 0.38 0.7"
+      - "PURPLE_CONCRETE 0 0.2 0 0.7 0.37 0.9"
+      - "GOLD_BLOCK 0 0.4 0 0.8 0.07 0.8"
+      - "GOLD_BLOCK 0 0.22 0.46 0.24 0.18 0.05"
+      - "GOLD_BLOCK 0.54 0.2 0 0.24 0.08 0.08"
+      - "GOLD_BLOCK 0.64 0.12 0 0.08 0.24 0.08"
+      - "WHITE_TERRACOTTA 0 0.54 0 0.07 0.24 0.07"
+      - "PINK_CONCRETE 0 0.7 0 0.5 0.1 0.5"
+      - "MAGENTA_CONCRETE 0 0.84 0 0.16 0.22 0.13"
+      - "WHITE_TERRACOTTA 0 1.05 0 0.16 0.17 0.15"
+      - "BROWN_CONCRETE 0 1.17 -0.02 0.17 0.1 0.16"
+      - "WHITE_TERRACOTTA 0.14 1.08 0 0.07 0.34 0.07"
+      - "WHITE_TERRACOTTA -0.14 1.08 0 0.07 0.34 0.07"
+    eventail:   # sept lames colorées qui partent du manche
+      - "GOLD_BLOCK 0 0.08 0 0.16 0.18 0.13"
+      - "MAGENTA_CONCRETE 0 0.6 0 0.2 0.96 0.08"
+      - "PINK_CONCRETE 0.19 0.6 0 0.19 0.84 0.07"
+      - "PINK_CONCRETE -0.19 0.6 0 0.19 0.84 0.07"
+      - "MAGENTA_CONCRETE 0.38 0.65 0 0.2 0.62 0.08"
+      - "MAGENTA_CONCRETE -0.38 0.65 0 0.2 0.62 0.08"
+      - "PINK_CONCRETE 0.57 0.67 0 0.19 0.34 0.07"
+      - "PINK_CONCRETE -0.57 0.67 0 0.19 0.34 0.07"
+      - "GOLD_BLOCK 0 1.1 0 0.21 0.08 0.1"
+      - "GOLD_BLOCK 0.19 1.04 0 0.2 0.08 0.1"
+      - "GOLD_BLOCK -0.19 1.04 0 0.2 0.08 0.1"
+      - "GOLD_BLOCK 0.38 0.98 0 0.21 0.08 0.1"
+      - "GOLD_BLOCK -0.38 0.98 0 0.21 0.08 0.1"
+    notes:
+      - "BLACK_CONCRETE 0.3 0.12 0 0.34 0.24 0.2"
+      - "BLACK_CONCRETE -0.32 0.12 0 0.34 0.24 0.2"
+      - "BLACK_CONCRETE 0.43 0.55 0 0.09 0.8 0.12"
+      - "BLACK_CONCRETE -0.19 0.55 0 0.09 0.8 0.12"
+      - "GOLD_BLOCK 0.12 0.95 0 0.72 0.18 0.13"
+      - "GOLD_BLOCK 0.12 0.72 0 0.6 0.1 0.12"
+    escarpin:
+      - "RED_CONCRETE 0 0.1 0.36 0.32 0.2 0.44"
+      - "RED_CONCRETE 0 0.24 0 0.24 0.13 0.5 28"
+      - "RED_CONCRETE 0 0.44 -0.27 0.28 0.32 0.22"
+      - "GOLD_BLOCK 0 0.15 -0.32 0.09 0.32 0.09"
+      - "GOLD_BLOCK 0 0.24 0.42 0.2 0.1 0.14"
+      - "WHITE_CONCRETE 0 0.61 -0.24 0.2 0.05 0.14"
+    lustre:   # le grand lustre du bal tombe au centre de la piste
+      - "GOLD_BLOCK 0 1.7 0 0.09 0.6 0.09"
+      - "GOLD_BLOCK 0 1.36 0 0.3 0.2 0.3"
+      - "GOLD_BLOCK 0 0.62 0 1.7 0.11 0.14"
+      - "GOLD_BLOCK 0 0.62 0 0.14 0.12 1.7"
+      - "GOLD_BLOCK 0 0.9 0 0.18 0.9 0.18"
+      - "WHITE_CONCRETE 0.8 0.86 0 0.16 0.38 0.16"
+      - "WHITE_CONCRETE -0.8 0.86 0 0.16 0.38 0.16"
+      - "WHITE_CONCRETE 0 0.86 0.8 0.16 0.38 0.16"
+      - "WHITE_CONCRETE 0 0.86 -0.8 0.16 0.38 0.16"
+      - "ORANGE_CONCRETE 0.8 1.14 0 0.13 0.2 0.13"
+      - "ORANGE_CONCRETE -0.8 1.14 0 0.13 0.2 0.13"
+      - "ORANGE_CONCRETE 0 1.14 0.8 0.13 0.2 0.13"
+      - "ORANGE_CONCRETE 0 1.14 -0.8 0.13 0.2 0.13"
+      - "MAGENTA_STAINED_GLASS 0 0.4 0 0.7 0.3 0.7"
+      - "PINK_CONCRETE 0 0.16 0 0.24 0.3 0.24"
+    masque_de_bal:
+      - "PURPLE_CONCRETE 0 0.44 0 0.3 0.24 0.12"
+      - "PURPLE_CONCRETE 0.32 0.46 0 0.44 0.44 0.12"
+      - "PURPLE_CONCRETE -0.32 0.46 0 0.44 0.44 0.12"
+      - "BLACK_CONCRETE 0.3 0.46 0.05 0.24 0.15 0.06"
+      - "BLACK_CONCRETE -0.3 0.46 0.05 0.24 0.15 0.06"
+      - "GOLD_BLOCK 0 0.7 0.02 1.08 0.08 0.13"
+      - "GOLD_BLOCK 0 0.6 0.05 0.14 0.16 0.09"
+      - "MAGENTA_CONCRETE 0.44 0.98 0 0.17 0.56 0.09"
+      - "PINK_CONCRETE 0.28 0.92 -0.02 0.17 0.42 0.09"
+      - "GOLD_BLOCK -0.58 0.1 0 0.07 0.9 0.07"
+    violon:
+      - "ORANGE_TERRACOTTA 0 0.24 0 0.7 0.42 0.2"
+      - "ORANGE_TERRACOTTA 0 0.5 0 0.46 0.2 0.19"
+      - "ORANGE_TERRACOTTA 0 0.7 0 0.6 0.28 0.2"
+      - "BLACK_CONCRETE 0 0.95 0.05 0.12 0.95 0.13"
+      - "BROWN_CONCRETE 0 1.48 0.02 0.17 0.2 0.18"
+      - "BLACK_CONCRETE 0.2 0.44 0.09 0.05 0.3 0.05"
+      - "BLACK_CONCRETE -0.2 0.44 0.09 0.05 0.3 0.05"
+      - "WHITE_CONCRETE 0 0.34 0.11 0.26 0.07 0.07"
+      - "BROWN_CONCRETE 0.5 0.75 0.1 0.07 1.3 0.07"
+      - "WHITE_CONCRETE 0.45 0.75 0.1 0.04 1.1 0.04"
+  p:
+    remplace: {IRON_BLOCKx6-dae7: boite_a_musique}
+  q:
+    effets:
+      - {quand: impact, anim: tombe, modele: escarpin, taille: 1.6, duree: 16}
+      - {quand: touche, anim: eclate, modele: notes, taille: 0.7}
+  w:
+    effets:
+      - {quand: impact, anim: envole, modele: notes, n: 6, taille: 0.8}
+      - {quand: zone, anim: couronne, modele: violon, n: 5, taille: 0.6, duree: 60}
+  e:
+    effets:
+      - {quand: bouclier, anim: ronde, modele: eventail, n: 5, taille: 0.7, duree: 50}
+      - {quand: lancer, anim: porte, modele: masque_de_bal, taille: 0.7, duree: 30}
+  r:
+    effets:
+      - {quand: impact, anim: tombe, modele: lustre, taille: 1.8, duree: 30}
+      - {quand: impact, anim: couronne, modele: eventail, n: 5, taille: 1.1, duree: 40}

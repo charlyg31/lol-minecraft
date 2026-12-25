@@ -1,0 +1,183 @@
+# Zeri : deux livreuses pressées
+nuit:
+  idee: "Livreuse de pizzas de nuit : parts lancées en rafale, carton fumant, scooter et pizza pleine lune"
+  base:
+    verre: [BLUE_STAINED_GLASS, RED_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [BLUE_CONCRETE, RED_CONCRETE, YELLOW_CONCRETE]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [YELLOW_CONCRETE, RED_CONCRETE]
+    objets: [CLOCK, GLOWSTONE_DUST]
+    arme: GOLDEN
+    son: "block.note_block.bell 1.7"
+  modeles:
+    parts_en_rafale:               # trois parts à la file, pointes vers l'avant
+      - "ORANGE_TERRACOTTA 0 0 0.72 0.36 0.12 0.1"
+      - "YELLOW_CONCRETE 0 0 0.86 0.3 0.07 0.2"
+      - "YELLOW_CONCRETE 0 0 1.05 0.16 0.07 0.2"
+      - "RED_CONCRETE 0.05 0.04 0.88 0.1 0.05 0.1"
+      - "ORANGE_TERRACOTTA 0 0.05 -0.2 0.36 0.12 0.1"
+      - "YELLOW_CONCRETE 0 0.05 -0.06 0.3 0.07 0.2"
+      - "YELLOW_CONCRETE 0 0.05 0.13 0.16 0.07 0.2"
+      - "RED_CONCRETE -0.05 0.09 -0.04 0.1 0.05 0.1"
+      - "ORANGE_TERRACOTTA 0 0 -1.12 0.36 0.12 0.1"
+      - "YELLOW_CONCRETE 0 0 -0.98 0.3 0.07 0.2"
+      - "YELLOW_CONCRETE 0 0 -0.79 0.16 0.07 0.2"
+      - "RED_CONCRETE 0.05 0.04 -0.96 0.1 0.05 0.1"
+    carton_volant:                 # boîte ouverte qui file vers l'avant
+      - "WHITE_CONCRETE 0 0 0.1 0.9 0.14 0.9"
+      - "YELLOW_CONCRETE 0 0.08 0.1 0.74 0.06 0.74"
+      - "RED_CONCRETE 0.2 0.11 0.25 0.16 0.05 0.16"
+      - "RED_CONCRETE -0.18 0.11 0 0.16 0.05 0.16"
+      - "WHITE_CONCRETE 0 0.4 -0.48 0.9 0.8 0.09 -20"
+      - "RED_CONCRETE 0 0.42 -0.42 0.4 0.4 0.06 -20"
+      - "YELLOW_STAINED_GLASS 0.25 0.05 -0.9 0.14 0.14 0.7"
+      - "YELLOW_STAINED_GLASS -0.25 0.05 -0.9 0.14 0.14 0.7"
+    sac_isotherme:                 # cube de livraison dans le dos
+      - "RED_CONCRETE 0 1.35 -0.6 0.9 0.9 0.66"
+      - "WHITE_CONCRETE 0 1.35 -0.6 0.92 0.1 0.68"
+      - "BLUE_CONCRETE 0 1.82 -0.6 0.94 0.08 0.7"
+      - "YELLOW_CONCRETE 0 1.56 -0.94 0.44 0.2 0.05"
+      - "BLACK_CONCRETE 0.28 1.2 0.2 0.1 0.7 0.07"
+      - "BLACK_CONCRETE -0.28 1.2 0.2 0.1 0.7 0.07"
+      - "BLACK_CONCRETE 0.28 1.54 -0.04 0.1 0.07 0.55"
+      - "BLACK_CONCRETE -0.28 1.54 -0.04 0.1 0.07 0.55"
+      - "LIGHT_GRAY_CONCRETE 0 1.12 -0.94 0.8 0.08 0.05"
+    scooter:                       # avance vers l'avant
+      - "BLACK_CONCRETE 0 0.2 0.7 0.16 0.4 0.4"
+      - "BLACK_CONCRETE 0 0.2 -0.6 0.16 0.4 0.4"
+      - "RED_CONCRETE 0 0.3 0.05 0.4 0.1 0.9"
+      - "RED_CONCRETE 0 0.65 0.5 0.44 0.7 0.12 -15"
+      - "RED_CONCRETE 0 0.5 -0.5 0.36 0.4 0.7"
+      - "BLACK_CONCRETE 0 0.75 -0.4 0.32 0.12 0.6"
+      - "GRAY_CONCRETE 0 1.08 0.4 0.7 0.07 0.08"
+      - "YELLOW_CONCRETE 0 0.92 0.58 0.18 0.18 0.1"
+      - "WHITE_CONCRETE 0 0.98 -0.85 0.5 0.46 0.46"
+      - "RED_CONCRETE 0 0.98 -0.85 0.52 0.14 0.48"
+      - "GRAY_CONCRETE 0.24 0.24 -0.7 0.09 0.09 0.5"
+    pizza_pleine_lune:
+      - "ORANGE_TERRACOTTA 0 0.08 0 1.6 0.16 1"
+      - "ORANGE_TERRACOTTA 0 0.08 0 1 0.165 1.6"
+      - "ORANGE_TERRACOTTA 0 0.08 0 1.34 0.155 1.34"
+      - "YELLOW_CONCRETE 0 0.15 0 1.36 0.09 0.86"
+      - "YELLOW_CONCRETE 0 0.15 0 0.86 0.095 1.36"
+      - "YELLOW_CONCRETE 0 0.15 0 1.12 0.085 1.12"
+      - "RED_CONCRETE 0.35 0.21 0.3 0.26 0.06 0.26"
+      - "RED_CONCRETE -0.38 0.21 0.15 0.26 0.06 0.26"
+      - "RED_CONCRETE 0.1 0.21 -0.42 0.26 0.06 0.26"
+      - "RED_CONCRETE -0.1 0.21 0.5 0.2 0.06 0.2"
+      - "BLACK_CONCRETE 0 0.21 0.05 0.13 0.08 0.13"
+      - "BLACK_CONCRETE 0.5 0.21 -0.15 0.13 0.08 0.13"
+      - "GREEN_CONCRETE -0.35 0.21 -0.3 0.2 0.07 0.1"
+      - "GREEN_CONCRETE 0.12 0.21 0.3 0.1 0.07 0.2"
+    piment:
+      - "RED_CONCRETE 0 0.75 0 0.3 0.3 0.3"
+      - "RED_CONCRETE 0 0.5 0.05 0.24 0.3 0.24 -15"
+      - "RED_CONCRETE 0 0.27 0.14 0.17 0.28 0.17 -30"
+      - "RED_CONCRETE 0 0.12 0.28 0.1 0.22 0.1 -55"
+      - "GREEN_CONCRETE 0 0.92 0 0.34 0.08 0.34"
+      - "GREEN_CONCRETE 0 1.05 -0.03 0.09 0.24 0.09 -15"
+  q:
+    remplace: {LIGHT_BLUE_CONCRETEx7-460c: parts_en_rafale, YELLOW_CONCRETEx3-93de: parts_en_rafale, YELLOW_CONCRETEx7-9336: parts_en_rafale}
+    effets:
+      - {quand: touche, anim: eclate, modele: piment, taille: 0.4}
+  w:
+    remplace: {WHITE_CONCRETEx4-61fc: carton_volant}
+    effets:
+      - {quand: touche, anim: envole, modele: piment, n: 3, taille: 0.6}
+  e:
+    effets:
+      - {quand: lancer, anim: dos, modele: sac_isotherme, taille: 1, duree: 80}
+      - {quand: ruee, anim: traine, modele: carton_volant, n: 3, taille: 0.5}
+  r:
+    effets:
+      - {quand: impact, anim: tombe, modele: pizza_pleine_lune, taille: 2.2, duree: 22}
+      - {quand: impact, anim: fonce, modele: scooter, n: 6, taille: 0.8}
+
+cristal:
+  idee: "Livreuse de colis très fragiles : enveloppes, drone, diable chargé et colis qui éclot en cristaux"
+  base:
+    verre: [PURPLE_STAINED_GLASS, MAGENTA_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS]
+    blocs: [PURPLE_CONCRETE, AMETHYST_BLOCK, LIGHT_BLUE_CONCRETE]
+    lumiere: PEARLESCENT_FROGLIGHT
+    debris: [AMETHYST_BLOCK, SMOOTH_SANDSTONE]
+    objets: [AMETHYST_SHARD, PAPER]
+    arme: DIAMOND
+    son: "block.amethyst_cluster.hit 1.5"
+  modeles:
+    lettres_en_rafale:             # trois enveloppes à la file
+      - "WHITE_CONCRETE 0 0 0.95 0.3 0.05 0.5"
+      - "MAGENTA_CONCRETE 0 0.03 0.95 0.12 0.05 0.12"
+      - "LIGHT_BLUE_CONCRETE 0 0 1.17 0.31 0.06 0.07"
+      - "WHITE_CONCRETE 0.05 0.12 0.05 0.3 0.05 0.5"
+      - "MAGENTA_CONCRETE 0.05 0.15 0.05 0.12 0.05 0.12"
+      - "LIGHT_BLUE_CONCRETE 0.05 0.12 0.27 0.31 0.06 0.07"
+      - "WHITE_CONCRETE -0.05 -0.05 -0.85 0.3 0.05 0.5"
+      - "MAGENTA_CONCRETE -0.05 -0.02 -0.85 0.12 0.05 0.12"
+      - "LIGHT_BLUE_CONCRETE -0.05 -0.05 -0.63 0.31 0.06 0.07"
+    drone:                         # colis pendu sous quatre hélices
+      - "WHITE_CONCRETE 0 0.3 0 0.5 0.2 0.8"
+      - "BLACK_CONCRETE 0 0.3 0.42 0.2 0.12 0.08"
+      - "GRAY_CONCRETE 0.4 0.34 0.45 0.5 0.07 0.07"
+      - "GRAY_CONCRETE -0.4 0.34 0.45 0.5 0.07 0.07"
+      - "GRAY_CONCRETE 0.4 0.34 -0.45 0.5 0.07 0.07"
+      - "GRAY_CONCRETE -0.4 0.34 -0.45 0.5 0.07 0.07"
+      - "LIGHT_BLUE_CONCRETE 0.6 0.44 0.45 0.44 0.05 0.44"
+      - "LIGHT_BLUE_CONCRETE -0.6 0.44 0.45 0.44 0.05 0.44"
+      - "LIGHT_BLUE_CONCRETE 0.6 0.44 -0.45 0.44 0.05 0.44"
+      - "LIGHT_BLUE_CONCRETE -0.6 0.44 -0.45 0.44 0.05 0.44"
+      - "SMOOTH_SANDSTONE 0 0 0 0.44 0.34 0.5"
+      - "MAGENTA_CONCRETE 0 0 0 0.12 0.35 0.51"
+    colis_fragile:
+      - "SMOOTH_SANDSTONE 0 0.4 0 0.9 0.8 0.9"
+      - "MAGENTA_CONCRETE 0 0.4 0 0.16 0.82 0.92"
+      - "WHITE_CONCRETE 0.28 0.5 0.45 0.24 0.3 0.05"
+      - "RED_CONCRETE 0.28 0.52 0.47 0.07 0.2 0.05"
+      - "MAGENTA_CONCRETE 0.18 0.9 0 0.28 0.16 0.18"
+      - "MAGENTA_CONCRETE -0.18 0.9 0 0.28 0.16 0.18"
+      - "PINK_CONCRETE 0 0.88 0 0.12 0.13 0.14"
+    diable_charge:                 # chariot à deux roues, trois colis
+      - "BLUE_CONCRETE 0.3 0.9 -0.3 0.08 1.6 0.08"
+      - "BLUE_CONCRETE -0.3 0.9 -0.3 0.08 1.6 0.08"
+      - "BLUE_CONCRETE 0 1.68 -0.38 0.68 0.08 0.2"
+      - "BLUE_CONCRETE 0 0.14 0.05 0.7 0.07 0.7"
+      - "BLACK_CONCRETE 0.42 0.2 -0.35 0.14 0.4 0.4"
+      - "BLACK_CONCRETE -0.42 0.2 -0.35 0.14 0.4 0.4"
+      - "SMOOTH_SANDSTONE 0 0.42 0.05 0.7 0.46 0.6"
+      - "MAGENTA_CONCRETE 0 0.42 0.05 0.12 0.47 0.61"
+      - "ORANGE_TERRACOTTA 0.05 0.84 0.05 0.54 0.36 0.5"
+      - "LIGHT_BLUE_CONCRETE 0.05 0.84 0.05 0.1 0.37 0.51"
+      - "SMOOTH_SANDSTONE -0.03 1.14 0 0.38 0.24 0.36"
+      - "WHITE_CONCRETE -0.03 1.14 0 0.39 0.07 0.37"
+    boite_aux_lettres:
+      - "SPRUCE_PLANKS 0 0.4 0 0.14 0.8 0.14"
+      - "PURPLE_CONCRETE 0 0.98 0 0.5 0.4 0.8"
+      - "PURPLE_CONCRETE 0 1.21 0 0.36 0.1 0.8"
+      - "BLACK_CONCRETE 0 1 0.4 0.36 0.26 0.05"
+      - "WHITE_CONCRETE 0.03 0.98 0.46 0.28 0.18 0.2"
+      - "MAGENTA_CONCRETE 0.3 1.2 -0.1 0.06 0.44 0.07"
+      - "MAGENTA_CONCRETE 0.3 1.36 0.05 0.06 0.14 0.26"
+    colis_eclos:                   # carton ouvert, bouquet de cristaux
+      - "SMOOTH_SANDSTONE 0 0.35 0 1.1 0.7 1.1"
+      - "MAGENTA_CONCRETE 0 0.35 0 0.16 0.72 1.12"
+      - "SMOOTH_SANDSTONE 0.72 0.72 0 0.4 0.07 1"
+      - "SMOOTH_SANDSTONE -0.72 0.72 0 0.4 0.07 1"
+      - "AMETHYST_BLOCK 0 1.25 0 0.36 1.4 0.36"
+      - "PINK_CONCRETE 0 2.02 0 0.2 0.2 0.2"
+      - "AMETHYST_BLOCK 0.3 1 0.2 0.26 0.9 0.26 20"
+      - "LIGHT_BLUE_CONCRETE -0.3 1.05 0.15 0.24 1 0.24 15"
+      - "LIGHT_BLUE_CONCRETE 0.28 1 -0.25 0.24 0.9 0.24 -20"
+      - "AMETHYST_BLOCK -0.28 0.95 -0.25 0.26 0.8 0.26 -20"
+  q:
+    remplace: {LIGHT_BLUE_CONCRETEx7-460c: lettres_en_rafale, YELLOW_CONCRETEx3-93de: lettres_en_rafale, YELLOW_CONCRETEx7-9336: lettres_en_rafale}
+  w:
+    remplace: {WHITE_CONCRETEx4-61fc: drone}
+    effets:
+      - {quand: touche, anim: tombe, modele: colis_fragile, taille: 0.8, duree: 14}
+  e:
+    effets:
+      - {quand: ruee, anim: traine, modele: diable_charge, n: 3, taille: 0.7}
+      - {quand: lancer, anim: ronde, modele: colis_fragile, n: 3, taille: 0.35, duree: 80}
+  r:
+    effets:
+      - {quand: impact, anim: jaillit, modele: colis_eclos, taille: 1.7, duree: 30}
+      - {quand: impact, anim: fonce, modele: boite_aux_lettres, n: 8, taille: 0.8}

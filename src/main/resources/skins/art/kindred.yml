@@ -1,0 +1,202 @@
+# Kindred : les contes du coin du feu et les fables de la forêt
+braise:
+  idee: "Conteuse de braise : veillée au coin du feu, plume brûlante, dragon de papier et grand livre ouvert"
+  base:
+    verre: [RED_STAINED_GLASS, ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [BLACK_CONCRETE, RED_CONCRETE, ORANGE_CONCRETE]
+    lumiere: SHROOMLIGHT
+    debris: [MAGMA_BLOCK, ORANGE_CONCRETE]
+    objets: [WRITTEN_BOOK, FEATHER]
+    arme: GOLDEN
+    son: "item.book.page_turn 0.8"
+  modeles:
+    plume_braise:             # la pointe vers l'avant
+      - "BLACK_CONCRETE 0 0.4 0.62 0.07 0.07 0.3"
+      - "SHROOMLIGHT 0 0.4 0.8 0.1 0.1 0.14"
+      - "WHITE_CONCRETE 0 0.4 0 0.08 0.08 1.1"
+      - "RED_CONCRETE 0 0.42 -0.1 0.36 0.06 0.7"
+      - "ORANGE_CONCRETE 0 0.43 -0.3 0.46 0.06 0.5"
+      - "YELLOW_CONCRETE 0 0.44 -0.6 0.3 0.06 0.34"
+    encrier:
+      - "BLUE_CONCRETE 0 0.28 0 0.64 0.5 0.64"
+      - "BLUE_CONCRETE 0 0.58 0 0.4 0.14 0.4"
+      - "GOLD_BLOCK 0 0.68 0 0.5 0.08 0.5"
+      - "BLACK_CONCRETE 0 0.71 0 0.34 0.06 0.34"
+      - "WHITE_CONCRETE 0.06 1 -0.04 0.06 0.7 0.06 -20"
+      - "RED_CONCRETE 0.06 1.2 -0.11 0.26 0.56 0.06 -20"
+      - "WHITE_CONCRETE 0 0.28 0.33 0.36 0.24 0.04"
+    feu_de_veillee:
+      - "SPRUCE_LOG 0 0.12 0 1 0.2 0.22"
+      - "SPRUCE_LOG 0 0.16 0 0.22 0.2 1"
+      - "ORANGE_CONCRETE 0 0.5 0 0.44 0.5 0.44"
+      - "RED_CONCRETE 0.2 0.42 0.12 0.24 0.4 0.24"
+      - "RED_CONCRETE -0.2 0.42 -0.12 0.24 0.4 0.24"
+      - "YELLOW_CONCRETE 0 0.86 0 0.24 0.4 0.24"
+      - "GRAY_CONCRETE 0.45 0.08 0.45 0.24 0.16 0.24"
+      - "GRAY_CONCRETE -0.45 0.08 0.45 0.24 0.16 0.24"
+      - "GRAY_CONCRETE 0.45 0.08 -0.45 0.24 0.16 0.24"
+      - "GRAY_CONCRETE -0.45 0.08 -0.45 0.24 0.16 0.24"
+    fauteuil:
+      - "RED_WOOL 0 0.34 0 0.9 0.34 0.8"
+      - "RED_WOOL 0 0.86 -0.34 0.9 0.8 0.2 -8"
+      - "RED_CONCRETE 0.44 0.55 0 0.2 0.4 0.84"
+      - "RED_CONCRETE -0.44 0.55 0 0.2 0.4 0.84"
+      - "GOLD_BLOCK 0 1.3 -0.4 0.5 0.12 0.16"
+      - "ORANGE_WOOL 0 0.58 0.02 0.6 0.14 0.6"
+      - "SPRUCE_PLANKS 0.36 0.08 0.3 0.12 0.18 0.12"
+      - "SPRUCE_PLANKS -0.36 0.08 0.3 0.12 0.18 0.12"
+      - "SPRUCE_PLANKS 0.36 0.08 -0.3 0.12 0.18 0.12"
+      - "SPRUCE_PLANKS -0.36 0.08 -0.3 0.12 0.18 0.12"
+    dragon_papier:            # il file la gueule en avant, corps en accordéon
+      - "RED_CONCRETE 0 0.75 0.9 0.8 0.42 0.7"
+      - "RED_CONCRETE 0 0.72 1.5 0.6 0.26 0.7"
+      - "ORANGE_CONCRETE 0 0.36 1.35 0.54 0.14 0.8 18"
+      - "WHITE_CONCRETE 0.22 0.54 1.76 0.1 0.18 0.1"
+      - "WHITE_CONCRETE -0.22 0.54 1.76 0.1 0.18 0.1"
+      - "YELLOW_CONCRETE 0.28 1.02 1.1 0.2 0.22 0.22"
+      - "YELLOW_CONCRETE -0.28 1.02 1.1 0.2 0.22 0.22"
+      - "GOLD_BLOCK 0.32 1.14 0.65 0.1 0.12 0.6 -30"
+      - "GOLD_BLOCK -0.32 1.14 0.65 0.1 0.12 0.6 -30"
+      - "YELLOW_CONCRETE 0 0.72 0.4 0.86 0.7 0.18"
+      - "RED_CONCRETE 0 0.72 0.15 0.74 0.58 0.3"
+      - "ORANGE_CONCRETE 0 0.72 -0.14 0.76 0.62 0.2"
+      - "RED_CONCRETE 0 0.72 -0.42 0.62 0.48 0.34"
+      - "ORANGE_CONCRETE 0 0.72 -0.7 0.62 0.5 0.18"
+      - "YELLOW_CONCRETE 0 0.72 -1.1 0.34 0.3 0.7"
+    grand_livre:              # livre ouvert en l'air, six chandelles sur le bord
+      - "RED_CONCRETE 0 2.2 0.5 1.5 0.1 1.06 -22"
+      - "RED_CONCRETE 0 2.2 -0.5 1.5 0.1 1.06 22"
+      - "WHITE_CONCRETE 0 2.3 0.49 1.36 0.12 0.92 -22"
+      - "WHITE_CONCRETE 0 2.3 -0.49 1.36 0.12 0.92 22"
+      - "WHITE_CONCRETE 2.5 0.4 0 0.24 0.8 0.24"
+      - "WHITE_CONCRETE -2.5 0.4 0 0.24 0.8 0.24"
+      - "WHITE_CONCRETE 1.25 0.4 2.165 0.24 0.8 0.24"
+      - "WHITE_CONCRETE -1.25 0.4 2.165 0.24 0.8 0.24"
+      - "WHITE_CONCRETE 1.25 0.4 -2.165 0.24 0.8 0.24"
+      - "WHITE_CONCRETE -1.25 0.4 -2.165 0.24 0.8 0.24"
+      - "SHROOMLIGHT 2.5 0.95 0 0.15 0.3 0.15"
+      - "SHROOMLIGHT -2.5 0.95 0 0.15 0.3 0.15"
+      - "SHROOMLIGHT 1.25 0.95 2.165 0.15 0.3 0.15"
+      - "SHROOMLIGHT -1.25 0.95 2.165 0.15 0.3 0.15"
+      - "SHROOMLIGHT 1.25 0.95 -2.165 0.15 0.3 0.15"
+      - "SHROOMLIGHT -1.25 0.95 -2.165 0.15 0.3 0.15"
+  q:
+    projectile: {modele: plume_braise, taille: 1.1}
+    effets:
+      - {quand: ruee, anim: traine, modele: encrier, n: 3, taille: 0.6}
+  w:
+    effets:
+      - {quand: zone, anim: couronne, modele: feu_de_veillee, n: 7, taille: 0.8}
+      - {quand: touche, anim: envole, modele: encrier, taille: 0.6}
+  e:
+    projectile: {modele: plume_braise, taille: 1.4}
+    remplace: {BLACK_CONCRETEx12-265d: dragon_papier}
+    effets:
+      - {quand: lancer, anim: porte, modele: feu_de_veillee, taille: 0.6}
+  r:
+    remplace: {WHITE_CONCRETEx18-4a3f: grand_livre}
+    effets:
+      - {quand: impact, anim: jaillit, modele: fauteuil, n: 3, taille: 1.1, duree: 26}
+
+automne:
+  idee: "Conteuse d'automne : fables de la forêt, hérisson boulet, hiboux qui écoutent et renard gourmand"
+  base:
+    verre: [BROWN_STAINED_GLASS, ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [BROWN_TERRACOTTA, ORANGE_TERRACOTTA, HAY_BLOCK]
+    lumiere: SHROOMLIGHT
+    debris: [OAK_LEAVES, HAY_BLOCK]
+    objets: [BROWN_MUSHROOM, WHEAT]
+    arme: WOODEN
+    son: "block.azalea_leaves.break 0.8"
+  modeles:
+    herisson:
+      - "BROWN_CONCRETE 0 0.36 -0.1 0.66 0.56 0.7"
+      - "SMOOTH_SANDSTONE 0 0.26 0.34 0.44 0.34 0.34"
+      - "SMOOTH_SANDSTONE 0 0.2 0.56 0.2 0.18 0.2"
+      - "BLACK_CONCRETE 0 0.23 0.68 0.1 0.1 0.08"
+      - "BLACK_CONCRETE 0.14 0.34 0.5 0.08 0.08 0.06"
+      - "BLACK_CONCRETE -0.14 0.34 0.5 0.08 0.08 0.06"
+      - "SPRUCE_LOG 0 0.7 0 0.5 0.24 0.08 -30"
+      - "SPRUCE_LOG 0 0.66 -0.24 0.56 0.26 0.08 -40"
+      - "SPRUCE_LOG 0 0.5 -0.46 0.5 0.28 0.08 -60"
+      - "RED_CONCRETE 0.12 0.82 -0.12 0.2 0.2 0.2"
+      - "GREEN_CONCRETE 0.12 0.94 -0.12 0.12 0.05 0.06"
+    hibou_souche:
+      - "SPRUCE_LOG 0 0.2 0 0.7 0.4 0.7"
+      - "BIRCH_PLANKS 0 0.41 0 0.6 0.04 0.6"
+      - "BROWN_CONCRETE 0 0.78 0 0.5 0.7 0.42"
+      - "SMOOTH_SANDSTONE 0 0.66 0.19 0.34 0.36 0.1"
+      - "YELLOW_CONCRETE 0.13 0.98 0.2 0.18 0.18 0.08"
+      - "YELLOW_CONCRETE -0.13 0.98 0.2 0.18 0.18 0.08"
+      - "BLACK_CONCRETE 0.13 0.98 0.24 0.08 0.1 0.05"
+      - "BLACK_CONCRETE -0.13 0.98 0.24 0.08 0.1 0.05"
+      - "ORANGE_CONCRETE 0 0.88 0.25 0.08 0.12 0.1"
+      - "BROWN_CONCRETE 0.18 1.2 0 0.12 0.2 0.12"
+      - "BROWN_CONCRETE -0.18 1.2 0 0.12 0.2 0.12"
+    gland:
+      - "ORANGE_TERRACOTTA 0 0.4 0 0.44 0.56 0.44"
+      - "ORANGE_TERRACOTTA 0 0.1 0 0.2 0.12 0.2"
+      - "BROWN_CONCRETE 0 0.72 0 0.6 0.2 0.6"
+      - "BROWN_CONCRETE 0 0.86 0 0.4 0.12 0.4"
+      - "SPRUCE_LOG 0 1 0 0.1 0.24 0.1"
+      - "YELLOW_TERRACOTTA 0.1 0.44 0.21 0.1 0.36 0.05"
+    renard:                   # museau vers l'avant, queue en panache
+      - "ORANGE_CONCRETE 0 0.7 0.7 0.9 0.74 0.7"
+      - "WHITE_CONCRETE 0 0.48 0.8 0.92 0.26 0.56"
+      - "ORANGE_CONCRETE 0 0.64 1.25 0.4 0.22 0.5"
+      - "WHITE_CONCRETE 0 0.42 1.2 0.36 0.14 0.5 14"
+      - "BLACK_CONCRETE 0 0.72 1.52 0.16 0.14 0.1"
+      - "BLACK_CONCRETE 0.24 0.82 1.05 0.13 0.16 0.06"
+      - "BLACK_CONCRETE -0.24 0.82 1.05 0.13 0.16 0.06"
+      - "ORANGE_CONCRETE 0.3 1.2 0.6 0.26 0.36 0.14"
+      - "ORANGE_CONCRETE -0.3 1.2 0.6 0.26 0.36 0.14"
+      - "BLACK_CONCRETE 0.3 1.42 0.6 0.16 0.14 0.13"
+      - "BLACK_CONCRETE -0.3 1.42 0.6 0.16 0.14 0.13"
+      - "GREEN_WOOL 0 0.6 0.28 0.86 0.6 0.2"
+      - "ORANGE_CONCRETE 0 0.6 -0.2 0.6 0.5 0.8"
+      - "ORANGE_CONCRETE 0 0.7 -0.95 0.5 0.46 0.8 10"
+      - "WHITE_CONCRETE 0 0.8 -1.5 0.38 0.36 0.4 10"
+    vieux_chene:              # couronne de feuilles en l'air, six champignons sur le bord
+      - "ORANGE_CONCRETE 0 2.08 0 2 0.4 1.6"
+      - "RED_CONCRETE 0.5 2.32 0.2 0.9 0.4 1"
+      - "YELLOW_CONCRETE -0.5 2.3 -0.2 0.9 0.36 1"
+      - "BROWN_CONCRETE 0 1.7 0 0.4 0.5 0.4"
+      - "SMOOTH_SANDSTONE 2.5 0.25 0 0.2 0.5 0.2"
+      - "SMOOTH_SANDSTONE -2.5 0.25 0 0.2 0.5 0.2"
+      - "SMOOTH_SANDSTONE 1.25 0.25 2.165 0.2 0.5 0.2"
+      - "SMOOTH_SANDSTONE -1.25 0.25 2.165 0.2 0.5 0.2"
+      - "SMOOTH_SANDSTONE 1.25 0.25 -2.165 0.2 0.5 0.2"
+      - "SMOOTH_SANDSTONE -1.25 0.25 -2.165 0.2 0.5 0.2"
+      - "RED_CONCRETE 2.5 0.6 0 0.5 0.24 0.5"
+      - "RED_CONCRETE -2.5 0.6 0 0.5 0.24 0.5"
+      - "RED_CONCRETE 1.25 0.6 2.165 0.5 0.24 0.5"
+      - "RED_CONCRETE -1.25 0.6 2.165 0.5 0.24 0.5"
+      - "RED_CONCRETE 1.25 0.6 -2.165 0.5 0.24 0.5"
+      - "RED_CONCRETE -1.25 0.6 -2.165 0.5 0.24 0.5"
+    champignon_conteur:
+      - "SMOOTH_SANDSTONE 0 0.35 0 0.44 0.7 0.44"
+      - "RED_CONCRETE 0 0.78 0 1 0.26 1"
+      - "RED_CONCRETE 0 0.98 0 0.66 0.2 0.66"
+      - "WHITE_CONCRETE 0.3 0.92 0.3 0.2 0.08 0.2"
+      - "WHITE_CONCRETE -0.34 0.92 0.1 0.18 0.08 0.18"
+      - "WHITE_CONCRETE 0.05 1.08 -0.05 0.24 0.06 0.24"
+      - "WHITE_CONCRETE 0.15 0.79 0.49 0.18 0.14 0.06"
+      - "BLACK_CONCRETE 0.1 0.44 0.22 0.07 0.1 0.04"
+      - "BLACK_CONCRETE -0.1 0.44 0.22 0.07 0.1 0.04"
+      - "SPRUCE_PLANKS 0.2 0.05 0.35 0.5 0.1 0.3"
+  q:
+    projectile: {modele: herisson, taille: 1, roule: true}
+    effets:
+      - {quand: lancer, anim: fonce, modele: gland, n: 4, taille: 0.5}
+  w:
+    effets:
+      - {quand: zone, anim: couronne, modele: hibou_souche, n: 6, taille: 0.9}
+      - {quand: coup, anim: eclate, modele: gland, n: 2, taille: 0.6}
+  e:
+    projectile: {modele: herisson, taille: 1.2, roule: true}
+    remplace: {BLACK_CONCRETEx12-265d: renard}
+  r:
+    remplace: {WHITE_CONCRETEx18-4a3f: vieux_chene}
+    effets:
+      - {quand: impact, anim: tombe, modele: champignon_conteur, n: 4, taille: 1, duree: 24}
+      - {quand: lancer, anim: porte, modele: hibou_souche, taille: 0.8}

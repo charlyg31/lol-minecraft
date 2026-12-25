@@ -1,0 +1,232 @@
+# Irelia : jonglerie de feu sous le chapiteau, puis jonglerie au fond de l'eau
+braise:
+  idee: "Jongleuse de braise : torches enflammées, cerceaux de feu, monocycle et piste de cirque"
+  base:
+    verre: [RED_STAINED_GLASS, ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [RED_CONCRETE, ORANGE_CONCRETE, YELLOW_CONCRETE]
+    lumiere: SHROOMLIGHT
+    debris: [ORANGE_CONCRETE, COAL_BLOCK]
+    objets: [TORCH, FIRE_CHARGE]
+    arme: COPPER
+    son: "item.firecharge.use 1.3"
+  modeles:
+    torche:
+      - "SPRUCE_PLANKS 0 0.7 0 0.16 1.4 0.14"
+      - "GOLD_BLOCK 0 0.1 0 0.22 0.14 0.2"
+      - "GOLD_BLOCK 0 1.38 0 0.32 0.16 0.2"
+      - "RED_CONCRETE 0 1.62 0 0.44 0.34 0.22"
+      - "ORANGE_CONCRETE 0.04 1.86 0 0.32 0.3 0.2"
+      - "YELLOW_CONCRETE -0.03 2.05 0 0.16 0.3 0.16"
+      - "YELLOW_CONCRETE 0 1.6 0 0.2 0.24 0.26"
+    ronde_torches:
+      - "SPRUCE_PLANKS 1.1 0.5 0 0.14 1 0.14"
+      - "ORANGE_CONCRETE 1.1 1.2 0 0.26 0.4 0.26"
+      - "SPRUCE_PLANKS -1.1 0.5 0 0.14 1 0.14"
+      - "ORANGE_CONCRETE -1.1 1.2 0 0.26 0.4 0.26"
+      - "SPRUCE_PLANKS 0 0.5 1.1 0.14 1 0.14"
+      - "ORANGE_CONCRETE 0 1.2 1.1 0.26 0.4 0.26"
+      - "SPRUCE_PLANKS 0 0.5 -1.1 0.14 1 0.14"
+      - "ORANGE_CONCRETE 0 1.2 -1.1 0.26 0.4 0.26"
+      - "SPRUCE_PLANKS 0.78 0.5 0.78 0.14 1 0.14"
+      - "YELLOW_CONCRETE 0.78 1.2 0.78 0.26 0.4 0.26"
+      - "SPRUCE_PLANKS -0.78 0.5 0.78 0.14 1 0.14"
+      - "YELLOW_CONCRETE -0.78 1.2 0.78 0.26 0.4 0.26"
+      - "SPRUCE_PLANKS 0.78 0.5 -0.78 0.14 1 0.14"
+      - "YELLOW_CONCRETE 0.78 1.2 -0.78 0.26 0.4 0.26"
+      - "SPRUCE_PLANKS -0.78 0.5 -0.78 0.14 1 0.14"
+      - "YELLOW_CONCRETE -0.78 1.2 -0.78 0.26 0.4 0.26"
+    eventail_torches:
+      - "SPRUCE_PLANKS 0 0 -0.3 0.14 0.1 1.5"
+      - "ORANGE_CONCRETE 0 0 0.75 0.34 0.18 0.6"
+      - "YELLOW_CONCRETE 0 0.01 1.15 0.18 0.14 0.36"
+      - "SPRUCE_PLANKS 0.7 0 -0.5 0.14 0.1 1.5"
+      - "RED_CONCRETE 0.7 0 0.55 0.34 0.18 0.6"
+      - "YELLOW_CONCRETE 0.7 0.01 0.95 0.18 0.14 0.36"
+      - "SPRUCE_PLANKS -0.7 0 -0.5 0.14 0.1 1.5"
+      - "RED_CONCRETE -0.7 0 0.55 0.34 0.18 0.6"
+      - "YELLOW_CONCRETE -0.7 0.01 0.95 0.18 0.14 0.36"
+      - "SPRUCE_PLANKS 1.4 0 -0.8 0.14 0.1 1.5"
+      - "ORANGE_CONCRETE 1.4 0 0.25 0.34 0.18 0.6"
+      - "YELLOW_CONCRETE 1.4 0.01 0.65 0.18 0.14 0.36"
+      - "SPRUCE_PLANKS -1.4 0 -0.8 0.14 0.1 1.5"
+      - "ORANGE_CONCRETE -1.4 0 0.25 0.34 0.18 0.6"
+      - "YELLOW_CONCRETE -1.4 0.01 0.65 0.18 0.14 0.36"
+    piste:
+      - "RED_CONCRETE 2.9 0.4 0 0.3 0.8 0.9"
+      - "ORANGE_CONCRETE 2.9 1.05 0 0.24 0.5 0.36"
+      - "RED_CONCRETE -2.9 0.4 0 0.3 0.8 0.9"
+      - "ORANGE_CONCRETE -2.9 1.05 0 0.24 0.5 0.36"
+      - "RED_CONCRETE 0 0.4 2.9 0.9 0.8 0.3"
+      - "ORANGE_CONCRETE 0 1.05 2.9 0.36 0.5 0.24"
+      - "RED_CONCRETE 0 0.4 -2.9 0.9 0.8 0.3"
+      - "ORANGE_CONCRETE 0 1.05 -2.9 0.36 0.5 0.24"
+      - "WHITE_CONCRETE 2.05 0.4 2.05 0.55 0.8 0.55"
+      - "YELLOW_CONCRETE 2.05 1.05 2.05 0.3 0.5 0.3"
+      - "WHITE_CONCRETE -2.05 0.4 2.05 0.55 0.8 0.55"
+      - "YELLOW_CONCRETE -2.05 1.05 2.05 0.3 0.5 0.3"
+      - "WHITE_CONCRETE 2.05 0.4 -2.05 0.55 0.8 0.55"
+      - "YELLOW_CONCRETE 2.05 1.05 -2.05 0.3 0.5 0.3"
+      - "WHITE_CONCRETE -2.05 0.4 -2.05 0.55 0.8 0.55"
+      - "YELLOW_CONCRETE -2.05 1.05 -2.05 0.3 0.5 0.3"
+    cerceau:
+      - "GRAY_CONCRETE 0 0.05 0 0.7 0.1 0.5"
+      - "GRAY_CONCRETE 0 0.2 0 0.1 0.3 0.1"
+      - "ORANGE_CONCRETE 0 0.42 0 0.8 0.16 0.16"
+      - "ORANGE_CONCRETE 0 1.98 0 0.8 0.16 0.16"
+      - "ORANGE_CONCRETE 0.78 1.2 0 0.16 0.8 0.16"
+      - "ORANGE_CONCRETE -0.78 1.2 0 0.16 0.8 0.16"
+      - "RED_CONCRETE 0.55 0.65 0 0.34 0.34 0.18"
+      - "RED_CONCRETE -0.55 0.65 0 0.34 0.34 0.18"
+      - "RED_CONCRETE 0.55 1.75 0 0.34 0.34 0.18"
+      - "RED_CONCRETE -0.55 1.75 0 0.34 0.34 0.18"
+      - "YELLOW_CONCRETE 0 2.18 0 0.24 0.28 0.12"
+      - "YELLOW_CONCRETE 0.62 2.02 0 0.18 0.26 0.12"
+      - "YELLOW_CONCRETE -0.62 2.02 0 0.18 0.26 0.12"
+      - "YELLOW_CONCRETE 0.94 1.35 0 0.18 0.28 0.12"
+      - "YELLOW_CONCRETE -0.94 1.35 0 0.18 0.28 0.12"
+    monocycle:
+      - "BLACK_CONCRETE 0 0.4 0 0.12 0.8 0.44"
+      - "BLACK_CONCRETE 0 0.4 0 0.118 0.44 0.8"
+      - "YELLOW_CONCRETE 0 0.4 0 0.14 0.34 0.34"
+      - "RED_CONCRETE 0.13 0.72 0 0.06 0.8 0.08"
+      - "RED_CONCRETE -0.13 0.72 0 0.06 0.8 0.08"
+      - "RED_CONCRETE 0 1.12 0 0.32 0.1 0.12"
+      - "GRAY_CONCRETE 0 1.28 0 0.08 0.24 0.08"
+      - "RED_CONCRETE 0 1.44 0 0.28 0.12 0.6"
+      - "GRAY_CONCRETE 0.24 0.25 0.12 0.22 0.06 0.18"
+      - "GRAY_CONCRETE -0.24 0.55 -0.12 0.22 0.06 0.18"
+  q:
+    effets:
+      - {quand: ruee, anim: traine, modele: cerceau, n: 3, taille: 0.9}
+      - {quand: touche, anim: eclate, modele: torche, taille: 0.6}
+  w:
+    remplace: {IRON_BLOCKx8-87b3: ronde_torches}
+    effets:
+      - {quand: lancer, anim: porte, modele: monocycle, taille: 0.8, duree: 30}
+  e:
+    remplace: {IRON_BLOCKx5-6be9: torche}
+    effets:
+      - {quand: touche, anim: envole, modele: monocycle, taille: 0.6}
+  r:
+    remplace: {IRON_BLOCKx14-f950: eventail_torches, IRON_BLOCKx18-a16a: piste}
+    son: "entity.firework_rocket.large_blast 0.9"
+    effets:
+      - {quand: impact, anim: jaillit, modele: cerceau, n: 4, taille: 1, duree: 30}
+
+corail:
+  idee: "Jongleuse des coraux : otarie au ballon, espadon planté, sardines volantes et ronde de dauphins"
+  base:
+    verre: [BLUE_STAINED_GLASS, CYAN_STAINED_GLASS, PINK_STAINED_GLASS]
+    blocs: [BLUE_CONCRETE, CYAN_CONCRETE, PINK_CONCRETE]
+    lumiere: SEA_LANTERN
+    debris: [BRAIN_CORAL_BLOCK, TUBE_CORAL_BLOCK]
+    objets: [TROPICAL_FISH, NAUTILUS_SHELL]
+    arme: DIAMOND
+    son: "entity.dolphin.play 1.1"
+  modeles:
+    espadon:
+      - "LIGHT_GRAY_CONCRETE 0 0.4 0 0.09 0.8 0.08"
+      - "BLUE_CONCRETE 0 1 0 0.3 0.5 0.2"
+      - "BLUE_CONCRETE 0 1.45 0 0.24 0.5 0.18"
+      - "BLUE_CONCRETE 0 1.8 0 0.14 0.4 0.13"
+      - "WHITE_CONCRETE -0.1 1.15 0 0.14 0.7 0.21"
+      - "CYAN_CONCRETE 0.26 1.2 0 0.26 0.3 0.06"
+      - "CYAN_CONCRETE 0 2.02 0 0.62 0.14 0.07"
+      - "CYAN_CONCRETE 0.26 2.14 0 0.14 0.14 0.07"
+      - "CYAN_CONCRETE -0.26 2.14 0 0.14 0.14 0.07"
+      - "BLACK_CONCRETE 0.02 0.86 0 0.08 0.08 0.23"
+    sardine:
+      - "LIGHT_GRAY_CONCRETE 0 0.2 0.05 0.2 0.32 0.7"
+      - "BLUE_CONCRETE 0 0.35 0.02 0.16 0.12 0.6"
+      - "LIGHT_GRAY_CONCRETE 0 0.2 0.44 0.16 0.2 0.16"
+      - "CYAN_CONCRETE 0 0.34 -0.42 0.08 0.24 0.24 35"
+      - "CYAN_CONCRETE 0 0.08 -0.42 0.08 0.24 0.24 -35"
+      - "BLACK_CONCRETE 0 0.25 0.4 0.22 0.07 0.07"
+    dauphins:
+      - "CYAN_CONCRETE 1.1 0.9 0 0.26 0.3 0.8"
+      - "WHITE_CONCRETE 1.1 0.86 0.48 0.14 0.13 0.3"
+      - "CYAN_CONCRETE 1.1 1.14 -0.02 0.08 0.26 0.2"
+      - "CYAN_CONCRETE 1.1 0.9 -0.5 0.44 0.09 0.24"
+      - "BLUE_CONCRETE -1.1 0.6 0 0.26 0.3 0.8"
+      - "WHITE_CONCRETE -1.1 0.56 -0.48 0.14 0.13 0.3"
+      - "BLUE_CONCRETE -1.1 0.84 0.02 0.08 0.26 0.2"
+      - "BLUE_CONCRETE -1.1 0.6 0.5 0.44 0.09 0.24"
+      - "CYAN_CONCRETE 0 0.6 1.1 0.8 0.3 0.26"
+      - "WHITE_CONCRETE -0.48 0.56 1.1 0.3 0.13 0.14"
+      - "CYAN_CONCRETE 0.02 0.84 1.1 0.2 0.26 0.08"
+      - "CYAN_CONCRETE 0.5 0.6 1.1 0.24 0.09 0.44"
+      - "BLUE_CONCRETE 0 0.9 -1.1 0.8 0.3 0.26"
+      - "WHITE_CONCRETE 0.48 0.86 -1.1 0.3 0.13 0.14"
+      - "BLUE_CONCRETE -0.02 1.14 -1.1 0.2 0.26 0.08"
+      - "BLUE_CONCRETE -0.5 0.9 -1.1 0.24 0.09 0.44"
+    banc:
+      - "CYAN_CONCRETE 0 0 0.6 0.36 0.2 1"
+      - "ORANGE_CONCRETE 0 0 -0.02 0.5 0.09 0.3"
+      - "BLACK_CONCRETE 0 0.02 0.95 0.4 0.08 0.1"
+      - "PINK_CONCRETE 0.7 0 0.3 0.36 0.2 1"
+      - "YELLOW_CONCRETE 0.7 0 -0.32 0.5 0.09 0.3"
+      - "BLACK_CONCRETE 0.7 0.02 0.65 0.4 0.08 0.1"
+      - "PINK_CONCRETE -0.7 0 0.3 0.36 0.2 1"
+      - "YELLOW_CONCRETE -0.7 0 -0.32 0.5 0.09 0.3"
+      - "BLACK_CONCRETE -0.7 0.02 0.65 0.4 0.08 0.1"
+      - "CYAN_CONCRETE 1.35 0 -0.2 0.36 0.2 1"
+      - "ORANGE_CONCRETE 1.35 0 -0.82 0.5 0.09 0.3"
+      - "BLACK_CONCRETE 1.35 0.02 0.15 0.4 0.08 0.1"
+      - "CYAN_CONCRETE -1.35 0 -0.2 0.36 0.2 1"
+      - "ORANGE_CONCRETE -1.35 0 -0.82 0.5 0.09 0.3"
+      - "BLACK_CONCRETE -1.35 0.02 0.15 0.4 0.08 0.1"
+    recif:
+      - "PINK_CONCRETE 2.9 0.6 0 0.22 1.2 0.24"
+      - "PINK_CONCRETE 2.9 0.95 0 0.2 0.22 0.9"
+      - "PINK_CONCRETE -2.9 0.6 0 0.22 1.2 0.24"
+      - "PINK_CONCRETE -2.9 0.95 0 0.2 0.22 0.9"
+      - "ORANGE_CONCRETE 0 0.6 2.9 0.24 1.2 0.22"
+      - "ORANGE_CONCRETE 0 0.95 2.9 0.9 0.22 0.2"
+      - "ORANGE_CONCRETE 0 0.6 -2.9 0.24 1.2 0.22"
+      - "ORANGE_CONCRETE 0 0.95 -2.9 0.9 0.22 0.2"
+      - "MAGENTA_CONCRETE 2.05 0.5 2.05 0.24 1 0.24"
+      - "MAGENTA_CONCRETE 2.05 0.7 2.05 0.7 0.2 0.22"
+      - "CYAN_CONCRETE -2.05 0.5 2.05 0.24 1 0.24"
+      - "CYAN_CONCRETE -2.05 0.7 2.05 0.7 0.2 0.22"
+      - "CYAN_CONCRETE 2.05 0.5 -2.05 0.24 1 0.24"
+      - "CYAN_CONCRETE 2.05 0.7 -2.05 0.7 0.2 0.22"
+      - "MAGENTA_CONCRETE -2.05 0.5 -2.05 0.24 1 0.24"
+      - "MAGENTA_CONCRETE -2.05 0.7 -2.05 0.7 0.2 0.22"
+    otarie:
+      - "GRAY_CONCRETE 0 0.25 -0.35 0.6 0.4 0.9"
+      - "GRAY_CONCRETE 0 0.6 0.1 0.5 0.7 0.44 -10"
+      - "GRAY_CONCRETE 0 1.05 0.2 0.4 0.36 0.44"
+      - "LIGHT_GRAY_CONCRETE 0 1.08 0.48 0.24 0.2 0.18"
+      - "BLACK_CONCRETE 0 1.16 0.58 0.1 0.09 0.06"
+      - "GRAY_CONCRETE 0.44 0.1 0.2 0.4 0.08 0.24"
+      - "GRAY_CONCRETE -0.44 0.1 0.2 0.4 0.08 0.24"
+      - "GRAY_CONCRETE 0 0.12 -0.95 0.6 0.09 0.34"
+      - "RED_CONCRETE 0 1.52 0.5 0.5 0.36 0.36"
+      - "WHITE_CONCRETE 0 1.52 0.5 0.2 0.5 0.4"
+      - "YELLOW_CONCRETE 0 1.52 0.5 0.36 0.38 0.5"
+    etoile_de_mer:
+      - "ORANGE_CONCRETE 0 0.6 0 0.36 0.36 0.18"
+      - "ORANGE_CONCRETE 0 0.95 0 0.2 0.44 0.15"
+      - "ORANGE_CONCRETE 0.36 0.65 0 0.42 0.2 0.15"
+      - "ORANGE_CONCRETE -0.36 0.65 0 0.42 0.2 0.15"
+      - "ORANGE_CONCRETE 0.2 0.3 0 0.2 0.44 0.15"
+      - "ORANGE_CONCRETE -0.2 0.3 0 0.2 0.44 0.15"
+      - "YELLOW_CONCRETE 0 0.62 0.06 0.14 0.14 0.12"
+      - "YELLOW_CONCRETE 0 0.92 0.05 0.07 0.16 0.1"
+  q:
+    effets:
+      - {quand: ruee, anim: traine, modele: sardine, n: 5, taille: 0.9}
+      - {quand: touche, anim: envole, modele: etoile_de_mer, taille: 0.7}
+  w:
+    remplace: {IRON_BLOCKx8-87b3: dauphins}
+    effets:
+      - {quand: touche, anim: eclate, modele: etoile_de_mer, taille: 0.8}
+  e:
+    remplace: {IRON_BLOCKx5-6be9: espadon}
+    effets:
+      - {quand: impact, anim: fonce, modele: sardine, n: 5, taille: 0.6}
+  r:
+    remplace: {IRON_BLOCKx14-f950: banc, IRON_BLOCKx18-a16a: recif}
+    son: "entity.dolphin.jump 0.8"
+    effets:
+      - {quand: impact, anim: jaillit, modele: otarie, taille: 1.4, duree: 40}

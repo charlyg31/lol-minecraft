@@ -1,0 +1,192 @@
+# Bard : deux accordeurs de pianos
+royal:
+  idee: "Accordeur de la cour : diapason d'or, tabouret de velours et piano à queue du palais"
+  base:
+    verre: [PURPLE_STAINED_GLASS, YELLOW_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [PURPLE_CONCRETE, GOLD_BLOCK, WHITE_CONCRETE]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [GOLD_BLOCK, WHITE_CONCRETE]
+    objets: [GOLDEN_HELMET, NOTE_BLOCK]
+    arme: GOLDEN
+    son: "block.note_block.harp 1.2"
+  modeles:
+    diapason:                      # fourche vers l'avant
+      - "GOLD_BLOCK 0.26 0 0.4 0.16 0.16 1.3"
+      - "GOLD_BLOCK -0.26 0 0.4 0.16 0.16 1.3"
+      - "GOLD_BLOCK 0 0 -0.3 0.68 0.17 0.2"
+      - "GOLD_BLOCK 0 0 -0.7 0.15 0.15 0.7"
+      - "PURPLE_CONCRETE 0 0 -1.05 0.26 0.26 0.26"
+      - "WHITE_STAINED_GLASS 0 0 0.6 0.3 0.4 0.8"
+    note_doree:
+      - "GOLD_BLOCK -0.25 0.15 0 0.32 0.24 0.2"
+      - "GOLD_BLOCK 0.3 0.15 0 0.32 0.24 0.2"
+      - "GOLD_BLOCK -0.13 0.6 0 0.08 0.8 0.1"
+      - "GOLD_BLOCK 0.42 0.6 0 0.08 0.8 0.1"
+      - "GOLD_BLOCK 0.15 0.95 0 0.63 0.18 0.12"
+    tabouret_velours:
+      - "GOLD_BLOCK 0.3 0.2 0.3 0.1 0.4 0.1"
+      - "GOLD_BLOCK -0.3 0.2 0.3 0.1 0.4 0.1"
+      - "GOLD_BLOCK 0.3 0.2 -0.3 0.1 0.4 0.1"
+      - "GOLD_BLOCK -0.3 0.2 -0.3 0.1 0.4 0.1"
+      - "DARK_OAK_PLANKS 0 0.44 0 0.9 0.1 0.9"
+      - "RED_WOOL 0 0.6 0 0.84 0.22 0.84"
+      - "GOLD_BLOCK 0 0.8 0 0.36 0.14 0.36"
+      - "GOLD_BLOCK 0.14 0.93 0.14 0.08 0.14 0.08"
+      - "GOLD_BLOCK -0.14 0.93 0.14 0.08 0.14 0.08"
+      - "GOLD_BLOCK 0.14 0.93 -0.14 0.08 0.14 0.08"
+      - "GOLD_BLOCK -0.14 0.93 -0.14 0.08 0.14 0.08"
+    porte_clavier:                 # arche en touches de piano
+      - "WHITE_CONCRETE 0.85 0.4 0 0.28 0.72 0.26"
+      - "WHITE_CONCRETE 0.85 1.16 0 0.28 0.72 0.26"
+      - "WHITE_CONCRETE 0.85 1.92 0 0.28 0.72 0.26"
+      - "WHITE_CONCRETE -0.85 0.4 0 0.28 0.72 0.26"
+      - "WHITE_CONCRETE -0.85 1.16 0 0.28 0.72 0.26"
+      - "WHITE_CONCRETE -0.85 1.92 0 0.28 0.72 0.26"
+      - "BLACK_CONCRETE 0.8 0.78 0.05 0.2 0.32 0.3"
+      - "BLACK_CONCRETE 0.8 1.54 0.05 0.2 0.32 0.3"
+      - "BLACK_CONCRETE -0.8 0.78 0.05 0.2 0.32 0.3"
+      - "BLACK_CONCRETE -0.8 1.54 0.05 0.2 0.32 0.3"
+      - "BLACK_CONCRETE 0 2.4 0 2.1 0.2 0.32"
+      - "GOLD_BLOCK 0 2.62 0 0.6 0.22 0.2"
+      - "YELLOW_STAINED_GLASS 0 1.15 0 1.4 2.26 0.06"
+    ecrin_couronne:                # vitrine de musée posée sur la cible figée
+      - "PURPLE_CONCRETE 0 0.06 0 1.3 0.12 1.3"
+      - "YELLOW_STAINED_GLASS 0 1.1 0 1.15 1.95 1.15"
+      - "GOLD_BLOCK 0 2.16 0 1.3 0.14 1.3"
+      - "GOLD_BLOCK 0 2.36 0 0.6 0.24 0.6"
+      - "GOLD_BLOCK 0.24 2.56 0.24 0.12 0.2 0.12"
+      - "GOLD_BLOCK -0.24 2.56 0.24 0.12 0.2 0.12"
+      - "GOLD_BLOCK 0.24 2.56 -0.24 0.12 0.2 0.12"
+      - "GOLD_BLOCK -0.24 2.56 -0.24 0.12 0.2 0.12"
+      - "RED_CONCRETE 0 2.38 0.29 0.14 0.14 0.08"
+    metronome:
+      - "DARK_OAK_PLANKS 0 0.12 0 0.8 0.24 0.6"
+      - "DARK_OAK_PLANKS 0 0.42 0 0.66 0.36 0.5"
+      - "DARK_OAK_PLANKS 0 0.77 0 0.5 0.34 0.42"
+      - "DARK_OAK_PLANKS 0 1.08 0 0.34 0.28 0.34"
+      - "WHITE_CONCRETE 0 0.66 0.24 0.22 0.8 0.08"
+      - "GOLD_BLOCK 0 0.8 0.32 0.06 1.1 0.05"
+      - "GOLD_BLOCK 0 1.02 0.34 0.22 0.16 0.1"
+    piano_a_queue:
+      - "BLACK_CONCRETE 0 0.75 -0.2 1.5 0.3 1.2"
+      - "BLACK_CONCRETE -0.3 0.75 -1.05 0.9 0.3 0.6"
+      - "WHITE_CONCRETE 0 0.78 0.56 1.36 0.1 0.36"
+      - "BLACK_CONCRETE 0 0.85 0.46 1.2 0.08 0.16"
+      - "BLACK_CONCRETE -0.55 1.35 -0.4 0.08 1 1.5"
+      - "GOLD_BLOCK 0.1 0.92 -0.35 1.1 0.06 0.9"
+      - "BLACK_CONCRETE 0.6 0.3 0.25 0.14 0.6 0.14"
+      - "BLACK_CONCRETE -0.6 0.3 0.25 0.14 0.6 0.14"
+      - "BLACK_CONCRETE -0.35 0.3 -1.05 0.14 0.6 0.14"
+      - "RED_WOOL 0 0.45 1.15 0.7 0.14 0.4"
+      - "GOLD_BLOCK 0 0.19 1.15 0.5 0.38 0.12"
+  q:
+    remplace: {GOLD_BLOCKx6-c554: diapason}
+    effets:
+      - {quand: touche, anim: envole, modele: note_doree, n: 2, taille: 0.6}
+  w:
+    remplace: {SMOOTH_SANDSTONEx5-3c0c: tabouret_velours}
+    effets:
+      - {quand: impact, anim: envole, modele: note_doree, n: 3, taille: 0.6}
+  e:
+    remplace: {GOLD_BLOCKx6-2364: porte_clavier, GOLD_BLOCKx6-766a: porte_clavier, GOLD_BLOCKx6-c554: diapason}
+  r:
+    remplace: {GOLD_BLOCKx6-c554: metronome, YELLOW_STAINED_GLASSx4-b307: ecrin_couronne}
+    effets:
+      - {quand: impact, anim: tombe, modele: piano_a_queue, taille: 1.8, duree: 24}
+      - {quand: zone, anim: couronne, modele: metronome, n: 6, taille: 0.6}
+
+tempete:
+  idee: "Accordeur de la tempête : corne de brume, orgue des nuages et accordéon qui souffle"
+  base:
+    verre: [GRAY_STAINED_GLASS, CYAN_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS]
+    blocs: [GRAY_CONCRETE, CYAN_CONCRETE, LIGHT_GRAY_CONCRETE]
+    lumiere: SEA_LANTERN
+    debris: [LIGHT_GRAY_WOOL, CYAN_CONCRETE]
+    objets: [GOAT_HORN, LIGHTNING_ROD]
+    arme: COPPER
+    son: "item.goat_horn.sound.2 1.3"
+  modeles:
+    corne_de_brume:                # pavillon vers l'avant
+      - "COPPER_BLOCK 0 0 -0.6 0.16 0.16 1"
+      - "COPPER_BLOCK 0 0 0.05 0.3 0.3 0.34"
+      - "COPPER_BLOCK 0 0 0.36 0.52 0.52 0.32"
+      - "COPPER_BLOCK 0 0 0.62 0.8 0.8 0.24"
+      - "BLACK_CONCRETE 0 0 0.73 0.6 0.6 0.06"
+      - "RED_CONCRETE 0 -0.02 -1.2 0.34 0.34 0.34"
+      - "WHITE_STAINED_GLASS 0 0 1.05 0.5 0.5 0.5"
+    nuage_orageux:
+      - "GRAY_WOOL 0 0.9 0 1.2 0.4 0.7"
+      - "LIGHT_GRAY_WOOL 0.2 1.2 0 0.7 0.4 0.6"
+      - "LIGHT_GRAY_WOOL -0.35 1.1 0.05 0.5 0.35 0.56"
+      - "YELLOW_CONCRETE 0.1 0.6 0 0.16 0.3 0.12"
+      - "YELLOW_CONCRETE 0 0.44 0 0.34 0.1 0.12"
+      - "YELLOW_CONCRETE -0.1 0.24 0 0.14 0.34 0.12"
+    parapluie:
+      - "SPRUCE_PLANKS 0 0.6 0 0.08 1.2 0.08"
+      - "SPRUCE_PLANKS 0 0.05 0.1 0.09 0.09 0.24"
+      - "CYAN_WOOL 0 0.98 0 1.3 0.12 0.8"
+      - "YELLOW_WOOL 0 0.97 0 0.8 0.13 1.3"
+      - "CYAN_WOOL 0 1.12 0 0.8 0.16 0.8"
+      - "YELLOW_WOOL 0 1.25 0 0.4 0.12 0.4"
+      - "RED_CONCRETE 0 1.38 0 0.08 0.16 0.08"
+    porte_orgue:                   # tuyaux d'orgue de hauteurs différentes
+      - "DARK_OAK_PLANKS 0.9 0.3 0 0.5 0.6 0.34"
+      - "DARK_OAK_PLANKS -0.9 0.3 0 0.5 0.6 0.34"
+      - "IRON_BLOCK 0.78 1.4 0 0.18 1.7 0.18"
+      - "IRON_BLOCK 1.02 1.6 0 0.18 2.1 0.18"
+      - "IRON_BLOCK -0.78 1.4 0 0.18 1.7 0.18"
+      - "IRON_BLOCK -1.02 1.6 0 0.18 2.1 0.18"
+      - "DARK_OAK_PLANKS 0 2.3 0 1.8 0.14 0.26"
+      - "IRON_BLOCK 0.5 2.55 0 0.16 0.4 0.16"
+      - "IRON_BLOCK 0.25 2.65 0 0.16 0.6 0.16"
+      - "IRON_BLOCK 0 2.75 0 0.16 0.8 0.16"
+      - "IRON_BLOCK -0.25 2.65 0 0.16 0.6 0.16"
+      - "IRON_BLOCK -0.5 2.55 0 0.16 0.4 0.16"
+      - "CYAN_STAINED_GLASS 0 1.12 0 1.35 2.2 0.06"
+    tourbillon:                    # tornade creuse autour de la cible
+      - "LIGHT_GRAY_STAINED_GLASS 0 0.25 0 0.8 0.36 0.8"
+      - "CYAN_STAINED_GLASS 0.06 0.7 0 0.95 0.36 0.95"
+      - "LIGHT_GRAY_STAINED_GLASS -0.05 1.15 0.04 1.1 0.36 1.1"
+      - "CYAN_STAINED_GLASS 0.05 1.6 -0.04 1.25 0.36 1.25"
+      - "LIGHT_GRAY_STAINED_GLASS 0 2.05 0 1.4 0.36 1.4"
+      - "WHITE_CONCRETE 0.5 0.9 0.4 0.24 0.05 0.24"
+      - "BLACK_CONCRETE -0.55 1.5 0.5 0.18 0.14 0.14"
+      - "WHITE_CONCRETE -0.4 2.4 0.3 0.26 0.05 0.26"
+    accordeon:                     # soufflet ouvert
+      - "RED_CONCRETE 0.75 0.55 0 0.3 1 0.6"
+      - "RED_CONCRETE -0.75 0.55 0 0.3 1 0.6"
+      - "WHITE_CONCRETE 0.5 0.55 0 0.12 0.84 0.5"
+      - "BLACK_CONCRETE 0.36 0.55 0 0.14 0.98 0.58"
+      - "WHITE_CONCRETE 0.2 0.55 0 0.16 0.84 0.5"
+      - "BLACK_CONCRETE 0 0.55 0 0.16 0.98 0.58"
+      - "WHITE_CONCRETE -0.2 0.55 0 0.16 0.84 0.5"
+      - "BLACK_CONCRETE -0.36 0.55 0 0.14 0.98 0.58"
+      - "WHITE_CONCRETE -0.5 0.55 0 0.12 0.84 0.5"
+      - "WHITE_CONCRETE 0.78 0.55 0.34 0.18 0.86 0.1"
+      - "BLACK_CONCRETE 0.74 0.72 0.39 0.1 0.12 0.06"
+      - "BLACK_CONCRETE 0.74 0.42 0.39 0.1 0.12 0.06"
+      - "GOLD_BLOCK -0.78 0.55 0.34 0.14 0.6 0.1"
+    girouette:                     # coq sur sa flèche
+      - "GRAY_CONCRETE 0 0.4 0 0.08 0.8 0.08"
+      - "GRAY_CONCRETE 0 0.55 0 0.9 0.07 0.07"
+      - "RED_CONCRETE 0.48 0.55 0 0.16 0.22 0.1"
+      - "COPPER_BLOCK 0 0.95 0 0.5 0.3 0.12"
+      - "COPPER_BLOCK 0.26 1.18 0 0.18 0.3 0.12"
+      - "RED_CONCRETE 0.27 1.38 0 0.2 0.12 0.08"
+      - "YELLOW_CONCRETE 0.41 1.2 0 0.14 0.08 0.08"
+      - "COPPER_BLOCK -0.32 1.15 0 0.18 0.44 0.1"
+  q:
+    remplace: {GOLD_BLOCKx6-c554: corne_de_brume}
+    effets:
+      - {quand: touche, anim: eclate, modele: nuage_orageux, taille: 0.7}
+  w:
+    remplace: {SMOOTH_SANDSTONEx5-3c0c: parapluie}
+    effets:
+      - {quand: impact, anim: envole, modele: parapluie, taille: 0.7}
+  e:
+    remplace: {GOLD_BLOCKx6-2364: porte_orgue, GOLD_BLOCKx6-766a: porte_orgue, GOLD_BLOCKx6-c554: corne_de_brume}
+  r:
+    remplace: {GOLD_BLOCKx6-c554: nuage_orageux, YELLOW_STAINED_GLASSx4-b307: tourbillon}
+    effets:
+      - {quand: impact, anim: tombe, modele: accordeon, taille: 2, duree: 24}
+      - {quand: zone, anim: couronne, modele: girouette, n: 6, taille: 0.7}

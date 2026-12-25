@@ -1,0 +1,199 @@
+# Kog'Maw : deux limonadiers, deux buvettes
+printemps:
+  idee: "Limonadier du printemps : citronnade maison, pailles rayées et buvette à parasol"
+  base:
+    verre: [LIME_STAINED_GLASS, YELLOW_STAINED_GLASS, WHITE_STAINED_GLASS]
+    blocs: [LIME_CONCRETE, YELLOW_CONCRETE, WHITE_CONCRETE]
+    lumiere: OCHRE_FROGLIGHT
+    debris: [YELLOW_CONCRETE, LIME_WOOL]
+    objets: [HONEY_BOTTLE, SUGAR]
+    arme: GOLDEN
+    son: "block.bubble_column.bubble_pop 1.2"
+  modeles:
+    citron_presse:
+      - "YELLOW_CONCRETE 0 0 0.3 0.8 0.8 0.8"
+      - "YELLOW_CONCRETE 0 0 0.3 0.6 0.6 1.1"
+      - "YELLOW_TERRACOTTA 0 0 0.92 0.26 0.26 0.24"
+      - "GREEN_CONCRETE 0 0.5 0.3 0.1 0.24 0.1"
+      - "LIME_CONCRETE 0.2 0.58 0.3 0.4 0.08 0.24"
+      - "YELLOW_STAINED_GLASS 0 0 -0.55 0.44 0.44 0.7"
+      - "WHITE_CONCRETE 0.12 0.1 -0.7 0.12 0.12 0.12"
+      - "YELLOW_STAINED_GLASS 0 0 -1.15 0.26 0.26 0.4"
+      - "YELLOW_CONCRETE 0 0 -1.5 0.16 0.16 0.2"
+    gobelet_paille:
+      - "WHITE_CONCRETE 0 0.22 0 0.5 0.44 0.5"
+      - "YELLOW_CONCRETE 0 0.46 0 0.56 0.22 0.56"
+      - "WHITE_CONCRETE 0 0.66 0 0.6 0.2 0.6"
+      - "LIME_CONCRETE 0 0.79 0 0.68 0.07 0.68"
+      - "RED_CONCRETE 0.1 0.94 0 0.1 0.24 0.1"
+      - "WHITE_CONCRETE 0.1 1.12 0 0.1 0.14 0.1"
+      - "RED_CONCRETE 0.18 1.23 0 0.26 0.1 0.1"
+      - "YELLOW_CONCRETE -0.3 0.9 0.1 0.08 0.36 0.36"
+      - "LIME_CONCRETE -0.3 0.22 0.26 0.08 0.2 0.04"
+    bouteille_qui_mousse:
+      - "LIME_CONCRETE 0 0 -0.4 0.7 0.7 1.1"
+      - "WHITE_CONCRETE 0 0 -0.4 0.74 0.74 0.44"
+      - "YELLOW_CONCRETE 0 0.36 -0.4 0.3 0.08 0.3"
+      - "LIME_CONCRETE 0 0 0.3 0.48 0.48 0.4"
+      - "LIME_CONCRETE 0 0 0.62 0.28 0.28 0.44"
+      - "WHITE_WOOL 0 0 0.95 0.42 0.42 0.3"
+      - "WHITE_WOOL 0.16 0.14 1.2 0.26 0.26 0.26"
+      - "WHITE_WOOL -0.14 -0.08 1.35 0.2 0.2 0.24"
+    rondelle_de_citron:
+      - "YELLOW_CONCRETE 0 0.5 0 0.56 0.96 0.12"
+      - "YELLOW_CONCRETE 0 0.5 0 0.96 0.56 0.12"
+      - "WHITE_CONCRETE 0 0.5 0.01 0.76 0.76 0.13"
+      - "YELLOW_TERRACOTTA 0.18 0.68 0.03 0.26 0.26 0.13"
+      - "YELLOW_TERRACOTTA -0.18 0.68 0.03 0.26 0.26 0.13"
+      - "YELLOW_TERRACOTTA 0.18 0.32 0.03 0.26 0.26 0.13"
+      - "YELLOW_TERRACOTTA -0.18 0.32 0.03 0.26 0.26 0.13"
+    glacons_menthe:
+      - "PACKED_ICE 0.2 0.18 0 0.36 0.36 0.36"
+      - "ICE -0.2 0.16 0.1 0.32 0.32 0.32"
+      - "PACKED_ICE 0 0.46 0.04 0.32 0.3 0.32"
+      - "LIME_CONCRETE 0.1 0.66 0 0.3 0.06 0.18"
+      - "GREEN_CONCRETE -0.12 0.7 0.06 0.24 0.06 0.16"
+    pichet_renverse:
+      - "YELLOW_CONCRETE 0 0.05 0.1 0.7 0.7 0.9"
+      - "WHITE_STAINED_GLASS 0 0.05 0 0.86 0.86 1.3"
+      - "WHITE_CONCRETE 0 0.05 0.68 0.94 0.94 0.1"
+      - "WHITE_CONCRETE 0 0.62 0.3 0.12 0.3 0.12"
+      - "WHITE_CONCRETE 0 0.62 -0.4 0.12 0.3 0.12"
+      - "WHITE_CONCRETE 0 0.76 -0.05 0.12 0.12 0.82"
+      - "YELLOW_CONCRETE 0 -0.05 1.1 0.5 0.4 0.8"
+      - "YELLOW_CONCRETE 0.1 -0.1 1.6 0.26 0.24 0.4"
+      - "PACKED_ICE -0.15 0.1 1.5 0.24 0.24 0.24"
+    buvette:
+      - "WHITE_CONCRETE 0 0.4 0.3 1.4 0.7 0.4"
+      - "YELLOW_CONCRETE 0.35 0.4 0.31 0.3 0.71 0.42"
+      - "YELLOW_CONCRETE -0.35 0.4 0.31 0.3 0.71 0.42"
+      - "SPRUCE_PLANKS 0 0.8 0.3 1.6 0.1 0.6"
+      - "SPRUCE_PLANKS 0.7 1.1 -0.2 0.08 2.1 0.08"
+      - "SPRUCE_PLANKS -0.7 1.1 -0.2 0.08 2.1 0.08"
+      - "LIME_CONCRETE 0 2.15 0.1 1.8 0.14 1"
+      - "WHITE_CONCRETE 0.45 2.16 0.1 0.44 0.16 1.02"
+      - "WHITE_CONCRETE -0.45 2.16 0.1 0.44 0.16 1.02"
+      - "YELLOW_CONCRETE 0.4 0.98 0.3 0.24 0.26 0.24"
+      - "YELLOW_CONCRETE -0.4 0.94 0.35 0.2 0.18 0.2"
+      - "YELLOW_CONCRETE -0.16 0.94 0.3 0.2 0.18 0.2"
+  p:
+    effets:
+      - {quand: impact, anim: fonce, modele: rondelle_de_citron, n: 6, taille: 0.7}
+  q:
+    remplace: {SLIME_BLOCKx7-df4f: citron_presse}
+    effets:
+      - {quand: touche, anim: eclate, modele: rondelle_de_citron, taille: 1}
+  w:
+    effets:
+      - {quand: lancer, anim: porte, modele: gobelet_paille, taille: 0.9, duree: 60}
+      - {quand: impact, anim: envole, modele: glacons_menthe, n: 4, taille: 0.6}
+  e:
+    remplace: {SLIME_BLOCKx7-df4f: bouteille_qui_mousse}
+    effets:
+      - {quand: touche, anim: envole, modele: glacons_menthe, n: 2, taille: 0.7}
+  r:
+    remplace: {SLIME_BLOCKx7-df4f: pichet_renverse}
+    effets:
+      - {quand: impact, anim: jaillit, modele: buvette, taille: 0.9, duree: 18}
+      - {quand: zone, anim: couronne, modele: rondelle_de_citron, n: 6, taille: 0.6, duree: 24}
+
+automne:
+  idee: "Limonadier d'automne : cidre pétillant, pommes d'amour et citrouille à la paille"
+  base:
+    verre: [BROWN_STAINED_GLASS, ORANGE_STAINED_GLASS, YELLOW_STAINED_GLASS]
+    blocs: [BROWN_TERRACOTTA, ORANGE_CONCRETE, HONEYCOMB_BLOCK]
+    lumiere: SHROOMLIGHT
+    debris: [ORANGE_TERRACOTTA, HAY_BLOCK]
+    objets: [APPLE, HONEY_BOTTLE]
+    arme: COPPER
+    son: "item.bottle.fill 0.7"
+  modeles:
+    pomme_d_amour:
+      - "RED_CONCRETE 0 0 0.4 0.8 0.7 0.8"
+      - "RED_CONCRETE 0 0 0.4 0.6 0.84 0.6"
+      - "RED_CONCRETE 0 0 0.4 0.6 0.6 0.96"
+      - "WHITE_CONCRETE 0.22 0.32 0.6 0.2 0.12 0.2"
+      - "ORANGE_TERRACOTTA 0 0 -0.02 0.7 0.66 0.16"
+      - "BIRCH_PLANKS 0 0 -0.7 0.13 0.13 1.3"
+      - "RED_CONCRETE 0.2 -0.2 -0.35 0.14 0.14 0.3"
+      - "RED_CONCRETE -0.24 -0.1 -0.7 0.1 0.1 0.24"
+    chope_de_cidre:
+      - "ORANGE_CONCRETE 0 0.4 0 0.6 0.74 0.6"
+      - "BROWN_TERRACOTTA 0 0.06 0 0.7 0.12 0.7"
+      - "BROWN_TERRACOTTA 0 0.62 0 0.68 0.08 0.68"
+      - "BROWN_TERRACOTTA 0.44 0.62 0 0.28 0.1 0.12"
+      - "BROWN_TERRACOTTA 0.44 0.22 0 0.28 0.1 0.12"
+      - "BROWN_TERRACOTTA 0.56 0.42 0 0.1 0.48 0.12"
+      - "WHITE_WOOL 0 0.86 0 0.74 0.2 0.74"
+      - "WHITE_WOOL 0.1 1 -0.05 0.44 0.16 0.44"
+      - "WHITE_WOOL -0.26 0.68 0.3 0.16 0.26 0.12"
+    tonnelet_perce:
+      - "SPRUCE_PLANKS 0 0 -0.3 0.9 0.9 1.1"
+      - "SPRUCE_PLANKS 0 0 -0.3 1.04 0.7 0.8"
+      - "SPRUCE_PLANKS 0 0 -0.3 0.7 1.04 0.8"
+      - "COPPER_BLOCK 0 0 0.12 0.98 0.98 0.1"
+      - "COPPER_BLOCK 0 0 -0.72 0.98 0.98 0.1"
+      - "GOLD_BLOCK 0 -0.1 0.4 0.18 0.18 0.34"
+      - "ORANGE_CONCRETE 0 -0.12 0.85 0.3 0.3 0.6"
+      - "ORANGE_CONCRETE 0.06 -0.16 1.3 0.2 0.2 0.4"
+      - "ORANGE_CONCRETE -0.04 -0.1 1.62 0.12 0.12 0.2"
+    demi_pomme:
+      - "RED_CONCRETE 0 0.45 -0.04 0.96 0.62 0.3"
+      - "RED_CONCRETE 0 0.45 -0.04 0.66 0.9 0.3"
+      - "SMOOTH_SANDSTONE 0 0.45 0.12 0.8 0.54 0.08"
+      - "SMOOTH_SANDSTONE 0 0.45 0.12 0.54 0.76 0.08"
+      - "BROWN_CONCRETE 0.08 0.45 0.17 0.08 0.16 0.05"
+      - "BROWN_CONCRETE -0.08 0.45 0.17 0.08 0.16 0.05"
+      - "BROWN_CONCRETE 0 0.98 0 0.08 0.22 0.08"
+      - "GREEN_CONCRETE 0.16 1.02 0 0.26 0.08 0.14"
+    citrouille_a_la_paille:
+      - "ORANGE_CONCRETE 0 0 0 1.1 0.9 1.1"
+      - "ORANGE_TERRACOTTA 0 0 0 1.24 0.7 0.7"
+      - "ORANGE_TERRACOTTA 0 0 0 0.7 0.7 1.24"
+      - "ORANGE_CONCRETE 0 0.03 0 0.4 0.92 1.3"
+      - "BROWN_CONCRETE 0 0.47 0 0.7 0.06 0.7"
+      - "GREEN_CONCRETE -0.3 0.66 -0.2 0.5 0.14 0.5 25"
+      - "GREEN_CONCRETE -0.3 0.82 -0.2 0.14 0.24 0.14"
+      - "RED_CONCRETE 0.2 0.75 0.1 0.14 0.6 0.14"
+      - "WHITE_CONCRETE 0.2 1.12 0.1 0.14 0.2 0.14"
+      - "RED_CONCRETE 0.36 1.26 0.1 0.44 0.14 0.14"
+    pressoir_a_pommes:
+      - "SPRUCE_PLANKS 0 0.1 0 1.3 0.2 1"
+      - "SPRUCE_PLANKS 0.58 0.9 0 0.16 1.6 0.2"
+      - "SPRUCE_PLANKS -0.58 0.9 0 0.16 1.6 0.2"
+      - "SPRUCE_PLANKS 0 1.66 0 1.44 0.18 0.26"
+      - "IRON_BLOCK 0 1.45 0 0.14 0.9 0.14"
+      - "DARK_OAK_PLANKS 0 1.95 0 1.1 0.1 0.1"
+      - "DARK_OAK_PLANKS 0 1.02 0 0.8 0.14 0.7"
+      - "RED_CONCRETE 0.2 0.84 0.14 0.28 0.26 0.28"
+      - "RED_CONCRETE -0.16 0.84 0.18 0.28 0.26 0.28"
+      - "BIRCH_PLANKS 0 0.48 0 0.86 0.5 0.76"
+      - "COPPER_BLOCK 0 0.36 0 0.9 0.08 0.8"
+      - "ORANGE_CONCRETE 0 0.23 0.5 0.3 0.1 0.3"
+    baton_de_cannelle:
+      - "BROWN_TERRACOTTA -0.08 0.5 0 0.14 1 0.14"
+      - "BROWN_TERRACOTTA 0.08 0.52 0 0.14 1 0.14"
+      - "BROWN_CONCRETE 0 0.5 -0.05 0.1 0.94 0.1"
+      - "RED_CONCRETE 0 0.5 0.02 0.36 0.1 0.2"
+      - "GOLD_BLOCK 0 0.5 0.15 0.34 0.1 0.06"
+      - "GOLD_BLOCK 0 0.5 0.15 0.1 0.34 0.06"
+  p:
+    effets:
+      - {quand: impact, anim: fonce, modele: demi_pomme, n: 6, taille: 0.7}
+  q:
+    remplace: {SLIME_BLOCKx7-df4f: pomme_d_amour}
+    effets:
+      - {quand: touche, anim: envole, modele: demi_pomme, taille: 0.8}
+  w:
+    effets:
+      - {quand: lancer, anim: ronde, modele: chope_de_cidre, n: 3, taille: 0.6, duree: 60}
+      - {quand: impact, anim: fonce, modele: baton_de_cannelle, n: 6, taille: 0.6}
+  e:
+    remplace: {SLIME_BLOCKx7-df4f: tonnelet_perce}
+    effets:
+      - {quand: touche, anim: eclate, modele: baton_de_cannelle, taille: 0.8}
+  r:
+    remplace: {SLIME_BLOCKx7-df4f: citrouille_a_la_paille}
+    effets:
+      - {quand: impact, anim: jaillit, modele: pressoir_a_pommes, taille: 1, duree: 18}
+      - {quand: impact, anim: fonce, modele: demi_pomme, n: 5, taille: 0.6}
