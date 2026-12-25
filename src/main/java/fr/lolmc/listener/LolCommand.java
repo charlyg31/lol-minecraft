@@ -53,6 +53,13 @@ public class LolCommand implements CommandExecutor, TabCompleter, Listener {
 
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command cmd, @NotNull String label, @NotNull String @NotNull [] args) {
+        // Depuis la console (panel) : installation des skins, avec la clé relue dans config.yml
+        if (!(sender instanceof Player) && args.length > 0 && args[0].equalsIgnoreCase("skins")
+                && cmd.getName().equalsIgnoreCase("lola")) {
+            LolPlugin.getInstance().reloadConfig();
+            handleSkins(sender, args);
+            return true;
+        }
         if (!(sender instanceof Player player)) { sender.sendMessage("§cJoueur uniquement."); return true; }
 
         // /lola → commandes joueur (uniquement ce qui n'est pas géré par BungeeCord)
@@ -1272,7 +1279,7 @@ private void handleSolo(Player player, String[] args) {
 
     // ── /lola help ────────────────────────────────────────────────────────
     /** /lola skins : état ; /lola skins import [skin] : installer les images de plugins/LolMC/skins. */
-    private void handleSkins(Player player, String[] args) {
+    private void handleSkins(CommandSender player, String[] args) {
         var importer = LolPlugin.getInstance().getSkinImporter();
         if (args.length < 2 || !args[1].equalsIgnoreCase("import")) {
             importer.extractDefaults();
@@ -1286,7 +1293,7 @@ private void handleSolo(Player player, String[] args) {
             player.sendMessage(Component.text("❌ Skin inconnu : " + filter + " (exemples : garen, garen_commando).", NamedTextColor.RED));
             return;
         }
-        importer.importAll(filter, m -> { if (player.isOnline()) player.sendMessage(m); });
+        importer.importAll(filter, m -> { if (!(player instanceof Player p) || p.isOnline()) player.sendMessage(m); });
     }
 
     /** /lola points <joueur> [±nombre] */
