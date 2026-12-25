@@ -512,7 +512,7 @@ Déclarées dans `plugin.yml`, compatibles **LuckPerms**. Chaque famille a un jo
 - Un joueur qui ne possède aucun champion ne peut pas entrer en file locale (`/queue`, `/roles`). Via le proxy, le contrôle n'a lieu qu'en sélection : s'il ne possède rien, il reçoit le premier champion de la rotation gratuite (ou, si elle est vide, Garen : la partie ne peut pas démarrer avec une place vide).
 - `/lola join` exige aussi de posséder le champion choisi.
 
-**Installer les skins et les têtes** : `/lola skins import` envoie les images de `plugins/LolMC/skins` (`<champion>.png` ou `<champion>_<skin>.png`, 64×64) à mineskin.org pour les faire signer, puis remplit `skins.yml` ; la tête du champion dans les menus vient du même skin. 524 skins originaux (173 personnages et 351 variantes) sont fournis. Pour changer un skin, remplacer son image et relancer la commande. Le serveur doit avoir accès à Internet ; une clé gratuite (`skins.mineskin-api-key`) accélère l'installation.
+**Installer les skins et les têtes** : `/lola skins import` envoie les images de `plugins/LolMC/skins` (`<champion>.png` ou `<champion>_<skin>.png`, 64×64) à mineskin.org pour les faire signer, puis remplit `skins.yml` ; la tête du champion dans les menus vient du même skin. 524 skins originaux (173 personnages et 351 variantes) sont fournis. Pour changer un skin, remplacer son image et relancer la commande. Le serveur doit avoir accès à Internet ; une clé gratuite (`skins.mineskin-api-key`, ou un fichier `Api.txt` à la racine du serveur) accélère l'installation.
 
 **Skins** : `lolmc.skin.<champion>.<skin>` (ex. `lolmc.skin.jinx.arcane`), tous : `lolmc.skin.*` (défaut : personne ; `lolmc.skin` = ancien nom). `/lola permcheck` vérifie que chaque skin du code a sa permission déclarée.
 

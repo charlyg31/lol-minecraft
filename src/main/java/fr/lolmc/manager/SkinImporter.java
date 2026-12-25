@@ -65,6 +65,23 @@ public final class SkinImporter {
         return keys;
     }
 
+    private static final java.util.regex.Pattern KEY = java.util.regex.Pattern.compile("[A-Za-z0-9_.-]{20,}");
+
+    /** Clé de config.yml, sinon celle d'un fichier Api.txt à la racine du serveur ou dans plugins/LolMC. Jamais affichée. */
+    private String apiKey() {
+        String key = plugin.getConfig().getString("skins.mineskin-api-key", "");
+        if (key != null && !key.isBlank()) return key;
+        for (File dir : new File[]{plugin.getDataFolder(), Bukkit.getWorldContainer(), new File(".")}) {
+            File f = new File(dir, "Api.txt");
+            if (!f.isFile() || f.length() > 4096) continue;
+            try {
+                var m = KEY.matcher(Files.readString(f.toPath(), StandardCharsets.UTF_8));
+                if (m.find()) return m.group();
+            } catch (IOException e) { plugin.getLogger().warning("Api.txt illisible : " + e.getClass().getSimpleName()); }
+        }
+        return "";
+    }
+
     /** Copie les images fournies avec le plugin, sans toucher à celles déjà présentes. */
     public void extractDefaults() {
         for (String key : knownKeys()) {
@@ -84,9 +101,9 @@ public final class SkinImporter {
         List<String> keys = new ArrayList<>();
         for (String k : knownKeys())
             if ((filter == null || k.equals(filter) || k.startsWith(filter + "_")) && new File(folder(), k + ".png").isFile()) keys.add(k);
-        String apiKey = plugin.getConfig().getString("skins.mineskin-api-key", "");
+        String apiKey = apiKey();
         String api = plugin.getConfig().getString("skins.mineskin-url", "https://api.mineskin.org");
-        say.accept("§7Vérification de " + keys.size() + " image(s) de plugins/LolMC/skins…");
+        say.accept("§7Vérification de " + keys.size() + " image(s) de plugins/LolMC/skins (" + (apiKey.isBlank() ? "sans clé" : "avec clé") + ")…");
         Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
             try { run(keys, filter, api, apiKey, m -> Bukkit.getScheduler().runTask(plugin, () -> say.accept(m))); }
             finally { running.set(false); }
