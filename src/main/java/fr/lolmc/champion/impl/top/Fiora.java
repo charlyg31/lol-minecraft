@@ -103,7 +103,7 @@ public final class Fiora extends BaseChampion {
         Fx.thrust(c.getLocation().add(0, 1.1, 0), Kit.toward(c.getLocation(), at), Kit.flatDistance(c.getLocation(), at) + 0.8, 0.3, Material.GOLD_BLOCK);
         Fx.scatter(at.clone().add(0, 0.8, 0), 1.3, Material.ORANGE_STAINED_GLASS, 8);
         Kit.sound(c, Sound.ENTITY_PLAYER_ATTACK_CRIT, 1f, 1.4f);
-        if (grand && grandHits >= 4) victoryZone(c, at);
+        if (grand && grandHits >= 4) fr.lolmc.champion.kit.SkinFx.as(c, 4, () -> victoryZone(c, at));
     }
 
     private void track(Player c, LivingEntity t, Vital v) {

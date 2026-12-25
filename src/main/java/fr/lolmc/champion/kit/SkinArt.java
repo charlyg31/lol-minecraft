@@ -43,6 +43,8 @@ public final class SkinArt {
     private final Attack attack;
     /** Attaque de base de ce skin, ou null. */
     Attack attack() { return attack; }
+    /** Sort qui remplace le modèle {@code key}, ou null. */
+    Slot owner(String key) { for (Slot s : slots) if (s.swaps().containsKey(key)) return s; return null; }
     Slot slot(int i) { return slots[Math.clamp(i, 0, slots.length - 1)]; }
 
     /** Dessins de ce skin, ou null s'il n'en a pas (il garde alors le thème de sa saison). */

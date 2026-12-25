@@ -217,9 +217,11 @@ public final class Hwei extends BaseChampion {
         if (!getResourceSystem().consume(cost)) { Kit.msg(c, "❌ Pas assez de mana", NamedTextColor.RED); return; }
         Stealth.onAction(c);
         a.consumeCancelled(); a.consumeDeferred();
-        a.cast(c, getStats(), target);
+        int subject = mood; // la palette se referme pendant le sort
+        fr.lolmc.champion.kit.SkinFx.as(c, subject, () -> a.cast(c, getStats(), target));
         a.consumeDeferred();
         if (a.consumeCancelled()) { getResourceSystem().addCurrent(cost); return; }
+        fr.lolmc.champion.kit.SkinFx.flourish(c, subject);
         fr.lolmc.instance.InstanceHelper.baseManager(c).onAction(c);
         if (plugin.getBushManager() != null) plugin.getBushManager().revealOnAttack(c);
         if (plugin.getPassiveManager() != null) plugin.getPassiveManager().onAbilityCast(c, slot);

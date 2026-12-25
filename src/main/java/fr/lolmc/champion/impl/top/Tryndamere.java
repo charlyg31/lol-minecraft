@@ -116,7 +116,8 @@ public final class Tryndamere extends BaseChampion {
         if (slot == 4 && Kit.alive(c) && getLevelSystem().isAbilityUnlocked(4) && !r.isOnCooldown(c)
                 && !LolPlugin.getInstance().getCCManager().canCastAbility(c.getUniqueId())) {
             r.setLevel(getLevelSystem().getAbilityRank(4));
-            r.cast(c, getStats(), target);
+            fr.lolmc.champion.kit.SkinFx.as(c, 4, () -> r.cast(c, getStats(), target));
+            fr.lolmc.champion.kit.SkinFx.flourish(c, 4);
             r.triggerCooldown(c, getStats());
             ItemEffects.onCast(c, 4, 0);
             refreshSlot(c, 4);

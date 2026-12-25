@@ -115,6 +115,7 @@ public final class Shaco extends BaseChampion {
             // La fumée reste au point de départ : rien ne signale l'arrivée
             Fx.sphere(c.getLocation().add(0, 1, 0), 1.1, SMOKE, 12);
             Fx.scatter(c.getLocation(), 1.4, Material.GRAY_STAINED_GLASS, 8);
+            fr.lolmc.champion.kit.SkinFx.leave(c, 1);
             Location dest = TargetingUtil.getAimedGroundLocation(c, 4, false);
             Kit.sound(c, Sound.ENTITY_ENDERMAN_TELEPORT, 0.7f, 1.4f);
             hiddenUntil = System.currentTimeMillis() + ticks * 50L;

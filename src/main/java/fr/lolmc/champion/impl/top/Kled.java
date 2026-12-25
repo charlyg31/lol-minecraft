@@ -222,6 +222,7 @@ public final class Kled extends BaseChampion {
             if (frenzy == 0) {
                 if (getAbility(2).isOnCooldown(c)) { getAbility(2).reduceCooldown(c, Kit.isChampion(t) ? 1.5 : 0.5); return; }
                 Fx.rise(c, Material.RED_STAINED_GLASS, 10);
+                SkinFx.flourish(c, 2);
                 s.addBonusAttackSpeed(1.50);
                 frenzyUntil = System.currentTimeMillis() + 4000;
                 Kit.sound(c, Sound.ENTITY_RAVAGER_ATTACK, 0.7f, 1.6f);

@@ -176,6 +176,7 @@ public final class Wukong extends BaseChampion {
             Fx.sphere(c.getLocation().add(0, 1, 0), 1.2, Material.WHITE_STAINED_GLASS, 14); // nuage de fumée laissé sur place
             Fx.scatter(c.getLocation(), 1.8, Material.WHITE_WOOL, 12);
             Kit.sound(c, Sound.ENTITY_ILLUSIONER_MIRROR_MOVE, 1f, 1.2f);
+            fr.lolmc.champion.kit.SkinFx.leave(c, 2);
             Stealth.invisible(c, 20);
             Kit.dashForward(c, 3, 9, null);
         }

@@ -148,6 +148,15 @@ public final class SkinFx {
         var art = w.art() == null ? null : w.art().slot(slot);
         return new Look(p, slot, art == null ? w.theme() : keepColors(w.champion(), art.theme()), art);
     }
+    /** Effet armé par un sort et joué par la prochaine attaque : il garde l'apparence de ce sort. */
+    public static fr.lolmc.champion.base.EmpoweredAttack.Effect keep(fr.lolmc.champion.base.EmpoweredAttack.Effect effect) {
+        Look look = current;
+        if (look == null) return effect;
+        return (a, t, normal) -> {
+            Look before = current; current = look;
+            try { return effect.apply(a, t, normal); } finally { current = before; }
+        };
+    }
     /** Exécute {@code r}, l'attaque de base de {@code p} : un tir prend l'objet du skin. */
     public static void attack(Player p, Runnable r) {
         Look l = look(p, 0); var a = attackOf(p);
@@ -194,9 +203,15 @@ public final class SkinFx {
             note("modele " + SkinArt.key(parts) + " taille=" + num(b[3]) + "x" + num(b[4]) + "x" + num(b[5]) + " centre=" + num(b[0]) + "," + num(b[1]) + "," + num(b[2]));
         }
         if (current.art == null) return null;
-        var m = current.art.swaps().get(SkinArt.key(parts));
-        if (m != null) note("dessin modele");
-        return m == null ? null : SkinArt.fit(m, parts, current.art.clear());
+        String key = SkinArt.key(parts);
+        var from = current.art;
+        if (!from.swaps().containsKey(key)) { // modèle d'un autre sort, joué par une attaque renforcée ou un passif
+            Worn w = worn(current.caster);
+            from = w == null || w.art() == null ? null : w.art().owner(key);
+        }
+        if (from == null) return null;
+        note("dessin modele");
+        return SkinArt.fit(from.swaps().get(key), parts, from.clear());
     }
     /** Donne au projectile le modèle prévu pour ce sort. */
     public static void dress(org.bukkit.entity.ItemDisplay d, double size) {
@@ -225,6 +240,10 @@ public final class SkinFx {
         in(look(p, slot), () -> {
             for (var w : new SkinArt.When[]{SkinArt.When.TOUCHE, SkinArt.When.COUP, SkinArt.When.IMPACT}) moment(w, target.getLocation(), 1.2, 16, null);
         });
+    }
+    /** Décor du lancer laissé sur place : le lanceur devient invisible aussitôt après. */
+    public static void leave(Player p, int slot) {
+        in(look(p, slot), () -> moment(SkinArt.When.LANCER, p.getLocation(), 1.4, 24, null));
     }
     /** Un sort de ce skin vient de blesser {@code target}. */
     public static void hit(org.bukkit.entity.LivingEntity target) {

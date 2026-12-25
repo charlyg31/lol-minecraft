@@ -33,7 +33,7 @@ public final class EmpoweredAttack {
 
     /** Arme la prochaine attaque de base pendant {@code durationMs} et remet à zéro son délai. */
     public static void arm(Player attacker, long durationMs, Effect effect) {
-        ARMED.put(attacker.getUniqueId(), new Armed(effect, System.currentTimeMillis() + durationMs));
+        ARMED.put(attacker.getUniqueId(), new Armed(fr.lolmc.champion.kit.SkinFx.keep(effect), System.currentTimeMillis() + durationMs));
         var aa = LolPlugin.getInstance().getAutoAttackManager();
         if (aa != null) aa.resetAttackTimer(attacker);
     }

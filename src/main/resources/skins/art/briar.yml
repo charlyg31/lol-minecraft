@@ -82,7 +82,7 @@ nuit:
     remplace: {RED_NETHER_BRICKSx7-e004: chocolat_lune}
     effets:
       - {quand: lancer, anim: porte, modele: bocal_etoiles, taille: 0.8, duree: 40}
-      - {quand: coup, anim: eclate, modele: etoile_sucre, taille: 0.8}
+      - {quand: touche, anim: eclate, modele: etoile_sucre, taille: 0.8}
   e:
     effets:
       - {quand: lancer, anim: porte, modele: barbe_nebuleuse, taille: 0.9, duree: 24}

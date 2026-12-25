@@ -163,6 +163,7 @@ public final class Gnar extends BaseChampion {
             return;
         }
         hyper.consume(t);
+        fr.lolmc.champion.kit.SkinFx.proc(c, 2, t);
         double dmg = Kit.at(rank, 0, 10, 20, 30, 40) + Kit.at(rank, 0.06, 0.08, 0.10, 0.12, 0.14) * Kit.maxHp(t) + getStats().getFinalAP();
         if (Kit.isMonster(t)) dmg = Math.min(300, dmg);
         Kit.magic(c, t, dmg);

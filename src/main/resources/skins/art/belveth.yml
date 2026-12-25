@@ -90,7 +90,7 @@ braise:
   e:
     effets:
       - {quand: zone, anim: ronde, modele: poisson_lanterne, n: 4, taille: 0.6}
-      - {quand: impact, anim: fonce, modele: crabe_lave, n: 6, taille: 0.6}
+      - {quand: coup, anim: fonce, modele: crabe_lave, n: 6, taille: 0.6}
   r:
     remplace: {PURPLE_TERRACOTTAx10-1aad: sous_marin}
     effets:
@@ -193,7 +193,7 @@ royal:
   e:
     effets:
       - {quand: zone, anim: couronne, modele: hippocampe, n: 6, taille: 0.8}
-      - {quand: impact, anim: envole, modele: meduse, n: 3, taille: 0.7}
+      - {quand: coup, anim: envole, modele: meduse, n: 3, taille: 0.7}
   r:
     remplace: {PURPLE_TERRACOTTAx10-1aad: huitre}
     effets:

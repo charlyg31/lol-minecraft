@@ -201,7 +201,7 @@ public final class Kindred extends BaseChampion {
             if (++dreadHits < 3) { if (Kit.alive(t)) markDread(t); return; }
             dreaded = null;
             Fx.clear(dreadMark);
-            ((E) getAbility(3)).pounce(c, s, t);
+            fr.lolmc.champion.kit.SkinFx.as(c, 3, () -> ((E) getAbility(3)).pounce(c, s, t));
         }
     }
 

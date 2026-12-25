@@ -11,6 +11,11 @@ Chaque skin a aussi sa propre attaque de base, avec la ligne `attaque` : `{model
 - `modele` : l'objet du skin tenu ou lancé ; `eclat` : le petit objet qui saute sur le champion touché (trois sur un coup critique).
 - `style`, en mêlée : `balaye` (un coup sur deux de l'autre côté), `abat`, `pique` ou `croise` (deux objets) ; à distance : `vole` ou `roule`.
 
+## Passifs et attaques renforcées
+- Une attaque renforcée (Q de Wukong, de Yorick…) garde le décor du sort qui l'a armée.
+- Un sort passif joue ses décors `touche`, `coup` et `impact` sur la cible quand il se déclenche.
+- Un sort qui rend invisible laisse son décor `lancer` au point de départ : il ne suit jamais le joueur caché.
+
 ## Rien ne cache un joueur
 - Un gros décor posé sur un joueur reste en grand une demi-seconde, puis rapetisse à ses pieds.
 - `voir: true` dans un sort met en verre teinté les grandes pièces de ses modèles remplacés (fumée, mur, tour, transformation).

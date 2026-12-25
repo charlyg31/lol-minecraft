@@ -496,6 +496,7 @@ public final class Aphelios extends BaseChampion {
             cancelCast(); showWeapons(c);
             if (System.currentTimeMillis() - shownAt < 2000) return;
             shownAt = System.currentTimeMillis();
+            fr.lolmc.champion.kit.SkinFx.flourish(c, 3);
             List<Part> next = new ArrayList<>(); // les prochaines armes tournent autour de lui, à leurs couleurs
             int k = 0;
             for (Weapon w : queue) {

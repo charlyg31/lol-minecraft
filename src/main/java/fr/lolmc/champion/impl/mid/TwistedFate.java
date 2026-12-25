@@ -98,6 +98,7 @@ public final class TwistedFate extends BaseChampion {
             deck = 0;
             Kit.magic(c, t, ((E) getAbility(3)).dmg(s));
             SkinFx.proc(c, 3, t);
+            SkinFx.flourish(c, 3);
             Fx.cut(t, Material.PURPLE_STAINED_GLASS, 3);
         }
     }

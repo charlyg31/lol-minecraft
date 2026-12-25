@@ -164,6 +164,7 @@ public final class Pyke extends BaseChampion {
             // Éclaboussure au point de plongée seulement : rien ne suit Pyke camouflé
             Fx.wave(c.getLocation(), 1.5, Material.CYAN_STAINED_GLASS, 9);
             Fx.scatter(c.getLocation(), 1.2, Material.BLUE_STAINED_GLASS, 10);
+            fr.lolmc.champion.kit.SkinFx.leave(c, 2);
             Stealth.camouflage(c, 100, 6);
             Kit.speedDecaying(c, 0.45 + 0.02 * s.getFinalLethality(), 100);
             Kit.sound(c, Sound.ENTITY_PLAYER_SPLASH, 0.6f, 0.6f);
