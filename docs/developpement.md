@@ -26,6 +26,8 @@ Les JAR embarquent leurs dépendances (maven-shade-plugin). L'API BungeeCord est
 
 `./release.sh <version> [token_github]` compile les deux projets, pousse le tag `v<version>` et publie la release GitHub avec les deux JAR (token lu aussi dans `GITHUB_TOKEN` ou `git config github.token`).
 
+Une release publiée depuis le site GitHub reçoit aussi ses deux JAR toute seule : `.github/workflows/release.yml` les compile et les joint quelques minutes après la publication.
+
 Sur chaque push et pull request vers `main`, GitHub Actions compile les deux projets et publie les JAR en artefact (`.github/workflows/build.yml`), et une analyse Qodana tourne (`.github/workflows/qodana_code_quality.yml`).
 
 ## Stack technique

@@ -1,0 +1,39 @@
+name: Release
+
+# À chaque release publiée : compile les deux JAR et les joint à la release
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  jars:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Compilation LolMC.jar
+        run: mvn -B package
+
+      - name: Compilation LolMC-Bungee.jar
+        run: mvn -B -f bungee-plugin/pom.xml package
+
+      - name: Ajout des JAR à la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version="${TAG#v}"
+          mkdir jars
+          cp target/lol-minecraft-*.jar "jars/LolMC-$version.jar"
+          cp bungee-plugin/target/LolMC-Bungee-*.jar "jars/LolMC-Bungee-$version.jar"
+          gh release upload "$TAG" jars/*.jar --clobber
