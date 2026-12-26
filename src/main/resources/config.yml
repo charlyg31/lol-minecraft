@@ -341,7 +341,7 @@ database:
     database: lolmc
     user: root
     password: ""
-    # Chiffrer la connexion (recommandé si la base n'est pas sur la même machine)
+    # true = refuser une connexion non chiffrée ; false = chiffrer seulement si le serveur le propose
     ssl: false
 
 # ═══════════════════════════════════════════════════════

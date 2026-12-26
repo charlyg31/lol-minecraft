@@ -298,9 +298,11 @@ public class MatchScoreboard {
 
         // Écritures en base hors du thread principal (MySQL = latence réseau)
         Runnable write = () -> {
+            if (!db.awaitReady(120_000L)) plugin.getLogger().warning("Partie " + matchId + " non enregistrée : base indisponible.");
             for (var mr : records) {
-                db.saveMatch(mr);
+                // Lire les stats AVANT d'écrire la partie : sinon elle serait comptée deux fois
                 var ps = db.getStats(mr.uuid, names.get(mr.uuid));
+                db.saveMatch(mr);
                 ps.recordMatch(mr);
                 db.saveStats(ps);
                 plugin.getStoreManager().reward(mr.uuid, mr.won, mr.durationSeconds, mr.afk);

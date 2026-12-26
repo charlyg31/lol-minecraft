@@ -277,11 +277,11 @@ public final class Zed extends BaseChampion implements fr.lolmc.champion.base.St
                             as.setGravity(false);
                             as.setInvulnerable(true);
                             as.setCustomNameVisible(true);
-                            as.customName(Component.text("👤 Ombre de Zed", NamedTextColor.DARK_GRAY));
+                            as.customName(shadowName(c));
                             // Armure en cuir noir
                             var eq = as.getEquipment();
                             eq.setHelmet(blackLeather(org.bukkit.Material.LEATHER_HELMET));
-                            eq.setChestplate(blackLeather(org.bukkit.Material.LEATHER_CHESTPLATE));
+                            eq.setChestplate(leather(org.bukkit.Material.LEATHER_CHESTPLATE, teamColor(c)));
                             eq.setLeggings(blackLeather(org.bukkit.Material.LEATHER_LEGGINGS));
                             eq.setBoots(blackLeather(org.bukkit.Material.LEATHER_BOOTS));
                             as.getScoreboardTags().add("zed_shadow");
@@ -420,10 +420,10 @@ public final class Zed extends BaseChampion implements fr.lolmc.champion.base.St
                 as.setGravity(false);
                 as.setInvulnerable(true);
                 as.setCustomNameVisible(true);
-                as.customName(Component.text("👤 Ombre de Zed (R)", NamedTextColor.DARK_GRAY));
+                as.customName(shadowName(c));
                 var eq = as.getEquipment();
                 eq.setHelmet(blackLeather(org.bukkit.Material.LEATHER_HELMET));
-                eq.setChestplate(blackLeather(org.bukkit.Material.LEATHER_CHESTPLATE));
+                eq.setChestplate(leather(org.bukkit.Material.LEATHER_CHESTPLATE, teamColor(c)));
                 eq.setLeggings(blackLeather(org.bukkit.Material.LEATHER_LEGGINGS));
                 eq.setBoots(blackLeather(org.bukkit.Material.LEATHER_BOOTS));
                 as.getScoreboardTags().add("zed_shadow");
@@ -518,11 +518,28 @@ public final class Zed extends BaseChampion implements fr.lolmc.champion.base.St
         }
     }
 
+    /** Zed contre Zed : le nom et le plastron disent à qui est l'ombre. */
+    private static Component shadowName(Player owner) {
+        var team = LolPlugin.getInstance().getTeamManager().getTeam(owner);
+        return Component.text("👤 Ombre de " + owner.getName(), team != null ? team.chatColor : NamedTextColor.DARK_GRAY);
+    }
+
+    private static org.bukkit.Color teamColor(Player owner) {
+        var team = LolPlugin.getInstance().getTeamManager().getTeam(owner);
+        return team == fr.lolmc.team.TeamManager.Team.BLUE ? org.bukkit.Color.fromRGB(25, 45, 120)
+                : team == fr.lolmc.team.TeamManager.Team.RED ? org.bukkit.Color.fromRGB(120, 20, 25)
+                : org.bukkit.Color.fromRGB(20, 20, 20);
+    }
+
     private static org.bukkit.inventory.ItemStack blackLeather(org.bukkit.Material mat) {
+        return leather(mat, org.bukkit.Color.fromRGB(20, 20, 20));
+    }
+
+    private static org.bukkit.inventory.ItemStack leather(org.bukkit.Material mat, org.bukkit.Color color) {
         var is = new org.bukkit.inventory.ItemStack(mat);
         var meta = (org.bukkit.inventory.meta.LeatherArmorMeta) is.getItemMeta();
         if (meta != null) {
-            meta.setColor(org.bukkit.Color.fromRGB(20, 20, 20));
+            meta.setColor(color);
             is.setItemMeta(meta);
         }
         return is;

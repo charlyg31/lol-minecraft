@@ -18,6 +18,8 @@ public class PlayerStats {
     public long rankedDamageDealt = 0, rankedDamageTaken = 0;
     public int rankedWardsPlaced = 0, rankedWardsKilled = 0;
     public int rankedTotalCS = 0;
+    /** Fiche lue dans la base (ou absente de la base) : elle peut y être enregistrée. */
+    public volatile boolean synced = true;
     public int elo = 1000;
 
     // ── Normal ────────────────────────────────────────────────────

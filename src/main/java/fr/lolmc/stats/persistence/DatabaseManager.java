@@ -23,30 +23,78 @@ public class DatabaseManager {
     // Cache mémoire (toujours utilisé, persisté en base)
     private final ConcurrentHashMap<UUID, PlayerStats> cache = new ConcurrentHashMap<>();
 
-    public synchronized void init() {
-        var config = LolPlugin.getInstance().getConfig();
-        dbType = config.getString("database.type", "sqlite").toLowerCase();
+    /** Un aller-retour vérifie la connexion MySQL si elle n'a pas servi depuis ce délai. */
+    private static final long CHECK_AFTER_MS = 1_000L;
+    private static final long RETRY_EVERY_MS = 5_000L;
+    private long lastOk, lastAttempt;
+    private boolean closed = false;
 
+    public synchronized void init() {
+        dbType = LolPlugin.getInstance().getConfig().getString("database.type", "sqlite").toLowerCase();
+        if (!dbType.equals("mysql") && !dbType.equals("sqlite")) {
+            LolPlugin.getInstance().getLogger().warning(
+                    "database.type « " + dbType + " » non supporté : utilisation de sqlite.");
+            dbType = "sqlite";
+        }
+        if (!connect()) LolPlugin.getInstance().getLogger().warning(isSqlite()
+                ? "Mode mémoire activé : rien ne sera enregistré."
+                : "Mode mémoire en attendant : nouvel essai de connexion à chaque utilisation de la base.");
+    }
+
+    private boolean connect() {
+        lastAttempt = System.currentTimeMillis();
         try {
-            switch (dbType) {
-                case "mysql" -> connectMySQL(config);
-                case "sqlite" -> connectSQLite();
-                default -> {
-                    LolPlugin.getInstance().getLogger().warning(
-                            "database.type « " + dbType + " » non supporté : utilisation de sqlite.");
-                    dbType = "sqlite";
-                    connectSQLite();
-                }
-            }
+            if (connection != null) try { connection.close(); } catch (SQLException ignored) { /* déjà coupée */ }
+            if (isSqlite()) connectSQLite(); else connectMySQL(LolPlugin.getInstance().getConfig());
             createTables();
             available = true;
+            lastOk = System.currentTimeMillis();
             LolPlugin.getInstance().getLogger().info("Base de données connectée: " + dbType);
+            return true;
         } catch (Exception e) {
             available = false;
-            LolPlugin.getInstance().getLogger().warning(
-                    "Connexion DB échouée (" + dbType + "): " + e.getMessage()
-                    + " — mode mémoire activé (pas de persistance).");
+            Throwable cause = e; // MySQL enveloppe la vraie raison (mot de passe, hôte introuvable…)
+            while (cause.getCause() != null && cause.getCause() != cause) cause = cause.getCause();
+            String why = String.valueOf(e.getMessage()).strip().split("\\R")[0];
+            LolPlugin.getInstance().getLogger().warning("Connexion DB échouée (" + dbType + "): " + why
+                    + (cause != e ? " — cause : " + cause.getMessage() : ""));
+            return false;
         }
+    }
+
+    /**
+     * Base utilisable ? MySQL ferme les connexions inactives et peut redémarrer : la connexion est
+     * vérifiée puis rouverte au besoin, jamais sur le thread principal (le serveur se figerait).
+     */
+    private synchronized boolean ready() {
+        if (closed) return false;
+        long now = System.currentTimeMillis();
+        if (available && connection != null) {
+            if (isSqlite() || now - lastOk < CHECK_AFTER_MS) return true;
+            try {
+                if (connection.isValid(2)) { lastOk = now; return true; }
+            } catch (SQLException ignored) { /* coupée */ }
+            available = false;
+            LolPlugin.getInstance().getLogger().info("Connexion à la base perdue : reconnexion.");
+            lastAttempt = 0;
+        }
+        if (isSqlite() || now - lastAttempt < RETRY_EVERY_MS) return false;
+        var plugin = LolPlugin.getInstance();
+        if (plugin.isEnabled() && org.bukkit.Bukkit.isPrimaryThread()) {
+            org.bukkit.Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> { ready(); });
+            return false;
+        }
+        return connect();
+    }
+
+    /** Attend le retour de la base, au plus {@code maxMs}. À appeler hors du thread principal. */
+    public boolean awaitReady(long maxMs) {
+        long end = System.currentTimeMillis() + maxMs;
+        while (!ready()) {
+            if (closed || isSqlite() || !LolPlugin.getInstance().isEnabled() || System.currentTimeMillis() >= end) return false;
+            try { Thread.sleep(1_000L); } catch (InterruptedException e) { Thread.currentThread().interrupt(); return false; }
+        }
+        return true;
     }
 
     private boolean isSqlite() { return "sqlite".equals(dbType); }
@@ -65,7 +113,10 @@ public class DatabaseManager {
         String pass = config.getString("database.mysql.password", "");
         boolean ssl = config.getBoolean("database.mysql.ssl", false);
         String url = "jdbc:mysql://" + host + ":" + port + "/" + db
-                + "?useSSL=" + ssl + "&autoReconnect=true&characterEncoding=utf8";
+                // Sans « ssl » : chiffré si le serveur le propose. allowPublicKeyRetrieval : indispensable
+                // aux mots de passe de MySQL 8 (caching_sha2_password) quand il ne le propose pas.
+                + "?sslMode=" + (ssl ? "REQUIRED" : "PREFERRED") + "&allowPublicKeyRetrieval=true"
+                + "&connectTimeout=5000&socketTimeout=20000&characterEncoding=utf8";
         connection = DriverManager.getConnection(url, user, pass);
     }
 
@@ -193,7 +244,11 @@ public class DatabaseManager {
 
     /** Stats du joueur (cache, sinon base, sinon nouvelle fiche). */
     public PlayerStats getStats(UUID uuid, String name) {
-        PlayerStats s = cache.computeIfAbsent(uuid, u -> loadOrCreate(u, name));
+        PlayerStats s = cache.get(uuid);
+        if (s == null || (!s.synced && available)) {
+            s = loadOrCreate(uuid, name);
+            cache.put(uuid, s);
+        }
         if (name != null && !name.isEmpty()) s.name = name; // suivre les changements de pseudo
         return s;
     }
@@ -205,14 +260,30 @@ public class DatabaseManager {
     }
 
     private synchronized PlayerStats loadOrCreate(UUID uuid, String name) {
+        PlayerStats known = cache.get(uuid); // chargée entre-temps par un autre thread
+        if (known != null && known.synced) return known;
         PlayerStats loaded = loadFromDb(uuid);
         if (loaded != null) return loaded;
+        if (known != null && !lastReadOk) return known;
+        // Base illisible : fiche provisoire, jamais enregistrée (elle effacerait les vraies stats)
+        PlayerStats fresh = newStats(uuid, name);
+        fresh.synced = lastReadOk;
+        return fresh;
+    }
+
+    private boolean lastReadOk = false;
+
+    private static PlayerStats newStats(UUID uuid, String name) {
         return new PlayerStats(uuid, name != null ? name : uuid.toString().substring(0, 8));
     }
 
     public synchronized void saveStats(PlayerStats s) {
         cache.put(s.uuid, s);
-        if (!available || connection == null) return;
+        if (!ready()) return;
+        if (!s.synced) {
+            LolPlugin.getInstance().getLogger().warning("Stats de " + s.name + " non enregistrées : jamais lues dans la base.");
+            return;
+        }
         try (PreparedStatement ps = connection.prepareStatement(upsertPlayerStatsSql())) {
             ps.setString(1, s.uuid.toString());
             ps.setString(2, s.name);
@@ -277,7 +348,8 @@ public class DatabaseManager {
 
     /** Charge un joueur directement depuis la BDD (sans cache), avec ses stats par champion. */
     public synchronized PlayerStats loadFromDb(UUID uuid) {
-        if (!available || connection == null) return null;
+        lastReadOk = false;
+        if (!ready()) return null;
         PlayerStats s = null;
         try (PreparedStatement ps = connection.prepareStatement(
                 "SELECT * FROM player_stats WHERE uuid = ?")) {
@@ -285,6 +357,7 @@ public class DatabaseManager {
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) s = mapRow(rs);
             }
+            lastReadOk = true;
         } catch (SQLException e) {
             LolPlugin.getInstance().getLogger().warning("loadFromDb: " + e.getMessage());
         }
@@ -298,7 +371,7 @@ public class DatabaseManager {
     public synchronized PlayerStats findByName(String name) {
         for (PlayerStats s : cache.values())
             if (s.name != null && s.name.equalsIgnoreCase(name)) return s;
-        if (!available || connection == null) return null;
+        if (!ready()) return null;
         UUID found = null;
         try (PreparedStatement ps = connection.prepareStatement(
                 "SELECT uuid FROM player_stats WHERE LOWER(name) = LOWER(?)")) {
@@ -318,7 +391,7 @@ public class DatabaseManager {
      */
     public synchronized java.util.List<PlayerStats> getTopPlayers(boolean normal, int limit) {
         java.util.List<PlayerStats> result = new java.util.ArrayList<>();
-        if (!available || connection == null) return result;
+        if (!ready()) return result;
         String order = normal ? "normal_wins DESC" : "elo DESC";
         try (PreparedStatement ps = connection.prepareStatement(
                 "SELECT * FROM player_stats ORDER BY " + order + " LIMIT ?")) {
@@ -334,7 +407,7 @@ public class DatabaseManager {
 
     /** Nombre de joueurs enregistrés en base. */
     public synchronized int countPlayers() {
-        if (!available || connection == null) return cache.size();
+        if (!ready()) return cache.size();
         try (Statement st = connection.createStatement();
              ResultSet rs = st.executeQuery("SELECT COUNT(*) FROM player_stats")) {
             if (rs.next()) return rs.getInt(1);
@@ -346,7 +419,7 @@ public class DatabaseManager {
 
     /** Sauvegarde une partie dans l'historique. */
     public synchronized void saveMatch(MatchRecord match) {
-        if (!available || connection == null) return;
+        if (!ready()) return;
         String sql = "INSERT INTO match_history "
             + "(uuid,match_id,played_at,ranked,won,team,champion,kills,deaths,assists,"
             + "cs,gold,damage_dealt,damage_taken,healing_done,wards_placed,wards_killed,"
@@ -380,7 +453,7 @@ public class DatabaseManager {
     }
 
     private void saveChampionStats(MatchRecord m) {
-        if (!available || connection == null) return;
+        if (!ready()) return;
         String sql = isSqlite()
             ? "INSERT INTO champion_stats (uuid,champion,games,wins,kills,deaths,assists,total_cs,total_damage) VALUES (?,?,1,?,?,?,?,?,?) ON CONFLICT(uuid,champion) DO UPDATE SET games=games+1,wins=wins+excluded.wins,kills=kills+excluded.kills,deaths=deaths+excluded.deaths,assists=assists+excluded.assists,total_cs=total_cs+excluded.total_cs,total_damage=total_damage+excluded.total_damage"
             : "INSERT INTO champion_stats (uuid,champion,games,wins,kills,deaths,assists,total_cs,total_damage) VALUES (?,?,1,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE games=games+1,wins=wins+VALUES(wins),kills=kills+VALUES(kills),deaths=deaths+VALUES(deaths),assists=assists+VALUES(assists),total_cs=total_cs+VALUES(total_cs),total_damage=total_damage+VALUES(total_damage)";
@@ -398,7 +471,7 @@ public class DatabaseManager {
     /** Stats par champion d'un joueur. */
     public synchronized java.util.List<PlayerStats.ChampionStats> getChampionStats(UUID uuid) {
         java.util.List<PlayerStats.ChampionStats> result = new java.util.ArrayList<>();
-        if (!available || connection == null) return result;
+        if (!ready()) return result;
         try (PreparedStatement ps = connection.prepareStatement(
                 "SELECT * FROM champion_stats WHERE uuid=? ORDER BY games DESC")) {
             ps.setString(1, uuid.toString());
@@ -421,7 +494,7 @@ public class DatabaseManager {
     /** Tous les joueurs d'une même partie (par matchId). */
     public synchronized java.util.List<MatchRecord> getMatchPlayers(String matchId) {
         java.util.List<MatchRecord> result = new java.util.ArrayList<>();
-        if (!available || connection == null) return result;
+        if (!ready()) return result;
         try (PreparedStatement ps = connection.prepareStatement(
                 MATCH_SELECT + " WHERE m.match_id=? ORDER BY m.team, m.kills DESC")) {
             ps.setString(1, matchId);
@@ -471,7 +544,7 @@ public class DatabaseManager {
      */
     public synchronized java.util.List<MatchRecord> getMatchHistory(UUID uuid, int limit, int offset, Boolean ranked) {
         java.util.List<MatchRecord> result = new java.util.ArrayList<>();
-        if (!available || connection == null) return result;
+        if (!ready()) return result;
         String filter = ranked == null ? "" : " AND m.ranked = " + (ranked ? "1" : "0");
         try (PreparedStatement ps = connection.prepareStatement(
                 MATCH_SELECT + " WHERE m.uuid=?" + filter + " ORDER BY m.played_at DESC LIMIT ? OFFSET ?")) {
@@ -491,7 +564,7 @@ public class DatabaseManager {
 
     /** Enregistre la frise d'une partie. */
     public synchronized void saveEvents(String matchId, java.util.List<MatchEvent> events) {
-        if (!available || connection == null || events.isEmpty()) return;
+        if (!ready() || events.isEmpty()) return;
         try (PreparedStatement ps = connection.prepareStatement(
                 "INSERT INTO match_events (match_id,t,type,team,actor,target) VALUES (?,?,?,?,?,?)")) {
             for (MatchEvent e : events) {
@@ -513,7 +586,7 @@ public class DatabaseManager {
     /** Frise d'une partie, dans l'ordre chronologique. */
     public synchronized java.util.List<MatchEvent> getEvents(String matchId) {
         java.util.List<MatchEvent> result = new java.util.ArrayList<>();
-        if (!available || connection == null) return result;
+        if (!ready()) return result;
         try (PreparedStatement ps = connection.prepareStatement(
                 "SELECT * FROM match_events WHERE match_id=? ORDER BY t, id")) {
             ps.setString(1, matchId);
@@ -539,7 +612,7 @@ public class DatabaseManager {
     }
 
     private synchronized void addMatchHonors(String matchId, java.util.Map<UUID, Integer> honors) {
-        if (!available || connection == null) return;
+        if (!ready()) return;
         try (PreparedStatement ps = connection.prepareStatement(
                 "UPDATE match_history SET honors = honors + ? WHERE match_id=? AND uuid=?")) {
             for (var e : honors.entrySet()) {
@@ -567,7 +640,7 @@ public class DatabaseManager {
     /** Dernières parties jouées sur le serveur. */
     public synchronized java.util.List<MatchSummary> getRecentMatches(int limit, int offset) {
         java.util.List<MatchSummary> result = new java.util.ArrayList<>();
-        if (!available || connection == null) return result;
+        if (!ready()) return result;
         String sql = "SELECT match_id, MAX(played_at) AS played_at, MAX(duration_seconds) AS duration,"
                 + " MAX(CASE WHEN ranked THEN 1 ELSE 0 END) AS ranked,"
                 + " MAX(CASE WHEN won AND team='BLUE' THEN 1 ELSE 0 END) AS blue_won,"
@@ -614,7 +687,7 @@ public class DatabaseManager {
     /** Statistiques par champion, toutes parties confondues (season null = toutes les saisons). */
     public synchronized java.util.List<ChampionAggregate> getChampionAggregates(Integer season) {
         java.util.List<ChampionAggregate> result = new java.util.ArrayList<>();
-        if (!available || connection == null) return result;
+        if (!ready()) return result;
         String where = " WHERE champion IS NOT NULL AND champion <> '?' AND champion <> ''"
                 + (season != null ? " AND season = " + season.intValue() : "");
         int totalMatches = 0;
@@ -657,7 +730,7 @@ public class DatabaseManager {
     /** Classement d'une saison : victoires en classé pendant la saison, puis taux de victoire. */
     public synchronized java.util.List<SeasonEntry> getSeasonLeaderboard(int season, int limit) {
         java.util.List<SeasonEntry> result = new java.util.ArrayList<>();
-        if (!available || connection == null) return result;
+        if (!ready()) return result;
         String sql = "SELECT m.uuid, MAX(p.name) AS name, MAX(p.elo) AS elo, COUNT(*) AS games,"
                 + " SUM(CASE WHEN m.won THEN 1 ELSE 0 END) AS wins,"
                 + " SUM(m.kills) AS k, SUM(m.deaths) AS d, SUM(m.assists) AS a"
@@ -684,7 +757,7 @@ public class DatabaseManager {
     /** Saisons ayant au moins une partie : saison → nombre de parties (plus récente d'abord). */
     public synchronized java.util.Map<Integer, Integer> getSeasons() {
         java.util.Map<Integer, Integer> result = new java.util.TreeMap<>(java.util.Comparator.reverseOrder());
-        if (!available || connection == null) return result;
+        if (!ready()) return result;
         try (Statement st = connection.createStatement();
              ResultSet rs = st.executeQuery(
                      "SELECT season, COUNT(DISTINCT match_id) AS n FROM match_history GROUP BY season")) {
@@ -723,7 +796,7 @@ public class DatabaseManager {
 
     /** Solde du joueur, ou null si la base est indisponible. */
     public synchronized Integer getPoints(UUID uuid) {
-        if (!available || connection == null) return null;
+        if (!ready()) return null;
         try (PreparedStatement ps = connection.prepareStatement("SELECT points FROM player_points WHERE uuid=?")) {
             ps.setString(1, uuid.toString());
             try (ResultSet rs = ps.executeQuery()) { return rs.next() ? rs.getInt(1) : 0; }
@@ -735,7 +808,7 @@ public class DatabaseManager {
 
     /** Ajoute (ou retire, sans passer sous 0) des points. Retourne le nouveau solde, ou null en cas d'échec. */
     public synchronized Integer addPoints(UUID uuid, int amount) {
-        if (!available || connection == null) return null;
+        if (!ready()) return null;
         try {
             try (PreparedStatement ps = connection.prepareStatement(isSqlite()
                     ? "INSERT OR IGNORE INTO player_points (uuid, points) VALUES (?, 0)"
@@ -782,7 +855,7 @@ public class DatabaseManager {
      * le solde empêchent un double achat ou un solde négatif, même depuis deux serveurs.
      */
     public synchronized Purchase purchase(UUID uuid, String item, int price) {
-        if (!available || connection == null) return Purchase.UNAVAILABLE;
+        if (!ready()) return Purchase.UNAVAILABLE;
         try {
             try (PreparedStatement ps = connection.prepareStatement("SELECT 1 FROM purchases WHERE uuid=? AND item=?")) {
                 ps.setString(1, uuid.toString());
@@ -823,7 +896,7 @@ public class DatabaseManager {
 
     /** Annule un achat dont la permission n'a pas pu être donnée. */
     public synchronized void refund(UUID uuid, String item, int price) {
-        if (!available || connection == null) return;
+        if (!ready()) return;
         try (PreparedStatement ps = connection.prepareStatement("DELETE FROM purchases WHERE uuid=? AND item=?")) {
             ps.setString(1, uuid.toString());
             ps.setString(2, item);
@@ -834,6 +907,7 @@ public class DatabaseManager {
     }
 
     public synchronized void close() {
+        closed = true;
         available = false;
         try {
             if (connection != null && !connection.isClosed()) connection.close();

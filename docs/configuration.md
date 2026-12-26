@@ -80,6 +80,8 @@ Si le serveur de jeu s'arrête ou plante pendant une partie, le proxy ramène le
 
 `database.type` : `sqlite` (par défaut, fichier local) ou `mysql`. Les colonnes ajoutées par les mises à jour sont créées automatiquement dans une base existante.
 
+MySQL 8 et MariaDB sont pris en charge. Si la connexion tombe, le plugin se reconnecte tout seul et enregistre la partie ensuite. Si elle échoue au démarrage, la console affiche la vraie cause (mot de passe refusé, hôte introuvable…).
+
 ## Mode multi-instances (expérimental)
 
 Par défaut (`use-instances: false`), une seule partie tourne, directement dans le monde `world.name`. C'est le mode le plus testé.
