@@ -8,7 +8,7 @@ import org.bukkit.event.player.PlayerMoveEvent;
 /**
  * Immobilise les joueurs tant que la partie n'a pas démarré (création de l'instance, sélection),
  * ainsi que les champions morts (spectateurs en attente de respawn, qui pouvaient sinon voler
- * partout et espionner l'équipe adverse).
+ * partout et espionner l'équipe adverse). Leur vue suit un allié : voir DeathCamera.
  */
 public class FreezeListener implements Listener {
 
@@ -17,12 +17,6 @@ public class FreezeListener implements Listener {
         if (p.getGameMode() != org.bukkit.GameMode.SPECTATOR) return false;
         if (!LolPlugin.getInstance().getChampionManager().hasChampion(p)) return false;
         return fr.lolmc.instance.InstanceHelper.gameManager(p).isGameRunning();
-    }
-
-    /** Un mort ne peut pas « entrer » dans un autre joueur ou une entité (vision adverse). */
-    @EventHandler
-    public void onSpectate(com.destroystokyo.paper.event.player.PlayerStartSpectatingEntityEvent e) {
-        if (isDeadChampion(e.getPlayer())) e.setCancelled(true);
     }
 
     @EventHandler

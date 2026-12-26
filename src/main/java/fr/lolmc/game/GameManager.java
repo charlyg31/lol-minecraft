@@ -510,8 +510,10 @@ public class GameManager {
                     } else {
                         // Mettre à jour la BossBar de respawn
                         BossBar bar = respawnBars.get(entry.getKey());
+                        Player ally = LolPlugin.getInstance().getDeathCamera().update(p);
                         if (bar != null) {
-                            bar.name(Component.text("☠ Réapparition dans " + remaining + "s", NamedTextColor.RED));
+                            bar.name(Component.text("☠ Réapparition dans " + remaining + "s"
+                                    + (ally != null ? " • Vue de " + ally.getName() + " (accroupi : allié suivant)" : ""), NamedTextColor.RED));
                             int level = LolPlugin.getInstance().getChampionManager().hasChampion(p)
                                     ? LolPlugin.getInstance().getChampionManager().getChampion(p).getLevelSystem().getLevel() : 1;
                             int total = respawnTotalSecondsMap.getOrDefault(entry.getKey(), computeRespawnSeconds(level));
@@ -528,8 +530,9 @@ public class GameManager {
         respawnTotalSecondsMap.remove(player.getUniqueId());
         BossBar bar = respawnBars.remove(player.getUniqueId());
         if (bar != null) player.hideBossBar(bar);
+        LolPlugin.getInstance().getDeathCamera().stop(player);
 
-        // Remettre en mode survie
+        // Remettre en jeu
         player.setGameMode(org.bukkit.GameMode.ADVENTURE);
 
         var cm = LolPlugin.getInstance().getChampionManager();
@@ -539,6 +542,11 @@ public class GameManager {
             champ.getHPSystem().setCurrentHP(champ.getHPSystem().getMaxHP());
             champ.getResourceSystem().fill();
             champ.getStats().clearShields();
+            fullHealth(player, champ);
+            // Un effet lancé avant la mort (poison, feu…) ne doit pas entamer la vie au retour
+            for (long delay : new long[]{1L, 5L, 10L}) Bukkit.getScheduler().runTaskLater(LolPlugin.getInstance(), () -> {
+                if (player.isOnline() && cm.getChampion(player) == champ && !isDead(player)) fullHealth(player, champ);
+            }, delay);
         }
 
         // Téléporter au spawn de l'équipe
@@ -549,6 +557,16 @@ public class GameManager {
         }
 
         player.sendActionBar(Component.text("✨ Réapparition!", NamedTextColor.GREEN));
+    }
+
+    /** Vie et ressource pleines, dans LoL comme sur les cœurs affichés. */
+    private static void fullHealth(Player player, BaseChampion champ) {
+        player.setFireTicks(0);
+        player.setFallDistance(0);
+        player.setNoDamageTicks(0);
+        champ.getHPSystem().setCurrentHP(champ.getHPSystem().getMaxHP());
+        champ.getResourceSystem().fill();
+        LolPlugin.getInstance().getHUDManager().updateHUD(player, champ);
     }
 
     public void cleanup(UUID uuid) {

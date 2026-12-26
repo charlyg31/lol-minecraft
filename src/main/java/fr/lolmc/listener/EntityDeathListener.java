@@ -147,6 +147,13 @@ public class EntityDeathListener implements Listener {
         Player victim = e.getEntity();
         if (!championManager.hasChampion(victim)) return;
         if (victim.getGameMode() == org.bukkit.GameMode.SPECTATOR) return; // déjà mort côté LoL
+        // En partie : même mort que les autres (décompte, vue d'un allié, retour vie pleine), sans
+        // écran de mort Minecraft ni bouton pour réapparaître tout de suite
+        if (fr.lolmc.instance.InstanceHelper.gameManager(victim).isRunning()) {
+            e.setCancelled(true);
+            LolPlugin.getInstance().getHUDManager().triggerDeath(victim, victim.getKiller());
+            return;
+        }
         handleChampionDeath(victim, victim.getKiller());
     }
 
