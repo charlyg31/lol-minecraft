@@ -47,11 +47,11 @@ Il faut un serveur **Paper 26.3** sous **Java 25**.
 1. Télécharge `LolMC.jar` dans les [releases](https://github.com/charlyg31/lol-minecraft/releases) et mets-le dans `plugins/`.
 2. Démarre le serveur une fois : il crée `plugins/LolMC/config.yml`.
 3. Construis ta carte dans le monde `lolmc_template`, puis place les structures en suivant le [guide de la carte](docs/carte.md).
-4. Tape `/lola skins import` pour installer les skins (une seule fois).
-5. Essaie seul avec `/lola solo`.
+4. Essaie seul avec `/lola solo`.
 
 **En option**
 
+- Les 524 skins marchent sans rien installer. `/lola skins import` sert seulement à mettre tes propres images.
 - [LuckPerms](https://luckperms.net), obligatoire pour les achats en boutique.
 - `LolMC-Bungee.jar` sur un proxy BungeeCord, pour une file d'attente sur tout le réseau.
 - Multiverse-Core, pour gérer les mondes.

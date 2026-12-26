@@ -14,7 +14,9 @@ Acheter des champions et des skins avec des points gagnés en jouant, et install
 
 ### Installer les skins et les têtes
 
-`/lola skins import` envoie les images de `plugins/LolMC/skins` (`<champion>.png` ou `<champion>_<skin>.png`, 64×64) à mineskin.org pour les faire signer, puis remplit `skins.yml` ; la tête du champion dans les menus vient du même skin. 524 skins originaux (173 personnages et 351 variantes) sont fournis. Pour changer un skin, remplacer son image et relancer la commande. Le serveur doit avoir accès à Internet ; une clé gratuite (`skins.mineskin-api-key`, ou un fichier `Api.txt` à la racine du serveur) accélère l'installation.
+Les 524 skins originaux (173 personnages et 351 variantes) sont déjà signés dans le jar : ils marchent sans rien faire. La tête du champion dans les menus vient du même skin.
+
+Pour changer un skin, remplacer son image dans `plugins/LolMC/skins` (`<champion>.png` ou `<champion>_<skin>.png`, 64×64), puis lancer `/lola skins import` : seules les images modifiées sont envoyées à mineskin.org pour être signées, et `skins.yml` est rempli. Le serveur doit avoir accès à Internet ; une clé gratuite (`skins.mineskin-api-key`, ou un fichier `Api.txt` à la racine du serveur) accélère l'opération.
 
 ### Sorts habillés par le skin
 
