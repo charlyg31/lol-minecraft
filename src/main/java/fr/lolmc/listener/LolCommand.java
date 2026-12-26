@@ -240,6 +240,7 @@ public class LolCommand implements CommandExecutor, TabCompleter, Listener {
                 player.sendMessage(Component.text("✔ Sélection lancée pour " + ids.size() + " joueurs.", NamedTextColor.GREEN));
             }
             case "start" -> {
+                if (noArena(player)) return true;
                 player.sendMessage(Component.text("⚔ Lancement de la partie...", NamedTextColor.GOLD));
                 fr.lolmc.instance.InstanceHelper.mapManager(player).resetAllStructures();
                 fr.lolmc.instance.InstanceHelper.minionManager(player).startWaves();
@@ -487,6 +488,22 @@ private void handleSolo(Player player, String[] args) {
     var map = fr.lolmc.instance.InstanceHelper.mapManager(player);
     boolean inInstance = fr.lolmc.instance.InstanceHelper.instanceOf(player) != null;
 
+    // L'arène n'est pas un monde chargé du serveur : la partie se joue dans une copie du template
+    if (!inInstance && fr.lolmc.util.WorldContext.getGameWorld() == null) {
+        player.sendMessage(Component.text("⏳ Préparation de l'arène…", NamedTextColor.GRAY));
+        plugin.getInstanceManager().createInstance(java.util.List.of(player.getUniqueId()), java.util.List.of(), inst -> {
+            var base = inst != null ? inst.getMapManager().getBaseSpawn(fr.lolmc.team.TeamManager.Team.BLUE) : null;
+            if (base == null || !player.isOnline()) {
+                player.sendMessage(Component.text("❌ Arène introuvable : vérifie plugins/LolMC/template.", NamedTextColor.RED));
+                if (inst != null) plugin.getInstanceManager().closeInstance(inst, 0L);
+                return;
+            }
+            player.teleport(base);
+            handleSolo(player, args);
+        });
+        return;
+    }
+
     // Repart de zéro : arrête l'ancienne partie et purge les sbires orphelins (de CE monde seulement)
     mm.stopWaves();
     jm.stopJungle();
@@ -563,7 +580,16 @@ private void handleSolo(Player player, String[] args) {
         player.sendMessage(Component.text("✔ Équipe: " + team.name(), NamedTextColor.GREEN));
     }
 
+    /** Vrai (et le dit) si le joueur n'est dans aucune arène : rien ne doit être lancé sur la map du serveur. */
+    private static boolean noArena(Player player) {
+        if (fr.lolmc.instance.InstanceHelper.instanceOf(player) != null
+                || fr.lolmc.util.WorldContext.getGameWorld() != null) return false;
+        player.sendMessage(Component.text("❌ Aucune arène chargée ici : utilise /lola solo ou /queue.", NamedTextColor.RED));
+        return true;
+    }
+
     private void handleTestGame(Player player) {
+        if (noArena(player)) return;
         var plugin = LolPlugin.getInstance();
         fr.lolmc.instance.InstanceHelper.mapManager(player).resetAllStructures();
         fr.lolmc.instance.InstanceHelper.minionManager(player).startWaves();

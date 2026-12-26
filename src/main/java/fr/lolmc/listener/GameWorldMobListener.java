@@ -84,4 +84,43 @@ public class GameWorldMobListener implements Listener {
         if (!(e.getEntity() instanceof LivingEntity le) || !MinionManager.isMinion(le)) return;
         if (!MinionManager.canTarget(le, p)) e.setCancelled(true);
     }
+
+    // ── Arène incassable (en plus du mode aventure) : seul un admin en créatif peut la modifier ──
+
+    private static boolean isProtected(Player p, org.bukkit.World world) {
+        return p.getGameMode() != org.bukkit.GameMode.CREATIVE && WorldContext.isGameWorld(world);
+    }
+
+    @EventHandler(priority = EventPriority.LOW)
+    public void onBreak(org.bukkit.event.block.BlockBreakEvent e) {
+        if (isProtected(e.getPlayer(), e.getBlock().getWorld())) e.setCancelled(true);
+    }
+
+    @EventHandler(priority = EventPriority.LOW)
+    public void onPlace(org.bukkit.event.block.BlockPlaceEvent e) {
+        if (isProtected(e.getPlayer(), e.getBlock().getWorld())) e.setCancelled(true);
+    }
+
+    @EventHandler(priority = EventPriority.LOW)
+    public void onBucketEmpty(org.bukkit.event.player.PlayerBucketEmptyEvent e) {
+        if (isProtected(e.getPlayer(), e.getBlock().getWorld())) e.setCancelled(true);
+    }
+
+    @EventHandler(priority = EventPriority.LOW)
+    public void onBucketFill(org.bukkit.event.player.PlayerBucketFillEvent e) {
+        if (isProtected(e.getPlayer(), e.getBlock().getWorld())) e.setCancelled(true);
+    }
+
+    @EventHandler(priority = EventPriority.LOW)
+    public void onHangingBreak(org.bukkit.event.hanging.HangingBreakByEntityEvent e) {
+        if (e.getRemover() instanceof Player p && isProtected(p, e.getEntity().getWorld())) e.setCancelled(true);
+    }
+
+    /** Terre labourée piétinée. */
+    @EventHandler(priority = EventPriority.LOW)
+    public void onTrample(org.bukkit.event.player.PlayerInteractEvent e) {
+        if (e.getAction() == org.bukkit.event.block.Action.PHYSICAL && e.getClickedBlock() != null
+                && e.getClickedBlock().getType() == org.bukkit.Material.FARMLAND
+                && isProtected(e.getPlayer(), e.getClickedBlock().getWorld())) e.setCancelled(true);
+    }
 }

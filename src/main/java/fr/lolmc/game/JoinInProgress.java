@@ -95,7 +95,7 @@ public final class JoinInProgress {
         Location spawn = map.getBaseSpawn(team);
         if (spawn == null) { fail(player, "Base de l'équipe introuvable (carte non configurée)."); return; }
         player.teleport(spawn);
-        player.setGameMode(org.bukkit.GameMode.SURVIVAL);
+        player.setGameMode(org.bukkit.GameMode.ADVENTURE);
 
         // ── Champion, objets, runes, sorts (comme à la fin de la sélection) ──
         cm.assignChampion(player, champId);

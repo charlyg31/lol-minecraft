@@ -353,6 +353,9 @@ public final class InstanceManager {
             creator.environment(template.getEnvironment());
             creator.type(template.getWorldType() != null
                     ? template.getWorldType() : org.bukkit.WorldType.FLAT);
+        } else {
+            // Template non chargé (la map principale du serveur est une autre) : terrain plat autour de l'arène
+            creator.type(org.bukkit.WorldType.FLAT).generateStructures(false);
         }
         World world = creator.createWorld();
         if (world != null) {

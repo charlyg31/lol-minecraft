@@ -134,10 +134,6 @@ public class HealthListener implements Listener {
     @EventHandler
     public void onJoin(PlayerJoinEvent e) {
         final Player p = e.getPlayer();
-        p.setFoodLevel(20);
-        p.setSaturation(20f);
-        p.setExhaustion(0f);
-
         // Reconnexion un tick plus tard pour s'assurer que le joueur est pleinement chargé
         new org.bukkit.scheduler.BukkitRunnable() {
             @Override
@@ -187,8 +183,17 @@ public class HealthListener implements Listener {
                 } else {
                     if (cm.hasChampion(p)) cm.removeChampion(p);
                     tm.removePlayer(id);
-                    var world = plugin.getServer().getWorlds().getFirst();
-                    p.teleport(world.getSpawnLocation());
+                    // Ses affaires d'avant la partie l'attendent (partie finie pendant son absence, crash…)
+                    var keeper = plugin.getPlayerStateKeeper();
+                    if (keeper.hasSaved(id)) keeper.restore(p);
+                    // Un joueur de la map du serveur, hors LolMC, n'est ni déplacé ni modifié
+                    else if (fr.lolmc.manager.PlayerStateKeeper.isArena(p.getWorld())
+                            || fr.lolmc.util.WorldContext.isGameWorld(p.getWorld())) {
+                        p.teleport(plugin.getServer().getWorlds().getFirst().getSpawnLocation());
+                        p.setFoodLevel(20);
+                        p.setSaturation(20f);
+                        p.setExhaustion(0f);
+                    }
                     if (plugin.getBridgeManager() != null && !plugin.getChampSelectManager().isFrozen(id))
                         plugin.getBridgeManager().notifyNoGame(p);
                     if (gm.isRunning()) {

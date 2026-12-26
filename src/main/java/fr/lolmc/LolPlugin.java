@@ -118,6 +118,7 @@ public class LolPlugin extends JavaPlugin {
     private fr.lolmc.store.StoreManager storeManager;
     private fr.lolmc.store.StoreGUI storeGUI;
     private EntityDeathListener entityDeathListener;
+    private fr.lolmc.manager.PlayerStateKeeper playerStateKeeper;
 
     @Override
     public void onEnable() {
@@ -132,6 +133,8 @@ public class LolPlugin extends JavaPlugin {
         fr.lolmc.util.Balance.load();
         fr.lolmc.util.DebugLogger.init();
 
+        playerStateKeeper = new fr.lolmc.manager.PlayerStateKeeper(this);
+        getServer().getPluginManager().registerEvents(playerStateKeeper, this);
         initManagersAndListeners();
         registerCommands();
         if (getServer().getPluginManager().isPluginEnabled("BungeeTabListPlus")) {
@@ -369,6 +372,7 @@ public class LolPlugin extends JavaPlugin {
     }
 
     public static LolPlugin getInstance() { return instance; }
+    public fr.lolmc.manager.PlayerStateKeeper getPlayerStateKeeper() { return playerStateKeeper; }
     public ChampionManager getChampionManager() { return championManager; }
     public HUDManager getHUDManager()           { return hudManager; }
     public ShopGUI getShopGUI()                 { return shopGUI; }

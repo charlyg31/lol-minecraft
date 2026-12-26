@@ -852,25 +852,33 @@ public class AbilityListener implements Listener {
         if (e.getRightClicked().getScoreboardTags().contains("lol_ward")) e.setCancelled(true);
     }
 
-    private void cleanupPlayer(Player p) {
+    /** Fin de partie pour ce joueur : plus de champion, d'objets ni d'équipe ; groupe et runes gardés. */
+    public void leaveGame(Player p) {
+        var lp = LolPlugin.getInstance();
+        var id = p.getUniqueId();
         manager.removeChampion(p);
-        fr.lolmc.util.ChampionStateReset.resetPlayer(p.getUniqueId());
-        var pm = LolPlugin.getInstance().getPassiveManager();
-        if (pm != null) pm.cleanup(p.getUniqueId());
-        LolPlugin.getInstance().getCCManager().clear(p.getUniqueId());
-        LolPlugin.getInstance().getHotbarManager().cleanup(p.getUniqueId());
-        LolPlugin.getInstance().getShopListener().cleanup(p.getUniqueId());
-        LolPlugin.getInstance().getFlashManager().cleanup(p.getUniqueId());
-        LolPlugin.getInstance().getWardManager().cleanup(p.getUniqueId());
-        LolPlugin.getInstance().getTeamManager().removePlayer(p.getUniqueId());
-        LolPlugin.getInstance().getPartyManager().cleanup(p.getUniqueId());
-        LolPlugin.getInstance().getMatchmakingManager().cleanup(p.getUniqueId());
-        LolPlugin.getInstance().getBushManager().cleanup(p.getUniqueId());
-        LolPlugin.getInstance().getRoleQueueManager().cleanup(p.getUniqueId());
-        LolPlugin.getInstance().getRuneManager().cleanup(p.getUniqueId());
-        fr.lolmc.game.JungleBuffs.cleanup(p.getUniqueId());
-        var consumables = LolPlugin.getInstance().getConsumableManager();
-        if (consumables != null) consumables.cleanup(p.getUniqueId());
+        fr.lolmc.util.ChampionStateReset.resetPlayer(id);
+        var pm = lp.getPassiveManager();
+        if (pm != null) pm.cleanup(id);
+        lp.getCCManager().clear(id);
+        lp.getHotbarManager().cleanup(id);
+        lp.getShopListener().cleanup(id);
+        lp.getFlashManager().cleanup(id);
+        lp.getWardManager().cleanup(id);
+        lp.getTeamManager().removePlayer(id);
+        lp.getBushManager().cleanup(id);
+        fr.lolmc.game.JungleBuffs.cleanup(id);
+        var consumables = lp.getConsumableManager();
+        if (consumables != null) consumables.cleanup(id);
+    }
+
+    private void cleanupPlayer(Player p) {
+        leaveGame(p);
+        var lp = LolPlugin.getInstance();
+        lp.getPartyManager().cleanup(p.getUniqueId());
+        lp.getMatchmakingManager().cleanup(p.getUniqueId());
+        lp.getRoleQueueManager().cleanup(p.getUniqueId());
+        lp.getRuneManager().cleanup(p.getUniqueId());
     }
 
     // ══════════════════════════════════════════════════════════════

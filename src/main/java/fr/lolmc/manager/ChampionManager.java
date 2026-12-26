@@ -37,6 +37,12 @@ public class ChampionManager {
         BaseChampion instance = newInstance(championId);
         if (instance == null) return;
 
+        // Hors de l'arène (/lola give…) : ses vrais objets sont mis de côté avant d'être effacés
+        var world = player.getWorld();
+        if (!PlayerStateKeeper.isArena(world) && !fr.lolmc.util.WorldContext.isGameWorld(world))
+            LolPlugin.getInstance().getPlayerStateKeeper().save(player, player.getLocation());
+        else if (player.getGameMode() == org.bukkit.GameMode.SURVIVAL)
+            player.setGameMode(org.bukkit.GameMode.ADVENTURE); // l'arène ne se casse pas
         activeChampions.put(player.getUniqueId(), instance);
         // Vider l'inventaire puis poser la hotbar complète (sorts + Flash + actifs + bouton page 2)
         player.getInventory().clear();

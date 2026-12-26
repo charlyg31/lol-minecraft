@@ -312,7 +312,7 @@ public class HUDManager {
         var cm = plugin.getChampionManager();
 
         // Revenir en survie
-        player.setGameMode(org.bukkit.GameMode.SURVIVAL);
+        player.setGameMode(org.bukkit.GameMode.ADVENTURE);
 
         // Téléporter à la base de l'équipe
         var team = tm.getTeam(player);

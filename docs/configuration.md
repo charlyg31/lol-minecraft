@@ -91,4 +91,6 @@ Avec `use-instances: true`, chaque match copie le monde template dans un monde i
 - **Template :** copié depuis `plugins/LolMC/template/` s'il contient un monde, sinon depuis le dossier `world.template`. `/lola template save` enregistre le monde courant comme template et y rattache `map.yml`, `roads.yml` et `jungle.yml`.
 - **Plantes :** chaque instance a les siennes (mêmes emplacements que le template), dont les chunks restent chargés pendant la partie.
 - **Nettoyage :** un monde d'instance vide est supprimé (60 s après pour une partie en cours) ; les mondes `lolmc_game_*` laissés par un crash sont supprimés au démarrage.
+- **Serveur partagé :** la map principale du serveur peut être une autre map. L'état d'un joueur (objets, niveau, vie, position, mode de jeu) est enregistré dans `plugins/LolMC/joueurs/` à l'entrée et rendu à la sortie, même après un crash ; les autres joueurs ne sont ni déplacés ni modifiés.
+- **Arène incassable :** les joueurs y sont en mode aventure, la casse et la pose de blocs sont bloquées sauf en créatif.
 - **BungeeTabListPlus :** variables `lolmc_team`, `lolmc_champion`, `lolmc_kills`, `lolmc_deaths`, `lolmc_assists`, `lolmc_kda`, `lolmc_cs`, `lolmc_gold`, `lolmc_game` (ex. `${player lolmc_kda}`). Les classes BTLP de `src/main/java/codecrafter47` sont des stubs de compilation exclus du JAR.

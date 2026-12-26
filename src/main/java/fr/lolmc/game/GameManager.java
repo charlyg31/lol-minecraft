@@ -226,8 +226,10 @@ public class GameManager {
         snapshots.clear();
         // Remettre les joueurs dans un état normal (SURVIVAL, etc.)
         for (org.bukkit.entity.Player p : players()) {
-            if (p.getGameMode() == org.bukkit.GameMode.SPECTATOR)
-                p.setGameMode(org.bukkit.GameMode.SURVIVAL);
+            // Dans l'arène : aventure jusqu'à la sortie, où chacun retrouve son mode d'avant la partie
+            if (fr.lolmc.manager.PlayerStateKeeper.isArena(p.getWorld())) {
+                if (p.getGameMode() == org.bukkit.GameMode.SPECTATOR) p.setGameMode(org.bukkit.GameMode.ADVENTURE);
+            } else if (p.getGameMode() != org.bukkit.GameMode.CREATIVE) p.setGameMode(org.bukkit.GameMode.SURVIVAL);
         }
 
         // Les joueurs encore en file peuvent maintenant former un nouveau match
@@ -284,6 +286,9 @@ public class GameManager {
     /** Ce joueur fait-il partie de la partie en cours ? (pour la reconnexion) */
     public boolean isParticipant(UUID id) { return participants.contains(id); }
     public fr.lolmc.team.TeamManager.Team getParticipantTeam(UUID id) { return participantTeam.get(id); }
+
+    /** Barre du haut affichée par cette partie (chrono, réapparition). */
+    public boolean ownsBar(BossBar bar) { return bar == timerBar || respawnBars.containsValue(bar); }
 
     public boolean isRunning() { return gameRunning; }
     public boolean isGameRunning() { return isRunning(); }
@@ -525,7 +530,7 @@ public class GameManager {
         if (bar != null) player.hideBossBar(bar);
 
         // Remettre en mode survie
-        player.setGameMode(org.bukkit.GameMode.SURVIVAL);
+        player.setGameMode(org.bukkit.GameMode.ADVENTURE);
 
         var cm = LolPlugin.getInstance().getChampionManager();
         if (cm.hasChampion(player)) {
