@@ -37,8 +37,7 @@ import java.util.logging.Logger;
  *   - Chaque GameInstance a ses propres managers → zéro fuite entre parties simultanées
  * <p>
  * Multiverse :
- *   Si Multiverse-Core est installé, on utilise son API pour charger/décharger.
- *   Sinon, on utilise WorldCreator natif Paper (fonctionne sans Multiverse).
+ *   Non utilisé pour les arènes (API de Paper), quelle que soit sa version.
  */
 public final class InstanceManager {
 
@@ -200,7 +199,13 @@ public final class InstanceManager {
 
             // 2. Chargement du monde sur le thread principal
             Bukkit.getScheduler().runTask(plugin, () -> {
-                World world = loadWorld(worldName);
+                World world = null;
+                try {
+                    world = loadWorld(worldName);
+                } catch (RuntimeException | LinkageError ex) {
+                    // Sans ça, le joueur restait sur « Préparation de l'arène… » sans message d'erreur
+                    log.log(java.util.logging.Level.SEVERE, "[InstanceManager] Chargement de " + worldName, ex);
+                }
                 if (world == null) {
                     log.severe("[InstanceManager] Impossible de charger " + worldName);
                     busyWorlds.remove(worldName);
@@ -324,28 +329,11 @@ public final class InstanceManager {
 
     /**
      * Charge un monde par son nom.
-     * Utilise Multiverse si disponible, WorldCreator sinon.
+     * Toujours par l'API de Paper : les arènes sont temporaires et n'ont pas à être connues de
+     * Multiverse (dont la v5 a changé de paquet, ce qui bloquait la création de l'arène).
      */
     @SuppressWarnings("deprecation") // CORRECTION : Supprime proprement le warning lié à getWorldType() pour la cross-compatibilité
     private World loadWorld(String name) {
-        // Essayer Multiverse d'abord
-        var mvPlugin = Bukkit.getPluginManager().getPlugin("Multiverse-Core");
-        if (mvPlugin != null && mvPlugin.isEnabled()) {
-            try {
-                var mv = (com.onarandombox.MultiverseCore.MultiverseCore) mvPlugin;
-                if (mv.getMVWorldManager().loadWorld(name)) {
-                    World w = Bukkit.getWorld(name);
-                    if (w != null) {
-                        log.info("[InstanceManager] Monde chargé via Multiverse: " + name);
-                        return w;
-                    }
-                }
-            } catch (Exception e) {
-                log.warning("[InstanceManager] Multiverse erreur, fallback Paper: " + e.getMessage());
-            }
-        }
-
-        // Fallback : WorldCreator natif
         WorldCreator creator = new WorldCreator(name);
         // Copier les paramètres du template si disponible
         World template = Bukkit.getWorld(templateWorldName);
@@ -372,16 +360,6 @@ public final class InstanceManager {
         World world = Bukkit.getWorld(name);
         if (world == null) return true;
 
-        // Multiverse
-        var mvPlugin = Bukkit.getPluginManager().getPlugin("Multiverse-Core");
-        if (mvPlugin != null && mvPlugin.isEnabled()) {
-            try {
-                var mv = (com.onarandombox.MultiverseCore.MultiverseCore) mvPlugin;
-                if (mv.getMVWorldManager().unloadWorld(name)) return true;
-            } catch (Exception ex) { log.log(java.util.logging.Level.WARNING, "[InstanceManager] Multiverse : échec du déchargement de " + name, ex); }
-        }
-
-        // Fallback
         return Bukkit.unloadWorld(world, false); // false = ne pas sauvegarder
     }
 

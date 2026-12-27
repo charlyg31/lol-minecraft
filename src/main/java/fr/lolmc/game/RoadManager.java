@@ -238,7 +238,10 @@ public class RoadManager {
                 String[] parts = s.split(";");
                 if (parts.length != 4) continue;
                 var world = LolPlugin.getInstance().getServer().getWorld(parts[0]);
-                if (world == null) continue;
+                // Monde du template non chargé (cas normal en mode instances) : on garde le point dans le
+                // monde principal, MinionManager.roadFor le ramène dans l'arène. Avant, il était jeté
+                // et les sbires n'avaient aucun chemin.
+                if (world == null) world = LolPlugin.getInstance().getServer().getWorlds().getFirst();
                 waypoints.add(new Location(world,
                         Double.parseDouble(parts[1]),
                         Double.parseDouble(parts[2]),
