@@ -166,6 +166,12 @@ public class GameManager {
             p.showBossBar(timerBar);
         }
 
+        // Mode aventure : empêche d'interagir avec les contenants (coffres, etc.)
+        for (Player p : players()) {
+            if (p.getGameMode() != org.bukkit.GameMode.CREATIVE && p.getGameMode() != org.bukkit.GameMode.SPECTATOR)
+                p.setGameMode(org.bukkit.GameMode.ADVENTURE);
+        }
+
         // Donner la minimap en main secondaire à chaque participant
         var mm = LolPlugin.getInstance().getMinimapManager();
         for (Player p : players()) {

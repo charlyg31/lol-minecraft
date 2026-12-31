@@ -74,8 +74,10 @@ public class LolCommand implements CommandExecutor, TabCompleter, Listener {
             }
 
             switch (sub) {
-                case "runes" ->
-                        LolPlugin.getInstance().getRuneGUI().open(player);
+                case "runes" -> {
+                    if (inGame) { player.sendMessage(Component.text("❌ Les runes ne peuvent pas être modifiées en partie.", NamedTextColor.RED)); break; }
+                    LolPlugin.getInstance().getRuneGUI().open(player);
+                }
                 case "ping" -> {
                     if (!inGame) { player.sendMessage(Component.text("❌ Disponible uniquement en partie.", NamedTextColor.RED)); break; }
                     String ptype = args.length > 1 ? args[1].toLowerCase() : "danger";

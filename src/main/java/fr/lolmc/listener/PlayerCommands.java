@@ -23,6 +23,8 @@ public class PlayerCommands implements CommandExecutor, TabCompleter {
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command cmd, @NotNull String label, @NotNull String @NotNull [] args) {
         if (!(sender instanceof Player player)) { sender.sendMessage("§cJoueur uniquement."); return true; }
 
+        boolean inGame = fr.lolmc.instance.InstanceHelper.gameManager(player).isGameRunning();
+
         switch (cmd.getName().toLowerCase()) {
             case "recall" -> {
                 if (!LolPlugin.getInstance().getChampionManager().hasChampion(player)) {
@@ -39,21 +41,35 @@ public class PlayerCommands implements CommandExecutor, TabCompleter {
                 if (cmd.getName().equalsIgnoreCase("t")) LolPlugin.getInstance().getTeamCommand().sendTeamChat(player, text);
                 else ChatListener.sendGlobalChat(player, text);
             }
-            case "roles", "lobby", "play" -> LolPlugin.getInstance().getPreGameGUI().open(player);
-            case "queue" -> LolPlugin.getInstance().getRoleQueueManager().joinQueue(player);
+            case "roles", "lobby", "play" -> {
+                if (inGame) { player.sendMessage(Component.text("❌ Impossible pendant une partie.", NamedTextColor.RED)); return true; }
+                LolPlugin.getInstance().getPreGameGUI().open(player);
+            }
+            case "queue" -> {
+                if (inGame) { player.sendMessage(Component.text("❌ Impossible pendant une partie.", NamedTextColor.RED)); return true; }
+                LolPlugin.getInstance().getRoleQueueManager().joinQueue(player);
+            }
             case "pick" -> {
+                if (inGame) { player.sendMessage(Component.text("❌ Impossible de changer de champion en partie.", NamedTextColor.RED)); return true; }
                 if (args.length < 1) {
                     LolPlugin.getInstance().getChampSelectGUI().openChampionMenu(player);
                     return true;
                 }
                 LolPlugin.getInstance().getChampSelectManager().chooseChampion(player, args[0].toLowerCase());
             }
-            case "runes" -> LolPlugin.getInstance().getRuneGUI().open(player);
+            case "runes" -> {
+                if (inGame) { player.sendMessage(Component.text("❌ Les runes ne peuvent pas être modifiées en partie.", NamedTextColor.RED)); return true; }
+                LolPlugin.getInstance().getRuneGUI().open(player);
+            }
             case "spell" -> {
+                if (inGame) { player.sendMessage(Component.text("❌ Les sorts d'invocateur ne peuvent pas être modifiés en partie.", NamedTextColor.RED)); return true; }
                 if (args.length < 2) { player.sendMessage("§cUsage: /spell <sort1> <sort2>"); return true; }
                 LolPlugin.getInstance().getChampSelectManager().chooseSpells(player, args[0], args[1]);
             }
-            case "lock" -> LolPlugin.getInstance().getChampSelectManager().lock(player);
+            case "lock" -> {
+                if (inGame) { player.sendMessage(Component.text("❌ Impossible pendant une partie.", NamedTextColor.RED)); return true; }
+                LolPlugin.getInstance().getChampSelectManager().lock(player);
+            }
             case "ping" -> {
                 // /ping seul = ping générique d'alerte
                 if (args.length < 1) {
