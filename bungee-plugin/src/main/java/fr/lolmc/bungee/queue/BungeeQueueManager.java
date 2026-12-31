@@ -189,8 +189,18 @@ public class BungeeQueueManager {
     public void rejoin(ProxiedPlayer player) {
         UUID uid = player.getUniqueId();
         if (!away.contains(uid)) {
-            player.sendMessage(new TextComponent(playing.contains(uid)
-                    ? "§7Tu es déjà dans ta partie." : "§7Tu n'as aucune partie en cours."));
+            if (playing.contains(uid)) {
+                // Déjà sur le bon serveur mais peut-être pas dans le bon monde :
+                // demander au serveur Spigot de téléporter le joueur dans son instance
+                ServerInfo server = ProxyServer.getInstance().getServerInfo(gameServer);
+                if (server != null) {
+                    String msg = "{\"type\":\"REJOIN_INSTANCE\",\"uuid\":\"" + uid + "\"}";
+                    server.sendData("lolmc:bridge", msg.getBytes(StandardCharsets.UTF_8), true);
+                }
+                player.sendMessage(new TextComponent("§a⚔ Téléportation en cours..."));
+            } else {
+                player.sendMessage(new TextComponent("§7Tu n'as aucune partie en cours."));
+            }
             return;
         }
         ServerInfo server = ProxyServer.getInstance().getServerInfo(gameServer);

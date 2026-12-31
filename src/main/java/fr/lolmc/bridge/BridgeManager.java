@@ -89,11 +89,12 @@ public final class BridgeManager implements PluginMessageListener {
         String type = data.getOrDefault("type", "");
 
         switch (type) {
-            case "QUEUE_JOIN"  -> handleQueueJoin(data);
-            case "QUEUE_LEAVE" -> handleQueueLeave(data);
-            case "PLAYER_DATA" -> handlePlayerData(data);
-            case "GAME_READY"  -> handleGameReady(data);
-            case "OPEN_STORE"  -> handleOpenStore(data);
+            case "QUEUE_JOIN"       -> handleQueueJoin(data);
+            case "QUEUE_LEAVE"      -> handleQueueLeave(data);
+            case "PLAYER_DATA"      -> handlePlayerData(data);
+            case "GAME_READY"       -> handleGameReady(data);
+            case "OPEN_STORE"       -> handleOpenStore(data);
+            case "REJOIN_INSTANCE"  -> handleRejoinInstance(data);
             default -> log.warning("[Bridge] Message inconnu: " + type);
         }
     }
@@ -119,6 +120,58 @@ public final class BridgeManager implements PluginMessageListener {
             Bukkit.getScheduler().runTask(plugin, () -> applyPlayerData(player, data));
         }
         log.info("[Bridge] Queue join reçu pour " + data.getOrDefault("name", uuid.toString()));
+    }
+
+    /**
+     * Demande du proxy : le joueur est déjà sur ce serveur mais peut-être pas dans le bon monde.
+     * Téléporte-le dans son instance de jeu en cours.
+     */
+    private void handleRejoinInstance(Map<String, String> data) {
+        UUID uuid = uuidOf(data);
+        if (uuid == null) return;
+        Bukkit.getScheduler().runTask(plugin, () -> {
+            Player player = Bukkit.getPlayer(uuid);
+            if (player == null) return;
+
+            // Chercher son instance
+            var im = plugin.getInstanceManager();
+            fr.lolmc.instance.GameInstance target = null;
+            if (im != null) {
+                for (var gi : im.getAllInstances()) {
+                    if (gi.getState() != fr.lolmc.instance.GameInstance.State.RUNNING) continue;
+                    if (gi.getParticipants().contains(uuid)) { target = gi; break; }
+                }
+            }
+
+            if (target != null) {
+                var team = target.getTeam(uuid);
+                var spawn = target.getMapManager().getBaseSpawn(team);
+                if (spawn != null) {
+                    player.teleport(spawn);
+                    player.setGameMode(org.bukkit.GameMode.ADVENTURE);
+                    player.sendMessage(net.kyori.adventure.text.Component.text(
+                            "✔ Téléporté dans ta partie.", net.kyori.adventure.text.format.NamedTextColor.GREEN));
+                    return;
+                }
+            }
+
+            // Partie globale (sans instances)
+            var gm = plugin.getGameManager();
+            if (gm != null && gm.isRunning() && gm.isParticipant(uuid)) {
+                var team = plugin.getTeamManager().getTeam(player);
+                var spawn = plugin.getMapManager().getBaseSpawn(team);
+                if (spawn != null) {
+                    player.teleport(spawn);
+                    player.setGameMode(org.bukkit.GameMode.ADVENTURE);
+                    player.sendMessage(net.kyori.adventure.text.Component.text(
+                            "✔ Téléporté dans ta partie.", net.kyori.adventure.text.format.NamedTextColor.GREEN));
+                    return;
+                }
+            }
+
+            // Aucune partie trouvée : prévenir le proxy
+            notifyNoGame(player);
+        });
     }
 
     /** /lol boutique tapé sur le proxy. Le joueur peut arriver juste après le message. */
