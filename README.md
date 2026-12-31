@@ -155,7 +155,7 @@ La file d'attente supporte les **rôles** (top, jungle, mid, adc, support), les 
 3. Sélection des champions → `/pick <champion>` ou menu `/champion`
 4. Partie lancée automatiquement
 
-**Boutique de champions et de skins** : les points sont gagnés en jouant (barème des IP de LoL avant 2017). Première victoire du jour : +150 points bonus. Les champions coûtent leur prix IP de fin 2016 (450 à 6300), les skins 6300 points.
+**Boutique de champions et de skins** : `/lol boutique` (depuis n'importe quel serveur du réseau) ou `/shop` directement sur le serveur de jeu. Les points sont gagnés en jouant (barème des IP de LoL avant 2017). Première victoire du jour : +150 points bonus. Les champions coûtent leur prix IP de fin 2016 (450 à 6300), les skins 6300 points. `/lola points <joueur> [±nombre]` pour consulter ou modifier un solde (admin).
 
 **Rotation gratuite** : 10 champions changent chaque semaine (2 par rôle), jouables par tous sans achat.
 
