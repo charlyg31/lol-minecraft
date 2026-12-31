@@ -114,6 +114,7 @@ public class LolCommand implements CommandExecutor, TabCompleter, Listener {
                     LolPlugin.getInstance().getEndGameRecap().honor(player, args[1]);
                 }
                 case "grimoire", "spellbook" -> {
+                    if (inGame) { player.sendMessage(Component.text("❌ Les sorts d'invocateur ne peuvent pas être modifiés en partie.", NamedTextColor.RED)); break; }
                     if (args.length < 3) {
                         player.sendMessage(Component.text("§e/l grimoire <sort possédé> <nouveau sort> §7— Grimoire déchaîné "
                                 + "(flash, ignite, heal, barrier, exhaust, teleport, smite, cleanse, ghost)"));
