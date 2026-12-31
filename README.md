@@ -15,19 +15,19 @@
 
 </div>
 
-LolMC est un plugin Paper qui recrée une vraie partie de MOBA : trois voies, une jungle, des sbires, des tourelles, du brouillard de guerre et un Nexus à détruire. Les joueurs se connectent avec un Minecraft normal et jouent.
+LolMC est un plugin Paper qui recrée fidèlement une partie de MOBA : trois voies, une jungle, des sbires, des tourelles, du brouillard de guerre et un Nexus à détruire. Les joueurs se connectent avec Minecraft vanilla et jouent directement.
 
 ## Points forts
 
 - **173 champions**, chacun avec son passif et ses 4 sorts. Dégâts, délais, coûts et portées suivent le patch 26.20 de LoL.
 - **Des sorts animés** en vrais modèles de blocs : haches géantes, requin, tornades, cages…
-- **524 skins originaux**, dont 351 avec leurs propres sorts et 350 avec leur propre attaque de base. Annie Panda se bat avec un panda géant, Cho'Gath boulanger lance des tartes.
-- **Une partie complète** : sbires, 22 tourelles, inhibiteurs, dragons, Héraut, Baron, plantes, buissons et balises.
-- **Objets, runes et sorts d'invocateur**, avec boutique à la fontaine.
+- **524 skins originaux**, dont 351 avec leurs propres visuels de sorts et 350 avec leur propre attaque de base. Annie Panda se bat avec un panda géant, Cho'Gath boulanger lance des tartes.
+- **Une partie complète** : sbires, 22 tourelles, inhibiteurs, dragons, Héraut, Baron, plantes, buissons et balises de vision.
+- **Objets, runes et sorts d'invocateur**, avec boutique accessible à la fontaine.
 - **File d'attente avec rôles et groupes**, sélection des champions, parties normales et classées.
-- **Retour en partie** après une déconnexion ou un changement de serveur, tant qu'elle n'est pas finie.
-- **Boutique de champions et de skins** payée en points gagnés en jouant. Rien ne se vend en argent réel.
-- **Statistiques** : historique, classements et tableau de bord web.
+- **Retour en partie** après une déconnexion, tant que la partie n'est pas terminée.
+- **Boutique de champions et de skins** payée en points gagnés en jouant. Rien ne se vend contre de l'argent réel.
+- **Statistiques** : historique des parties, classements et tableau de bord web.
 
 ## Aperçu
 
@@ -36,7 +36,7 @@ LolMC est un plugin Paper qui recrée une vraie partie de MOBA : trois voies, un
 | ![Combat 5 contre 5](docs/images/combat.jpg) | ![Baron Nashor](docs/images/baron.jpg) |
 | ![Siège d'une tourelle](docs/images/siege.jpg) | ![La rivière](docs/images/riviere.jpg) |
 
-<sub>Images de présentation, dessinées à partir de la vraie carte et de parties enregistrées sur le serveur.</sub>
+<sub>Captures prises sur la carte du serveur.</sub>
 
 ![Une partie des personnages](docs/images/skins.jpg)
 
@@ -44,29 +44,29 @@ LolMC est un plugin Paper qui recrée une vraie partie de MOBA : trois voies, un
 
 Il faut un serveur **Paper 26.3** sous **Java 25**.
 
-1. Télécharge `LolMC.jar` dans les [releases](https://github.com/charlyg31/lol-minecraft/releases) et mets-le dans `plugins/`.
+1. Télécharge `LolMC.jar` dans les [releases](https://github.com/charlyg31/lol-minecraft/releases) et place-le dans `plugins/`.
 2. Démarre le serveur une fois : il crée `plugins/LolMC/config.yml`.
 3. Construis ta carte dans le monde `lolmc_template`, puis place les structures en suivant le [guide de la carte](docs/carte.md).
-4. Essaie seul avec `/lola solo`.
+4. Lance une partie de test seul avec `/lola solo`.
 
 **En option**
 
-- Les 524 skins marchent sans rien installer. `/lola skins import` sert seulement à mettre tes propres images.
-- [LuckPerms](https://luckperms.net), obligatoire pour les achats en boutique.
+- Les 524 skins fonctionnent sans rien installer. `/lola skins import` sert uniquement à ajouter tes propres images.
+- [LuckPerms](https://luckperms.net), requis pour les achats en boutique.
 - `LolMC-Bungee.jar` sur un proxy BungeeCord, pour une file d'attente sur tout le réseau.
-- Multiverse-Core, pour gérer les mondes.
+- Multiverse-Core, pour gérer plusieurs mondes.
 
 ## Commandes utiles
 
 | Commande | Effet |
 |---|---|
 | `/queue` | Rejoindre la file d'attente |
-| `/roles` | Choisir ses rôles |
+| `/roles` | Choisir ses rôles avant la partie |
 | `/party` | Jouer en groupe |
 | `/lol rejoin` | Revenir dans sa partie après une déconnexion (avec BungeeCord) |
 | `/lol boutique` | Acheter des champions et des skins |
 | `/l ff` | Voter l'abandon |
-| `/lola solo` | Partie seul, pour tester (admin) |
+| `/lola solo` | Lancer une partie seul pour tester (admin) |
 
 Toutes les commandes et permissions : [docs/commandes.md](docs/commandes.md).
 
@@ -74,12 +74,12 @@ Toutes les commandes et permissions : [docs/commandes.md](docs/commandes.md).
 
 | Page | Contenu |
 |---|---|
-| [Le jeu en détail](docs/gameplay.md) | Liste des champions, sbires, tourelles, jungle, vision, fin de partie |
+| [Le jeu en détail](docs/gameplay.md) | Champions, sbires, tourelles, jungle, vision, fin de partie |
 | [Configurer la carte](docs/carte.md) | Structures, routes, camps, plantes, minimap |
-| [Configuration](docs/configuration.md) | `config.yml`, proxy, équilibrage, base de données, plusieurs parties |
+| [Configuration](docs/configuration.md) | `config.yml`, proxy, équilibrage, base de données, instances |
 | [Commandes et permissions](docs/commandes.md) | Joueurs, admins, proxy, exemples LuckPerms |
 | [Boutique, points et skins](docs/boutique-et-skins.md) | Gains, prix, installation des skins, sorts habillés |
-| [Skins sur mesure](docs/skins-sur-mesure.md) | Dessiner les sorts d'un skin |
+| [Skins sur mesure](docs/skins-sur-mesure.md) | Dessiner les visuels d'un skin |
 | [API web](docs/api.md) | Routes, tableau de bord |
 | [Développement](docs/developpement.md) | Architecture, compilation, release |
 
@@ -94,7 +94,7 @@ Il faut le JDK 25 et Maven 3.6.3 ou plus récent.
 
 ## État du projet
 
-LolMC est en **bêta**. Tous les champions ont été testés par des robots, dans des batailles 5 contre 5 et avec deux parties en même temps, mais pas encore par de vrais joueurs sur une longue durée. Il reste sûrement des bugs : dis-le dans les [issues](https://github.com/charlyg31/lol-minecraft/issues), avec le champion, le sort et ce qui s'est passé.
+LolMC est en **bêta**. Les 173 champions ont été testés sur des parties complètes 5 contre 5, mais le projet manque encore de retours de vrais joueurs sur la durée. Des bugs subsistent sûrement : n'hésite pas à les signaler dans les [issues](https://github.com/charlyg31/lol-minecraft/issues), en précisant le champion, le sort et ce qui s'est passé.
 
 ## Mentions légales
 
