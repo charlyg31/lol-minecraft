@@ -76,6 +76,10 @@ commands:
     usage: /roles
     aliases: [lobby, play]
     permission: lolmc.player.roles
+  rejoin:
+    description: Retourner dans sa partie en cours
+    usage: /rejoin
+    permission: lolmc.player.rejoin
 
 permissions:
   # ── Admin : lolmc.admin.<commande> (ex. lolmc.admin.join), groupes .config / .test / .game, tout : lolmc.admin.* ──
@@ -179,6 +183,7 @@ permissions:
       lolmc.player.party: true
       lolmc.player.queue: true
       lolmc.player.recall: true
+      lolmc.player.rejoin: true
       lolmc.player.ping: true
       lolmc.player.pick: true
       lolmc.player.runes: true
@@ -201,6 +206,7 @@ permissions:
   lolmc.player.party:    {description: "Gérer son groupe", default: true}
   lolmc.player.queue:    {description: "Rejoindre la file", default: true}
   lolmc.player.recall:   {description: "Utiliser le recall", default: true}
+  lolmc.player.rejoin:   {description: "Retourner dans sa partie en cours", default: true}
   lolmc.player.ping:     {description: "Envoyer des pings", default: true}
   lolmc.player.pick:     {description: "Choisir un champion", default: true}
   lolmc.player.runes:    {description: "Configurer ses runes", default: true}

@@ -70,6 +70,42 @@ public class PlayerCommands implements CommandExecutor, TabCompleter {
                 if (inGame) { player.sendMessage(Component.text("❌ Impossible pendant une partie.", NamedTextColor.RED)); return true; }
                 LolPlugin.getInstance().getChampSelectManager().lock(player);
             }
+            case "rejoin" -> {
+                var im = LolPlugin.getInstance().getInstanceManager();
+                fr.lolmc.instance.GameInstance target = null;
+                if (im != null) {
+                    for (var gi : im.getAllInstances()) {
+                        if (gi.getState() != fr.lolmc.instance.GameInstance.State.RUNNING) continue;
+                        if (gi.getParticipants().contains(player.getUniqueId())) { target = gi; break; }
+                    }
+                }
+                if (target == null) {
+                    // Partie globale (pas d'instance)
+                    var gm = LolPlugin.getInstance().getGameManager();
+                    if (gm != null && gm.isRunning() && gm.isParticipant(player.getUniqueId())) {
+                        var team = LolPlugin.getInstance().getTeamManager().getTeam(player);
+                        var spawn = LolPlugin.getInstance().getMapManager().getBaseSpawn(team);
+                        if (spawn != null) {
+                            player.teleport(spawn);
+                            player.sendMessage(Component.text("✔ Téléporté dans ta partie.", NamedTextColor.GREEN));
+                        } else {
+                            player.sendMessage(Component.text("❌ Spawn introuvable.", NamedTextColor.RED));
+                        }
+                    } else {
+                        player.sendMessage(Component.text("❌ Tu n'as pas de partie en cours.", NamedTextColor.RED));
+                    }
+                } else {
+                    var team = target.getTeam(player.getUniqueId());
+                    var spawn = target.getMapManager().getBaseSpawn(team);
+                    if (spawn != null) {
+                        player.teleport(spawn);
+                        player.setGameMode(org.bukkit.GameMode.ADVENTURE);
+                        player.sendMessage(Component.text("✔ Téléporté dans ta partie.", NamedTextColor.GREEN));
+                    } else {
+                        player.sendMessage(Component.text("❌ Spawn introuvable.", NamedTextColor.RED));
+                    }
+                }
+            }
             case "ping" -> {
                 // /ping seul = ping générique d'alerte
                 if (args.length < 1) {
